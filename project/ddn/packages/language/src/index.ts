@@ -1856,7 +1856,26 @@ class Decoder {
     }
     run(): DecodeResult { this.parseFile(this.bundle.entry); withRecordIndex(this.bundle, () => this.resolve()); this.resolveFieldBindings(); this.expandTemplates(); this.resolveFieldBindings(); withRecordIndex(this.bundle, () => this.resolveChildren()); const checked = listRecords(this.bundle).filter(r => typeof r.record.id === 'string' && r.record.id.length > 0).map(r => r.ref); const unavailable = this.diagnostics.filter(d => ['include.missing', 'reference.unresolved', 'version.unsupported'].includes(d.code)).map(d => d.message); return { syntaxValid: !this.diagnostics.some(d => d.severity === 'error' && /^(syntax|property|table)\./.test(d.code)), normalized: this.bundle, documents: this.documents, diagnostics: this.diagnostics, coverage: { scope: { kind: 'workarea' }, complete: !this.diagnostics.some(d => d.severity === 'error'), checked, unavailable }, references: this.references }; }
 }
+/** The exact source text each completed fresh decode read. Strings are
+ *  immutable, so a later comparison proves the same sources were decoded. */
+export interface DecodedSourceSet {
+    readonly entry: string;
+    readonly files: readonly { readonly id: string; readonly text: string; readonly revision: string }[];
+}
+const decodeOrigins = new WeakMap<DecodeResult, DecodedSourceSet>();
+/** The source set a result of decodeSources read, when it was a completed
+ *  decode without a previous result; otherwise undefined. */
+export function decodedSourceSet(result: DecodeResult): DecodedSourceSet | undefined {
+    return decodeOrigins.get(result);
+}
 export function decodeSources(input: SourceSet, options: DecodeOptions = {}): DecodeResult {
+    const result = decodeSourcesOnce(input, options);
+    // A previous result reuses identities, and a cancelled decode is partial.
+    if (!options.previous && !options.cancel?.aborted)
+        decodeOrigins.set(result, { entry: input.entry, files: input.files.map(file => ({ id: file.id, text: file.text, revision: file.revision })) });
+    return result;
+}
+function decodeSourcesOnce(input: SourceSet, options: DecodeOptions): DecodeResult {
     if (options.cancel?.aborted)
         return { syntaxValid: false, normalized: { version: 'ddn-next-1', entry: input.entry, files: [] }, documents: [], diagnostics: [{ code: 'decode.cancelled', severity: 'info', message: 'Decoding was cancelled' }], coverage: { scope: { kind: 'workarea' }, complete: false, checked: [], unavailable: ['cancelled'] }, references: [] };
     return new Decoder(input, options).run();

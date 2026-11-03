@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import type { Diagnostic, Eligibility, Json, ModelSnapshot, Outcome, Ref, RuleDefinition, RuleResult, RuntimeOptions, SourceSet, Span, TaskOptions, TransitionRequest, VerificationReport, Verifier, VerifyOptions } from '../../types/src/core.js';
-import { allNodes, decodeSources } from '../../language/src/index.js';
+import { allNodes, decodeSources, decodedSourceSet, type DecodeResult } from '../../language/src/index.js';
 import { fingerprint, createContext, ComputationStopped, clone, freeze, type AccountingContext } from '../../execution/src/index.js';
 import { normalizeLocation } from '../../model/src/index.js';
 import { bundleFiles, getProfile, indexRecords, enclosingDefinitions, nativeProfileDiagnostics, normalizedReference, resolveRecord as resolveUnindexedRecord, roleDescriptor, coreTypeDescriptor, coreDescriptor, safeLocation, type IndexedRecord } from '../../profiles/src/core.js';
@@ -9,6 +9,23 @@ import { resolveProperties } from '../../defaults/src/index.js';
 const levelOrder = ['decode', 'structural', 'semantic', 'review', 'publication'];
 type DecodedVerifier = (input: ModelSnapshot, options: VerifyOptions, diagnostics: readonly Diagnostic[]) => Promise<VerificationReport>;
 const decodedVerifiers = new WeakMap<Verifier, DecodedVerifier>();
+type SourceSetVerifier = (input: SourceSet, options: VerifyOptions, decoded?: DecodeResult) => Promise<VerificationReport>;
+const sourceVerifiers = new WeakMap<Verifier, SourceSetVerifier>();
+/** verifySources for a caller that has already decoded the same sources.
+ *  `decoded` is reused only when it is the unmodified result of a completed
+ *  decodeSources call, without a previous result, over exactly the sources
+ *  verification captures; otherwise the sources are decoded again. */
+export function verifyDecodedSources(verifier: Verifier, input: SourceSet, decoded: DecodeResult, options: VerifyOptions): Promise<VerificationReport> {
+    const run = sourceVerifiers.get(verifier);
+    if (!run)
+        throw new TypeError('Expected an instance created by createVerifier');
+    return run(input, options, decoded);
+}
+function decodedFrom(decoded: DecodeResult | undefined, input: SourceSet): boolean {
+    const origin = decoded && decodedSourceSet(decoded);
+    return !!origin && origin.entry === input.entry && origin.files.length === input.files.length &&
+        origin.files.every((file, index) => file.id === input.files[index]!.id && file.text === input.files[index]!.text && file.revision === input.files[index]!.revision);
+}
 /** Internal worker bridge: retain decoder diagnostics without decoding a second time. */
 export function verifyDecoded(verifier: Verifier, input: ModelSnapshot, options: VerifyOptions, diagnostics: readonly Diagnostic[]): Promise<VerificationReport> {
     const run = decodedVerifiers.get(verifier);
@@ -864,8 +881,7 @@ export function createVerifier(runtimeOptions: RuntimeOptions): Verifier {
         }
         catch (error) { return freeze({ allowed: false, diagnostics: [...diagnostics, issue(error instanceof ComputationStopped ? 'DDN-' + error.outcome.toUpperCase() : 'DDN-TRANSITION-INPUT', error instanceof Error ? error.message : 'Invalid transition input')] }); }
     }
-    const verifier: Verifier = {
-        async verifySources(inputArgument: SourceSet, optionsArgument: VerifyOptions) {
+    async function verifySourceSet(inputArgument: SourceSet, optionsArgument: VerifyOptions, supplied?: DecodeResult): Promise<VerificationReport> {
             const started = Date.now();
             let input: SourceSet = { entry: 'unavailable.ddn', files: [] };
             let options: VerifyOptions = { scope: { kind: 'workarea' }, level: 'decode', purpose: '' };
@@ -887,7 +903,7 @@ export function createVerifier(runtimeOptions: RuntimeOptions): Verifier {
                 sourceUnits = input.files.reduce((n, f) => n + f.text.length, 0);
                 context.accountMemory(sourceUnits * 2);
                 await context.checkpoint(sourceUnits);
-                const decoded = decodeSources(input, task);
+                const decoded = decodedFrom(supplied, input) ? supplied! : decodeSources(input, task);
                 context.check();
                 normalized = decoded.normalized as unknown as Json;
                 diagnostics = decoded.diagnostics;
@@ -910,9 +926,12 @@ export function createVerifier(runtimeOptions: RuntimeOptions): Verifier {
                 return span ? { ...diagnostic, source: span } : root ? { ...diagnostic, source: { file: root.id, revision: root.revision, start: 0, end: root.text.length } } : diagnostic;
             });
             return freeze({ ...result, diagnostics: located, ...(stopped ? { outcome: stopped, reviewEligible: false, coverage: { ...result.coverage, complete: false } } : {}), stats: { ...result.stats, elapsedMs: Date.now() - started, workUnits: sourceUnits + result.stats.workUnits } });
-        },
+    }
+    const verifier: Verifier = {
+        verifySources: (inputArgument: SourceSet, optionsArgument: VerifyOptions) => verifySourceSet(inputArgument, optionsArgument),
         verifyModel: verify, checkTransition, destroy() { destroyed = true; cache.clear(); ruleCache.clear(); for (const listener of destroyListeners) { try { listener(); } catch { /* Host cancellation callbacks do not interrupt disposal. */ } } destroyListeners.clear(); },
     };
     decodedVerifiers.set(verifier, verify);
+    sourceVerifiers.set(verifier, verifySourceSet);
     return verifier;
 }

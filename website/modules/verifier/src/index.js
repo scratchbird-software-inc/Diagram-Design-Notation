@@ -1,4 +1,4 @@
-import { allNodes, decodeSources } from '../../language/src/index.js';
+import { allNodes, decodeSources, decodedSourceSet } from '../../language/src/index.js';
 import { fingerprint, createContext, ComputationStopped, clone, freeze } from '../../execution/src/index.js';
 import { normalizeLocation } from '../../model/src/index.js';
 import { bundleFiles, getProfile, indexRecords, enclosingDefinitions, nativeProfileDiagnostics, normalizedReference, resolveRecord as resolveUnindexedRecord, roleDescriptor, coreTypeDescriptor, coreDescriptor, safeLocation } from '../../profiles/src/core.js';
@@ -6,6 +6,22 @@ import { codex, getPath, isRecord, stableStringify, validateSchema } from '../..
 import { resolveProperties } from '../../defaults/src/index.js';
 const levelOrder = ['decode', 'structural', 'semantic', 'review', 'publication'];
 const decodedVerifiers = new WeakMap();
+const sourceVerifiers = new WeakMap();
+/** verifySources for a caller that has already decoded the same sources.
+ *  `decoded` is reused only when it is the unmodified result of a completed
+ *  decodeSources call, without a previous result, over exactly the sources
+ *  verification captures; otherwise the sources are decoded again. */
+export function verifyDecodedSources(verifier, input, decoded, options) {
+    const run = sourceVerifiers.get(verifier);
+    if (!run)
+        throw new TypeError('Expected an instance created by createVerifier');
+    return run(input, options, decoded);
+}
+function decodedFrom(decoded, input) {
+    const origin = decoded && decodedSourceSet(decoded);
+    return !!origin && origin.entry === input.entry && origin.files.length === input.files.length &&
+        origin.files.every((file, index) => file.id === input.files[index].id && file.text === input.files[index].text && file.revision === input.files[index].revision);
+}
 /** Internal worker bridge: retain decoder diagnostics without decoding a second time. */
 export function verifyDecoded(verifier, input, options, diagnostics) {
     const run = decodedVerifiers.get(verifier);
@@ -950,56 +966,57 @@ export function createVerifier(runtimeOptions) {
             return freeze({ allowed: false, diagnostics: [...diagnostics, issue(error instanceof ComputationStopped ? 'DDN-' + error.outcome.toUpperCase() : 'DDN-TRANSITION-INPUT', error instanceof Error ? error.message : 'Invalid transition input')] });
         }
     }
+    async function verifySourceSet(inputArgument, optionsArgument, supplied) {
+        const started = Date.now();
+        let input = { entry: 'unavailable.ddn', files: [] };
+        let options = { scope: { kind: 'workarea' }, level: 'decode', purpose: '' };
+        let normalized = { version: 'ddn-next-1', entry: input.entry, files: [] };
+        let sourceUnits = 0;
+        let diagnostics = [];
+        let coverage = { scope: options.scope, complete: false, checked: [], unavailable: [] };
+        let stopped;
+        let task = options;
+        const spans = new Map();
+        try {
+            options = captureOptions(optionsArgument);
+            task = { ...options, ...(!options.budget && limits ? { budget: limits } : {}) };
+            if (destroyed)
+                throw new ComputationStopped('cancelled', 'Verifier has been destroyed');
+            const context = createContext(versions, liveTask(task));
+            context.check();
+            input = captureSources(inputArgument, context);
+            sourceUnits = input.files.reduce((n, f) => n + f.text.length, 0);
+            context.accountMemory(sourceUnits * 2);
+            await context.checkpoint(sourceUnits);
+            const decoded = decodedFrom(supplied, input) ? supplied : decodeSources(input, task);
+            context.check();
+            normalized = decoded.normalized;
+            diagnostics = decoded.diagnostics;
+            coverage = decoded.coverage;
+            for (const node of allNodes(decoded))
+                if (node.ref && !spans.has(refKey(node.ref)))
+                    spans.set(refKey(node.ref), { file: node.file, revision: input.files.find(file => file.id === node.file).revision, start: node.start, end: node.end });
+        }
+        catch (error) {
+            stopped = error instanceof ComputationStopped ? error.outcome : 'invalid';
+            diagnostics = [issue('DDN-DECODE-' + stopped.toUpperCase(), error instanceof Error ? error.message : 'Source decoding failed')];
+        }
+        const digest = fingerprint(normalized);
+        const snapshot = { contract: 'ddn-next-1', rootFile: input.entry, revision: { model: digest, sources: Object.fromEntries(input.files.map(f => [f.id, f.revision])), data: {} }, versions, semanticFingerprint: digest, normalized, coverage };
+        const remaining = task.budget ? { ...task.budget, elapsedMs: Math.max(0, task.budget.elapsedMs - (Date.now() - started)), workUnits: Math.max(0, task.budget.workUnits - sourceUnits) } : undefined;
+        builtSnapshots.add(snapshot);
+        const result = await verify(snapshot, { ...task, ...(remaining ? { budget: remaining } : {}) }, diagnostics);
+        const located = result.diagnostics.map(diagnostic => {
+            if (diagnostic.source)
+                return diagnostic;
+            const span = diagnostic.target ? spans.get(refKey(diagnostic.target)) : undefined;
+            const root = input.files.find(file => file.id === input.entry);
+            return span ? { ...diagnostic, source: span } : root ? { ...diagnostic, source: { file: root.id, revision: root.revision, start: 0, end: root.text.length } } : diagnostic;
+        });
+        return freeze({ ...result, diagnostics: located, ...(stopped ? { outcome: stopped, reviewEligible: false, coverage: { ...result.coverage, complete: false } } : {}), stats: { ...result.stats, elapsedMs: Date.now() - started, workUnits: sourceUnits + result.stats.workUnits } });
+    }
     const verifier = {
-        async verifySources(inputArgument, optionsArgument) {
-            const started = Date.now();
-            let input = { entry: 'unavailable.ddn', files: [] };
-            let options = { scope: { kind: 'workarea' }, level: 'decode', purpose: '' };
-            let normalized = { version: 'ddn-next-1', entry: input.entry, files: [] };
-            let sourceUnits = 0;
-            let diagnostics = [];
-            let coverage = { scope: options.scope, complete: false, checked: [], unavailable: [] };
-            let stopped;
-            let task = options;
-            const spans = new Map();
-            try {
-                options = captureOptions(optionsArgument);
-                task = { ...options, ...(!options.budget && limits ? { budget: limits } : {}) };
-                if (destroyed)
-                    throw new ComputationStopped('cancelled', 'Verifier has been destroyed');
-                const context = createContext(versions, liveTask(task));
-                context.check();
-                input = captureSources(inputArgument, context);
-                sourceUnits = input.files.reduce((n, f) => n + f.text.length, 0);
-                context.accountMemory(sourceUnits * 2);
-                await context.checkpoint(sourceUnits);
-                const decoded = decodeSources(input, task);
-                context.check();
-                normalized = decoded.normalized;
-                diagnostics = decoded.diagnostics;
-                coverage = decoded.coverage;
-                for (const node of allNodes(decoded))
-                    if (node.ref && !spans.has(refKey(node.ref)))
-                        spans.set(refKey(node.ref), { file: node.file, revision: input.files.find(file => file.id === node.file).revision, start: node.start, end: node.end });
-            }
-            catch (error) {
-                stopped = error instanceof ComputationStopped ? error.outcome : 'invalid';
-                diagnostics = [issue('DDN-DECODE-' + stopped.toUpperCase(), error instanceof Error ? error.message : 'Source decoding failed')];
-            }
-            const digest = fingerprint(normalized);
-            const snapshot = { contract: 'ddn-next-1', rootFile: input.entry, revision: { model: digest, sources: Object.fromEntries(input.files.map(f => [f.id, f.revision])), data: {} }, versions, semanticFingerprint: digest, normalized, coverage };
-            const remaining = task.budget ? { ...task.budget, elapsedMs: Math.max(0, task.budget.elapsedMs - (Date.now() - started)), workUnits: Math.max(0, task.budget.workUnits - sourceUnits) } : undefined;
-            builtSnapshots.add(snapshot);
-            const result = await verify(snapshot, { ...task, ...(remaining ? { budget: remaining } : {}) }, diagnostics);
-            const located = result.diagnostics.map(diagnostic => {
-                if (diagnostic.source)
-                    return diagnostic;
-                const span = diagnostic.target ? spans.get(refKey(diagnostic.target)) : undefined;
-                const root = input.files.find(file => file.id === input.entry);
-                return span ? { ...diagnostic, source: span } : root ? { ...diagnostic, source: { file: root.id, revision: root.revision, start: 0, end: root.text.length } } : diagnostic;
-            });
-            return freeze({ ...result, diagnostics: located, ...(stopped ? { outcome: stopped, reviewEligible: false, coverage: { ...result.coverage, complete: false } } : {}), stats: { ...result.stats, elapsedMs: Date.now() - started, workUnits: sourceUnits + result.stats.workUnits } });
-        },
+        verifySources: (inputArgument, optionsArgument) => verifySourceSet(inputArgument, optionsArgument),
         verifyModel: verify, checkTransition, destroy() { destroyed = true; cache.clear(); ruleCache.clear(); for (const listener of destroyListeners) {
             try {
                 listener();
@@ -1008,6 +1025,7 @@ export function createVerifier(runtimeOptions) {
         } destroyListeners.clear(); },
     };
     decodedVerifiers.set(verifier, verify);
+    sourceVerifiers.set(verifier, verifySourceSet);
     return verifier;
 }
 //# sourceMappingURL=index.js.map
