@@ -1,5 +1,5 @@
 import type { Coverage, Diagnostic, Json, Ref, SourceFile, SourcePatch, SourceSet, TaskOptions } from '../../types/src/core.js';
-import { asArray, asRecord, asString, findRecord, getPath, isRecord, listRecords, normalizeLocation, recordRef, resolveReference, safePath, setPath } from '../../model/src/index.js';
+import { asArray, asRecord, asString, findRecord, getPath, isRecord, listRecords, normalizeLocation, recordRef, resolveReference, safePath, setPath, withRecordIndex } from '../../model/src/index.js';
 import type { Bundle, Document, RecordEntry, RecordValue } from '../../model/src/index.js';
 import { coreTypes, profiles, roleTypes, shapes } from './schema.js';
 import type { Shape } from './schema.js';
@@ -1854,7 +1854,7 @@ class Decoder {
             if (item.kind === 'definition')
                 expand(item.file, item.record);
     }
-    run(): DecodeResult { this.parseFile(this.bundle.entry); this.resolve(); this.resolveFieldBindings(); this.expandTemplates(); this.resolveFieldBindings(); this.resolveChildren(); const checked = listRecords(this.bundle).filter(r => typeof r.record.id === 'string' && r.record.id.length > 0).map(r => r.ref); const unavailable = this.diagnostics.filter(d => ['include.missing', 'reference.unresolved', 'version.unsupported'].includes(d.code)).map(d => d.message); return { syntaxValid: !this.diagnostics.some(d => d.severity === 'error' && /^(syntax|property|table)\./.test(d.code)), normalized: this.bundle, documents: this.documents, diagnostics: this.diagnostics, coverage: { scope: { kind: 'workarea' }, complete: !this.diagnostics.some(d => d.severity === 'error'), checked, unavailable }, references: this.references }; }
+    run(): DecodeResult { this.parseFile(this.bundle.entry); withRecordIndex(this.bundle, () => this.resolve()); this.resolveFieldBindings(); this.expandTemplates(); this.resolveFieldBindings(); withRecordIndex(this.bundle, () => this.resolveChildren()); const checked = listRecords(this.bundle).filter(r => typeof r.record.id === 'string' && r.record.id.length > 0).map(r => r.ref); const unavailable = this.diagnostics.filter(d => ['include.missing', 'reference.unresolved', 'version.unsupported'].includes(d.code)).map(d => d.message); return { syntaxValid: !this.diagnostics.some(d => d.severity === 'error' && /^(syntax|property|table)\./.test(d.code)), normalized: this.bundle, documents: this.documents, diagnostics: this.diagnostics, coverage: { scope: { kind: 'workarea' }, complete: !this.diagnostics.some(d => d.severity === 'error'), checked, unavailable }, references: this.references }; }
 }
 export function decodeSources(input: SourceSet, options: DecodeOptions = {}): DecodeResult {
     if (options.cancel?.aborted)

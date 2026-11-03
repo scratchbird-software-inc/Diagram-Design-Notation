@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reduce repeated whole-model work in decoding and verification. `verify` no longer re-hashes a snapshot that `verifySources` has just built, and its cache key uses the semantic fingerprint instead of re-hashing the model. References are collected in the bundle schema pass rather than a second walk of every file. During decoding's resolve phases, reference lookups use a record index built once per bundle (`withRecordIndex` in the model package). Decoded models, diagnostics and verification reports are unchanged; on a 1.75 M-character catalog, decode took about 42% less time and `verifySources` about 32% less.
 - Add `chebotko.conceptual@1` (method MT22), the Chebotko conceptual data model for Cassandra and YCQL design. It inherits `chen.binary@2`, renders with the Chen projection, requires cardinality at both ends in review, and rejects n-ary relationships. Profiles now total 152.
 - Remove a stale reference to a nonexistent codex build script from the codex README.
 

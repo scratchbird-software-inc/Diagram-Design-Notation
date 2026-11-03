@@ -274,6 +274,9 @@ export function createVerifier(runtimeOptions) {
                 capabilities.push(issue('DDN-PROFILE-REGISTRATION', 'Malformed or undeclared profile ' + profile.id));
         }
     const cache = new Map();
+    // Snapshots verifySources has just built from its own fingerprint; verify
+    // clones its argument synchronously, so their fingerprint already holds.
+    const builtSnapshots = new WeakSet();
     const ruleCache = new Map();
     async function verify(inputArgument, optionsArgument, decodeDiagnostics = []) {
         const requestId = 'verify-' + (++serial);
@@ -361,13 +364,14 @@ export function createVerifier(runtimeOptions) {
                     throw new Error('Non-JSON value');
                 context.accountMemory(bytes);
             }
-            if (input.semanticFingerprint !== fingerprint(input.normalized)) {
+            if (!builtSnapshots.has(inputArgument) && input.semanticFingerprint !== fingerprint(input.normalized)) {
                 diagnostics.push(issue('DDN-SNAPSHOT-FINGERPRINT', 'Snapshot semantic fingerprint does not match its data'));
                 outcome = 'invalid';
                 complete = false;
                 return report();
             }
-            const key = fingerprint([input.rootFile, input.normalized, input.revision, input.coverage, options.scope, options.level, options.purpose, options.measurement ?? null, versions, packs.map(p => p.manifest)]);
+            // The semantic fingerprint now provably identifies the normalized model.
+            const key = fingerprint([input.rootFile, input.semanticFingerprint, input.revision, input.coverage, options.scope, options.level, options.purpose, options.measurement ?? null, versions, packs.map(p => p.manifest)]);
             if (!decodeDiagnostics.length && cacheAllowed) {
                 const previous = cache.get(key);
                 if (previous)
@@ -431,7 +435,15 @@ export function createVerifier(runtimeOptions) {
             // so errors in unincluded files cannot hide an active schema error.
             const validationFiles = isRecord(input.normalized) && Array.isArray(input.normalized.files) ? input.normalized.files.filter(file => !isRecord(file) || typeof file.location !== 'string' || reachable.has(file.location)) : undefined;
             const activeNormalized = isRecord(input.normalized) ? { ...input.normalized, ...(validationFiles ? { files: validationFiles } : {}) } : input.normalized;
-            const bundleIssues = validateSchema('bundle', activeNormalized, { checkpoint: schemaAccount, maxIssues: 200 });
+            // References are collected in this pass: a bundle path is the file
+            // path under /files/<index>/document of an admitted file row.
+            const referenceFiles = (validationFiles ?? []).map(file => isRecord(file) && typeof file.location === 'string' && reachable.has(file.location) && isRecord(file.document) ? file.location : undefined);
+            const bundleIssues = validateSchema('bundle', activeNormalized, { checkpoint: schemaAccount, maxIssues: 200, reference: (value, path) => {
+                    const match = /^\/files\/(\d+)\/document(\/.*)?$/.exec(path);
+                    const file = match ? referenceFiles[Number(match[1])] : undefined;
+                    if (file !== undefined)
+                        schemaReferences.push({ file, path: match[2] ?? '', value });
+                } });
             if (bundleIssues.some(issue => issue.keyword === 'depth'))
                 throw new ComputationStopped('budget-exceeded', 'Schema recursion bound exceeded');
             if (bundleIssues.length >= 200)
@@ -462,11 +474,6 @@ export function createVerifier(runtimeOptions) {
                         diagnostics.push(issue('DDN-NAME-DUPLICATE', 'Declared names must be unique within a physical file', record.ref));
                     byName.add(nk);
                 }
-            }
-            for (const file of fileRows) {
-                if (!reachable.has(file.location))
-                    continue;
-                validateSchema('file', file.document, { maxIssues: 0, checkpoint: schemaAccount, reference: (value, path) => schemaReferences.push({ file: file.location, path, value }) });
             }
             await context.checkpoint(pendingWork);
             pendingWork = 0;
@@ -982,6 +989,7 @@ export function createVerifier(runtimeOptions) {
             const digest = fingerprint(normalized);
             const snapshot = { contract: 'ddn-next-1', rootFile: input.entry, revision: { model: digest, sources: Object.fromEntries(input.files.map(f => [f.id, f.revision])), data: {} }, versions, semanticFingerprint: digest, normalized, coverage };
             const remaining = task.budget ? { ...task.budget, elapsedMs: Math.max(0, task.budget.elapsedMs - (Date.now() - started)), workUnits: Math.max(0, task.budget.workUnits - sourceUnits) } : undefined;
+            builtSnapshots.add(snapshot);
             const result = await verify(snapshot, { ...task, ...(remaining ? { budget: remaining } : {}) }, diagnostics);
             const located = result.diagnostics.map(diagnostic => {
                 if (diagnostic.source)
