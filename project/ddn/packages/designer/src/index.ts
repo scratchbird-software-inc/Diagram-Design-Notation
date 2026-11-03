@@ -69,6 +69,9 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
     const viewLayoutDialog=(...args:Parameters<typeof import('./view-layout-picker.js').viewLayoutDialog>):void=>deferred(import('./view-layout-picker.js'),module=>{module.viewLayoutDialog(...args);});
 
     const cleanups: (() => void)[] = [];
+    // The verifier checks what a user edits; the viewer alone only renders.
+    handle.setVerification(true);
+    cleanups.push(() => handle.setVerification(false));
     const panels = new Set<HTMLElement>();
     const panelClosers = new Map<HTMLElement, () => void>();
     const toolbar = document.createElement('div');

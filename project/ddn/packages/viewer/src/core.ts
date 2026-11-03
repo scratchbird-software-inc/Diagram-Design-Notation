@@ -40,6 +40,10 @@ export interface ViewerHandle {
     subscribeOpen(listener: () => void): () => void;
     subscribeSelection(listener: (ref: Ref | undefined) => void): () => void;
     refresh(): Promise<void>;
+    /** Verify on each refresh. The designer enables it while attached: the
+     *  verifier checks user edits, and a viewer alone renders DDN that is
+     *  already verified (owner direction 2026-11-03). */
+    setVerification(enabled: boolean): void;
     whenRendered(): Promise<void>;
     diagnostics(): readonly Diagnostic[];
     toWorld(x: number, y: number): {
@@ -901,7 +905,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             return;
         const current=()=>!disposed&&ticket===generation&&runtime.snapshot()===snapshot;
         emit({ kind: 'pending', revision: snapshot.revision });
-        const report = await runtime.verifier.verifyModel(snapshot, { scope: { kind: 'workarea' }, purpose: 'display', level: 'structural' });
+        const report = verifyOnRefresh ? await runtime.verifier.verifyModel(snapshot, { scope: { kind: 'workarea' }, purpose: 'display', level: 'structural' }) : undefined;
         if (!current())
             return;
         const all = records(snapshot);
@@ -916,7 +920,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         } else {
             workareaBackground = '#f2f4f7'; workareaTexture = undefined;
         }
-        diagnostics = [...runtimeDiagnostics, ...report.diagnostics];
+        diagnostics = [...runtimeDiagnostics, ...(report?.diagnostics ?? [])];
         const geographyProblems=await loadGeography(snapshot,current);
         if(!current())return;
         diagnostics.push(...geographyProblems);
@@ -965,9 +969,9 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         emit({ kind: 'diagnostics', revision: snapshot.revision, diagnostics });
         emit({ kind: 'ready', revision: snapshot.revision });
     }
-    let renderKey = '', queued = false, openGeneration = 0;
+    let renderKey = '', queued = false, openGeneration = 0, verifyOnRefresh = false;
     const schedule = () => {
-        const key = JSON.stringify([runtime.snapshot()?.revision, styleGeneration, fontGeneration, runtime.registry.describe(), runtimeDiagnostics]);
+        const key = JSON.stringify([runtime.snapshot()?.revision, styleGeneration, fontGeneration, runtime.registry.describe(), runtimeDiagnostics, verifyOnRefresh]);
         if (key === renderKey)
             return;
         renderKey = key;
@@ -1521,7 +1525,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
                 runtime.destroy();
         },
     };
-    handles.set(viewer, { runtime, element, surface: svg, container, overlays, ownerDocument: document, scene: () => projection, viewport: () => viewport, selected: () => selection, clearSelection, expanded: () => expandedView, stage, subscribeOpen(listener) { openListeners.add(listener); return () => openListeners.delete(listener); }, selectedEntry: () => projection?.entries.find(e => selectedOccurrence ? e.item.occurrence === selectedOccurrence : !!selection && refKey(e.definition.ref) === refKey(selection)), select, subscribeSelection(listener) { selectionListeners.add(listener); return () => selectionListeners.delete(listener); }, refresh: async () => { schedule(); await waitForRendering(); }, whenRendered: waitForRendering, diagnostics: () => diagnostics, toWorld, announce });
+    handles.set(viewer, { runtime, element, surface: svg, container, overlays, ownerDocument: document, scene: () => projection, viewport: () => viewport, selected: () => selection, clearSelection, expanded: () => expandedView, stage, subscribeOpen(listener) { openListeners.add(listener); return () => openListeners.delete(listener); }, selectedEntry: () => projection?.entries.find(e => selectedOccurrence ? e.item.occurrence === selectedOccurrence : !!selection && refKey(e.definition.ref) === refKey(selection)), select, subscribeSelection(listener) { selectionListeners.add(listener); return () => selectionListeners.delete(listener); }, refresh: async () => { schedule(); await waitForRendering(); }, setVerification: (enabled: boolean) => { if (verifyOnRefresh === enabled) return; verifyOnRefresh = enabled; schedule(); }, whenRendered: waitForRendering, diagnostics: () => diagnostics, toWorld, announce });
     if (runtime.snapshot())
         schedule();
     return viewer;
