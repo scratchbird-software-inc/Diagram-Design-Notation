@@ -1,6 +1,7 @@
 import type { Pack, RuntimeOptions, TaskOptions, Verifier } from '../../types/src/core.js';
 import { loadedProfilePacks } from '../../profiles/src/family-packs.js';
 import { createBrowserVerifier } from '../../execution/src/browser-verifier.js';
+import { registerModelVerifier, verifySourcesWithModel } from '../../verifier/src/index.js';
 import { canonical } from '../../execution/src/index.js';
 import { withBrowserExecutor } from './browser-options.js';
 import { createModularRuntimeOptions, ensureProfileInput, HostStopped, loadingDiagnostic, remainingTask, scanUnits, verificationFailure } from './modular-loading.js';
@@ -34,7 +35,7 @@ export function createModularVerifier(options: RuntimeOptions = createModularRun
         }
         return verifier;
     };
-    return {
+    const verifier: Verifier = {
         async verifySources(input, task) {
             const started = Date.now(), budget = effective(task);
             try { if (destroyed) throw new HostStopped('disposed', 'Verifier is disposed.'); await ensureProfileInput(input, false, budget); return current().verifySources(input, { ...task, ...remainingTask(budget, started, scanUnits(input)) }); }
@@ -52,4 +53,10 @@ export function createModularVerifier(options: RuntimeOptions = createModularRun
         },
         destroy() { if (destroyed) return; destroyed = true; for (const verifier of verifiers.values()) verifier.destroy(); verifiers.clear(); if (!providedUsed) options.executor?.destroy(); },
     };
+    registerModelVerifier(verifier, async (input, task) => {
+        const started = Date.now(), budget = effective(task);
+        try { if (destroyed) throw new HostStopped('disposed', 'Verifier is disposed.'); await ensureProfileInput(input, false, budget); return verifySourcesWithModel(current(), input, { ...task, ...remainingTask(budget, started, scanUnits(input)) }); }
+        catch (error) { return Object.freeze({ report: verificationFailure(input, task, options.versions, error, started) }); }
+    });
+    return verifier;
 }

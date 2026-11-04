@@ -252,3 +252,26 @@ test('designer panels and font styles load on demand, retry after failure and re
   await dialog.getByRole('button',{name:'Close',exact:true}).click();assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
  }finally{await context.close();}
 });
+test('modular viewer API verifies sources once in the worker and returns the verified model',async()=>{
+ const {context,page,errors}=await open('viewer');
+ const text='element Customer as object : Customer\nelement Order as object : Order\nview Main as ddn@1 : Main\n    use Customer\n    use Order\n';
+ try{
+  const result=await page.evaluate(async text=>{
+   await DDN_LOADER.ready;await DDN_LOADER.prepareEntry('worker');
+   const api=await DDN_LOADER.loadEntry('api:viewer'),kinds=[],post=Worker.prototype.postMessage;
+   Worker.prototype.postMessage=function(message,...rest){if(message?.type==='run')kinds.push(message.request?.kind);return post.call(this,message,...rest);};
+   const verifier=api.createVerifier(api.createBrowserRuntimeOptions());
+   const input={entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]},options={level:'semantic',scope:{kind:'workarea'},purpose:'view'};
+   try{
+    const verified=await api.verifySourcesWithModel(verifier,input,options),runs=[...kinds];
+    const plain=await verifier.verifySources(input,options),strip=({requestId,stats,...report})=>report;
+    return {runs,outcome:verified.report.outcome,same:JSON.stringify(strip(verified.report))===JSON.stringify(strip(plain)),model:verified.model};
+   }finally{verifier.destroy();Worker.prototype.postMessage=post;}
+  },text);
+  assert.equal(result.runs.filter(kind=>kind==='decode').length,1,JSON.stringify(result.runs));
+  assert.equal(result.outcome,'valid');assert.equal(result.same,true);
+  const fresh=language.decodeSources(sourceSet(text));
+  assert.deepEqual(result.model,{...fresh});
+  assert.deepEqual(errors,[]);
+ }finally{await context.close();}
+});

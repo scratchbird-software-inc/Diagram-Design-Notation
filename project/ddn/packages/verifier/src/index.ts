@@ -9,7 +9,29 @@ import { resolveProperties } from '../../defaults/src/index.js';
 const levelOrder = ['decode', 'structural', 'semantic', 'review', 'publication'];
 type DecodedVerifier = (input: ModelSnapshot, options: VerifyOptions, diagnostics: readonly Diagnostic[]) => Promise<VerificationReport>;
 const decodedVerifiers = new WeakMap<Verifier, DecodedVerifier>();
-type SourceSetVerifier = (input: SourceSet, options: VerifyOptions, decoded?: DecodeResult) => Promise<VerificationReport>;
+type SourceSetVerifier = (input: SourceSet, options: VerifyOptions, decoded?: DecodeResult, sink?: { decoded?: DecodeResult }) => Promise<VerificationReport>;
+export interface VerifiedModel {
+    readonly syntaxValid: boolean; readonly normalized: Json; readonly diagnostics: readonly Diagnostic[];
+    readonly coverage: DecodeResult['coverage']; readonly documents: readonly Json[]; readonly references: readonly Json[];
+}
+export interface VerifiedSources { readonly report: VerificationReport; readonly model?: VerifiedModel }
+type ModelVerifier = (input: SourceSet, options: VerifyOptions) => Promise<VerifiedSources>;
+const modelVerifiers = new WeakMap<Verifier, ModelVerifier>();
+/** For verifier implementations: how verifySourcesWithModel runs on `verifier`. */
+export function registerModelVerifier(verifier: Verifier, run: ModelVerifier): void { modelVerifiers.set(verifier, run); }
+/** Verify sources and return the decoded model that was verified, so a host does
+ *  not decode the same sources again. `model` is absent when decoding did not
+ *  complete (an interrupted, cancelled or failed verification). */
+export function verifySourcesWithModel(verifier: Verifier, input: SourceSet, options: VerifyOptions): Promise<VerifiedSources> {
+    const run = modelVerifiers.get(verifier);
+    if (!run)
+        throw new TypeError('Expected an instance created by createVerifier');
+    return run(input, options);
+}
+/** The full decode result, usable with the language package's patching functions. */
+export function verifiedModel(decoded: DecodeResult): VerifiedModel {
+    return Object.freeze({ ...decoded }) as unknown as VerifiedModel;
+}
 const sourceVerifiers = new WeakMap<Verifier, SourceSetVerifier>();
 /** verifySources for a caller that has already decoded the same sources.
  *  `decoded` is reused only when it is the unmodified result of a completed
@@ -881,7 +903,7 @@ export function createVerifier(runtimeOptions: RuntimeOptions): Verifier {
         }
         catch (error) { return freeze({ allowed: false, diagnostics: [...diagnostics, issue(error instanceof ComputationStopped ? 'DDN-' + error.outcome.toUpperCase() : 'DDN-TRANSITION-INPUT', error instanceof Error ? error.message : 'Invalid transition input')] }); }
     }
-    async function verifySourceSet(inputArgument: SourceSet, optionsArgument: VerifyOptions, supplied?: DecodeResult): Promise<VerificationReport> {
+    async function verifySourceSet(inputArgument: SourceSet, optionsArgument: VerifyOptions, supplied?: DecodeResult, sink?: { decoded?: DecodeResult }): Promise<VerificationReport> {
             const started = Date.now();
             let input: SourceSet = { entry: 'unavailable.ddn', files: [] };
             let options: VerifyOptions = { scope: { kind: 'workarea' }, level: 'decode', purpose: '' };
@@ -905,6 +927,7 @@ export function createVerifier(runtimeOptions: RuntimeOptions): Verifier {
                 await context.checkpoint(sourceUnits);
                 const decoded = decodedFrom(supplied, input) ? supplied! : decodeSources(input, task);
                 context.check();
+                if (sink) sink.decoded = decoded;
                 normalized = decoded.normalized as unknown as Json;
                 diagnostics = decoded.diagnostics;
                 coverage = decoded.coverage;
@@ -933,5 +956,10 @@ export function createVerifier(runtimeOptions: RuntimeOptions): Verifier {
     };
     decodedVerifiers.set(verifier, verify);
     sourceVerifiers.set(verifier, verifySourceSet);
+    registerModelVerifier(verifier, async (input, options) => {
+        const sink: { decoded?: DecodeResult } = {};
+        const report = await verifySourceSet(input, options, undefined, sink);
+        return Object.freeze({ report, ...(sink.decoded ? { model: verifiedModel(sink.decoded) } : {}) });
+    });
     return verifier;
 }
