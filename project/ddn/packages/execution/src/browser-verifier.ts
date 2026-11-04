@@ -1,5 +1,6 @@
 import type { ComputeRequest, ComputeResult, Json, ModelSnapshot, RuntimeOptions, SourceSet, TaskOptions, VerificationReport, Verifier, VerifyOptions } from '../../types/src/core.js';
-import { createVerifier, registerModelVerifier, verifiedModel, verifySourcesWithModel, type VerifiedSources } from '../../verifier/src/index.js';
+import { createVerifier, verifySourcesWithModel, type VerifiedSources } from '../../verifier/src/index.js';
+import { registerModelVerifier, verifiedModel } from '../../verifier/src/model-verifiers.js';
 import { createComputeExecutor, decodePayload, type DecodedPayload } from './compute.js';
 import { fingerprint, freeze, clone } from './index.js';
 import { normalizeLocation } from '../../model/src/index.js';

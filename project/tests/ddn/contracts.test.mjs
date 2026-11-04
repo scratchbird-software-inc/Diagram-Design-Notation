@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { syncContracts } from '../../ddn/tooling/sync-contracts.mjs';
+import { assertDeclared, declaredBrowserNames } from './contract-names.mjs';
 
 const repository = fileURLToPath(new URL('../../../', import.meta.url));
 const sourceDirectory = 'standard/utilities/contracts';
@@ -63,18 +64,23 @@ for (const config of ['tsconfig.json', 'tsconfig.headless.json']) {
 }
 
 test('every function the modular browser APIs export is declared in the browser contract', async () => {
-  const contract = readFileSync(path.join(repository, sourceDirectory, 'browser.d.ts'), 'utf8');
-  const declared = new Set([...contract.matchAll(/^export declare function (\w+)/gm)].map(match => match[1]));
-  for (const [, names] of contract.matchAll(/^export \{([^}]+)\} from '\.\/core\.js';/gm))
-    for (const name of names.split(',')) declared.add(name.trim());
-  // The viewer handle exposes the viewer's internal projection and DOM; it is not public API.
-  const internal = new Set(['getViewerHandle']);
+  const declared = declaredBrowserNames(readFileSync(path.join(repository, sourceDirectory, 'browser.d.ts'), 'utf8'));
   const build = process.env.DDN_BUILD_ROOT || path.join(repository, '.work/builds/ddn');
   for (const edition of ['viewer', 'verifier', 'designer']) {
     const api = await import(pathToFileURL(path.join(build, `ddn/packages/standalone/src/modular-${edition}-api.js`)));
-    for (const [name, value] of Object.entries(api)) {
-      assert.equal(typeof value, 'function', `${edition} ${name}`);
-      if (!internal.has(name)) assert.ok(declared.has(name), `modular ${edition} API exports undeclared ${name}`);
-    }
+    for (const [name, value] of Object.entries(api)) assertDeclared(declared, `modular ${edition} API`, name, value);
+  }
+});
+
+test('every name on the standalone pages\' DDN global is declared in the browser contract', () => {
+  const declared = declaredBrowserNames(readFileSync(path.join(repository, sourceDirectory, 'browser.d.ts'), 'utf8'));
+  const entries = ['viewer', 'designer', 'verifier'].flatMap(name => [`${name}-entry.ts`, `complete-${name}-entry.ts`]);
+  for (const entry of entries) {
+    const source = readFileSync(path.join(repository, 'project/ddn/packages/standalone/src', entry), 'utf8');
+    const object = source.match(/^export const api = \{([^}]*)\};/m);
+    assert.ok(object, `${entry} defines its DDN global`);
+    const names = object[1].split(',').map(name => name.trim()).filter(Boolean);
+    assert.ok(names.length > 0, entry);
+    for (const name of names) assert.ok(declared.functions.has(name), `${entry} DDN global exposes undeclared ${name}`);
   }
 });
