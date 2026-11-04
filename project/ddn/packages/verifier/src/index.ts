@@ -4,7 +4,7 @@ import { allNodes, decodeSources, decodedSourceSet, type DecodeResult } from '..
 import { fingerprint, createContext, ComputationStopped, clone, freeze, type AccountingContext } from '../../execution/src/index.js';
 import { normalizeLocation } from '../../model/src/index.js';
 import { bundleFiles, getProfile, indexRecords, enclosingDefinitions, nativeProfileDiagnostics, normalizedReference, resolveRecord as resolveUnindexedRecord, roleDescriptor, coreTypeDescriptor, coreDescriptor, safeLocation, type IndexedRecord } from '../../profiles/src/core.js';
-import { codex, getPath, isRecord, stableStringify, validateSchema } from '../../profiles/src/schema-core.js';
+import { codex, getPath, isRecord, stableStringify, stableStringifyLength, validateSchema } from '../../profiles/src/schema-core.js';
 import { resolveProperties } from '../../defaults/src/index.js';
 const levelOrder = ['decode', 'structural', 'semantic', 'review', 'publication'];
 type DecodedVerifier = (input: ModelSnapshot, options: VerifyOptions, diagnostics: readonly Diagnostic[]) => Promise<VerificationReport>;
@@ -369,7 +369,7 @@ export function createVerifier(runtimeOptions: RuntimeOptions): Verifier {
             const fileRows = bundleFiles(input.normalized);
             const records = indexRecords(input.normalized);
             const recordIndex = indexCapturedRecords(records);
-            context.accountMemory(stableStringify(input.normalized).length * 2);
+            context.accountMemory(stableStringifyLength(input.normalized) * 2);
             const schemaReferences: {
                 file: string;
                 path: string;
