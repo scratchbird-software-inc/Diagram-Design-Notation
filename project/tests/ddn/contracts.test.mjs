@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { syncContracts } from '../../ddn/tooling/sync-contracts.mjs';
 
 const repository = fileURLToPath(new URL('../../../', import.meta.url));
@@ -61,3 +61,20 @@ for (const config of ['tsconfig.json', 'tsconfig.headless.json']) {
     assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   });
 }
+
+test('every function the modular browser APIs export is declared in the browser contract', async () => {
+  const contract = readFileSync(path.join(repository, sourceDirectory, 'browser.d.ts'), 'utf8');
+  const declared = new Set([...contract.matchAll(/^export declare function (\w+)/gm)].map(match => match[1]));
+  for (const [, names] of contract.matchAll(/^export \{([^}]+)\} from '\.\/core\.js';/gm))
+    for (const name of names.split(',')) declared.add(name.trim());
+  // The viewer handle exposes the viewer's internal projection and DOM; it is not public API.
+  const internal = new Set(['getViewerHandle']);
+  const build = process.env.DDN_BUILD_ROOT || path.join(repository, '.work/builds/ddn');
+  for (const edition of ['viewer', 'verifier', 'designer']) {
+    const api = await import(pathToFileURL(path.join(build, `ddn/packages/standalone/src/modular-${edition}-api.js`)));
+    for (const [name, value] of Object.entries(api)) {
+      assert.equal(typeof value, 'function', `${edition} ${name}`);
+      if (!internal.has(name)) assert.ok(declared.has(name), `modular ${edition} API exports undeclared ${name}`);
+    }
+  }
+});

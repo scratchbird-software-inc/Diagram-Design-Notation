@@ -15,3 +15,4 @@ export const createDesigner = (viewer: Viewer, options: DesignerOptions) => {
     return createNativeDesigner(viewer, options);
 };
 export { createRuntime, createModularRuntimeOptions, createCommandService, createViewer, getViewerHandle, createVerifier };
+export { verifySourcesWithModel } from '../../verifier/src/index.js';
