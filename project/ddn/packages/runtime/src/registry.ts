@@ -11,9 +11,15 @@ export function registrations(registry: Registry): PackRegistrations {
 }
 export function createRegistry(versions: VersionSet, onChange: () => void = () => { }): Registry {
     const installed = new Map<string, Pack>();
+    // install() is the only change to the installed packs; until then the
+    // merged, deep-frozen registrations are reused instead of rebuilt and
+    // re-frozen on every lookup (a projection asks once per item).
+    let mergedCache: PackRegistrations | undefined;
     function merged(): PackRegistrations {
+        if (mergedCache)
+            return mergedCache;
         const packs = [...installed.values()];
-        return freeze({
+        return mergedCache = freeze({
             profiles: packs.flatMap(p => p.registrations.profiles ?? []),
             rules: packs.flatMap(p => p.registrations.rules ?? []),
             commands: packs.flatMap(p => p.registrations.commands ?? []),
@@ -63,6 +69,7 @@ export function createRegistry(versions: VersionSet, onChange: () => void = () =
                     ...(incoming.schemas ? { schemas: freeze(clone(incoming.schemas)) } : {}),
                 }) };
             installed.set(m.id, copy);
+            mergedCache = undefined;
             onChange();
         },
         describe() { return freeze([...installed.values()].map(p => p.manifest)); },
