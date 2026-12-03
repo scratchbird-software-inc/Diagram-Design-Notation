@@ -1,6 +1,6 @@
 # Complete DDN profile coverage
 
-The complete distribution contains all 151 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
+The complete distribution contains all 153 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
 
 Every row is exercised by maintained tests for new-dialect source decoding, structural and semantic verification, defaults and finite projection geometry; every row is also exercised in Chromium with real worker transport and offline SVG capture. A separate authoring test creates an empty draft, adds its first primary item, and checks undo/redo. Family-specific tests cover notation, transformations, calculations and invalid inputs beyond these per-profile smoke checks.
 
@@ -52,6 +52,8 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `uml.usecase@3` | graph | 3 | 4 | [Scope and exclusions](../../website/reference/profiles/uml-usecase-3.html) |
 | `chen.binary@2` | chen | 1 | 2 | [Scope and exclusions](../../website/reference/profiles/chen-binary-2.html) |
 | `chen.nary@3` | chen | 1 | 2 | [Scope and exclusions](../../website/reference/profiles/chen-nary-3.html) |
+| `chebotko.conceptual@1` | chen | 1 | 2 | [Scope and exclusions](../../website/reference/profiles/chebotko-conceptual-1.html) |
+| `chebotko.logical@1` | graph | 1 | 1 | [Scope and exclusions](../../website/reference/profiles/chebotko-logical-1.html) |
 | `flow.documented@2` | graph | 11 | 3 | [Scope and exclusions](../../website/reference/profiles/flow-documented-2.html) |
 | `chart.gauge@1` | chart | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/chart-gauge-1.html) |
 | `chart.candlestick@1` | chart | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/chart-candlestick-1.html) |
@@ -101,7 +103,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `pert.cpm@1` | graph | 1 | 1 | [Scope and exclusions](../../website/reference/profiles/pert-cpm-1.html) |
 | `fault.tree@1` | graph | 2 | 1 | [Scope and exclusions](../../website/reference/profiles/fault-tree-1.html) |
 | `event.tree@1` | graph | 2 | 1 | [Scope and exclusions](../../website/reference/profiles/event-tree-1.html) |
-| `network.basic@1` | graph | 3 | 1 | [Scope and exclusions](../../website/reference/profiles/network-basic-1.html) |
+| `network.basic@1` | graph | 3 | 2 | [Scope and exclusions](../../website/reference/profiles/network-basic-1.html) |
 | `network.rack@1` | graph | 4 | 1 | [Scope and exclusions](../../website/reference/profiles/network-rack-1.html) |
 | `wireframe.ui@1` | graph | 7 | 1 | [Scope and exclusions](../../website/reference/profiles/wireframe-ui-1.html) |
 | `family.tree@1` | graph | 2 | 2 | [Scope and exclusions](../../website/reference/profiles/family-tree-1.html) |
@@ -142,7 +144,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `dmn.drd@1` | graph | 5 | 3 | [Scope and exclusions](../../website/reference/profiles/dmn-drd-1.html) |
 | `soaml.services@1` | graph | 7 | 8 | [Scope and exclusions](../../website/reference/profiles/soaml-services-1.html) |
 | `uaf.strategic@1` | graph | 4 | 12 | [Scope and exclusions](../../website/reference/profiles/uaf-strategic-1.html) |
-| `uaf.operational@1` | graph | 4 | 12 | [Scope and exclusions](../../website/reference/profiles/uaf-operational-1.html) |
+| `uaf.operational@1` | graph | 4 | 13 | [Scope and exclusions](../../website/reference/profiles/uaf-operational-1.html) |
 | `uaf.services@1` | graph | 3 | 12 | [Scope and exclusions](../../website/reference/profiles/uaf-services-1.html) |
 | `uaf.systems@1` | graph | 3 | 12 | [Scope and exclusions](../../website/reference/profiles/uaf-systems-1.html) |
 | `uaf.personnel@1` | graph | 4 | 12 | [Scope and exclusions](../../website/reference/profiles/uaf-personnel-1.html) |

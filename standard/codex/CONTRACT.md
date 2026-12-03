@@ -19,7 +19,7 @@ The maps are exhaustive over the fixed inventory:
 - `core-contracts.json`: all 55 core types, typed payloads, completion constraints and property IDs.
 - `relation-contracts.json`: all 94 patterns, typed qualifiers and endpoint semantics.
 - `role-contracts.json`: all 375 retained element roles and 185 retained connector roles, exact metadata targets, payload bindings and registered rendering defaults.
-- `profile-contracts.json`: all 151 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts.
+- `profile-contracts.json`: all 153 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts.
 - `catalogue-contracts.json`: all 308 catalogue entries, their decisions, selected core types/relations, available profiles, view contracts, workarea routes and application modules. Empty catalogue overrides explicitly mean that the referenced complete defaults apply. They do not mean an omitted design decision or permission to use every role.
 - `view-workarea-application.json`: the 22 view contracts, method/workarea alternatives and open/closed application requirements inherited from that inventory.
 
