@@ -17,4 +17,4 @@ Pre-change input SHA-256:
 - `standard/codex/property-codex.json`: `b04c62e00d7e8e1af77aa63c175e6200db577fe43498c0f66933fa568be43638`
 - `standard/codex/ddn.schema.json`: `e7f7f724745ae86b3fc69d7350a5aecf07dc0539819be8083ab7e04c63050957`
 - `standard/codex/css-map.json`: `3efb37a4fa1975faf47e63d56cb6c89876ed98d8d1e40b73d85a72f73d46d50d`
-- `standard/surfaces/surface-schemas.json`: `70f75b0b125c2a3c62ea440ba2d30f232654e00208a5ac74edc5b7385e568ef5`
+- `standard/surfaces/surface-schemas.json` (a planning input that is not part of this repository): `70f75b0b125c2a3c62ea440ba2d30f232654e00208a5ac74edc5b7385e568ef5`

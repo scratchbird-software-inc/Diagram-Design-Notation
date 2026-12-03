@@ -14,4 +14,4 @@ GitHub Actions runs standalone checks before publishing Pages on main. A manuall
 
 For deeply nested checkout paths, set `DDN_TEMP_ROOT` to an owned short temporary directory before browser commands; Chromium has platform path-length limits for its temporary sockets. Other generated outputs remain under `.work`.
 
-Agents must use the dedicated work area identified in AGENTS.md and build in a disposable checkout. Keep generated logs, profiles, caches and temporary files out of maintained source.
+Agents follow [AGENTS.md](AGENTS.md): they keep working files in their own work area outside the repository and build in a disposable checkout. Keep generated logs, profiles, caches and temporary files out of maintained source.

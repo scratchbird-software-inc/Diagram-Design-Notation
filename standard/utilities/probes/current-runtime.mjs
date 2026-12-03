@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import path from 'node:path';
-const repo='docs/Weaver-Specifications/reference/upstream/ddn';
+// Historical probe of the retired 0.x distributable. Pass the path of a checkout that contains
+// notation/dist/ddn.global.js as the first argument; no such checkout is part of this repository.
+const repo=process.argv[2];
+if(!repo)throw Error('Usage: node current-runtime.mjs <path to a retired 0.x DDN checkout>');
 const out=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../evidence/current-runtime.json');
 const DDN=(await import(pathToFileURL(repo+'/notation/dist/ddn.global.js'))).default;
 function source(n){
