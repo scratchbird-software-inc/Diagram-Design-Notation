@@ -210,53 +210,137 @@ template with: template_record
 endpoint with: endpoint
 ELEMENT ROLES
 Use only roles allowed by the selected profile. Each line: roles = core type; content type; metadata type; properties type. Common element properties also apply. Core/role payloads never acquire invented semantic defaults. Optional metadata remains optional; supplied data must satisfy profile rules. Review adds core content completeness and profile rules, not a requirement to fill every metadata field.
-object,entity,term,aggregate,context,identity,synonym,graph_node,cube,semantic_model,data_product,cls,extension,uml.class,uml.interface,uml.enumeration,uml.metaclass,uml.stereotype,uml.usecase,req.implementation,chen.entity,flow.objectnode,sysml.block,sysml.valuetype,sysml.interfaceblock,dmn.knowledgesource,uaf.capability,uaf.dictionaryentry,orm.entitytype,orm.valuetype = EL07;content_EL07;meta_api;props_api
-rel,graph_edge,chen.association,family.union,orm.facttype = EL55;content_EL55;meta_api;props_api
+object = EL07;content_EL07;meta_object;props_api
+entity,term,aggregate,context,identity,synonym,graph_node,cube,semantic_model,data_product,cls,extension = EL07;content_EL07;meta_api;props_api
+rel,graph_edge = EL55;content_EL55;meta_api;props_api
 domain = EL08;content_EL08;meta_api;props_domain
-enumeration,unit,sql_domain,sql_type,record,document,array,map,set,variant,sysml.flowspec = EL09;content_EL09;meta_api;props_api
-rule,constraint,pol,partition_rule,retention,dct,gpo,qlr,slo,dcl,rule.row,cmmn.sentry,sysml.constraint,tree.gate,uaf.servicepolicy,uaf.securitycontrol,uaf.standard,uaf.standardcollection,uaf.protocol = EL21;content_EL21;meta_api;props_api
+enumeration,unit,sql_domain,sql_type,record,document,array,map,set,variant = EL09;content_EL09;meta_api;props_api
+rule,constraint,pol,partition_rule,retention,dct,gpo,qlr,slo,dcl = EL21;content_EL21;meta_api;props_api
 binding,placement,colocation = EL50;content_EL50;meta_api;props_api
-table,view,materialized_view,foreign_table,dataset,collection,graph,key_value,wide_column,time_series,file_set,search_index,vector,blob,tensor,rdf,feature,partition,shard,cache,log,archive,history,dfd.store,flow.storage,c4.store,flow.dataobject,flow.datainput,flow.dataoutput,flow.datastore,cmmn.casefile = EL12;content_EL12;meta_api;props_api
-function,procedure,trigger,opr,qry,activity,pipeline,job,query_operation,write_operation,test,manual_activity,gateway,recovery,flow.process,flow.decision,flow.io,flow.subprocess,dfd.process,req.test,analysis.task,flow.forkjoin,flow.merge,flow.sendsignal,flow.acceptsignal,epk.function,epk.connector,flow.gateway,flow.choreotask,flow.conversation,flow.subconversation,flow.callconversation,cmmn.stage,cmmn.caseplan,cmmn.task,cmmn.humantask,cmmn.processtask,cmmn.decisiontask,archi.business_process,sysml.testcase,dmn.decision,dmn.bkm,dmn.decisionservice,uaf.opactivity,uaf.servicefunction,uaf.systemfunction,uaf.resourcefunction,uaf.project,uaf.workpackage,flow.manualinput,flow.manualop,flow.preparation,flow.display,flow.delay,flow.loopstart,flow.loopend,flow.isomerge,flow.isoextract,flow.collate,flow.sort,flow.parallelmode,epk.processlink,msc.hmscref,idef0.activity,petri.transition,vsm.process,vsm.control,vsm.kaizen,sdl.input,sdl.output,sdl.task,sdl.save,sdl.create,sdl.procedure,sdl.set,sdl.reset,fbd.block,ladder.contact,ladder.coil,ladder.label,ladder.jump,ladder.return = EL17;content_EL17;meta_api;props_api
-sequence,index,ext,pub,sub,api,endpoint,topic,queue,consumer_group,subscription,schema_registry,connector,webhook,federation,application,cloud,cloud_account,region,zone,site,network,cluster,service,host,container,volume,device,environment,security_zone,replica,replica_set,router,backup,uml.package,uml.component,uml.node,uml.device,uml.executionenv,uml.artifact,uml.collaboration,uml.subject,c4.system,c4.container,c4.queue,c4.component,archi.business_service,archi.business_interface,archi.application_component,archi.application_service,archi.technology_node,archi.technology_service,network.bus,network.switch,network.server,network.rack,ui.label,ui.input,ui.button,ui.image,ui.checkbox,ui.list,soaml.participant,soaml.agent,soaml.serviceinterface,soaml.servicecontract,soaml.capability,uaf.opperformer,uaf.opnode,uaf.servicespec,uaf.system,uaf.implementer,uaf.resourceperformer,uaf.resource,uaf.technology,uaf.securityelement,uaf.asset,uaf.actualresource,uaf.archdesc,uaf.viewpoint,uaf.modelref,vsm.customer,vsm.inventory,vsm.supermarket,sdl.block,sdl.agent,fbd.variable,ui.grid,ui.dropdown,ui.radio,ui.tabs,ui.region = EL16;content_EL16;meta_api;props_api
+table,view,materialized_view,foreign_table,dataset,collection,graph,key_value,wide_column,time_series,file_set,search_index,vector,blob,tensor,rdf,feature,partition,shard,cache,log,archive,history = EL12;content_EL12;meta_api;props_api
+function,procedure,trigger,opr,qry,activity,pipeline,job,query_operation,write_operation,test,manual_activity,gateway,recovery = EL17;content_EL17;meta_api;props_api
+sequence,index,ext,pub,sub,api,endpoint,topic,queue,consumer_group,subscription,schema_registry,connector,webhook,federation,application,cloud,cloud_account,region,zone,site,network,cluster,service,host,container,volume,device,environment,security_zone,replica,replica_set,backup = EL16;content_EL16;meta_api;props_api
 pkg,bucket,catalog,database,schema,keyspace,namespace,workspace,folder,registry = EL54;content_EL54;meta_api;props_api
 field = EL10;content_EL10;meta_field;props_field
 file,model_artifact = EL32;asset_record;meta_api;props_api
-manifest,report,flow.document = EL31;content_EL31;meta_api;props_api
+manifest,report = EL31;content_EL31;meta_api;props_api
 fact,dimension,bridge = EL07;content_EL07;meta_fact;props_api
 metric = EL24;content_EL24;meta_api;props_api
 dashboard,saved_view = EL02;content_EL02;meta_api;props_api
 export = EL42;content_EL42;meta_api;props_api
-message,command,soaml.message,uaf.opexchange,epk.infoobject,sdl.signal,sdl.signalset = EL18;content_EL18;meta_api;props_api
+message,command = EL18;content_EL18;meta_api;props_api
 run = EL36;content_EL36;meta_api;props_api
 schedule,timeline,window = EL51;content_EL51;meta_api;props_api
-checkpoint,fixture,dmn.inputdata,flow.card = EL13;content_EL13;meta_api;props_api
+checkpoint,fixture = EL13;content_EL13;meta_api;props_api
+router = EL16;content_EL16;meta_router;props_api
 snapshot = EL45;content_EL45;meta_api;props_api
-organization,team,dfd.external,uml.actor,c4.person,archi.business_actor,family.person,uaf.person,uaf.organization,uaf.actualorganization,uaf.actualperson,epk.orgunit,vsm.operator = EL14;content_EL14;meta_api;props_api
-role,analysis.role,archi.business_role,uaf.post,uaf.responsibility,epk.role = EL15;content_EL15;meta_api;props_api
+organization,team = EL14;content_EL14;meta_api;props_api
+role = EL15;content_EL15;meta_api;props_api
 entl = EL52;content_EL52;meta_api;props_api
 prv = EL29;content_EL29;meta_api;props_api
-note,note.sticky,flow.annotation = EL30;content_EL30;meta_api;props_api
+note,note.sticky = EL30;content_EL30;meta_api;props_api
 sample = EL13;content_EL13;meta_api;props_sample
 decision = EL27;content_EL27;meta_api;props_api
-issue,quality.effect,quality.cause,uaf.threat = EL26;content_EL26;meta_issue;props_issue
+issue = EL26;content_EL26;meta_api;props_issue
 observation = EL25;content_EL25;meta_api;props_api
 change = EL44;content_EL44;meta_api;props_api
-flow.start,flow.end,flow.timeevent,flow.flowfinal,epk.event,flow.intermediate,cmmn.milestone,cmmn.timerevent,cmmn.userevent,tree.event,soaml.milestone,uaf.projectmilestone,sdl.timer = EL19;content_EL19;meta_api;props_api
-req.requirement = EL22;content_EL22;meta_api;props_api
-chen.attribute = EL10;content_EL10;meta_chen.attribute;props_chen.attribute
-quality.category = EL06;content_EL06;meta_api;props_api
-state.initial,state.state,state.final,state.history_shallow,state.history_deep,state.junction,state.choice,state.entrypoint,state.exitpoint,state.forkjoin,state.terminate,petri.place = EL20;content_EL20;meta_api;props_api
-flow.connector = EL11;content_EL11;meta_flow.connector;props_flow.offpage
+flow.start,flow.end,flow.timeevent,flow.flowfinal,flow.intermediate = EL19;content_EL19;meta_flow.io;props_api
+flow.process,flow.decision,flow.io,flow.subprocess,flow.forkjoin,flow.merge,flow.sendsignal,flow.acceptsignal,flow.gateway,flow.choreotask,flow.conversation,flow.subconversation,flow.callconversation,flow.manualinput,flow.manualop,flow.preparation,flow.display,flow.delay,flow.loopstart,flow.loopend,flow.isomerge,flow.isoextract,flow.collate,flow.sort,flow.parallelmode = EL17;content_EL17;meta_flow.io;props_api
+flow.document = EL31;content_EL31;meta_flow.io;props_api
+dfd.process,archi.business_process = EL17;content_EL17;meta_dfd.store;props_api
+dfd.store = EL12;content_EL12;meta_dfd.store;props_api
+dfd.external,archi.business_actor = EL14;content_EL14;meta_dfd.store;props_api
+uml.class,uml.interface,uml.enumeration = EL07;content_EL07;meta_uml.class;props_api
+uml.package = EL16;content_EL16;meta_uml.class;props_api
+uml.component = EL16;content_EL16;meta_uml.component;props_api
+uml.node,uml.device,uml.executionenv,uml.artifact = EL16;content_EL16;meta_uml.node;props_api
+uml.collaboration = EL16;content_EL16;meta_uml.metaclass;props_api
+uml.metaclass,uml.stereotype = EL07;content_EL07;meta_uml.metaclass;props_api
+uml.actor = EL14;content_EL14;meta_uml.actor;props_api
+uml.usecase = EL07;content_EL07;meta_uml.subject;props_api
+req.requirement = EL22;content_EL22;meta_req.test;props_api
+req.test = EL17;content_EL17;meta_req.test;props_api
+req.implementation = EL07;content_EL07;meta_req.implementation;props_api
+analysis.role,archi.business_role = EL15;content_EL15;meta_dfd.store;props_api
+analysis.task = EL17;content_EL17;meta_analysis.task;props_api
+chen.entity = EL07;content_EL07;meta_dfd.store;props_api
+chen.attribute = EL10;content_EL10;endpoint;props_chen.attribute
+chen.association = EL55;content_EL55;meta_dfd.store;props_api
+quality.effect,quality.cause = EL26;content_EL26;meta_dfd.store;props_issue
+quality.category = EL06;content_EL06;meta_dfd.store;props_api
+state.initial,state.state,state.final,state.junction,state.choice = EL20;content_EL20;meta_sdl.set;props_api
+state.history_shallow,state.history_deep,state.entrypoint,state.exitpoint,state.forkjoin,state.terminate = EL20;content_EL20;meta_state.forkjoin;props_api
+rule.row = EL21;content_EL21;meta_rule.row;props_api
+uml.subject = EL16;content_EL16;meta_uml.subject;props_api
+flow.connector = EL11;content_EL11;metadata_kind_flow.connector;props_flow.offpage
 flow.offpage = EL11;content_EL11;meta_flow.offpage;props_flow.offpage
-flow.group,ui.frame = EL04;content_EL04;meta_api;props_api
-uaf.enterprisegoal,uaf.enterprisevision,uaf.strategicphase = EL23;content_EL23;meta_api;props_api
+flow.annotation = EL30;content_EL30;meta_flow.io;props_api
+flow.storage,flow.dataobject,flow.datainput,flow.dataoutput,flow.datastore = EL12;content_EL12;meta_flow.io;props_api
+flow.objectnode = EL07;content_EL07;meta_flow.io;props_api
+c4.person = EL14;content_EL14;meta_c4.person;props_api
+c4.system,c4.queue,c4.component = EL16;content_EL16;meta_c4.queue;props_api
+c4.container = EL16;content_EL16;meta_c4.person;props_api
+c4.store = EL12;content_EL12;meta_c4.queue;props_api
+epk.event = EL19;content_EL19;meta_epk.role;props_api
+epk.function,epk.connector,epk.processlink = EL17;content_EL17;meta_epk.role;props_api
+flow.group = EL04;content_EL04;meta_flow.io;props_api
+cmmn.stage,cmmn.caseplan,cmmn.task,cmmn.humantask,cmmn.processtask,cmmn.decisiontask = EL17;content_EL17;meta_cmmn.task;props_api
+cmmn.milestone,cmmn.timerevent,cmmn.userevent = EL19;content_EL19;meta_cmmn.task;props_api
+cmmn.sentry = EL21;content_EL21;meta_cmmn.task;props_api
+cmmn.casefile = EL12;content_EL12;meta_cmmn.task;props_api
+sysml.block,sysml.valuetype,sysml.interfaceblock = EL07;content_EL07;meta_sysml.block;props_api
+sysml.constraint = EL21;content_EL21;meta_sysml.block;props_api
+archi.business_service,archi.business_interface,archi.application_component,archi.application_service,archi.technology_node,archi.technology_service = EL16;content_EL16;meta_dfd.store;props_api
+tree.gate = EL21;content_EL21;meta_tree.gate;props_api
+tree.event = EL19;content_EL19;meta_tree.gate;props_api
+network.bus,network.switch,network.server,network.rack = EL16;content_EL16;meta_network.bus;props_api
+ui.frame = EL04;content_EL04;meta_ui.grid;props_api
+ui.label,ui.input,ui.button,ui.image,ui.checkbox,ui.list,ui.grid,ui.dropdown,ui.radio,ui.tabs,ui.region = EL16;content_EL16;meta_ui.grid;props_api
+family.person = EL14;content_EL14;meta_family.union;props_api
+family.union = EL55;content_EL55;meta_family.union;props_api
+sysml.testcase = EL17;content_EL17;meta_sysml.block;props_api
+sysml.flowspec = EL09;content_EL09;meta_sysml.block;props_api
+dmn.decision,dmn.bkm,dmn.decisionservice = EL17;content_EL17;meta_dmn.bkm;props_api
+dmn.inputdata = EL13;content_EL13;meta_dmn.bkm;props_api
+dmn.knowledgesource = EL07;content_EL07;meta_dmn.bkm;props_api
+soaml.participant,soaml.agent,soaml.serviceinterface,soaml.servicecontract,soaml.capability = EL16;content_EL16;meta_soaml.agent;props_api
+soaml.message = EL18;content_EL18;meta_soaml.agent;props_api
+soaml.milestone = EL19;content_EL19;meta_soaml.agent;props_api
+uaf.capability,uaf.dictionaryentry = EL07;content_EL07;meta_uaf.post;props_api
+uaf.enterprisegoal,uaf.enterprisevision,uaf.strategicphase = EL23;content_EL23;meta_uaf.post;props_api
+uaf.opperformer,uaf.opnode,uaf.servicespec,uaf.system,uaf.implementer,uaf.resourceperformer,uaf.resource,uaf.technology,uaf.securityelement,uaf.asset,uaf.actualresource,uaf.archdesc,uaf.viewpoint,uaf.modelref = EL16;content_EL16;meta_uaf.post;props_api
+uaf.opactivity,uaf.servicefunction,uaf.systemfunction,uaf.resourcefunction,uaf.project,uaf.workpackage = EL17;content_EL17;meta_uaf.post;props_api
+uaf.opexchange = EL18;content_EL18;meta_uaf.post;props_api
+uaf.servicepolicy,uaf.securitycontrol,uaf.standard,uaf.standardcollection,uaf.protocol = EL21;content_EL21;meta_uaf.post;props_api
+uaf.person,uaf.organization,uaf.actualorganization,uaf.actualperson = EL14;content_EL14;meta_uaf.post;props_api
+uaf.post,uaf.responsibility = EL15;content_EL15;meta_uaf.post;props_api
+uaf.threat = EL26;content_EL26;meta_uaf.post;props_issue
+uaf.projectmilestone = EL19;content_EL19;meta_uaf.post;props_api
+flow.card = EL13;content_EL13;meta_flow.io;props_api
+epk.orgunit = EL14;content_EL14;meta_epk.role;props_api
+epk.role = EL15;content_EL15;meta_epk.role;props_api
+epk.infoobject = EL18;content_EL18;meta_epk.role;props_api
+msc.hmscref = EL17;content_EL17;meta_msc.hmscref;props_api
+idef0.activity = EL17;content_EL17;meta_idef0.activity;props_api
+petri.place = EL20;content_EL20;meta_petri.place;props_api
+petri.transition = EL17;content_EL17;meta_petri.place;props_api
+orm.entitytype,orm.valuetype = EL07;content_EL07;meta_orm.facttype;props_api
+orm.facttype = EL55;content_EL55;meta_orm.facttype;props_api
+vsm.process,vsm.control,vsm.kaizen = EL17;content_EL17;meta_vsm.kaizen;props_api
+vsm.customer,vsm.inventory,vsm.supermarket = EL16;content_EL16;meta_vsm.kaizen;props_api
+vsm.operator = EL14;content_EL14;meta_vsm.kaizen;props_api
+sdl.block,sdl.agent = EL16;content_EL16;meta_sdl.agent;props_api
+sdl.signal,sdl.signalset = EL18;content_EL18;meta_sdl.agent;props_api
+sdl.input,sdl.output,sdl.task,sdl.save,sdl.create,sdl.procedure,sdl.set,sdl.reset = EL17;content_EL17;meta_sdl.set;props_api
+sdl.timer = EL19;content_EL19;meta_sdl.set;props_api
+fbd.block,ladder.contact,ladder.coil,ladder.label,ladder.jump,ladder.return = EL17;content_EL17;meta_fbd.block;props_api
+fbd.variable = EL16;content_EL16;meta_fbd.block;props_api
 ROLE LABELS
 object=Unspecified object; entity=Business entity / concept; rel=Relationship concept; domain=Semantic domain; term=Glossary term; enumeration=Enumeration / code set; rule=Business rule; unit=Unit / quantity definition; aggregate=Aggregate definition; context=Bounded context; binding=Representation binding; identity=Business identity definition; table=Table; view=View; materialized_view=Materialized view; foreign_table=Foreign / external table; function=Function; procedure=Procedure; trigger=Trigger; sequence=Sequence / identity generator; sql_domain=SQL domain; sql_type=SQL user-defined type; constraint=Constraint; index=Index; synonym=Synonym / database alias; opr=Operator; pkg=Package / module; ext=Database extension; qry=Query definition; pol=Database policy object; pub=Replication publication; sub=Replication subscription; dataset=Logical dataset; record=Record / payload shape; field=Field / attribute / property; collection=Document collection; document=Embedded document / object; array=Array / ordered collection; map=Map / dictionary; set=Set / unordered collection; variant=Union / structural variant; graph=Property graph / graph dataset; graph_node=Graph node type; graph_edge=Graph edge type; key_value=Key-value collection; wide_column=Wide-column family; time_series=Time-series dataset; file=File / file object; file_set=File set / table-format dataset; bucket=Object-storage bucket; manifest=Manifest / data-file metadata; search_index=Search index / collection; vector=Vector collection / index; blob=Blob / binary asset; tensor=Tensor / multidimensional array; rdf=RDF dataset / named graph; fact=Fact representation; dimension=Dimension representation; bridge=Bridge representation; cube=Cube / analytic model; semantic_model=Semantic model; metric=Metric definition; report=Report; dashboard=Dashboard; data_product=Data product; feature=Feature definition / feature view; model_artifact=Model artifact; export=Extract / export definition; api=Data API / interface; endpoint=Endpoint / port definition; topic=Topic / retained event channel; queue=Queue; message=Message / event schema; command=Command schema; consumer_group=Consumer group; subscription=Subscription; schema_registry=Schema registry; connector=Connector definition; webhook=Webhook definition; federation=Federation / query interface; activity=Activity / transformation; pipeline=Pipeline / workflow; job=Job definition; run=Run / execution instance; schedule=Schedule / timer; application=Application / data service; query_operation=Query / read operation; write_operation=Write / mutation operation; checkpoint=Checkpoint / progress marker; test=Validation / test execution; manual_activity=Manual data-handling activity; gateway=Decision / routing activity; catalog=Catalog / metastore; database=Database; schema=SQL schema; keyspace=Keyspace; namespace=Generic namespace; workspace=Project / workspace; folder=Folder / prefix; registry=Metadata registry; cloud=Cloud provider / cloud scope; cloud_account=Cloud account / subscription; region=Region / geography; zone=Availability / fault zone; site=Local site / data centre; network=Network / connectivity zone; cluster=Cluster; service=Database / storage service instance; host=Host / machine / VM; container=Container / process instance; volume=Volume / tablespace / filegroup; device=Edge device / sensor; environment=Environment; security_zone=Security / trust zone; partition_rule=Partitioning rule; partition=Logical partition; shard=Shard; placement=Placement binding; replica=Replica / deployed copy; replica_set=Replica set / replication group; colocation=Co-location group; cache=Cache representation; log=Durable log / journal; router=Router / placement directory; snapshot=Data snapshot; backup=Backup artifact; archive=Archive dataset; timeline=Timeline / version branch; recovery=Recovery plan / recovery point; window=Time window / watermark definition; history=History representation; retention=Retention / expiry definition; organization=Organization / party; team=Team / owner group; role=Role / principal; dct=Data contract; gpo=Governance policy; qlr=Quality assertion; slo=Service-level objective / agreement; entl=Entitlement / grant; cls=Classification definition; prv=Provenance record; dcl=Deletion / legal-hold instruction; note=Note / explanation; sample=Sample-data grid; fixture=Test fixture / expected output; decision=Decision record; issue=Open question / issue; observation=Observation / evidence; change=Change / migration proposal; saved_view=Diagram / saved view; extension=Extension / unknown-kind fallback; flow.end=End; flow.io=Input / output; uml.node=Node; req.test=Verification case; analysis.role=Responsible role; analysis.task=Activity / task; rule.row=Decision rule; cmmn.task=Task; tree.gate=Logic gate; network.bus=Network bus; network.rack=Equipment rack; ui.list=Wireframe list; dmn.bkm=Business knowledge model; uaf.post=Post; flow.card=Card; flow.sort=Sort; epk.role=Role; sdl.task=Task; sdl.save=Save; sdl.set=Timer set; ladder.coil=Coil; ladder.jump=Jump; ui.grid=Wireframe grid; ui.tabs=Wireframe tabs
 RELATION ROLES
 Each line: exact role = meaning; permitted source>target role selectors; self/member 1=yes 0=no; qualifier, metadata and properties types. * permits any role in that profile; prefix.* matches that role namespace. S labels expand in ENDPOINT SETS. Endpoints must also satisfy the profile rules. Use "as ROLE"; these names are not commands.
-assoc = Concept or structure to related concept or structure; no enforcement implied. *>*;self=1;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
-ref = Referencing structure or field to referenced structure or field. S1>S1;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+assoc = Concept or structure to related concept or structure; no enforcement implied. *>*;self=1;member=1;qualifiers_RL17;relmeta_assoc;relprops_ack
+ref = Referencing structure or field to referenced structure or field. S1>S1;self=1;member=1;qualifiers_RL03;relmeta_ref;relprops_ack
 emb = Container to embedded structure; diamond sits at the containing end. S1>S1;self=1;member=1;qualifiers_RL15;relmeta_ack;relprops_ack
 mem = Collection or group to explicit member; not generic physical containment. *>*;self=1;member=1;qualifiers_RL02;relmeta_ack;relprops_ack
 subtype = Specific type to general type; hollow triangle is at the general end. S1>S1;self=1;member=1;qualifiers_RL13;relmeta_ack;relprops_ack
@@ -346,64 +430,64 @@ issue = Issue to affected element or unresolved property. *>*;self=1;member=1;qu
 test = Fixture or assertion to the behaviour under test. *>*;self=1;member=1;qualifiers_RL40;relmeta_ack;relprops_ack
 appear = View occurrence to model identity; no second physical object is created. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
 reports_to = Manager/lead to direct report in an organisational tree; direction is parent to child (like emb), so tree roots are nodes with no incoming reports_to edge. S21>S21;self=0;member=0;qualifiers_RL01;relmeta_ack;relprops_ack
-flow.next = Source event, activity or condition to activated activity. S22>S22;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+flow.next = Source event, activity or condition to activated activity. S22>S22;self=0;member=0;qualifiers_RL25;relmeta_flow.next;relprops_ack
 dfd.data = Source to destination; any transport is specified separately. dfd.external,dfd.process,dfd.store>dfd.external,dfd.process,dfd.store;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-uml.association = Concept or structure to related concept or structure; no enforcement implied. uml.class,uml.enumeration,uml.interface>uml.class,uml.enumeration,uml.interface;self=1;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
-uml.generalization = Concept or structure to related concept or structure; no enforcement implied. S23>S23;self=0;member=0;qualifiers_RL13;relmeta_ack;relprops_ack
-uml.realization = Dependent definition to the definition it requires. S24>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
-uml.provided = Concept or structure to related concept or structure; no enforcement implied. S25>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL84;relmeta_ack;relprops_ack
-uml.required = Concept or structure to related concept or structure; no enforcement implied. S25>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
-uml.deploy = Dependent definition to the definition it requires. S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;relmeta_ack;relprops_ack
-uml.manifest = Dependent definition to the definition it requires. uml.artifact>uml.artifact,uml.component;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
-uml.commpath = Concept or structure to related concept or structure; no enforcement implied. uml.device,uml.executionenv,uml.node>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL34;relmeta_ack;relprops_ack
-uml.assembly = Concept or structure to related concept or structure; no enforcement implied. S27>S27;self=0;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
-uml.delegation = Dependent definition to the definition it requires. S27>S27;self=1;member=1;qualifiers_RL19;relmeta_ack;relprops_ack
-uml.connector = Concept or structure to related concept or structure; no enforcement implied. S28>S28;self=0;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
-uml.link = Concept or structure to related concept or structure; no enforcement implied. S29>S29;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
-uml.import = Dependent definition to the definition it requires. uml.package>S30;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-uml.access = Dependent definition to the definition it requires. uml.package>S30;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-uml.merge = Dependent definition to the definition it requires. uml.package>uml.package;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
+uml.association = Concept or structure to related concept or structure; no enforcement implied. uml.class,uml.enumeration,uml.interface>uml.class,uml.enumeration,uml.interface;self=1;member=0;qualifiers_RL17;relmeta_uml.merge;relprops_ack
+uml.generalization = Concept or structure to related concept or structure; no enforcement implied. S23>S23;self=0;member=0;qualifiers_RL13;relmeta_uml.generalization;relprops_ack
+uml.realization = Dependent definition to the definition it requires. S24>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL14;relmeta_uml.provided;relprops_ack
+uml.provided = Concept or structure to related concept or structure; no enforcement implied. S25>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL84;relmeta_uml.provided;relprops_ack
+uml.required = Concept or structure to related concept or structure; no enforcement implied. S25>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL23;relmeta_uml.provided;relprops_ack
+uml.deploy = Dependent definition to the definition it requires. S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;relmeta_uml.link;relprops_ack
+uml.manifest = Dependent definition to the definition it requires. uml.artifact>uml.artifact,uml.component;self=0;member=0;qualifiers_RL14;relmeta_uml.link;relprops_ack
+uml.commpath = Concept or structure to related concept or structure; no enforcement implied. uml.device,uml.executionenv,uml.node>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL34;relmeta_uml.link;relprops_ack
+uml.assembly = Concept or structure to related concept or structure; no enforcement implied. S27>S27;self=0;member=1;qualifiers_RL34;relmeta_uml.assembly;relprops_ack
+uml.delegation = Dependent definition to the definition it requires. S27>S27;self=1;member=1;qualifiers_RL19;relmeta_uml.assembly;relprops_ack
+uml.connector = Concept or structure to related concept or structure; no enforcement implied. S28>S28;self=0;member=1;qualifiers_RL34;relmeta_uml.assembly;relprops_ack
+uml.link = Concept or structure to related concept or structure; no enforcement implied. S29>S29;self=0;member=0;qualifiers_RL17;relmeta_uml.link;relprops_ack
+uml.import = Dependent definition to the definition it requires. uml.package>S30;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
+uml.access = Dependent definition to the definition it requires. uml.package>S30;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
+uml.merge = Dependent definition to the definition it requires. uml.package>uml.package;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
 uml.extension = Concept or structure to related concept or structure; no enforcement implied. uml.stereotype>uml.metaclass;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
 uml.application = Dependent definition to the definition it requires. uml.package>uml.package;self=0;member=0;qualifiers_RL78;relmeta_ack;relprops_ack
-uml.dependency = Dependent definition to the definition it requires. S31>S31;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
-uml.uses = Concept or structure to related concept or structure; no enforcement implied. uml.actor>uml.usecase;self=0;member=0;qualifiers_RL61;relmeta_ack;relprops_ack
-uml.include = Dependent definition to the definition it requires. uml.usecase>uml.usecase;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-uml.extend = Dependent definition to the definition it requires. uml.usecase>uml.usecase;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-req.satisfies = Dependent definition to the definition it requires. req.implementation>req.requirement;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
-req.verifies = Dependent definition to the definition it requires. req.test>req.requirement;self=0;member=0;qualifiers_RL40;relmeta_ack;relprops_ack
-req.derives = Dependent definition to the definition it requires. req.requirement>req.requirement;self=0;member=0;qualifiers_RL30;relmeta_ack;relprops_ack
+uml.dependency = Dependent definition to the definition it requires. S31>S31;self=0;member=0;qualifiers_RL23;relmeta_uml.provided;relprops_ack
+uml.uses = Concept or structure to related concept or structure; no enforcement implied. uml.actor>uml.usecase;self=0;member=0;qualifiers_RL61;relmeta_uml.uses;relprops_ack
+uml.include = Dependent definition to the definition it requires. uml.usecase>uml.usecase;self=0;member=0;qualifiers_RL03;relmeta_uml.uses;relprops_ack
+uml.extend = Dependent definition to the definition it requires. uml.usecase>uml.usecase;self=0;member=0;qualifiers_RL03;relmeta_uml.uses;relprops_ack
+req.satisfies = Dependent definition to the definition it requires. req.implementation>req.requirement;self=0;member=0;qualifiers_RL14;relmeta_req.derives;relprops_ack
+req.verifies = Dependent definition to the definition it requires. req.test>req.requirement;self=0;member=0;qualifiers_RL40;relmeta_req.derives;relprops_ack
+req.derives = Dependent definition to the definition it requires. req.requirement>req.requirement;self=0;member=0;qualifiers_RL30;relmeta_req.derives;relprops_ack
 analysis.assignment = Concept or structure to related concept or structure; no enforcement implied. S32>analysis.role,team;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
 analysis.access = Concept or structure to related concept or structure; no enforcement implied. S33>entity,record,table;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
 analysis.precedes = Source event, activity or condition to activated activity. S34>S34;self=0;member=0;qualifiers_RL24;relmeta_ack;relprops_ack
 cmmn.dependency = Dependent definition to the definition it requires. S35>S35;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
 cmmn.sentryref = Source event, activity or condition to activated activity. cmmn.casefile,cmmn.timerevent,cmmn.userevent>cmmn.sentry;self=0;member=0;qualifiers_RL36;relmeta_ack;relprops_ack
 quality.cause = Concept or structure to related concept or structure; no enforcement implied. quality.category,quality.cause>quality.category,quality.cause,quality.effect;self=0;member=0;qualifiers_RL48;relmeta_ack;relprops_ack
-state.transition = Source event, activity or condition to activated activity. S36>S37;self=1;member=0;qualifiers_RL35;relmeta_ack;relprops_ack
-flow.annotation = Note to the element it explains. flow.annotation>S38;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-flow.continues = Source event, activity or condition to activated activity. S39>S39;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
+state.transition = Source event, activity or condition to activated activity. S36>S37;self=1;member=0;qualifiers_RL35;relmeta_state.transition;relprops_ack
+flow.annotation = Note to the element it explains. flow.annotation>S38;self=0;member=0;qualifiers_RL03;relmeta_flow.next;relprops_ack
+flow.continues = Source event, activity or condition to activated activity. S39>S39;self=0;member=0;qualifiers_RL03;relmeta_flow.next;relprops_ack
 c4.rel = Dependent definition to the definition it requires. S40>S40;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
 analysis.decomposes = Concept or structure to related concept or structure; no enforcement implied. analysis.task>analysis.task;self=0;member=0;qualifiers_RL94;relmeta_ack;relprops_ack
 epk.next = Source event, activity or condition to activated activity. S41>S41;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-uml.message = Source event, activity or condition to activated activity. S42>S42;self=1;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-uml.flow = Source event, activity or condition to activated activity. S43>S43;self=0;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+uml.message = Source event, activity or condition to activated activity. S42>S42;self=1;member=0;qualifiers_RL25;relmeta_uml.message;relprops_ack
+uml.flow = Source event, activity or condition to activated activity. S43>S43;self=0;member=1;qualifiers_RL25;relmeta_uml.flow;relprops_ack
 bpmn.messageflow = Source event, activity or condition to activated activity. S44>S44;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
 bpmn.association = Dependent definition to the definition it requires. S45>S45;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
 bpmn.conversationlink = Concept or structure to related concept or structure; no enforcement implied. flow.process,flow.subprocess,uml.actor>flow.callconversation,flow.conversation,flow.subconversation;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-sysml.flow = Source to destination; any transport is specified separately. *>*;self=0;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+sysml.flow = Source to destination; any transport is specified separately. *>*;self=0;member=1;qualifiers_RL25;relmeta_sysml.copy;relprops_ack
 archi.rel = Concept or structure to related concept or structure; no enforcement implied. S46>S46;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
 tree.input = Source event, activity or condition to activated activity. tree.gate>tree.event,tree.gate;self=0;member=0;qualifiers_RL68;relmeta_ack;relprops_ack
 network.attaches = Concept or structure to related concept or structure; no enforcement implied. *>*;self=0;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
 family.partner_of = Concept or structure to related concept or structure; no enforcement implied. family.person>family.person,family.union;self=0;member=0;qualifiers_RL90;relmeta_ack;relprops_ack
 family.parent_of = Upstream data to derived data; opposite to the spelling of prov:wasDerivedFrom. family.person,family.union>family.person;self=0;member=0;qualifiers_RL89;relmeta_ack;relprops_ack
-sysml.derive = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL30;relmeta_ack;relprops_ack
-sysml.satisfy = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
-sysml.verify = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL40;relmeta_ack;relprops_ack
-sysml.refine = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL94;relmeta_ack;relprops_ack
-sysml.trace = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-sysml.copy = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL20;relmeta_ack;relprops_ack
-sysml.master = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL21;relmeta_ack;relprops_ack
-sysml.allocate = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
-sysml.composition = Concept or structure to related concept or structure; no enforcement implied. S47>S47;self=0;member=0;qualifiers_RL15;relmeta_ack;relprops_ack
+sysml.derive = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL30;relmeta_sysml.copy;relprops_ack
+sysml.satisfy = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL14;relmeta_sysml.copy;relprops_ack
+sysml.verify = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL40;relmeta_sysml.copy;relprops_ack
+sysml.refine = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL94;relmeta_sysml.copy;relprops_ack
+sysml.trace = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL03;relmeta_sysml.copy;relprops_ack
+sysml.copy = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL20;relmeta_sysml.copy;relprops_ack
+sysml.master = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL21;relmeta_sysml.copy;relprops_ack
+sysml.allocate = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL58;relmeta_sysml.copy;relprops_ack
+sysml.composition = Concept or structure to related concept or structure; no enforcement implied. S47>S47;self=0;member=0;qualifiers_RL15;relmeta_sysml.copy;relprops_ack
 dmn.inforeq = Source event, activity or condition to activated activity. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
 dmn.knowledgereq = Source event, activity or condition to activated activity. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
 dmn.authorityreq = Source event, activity or condition to activated activity. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
@@ -422,11 +506,11 @@ uaf.owns = Concept or structure to related concept or structure; no enforcement 
 epk.infoflow = Source to destination; any transport is specified separately. epk.function,epk.infoobject>epk.function,epk.infoobject;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
 epk.assigned = Concept or structure to related concept or structure; no enforcement implied. epk.orgunit,epk.role>epk.function,epk.orgunit,epk.role;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
 epk.links = Source event, activity or condition to activated activity. epk.processlink>epk.event,epk.function;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-idef0.flow = Source to destination; any transport is specified separately. idef0.activity>idef0.activity;self=0;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-idef0.call = Source to destination; any transport is specified separately. idef0.activity>idef0.activity;self=0;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
-petri.arc = Source to destination; any transport is specified separately. petri.place,petri.transition>petri.place,petri.transition;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-petri.inhibitor = Source to destination; any transport is specified separately. petri.place>petri.transition;self=0;member=0;qualifiers_RL91;relmeta_ack;relprops_ack
-petri.testarc = Source to destination; any transport is specified separately. petri.place,petri.transition>petri.place,petri.transition;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+idef0.flow = Source to destination; any transport is specified separately. idef0.activity>idef0.activity;self=0;member=1;qualifiers_RL25;relmeta_idef0.call;relprops_ack
+idef0.call = Source to destination; any transport is specified separately. idef0.activity>idef0.activity;self=0;member=1;qualifiers_RL31;relmeta_idef0.call;relprops_ack
+petri.arc = Source to destination; any transport is specified separately. petri.place,petri.transition>petri.place,petri.transition;self=0;member=0;qualifiers_RL25;relmeta_petri.arc;relprops_ack
+petri.inhibitor = Source to destination; any transport is specified separately. petri.place>petri.transition;self=0;member=0;qualifiers_RL91;relmeta_petri.arc;relprops_ack
+petri.testarc = Source to destination; any transport is specified separately. petri.place,petri.transition>petri.place,petri.transition;self=0;member=0;qualifiers_RL25;relmeta_petri.arc;relprops_ack
 orm.plays = Concept or structure to related concept or structure; no enforcement implied. orm.facttype>orm.entitytype,orm.valuetype;self=0;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
 orm.subset = Concept or structure to related concept or structure; no enforcement implied. orm.entitytype,orm.facttype>orm.entitytype,orm.facttype;self=0;member=0;qualifiers_RL92;relmeta_ack;relprops_ack
 orm.equality = Concept or structure to related concept or structure; no enforcement implied. orm.facttype>orm.facttype;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
@@ -436,14 +520,14 @@ vsm.push = Source to destination; any transport is specified separately. S52>S52
 vsm.pull = Source to destination; any transport is specified separately. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
 vsm.einfo = Source to destination; any transport is specified separately. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
 vsm.minfo = Source to destination; any transport is specified separately. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-sdl.channel = Source event, activity or condition to activated activity. S53>S53;self=0;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-sdl.links = Source to destination; any transport is specified separately. sdl.signal,sdl.signalset>sdl.agent,sdl.block;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
+sdl.channel = Source event, activity or condition to activated activity. S53>S53;self=0;member=1;qualifiers_RL25;relmeta_sdl.links;relprops_ack
+sdl.links = Source to destination; any transport is specified separately. sdl.signal,sdl.signalset>sdl.agent,sdl.block;self=0;member=0;qualifiers_RL03;relmeta_sdl.links;relprops_ack
 fbd.wire = Source to destination; any transport is specified separately. fbd.block,fbd.variable>fbd.block,fbd.variable;self=0;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
 ladder.series = Source to destination; any transport is specified separately. S54>S54;self=0;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-refines = A more detailed item elaborates a less detailed one, for example a logical entity refines a conceptual entity. *>*;self=0;member=0;qualifiers_RL94;relmeta_ack;relprops_ack
-traces = The source traces to a related item, for example at another modelling level, without claiming refinement or implementation. *>*;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-deployed_on = A deployed item (database, schema, table, replica, application ...) is hosted on infrastructure (host, cluster, environment, region ...). S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;relmeta_ack;relprops_ack
-navigation = A control, image region or screen leads to another screen. Trigger and action are drawn as the label; nothing is executed. S55>ui.frame;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+refines = A more detailed item elaborates a less detailed one, for example a logical entity refines a conceptual entity. *>*;self=0;member=0;qualifiers_RL94;endpoint;relprops_ack
+traces = The source traces to a related item, for example at another modelling level, without claiming refinement or implementation. *>*;self=0;member=0;qualifiers_RL03;endpoint;relprops_ack
+deployed_on = A deployed item (database, schema, table, replica, application ...) is hosted on infrastructure (host, cluster, environment, region ...). S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;endpoint;relprops_ack
+navigation = A control, image region or screen leads to another screen. Trigger and action are drawn as the label; nothing is executed. S55>ui.frame;self=0;member=0;qualifiers_RL25;relmeta_navigation;relprops_ack
 ENDPOINT SETS
 + adds names; - removes names. These are reference set expressions, never DDN.
 S12=dataset,partition,shard,table
@@ -1586,13 +1670,45 @@ mapping={*:text}
 marker_rate=int>=1<=32
 marker_size=num>=0.01<=128
 marker_speed=num>=0.01<=10000
-meta_api={x_role:meta_x_role_object;x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_ui:partial_x_ui_object;x_record:typed_metadata;x_rule:partial_x_rule_object;x_usecase:partial_x_usecase_object;x_chen:partial_x_chen_object;x_continuation:partial_x_continuation_object;x_state:meta_x_state_object;x_category:partial_x_category_object;x_template:partial_x_template_object;x_diagram:meta_x_diagram_object;x_epc:meta_x_epc_object;x_sets:meta_x_sets_object;x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_instance:partial_x_instance_object;x_partition:partial_x_partition_object;x_event:partial_x_event_object;x_gateway:partial_x_gateway_object;x_states:meta_x_states_object;x_sdl:meta_x_sdl_object;x_hmscref:meta_x_hmscref_object;x_contact:meta_x_contact_object;x_coil:meta_x_coil_object;x_jump:partial_x_jump_object;x_icon:partial_x_icon_object;x_vsm:meta_x_vsm_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object;x_petri:meta_x_petri_object;x_idef0:partial_x_idef0_object;x_c4tag:partial_x_c4tag_object;x_subdiagram:partial_x_subdiagram_object;x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object;x_estimate:num;x_gate:partial_x_gate_object;x_rack:meta_x_rack_object;x_birth:int;x_death:int;x_pack:meta_x_pack_object;x_interfaces:meta_x_interfaces_port;x_use:meta_x_use_object;x_timeconstraint:meta_x_timeconstraint_object;x_contract:meta_x_contract_object;x_boxed:partial_x_boxed_object;x_activity:meta_x_activity_object;x_io:meta_x_io_object;x_bands:meta_x_bands_object}
-meta_chen.attribute={x_role:meta_x_role_field;x_chen:partial_x_chen_field;x_member:meta_x_member_field;x_part:meta_x_part_field;x_interfaces:meta_x_interfaces_port;x_block:partial_x_block_field;x_unit:partial_x_unit_field}
+meta_analysis.task=meta_cmmn.task+{x_estimate:num}
+meta_api=meta_msc.hmscref+{x_chen:partial_x_chen_object;x_instance:partial_x_instance_object;x_states:meta_x_states_object}
+meta_c4.person=meta_c4.queue+{x_timeconstraint:meta_x_timeconstraint_object}
+meta_c4.queue=meta_dfd.store+{x_c4tag:partial_x_c4tag_object}
+meta_cmmn.task=meta_dfd.store+{x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object}
+meta_dfd.store={x_requirement:partial_x_requirement_object;x_record:typed_metadata;x_category:partial_x_category_object;x_diagram:meta_x_diagram_object;x_sets:meta_x_sets_object;x_icon:partial_x_icon_object}
+meta_dmn.bkm=meta_uaf.post+{x_boxed:partial_x_boxed_object}
+meta_epk.role=meta_dfd.store+{x_epc:meta_x_epc_object}
 meta_fact=meta_api+{x_dim:partial_x_dim_object}
-meta_field=meta_chen.attribute+{x_dim:partial_x_dim_field}
-meta_flow.connector={x_fbd:partial_x_fbd_port;x_icom:partial_x_icom_port;x_pin:meta_x_pin_port;x_interfaces:meta_x_interfaces_port;x_port:partial_x_port_port;x_service:partial_x_service_port}
-meta_flow.offpage=meta_flow.connector+{x_continuation:partial_x_continuation_object;x_record:typed_metadata}
-meta_issue=meta_api+{x_ui:partial_x_ui_assertion}
+meta_family.union=meta_dfd.store+{x_birth:int;x_death:int}
+meta_fbd.block=meta_dfd.store+{x_contact:meta_x_contact_object;x_coil:meta_x_coil_object;x_jump:partial_x_jump_object}
+meta_field={x_role:meta_x_role_field;x_chen:partial_x_chen_field;x_member:meta_x_member_field;x_part:meta_x_part_field;x_interfaces:meta_x_interfaces_port;x_block:partial_x_block_field;x_unit:partial_x_unit_field;x_dim:partial_x_dim_field}
+meta_flow.io=meta_uaf.post+{x_continuation:partial_x_continuation_object;x_partition:partial_x_partition_object;x_event:partial_x_event_object;x_gateway:partial_x_gateway_object;x_use:meta_x_use_object;x_activity:meta_x_activity_object;x_io:meta_x_io_object;x_bands:meta_x_bands_object}
+meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_object;x_record:typed_metadata}
+meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
+meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object}
+meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
+meta_object=meta_api+{x_partition:partial_x_partition_object}
+meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
+meta_petri.place=meta_dfd.store+{x_petri:meta_x_petri_object}
+meta_req.implementation=meta_dfd.store+{x_evidence:partial_x_evidence_object}
+meta_req.test=meta_req.implementation+{x_interfaces:meta_x_interfaces_port}
+meta_router=meta_api+{x_rack:meta_x_rack_object}
+meta_rule.row=meta_dfd.store+{x_rule:partial_x_rule_object}
+meta_sdl.agent=meta_dfd.store+{x_sdl:meta_x_sdl_object}
+meta_sdl.set=meta_sdl.agent+{x_state:meta_x_state_object}
+meta_soaml.agent=meta_uaf.post+{x_interfaces:meta_x_interfaces_port;x_contract:meta_x_contract_object}
+meta_state.forkjoin=meta_dfd.store+{x_state:meta_x_state_object}
+meta_sysml.block=meta_req.test+{x_pack:meta_x_pack_object}
+meta_tree.gate=meta_dfd.store+{x_gate:partial_x_gate_object}
+meta_uaf.post=meta_dfd.store+{x_subdiagram:partial_x_subdiagram_object}
+meta_ui.grid=meta_dfd.store+{x_ui:partial_x_ui_object}
+meta_uml.actor=meta_uml.subject+{x_partition:partial_x_partition_object}
+meta_uml.class=meta_uml.metaclass+{x_template:partial_x_template_object}
+meta_uml.component=meta_uml.class+{x_c4tag:partial_x_c4tag_object}
+meta_uml.metaclass=meta_msc.hmscref+{x_instance:partial_x_instance_object;x_states:meta_x_states_object;x_pack:meta_x_pack_object;x_interfaces:meta_x_interfaces_port;x_contract:meta_x_contract_object}
+meta_uml.node=meta_uml.metaclass+{x_c4tag:partial_x_c4tag_object}
+meta_uml.subject=meta_uml.metaclass+{x_usecase:partial_x_usecase_object}
+meta_vsm.kaizen=meta_dfd.store+{x_vsm:meta_x_vsm_object}
 meta_x_activity_object={call:bool;transaction:bool;adhoc:bool;event_subprocess:bool;collapsed:bool;markers:list<"loop"|"parallel"|"sequential"|"compensation">(0..4) unique}
 meta_x_bands_object=list<text len>=1>(1..6) unique
 meta_x_coil_object={mode:"normal"|"set"|"reset"|"negated"}
@@ -1624,6 +1740,7 @@ meta_x_transition_relation={event:text len>=1;guard:({*:json_value}|text len>=1)
 meta_x_tunnel_relation={start:bool;end:bool}
 meta_x_use_object={arguments:list<text len>=1>(0..8);gates:list<text len>=1>(0..8)}
 meta_x_vsm_object={va:num>=0;nva:num>=0;unit:text len>=1}
+metadata_kind_flow.connector={x_pin:meta_x_pin_port}
 metric_unit="default-font"
 missing_policy="error"|"gap"|"skip"
 nonnegative=num>=0<=1000000000.0
@@ -1703,7 +1820,6 @@ partial_x_service_port={kind:"service"|"request"}
 partial_x_story_relation={task:reference}
 partial_x_subdiagram_object={view:text len>=1;display:"badge"|"inline"|"thumbnail";frozen:bool;snapshot:text len>=1;snapshot_at:text len>=1}
 partial_x_template_object={parameters:list<text len>=1>(1..8)}
-partial_x_ui_assertion={}
 partial_x_ui_object={checked:bool;placeholder:text;options:list<text>(0..256);columns:list<{id:id;name!:text;width:positive;datatype:text}>(0..256);bounds:unit_rect}
 partial_x_ui_relation={trigger:"click"|"hover"|"delay";action:"navigate"|"back"|"overlay";url:text}
 partial_x_unit_field={unit:text len>=1;quantity:text len>=1}
@@ -1722,7 +1838,7 @@ polarity="positive"|"negative"|"unknown"
 policy_rule={subjects!:refs;actions!:strings;scope!:refs;effect!:"allow"|"deny"}
 policy_rules=list<policy_rule>(0..10000)
 port_direction="input"|"output"|"inout"
-port_metadata=meta_flow.connector+{}
+port_metadata={x_fbd:partial_x_fbd_port;x_icom:partial_x_icom_port;x_pin:meta_x_pin_port;x_interfaces:meta_x_interfaces_port;x_port:partial_x_port_port;x_service:partial_x_service_port}
 port_properties={side:"north"|"south"|"east"|"west"|"top"|"bottom"|"left"|"right";fraction:opacity;datatype:text}
 positive=num<=1000000000.0>0
 positive_integer=int>=1<=1000000
@@ -1821,7 +1937,25 @@ refs=list<reference>(0..10000) unique
 regions=list<{id!:id;name:label;bounds:rect;members:refs;parent:id;scope:reference;role:id;metadata:content_EL04}>(0..1000)
 relation_direction="directed"|"undirected"|"bidirectional"
 relation_ends=list<{definition:reference;member:reference;role:id;pending_name:label}>(2..10000)
-relmeta_ack={x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_ui:partial_x_ui_relation;x_record:typed_metadata;x_story:partial_x_story_relation;x_rule:partial_x_rule_object;x_usecase:partial_x_usecase_relation;x_chen:partial_x_chen_relation;x_continuation:partial_x_continuation_relation;x_transition:meta_x_transition_relation;x_assignment:partial_x_assignment_relation;x_endlabels:meta_x_endlabels_relation;x_association_class:partial_x_association_class_relation;x_nary:partial_x_nary_relation;x_genset:partial_x_genset_relation;x_diagram:meta_x_diagram_object;x_return:bool;x_message:meta_x_message_relation;x_fragment:partial_x_fragment_relation;x_sdl:meta_x_sdl_object;x_compatibility:partial_x_compatibility_relation;x_petri:meta_x_petri_object;x_tunnel:meta_x_tunnel_relation;x_interrupt:bool;x_exception:bool;x_flow:meta_x_flow_relation}
+relmeta_ack={x_record:typed_metadata;x_assignment:partial_x_assignment_relation;x_diagram:meta_x_diagram_object}
+relmeta_assoc=relmeta_ref+{x_ui:partial_x_ui_relation;x_story:partial_x_story_relation;x_return:bool;x_message:meta_x_message_relation;x_flow:meta_x_flow_relation}
+relmeta_flow.next=relmeta_ack+{x_continuation:partial_x_continuation_relation}
+relmeta_idef0.call=relmeta_ack+{x_tunnel:meta_x_tunnel_relation}
+relmeta_navigation={x_ui:partial_x_ui_relation}
+relmeta_petri.arc=relmeta_ack+{x_petri:meta_x_petri_object}
+relmeta_ref=relmeta_ack+{x_chen:partial_x_chen_relation;x_nary:partial_x_nary_relation}
+relmeta_req.derives=relmeta_ack+{x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object}
+relmeta_sdl.links=relmeta_ack+{x_sdl:meta_x_sdl_object}
+relmeta_state.transition=relmeta_sdl.links+{x_transition:meta_x_transition_relation}
+relmeta_sysml.copy=relmeta_req.derives+{x_flow:meta_x_flow_relation}
+relmeta_uml.assembly=relmeta_uml.link+{x_compatibility:partial_x_compatibility_relation}
+relmeta_uml.flow=relmeta_ack+{x_interrupt:bool;x_exception:bool;x_flow:meta_x_flow_relation}
+relmeta_uml.generalization=relmeta_uml.provided+{x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_usecase:partial_x_usecase_relation;x_flow:meta_x_flow_relation}
+relmeta_uml.link=relmeta_ack+{x_endlabels:meta_x_endlabels_relation}
+relmeta_uml.merge=relmeta_uml.link+{x_association_class:partial_x_association_class_relation;x_nary:partial_x_nary_relation;x_genset:partial_x_genset_relation}
+relmeta_uml.message=relmeta_ack+{x_return:bool;x_message:meta_x_message_relation;x_fragment:partial_x_fragment_relation}
+relmeta_uml.provided=relmeta_uml.merge+{x_compatibility:partial_x_compatibility_relation}
+relmeta_uml.uses=relmeta_ack+{x_usecase:partial_x_usecase_relation}
 relprops_ack={uid:data_property_1;description:data_property_2;aliases:data_property_3;kind:data_property_35;source_mark:data_property_36;target_mark:data_property_36;enforcement:data_property_38;scope:data_property_16;source_min:data_property_19;source_max:data_property_20;target_min:data_property_19;target_max:data_property_20;capture:data_property_44;transport:data_property_16;transformation:data_property_16;cadence:data_property_47;delivery:data_property_48;payload:data_property_15;ordering:data_property_50;initial_load:data_property_15;delete_handling:data_property_29;retry:data_property_53;freshness:data_property_48;temporal:data_property_55;time:{valid:data_property_57;recorded:data_property_57;retention:data_property_59;event:data_property_15;arrival:data_property_15;processing:data_property_15};snapshot_at:data_property_63;recovery_window:data_property_64;owner:data_property_15;classification:data_property_16;contract:data_property_15;quality:data_property_26;dialect:data_property_1;definition:data_property_79;parameters:data_property_26;refresh:data_property_81;index_method:data_property_2;motion:data_property_100;marker:data_property_101;marker_size:data_property_102;marker_color:data_property_103;rate:data_property_104;speed:data_property_105;pulse_color:data_property_103}
 representation_binding=(reference|{platform:id;datatype:id;binding:reference;loss:strings})
 requirement_evidence=("undecided"|{requirement:ref_or_text;evidence:refs;value:value;duration:duration_value})
