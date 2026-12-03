@@ -9955,64 +9955,6 @@
     "meta_x_ui_object": {
       "type": "object",
       "properties": {
-        "bindings": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "control": {
-                "$ref": "#/$defs/id"
-              },
-              "field": {
-                "$ref": "#/$defs/reference"
-              }
-            },
-            "required": [
-              "control",
-              "field"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
-        "commands": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "$ref": "#/$defs/id"
-              },
-              "authorization": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "validation": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "concurrency": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "failure": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "audit": {
-                "$ref": "#/$defs/ref_or_text"
-              }
-            },
-            "required": [
-              "id",
-              "authorization",
-              "validation",
-              "concurrency",
-              "failure",
-              "audit"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
         "checked": {
           "$ref": "#/$defs/bool"
         },
@@ -10057,73 +9999,12 @@
           "$ref": "#/$defs/unit_rect"
         }
       },
-      "required": [
-        "bindings",
-        "commands"
-      ],
+      "required": [],
       "additionalProperties": false
     },
     "meta_x_ui_relation": {
       "type": "object",
       "properties": {
-        "bindings": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "control": {
-                "$ref": "#/$defs/id"
-              },
-              "field": {
-                "$ref": "#/$defs/reference"
-              }
-            },
-            "required": [
-              "control",
-              "field"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
-        "commands": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "$ref": "#/$defs/id"
-              },
-              "authorization": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "validation": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "concurrency": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "failure": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "audit": {
-                "$ref": "#/$defs/ref_or_text"
-              }
-            },
-            "required": [
-              "id",
-              "authorization",
-              "validation",
-              "concurrency",
-              "failure",
-              "audit"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
         "trigger": {
           "enum": [
             "click",
@@ -10142,78 +10023,13 @@
           "$ref": "#/$defs/text"
         }
       },
-      "required": [
-        "bindings",
-        "commands"
-      ],
+      "required": [],
       "additionalProperties": false
     },
     "meta_x_ui_assertion": {
       "type": "object",
-      "properties": {
-        "bindings": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "control": {
-                "$ref": "#/$defs/id"
-              },
-              "field": {
-                "$ref": "#/$defs/reference"
-              }
-            },
-            "required": [
-              "control",
-              "field"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
-        "commands": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "$ref": "#/$defs/id"
-              },
-              "authorization": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "validation": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "concurrency": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "failure": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "audit": {
-                "$ref": "#/$defs/ref_or_text"
-              }
-            },
-            "required": [
-              "id",
-              "authorization",
-              "validation",
-              "concurrency",
-              "failure",
-              "audit"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        }
-      },
-      "required": [
-        "bindings",
-        "commands"
-      ],
+      "properties": {},
+      "required": [],
       "additionalProperties": false
     },
     "meta_x_report_object": {
@@ -61564,52 +61380,6 @@
     "partial_meta_x_ui_object": {
       "type": "object",
       "properties": {
-        "bindings": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "control": {
-                "$ref": "#/$defs/id"
-              },
-              "field": {
-                "$ref": "#/$defs/reference"
-              }
-            },
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
-        "commands": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "$ref": "#/$defs/id"
-              },
-              "authorization": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "validation": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "concurrency": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "failure": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "audit": {
-                "$ref": "#/$defs/ref_or_text"
-              }
-            },
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
         "checked": {
           "$ref": "#/$defs/bool"
         },
@@ -149741,54 +149511,7 @@
     },
     "partial_meta_x_ui_assertion": {
       "type": "object",
-      "properties": {
-        "bindings": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "control": {
-                "$ref": "#/$defs/id"
-              },
-              "field": {
-                "$ref": "#/$defs/reference"
-              }
-            },
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
-        "commands": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "$ref": "#/$defs/id"
-              },
-              "authorization": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "validation": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "concurrency": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "failure": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "audit": {
-                "$ref": "#/$defs/ref_or_text"
-              }
-            },
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        }
-      },
+      "properties": {},
       "additionalProperties": false
     },
     "partial_meta_x_report_assertion": {
@@ -282828,52 +282551,6 @@
     "partial_meta_x_ui_relation": {
       "type": "object",
       "properties": {
-        "bindings": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "control": {
-                "$ref": "#/$defs/id"
-              },
-              "field": {
-                "$ref": "#/$defs/reference"
-              }
-            },
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
-        "commands": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "$ref": "#/$defs/id"
-              },
-              "authorization": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "validation": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "concurrency": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "failure": {
-                "$ref": "#/$defs/ref_or_text"
-              },
-              "audit": {
-                "$ref": "#/$defs/ref_or_text"
-              }
-            },
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 10000
-        },
         "trigger": {
           "enum": [
             "click",

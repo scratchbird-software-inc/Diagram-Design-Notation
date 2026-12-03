@@ -1749,9 +1749,9 @@ partial_x_service_port={kind:"service"|"request"}
 partial_x_story_relation={task:reference}
 partial_x_subdiagram_object={view:text len>=1;display:"badge"|"inline"|"thumbnail";frozen:bool;snapshot:text len>=1;snapshot_at:text len>=1}
 partial_x_template_object={parameters:list<text len>=1>(1..8)}
-partial_x_ui_assertion={bindings:list<{control:id;field:reference}>(0..10000);commands:list<{id:id;authorization:ref_or_text;validation:ref_or_text;concurrency:ref_or_text;failure:ref_or_text;audit:ref_or_text}>(0..10000)}
-partial_x_ui_object=partial_x_ui_assertion+{checked:bool;placeholder:text;options:list<text>(0..256);columns:list<{id:id;name!:text;width:positive;datatype:text}>(0..256);bounds:unit_rect}
-partial_x_ui_relation=partial_x_ui_assertion+{trigger:"click"|"hover"|"delay";action:"navigate"|"back"|"overlay";url:text}
+partial_x_ui_assertion={}
+partial_x_ui_object={checked:bool;placeholder:text;options:list<text>(0..256);columns:list<{id:id;name!:text;width:positive;datatype:text}>(0..256);bounds:unit_rect}
+partial_x_ui_relation={trigger:"click"|"hover"|"delay";action:"navigate"|"back"|"overlay";url:text}
 partial_x_unit_field={unit:text len>=1;quantity:text len>=1}
 partial_x_usecase_object={subjects:refs;extension_points:strings}
 partial_x_usecase_relation={extension_point:label;condition:text;condition_ref:reference}
