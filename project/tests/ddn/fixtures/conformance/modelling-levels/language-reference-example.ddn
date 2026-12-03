@@ -22,6 +22,8 @@ element ShopDb as database
         properties.platform postgresql
         properties.platform_version "16"
         properties.region "eu-west-1"
+        properties.instance_type "db.r6g.large"
+        properties.resource_id "shop-primary"
 element Primary as host
     with
         model.level deployment

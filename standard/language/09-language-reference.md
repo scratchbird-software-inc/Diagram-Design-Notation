@@ -415,6 +415,8 @@ element ShopDb as database
         properties.platform postgresql
         properties.platform_version "16"
         properties.region "eu-west-1"
+        properties.instance_type "db.r6g.large"
+        properties.resource_id "shop-primary"
 element Primary as host
     with
         model.level deployment
@@ -432,7 +434,7 @@ Native DDN links items across levels with relationships that already exist in th
 | `traces` | RL16 references | either | any other link between levels |
 | `deployed_on` | RL60 deployed-on | deployed item → infrastructure | a database is deployed on a host, cluster, environment or region |
 
-`refines` and `implements` should run from the more detailed level to the less detailed one; when both ends have a level and the link runs the other way, the verifier reports a warning (`DDN-LEVEL-DIRECTION`). Nothing requires a concept to exist at every level. Deployment items use the native roles (`database`, `schema`, `host`, `cluster`, `environment`, `region`, `shard`, `replica`, `replica_set`, `partition`, `pipeline`, `job`, `queue` and others) and their existing properties, such as `properties.platform`, `properties.platform_version`, `properties.provider` and `properties.region` (a reference to a `region` item). Completeness checks by level (for example "every logical attribute has a type") are not part of this version; the `physical-schema` verification purpose already requires typed fields.
+`refines` and `implements` should run from the more detailed level to the less detailed one; when both ends have a level and the link runs the other way, the verifier reports a warning (`DDN-LEVEL-DIRECTION`). Nothing requires a concept to exist at every level. Deployment items use the native roles (`database`, `schema`, `host`, `cluster`, `environment`, `region`, `shard`, `replica`, `replica_set`, `partition`, `pipeline`, `job`, `queue` and others) and their existing properties, such as `properties.platform`, `properties.platform_version`, `properties.provider`, `properties.region` (a reference to a `region` item), `properties.instance_type` (the provider's named size or class, such as an instance type, VM size or machine type) and `properties.resource_id` (the provider's identifier for the resource, compared exactly and never fetched). Completeness checks by level (for example "every logical attribute has a type") are not part of this version; the `physical-schema` verification purpose already requires typed fields.
 
 ## Documents and output
 
