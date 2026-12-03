@@ -490,6 +490,14 @@
       "description": "Converted erd.crowfoot@1 example from the original gallery."
     },
     {
+      "id": "dimensional.star@1",
+      "title": "Retail sales star",
+      "entry": "examples/basics/116-dimensional-star.ddn",
+      "view": "star",
+      "svg": "gallery/profiles/dimensional-star-1.svg",
+      "description": "dimensional.star@1: a sales fact with grain and tagged measures in the centre, its Date, Product and Store dimensions around it, a snowflaked Category, a role-playing Date (order date, ship date) and branching level trees drawn inside the dimensions."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -2888,6 +2896,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-115-cartesian-floor-plan.ddn.svg"
+    },
+    {
+      "id": "examples-basics-116-dimensional-star.ddn",
+      "entry": "examples/basics/116-dimensional-star.ddn",
+      "title": "Retail sales (star with a snowflaked category)",
+      "views": [
+        {
+          "id": "star",
+          "title": "Retail sales (star with a snowflaked category)",
+          "profile": "dimensional.star@1",
+          "elements": 0,
+          "relations": 0
+        },
+        {
+          "id": "constellation",
+          "title": "Sales and inventory sharing conformed dimensions",
+          "profile": "dimensional.star@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-116-dimensional-star.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

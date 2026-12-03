@@ -17,6 +17,20 @@ export const graphProfileIds: readonly string[] = Object.freeze(Object.keys(grap
 function dimensions(entry: ProjectedRecord, profile: string): Bounds {
     return graphNodeDimensions(str(entry.definition.record.role), profile, entry.item.bounds, entry.definition.record, typeof entry.appearance?.record.size === 'object');
 }
+/** A dimension's hierarchy: `part` connectors between two of its own fields, fine to coarse.
+ * `ok` is false when the levels form a cycle; they are then drawn as ordinary arrows. */
+export function dimensionLevels(entry: ProjectedRecord, all: readonly LocatedRecord[]): { links: [string, string][]; depth: Map<string, number>; ok: boolean } {
+    const own = refKey(entry.definition.ref), links: [string, string][] = [], depth = new Map<string, number>();
+    for (const r of all) {
+        if (r.record.role !== 'part') continue;
+        const ends = array(r.record.endpoints).map(object), members = ends.map(e => resolveRecord(all, e.member, r.file));
+        if (ends.length === 2 && ends.every(e => resolveRecord(all, e.definition ?? e.target ?? e.ref, r.file) && refKey(resolveRecord(all, e.definition ?? e.target ?? e.ref, r.file)!.ref) === own) && members[0] && members[1] && members[0] !== members[1]) links.push([refKey(members[0].ref), refKey(members[1].ref)]);
+    }
+    const nodes = new Set(links.flat());
+    nodes.forEach(k => depth.set(k, 0));
+    for (let i = 0; i <= nodes.size; i++) for (const [a, b] of links) if (depth.get(b)! < depth.get(a)! + 1) { if (i === nodes.size) return { links, depth, ok: false }; depth.set(b, depth.get(a)! + 1); }
+    return { links, depth, ok: true };
+}
 function compartmentRows(entry: ProjectedRecord, all: readonly LocatedRecord[], profile: string): {
     group: string;
     label: string;
@@ -45,6 +59,17 @@ function compartmentRows(entry: ProjectedRecord, all: readonly LocatedRecord[], 
             result.push({group:'columns',label,style:{},source:member,cells:[label,marker]});
         }
         return result;
+    }
+    if(profile==='dimensional.star@1'){
+        // Fact: grain, measures, keys. Dimension: keys, levels (fine to coarse), attributes.
+        const dim=object(metadata(record,'x_dim')),fact=record.role==='fact',levels=dimensionLevels(entry,all),order=['measures','keys','levels','attributes'];
+        if(dim.grain)result.push({group:'grain',label:'grain: '+str(dim.grain),style:{'font-style':'italic'}});
+        const rows=memberRecords(entry,all).map((member,i)=>{const d=object(metadata(member.record,'x_dim')),c=object(member.record.content),depth=levels.depth.get(refKey(member.ref)),type=str(c.datatype,str(c.type));
+            const kind=str(d.kind,depth!==undefined?'level':c.key??pathValue(member.record,'properties.key')?'key':fact?'measure':'attribute');
+            const tags=[d.additivity==='semi'||d.additivity==='non'?str(d.additivity):'',kind==='degenerate'?'DD':'',d.scd!==undefined?'SCD'+String(d.scd):''].filter(Boolean).join(', ');
+            return {group:kind==='measure'?'measures':kind==='key'||kind==='degenerate'?'keys':kind==='level'?'levels':'attributes',label:titleOf(member.record)+(type?': '+type:'')+(tags?' ['+tags+']':''),style:{},source:member,rank:(depth??0)*1e4+i};});
+        rows.sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group)||a.rank-b.rank);
+        return [...result,...rows.map(({rank,...row})=>row)];
     }
     if(['req.requirement','sysml.requirement'].includes(str(record.role))){for(const key of ['code','text'])if(diagram[key])result.push({group:'requirement',label:String(diagram[key]),style:{}});}
     for (const key of ['id', 'owner', 'acceptance', 'state'])
@@ -166,8 +191,9 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
         if(!preserveBounds && pathValue(effective,'size.height')===undefined) bounds={...bounds,height:Math.max(bounds.height,header.height)};
     }
     if(role==='orm.facttype')bounds={...bounds,height:Math.max(bounds.height,112+rows.length*24)};
+    const levels=profile==='dimensional.star@1'?dimensionLevels(entry,all):undefined,lanes=levels?.ok?levels.links.length*8:0;
     if (decorated)
-        bounds = { ...bounds, height: Math.max(bounds.height, (58 + rows.length * 23 + new Set(rows.map(r => r.group)).size * 18) * Math.max(1, textScale) + (nativeCard ? coreCardText(role,title,bounds.width,textScale).height : 0)), width: Math.max(bounds.width, ...rows.map(r => Math.min(520, r.label.length * 7 * textScale + 24))) };
+        bounds = { ...bounds, height: Math.max(bounds.height, (58 + rows.length * 23 + new Set(rows.map(r => r.group)).size * 18) * Math.max(1, textScale) + (nativeCard ? coreCardText(role,title,bounds.width,textScale).height : 0)), width: Math.max(bounds.width, ...rows.map(r => Math.min(520, r.label.length * 7 * textScale + 24 + lanes))) };
     const typed = role.startsWith('uaf.') || role.startsWith('req.') || role.startsWith('sysml.') || role.startsWith('soaml.') || ['uml.class','uml.device','uml.executionenv','uml.artifact','uml.interface', 'uml.enumeration', 'uml.stereotype', 'uml.metaclass','c4.component','c4.deploymentnode','sdl.signalset','sdl.procedure','flow.offpage','idef0.activity'].includes(role);
     const actorType=roleDescriptor(role)?.render.silhouette==='actor';
     const typeName=str(roleDescriptor(role)?.render.text_label,role.slice(role.indexOf('.')+1));
@@ -190,12 +216,14 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
         const firstY=decorated?bounds.y+(header?20*textScale:12+typeHeight+15*textScale):bounds.y+Math.max(12+typeHeight+15*textScale,typeHeight+(bounds.height-typeHeight)/2-(lines.length-1)*9*textScale+5*textScale);
         for(const [i,value] of lines.entries()) primitives.push(label(value,titleX,firstY+i*18*textScale,15,'#1e293b',{'text-anchor':'middle','font-weight':600,...(profile.startsWith('uml.object')?{'text-decoration':'underline'}:{})}));
     }
+    const rowY = new Map<string, number>();
     if (decorated) {
         let y = bounds.y+headingHeight, group = '';
         for (const row of rows) {
             if (group !== row.group) {
+                if (levels) y += 6;
                 primitives.push(line([bounds.x, y], [bounds.x + bounds.width, y], stroke, .8));
-                if (profile.startsWith('sysml.') || profile.startsWith('soaml.') || profile.startsWith('uml.') || profile==='orm.basic@1') {
+                if (profile.startsWith('sysml.') || profile.startsWith('soaml.') || profile.startsWith('uml.') || profile==='orm.basic@1' || levels) {
                     y += 14 * Math.max(1, textScale);
                     primitives.push(label(row.group.toUpperCase(), bounds.x + 8, y, 10, '#64748b'));
                 }
@@ -208,7 +236,13 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
             }
             else
                 primitives.push(label(row.label, bounds.x + 10, y, 13, '#1e293b', row.style));
+            if (row.source) rowY.set(refKey(row.source.ref), y - 4);
         }
+        // The level tree: each part connector runs in its own lane at the right edge, fine to coarse.
+        if (levels?.ok) levels.links.forEach(([a, b], k) => {
+            const ya = rowY.get(a), yb = rowY.get(b), right = bounds.x + bounds.width - 6, x = right - 8 - k * 8;
+            if (ya !== undefined && yb !== undefined) primitives.push(path(`M${right},${ya}H${x}V${yb}H${right}`, 'none', stroke, 1), polygon([[right, yb], [right - 5, yb - 3], [right - 5, yb + 3]], stroke, stroke, 1));
+        });
     }
     const template = metadata(record, 'x_template');
     if (template) {
@@ -630,7 +664,7 @@ function layoutGraph(nodes: readonly ProjectedRecord[], edges: readonly Projecte
         const bucket=groups.get(group)??[];bucket.push(node);groups.set(group,bucket);
     }
     const links=edges.flatMap(edge=>{const a=endEntry(edge,0,positioned,all),b=endEntry(edge,1,positioned,all);return a&&b?[{from:a.item.occurrence,to:b.item.occurrence}]:[]});
-    const root=resolveRecord(all,declared.root,view.file),settings={algorithm,direction,gap:num(declared.gap,88),row_gap:num(declared.row_gap,76),columns:num(declared.columns,3),width:frame.width,height:frame.height,...(root?{root:positioned.find(n=>key(n)===refKey(root.ref))?.item.occurrence??''}:{})};
+    const root=resolveRecord(all,declared.root,view.file),settings={algorithm,direction,gap:num(declared.gap,88),row_gap:num(declared.row_gap,76),columns:num(declared.columns,3),width:frame.width,height:frame.height,...(root?{root:positioned.find(n=>key(n)===refKey(root.ref))?.item.occurrence??''}:{}),hubs:positioned.filter(n=>n.definition.record.role==='fact').map(n=>n.item.occurrence)};
     let offset=0;const locations=new Map<string,Bounds>();
     const ancestry=(id:string,trail=new Set<string>()):string=>{const region=regions.find(r=>r.id===id);if(!region||trail.has(id))return '0000/'+id;const next=new Set(trail);next.add(id);const rank=String(regions.indexOf(region)+1).padStart(4,'0');return region.parent?ancestry(str(region.parent),next)+'/'+rank:rank;};
     for(const [,group] of [...groups].sort(([a],[b])=>ancestry(a).localeCompare(ancestry(b)))){
@@ -779,7 +813,10 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: methodCaption(resolvedText(timing(entries, all, profile, frame, diagnostics, unavailable, options.viewProperties), profile),view,`Supplied time points, not a simulation · ${entries.filter(e=>e.definition.record.category!=='relation').length} participants · abstract numeric time axis in the author's unit.`), diagnostics, unavailable };
     if (contract.projection === 'fishbone')
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile),view,'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
-    const originalNodes = entries.filter(e => e.definition.record.category !== 'relation'), originalEdges = entries.filter(e => e.definition.record.category === 'relation');
+    const originalNodes = entries.filter(e => e.definition.record.category !== 'relation');
+    // A dimension's acyclic level connectors are drawn inside its box, not as arrows.
+    const internal = profile === 'dimensional.star@1' ? new Set(originalNodes.filter(n => dimensionLevels(n, all).ok).map(n => refKey(n.definition.ref))) : undefined;
+    const originalEdges = entries.filter(e => e.definition.record.category === 'relation' && !(internal && e.definition.record.role === 'part' && (() => { const a = endEntry(e, 0, originalNodes, all), b = endEntry(e, 1, originalNodes, all); return !!a && a === b && internal.has(refKey(a.definition.ref)) && array(e.definition.record.endpoints).every(end => object(end).member); })()));
     const nodes = layoutGraph(originalNodes, originalEdges, all, profile, frame, view, options.viewProperties).map(node => decorateNode(node, all, profile, true));
     const reservedLabels: Bounds[] = [], labelObstacles: Bounds[] = [{ x: frame.x, y: frame.y, width: frame.width, height: 45 }, ...nodes.flatMap(node => [...(node.definition.record.role==='uml.subject'?[]:[node.item.bounds]), ...node.item.primitives.flatMap(primitive => primitive.kind === 'text' ? primitive.runs.map(run => graphLabelBounds(run.text, run.x, run.y, num(run.style['font-size'], 14) * num(pathValue(node.effective, 'style.font_size'), 16) / 16, str(run.style['text-anchor'], 'start'))) : [])])];
     const priorRoutes: Point[][] = [];

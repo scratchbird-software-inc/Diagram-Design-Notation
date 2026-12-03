@@ -13747,6 +13747,7 @@
             "radial",
             "spanning_tree",
             "organic",
+            "star",
             "ladder"
           ]
         },
@@ -14145,6 +14146,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "dimensional.star@1",
             "panels.pyramid@1",
             "panels.venn@1",
             "uml.sequence@1",
@@ -14577,6 +14579,7 @@
             "radial",
             "spanning_tree",
             "organic",
+            "star",
             "ladder"
           ]
         },
@@ -15090,6 +15093,7 @@
             "radial",
             "spanning_tree",
             "organic",
+            "star",
             "ladder"
           ]
         },
@@ -44338,6 +44342,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "dimensional.star@1",
             "panels.pyramid@1",
             "panels.venn@1",
             "uml.sequence@1",
@@ -45310,6 +45315,7 @@
                 "radial",
                 "spanning_tree",
                 "organic",
+                "star",
                 "ladder"
               ],
               "x-ddn-property": "P00596",
@@ -48755,6 +48761,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "dimensional.star@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_dimensional.star@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -53964,6 +54009,7 @@
                 "radial",
                 "spanning_tree",
                 "organic",
+                "star",
                 "ladder"
               ],
               "x-ddn-property": "P00596",
@@ -82476,6 +82522,9 @@
         },
         "x_unit": {
           "$ref": "#/$defs/meta_x_unit_field"
+        },
+        "x_dim": {
+          "$ref": "#/$defs/meta_x_dim_field"
         }
       },
       "required": [],
@@ -82689,6 +82738,9 @@
         },
         "x_unit": {
           "$ref": "#/$defs/partial_meta_x_unit_field"
+        },
+        "x_dim": {
+          "$ref": "#/$defs/partial_meta_x_dim_field"
         }
       },
       "required": [],
@@ -95391,6 +95443,9 @@
         },
         "x_mindmap": {
           "$ref": "#/$defs/meta_x_mindmap_object"
+        },
+        "x_dim": {
+          "$ref": "#/$defs/meta_x_dim_object"
         }
       },
       "required": [],
@@ -95593,6 +95648,9 @@
         },
         "x_mindmap": {
           "$ref": "#/$defs/partial_meta_x_mindmap_object"
+        },
+        "x_dim": {
+          "$ref": "#/$defs/partial_meta_x_dim_object"
         }
       },
       "required": [],
@@ -95981,6 +96039,9 @@
         },
         "x_mindmap": {
           "$ref": "#/$defs/meta_x_mindmap_object"
+        },
+        "x_dim": {
+          "$ref": "#/$defs/meta_x_dim_object"
         }
       },
       "required": [],
@@ -96183,6 +96244,9 @@
         },
         "x_mindmap": {
           "$ref": "#/$defs/partial_meta_x_mindmap_object"
+        },
+        "x_dim": {
+          "$ref": "#/$defs/partial_meta_x_dim_object"
         }
       },
       "required": [],
@@ -96571,6 +96635,9 @@
         },
         "x_mindmap": {
           "$ref": "#/$defs/meta_x_mindmap_object"
+        },
+        "x_dim": {
+          "$ref": "#/$defs/meta_x_dim_object"
         }
       },
       "required": [],
@@ -96773,6 +96840,9 @@
         },
         "x_mindmap": {
           "$ref": "#/$defs/partial_meta_x_mindmap_object"
+        },
+        "x_dim": {
+          "$ref": "#/$defs/partial_meta_x_dim_object"
         }
       },
       "required": [],
@@ -381081,6 +381151,125 @@
       },
       "required": [],
       "additionalProperties": true
+    },
+    "profile_dimensional.star@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_dim_object": {
+      "type": "object",
+      "properties": {
+        "grain": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_dim_object": {
+      "type": "object",
+      "properties": {
+        "grain": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_dim_field": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "measure",
+            "key",
+            "level",
+            "attribute",
+            "degenerate"
+          ]
+        },
+        "additivity": {
+          "enum": [
+            "additive",
+            "semi",
+            "non"
+          ]
+        },
+        "scd": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_dim_field": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "measure",
+            "key",
+            "level",
+            "attribute",
+            "degenerate"
+          ]
+        },
+        "additivity": {
+          "enum": [
+            "additive",
+            "semi",
+            "non"
+          ]
+        },
+        "scd": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "$ref": "#/$defs/file"

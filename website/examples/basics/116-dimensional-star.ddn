@@ -1,0 +1,413 @@
+version ddn-next-1
+
+element sales_amount as field
+    with
+        title "amount"
+        content
+            parent SalesFact
+            ordinal 0
+        metadata
+            x_dim
+                kind measure
+element sales_quantity as field
+    with
+        title "quantity"
+        content
+            parent SalesFact
+            ordinal 1
+        metadata
+            x_dim
+                kind measure
+element sales_price as field
+    with
+        title "unit_price"
+        content
+            parent SalesFact
+            ordinal 2
+        metadata
+            x_dim
+                kind measure
+                additivity non
+element sales_order as field
+    with
+        title "order_number"
+        content
+            parent SalesFact
+            ordinal 3
+        metadata
+            x_dim
+                kind degenerate
+element sales_date as field
+    with
+        title "date_key"
+        content
+            parent SalesFact
+            ordinal 4
+        metadata
+            x_dim
+                kind key
+element sales_product as field
+    with
+        title "product_key"
+        content
+            parent SalesFact
+            ordinal 5
+        metadata
+            x_dim
+                kind key
+element sales_store as field
+    with
+        title "store_key"
+        content
+            parent SalesFact
+            ordinal 6
+        metadata
+            x_dim
+                kind key
+element SalesFact as fact
+    with
+        title "Sales"
+        members
+            item sales_amount
+            item sales_quantity
+            item sales_price
+            item sales_order
+            item sales_date
+            item sales_product
+            item sales_store
+        metadata
+            x_dim
+                grain "one row per order line"
+
+element inv_on_hand as field
+    with
+        title "quantity_on_hand"
+        content
+            parent InventoryFact
+            ordinal 0
+        metadata
+            x_dim
+                kind measure
+                additivity semi
+element inv_date as field
+    with
+        title "date_key"
+        content
+            parent InventoryFact
+            ordinal 1
+        metadata
+            x_dim
+                kind key
+element inv_product as field
+    with
+        title "product_key"
+        content
+            parent InventoryFact
+            ordinal 2
+        metadata
+            x_dim
+                kind key
+element inv_store as field
+    with
+        title "store_key"
+        content
+            parent InventoryFact
+            ordinal 3
+        metadata
+            x_dim
+                kind key
+element InventoryFact as fact
+    with
+        title "Inventory"
+        members
+            item inv_on_hand
+            item inv_date
+            item inv_product
+            item inv_store
+        metadata
+            x_dim
+                grain "one row per product per store per day"
+
+element date_key as field
+    with
+        title "date_key"
+        content
+            parent DateDim
+            ordinal 0
+        metadata
+            x_dim
+                kind key
+element date_day as field
+    with
+        title "day"
+        content
+            parent DateDim
+            ordinal 1
+element date_week as field
+    with
+        title "week"
+        content
+            parent DateDim
+            ordinal 2
+element date_month as field
+    with
+        title "month"
+        content
+            parent DateDim
+            ordinal 3
+element date_quarter as field
+    with
+        title "quarter"
+        content
+            parent DateDim
+            ordinal 4
+element date_year as field
+    with
+        title "year"
+        content
+            parent DateDim
+            ordinal 5
+element date_holiday as field
+    with
+        title "holiday"
+        content
+            parent DateDim
+            ordinal 6
+        metadata
+            x_dim
+                kind attribute
+element DateDim as dimension
+    with
+        title "Date"
+        members
+            item date_key
+            item date_day
+            item date_week
+            item date_month
+            item date_quarter
+            item date_year
+            item date_holiday
+
+element product_key as field
+    with
+        title "product_key"
+        content
+            parent ProductDim
+            ordinal 0
+        metadata
+            x_dim
+                kind key
+element product_name as field
+    with
+        title "name"
+        content
+            parent ProductDim
+            ordinal 1
+        metadata
+            x_dim
+                kind attribute
+element product_brand as field
+    with
+        title "brand"
+        content
+            parent ProductDim
+            ordinal 2
+        metadata
+            x_dim
+                kind attribute
+                scd 2
+element product_category as field
+    with
+        title "category_key"
+        content
+            parent ProductDim
+            ordinal 3
+        metadata
+            x_dim
+                kind key
+element ProductDim as dimension
+    with
+        title "Product"
+        members
+            item product_key
+            item product_name
+            item product_brand
+            item product_category
+
+element category_key as field
+    with
+        title "category_key"
+        content
+            parent CategoryDim
+            ordinal 0
+        metadata
+            x_dim
+                kind key
+element category_name as field
+    with
+        title "category"
+        content
+            parent CategoryDim
+            ordinal 1
+element category_dept as field
+    with
+        title "department"
+        content
+            parent CategoryDim
+            ordinal 2
+element CategoryDim as dimension
+    with
+        title "Category"
+        members
+            item category_key
+            item category_name
+            item category_dept
+
+element store_key as field
+    with
+        title "store_key"
+        content
+            parent StoreDim
+            ordinal 0
+        metadata
+            x_dim
+                kind key
+element store_name as field
+    with
+        title "store"
+        content
+            parent StoreDim
+            ordinal 1
+element store_city as field
+    with
+        title "city"
+        content
+            parent StoreDim
+            ordinal 2
+element store_region as field
+    with
+        title "region"
+        content
+            parent StoreDim
+            ordinal 3
+element store_manager as field
+    with
+        title "manager"
+        content
+            parent StoreDim
+            ordinal 4
+        metadata
+            x_dim
+                kind attribute
+                scd 1
+element StoreDim as dimension
+    with
+        title "Store"
+        members
+            item store_key
+            item store_name
+            item store_city
+            item store_region
+            item store_manager
+
+connect SalesFact to DateDim as ref
+    with
+        id "ref-0"
+        title "order date"
+connect SalesFact to DateDim as ref
+    with
+        id "ref-1"
+        title "ship date"
+connect SalesFact to ProductDim as ref
+    with
+        id "ref-2"
+connect SalesFact to StoreDim as ref
+    with
+        id "ref-3"
+connect InventoryFact to DateDim as ref
+    with
+        id "ref-4"
+connect InventoryFact to ProductDim as ref
+    with
+        id "ref-5"
+connect InventoryFact to StoreDim as ref
+    with
+        id "ref-6"
+connect ProductDim to CategoryDim as ref
+    with
+        id "ref-7"
+connect DateDim at day to DateDim at week as part
+    with
+        id "level-0"
+connect DateDim at day to DateDim at month as part
+    with
+        id "level-1"
+connect DateDim at month to DateDim at quarter as part
+    with
+        id "level-2"
+connect DateDim at quarter to DateDim at year as part
+    with
+        id "level-3"
+connect DateDim at week to DateDim at year as part
+    with
+        id "level-4"
+connect CategoryDim at category to CategoryDim at department as part
+    with
+        id "level-5"
+connect StoreDim at store to StoreDim at city as part
+    with
+        id "level-6"
+connect StoreDim at city to StoreDim at region as part
+    with
+        id "level-7"
+
+view "star" as "dimensional.star@1"
+    with
+        id "star"
+        title "Retail sales (star with a snowflaked category)"
+    use SalesFact
+    use DateDim
+    use ProductDim
+    use StoreDim
+    use CategoryDim
+    use "ref-0"
+    use "ref-1"
+    use "ref-2"
+    use "ref-3"
+    use "ref-7"
+    use "level-0"
+    use "level-1"
+    use "level-2"
+    use "level-3"
+    use "level-4"
+    use "level-5"
+    use "level-6"
+    use "level-7"
+
+view "constellation" as "dimensional.star@1"
+    with
+        id "constellation"
+        title "Sales and inventory sharing conformed dimensions"
+    use SalesFact
+    use InventoryFact
+    use DateDim
+    use ProductDim
+    use CategoryDim
+    use StoreDim
+    use "ref-0"
+    use "ref-1"
+    use "ref-2"
+    use "ref-3"
+    use "ref-4"
+    use "ref-5"
+    use "ref-6"
+    use "ref-7"
+    use "level-0"
+    use "level-1"
+    use "level-2"
+    use "level-3"
+    use "level-4"
+    use "level-5"
+    use "level-6"
+    use "level-7"
+

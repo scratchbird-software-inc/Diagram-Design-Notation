@@ -510,6 +510,11 @@ export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, r
         targetMark = role === 'uml.generalization' || role === 'uml.realization' ? 'triangle' : role === 'uml.extension' ? 'filled' : role === 'petri.inhibitor' ? 'circle' : /assoc|uml\.link|commpath|family\.partner|network\.attaches|fbd\.wire|ladder\.series|bpmn\.conversationlink/.test(role) ? 'none' : 'open';
     if (role === 'sysml.composition' && !sourceMark)
         sourceMark = 'filled-diamond';
+    // A dimensional ref is many at the source (fact) and one at the target (dimension) unless marked.
+    if (profile === 'dimensional.star@1' && role === 'ref') {
+        sourceMark = str(pathValue(record, 'properties.source_mark'), 'many');
+        targetMark = str(pathValue(record, 'properties.target_mark'), 'one');
+    }
     if (profile === 'erd.crowfoot@1') {
         const chen = object(metadata(record, 'x_chen'));
         const cardinal = (value) => { const c = object(value); return c.max === 'many' ? c.min === 0 ? 'zeromany' : 'many' : c.min === 0 ? 'zeroone' : 'one'; };

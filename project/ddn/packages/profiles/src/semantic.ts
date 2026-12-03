@@ -242,6 +242,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         }
     }
     if (profileId === 'erd.crowfoot@1') for (const l of links) { const ends = object(meta(l.item, 'x_endlabels')); for (const side of ['source', 'target']) { const card = object(object(meta(l.item, 'x_chen'))[side === 'source' ? 'from' : 'to']); const derived = card.min === 1 && card.max === 1 ? 'one' : card.min === 0 && card.max === 1 ? 'zeroone' : card.min === 1 && card.max === 'many' ? 'many' : card.min === 0 && card.max === 'many' ? 'zeromany' : undefined; const mark = getPath(l.item.record, 'properties.' + (side === 'source' ? 'source_mark' : 'target_mark')) ?? object(ends[side]).multiplicity ?? derived; if (mark === undefined) incomplete('Crows-foot connections require both endpoint marks', l.item.ref); else if (!['one', 'zeroone', 'many', 'zeromany'].includes(String(mark))) issue('DDN-CROWFOOT-MARK', 'Unknown crows-foot endpoint mark', l.item.ref); } }
+    if (profileId === 'dimensional.star@1') {
+        // Level connectors stay inside one dimension and must not loop; otherwise they are drawn as plain arrows.
+        const levels = links.filter(l => role(l.item) === 'part'), next = new Map<string, string[]>();
+        for (const l of levels) { const a = resolve(l.ends[0]?.member, l.item), b = resolve(l.ends[1]?.member, l.item); if (!a || !b || key(l.from) !== key(l.to) || role(l.from) !== 'dimension') issue('DDN-DIM-LEVEL', 'A hierarchy level connector joins two fields of the same dimension', l.item.ref, 'warning'); else next.set(key(a), [...(next.get(key(a)) ?? []), key(b)]); }
+        const state = new Map<string, number>(), loops = (k: string): boolean => { if (state.get(k) === 1) return true; if (state.get(k) === 2) return false; state.set(k, 1); const found = (next.get(k) ?? []).some(loops); state.set(k, 2); return found; };
+        if ([...next.keys()].some(loops)) issue('DDN-DIM-LEVEL', 'Hierarchy levels form a cycle and cannot be drawn as a level tree');
+    }
     if (profileId === 'uml.deployment@1' || profileId === 'c4.deployment@1') for(const region of regions) {
         if(region.scope !== undefined) { const scope = resolve(region.scope); if(!scope || !['uml.node','uml.device','uml.executionenv'].includes(role(scope))) issue('DDN-DEPLOYMENT-SCOPE','Deployment regions must scope a node, device or execution environment'); }
     }

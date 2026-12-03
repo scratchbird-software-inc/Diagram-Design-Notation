@@ -60,6 +60,7 @@
 | panels.journey@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | matrix.storymap@1 | matrix | MT01 | {"projection.options.duplicates":{"kind":"literal","value":"join"}} |
 | erd.crowfoot@1 | graph | MT01 | {"appearance.body":{"kind":"literal","value":"title"}} |
+| dimensional.star@1 | graph | MT01 | {"layout.algorithm":{"kind":"literal","value":"star"}} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |

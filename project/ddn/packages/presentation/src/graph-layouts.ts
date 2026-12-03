@@ -1,7 +1,7 @@
 import type { Bounds } from '@ddn/types';
 export interface LayoutNode { readonly id: string; readonly bounds: Bounds; readonly pinned?: boolean; readonly group?: string }
 export interface LayoutLink { readonly from: string; readonly to: string; readonly side?: 'left' | 'right' }
-export interface LayoutSettings { readonly algorithm?: string; readonly gap?: number; readonly row_gap?: number; readonly columns?: number; readonly direction?: string; readonly root?: string; readonly width?: number; readonly height?: number; readonly mindmapProfile?: boolean }
+export interface LayoutSettings { readonly algorithm?: string; readonly gap?: number; readonly row_gap?: number; readonly columns?: number; readonly direction?: string; readonly root?: string; readonly width?: number; readonly height?: number; readonly mindmapProfile?: boolean; readonly hubs?: readonly string[] }
 /** Deterministic client-side layouts. Every loop is bounded by model size or an
  * explicit relaxation count; authored pins always win over automatic placement. */
 export function graphLayout(nodes: readonly LayoutNode[], links: readonly LayoutLink[], settings: LayoutSettings = {}): ReadonlyMap<string, Bounds> {
@@ -112,6 +112,30 @@ export function graphLayout(nodes: readonly LayoutNode[], links: readonly Layout
             const perDepth=new Map<number,number[]>();nodes.forEach((_,i)=>{const d=depths.get(i)??0;const peers=perDepth.get(d)??[];peers.push(i);perDepth.set(d,peers);});
             for(const [depth,peers]of perDepth)peers.forEach((i,j)=>{const radius=depth===0?0:Math.max(depth*stepX,peers.length*stepX/(2*Math.PI)),angle=j/peers.length*2*Math.PI-Math.PI/2;xy[i]={x:radius*Math.cos(angle),y:radius*Math.sin(angle)};});
         }
+    } else if(algorithm==='star'){
+        // Each hub (a fact) is the centre of its own star with its neighbours on a ring;
+        // nodes further out continue along their parent's direction. Hubs sit side by side
+        // and a node next to two hubs (a conformed dimension) sits between them.
+        intrinsic=true;
+        const near=nodes.map((_,i)=>[...new Set([...outgoing[i]!,...incoming[i]!])]),diag=Math.hypot(width,height)+gap/2;
+        let hubs=(settings.hubs??[]).map(id=>index.get(id)).filter((i):i is number=>i!==undefined);
+        if(!hubs.length)hubs=roots.filter(i=>outgoing[i]!.length);if(!hubs.length)hubs=[roots[0]!];
+        const isHub=new Set(hubs),shared=nodes.map((_,i)=>i).filter(i=>!isHub.has(i)&&near[i]!.filter(j=>isHub.has(j)).length>1),done=new Set([...hubs,...shared]);
+        const radius=hubs.map(h=>Math.max(diag,near[h]!.filter(i=>!done.has(i)).length*diag/(2*Math.PI)));
+        let x=0;const centre=hubs.map((h,k)=>{if(k)x+=radius[k-1]!+radius[k]!+2*diag;return x;});
+        const put=(i:number,cx:number,cy:number)=>{xy[i]={x:cx-nodes[i]!.bounds.width/2,y:cy-nodes[i]!.bounds.height/2};done.add(i);};
+        hubs.forEach((h,k)=>{put(h,centre[k]!,0);const ring=near[h]!.filter(i=>!done.has(i)),queue:[number,number,number][]=[];
+            ring.forEach((i,j)=>{const a=j/ring.length*2*Math.PI-Math.PI/2;put(i,centre[k]!+radius[k]!*Math.cos(a),radius[k]!*Math.sin(a));queue.push([i,a,radius[k]!]);});
+            for(let q=0;q<queue.length;q++){const [p,a,r]=queue[q]!,kids=near[p]!.filter(i=>!done.has(i)&&!isHub.has(i));
+                kids.forEach((i,j)=>{const b=a+(j-(kids.length-1)/2)*diag/(r+diag),c=r+diag;put(i,centre[k]!+c*Math.cos(b),c*Math.sin(b));queue.push([i,b,c]);});}});
+        // Shared nodes stand in a column between their hubs, each followed by the nodes further out from it.
+        const columnsAt=new Map<number,number[]>();
+        for(const i of shared){const ks=hubs.map((h,k)=>near[i]!.includes(h)?k:-1).filter(k=>k>=0),cx=(centre[ks[0]!]!+centre[ks.at(-1)!]!)/2,list=columnsAt.get(cx)??[];list.push(i);
+            for(let q=list.length-1;q<list.length;q++)for(const j of near[list[q]!]!)if(!done.has(j)&&!isHub.has(j)&&!list.includes(j))list.push(j);
+            list.forEach(j=>done.add(j));columnsAt.set(cx,list);}
+        for(const [cx,list] of columnsAt)list.forEach((i,j)=>put(i,cx,(j-(list.length-1)/2)*stepY));
+        let bottom=Math.max(...[...done].map(i=>xy[i]!.y+nodes[i]!.bounds.height))+rowGap;
+        let c=0;nodes.forEach((_,i)=>{if(!done.has(i)){xy[i]={x:(c%columns)*stepX,y:bottom+Math.floor(c/columns)*stepY};c++;}});
     } else if(algorithm==='circular'){
         const radius=Math.max(stepX,n*stepX/(2*Math.PI));xy.forEach((p,i)=>{const angle=i/n*2*Math.PI-Math.PI/2;p.x=radius*Math.cos(angle);p.y=radius*Math.sin(angle);});
     } else if(algorithm==='grouped'){

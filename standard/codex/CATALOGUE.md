@@ -131,7 +131,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C085 | UML modelling | GO | uml.structure@1, uml.structure@2, uml.deployment@1, uml.composite@1, uml.usecase@1, state.flat@1, uml.usecase@2, uml.usecase@3, uml.sequence@1, uml.sequence@2, uml.communication@1, uml.communication@2, uml.object@1, uml.object@2, state.composite@1, uml.statemachine@1, uml.activity@1, uml.activity@2, uml.timing@1, uml.timing@2, uml.interaction_overview@1, uml.interaction_overview@2, uml.profile@1 | 30 / 22 |
 | C086 | ArchiMate modelling | NO-GO | archimate.basic@1 | 4 / 3 |
 | C087 | Architecture decision records | GO |  | 29 / 21 |
-| C088 | Entity relationship diagrams | GO | chen.basic@1, chen.binary@2, chen.nary@3, erd.crowfoot@1, orm.basic@1 | 30 / 20 |
+| C088 | Entity relationship diagrams | GO | chen.basic@1, chen.binary@2, chen.nary@3, erd.crowfoot@1, orm.basic@1, dimensional.star@1 | 30 / 20 |
 | C089 | Data-flow diagrams | GO | dfd.gane_sarson@1, dfd.yourdon@1 | 28 / 21 |
 | C090 | Dataset lineage | GO |  | 29 / 23 |
 | C091 | Job and run lineage | GO |  | 34 / 26 |

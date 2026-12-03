@@ -10,9 +10,9 @@ The site uses the new `ddn-next-1` language and current DDN implementations. Thi
 
 ## What to review
 
-For an AI assistant, attach [ddn-ai-reference.txt](guide/ddn-ai-reference.txt) and describe the desired result. This is one self-contained plain-text authoring reference, including all 153 profiles; it is generated from the maintained contracts and checked with executable examples.
+For an AI assistant, attach [ddn-ai-reference.txt](guide/ddn-ai-reference.txt) and describe the desired result. This is one self-contained plain-text authoring reference, including all 156 profiles; it is generated from the maintained contracts and checked with executable examples.
 
-1. Open the [gallery](gallery/index.html). It covers 153 of the 155 adopted profiles (the two Chebotko profiles have no gallery example yet), nine variation sheets and 166 example files containing 474 views. The original 163 converted files and 466 views are preserved; [paper and stationery](features/paper.html), [appearance standards and image symbols](features/appearance.html) add eight views. Search by profile or title; use the corpus tab to explore every source entry.
+1. Open the [gallery](gallery/index.html). It covers 154 of the 156 adopted profiles (the two Chebotko profiles have no gallery example yet), nine variation sheets and 170 example files containing 479 views. The original 163 converted files and 466 views are preserved; [paper and stationery](features/paper.html), [appearance standards and image symbols](features/appearance.html) add eight views. Search by profile or title; use the corpus tab to explore every source entry.
 2. Choose **View**, **Design** or **Verify** beside an example. The selected example and view open in the actual standalone implementation. The viewer is read-only. The designer adds visual commands, editable source, undo/redo and downloads. The verifier reports source and semantic diagnostics.
 3. In the designer, change source or use an editing command, apply it, inspect the result and export the selected view. Save source through the browser download action; changes are not written back to this repository automatically.
 4. Try ERD details and ports, diagram relationships, charts, matrices, maps, composed views, drilldown, layout/style variations and isometric depth. Compare the displayed result with its downloadable source.
@@ -39,6 +39,6 @@ The one-time `tooling/website/migrate-*.mjs` tools are separate migration eviden
 
 The drilldown example intentionally preserves its historical, dated frozen image as a static declared SVG asset. Its old version text is part of the snapshot, not an executable runtime or accepted source dialect. All gallery captures are produced by the new viewer.
 
-These are the bounded implementations of the 155 adopted profiles, not a claim of every feature in every external diagramming standard. PDF/DOCX/ODT adapters, shared editing and commercial services are outside these standalone tools. The complete review bundles contain all profiles; this review does not constitute size-budget or production-release qualification.
+These are the bounded implementations of the 156 adopted profiles, not a claim of every feature in every external diagramming standard. PDF/DOCX/ODT adapters, shared editing and commercial services are outside these standalone tools. The complete review bundles contain all profiles; this review does not constitute size-budget or production-release qualification.
 
 Gallery builds use an isolated Fontconfig configuration with the shipped, hash-checked Inter, Source Serif 4, JetBrains Mono and Caveat resources, plus the attributed DejaVu Sans fallback fixture. System font installations cannot change the generated geometry. Linux builds need Fontconfig (`fc-match`); Chromium system dependencies provide it on CI. These build settings do not change the browser utilities’ user-selected fonts.

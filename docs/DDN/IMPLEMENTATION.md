@@ -1,6 +1,6 @@
 # Complete DDN implementation
 
-The viewer, visual designer and verifier under `project/ddn` implement the redesigned `ddn-next-1` dialect and all **155 adopted bounded profiles**. The incompatible proof of concept is excluded. [Build and embedding instructions](../../project/ddn/README.md) describe the offline HTML and ESM artifacts. The [coverage index](PROFILE-COVERAGE.md) links every implemented profile to its exact scope and exclusions.
+The viewer, visual designer and verifier under `project/ddn` implement the redesigned `ddn-next-1` dialect and all **156 adopted bounded profiles**. The incompatible proof of concept is excluded. [Build and embedding instructions](../../project/ddn/README.md) describe the offline HTML and ESM artifacts. The [coverage index](PROFILE-COVERAGE.md) links every implemented profile to its exact scope and exclusions.
 
 The [paper and stationery comparison](../../website/features/paper.html) adds
 plain paper, sticky notes, layered pads, four shadow silhouettes, push-pins,
@@ -22,7 +22,7 @@ diagram source. Company packs can be imported and copied into user presets;
 central administration and distribution remain Weaver service work. See the
 [appearance guide](APPEARANCE.md) and [font resource guide](FONTS.md).
 
-The current gallery contains **169 example files and 477 views**, preserving all 163 converted original files and 466 views. The maintained suites cover all 155 bounded profiles, source decoding, semantic verification, editing, workers, capture and offline browser delivery. Reproduce qualification with the commands below; current public migration evidence is recorded in [the migration notes](../MIGRATION.md).
+The current gallery contains **170 example files and 479 views**, preserving all 163 converted original files and 466 views. The maintained suites cover all 156 bounded profiles, source decoding, semantic verification, editing, workers, capture and offline browser delivery. Reproduce qualification with the commands below; current public migration evidence is recorded in [the migration notes](../MIGRATION.md).
 
 ## Delivered behavior
 
@@ -33,7 +33,7 @@ The viewer supports multiple placed views, selection, inspection, expansion, pan
 Decision input matching, bounded overlap/coverage analysis, declared flat-state traces and CPM calculations are available without model mutation. The floating Item details form exposes applicable analysis, with complete
 property values and inheritance available in a collapsed disclosure. Authored actions and expressions are never executed. Full FEEL, Petri/PLC execution, full UML/BPMN/SysML execution and other excluded engines are not implied by their diagram profiles.
 
-The designer selects a method and permitted profile; filters its primary palette; reuses eligible existing context items; and constrains connection choices by endpoint rules. Schema-driven controls edit projection settings, metadata, members, endpoints, qualifiers, typed datasets and workarea properties. Data-derived geometry is controlled by its inputs and projection settings. The shared command service also covers titles, occurrences, geometry, source text, draft bodies, explicit column conversion, selected field details, provisional domains, notes, deletion and lifecycle transitions. Empty drafts work for all 155 profiles.
+The designer selects a method and permitted profile; filters its primary palette; reuses eligible existing context items; and constrains connection choices by endpoint rules. Schema-driven controls edit projection settings, metadata, members, endpoints, qualifiers, typed datasets and workarea properties. Data-derived geometry is controlled by its inputs and projection settings. The shared command service also covers titles, occurrences, geometry, source text, draft bodies, explicit column conversion, selected field details, provisional domains, notes, deletion and lifecycle transitions. Empty drafts work for all 156 profiles.
 
 The parser supports indentation, quoted punctuation, qualified references, cyclic include closure, sparse dotted rows, raw note/draft blocks, property records and typed templates. Targeted edits preserve unrelated comments, quotes, BOM and newline conventions. Invalid source retains a visibly labeled last valid scene. Named datasets support typed numeric, boolean and null rows; source-preserving edits retain their identities. Undo/redo uses bounded source patches.
 
@@ -53,7 +53,7 @@ The native single-file viewer and designer pass their raw and gzip gates. The vi
 
 ## Evidence and qualification
 
-Maintained tests cover every profile through source decoding, semantic verification, defaults and finite scene generation; every profile also has a progressive creation/first-item/undo/redo test. Real-browser tests exercise all 155 profiles through workers and offline SVG capture, alongside editing, local assets, composed views, analysis, source preservation, provider transactions and lifecycle authority. Family tests check concrete algorithms, symbols, invalid inputs and contract bounds. Registration counts alone are not implementation evidence.
+Maintained tests cover every profile through source decoding, semantic verification, defaults and finite scene generation; every profile also has a progressive creation/first-item/undo/redo test. Real-browser tests exercise all 156 profiles through workers and offline SVG capture, alongside editing, local assets, composed views, analysis, source preservation, provider transactions and lifecycle authority. Family tests check concrete algorithms, symbols, invalid inputs and contract bounds. Registration counts alone are not implementation evidence.
 
 Generated test logs, qualification witnesses, screenshots, size manifests and performance observations stay in `.work`. The maintained [DDN website](../../website/index.html) maintains its own browser bundles, converted sources and gallery captures under `website/`. Reproduce the implementation checks with:
 

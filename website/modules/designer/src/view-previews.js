@@ -62,6 +62,7 @@ const profiles = {
     'panels.journey@1': ['journey'],
     'matrix.storymap@1': ['storymap'],
     'erd.crowfoot@1': ['erd', 1],
+    'dimensional.star@1': ['star'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -224,6 +225,15 @@ function preview(document, example) {
                 circle(69, 31, 2, colours[0], true);
                 circle(69, 64, 2, colours[1], true);
             }
+            break;
+        }
+        case 'star': {
+            path('M62,40L42,24M98,40L118,24M62,56L42,72M98,56L118,72', muted);
+            box(62, 32, 36, 32, colours[0], 2);
+            box(8, 8, 34, 22, colours[1]);
+            box(118, 8, 34, 22, colours[2]);
+            box(8, 66, 34, 22, colours[2]);
+            box(118, 66, 34, 22, colours[1]);
             break;
         }
         case 'class':
