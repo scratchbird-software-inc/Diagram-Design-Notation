@@ -45,5 +45,21 @@ export declare function resolveRecord(records: readonly IndexedRecord[], file: s
 export declare function enclosingDefinitions(records: readonly IndexedRecord[], target: IndexedRecord): IndexedRecord[];
 export declare function normalizedReference(value: Json | undefined): value is Record<string, Json>;
 export declare function safeLocation(from: string, target: string): string | undefined;
+/** A contract role list admits a role when it names it, or when it is the wildcard `*` (any element or member). */
+export declare function contractAdmits(roles: readonly string[], role: string): boolean;
+/**
+ * The roles an endpoint presents to a relation contract, most specific first.
+ * A member endpoint presents the member's own role and its owner's role (a
+ * contract written for the owner, such as UML delegation to a port, still
+ * applies); a dataset column presents `field`; a whole dataset presents
+ * `dataset`; otherwise the owning definition's role.
+ */
+export declare function endpointRoles(records: readonly IndexedRecord[], file: string, end: Record<string, Json> | undefined, owner: IndexedRecord): string[];
+/**
+ * Relations declared outside every view are file-level content of the main
+ * workarea. They are checked against the native ddn@1 relation contracts,
+ * with the same arity, self, endpoint-role and member checks a view applies.
+ */
+export declare function fileLevelRelationDiagnostics(records: readonly IndexedRecord[]): Diagnostic[];
 export declare function nativeProfileDiagnostics(normalized: Json, view: IndexedRecord, records: readonly IndexedRecord[], review?: boolean): Diagnostic[];
 export {};

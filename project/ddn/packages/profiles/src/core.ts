@@ -124,6 +124,66 @@ export function safeLocation(from: string, target: string): string | undefined {
     }
     return parts.join('/');
 }
+/** A contract role list admits a role when it names it, or when it is the wildcard `*` (any element or member). */
+export function contractAdmits(roles: readonly string[], role: string): boolean { return roles.includes('*') || roles.includes(role); }
+/**
+ * The roles an endpoint presents to a relation contract, most specific first.
+ * A member endpoint presents the member's own role and its owner's role (a
+ * contract written for the owner, such as UML delegation to a port, still
+ * applies); a dataset column presents `field`; a whole dataset presents
+ * `dataset`; otherwise the owning definition's role.
+ */
+export function endpointRoles(records: readonly IndexedRecord[], file: string, end: Record<string, Json> | undefined, owner: IndexedRecord): string[] {
+    if (owner.owner === 'data')
+        return [isRecord(end?.member) ? 'field' : 'dataset'];
+    const own = typeof owner.record.role === 'string' ? owner.record.role : 'object';
+    const member = isRecord(end?.member) ? resolveRecord(records, file, end.member) : undefined;
+    return member && typeof member.record.role === 'string' && member.record.role !== own ? [member.record.role, own] : [own];
+}
+/** The arity, self, endpoint-role and member checks one relation contract applies to one relation. */
+function checkRelation(records: readonly IndexedRecord[], edge: IndexedRecord, contract: { source_roles: readonly string[]; target_roles: readonly string[]; member_endpoints: boolean; self_allowed: boolean }, role: string, ends: Record<string, Json>[], a: IndexedRecord | undefined, b: IndexedRecord | undefined, issue: (code: string, message: string) => void): void {
+    if (ends.length !== 2)
+        return issue('DDN-RELATION-ARITY', `${role} requires two endpoints`);
+    if (!a || !b)
+        return;
+    if (!contract.self_allowed && a.file === b.file && a.ref.id === b.ref.id)
+        issue('DDN-RELATION-SELF', `${role} does not permit a self connection`);
+    const ar = endpointRoles(records, edge.file, ends[0], a), br = endpointRoles(records, edge.file, ends[1], b);
+    if (!ar.some(r => contractAdmits(contract.source_roles, r)) || !br.some(r => contractAdmits(contract.target_roles, r)))
+        issue('DDN-RELATION-ENDPOINT', `Endpoint roles ${ar[0]} → ${br[0]} are not allowed for ${role}`);
+    if (!contract.member_endpoints && ends.some(x => x.member !== undefined))
+        issue('DDN-RELATION-MEMBER', `${role} does not permit member endpoints`);
+}
+/**
+ * Relations declared outside every view are file-level content of the main
+ * workarea. They are checked against the native ddn@1 relation contracts,
+ * with the same arity, self, endpoint-role and member checks a view applies.
+ */
+export function fileLevelRelationDiagnostics(records: readonly IndexedRecord[]): Diagnostic[] {
+    const result: Diagnostic[] = [];
+    const profile = getProfile('ddn@1');
+    if (!profile)
+        return result;
+    const key = (x: IndexedRecord) => x.file + '\0' + x.ref.id;
+    const placed = new Set<string>();
+    for (const appearance of records.filter(x => x.owner === 'appearance')) {
+        const target = resolveRecord(records, appearance.file, appearance.record.target);
+        if (target) placed.add(key(target));
+    }
+    for (const edge of records.filter(x => x.owner === 'definition' && x.record.category === 'relation' && !placed.has(key(x)))) {
+        const issue = (code: string, message: string) => result.push({ code, severity: 'error', message, target: edge.ref, rule: 'ddn.native.ddn@1' });
+        const role = typeof edge.record.role === 'string' ? edge.record.role : 'assoc';
+        if (!profile.relation_roles.includes(role)) {
+            issue('DDN-PROFILE-RELATION', `${role} is not allowed in ddn@1`);
+            continue;
+        }
+        const contract = profile.relation_endpoint_contracts.find(x => x.role === role);
+        const ends = Array.isArray(edge.record.endpoints) ? edge.record.endpoints.filter(isRecord) : [];
+        if (contract)
+            checkRelation(records, edge, contract, role, ends, resolveRecord(records, edge.file, ends[0]?.definition), resolveRecord(records, edge.file, ends[1]?.definition), issue);
+    }
+    return result;
+}
 export function nativeProfileDiagnostics(normalized: Json, view: IndexedRecord, records: readonly IndexedRecord[], review = false): Diagnostic[] {
     const result: Diagnostic[] = [];
     const profileId = typeof view.record.profile === 'string' ? view.record.profile : 'ddn@1';
@@ -193,21 +253,8 @@ export function nativeProfileDiagnostics(normalized: Json, view: IndexedRecord, 
             continue;
         }
         const contract = relationProfile.relation_endpoint_contracts.find(x => x.role === role);
-        if (!contract)
-            continue;
-        if (ends.length !== 2) {
-            issue('DDN-RELATION-ARITY', `${role} requires two endpoints`, edge.ref);
-            continue;
-        }
-        if (!a || !b)
-            continue;
-        if (!contract.self_allowed && a.file === b.file && a.ref.id === b.ref.id)
-            issue('DDN-RELATION-SELF', `${role} does not permit a self connection`, edge.ref);
-        const ar = typeof a.record.role === 'string' ? a.record.role : 'object', br = typeof b.record.role === 'string' ? b.record.role : 'object';
-        if (!contract.source_roles.includes(ar) || !contract.target_roles.includes(br))
-            issue('DDN-RELATION-ENDPOINT', `Endpoint roles ${ar} → ${br} are not allowed for ${role}`, edge.ref);
-        if (!contract.member_endpoints && ends.some(x => x.member !== undefined))
-            issue('DDN-RELATION-MEMBER', `${role} does not permit member endpoints`, edge.ref);
+        if (contract)
+            checkRelation(records, edge, contract, role, ends, a, b, (code, message) => issue(code, message, edge.ref));
     }
     if (mindmap) {
         const algorithm = getPath(view.record, 'layout.algorithm');

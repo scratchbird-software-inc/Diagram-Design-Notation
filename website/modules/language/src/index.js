@@ -326,6 +326,8 @@ class Decoder {
     serial = 0;
     usedIds = new Set();
     reservedIds = new Set();
+    // Authored ids across every file of the work area, with the files that declare them.
+    authoredIds = new Map();
     names = new Map();
     options;
     templateScope;
@@ -394,8 +396,13 @@ class Decoder {
                             continue;
                         }
                         const tokens = words(property.text);
-                        if (tokens[0]?.raw === 'id' && tokens[1])
-                            this.reservedIds.add(decodeText(property.text.slice(tokens[1].start)));
+                        if (tokens[0]?.raw === 'id' && tokens[1]) {
+                            const authored = decodeText(property.text.slice(tokens[1].start));
+                            this.reservedIds.add(authored);
+                            const files = this.authoredIds.get(authored) ?? new Set();
+                            files.add(this.current.id);
+                            this.authoredIds.set(authored, files);
+                        }
                         child = this.blockEnd(child, stop);
                     }
                 }
@@ -987,7 +994,7 @@ class Decoder {
             this.sequence(index + 1, end, line.indent, { kind: 'element', record, owner: 'publication' }, node.children);
             return;
         }
-        if (keyword === 'element' || (!['connect', 'relation', 'use', 'notes', 'data', 'source', 'asset', 'template', 'draft', 'fields', 'endpoint'].includes(keyword) && ['view', 'element'].includes(ctx.kind))) {
+        if (keyword === 'element' || (!['connect', 'bind', 'relation', 'use', 'notes', 'data', 'source', 'asset', 'template', 'draft', 'fields', 'endpoint'].includes(keyword) && ['view', 'element'].includes(ctx.kind))) {
             if (ctx.recipe === 'bar' && keyword !== 'element') {
                 const value = ws.at(-1);
                 if (ws.length < 2)
@@ -1155,11 +1162,13 @@ class Decoder {
             }
             return;
         }
-        if (keyword === 'connect' || keyword === 'relation') {
+        if (keyword === 'connect' || keyword === 'relation' || keyword === 'bind') {
+            if (keyword === 'bind' && ctx.kind !== 'file')
+                throw Error('bind declares a file-level binding; write it outside views');
             if (!['file', 'view'].includes(ctx.kind))
                 throw Error('Relations belong at file or view scope');
-            const as = clause('as'), named = clause('named');
-            let role = as >= 0 ? decodeText(tail(as + 1, named > as ? named : ws.length)) : ctx.recipe === 'erd' || ctx.recipe === 'mindmap' ? 'assoc' : '';
+            const as = keyword === 'bind' ? -1 : clause('as'), named = keyword === 'bind' ? -1 : clause('named');
+            let role = keyword === 'bind' ? 'binds' : as >= 0 ? decodeText(tail(as + 1, named > as ? named : ws.length)) : ctx.recipe === 'erd' || ctx.recipe === 'mindmap' ? 'assoc' : '';
             if (!role)
                 throw Error('Choose a relationship role with as');
             const name = keyword === 'relation' ? decodeText(tail(1, as)) : named >= 0 ? decodeText(tail(named + 1)) : undefined;
@@ -1185,7 +1194,29 @@ class Decoder {
                 }
                 return result;
             };
-            if (keyword === 'connect') {
+            // `bind X to Dataset.field`: each side is an owner, optionally followed by `.member`
+            // (the last dot outside quotes). It is the file-level `binds` relation.
+            const dotted = (raw, start) => {
+                const text = raw.trim();
+                let quoted = false, dot = -1;
+                for (let i = 0; i < text.length; i++) {
+                    if (text[i] === '"')
+                        quoted = !quoted;
+                    else if (text[i] === '.' && !quoted)
+                        dot = i;
+                }
+                if (dot <= 0 || dot === text.length - 1)
+                    return { definition: this.reference(text, start) };
+                return { definition: this.reference(text.slice(0, dot), start), member: this.reference(text.slice(dot + 1), start + dot + 1, 'member') };
+            };
+            if (keyword === 'bind') {
+                const to = clause('to');
+                if (to < 0 || to === 1 || to === ws.length - 1)
+                    throw Error('bind requires bind Element to Dataset.field');
+                record.endpoints = [dotted(tail(1, to), line.contentStart + ws[1].start), dotted(tail(to + 1), line.contentStart + ws[to + 1].start)];
+                this.sequence(index + 1, end, line.indent, { kind: 'element', record, owner: 'definition' }, node.children);
+            }
+            else if (keyword === 'connect') {
                 const to = clause('to');
                 if (to < 0)
                     throw Error('connect requires to');
@@ -1337,6 +1368,10 @@ class Decoder {
             this.parseFile(include);
     }
     resolve() {
+        // An authored id is unique within the work area, not only within its file.
+        for (const [authored, files] of this.authoredIds)
+            if (files.size > 1)
+                this.diagnostics.push({ code: 'reference.id-duplicate', severity: 'error', message: 'An authored id must be unique within the work area: ' + authored + ' is declared in ' + [...files].sort().join(', ') });
         const remap = new Map();
         for (const item of this.allocations) {
             const current = asString(item.record.id);
@@ -1563,7 +1598,16 @@ class Decoder {
                                 this.diagnostics.push({ code: 'reference.appearance-target', severity: 'error', message: 'Endpoint occurrence must target an existing definition', target: entry.ref });
                         }
                     }
-                    if (isRecord(ep.member) && definition) {
+                    if (isRecord(ep.member) && definition?.kind === 'data') {
+                        // A dataset endpoint's member is one of its declared columns, matched by column id or label.
+                        const id = asString(ep.member.id), name = asString(ep.member.name, id);
+                        const columns = asArray(definition.record.columns).map(asRecord).filter(column => id ? column.id === id : column.id === name || column.label === name);
+                        if (columns.length === 1)
+                            ep.member = { file: definition.file, id: asString(columns[0].id) };
+                        else
+                            this.diagnostics.push({ code: 'reference.member', severity: 'error', message: 'Missing or ambiguous endpoint member: ' + name, target: entry.ref });
+                    }
+                    else if (isRecord(ep.member) && definition) {
                         const id = asString(ep.member.id), name = asString(ep.member.name, id), file = asString(ep.member.file, definition.file);
                         const candidates = asArray(definition.record.members).map(ref => resolveReference(this.bundle, definition.file, ref)).filter(x => x && x.file === file && (id ? x.record.id === id : x.record.id === name || x.record.title === name || x.record.name === name));
                         const site = this.references.find(s => s.reference === ep.member);

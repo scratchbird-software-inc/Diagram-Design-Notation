@@ -9,7 +9,8 @@ file = { root_statement } , EOF ;
 
 root_statement = version | include | stylesheet | workarea | defaults
                | view | short_view | document | element | data
-               | source | notes | asset | template | connection | relation ;
+               | source | notes | asset | template | connection | relation
+               | binding ;
 
 version = "version" , CONTRACT , NL ;
 include = "include" , LOCATION , NL ;
@@ -49,6 +50,10 @@ connection = "connect" , endpoint , "to" , endpoint ,
              [ "as" , ROLE ] , [ "named" , NAME ] , [ title ] , NL ,
              [ INDENT , { with_block } , DEDENT ] ;
 endpoint = REFERENCE , [ "at" , MEMBER ] ;
+(* File level only. Each side is REFERENCE [ "." MEMBER ]; the last "." outside
+   quotes separates the member. Equivalent to connect ... to ... at ... as binds. *)
+binding = "bind" , bound , "to" , bound , NL ;
+bound = REFERENCE , [ "." , MEMBER ] ;
 relation = "relation" , NAME , "as" , ROLE , [ title ] , NL ,
            INDENT , { endpoint_statement | with_block } , DEDENT ;
 endpoint_statement = "endpoint" , endpoint , NL ,

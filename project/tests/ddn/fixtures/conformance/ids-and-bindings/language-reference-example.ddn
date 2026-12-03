@@ -1,0 +1,13 @@
+data Customers
+    id.name.email
+    1.Ada."ada@example.com"
+
+element NameBox as ui.input
+element Form as entity
+    fields
+        Name
+element CustomerGrid as ui.list
+
+bind NameBox to Customers.name
+bind Form.Name to Customers.name
+bind CustomerGrid to Customers

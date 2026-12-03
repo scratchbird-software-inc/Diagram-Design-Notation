@@ -1,0 +1,8 @@
+data Customers
+    id.name.email
+    1.Ada."ada@example.com"
+
+element Form as entity
+    fields
+        Name
+bind Form.Name to Customers.name

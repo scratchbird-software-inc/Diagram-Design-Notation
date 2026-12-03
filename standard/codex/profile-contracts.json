@@ -3850,12 +3850,13 @@
         "profile": "ddn@1",
         "role": "binds",
         "source_roles": [
-          "binding",
-          "domain"
+          "*"
         ],
         "target_roles": [
           "binding",
+          "dataset",
           "domain",
+          "field",
           "sql_domain",
           "sql_type"
         ],
@@ -3873,7 +3874,7 @@
         "self_allowed": true,
         "canonical_pattern": "RL75",
         "canonical_direction": "reverse",
-        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks. A data binding may start at any element or member; a dataset column endpoint presents the role field and a whole dataset presents dataset."
       },
       {
         "profile": "ddn@1",

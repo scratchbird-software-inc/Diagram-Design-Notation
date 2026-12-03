@@ -7599,9 +7599,9 @@
   "RL83": {
     "id": "RL83",
     "name": "binds",
-    "source": "Field Port",
-    "target": "Field Port",
-    "meaning_and_direction": "Members/endpoints are paired by a declared interface or join contract",
+    "source": "Any element or member",
+    "target": "Field Port Dataset",
+    "meaning_and_direction": "Members/endpoints are paired by a declared interface or join contract; a data binding pairs an element or member with the field, column or dataset that holds its data",
     "qualifiers_and_rules": "Mapping vs equality vs join roles distinct; domains/shapes/directions checked under role contract",
     "source_ids": [
       "EL10",
@@ -7609,10 +7609,11 @@
     ],
     "target_ids": [
       "EL10",
-      "EL11"
+      "EL11",
+      "EL12"
     ],
     "create_and_use": "Resolve endpoints; select registered relation role from the active method; create through connector/form/source/import; preserve qualifiers; verify before committing a completed relation.",
-    "notation_example": "binds Field1 Field2",
+    "notation_example": "bind NameBox to Customers.name",
     "used_by_processes": [
       "C079",
       "C089"

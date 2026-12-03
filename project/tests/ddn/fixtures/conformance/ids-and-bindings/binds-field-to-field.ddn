@@ -1,0 +1,8 @@
+erd Model
+    Customer
+        Key.int
+        name.varchar(25)
+    Order
+        Key.int
+        CustomerKey.int
+    connect Customer at Key to Order at CustomerKey as binds

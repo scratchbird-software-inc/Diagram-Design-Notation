@@ -54,7 +54,8 @@ test('native imports in a fresh host register exactly native rules and immutable
  const options=createNativeRuntimeOptions(),pack=options.packs[0];
  assert.equal(options.packs.length,1);assert.equal(pack.manifest.id,'ddn-native');
  assert.deepEqual(pack.manifest.profiles,nativeProfileIds);
- assert.deepEqual(pack.registrations.rules.map(rule=>rule.profiles[0]),nativeProfileIds);
+ assert.deepEqual(pack.registrations.rules.filter(rule=>rule.profiles.length).map(rule=>rule.profiles[0]),nativeProfileIds);
+ assert.deepEqual(pack.registrations.rules.filter(rule=>!rule.profiles.length).map(rule=>rule.id),['ddn.native.file-relations']);
  assert.equal(Object.keys(codex.profiles).length,4);
  assert.deepEqual(installedCatalogueFamilies(),['native']);
  assert.ok(Object.isFrozen(pack.manifest.profiles));assert.ok(Object.isFrozen(pack.manifest.languages));

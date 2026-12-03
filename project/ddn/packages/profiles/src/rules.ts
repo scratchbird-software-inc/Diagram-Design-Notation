@@ -1,7 +1,25 @@
 import type { Diagnostic, RuleDefinition } from '../../types/src/core.js';
-import { indexRecords, resolveRecord, enclosingDefinitions, nativeProfileDiagnostics, nativeProfileIds, type IndexedRecord } from './core.js';
+import { indexRecords, resolveRecord, enclosingDefinitions, nativeProfileDiagnostics, fileLevelRelationDiagnostics, nativeProfileIds, type IndexedRecord } from './core.js';
 import { isRecord } from './schema-core.js';
-export function rulesFor(ids: readonly string[], additional?: (view: IndexedRecord, records: readonly IndexedRecord[], review: boolean) => readonly Diagnostic[]): readonly RuleDefinition[] { return ids.map(id => ({
+/**
+ * Relations declared outside every view belong to no view profile, so this rule
+ * has no profile and runs for every workarea verification. It applies the native
+ * ddn@1 relation contracts to them (see fileLevelRelationDiagnostics).
+ */
+const fileRelationRule: RuleDefinition = {
+    id: 'ddn.native.file-relations', version: '1.0.0', profiles: [], levels: ['semantic', 'review', 'publication'], purposes: ['*'],
+    readPaths: ['definitions', 'appearances', 'data'], globalScope: true,
+    async evaluate(input, options, context) {
+        if (options.scope.kind !== 'workarea')
+            return { outcome: 'valid', diagnostics: [], dependencies: [], coverage: { scope: options.scope, complete: true, checked: [], unavailable: [] } };
+        const records = indexRecords(input.normalized);
+        await context.checkpoint(records.length);
+        const diagnostics = fileLevelRelationDiagnostics(records);
+        const relations = records.filter(r => r.owner === 'definition' && r.record.category === 'relation').map(r => r.ref);
+        return { outcome: diagnostics.length ? 'invalid' : 'valid', diagnostics, dependencies: relations.map(target => ({ target, path: '*', fingerprint: input.semanticFingerprint })), coverage: { scope: options.scope, complete: true, checked: relations, unavailable: [] } };
+    }
+};
+export function rulesFor(ids: readonly string[], additional?: (view: IndexedRecord, records: readonly IndexedRecord[], review: boolean) => readonly Diagnostic[]): readonly RuleDefinition[] { const viewRules: RuleDefinition[] = ids.map(id => ({
     id: (nativeProfileIds.includes(id) ? 'ddn.native.' : 'ddn.profile.') + id, version: id === 'mindmap.basic@1' ? '1.0.1' : '1.0.0', profiles: [id], levels: ['semantic', 'review', 'publication'], purposes: ['*'],
     readPaths: ['views', 'definitions', 'appearances', 'data'], globalScope: true,
     async evaluate(input, options, context) {
@@ -55,4 +73,4 @@ export function rulesFor(ids: readonly string[], additional?: (view: IndexedReco
         const unavailable = diagnostics.filter(d => d.code === 'DDN-TABLE-INCOMPLETE' || d.code.endsWith('-INCOMPLETE') || d.code.endsWith('-UNKNOWN') || d.code === 'DDN-ANALYSIS-BUDGET').map(d => d.message);
         return { outcome: diagnostics.some(d => d.severity === 'error') ? 'invalid' : unavailable.length ? 'incomplete' : 'valid', diagnostics, dependencies: views.map(r => ({ target: r.ref, path: '*', fingerprint: input.semanticFingerprint })), coverage: { scope: options.scope, complete: unavailable.length === 0, checked: views.map(r => r.ref), unavailable } };
     }
-})); }
+})); return ids.includes('ddn@1') ? [...viewRules, fileRelationRule] : viewRules; }
