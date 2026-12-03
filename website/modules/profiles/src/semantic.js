@@ -504,6 +504,22 @@ export function completeProfileDiagnostics(view, records, review = false) {
                     issue('DDN-CROWFOOT-MARK', 'Unknown crows-foot endpoint mark', l.item.ref);
             }
         }
+    if (profileId === 'dimensional.star@1') {
+        // Level connectors stay inside one dimension and must not loop; otherwise they are drawn as plain arrows.
+        const levels = links.filter(l => role(l.item) === 'part'), next = new Map();
+        for (const l of levels) {
+            const a = resolve(l.ends[0]?.member, l.item), b = resolve(l.ends[1]?.member, l.item);
+            if (!a || !b || key(l.from) !== key(l.to) || role(l.from) !== 'dimension')
+                issue('DDN-DIM-LEVEL', 'A hierarchy level connector joins two fields of the same dimension', l.item.ref, 'warning');
+            else
+                next.set(key(a), [...(next.get(key(a)) ?? []), key(b)]);
+        }
+        const state = new Map(), loops = (k) => { if (state.get(k) === 1)
+            return true; if (state.get(k) === 2)
+            return false; state.set(k, 1); const found = (next.get(k) ?? []).some(loops); state.set(k, 2); return found; };
+        if ([...next.keys()].some(loops))
+            issue('DDN-DIM-LEVEL', 'Hierarchy levels form a cycle and cannot be drawn as a level tree');
+    }
     if (profileId === 'uml.deployment@1' || profileId === 'c4.deployment@1')
         for (const region of regions) {
             if (region.scope !== undefined) {

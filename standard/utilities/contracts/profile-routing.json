@@ -15604,6 +15604,72 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "dimensional.star@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/dimensional.star@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/dimensional.star@1",
+      "schema_definition": "profile_dimensional.star@1",
+      "catalogue": [
+        "C088"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "fact",
+        "dimension",
+        "bridge"
+      ],
+      "context_roles": [
+        "field",
+        "metric",
+        "aggregate",
+        "cube",
+        "materialized_view",
+        "semantic_model"
+      ],
+      "relation_roles": [
+        "assoc",
+        "part",
+        "ref"
+      ],
+      "rule_requirements": [
+        "Facts, dimensions and bridges are boxes. A fact lists its grain (x_dim.grain) under the title, then its measures, then its keys; a semi-additive or non-additive measure carries a \"semi\" or \"non\" tag.",
+        "ref runs from a fact to a dimension, from a dimension to a snowflaked dimension, or through a bridge. Without explicit marks a ref is drawn many at the source and one at the target; explicit source_mark/target_mark win. A connector title names a role-playing dimension.",
+        "part runs from a hierarchy level field to the coarser level field it rolls up to, inside one dimension. Such connectors are drawn as the dimension's level tree inside its box, fine to coarse; branching hierarchies are allowed.",
+        "A part connector between fields of different dimensions, or levels that form a cycle, produce warning DDN-DIM-LEVEL and are drawn as ordinary arrows.",
+        "The default layout is star. Nothing about model quality is checked (grain, time keys, measures)."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Dimensional model (star and snowflake schema): facts in the centre of a star with their dimensions around them, snowflaked dimensions further out, fact measures and grain, dimension hierarchy levels drawn as a level tree inside the dimension box, and crow's-foot marks (many at the fact, one at the dimension) by default. Display only: no modelling policy is checked.",
+      "exclusions": [
+        "modelling policy (required time dimension, grain rules, measure presence)",
+        "query, aggregation or SQL generation",
+        "the full Dimensional Fact Model attribute-circle drawing (a possible later profile)"
+      ],
+      "editor_requirements": [
+        "Create facts, dimensions and bridges with fields; mark fields as measure, key, level, attribute or degenerate; connect facts to dimensions with ref and levels with part."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "dimensional-star"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/dimensional-star-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "panels.pyramid@1",
       "method": "MT01",
       "workarea": "WA01",
@@ -19971,14 +20037,16 @@
       ],
       "context_roles": [],
       "relation_roles": [
-        "assoc"
+        "assoc",
+        "navigation"
       ],
       "rule_requirements": [
-        "Use the seven bounded UI roles; controls outside any UI frame produce a warning.",
-        "Preserve labels and declared placeholder content; no real widget behavior, responsive layout or image fetching is implied."
+        "Screens are ui.frame elements; each control belongs to the view region scoped to its screen. Controls outside any screen produce a warning; image regions are exempt.",
+        "A navigation arrow runs from a control, an image region (as a member of its image) or a screen to the screen it leads to. Its label is the drawn trigger and action; a url is drawn as plain text and is never a link.",
+        "Screens are placed side by side from left to right and each screen's controls top to bottom (layout direction down within a screen). Nothing is executed and no widget behaviour is implied."
       ],
       "inherited_profile": null,
-      "bounded_scope": "Fixed seven-control stencil as plain rect variants; nesting via scoped frames; classic look with neutral grey palette.",
+      "bounded_scope": "Screen flow (storyboard): screens drawn as wireframe frames with their controls, and navigation arrows from a control, image region or screen to the screen it leads to, labelled with the trigger and action. Screens are placed side by side from left to right, with each screen's controls top to bottom. Nothing is executed.",
       "exclusions": [
         "responsive behavior",
         "real widget toolkit export",
@@ -19986,7 +20054,7 @@
         "image fetching"
       ],
       "editor_requirements": [
-        "Create frame and controls; position/resize; edit label/placeholder; connect explicitly labelled annotations."
+        "Create screens and controls; mark regions on images; connect a control, region or screen to the screen it leads to; set trigger, action and url text."
       ],
       "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
       "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
@@ -19998,10 +20066,8 @@
         "property_bindings",
         "relation_endpoint_contracts"
       ],
-      "regression_suites": [
-        "wireframes"
-      ],
-      "witness": "../2026-10-profile-contracts/examples/wireframe-ui-v1/witness.json",
+      "regression_suites": [],
+      "witness": "../2026-10-profile-contracts/examples/wireframe-flow-v1/witness.json",
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {

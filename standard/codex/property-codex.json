@@ -13495,6 +13495,7 @@
           "radial",
           "spanning_tree",
           "organic",
+          "star",
           "ladder"
         ]
       },
@@ -150390,6 +150391,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "dimensional.star@1",
           "panels.pyramid@1",
           "panels.venn@1",
           "uml.sequence@1",
@@ -161987,6 +161989,82 @@
       "persistence": "authored-if-present",
       "requiredness": "Optional; omission uses the documented presentation default.",
       "provenance": "owner:background-texture-extension-2026-10-23"
+    },
+    {
+      "schema": "meta_x_dim_object",
+      "path": "grain",
+      "type": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_dim_field",
+      "path": "kind",
+      "type": {
+        "enum": [
+          "measure",
+          "key",
+          "level",
+          "attribute",
+          "degenerate"
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_dim_field",
+      "path": "additivity",
+      "type": {
+        "enum": [
+          "additive",
+          "semi",
+          "non"
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_dim_field",
+      "path": "scd",
+      "type": {
+        "type": "integer",
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -162040,12 +162118,12 @@
   },
   "counts": {
     "properties": 6748,
-    "structured_properties": 743,
+    "structured_properties": 747,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 380,
     "retained_relations": 189,
-    "profiles": 155,
+    "profiles": 156,
     "catalogue": 308
   }
 }
