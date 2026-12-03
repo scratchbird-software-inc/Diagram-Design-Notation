@@ -71,6 +71,10 @@ test('HTTP loader has a bounded timeout and can retry the same trusted chunk', a
     });
     await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
     const context = await browser.newContext(), page = await context.newPage();
+    // Count target requests the browser has settled, so the retry starts only after every
+    // expired request is finished; otherwise Chromium can attach the retry to that request.
+    let settled = 0; const settle = request => { if (new URL(request.url()).pathname.slice(1) === target) settled++; };
+    page.on('requestfinished', settle); page.on('requestfailed', settle);
     try {
         await page.goto('http://127.0.0.1:' + server.address().port + '/viewer.html'); await page.waitForFunction(() => globalThis.utility === 'viewer');
         const result = await page.evaluate(async () => {
@@ -82,6 +86,8 @@ test('HTTP loader has a bounded timeout and can retry the same trusted chunk', a
         // A reset connection can make Chromium transparently retry the old request.
         // Finish that expired response explicitly so the counter measures loader retries.
         delay = false; waiting.forEach(response => {response.writeHead(410,{'Cache-Control':'no-store'});response.end();});
+        for (const deadline = Date.now() + 4000; settled < counts.get(target) && Date.now() < deadline;) await new Promise(resolve => setTimeout(resolve, 10));
+        assert.equal(settled, counts.get(target), 'every expired request settles before the retry');
         assert.equal(await page.evaluate(() => DDN_LOADER.loadEntry('verify:graphs').then(exports => exports.answer)), 7);
         assert.equal(counts.get(target), 2);
         assert.equal(await page.evaluate(() => DDN_LOADER.describe().pendingChunks.length), 0);
