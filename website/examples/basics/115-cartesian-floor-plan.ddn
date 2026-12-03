@@ -1,0 +1,19 @@
+version ddn-next-1
+
+asset "assets/geo/floor-plan.json" as resource from "../../assets/geo/floor-plan.json"
+    with
+        id "geography::assets/geo/floor-plan.json"
+        media_type "application/geo+json"
+
+view "floor-plan" as "geo.outline@1"
+    with
+        id "floor-plan"
+        title "Floor plan (x/y in metres)"
+        selection
+            include empty list
+        background
+            color "#f6f8fc"
+        projection
+            options
+                method "cartesian"
+                geography "assets/geo/floor-plan.json"
