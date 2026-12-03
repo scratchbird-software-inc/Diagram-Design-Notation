@@ -1,0 +1,61 @@
+{
+  "description": "Conformance fixtures for modelling levels and the native refines / traces / deployed_on relationships (ddn-next-1). Each case gives the expected verification outcome and diagnostic codes at review level, workarea scope, and the expected effective model.level of named items.",
+  "cases": [
+    {
+      "entry": "language-reference-example.ddn",
+      "outcome": "valid",
+      "codes": [],
+      "levels": {
+        "Customer": "conceptual",
+        "customer": "physical",
+        "id": "physical",
+        "ShopDb": "deployment",
+        "eu-west-1": "deployment"
+      }
+    },
+    {
+      "entry": "view-default-and-refines.ddn",
+      "outcome": "valid",
+      "codes": [],
+      "levels": {
+        "A": "logical",
+        "Customer": "physical",
+        "Key": "physical",
+        "Order": "physical"
+      }
+    },
+    {
+      "entry": "refines-wrong-direction.ddn",
+      "outcome": "valid",
+      "codes": [
+        "DDN-LEVEL-DIRECTION"
+      ]
+    },
+    {
+      "entry": "workarea-default.ddn",
+      "outcome": "valid",
+      "codes": [],
+      "levels": {
+        "Customer": "conceptual",
+        "Order": "logical"
+      }
+    },
+    {
+      "entry": "deployed-on.ddn",
+      "outcome": "valid",
+      "codes": []
+    },
+    {
+      "entry": "deployed-on-bad-target.ddn",
+      "outcome": "invalid",
+      "codes": [
+        "DDN-RELATION-ENDPOINT"
+      ]
+    },
+    {
+      "entry": "traces.ddn",
+      "outcome": "valid",
+      "codes": []
+    }
+  ]
+}

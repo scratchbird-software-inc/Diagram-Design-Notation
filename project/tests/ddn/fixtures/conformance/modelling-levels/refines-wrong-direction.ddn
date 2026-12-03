@@ -1,0 +1,8 @@
+element A as entity
+    with
+        model.level logical
+erd Sales
+    with
+        model.level physical
+    Customer
+connect A to Customer as refines

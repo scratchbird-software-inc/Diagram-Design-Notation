@@ -328,6 +328,8 @@ class Decoder {
     reservedIds = new Set();
     // Authored ids across every file of the work area, with the files that declare them.
     authoredIds = new Map();
+    // Element definitions declared inside a view, with that view (for model.level defaults).
+    declaredIn = new Map();
     names = new Map();
     options;
     templateScope;
@@ -1046,6 +1048,8 @@ class Decoder {
                 this.diagnostic('role.unknown', 'Unknown element role: ' + role, line);
             node.kind = 'element';
             const record = this.add('definition', { role }, node, name || undefined);
+            if (ctx.view)
+                this.declaredIn.set(record, ctx.view);
             if (parts.title !== undefined)
                 record.title = parts.title;
             if (from >= 0) {
@@ -1367,7 +1371,49 @@ class Decoder {
         for (const include of includes)
             this.parseFile(include);
     }
+    /**
+     * model.level defaults: an element without its own level takes the level of the
+     * view that declares it, else its file's workarea, else the root file's workarea.
+     * Members (fields) without their own level take their owner's. Relations keep
+     * only an authored level, since they usually connect items at different levels.
+     */
+    applyModelLevels() {
+        const level = (record) => {
+            const model = isRecord(record) ? record.model : undefined;
+            return isRecord(model) && typeof model.level === 'string' ? model.level : undefined;
+        };
+        const set = (record, value) => { record.model = { ...(isRecord(record.model) ? record.model : {}), level: value }; };
+        const root = this.bundle.files.find(file => file.location === this.bundle.entry)?.document;
+        const rootLevel = level(isRecord(root) ? root.workarea : undefined);
+        const byId = new Map();
+        for (const file of this.bundle.files)
+            for (const definition of asArray(asRecord(file.document).definitions))
+                if (isRecord(definition) && typeof definition.id === 'string')
+                    byId.set(file.location + '\0' + definition.id, definition);
+        for (const file of this.bundle.files) {
+            const fileLevel = level(asRecord(file.document).workarea) ?? rootLevel;
+            const definitions = asArray(asRecord(file.document).definitions).filter(isRecord);
+            for (const definition of definitions) {
+                if (definition.category === 'relation' || level(definition))
+                    continue;
+                const inherited = level(this.declaredIn.get(definition)) ?? fileLevel;
+                if (inherited)
+                    set(definition, inherited);
+            }
+            for (const owner of definitions) {
+                const own = level(owner);
+                if (!own)
+                    continue;
+                for (const ref of asArray(owner.members)) {
+                    const member = isRecord(ref) && typeof ref.id === 'string' ? byId.get(asString(ref.file, file.location) + '\0' + ref.id) : undefined;
+                    if (member && !level(member))
+                        set(member, own);
+                }
+            }
+        }
+    }
     resolve() {
+        this.applyModelLevels();
         // An authored id is unique within the work area, not only within its file.
         for (const [authored, files] of this.authoredIds)
             if (files.size > 1)

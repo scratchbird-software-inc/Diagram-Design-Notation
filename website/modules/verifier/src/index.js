@@ -524,6 +524,23 @@ export function createVerifier(runtimeOptions) {
                 if (named && named.id !== record.ref.id)
                     diagnostics.push({ code: 'DDN-NAME-ID-COLLISION', severity: 'warning', message: 'The id "' + record.ref.id + '" is also the name of another item in this file; a reference spelled "' + record.ref.id + '" resolves to that name', target: record.ref });
             }
+            // refines and implements run from a more detailed modelling level to a less detailed one.
+            const levels = ['conceptual', 'logical', 'physical', 'deployment'];
+            const levelOf = (end, file) => {
+                if (!isRecord(end))
+                    return undefined;
+                const item = resolveRecord(records, file, isRecord(end.member) ? end.member : end.definition) ?? resolveRecord(records, file, end.definition);
+                const model = item && isRecord(item.record.model) ? item.record.model : undefined;
+                return model && typeof model.level === 'string' ? model.level : undefined;
+            };
+            for (const record of records) {
+                if (!reachable.has(record.file) || record.owner !== 'definition' || !['refines', 'implements'].includes(record.record.role))
+                    continue;
+                const ends = Array.isArray(record.record.endpoints) ? record.record.endpoints : [];
+                const from = levelOf(ends[0], record.file), to = levelOf(ends[1], record.file);
+                if (from && to && levels.indexOf(from) < levels.indexOf(to))
+                    diagnostics.push({ code: 'DDN-LEVEL-DIRECTION', severity: 'warning', message: record.record.role + ' should run from the more detailed level to the less detailed one; this one runs ' + from + ' → ' + to, target: record.ref });
+            }
             await context.checkpoint(pendingWork);
             pendingWork = 0;
             const dependencies = new Map();

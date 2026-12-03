@@ -384,6 +384,56 @@ The source of a binding may be any element or member. The target is a field or p
 
 **File-level relationships.** Relationships declared outside every view belong to the main workarea and are checked against the native `ddn@1` relation contracts, with the same arity, self, endpoint-role and member checks a view applies (rule `ddn.native.file-relations`). A member endpoint satisfies a contract when either the member's role or its owner's role is admitted.
 
+## Modelling levels
+
+DDN began as a data design notation: it carries a design from concepts through logical and physical models to the databases, schemas, servers and platforms it is deployed on. `model.level` records which of these stages an item belongs to: `conceptual`, `logical`, `physical` or `deployment`. Absent means unspecified, so sketches need not say.
+
+A view or the workarea may set the level once; every item declared inside takes it, and members such as fields take their owner's level. The level comes from where an item is **declared**, not from where it appears: `use` in another view, including a view that shows several levels, does not change it. An item's own `model.level` always wins. The decoded model carries each item's effective level; the source keeps only what was written. Relationships keep only a level written on them, since they usually join items at different levels.
+
+```text
+erd Shop
+    with
+        model.level conceptual
+    Customer
+    Order
+    connect Customer to Order
+
+erd ShopTables
+    with
+        model.level physical
+    customer
+        id.int
+        name.varchar(80)
+
+element "eu-west-1" as region
+    with
+        model.level deployment
+        properties.provider aws
+element ShopDb as database
+    with
+        model.level deployment
+        properties.platform postgresql
+        properties.platform_version "16"
+        properties.region "eu-west-1"
+element Primary as host
+    with
+        model.level deployment
+
+connect customer to Customer as implements
+connect ShopDb to Primary as deployed_on
+```
+
+Native DDN links items across levels with relationships that already exist in the codex:
+
+| Token | Relation | Direction | Typical use |
+| --- | --- | --- | --- |
+| `refines` | RL94 refines | more detailed → less detailed | a logical entity refines a conceptual one |
+| `implements` | RL85 implements | implementation → design | a physical table implements a logical entity |
+| `traces` | RL16 references | either | any other link between levels |
+| `deployed_on` | RL60 deployed-on | deployed item → infrastructure | a database is deployed on a host, cluster, environment or region |
+
+`refines` and `implements` should run from the more detailed level to the less detailed one; when both ends have a level and the link runs the other way, the verifier reports a warning (`DDN-LEVEL-DIRECTION`). Nothing requires a concept to exist at every level. Deployment items use the native roles (`database`, `schema`, `host`, `cluster`, `environment`, `region`, `shard`, `replica`, `replica_set`, `partition`, `pipeline`, `job`, `queue` and others) and their existing properties, such as `properties.platform`, `properties.platform_version`, `properties.provider` and `properties.region` (a reference to a `region` item). Completeness checks by level (for example "every logical attribute has a type") are not part of this version; the `physical-schema` verification purpose already requires typed fields.
+
 ## Documents and output
 
 A document is an output-oriented view, with the same file-wide naming and active-workarea membership as other views:

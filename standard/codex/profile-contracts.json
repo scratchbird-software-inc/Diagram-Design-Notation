@@ -449,6 +449,7 @@
       "delete",
       "deliver",
       "depends",
+      "deployed_on",
       "derives",
       "dfd.data",
       "dmn.authorityreq",
@@ -519,6 +520,7 @@
       "read",
       "realizes",
       "ref",
+      "refines",
       "refresh",
       "reject",
       "replay",
@@ -555,6 +557,7 @@
       "sysml.trace",
       "sysml.verify",
       "test",
+      "traces",
       "train",
       "tree.input",
       "trigger",
@@ -59897,6 +59900,87 @@
         "member_endpoints": true,
         "self_allowed": true,
         "canonical_pattern": "RL27",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      },
+      {
+        "profile": "ddn@1",
+        "role": "refines",
+        "source_roles": [
+          "*"
+        ],
+        "target_roles": [
+          "*"
+        ],
+        "source_selectors": [
+          "*"
+        ],
+        "target_selectors": [
+          "*"
+        ],
+        "member_endpoints": true,
+        "self_allowed": false,
+        "canonical_pattern": "RL94",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      },
+      {
+        "profile": "ddn@1",
+        "role": "traces",
+        "source_roles": [
+          "*"
+        ],
+        "target_roles": [
+          "*"
+        ],
+        "source_selectors": [
+          "*"
+        ],
+        "target_selectors": [
+          "*"
+        ],
+        "member_endpoints": true,
+        "self_allowed": false,
+        "canonical_pattern": "RL16",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      },
+      {
+        "profile": "ddn@1",
+        "role": "deployed_on",
+        "source_roles": [
+          "*"
+        ],
+        "target_roles": [
+          "archi.technology_node",
+          "cluster",
+          "database",
+          "environment",
+          "host",
+          "network.server",
+          "region",
+          "uml.device",
+          "uml.executionenv",
+          "uml.node"
+        ],
+        "source_selectors": [
+          "*"
+        ],
+        "target_selectors": [
+          "archi.technology_node",
+          "cluster",
+          "database",
+          "environment",
+          "host",
+          "network.server",
+          "region",
+          "uml.device",
+          "uml.executionenv",
+          "uml.node"
+        ],
+        "member_endpoints": false,
+        "self_allowed": false,
+        "canonical_pattern": "RL60",
         "canonical_direction": "same",
         "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
       }
