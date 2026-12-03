@@ -97,7 +97,7 @@ element "ddn.enterprise.readiness::gates.issue004" as "rule"
     with
         id "ddn.enterprise.readiness::gates.issue004"
         title "Extension business metadata is preserved but not validated"
-        description "Registered typed x_erp and other extension validators reject malformed data. Unknown extensions are warned or rejected by strict mode."
+        description "Registered typed extension validators reject malformed data. Unknown extensions are warned or rejected by strict mode."
         metadata
             x_requirement
                 id "ERP-DDN-004"
@@ -227,7 +227,7 @@ element "ddn.enterprise.readiness::gates.issue014" as "rule"
     with
         id "ddn.enterprise.readiness::gates.issue014"
         title "Same-company keys do not cover all cross-entity affinity rules"
-        description "DDN x_affinity records explicit comparisons and enforcement responsibility; fixture checks are available. Target-engine race/affinity enforcement is still unverified."
+        description "Affinity rules and their enforcement belong to the target engine, not to DDN. Target-engine race/affinity enforcement is still unverified."
         metadata
             x_requirement
                 id "ERP-MOD-014"
@@ -240,7 +240,7 @@ element "ddn.enterprise.readiness::gates.issue015" as "rule"
     with
         id "ddn.enterprise.readiness::gates.issue015"
         title "Cross-database references require durable reconciliation"
-        description "DDN x_reconciliation requires idempotency, state outcomes, timeout, compensation and evidence. Real cross-service recovery remains unverified."
+        description "Idempotency, state outcomes, timeouts, compensation and evidence belong to the services, not to DDN. Real cross-service recovery remains unverified."
         metadata
             x_requirement
                 id "ERP-MOD-015"
@@ -266,7 +266,7 @@ element "ddn.enterprise.readiness::gates.issue017" as "rule"
     with
         id "ddn.enterprise.readiness::gates.issue017"
         title "Full temporal/uniqueness/mutation enforcement is not implemented"
-        description "DDN x_constraint declares uniqueness, half-open interval and immutable-state contracts with fixture checks. Production database migrations remain review-only."
+        description "Uniqueness, half-open interval and immutable-state rules belong to the database, not to DDN. Production database migrations remain review-only."
         metadata
             x_requirement
                 id "ERP-MOD-017"
@@ -292,7 +292,7 @@ element "ddn.enterprise.readiness::gates.issue019" as "rule"
     with
         id "ddn.enterprise.readiness::gates.issue019"
         title "UI/report requirements are not finished executable applications"
-        description "Typed x_report can record grain/cutoff text. The ERP screens and reports remain specifications/wireframes, not finished applications."
+        description "Report grain and cutoffs belong to the reporting system, not to DDN. The ERP screens and reports remain specifications/wireframes, not finished applications."
         metadata
             x_requirement
                 id "ERP-APP-019"
@@ -331,7 +331,7 @@ element "ddn.enterprise.readiness::gates.issue022" as "rule"
     with
         id "ddn.enterprise.readiness::gates.issue022"
         title "Hash-chain fixture is not tamper-proof evidence custody"
-        description "x_custody makes independent anchor/key/retention/hold/evidence responsibilities explicit; real custody and privileged-administrator testing remain required."
+        description "Anchor, key, retention, hold and evidence custody belong to the operating organisation, not to DDN; real custody and privileged-administrator testing remain required."
         metadata
             x_requirement
                 id "ERP-SEC-022"

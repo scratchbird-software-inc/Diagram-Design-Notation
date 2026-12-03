@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
+const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(resolve(output,'ddn/packages/runtime/src/index.js')));
+const read=name=>JSON.parse(readFileSync(`standard/codex/${name}`,'utf8'));
+const removed=['x_custody','x_reconciliation','x_protocol','x_affinity','x_report','x_erp','x_constraint','x_workflow','x_boundary','x_protocol_role','x_zone','x_detail_steps','x_interaction','x_sequence','x_row_height','x_phases','x_source_fraction','x_target_fraction','x_sticky','x_art','x_link','x_mindmap'];
+const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+async function verify(text){
+ const runtime=createRuntime(createCompleteRuntimeOptions());
+ try{return await runtime.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level:'review'});}
+ finally{runtime.destroy();}
+}
+const note=metadata=>`version ddn-next-1
+
+element Idea as "note.sticky"
+    with
+        content
+            text "One thought"${metadata}
+view Wall as "ddn@1"
+    use Idea
+        with
+            background
+                color "#fff59d"
+            decorations
+                item
+                    kind "push-pin"
+                    color "#b91c1c"
+                    position "ct"
+`;
+
+test('removed families are gone from every codex file',()=>{
+ const schema=read('ddn.schema.json'),index=read('metadata-index.json'),roles=JSON.stringify(read('role-contracts.json')),profiles=JSON.stringify(read('profile-contracts.json')),codex=read('property-codex.json');
+ for(const family of removed){
+  assert.ok(!(family in index),family);
+  assert.ok(!Object.keys(schema.$defs).some(name=>name.includes(`meta_${family}_`)),family);
+  assert.ok(!Object.values(schema.$defs).some(d=>d.properties&&family in d.properties),family);
+  assert.ok(!roles.includes(`"${family}"`)&&!profiles.includes(`"${family}"`),family);
+  assert.ok(!codex.structured_properties.some(row=>String(row.schema).includes(`meta_${family}_`)),family);
+ }
+ for(const kept of ['x_requirement','x_transition','x_record','x_ui','x_dim'])assert.ok(kept in index,kept);
+});
+
+test('a file that still sets a removed family is rejected; the drawn equivalent verifies',async()=>{
+ const sticky=await verify(note('\n        metadata\n            x_sticky\n                colour "yellow"\n'));
+ assert.equal(sticky.outcome,'invalid',JSON.stringify(sticky.diagnostics));
+ const workflow=await verify(note('\n        metadata\n            x_workflow\n                initial "pending"\n'));
+ assert.equal(workflow.outcome,'invalid',JSON.stringify(workflow.diagnostics));
+ const drawn=await verify(note(''));
+ assert.ok(!drawn.diagnostics.some(d=>d.severity==='error'),JSON.stringify(drawn.diagnostics));
+});

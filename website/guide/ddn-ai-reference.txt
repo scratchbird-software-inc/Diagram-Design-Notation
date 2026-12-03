@@ -210,57 +210,47 @@ template with: template_record
 endpoint with: endpoint
 ELEMENT ROLES
 Use only roles allowed by the selected profile. Each line: roles = core type; content type; metadata type; properties type. Common element properties also apply. Core/role payloads never acquire invented semantic defaults. Optional metadata remains optional; supplied data must satisfy profile rules. Review adds core content completeness and profile rules, not a requirement to fill every metadata field.
-object,entity,term,aggregate,identity,synonym,graph_node,cube,semantic_model,data_product,cls,extension,uml.class,uml.interface,uml.enumeration,uml.metaclass,uml.stereotype,uml.usecase,req.implementation,chen.entity,flow.objectnode,sysml.block,sysml.valuetype,sysml.interfaceblock,dmn.knowledgesource,uaf.capability,uaf.dictionaryentry,orm.entitytype,orm.valuetype = EL07;content_EL07;meta_cls;props_api
-rel,graph_edge,chen.association,family.union,orm.facttype = EL55;content_EL55;meta_cls;props_api
-domain = EL08;content_EL08;meta_domain;props_domain
-enumeration,unit,sql_domain,sql_type,document,array,map,set,variant,sysml.flowspec = EL09;content_EL09;meta_cls;props_api
-rule = EL21;content_EL21;meta_rule;props_api
-context = EL07;content_EL07;meta_context;props_api
-binding,placement,colocation = EL50;content_EL50;meta_cls;props_api
-table = EL12;content_EL12;meta_table;props_api
-view,materialized_view,foreign_table,dataset,collection,graph,key_value,wide_column,time_series,file_set,search_index,vector,blob,tensor,rdf,feature,partition,shard,cache,log,archive,history,dfd.store,flow.storage,c4.store,flow.dataobject,flow.datainput,flow.dataoutput,flow.datastore,cmmn.casefile = EL12;content_EL12;meta_cls;props_api
-function,procedure,trigger,opr,qry,job,query_operation,write_operation,test,manual_activity,gateway,recovery,flow.process,flow.decision,flow.io,flow.subprocess,dfd.process,req.test,analysis.task,flow.forkjoin,flow.merge,flow.sendsignal,flow.acceptsignal,epk.function,epk.connector,flow.gateway,flow.choreotask,flow.conversation,flow.subconversation,flow.callconversation,cmmn.stage,cmmn.caseplan,cmmn.task,cmmn.humantask,cmmn.processtask,cmmn.decisiontask,archi.business_process,sysml.testcase,dmn.decision,dmn.bkm,dmn.decisionservice,uaf.opactivity,uaf.servicefunction,uaf.systemfunction,uaf.resourcefunction,uaf.project,uaf.workpackage,flow.manualinput,flow.manualop,flow.preparation,flow.display,flow.delay,flow.loopstart,flow.loopend,flow.isomerge,flow.isoextract,flow.collate,flow.sort,flow.parallelmode,epk.processlink,msc.hmscref,idef0.activity,petri.transition,vsm.process,vsm.control,vsm.kaizen,sdl.input,sdl.output,sdl.task,sdl.save,sdl.create,sdl.procedure,sdl.set,sdl.reset,fbd.block,ladder.contact,ladder.coil,ladder.label,ladder.jump,ladder.return = EL17;content_EL17;meta_cls;props_api
-sequence,index,ext,pub,sub,endpoint,topic,consumer_group,subscription,schema_registry,connector,webhook,federation,application,cloud,cloud_account,region,zone,site,network,cluster,service,host,container,volume,device,environment,security_zone,replica,replica_set,router,backup,uml.package,uml.component,uml.node,uml.device,uml.executionenv,uml.artifact,uml.collaboration,uml.subject,c4.system,c4.container,c4.queue,c4.component,archi.business_service,archi.business_interface,archi.application_component,archi.application_service,archi.technology_node,archi.technology_service,network.bus,network.switch,network.server,network.rack,ui.label,ui.input,ui.button,ui.image,ui.checkbox,ui.list,soaml.participant,soaml.agent,soaml.serviceinterface,soaml.servicecontract,soaml.capability,uaf.opperformer,uaf.opnode,uaf.servicespec,uaf.system,uaf.implementer,uaf.resourceperformer,uaf.resource,uaf.technology,uaf.securityelement,uaf.asset,uaf.actualresource,uaf.archdesc,uaf.viewpoint,uaf.modelref,vsm.customer,vsm.inventory,vsm.supermarket,sdl.block,sdl.agent,fbd.variable,ui.grid,ui.dropdown,ui.radio,ui.tabs,ui.region = EL16;content_EL16;meta_cls;props_api
-constraint,pol,partition_rule,retention,dct,gpo,qlr,slo,dcl,rule.row,cmmn.sentry,sysml.constraint,tree.gate,uaf.servicepolicy,uaf.securitycontrol,uaf.standard,uaf.standardcollection,uaf.protocol = EL21;content_EL21;meta_cls;props_api
-pkg,bucket,catalog,database,schema,keyspace,namespace,workspace,folder,registry = EL54;content_EL54;meta_cls;props_api
-record = EL09;content_EL09;meta_record;props_api
+object,entity,term,aggregate,context,identity,synonym,graph_node,cube,semantic_model,data_product,cls,extension,uml.class,uml.interface,uml.enumeration,uml.metaclass,uml.stereotype,uml.usecase,req.implementation,chen.entity,flow.objectnode,sysml.block,sysml.valuetype,sysml.interfaceblock,dmn.knowledgesource,uaf.capability,uaf.dictionaryentry,orm.entitytype,orm.valuetype = EL07;content_EL07;meta_api;props_api
+rel,graph_edge,chen.association,family.union,orm.facttype = EL55;content_EL55;meta_api;props_api
+domain = EL08;content_EL08;meta_api;props_domain
+enumeration,unit,sql_domain,sql_type,record,document,array,map,set,variant,sysml.flowspec = EL09;content_EL09;meta_api;props_api
+rule,constraint,pol,partition_rule,retention,dct,gpo,qlr,slo,dcl,rule.row,cmmn.sentry,sysml.constraint,tree.gate,uaf.servicepolicy,uaf.securitycontrol,uaf.standard,uaf.standardcollection,uaf.protocol = EL21;content_EL21;meta_api;props_api
+binding,placement,colocation = EL50;content_EL50;meta_api;props_api
+table,view,materialized_view,foreign_table,dataset,collection,graph,key_value,wide_column,time_series,file_set,search_index,vector,blob,tensor,rdf,feature,partition,shard,cache,log,archive,history,dfd.store,flow.storage,c4.store,flow.dataobject,flow.datainput,flow.dataoutput,flow.datastore,cmmn.casefile = EL12;content_EL12;meta_api;props_api
+function,procedure,trigger,opr,qry,activity,pipeline,job,query_operation,write_operation,test,manual_activity,gateway,recovery,flow.process,flow.decision,flow.io,flow.subprocess,dfd.process,req.test,analysis.task,flow.forkjoin,flow.merge,flow.sendsignal,flow.acceptsignal,epk.function,epk.connector,flow.gateway,flow.choreotask,flow.conversation,flow.subconversation,flow.callconversation,cmmn.stage,cmmn.caseplan,cmmn.task,cmmn.humantask,cmmn.processtask,cmmn.decisiontask,archi.business_process,sysml.testcase,dmn.decision,dmn.bkm,dmn.decisionservice,uaf.opactivity,uaf.servicefunction,uaf.systemfunction,uaf.resourcefunction,uaf.project,uaf.workpackage,flow.manualinput,flow.manualop,flow.preparation,flow.display,flow.delay,flow.loopstart,flow.loopend,flow.isomerge,flow.isoextract,flow.collate,flow.sort,flow.parallelmode,epk.processlink,msc.hmscref,idef0.activity,petri.transition,vsm.process,vsm.control,vsm.kaizen,sdl.input,sdl.output,sdl.task,sdl.save,sdl.create,sdl.procedure,sdl.set,sdl.reset,fbd.block,ladder.contact,ladder.coil,ladder.label,ladder.jump,ladder.return = EL17;content_EL17;meta_api;props_api
+sequence,index,ext,pub,sub,api,endpoint,topic,queue,consumer_group,subscription,schema_registry,connector,webhook,federation,application,cloud,cloud_account,region,zone,site,network,cluster,service,host,container,volume,device,environment,security_zone,replica,replica_set,router,backup,uml.package,uml.component,uml.node,uml.device,uml.executionenv,uml.artifact,uml.collaboration,uml.subject,c4.system,c4.container,c4.queue,c4.component,archi.business_service,archi.business_interface,archi.application_component,archi.application_service,archi.technology_node,archi.technology_service,network.bus,network.switch,network.server,network.rack,ui.label,ui.input,ui.button,ui.image,ui.checkbox,ui.list,soaml.participant,soaml.agent,soaml.serviceinterface,soaml.servicecontract,soaml.capability,uaf.opperformer,uaf.opnode,uaf.servicespec,uaf.system,uaf.implementer,uaf.resourceperformer,uaf.resource,uaf.technology,uaf.securityelement,uaf.asset,uaf.actualresource,uaf.archdesc,uaf.viewpoint,uaf.modelref,vsm.customer,vsm.inventory,vsm.supermarket,sdl.block,sdl.agent,fbd.variable,ui.grid,ui.dropdown,ui.radio,ui.tabs,ui.region = EL16;content_EL16;meta_api;props_api
+pkg,bucket,catalog,database,schema,keyspace,namespace,workspace,folder,registry = EL54;content_EL54;meta_api;props_api
 field = EL10;content_EL10;meta_field;props_field
-file,model_artifact = EL32;asset_record;meta_cls;props_api
-manifest,flow.document = EL31;content_EL31;meta_cls;props_api
+file,model_artifact = EL32;asset_record;meta_api;props_api
+manifest,report,flow.document = EL31;content_EL31;meta_api;props_api
 fact,dimension,bridge = EL07;content_EL07;meta_fact;props_api
-metric = EL24;content_EL24;meta_cls;props_api
-report = EL31;content_EL31;meta_report;props_api
-dashboard,saved_view = EL02;content_EL02;meta_cls;props_api
-export = EL42;content_EL42;meta_cls;props_api
-api = EL16;content_EL16;meta_api;props_api
-queue = EL16;content_EL16;meta_queue;props_api
-message = EL18;content_EL18;meta_message;props_api
-command,soaml.message,uaf.opexchange,epk.infoobject,sdl.signal,sdl.signalset = EL18;content_EL18;meta_cls;props_api
-activity = EL17;content_EL17;meta_activity;props_api
-pipeline = EL17;content_EL17;meta_pipeline;props_api
-run = EL36;content_EL36;meta_cls;props_api
-schedule,timeline,window = EL51;content_EL51;meta_cls;props_api
-checkpoint,fixture,dmn.inputdata,flow.card = EL13;content_EL13;meta_cls;props_api
-snapshot = EL45;content_EL45;meta_cls;props_api
-organization,team,dfd.external,uml.actor,c4.person,archi.business_actor,family.person,uaf.person,uaf.organization,uaf.actualorganization,uaf.actualperson,epk.orgunit,vsm.operator = EL14;content_EL14;meta_cls;props_api
-role,analysis.role,archi.business_role,uaf.post,uaf.responsibility,epk.role = EL15;content_EL15;meta_cls;props_api
-entl = EL52;content_EL52;meta_cls;props_api
-prv = EL29;content_EL29;meta_cls;props_api
-note,note.sticky,flow.annotation = EL30;content_EL30;meta_cls;props_api
-sample = EL13;content_EL13;meta_cls;props_sample
-decision = EL27;content_EL27;meta_cls;props_api
+metric = EL24;content_EL24;meta_api;props_api
+dashboard,saved_view = EL02;content_EL02;meta_api;props_api
+export = EL42;content_EL42;meta_api;props_api
+message,command,soaml.message,uaf.opexchange,epk.infoobject,sdl.signal,sdl.signalset = EL18;content_EL18;meta_api;props_api
+run = EL36;content_EL36;meta_api;props_api
+schedule,timeline,window = EL51;content_EL51;meta_api;props_api
+checkpoint,fixture,dmn.inputdata,flow.card = EL13;content_EL13;meta_api;props_api
+snapshot = EL45;content_EL45;meta_api;props_api
+organization,team,dfd.external,uml.actor,c4.person,archi.business_actor,family.person,uaf.person,uaf.organization,uaf.actualorganization,uaf.actualperson,epk.orgunit,vsm.operator = EL14;content_EL14;meta_api;props_api
+role,analysis.role,archi.business_role,uaf.post,uaf.responsibility,epk.role = EL15;content_EL15;meta_api;props_api
+entl = EL52;content_EL52;meta_api;props_api
+prv = EL29;content_EL29;meta_api;props_api
+note,note.sticky,flow.annotation = EL30;content_EL30;meta_api;props_api
+sample = EL13;content_EL13;meta_api;props_sample
+decision = EL27;content_EL27;meta_api;props_api
 issue,quality.effect,quality.cause,uaf.threat = EL26;content_EL26;meta_issue;props_issue
-observation = EL25;content_EL25;meta_cls;props_api
-change = EL44;content_EL44;meta_cls;props_api
-flow.start,flow.end,flow.timeevent,flow.flowfinal,epk.event,flow.intermediate,cmmn.milestone,cmmn.timerevent,cmmn.userevent,tree.event,soaml.milestone,uaf.projectmilestone,sdl.timer = EL19;content_EL19;meta_cls;props_api
-req.requirement = EL22;content_EL22;meta_cls;props_api
+observation = EL25;content_EL25;meta_api;props_api
+change = EL44;content_EL44;meta_api;props_api
+flow.start,flow.end,flow.timeevent,flow.flowfinal,epk.event,flow.intermediate,cmmn.milestone,cmmn.timerevent,cmmn.userevent,tree.event,soaml.milestone,uaf.projectmilestone,sdl.timer = EL19;content_EL19;meta_api;props_api
+req.requirement = EL22;content_EL22;meta_api;props_api
 chen.attribute = EL10;content_EL10;meta_chen.attribute;props_chen.attribute
-quality.category = EL06;content_EL06;meta_cls;props_api
-state.initial,state.state,state.final,state.history_shallow,state.history_deep,state.junction,state.choice,state.entrypoint,state.exitpoint,state.forkjoin,state.terminate,petri.place = EL20;content_EL20;meta_cls;props_api
+quality.category = EL06;content_EL06;meta_api;props_api
+state.initial,state.state,state.final,state.history_shallow,state.history_deep,state.junction,state.choice,state.entrypoint,state.exitpoint,state.forkjoin,state.terminate,petri.place = EL20;content_EL20;meta_api;props_api
 flow.connector = EL11;content_EL11;meta_flow.connector;props_flow.offpage
 flow.offpage = EL11;content_EL11;meta_flow.offpage;props_flow.offpage
-flow.group,ui.frame = EL04;content_EL04;meta_cls;props_api
-uaf.enterprisegoal,uaf.enterprisevision,uaf.strategicphase = EL23;content_EL23;meta_cls;props_api
+flow.group,ui.frame = EL04;content_EL04;meta_api;props_api
+uaf.enterprisegoal,uaf.enterprisevision,uaf.strategicphase = EL23;content_EL23;meta_api;props_api
 ROLE LABELS
 object=Unspecified object; entity=Business entity / concept; rel=Relationship concept; domain=Semantic domain; term=Glossary term; enumeration=Enumeration / code set; rule=Business rule; unit=Unit / quantity definition; aggregate=Aggregate definition; context=Bounded context; binding=Representation binding; identity=Business identity definition; table=Table; view=View; materialized_view=Materialized view; foreign_table=Foreign / external table; function=Function; procedure=Procedure; trigger=Trigger; sequence=Sequence / identity generator; sql_domain=SQL domain; sql_type=SQL user-defined type; constraint=Constraint; index=Index; synonym=Synonym / database alias; opr=Operator; pkg=Package / module; ext=Database extension; qry=Query definition; pol=Database policy object; pub=Replication publication; sub=Replication subscription; dataset=Logical dataset; record=Record / payload shape; field=Field / attribute / property; collection=Document collection; document=Embedded document / object; array=Array / ordered collection; map=Map / dictionary; set=Set / unordered collection; variant=Union / structural variant; graph=Property graph / graph dataset; graph_node=Graph node type; graph_edge=Graph edge type; key_value=Key-value collection; wide_column=Wide-column family; time_series=Time-series dataset; file=File / file object; file_set=File set / table-format dataset; bucket=Object-storage bucket; manifest=Manifest / data-file metadata; search_index=Search index / collection; vector=Vector collection / index; blob=Blob / binary asset; tensor=Tensor / multidimensional array; rdf=RDF dataset / named graph; fact=Fact representation; dimension=Dimension representation; bridge=Bridge representation; cube=Cube / analytic model; semantic_model=Semantic model; metric=Metric definition; report=Report; dashboard=Dashboard; data_product=Data product; feature=Feature definition / feature view; model_artifact=Model artifact; export=Extract / export definition; api=Data API / interface; endpoint=Endpoint / port definition; topic=Topic / retained event channel; queue=Queue; message=Message / event schema; command=Command schema; consumer_group=Consumer group; subscription=Subscription; schema_registry=Schema registry; connector=Connector definition; webhook=Webhook definition; federation=Federation / query interface; activity=Activity / transformation; pipeline=Pipeline / workflow; job=Job definition; run=Run / execution instance; schedule=Schedule / timer; application=Application / data service; query_operation=Query / read operation; write_operation=Write / mutation operation; checkpoint=Checkpoint / progress marker; test=Validation / test execution; manual_activity=Manual data-handling activity; gateway=Decision / routing activity; catalog=Catalog / metastore; database=Database; schema=SQL schema; keyspace=Keyspace; namespace=Generic namespace; workspace=Project / workspace; folder=Folder / prefix; registry=Metadata registry; cloud=Cloud provider / cloud scope; cloud_account=Cloud account / subscription; region=Region / geography; zone=Availability / fault zone; site=Local site / data centre; network=Network / connectivity zone; cluster=Cluster; service=Database / storage service instance; host=Host / machine / VM; container=Container / process instance; volume=Volume / tablespace / filegroup; device=Edge device / sensor; environment=Environment; security_zone=Security / trust zone; partition_rule=Partitioning rule; partition=Logical partition; shard=Shard; placement=Placement binding; replica=Replica / deployed copy; replica_set=Replica set / replication group; colocation=Co-location group; cache=Cache representation; log=Durable log / journal; router=Router / placement directory; snapshot=Data snapshot; backup=Backup artifact; archive=Archive dataset; timeline=Timeline / version branch; recovery=Recovery plan / recovery point; window=Time window / watermark definition; history=History representation; retention=Retention / expiry definition; organization=Organization / party; team=Team / owner group; role=Role / principal; dct=Data contract; gpo=Governance policy; qlr=Quality assertion; slo=Service-level objective / agreement; entl=Entitlement / grant; cls=Classification definition; prv=Provenance record; dcl=Deletion / legal-hold instruction; note=Note / explanation; sample=Sample-data grid; fixture=Test fixture / expected output; decision=Decision record; issue=Open question / issue; observation=Observation / evidence; change=Change / migration proposal; saved_view=Diagram / saved view; extension=Extension / unknown-kind fallback; flow.end=End; flow.io=Input / output; uml.node=Node; req.test=Verification case; analysis.role=Responsible role; analysis.task=Activity / task; rule.row=Decision rule; cmmn.task=Task; tree.gate=Logic gate; network.bus=Network bus; network.rack=Equipment rack; ui.list=Wireframe list; dmn.bkm=Business knowledge model; uaf.post=Post; flow.card=Card; flow.sort=Sort; epk.role=Role; sdl.task=Task; sdl.save=Save; sdl.set=Timer set; ladder.coil=Coil; ladder.jump=Jump; ui.grid=Wireframe grid; ui.tabs=Wireframe tabs
 RELATION ROLES
@@ -334,7 +324,7 @@ filters = Input to a restricted output with predicate metadata. S3>S3;self=1;mem
 masks = Unmasked input to a transformed output under a named policy. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
 train = Training data or training activity to the resulting model artifact. S3>S16;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
 feature = Source representation to derived feature representation. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-report = Source dataset or metric to a reporting output. S3>S17;self=1;member=1;qualifiers_RL30;relmeta_report;relprops_ack
+report = Source dataset or metric to a reporting output. S3>S17;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
 owns = Resource to accountable owner; do not reverse this without changing the verb. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
 steward = Resource to party responsible for semantic stewardship. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
 operate = Service or pipeline to operationally responsible party. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
@@ -1596,24 +1586,13 @@ mapping={*:text}
 marker_rate=int>=1<=32
 marker_size=num>=0.01<=128
 marker_speed=num>=0.01<=10000
-meta_activity=meta_cls+{x_erp:partial_x_erp_object__activity}
-meta_api=meta_cls+{x_erp:partial_x_erp_object__api}
-meta_chen.attribute={x_erp:partial_x_erp_field;x_role:meta_x_role_field;x_chen:partial_x_chen_field;x_member:meta_x_member_field;x_part:meta_x_part_field;x_interfaces:meta_x_interfaces_port;x_block:partial_x_block_field;x_unit:partial_x_unit_field}
-meta_cls={x_role:meta_x_role_object;x_protocol_role:text;x_zone:text;x_workflow:partial_x_workflow_object;x_boundary:partial_x_boundary_object;x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_constraint:partial_x_constraint_object;x_affinity:partial_x_affinity_object;x_reconciliation:partial_x_reconciliation_object;x_ui:partial_x_ui_object;x_report:partial_x_report_object;x_custody:partial_x_custody_object;x_record:typed_metadata;x_rule:partial_x_rule_object;x_usecase:partial_x_usecase_object;x_chen:partial_x_chen_object;x_continuation:partial_x_continuation_object;x_state:meta_x_state_object;x_category:partial_x_category_object;x_template:partial_x_template_object;x_diagram:meta_x_diagram_object;x_epc:meta_x_epc_object;x_sets:meta_x_sets_object;x_sticky:meta_x_sticky_object;x_art:partial_x_art_object;x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_instance:partial_x_instance_object;x_partition:partial_x_partition_object;x_event:partial_x_event_object;x_gateway:partial_x_gateway_object;x_states:meta_x_states_object;x_sdl:meta_x_sdl_object;x_hmscref:meta_x_hmscref_object;x_contact:meta_x_contact_object;x_coil:meta_x_coil_object;x_jump:partial_x_jump_object;x_icon:partial_x_icon_object;x_vsm:meta_x_vsm_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object;x_petri:meta_x_petri_object;x_idef0:partial_x_idef0_object;x_c4tag:partial_x_c4tag_object;x_subdiagram:partial_x_subdiagram_object;x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object;x_estimate:num;x_gate:partial_x_gate_object;x_rack:meta_x_rack_object;x_birth:int;x_death:int;x_pack:meta_x_pack_object;x_interfaces:meta_x_interfaces_port;x_use:meta_x_use_object;x_timeconstraint:meta_x_timeconstraint_object;x_contract:meta_x_contract_object;x_boxed:partial_x_boxed_object;x_activity:meta_x_activity_object;x_io:meta_x_io_object;x_bands:meta_x_bands_object;x_mindmap:partial_x_mindmap_object}
-meta_context=meta_cls+{x_erp:partial_x_erp_object__context}
-meta_domain=meta_cls+{x_erp:partial_x_erp_domain}
-meta_fact=meta_cls+{x_dim:partial_x_dim_object}
+meta_api={x_role:meta_x_role_object;x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_ui:partial_x_ui_object;x_record:typed_metadata;x_rule:partial_x_rule_object;x_usecase:partial_x_usecase_object;x_chen:partial_x_chen_object;x_continuation:partial_x_continuation_object;x_state:meta_x_state_object;x_category:partial_x_category_object;x_template:partial_x_template_object;x_diagram:meta_x_diagram_object;x_epc:meta_x_epc_object;x_sets:meta_x_sets_object;x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_instance:partial_x_instance_object;x_partition:partial_x_partition_object;x_event:partial_x_event_object;x_gateway:partial_x_gateway_object;x_states:meta_x_states_object;x_sdl:meta_x_sdl_object;x_hmscref:meta_x_hmscref_object;x_contact:meta_x_contact_object;x_coil:meta_x_coil_object;x_jump:partial_x_jump_object;x_icon:partial_x_icon_object;x_vsm:meta_x_vsm_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object;x_petri:meta_x_petri_object;x_idef0:partial_x_idef0_object;x_c4tag:partial_x_c4tag_object;x_subdiagram:partial_x_subdiagram_object;x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object;x_estimate:num;x_gate:partial_x_gate_object;x_rack:meta_x_rack_object;x_birth:int;x_death:int;x_pack:meta_x_pack_object;x_interfaces:meta_x_interfaces_port;x_use:meta_x_use_object;x_timeconstraint:meta_x_timeconstraint_object;x_contract:meta_x_contract_object;x_boxed:partial_x_boxed_object;x_activity:meta_x_activity_object;x_io:meta_x_io_object;x_bands:meta_x_bands_object}
+meta_chen.attribute={x_role:meta_x_role_field;x_chen:partial_x_chen_field;x_member:meta_x_member_field;x_part:meta_x_part_field;x_interfaces:meta_x_interfaces_port;x_block:partial_x_block_field;x_unit:partial_x_unit_field}
+meta_fact=meta_api+{x_dim:partial_x_dim_object}
 meta_field=meta_chen.attribute+{x_dim:partial_x_dim_field}
 meta_flow.connector={x_fbd:partial_x_fbd_port;x_icom:partial_x_icom_port;x_pin:meta_x_pin_port;x_interfaces:meta_x_interfaces_port;x_port:partial_x_port_port;x_service:partial_x_service_port}
 meta_flow.offpage=meta_flow.connector+{x_continuation:partial_x_continuation_object;x_record:typed_metadata}
-meta_issue=meta_cls+{x_ui:partial_x_ui_assertion}
-meta_message=meta_cls+{x_erp:partial_x_erp_object__message}
-meta_pipeline=meta_cls+{x_erp:partial_x_erp_object__pipeline}
-meta_queue=meta_cls+{x_erp:partial_x_erp_object__queue}
-meta_record=meta_cls+{x_erp:partial_x_erp_object__record}
-meta_report=meta_cls+{x_erp:partial_x_erp_object__report}
-meta_rule=meta_cls+{x_erp:partial_x_erp_object__rule}
-meta_table=meta_cls+{x_erp:partial_x_erp_object__table}
+meta_issue=meta_api+{x_ui:partial_x_ui_assertion}
 meta_x_activity_object={call:bool;transaction:bool;adhoc:bool;event_subprocess:bool;collapsed:bool;markers:list<"loop"|"parallel"|"sequential"|"compensation">(0..4) unique}
 meta_x_bands_object=list<text len>=1>(1..6) unique
 meta_x_coil_object={mode:"normal"|"set"|"reset"|"negated"}
@@ -1640,7 +1619,6 @@ meta_x_sdl_object={signals:list<{*:json_value}>(1..24);nodelay:bool;priority:tex
 meta_x_sets_object=list<text len>=1>(1..3) unique
 meta_x_state_object={terminal:bool;entry:text len>=1;exit:text len>=1;do:text len>=1;internal:list<text len>=1>(1..12);submachine:{*:json_value}}
 meta_x_states_object=list<json_value>
-meta_x_sticky_object={colour:"yellow"|"pink"|"blue"|"green"|"orange"|"purple";pin:bool;tape:bool}
 meta_x_timeconstraint_object=list<text len>=1>(1..6)
 meta_x_transition_relation={event:text len>=1;guard:({*:json_value}|text len>=1);effect:text len>=1;actions:list<json_value>(0..12)}
 meta_x_tunnel_relation={start:bool;end:bool}
@@ -1684,12 +1662,9 @@ paper_surface="plain"|"note"|"pad"
 parameter={type:id;default:json_value;required:bool;description:text}
 parameters={*:parameter}
 partial_x_activation_object=list<{from:{*:json_value};to:{*:json_value}}>(1..8)
-partial_x_affinity_object={rules:list<{left:reference;right:reference;op:"eq"}>(1..10000);enforcement:"database"|"command"|"reconciliation"}
-partial_x_art_object={library:text len>=1;item:text len>=1}
 partial_x_assignment_relation={code:text len>=1 len<=12}
 partial_x_association_class_relation={class:{*:json_value}}
 partial_x_block_field={compartment:"values"|"parts"|"references"|"operations"|"constraints"}
-partial_x_boundary_object={ports:refs;bindings:list<{external:reference;internal:reference}>(0..10000)}
 partial_x_boxed_object={form:"literal"|"context"|"invocation"|"relation";text:text len>=1;entries:list<{name:text len>=1;text:text len>=1}>(1..10)}
 partial_x_c4tag_object={tags:list<text len>=1>(1..8)}
 partial_x_category_object={axis:text len>=1;level:text len>=1}
@@ -1698,27 +1673,11 @@ partial_x_chen_object={weak:bool;owner:reference}
 partial_x_chen_relation={identifying:bool;owner:reference;weak:reference;from:chen_cardinality;to:chen_cardinality}
 partial_x_cmmn_object={discretionary:bool;nonblocking:bool;repetition:bool;manual_activation:bool;completion:bool;collapsed:bool}
 partial_x_compatibility_relation={mode:"same"|"specialization"|"realization"|"operation-coverage"}
-partial_x_constraint_object={id:id;kind:"check"|"unique"|"foreign_key"|"not_null"|"primary_key";fields:strings;expression:guard;target:reference;target_fields:strings;enforcement:"database"|"application"|"expected"|"none";name:label}
 partial_x_continuation_object={key:id;side:"in"|"out"}
 partial_x_continuation_relation={key:id}
-partial_x_custody_object={anchor_authority:ref_or_text;key_custodian:ref_or_text;retention_policy:ref_or_text;hold_policy:ref_or_text;independent_evidence:ref_or_text}
 partial_x_derive_object={text:text len>=1}
-partial_x_detail_steps_relation=list<{id:id;label:label;actor:reference;message:reference;duration:duration_value}>(0..10000)
 partial_x_dim_field={kind:"measure"|"key"|"level"|"attribute"|"degenerate";additivity:"additive"|"semi"|"non";scd:0|1|2|3|4|5|6|7}
 partial_x_dim_object={grain:text}
-partial_x_erp_domain={proposed_sql_binding:text;binding_status:"review_required"|"approved"}
-partial_x_erp_field={nullable:bool;sql_type:"uuid"|"text"|"numeric(20,4)"|"numeric(24,6)"|"numeric(24,10)"|"bigint"|"numeric(20,3)"|"timestamptz"|"date"|"boolean"|"jsonb";enforcement:"database"|"application_and_reconciliation"|"domain_validation";description:text}
-partial_x_erp_object__activity=({owner:text;step:int>=0;process:text;ordered_after:(string|null);guard:text}|{form:text;controls:list<text>}|{form:text;mutation_scope:list<text>})
-partial_x_erp_object__api={id:text;title:text;module:text;role:text;targets:list<text>;inputs:list<text>;actions:list<text>;validation:list<text>;approval:text;offline:text;reports:list<text>;concurrency:text;errors:text;accessibility:text;audit:text;controls:list<text>}
-partial_x_erp_object__context={owner:text}
-partial_x_erp_object__message=({id:text;name:text;producer:text;aggregate:text;fields:list<text>;consumers:list<text>;classification:text;partition_key:text;identity:text;delivery:text;compatibility:text;failure:text;retention:text}|{form:text})
-partial_x_erp_object__pipeline={id:text;title:text;owner:text;trigger:text;steps:list<text>;targets:list<text>;controls:list<text>;reports:list<text>;exceptions:list<text>}
-partial_x_erp_object__queue={dispositions:list<text>}
-partial_x_erp_object__record=({contract:text;process:text;direction:text}|{process:text;direction:text})
-partial_x_erp_object__report={id:text;title:text;module:text;sources:list<text>;grain:text;measure:text;filters:text;acceptance:text;role:text;frequency:text;lineage:text;publication:text;corrections:text}
-partial_x_erp_object__rule={id:text;title:text;targets:list<text>;invariant:text;evidence:text;owner:text;tests:list<text>;frequency:text;status:text}
-partial_x_erp_object__table={grain:text len>=1;owner:text len>=1;schema:text;database:"erp"|"workforce";scope:"company"|"global";history:text;classification:text;representation_role:text;workload:text;primary_key:list<text>(1..*);unique_keys:list<list<text>(1..*)>;rules:list<text>;retention:text}
-partial_x_erp_relation=({} maxProperties=0|{same_company:bool;enforcement:"database"|"application_and_reconciliation";join_fields:list<text>(1..*) unique;status:"proposed_not_deployed"|"verified"}|{process:text;after_step:int>=0})
 partial_x_event_object={type:"none"|"message"|"timer"|"signal"|"error"|"escalation"|"compensation"|"conditional"|"link"|"terminate"|"cancel"|"multiple"|"parallel_multiple";position:"start"|"intermediate"|"end"|"boundary";interrupting:bool;on:{*:json_value}}
 partial_x_evidence_object={method:ref_or_text;scope:(text|refs);observed_at:instant;subject_hash:id;result:evidence_result;artifact_digest:id}
 partial_x_fbd_port={type:"BOOL"|"INT"|"DINT"|"REAL"|"TIME"|"STRING"|"WORD";negated:bool}
@@ -1732,16 +1691,11 @@ partial_x_idef0_object={node:text regex="^A\\d+$" len>=2}
 partial_x_instance_object={classifier:reference;slots:key_values}
 partial_x_invariant_object=list<{after:{*:json_value};label:text len>=1;role:"setting"|"guarding"}>(1..8)
 partial_x_jump_object={target:{*:json_value}}
-partial_x_link_relation={file:text len>=1;target:text len>=1}
-partial_x_mindmap_object={lines:int>=1<=10000=10}
 partial_x_nary_relation={ends:list<{element:{*:json_value};role:text len>=1;multiplicity:text len>=1}>(1..6)}
 partial_x_objectified_object={name:text len>=1}
 partial_x_partition_object={lane:text len>=1}
 partial_x_planning_object={items:list<text len>=1>(1..10)}
 partial_x_port_port={type:"proxy"|"full";conjugated:bool;multiplicity:text len>=1;nested:list<{name:text len>=1;direction:"in"|"out"|"inout";type:"proxy"|"full"}>(1..4)}
-partial_x_protocol_relation={name:id;version:id;correlation:strings;delivery:id;ordering:id;timeout:duration_value;retry:reference}
-partial_x_reconciliation_object={owner:ref_or_text;idempotency_key:ref_or_text;states:strings;timeout:duration_value;compensation:ref_or_text;evidence:ref_or_text}
-partial_x_report_object={grain:text;cutoff:ref_or_text;reconciliation:ref_or_text;columns:list<{name:label;sources:refs;aggregation:aggregation}>(0..10000)}
 partial_x_requirement_object={id:id;owner:ref_or_text;acceptance:ref_or_text;state:"proposed"|"required"|"accepted"|"rejected"|"waived";evidence:refs}
 partial_x_rule_object={inputs:json_record;outputs:json_record;priority:integer;condition:guard;annotation:text}
 partial_x_sentry_object={on:"entry"|"exit";attach:{*:json_value};on_part:{*:json_value};if_part:text len>=1}
@@ -1756,7 +1710,6 @@ partial_x_unit_field={unit:text len>=1;quantity:text len>=1}
 partial_x_usecase_object={subjects:refs;extension_points:strings}
 partial_x_usecase_relation={extension_point:label;condition:text;condition_ref:reference}
 partial_x_values_object={values:list<text len>=1>(1..12)}
-partial_x_workflow_object={states:strings;initial:id;terminal:strings;transitions:list<{id:id;from:id;to:id;event:id;guard:guard;max_visits:positive_integer}>(0..10000)}
 participant={actor:reference;role:reference;anonymous:bool;color:color}
 participants=list<participant>(0..10000)
 persist_mode="reference"|"snapshot"
@@ -1868,8 +1821,7 @@ refs=list<reference>(0..10000) unique
 regions=list<{id!:id;name:label;bounds:rect;members:refs;parent:id;scope:reference;role:id;metadata:content_EL04}>(0..1000)
 relation_direction="directed"|"undirected"|"bidirectional"
 relation_ends=list<{definition:reference;member:reference;role:id;pending_name:label}>(2..10000)
-relmeta_ack={x_erp:partial_x_erp_relation;x_protocol:partial_x_protocol_relation;x_detail_steps:partial_x_detail_steps_relation;x_workflow:partial_x_workflow_object;x_boundary:partial_x_boundary_object;x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_constraint:partial_x_constraint_object;x_affinity:partial_x_affinity_object;x_reconciliation:partial_x_reconciliation_object;x_ui:partial_x_ui_relation;x_report:partial_x_report_object;x_custody:partial_x_custody_object;x_record:typed_metadata;x_story:partial_x_story_relation;x_rule:partial_x_rule_object;x_usecase:partial_x_usecase_relation;x_chen:partial_x_chen_relation;x_continuation:partial_x_continuation_relation;x_transition:meta_x_transition_relation;x_assignment:partial_x_assignment_relation;x_endlabels:meta_x_endlabels_relation;x_association_class:partial_x_association_class_relation;x_nary:partial_x_nary_relation;x_genset:partial_x_genset_relation;x_diagram:meta_x_diagram_object;x_return:bool;x_message:meta_x_message_relation;x_fragment:partial_x_fragment_relation;x_sdl:meta_x_sdl_object;x_link:partial_x_link_relation;x_compatibility:partial_x_compatibility_relation;x_petri:meta_x_petri_object;x_tunnel:meta_x_tunnel_relation;x_interrupt:bool;x_exception:bool;x_flow:meta_x_flow_relation}
-relmeta_report=relmeta_ack+{x_erp:partial_x_erp_object__report}
+relmeta_ack={x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_ui:partial_x_ui_relation;x_record:typed_metadata;x_story:partial_x_story_relation;x_rule:partial_x_rule_object;x_usecase:partial_x_usecase_relation;x_chen:partial_x_chen_relation;x_continuation:partial_x_continuation_relation;x_transition:meta_x_transition_relation;x_assignment:partial_x_assignment_relation;x_endlabels:meta_x_endlabels_relation;x_association_class:partial_x_association_class_relation;x_nary:partial_x_nary_relation;x_genset:partial_x_genset_relation;x_diagram:meta_x_diagram_object;x_return:bool;x_message:meta_x_message_relation;x_fragment:partial_x_fragment_relation;x_sdl:meta_x_sdl_object;x_compatibility:partial_x_compatibility_relation;x_petri:meta_x_petri_object;x_tunnel:meta_x_tunnel_relation;x_interrupt:bool;x_exception:bool;x_flow:meta_x_flow_relation}
 relprops_ack={uid:data_property_1;description:data_property_2;aliases:data_property_3;kind:data_property_35;source_mark:data_property_36;target_mark:data_property_36;enforcement:data_property_38;scope:data_property_16;source_min:data_property_19;source_max:data_property_20;target_min:data_property_19;target_max:data_property_20;capture:data_property_44;transport:data_property_16;transformation:data_property_16;cadence:data_property_47;delivery:data_property_48;payload:data_property_15;ordering:data_property_50;initial_load:data_property_15;delete_handling:data_property_29;retry:data_property_53;freshness:data_property_48;temporal:data_property_55;time:{valid:data_property_57;recorded:data_property_57;retention:data_property_59;event:data_property_15;arrival:data_property_15;processing:data_property_15};snapshot_at:data_property_63;recovery_window:data_property_64;owner:data_property_15;classification:data_property_16;contract:data_property_15;quality:data_property_26;dialect:data_property_1;definition:data_property_79;parameters:data_property_26;refresh:data_property_81;index_method:data_property_2;motion:data_property_100;marker:data_property_101;marker_size:data_property_102;marker_color:data_property_103;rate:data_property_104;speed:data_property_105;pulse_color:data_property_103}
 representation_binding=(reference|{platform:id;datatype:id;binding:reference;loss:strings})
 requirement_evidence=("undecided"|{requirement:ref_or_text;evidence:refs;value:value;duration:duration_value})

@@ -40,10 +40,6 @@ function metadata(properties, context) {
     if(result.x_external){result.x_record={...result.x_record,reference:result.x_external.target+' ('+String(result.x_external.file??'').replace(/^website\//,'')+')'};delete result.x_external;}
     if (result.x_message?.sort === 'lost') result.x_message.gate ??= 'target';
     if (result.x_message?.sort === 'found') result.x_message.gate ??= 'source';
-    if (result.x_reconciliation?.timeout && typeof result.x_reconciliation.timeout === 'string') {
-        const match = /^PT([0-9.]+)(S|M|H)$/.exec(result.x_reconciliation.timeout);
-        if (match) result.x_reconciliation.timeout = { value: Number(match[1]), unit: ({ S:'s',M:'min',H:'h' })[match[2]] };
-    }
     if (result.x_rule) { const rule = result.x_rule; if (rule.when !== undefined) { rule.inputs = rule.when; delete rule.when; } if (rule.then !== undefined) { rule.outputs = rule.then; delete rule.then; } }
     return result;
 }
