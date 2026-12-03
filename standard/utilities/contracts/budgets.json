@@ -8,7 +8,7 @@
   ],
   "gzip_bytes": {
     "verifier": 102400,
-    "viewer": 256000,
+    "viewer": 262144,
     "designer_increment": 153600,
     "designer_total": 409600
   },
@@ -37,5 +37,14 @@
     "W6",
     "W7",
     "W8"
+  ],
+  "changes": [
+    {
+      "date": "2026-12-03",
+      "target": "gzip_bytes.viewer",
+      "from": 256000,
+      "to": 262144,
+      "reason": "Owner decision: the native viewer had 291 bytes of headroom, so each format expansion exceeded it. Raised to 256 KiB; reducing the viewer itself (verifier split, profile data) is a separate item."
+    }
   ]
 }
