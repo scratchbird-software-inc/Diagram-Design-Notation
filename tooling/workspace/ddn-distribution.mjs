@@ -34,7 +34,8 @@ copyDdnLicense(destination);
 const manifest = { contract: 'ddn-next-1', edition, optimization:{esbuild:optimizerPins.esbuild,terser:optimizerPins.terser,passes:standaloneMinifyPasses}, ...ddnLicenseMetadata, profiles: edition === 'native' ? nativeProfiles : Object.keys(profileSource), resources: [{file:'ddn-fonts.js',optional:true,rawBytes:fontPack.bytes,sha256:createHash('sha256').update(readFileSync(fontPack.script)).digest('hex'),provenance:'ddn-fonts-manifest.json',licenses:'ddn-fonts-LICENSES.txt'}], artifacts: [] };
 const modulePrefix = edition === 'native' ? './modules' : '../modules';
 for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
-    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 250 * 1024],
+    // Viewer gzip ceiling raised from 250 KiB to 256 KiB on 2026-12-03 (owner decision); see standard/utilities/contracts/budgets.json.
+    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 256 * 1024],
     ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 400 * 1024],
     ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 100 * 1024],
 ]) {
