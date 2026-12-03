@@ -93,6 +93,7 @@ const labels:Readonly<Record<string,string>>={
     "network.rack@1": "Rack layout",
     "wireframe.ui@1": "Interface wireframe",
     "wireframe.ui@2": "Interface wireframe (twelve controls)",
+    "wireframe.flow@1": "Screen flow",
     "family.tree@1": "Family tree",
     "chart.histogram@1": "Histogram",
     "chart.density@1": "Density plot",

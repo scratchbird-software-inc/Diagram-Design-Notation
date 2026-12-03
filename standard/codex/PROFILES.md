@@ -94,6 +94,7 @@
 | network.rack@1 | graph | MT01 | {} |
 | wireframe.ui@1 | graph | MT01 | {} |
 | wireframe.ui@2 | graph | MT01 | {} |
+| wireframe.flow@1 | graph | MT01 | {"layout.algorithm":"layered","layout.direction":"down"} |
 | family.tree@1 | graph | MT01 | {} |
 | chart.histogram@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"histogram"},"projection.options.x_type":{"kind":"literal","value":"number"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal |
 | chart.density@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"density"},"projection.options.x_type":{"kind":"literal","value":"number"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal", |

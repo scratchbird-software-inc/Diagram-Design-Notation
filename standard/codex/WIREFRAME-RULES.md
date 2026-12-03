@@ -72,3 +72,60 @@ element Banner as ui.image
 - Bounds outside the ranges above are schema errors.
 
 The gallery example is `website/examples/basics/113-wireframe-v2.ddn`.
+
+# Screen flow (`wireframe.flow@1`)
+
+Owner direction, 3 December 2026 (Phase 1, item 1.5). A screen flow, or
+storyboard, shows how screens lead to each other. It uses the same twelve
+controls as `wireframe.ui@2` and adds `navigation` arrows.
+
+## Screens and layout
+
+- A screen is a `ui.frame` that scopes a view region; its controls are the
+  region's members. The screen is drawn as that region's frame.
+- Screens are placed side by side from left to right, and each screen's
+  controls top to bottom. The profile default is `layout.algorithm layered`
+  with `layout.direction down`, which applies within a screen.
+
+## Navigation arrows
+
+`navigation` is a native relation token over RL25 (flows-to). It runs from a
+control, an image region or a screen to the screen it leads to; the target is
+always a `ui.frame`. A region is named as a member of its image:
+
+```text
+connect CheckoutButton to Checkout as navigation
+    with
+        metadata
+            x_ui
+                trigger click
+connect Banner at Help to HelpPage as navigation
+    with
+        metadata
+            x_ui
+                trigger click
+                action overlay
+                url "https://example.com/help"
+```
+
+| Field (`metadata.x_ui` on the arrow) | Values | Drawn as |
+|---|---|---|
+| `trigger` | `click`, `hover`, `delay` | Part of the arrow's label |
+| `action` | `navigate`, `back`, `overlay` | Part of the arrow's label |
+| `url` | text | Part of the arrow's label, as plain text |
+
+The label joins the arrow's own title (if any), trigger, action and url with
+` · `. A url is never drawn as a link, and nothing is executed: the file
+records which screen a control leads to, not how software navigates. A
+region's arrow starts at the region's edge inside its image.
+
+`wireframe.ui@2` (a single screen) keeps `assoc` only. `navigation` is also
+admitted by native `ddn@1`.
+
+## Verification
+
+- The frame and region warnings of `wireframe.ui@2` apply.
+- A `navigation` arrow whose target is not a `ui.frame` is an error (endpoint
+  contract). Trigger and action values outside the lists above are schema errors.
+
+The gallery example is `website/examples/basics/114-screen-flow.ddn`.

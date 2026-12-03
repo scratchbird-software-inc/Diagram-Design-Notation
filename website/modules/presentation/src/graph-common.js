@@ -60,6 +60,11 @@ export function endpoint(edge, at, entry, other, all, shaped = false) {
         return sidePoint(entry, routeSide, routeFraction, shaped);
     if (routeSide === 'west' || routeSide === 'east')
         return sidePoint(entry, routeSide, routeFraction, shaped);
+    const area = member && str(member.record.role) === 'ui.region' ? object(object(metadata(member.record, 'x_ui')).bounds) : undefined;
+    if (area?.width !== undefined) {
+        const r = { x: bounds.x + num(area.x) * bounds.width, y: bounds.y + num(area.y) * bounds.height, width: num(area.width) * bounds.width, height: num(area.height) * bounds.height }, c = center(r), o = center(other.item.bounds);
+        return [o[0] >= c[0] ? r.x + r.width : r.x, c[1]];
+    }
     if (member) {
         const side = str(object(metadata(member.record, 'x_icom')).type, str(pathValue(member.record, 'content.direction')));
         const ports = memberRecords(entry, all).filter(record => str(record.record.role) === 'core::Port'), portIndex = ports.findIndex(record => refKey(record.ref) === refKey(member.ref)), fraction = portIndex < 0 ? .5 : (portIndex + 1) / (ports.length + 1);
@@ -116,6 +121,10 @@ export function edgeLabel(entry, all = []) {
     let title = typeof record.title === 'string' ? record.title : str(record.name);
     if (role === 'state.transition')
         title = `${str(transition.event)}${transition.guard ? ' [' + guardText(transition.guard) + ']' : ''}${transition.effect ? ' / ' + str(transition.effect) : ''}` || title;
+    if (role === 'navigation') {
+        const ui = object(metadata(record, 'x_ui'));
+        title = [title, str(ui.trigger), str(ui.action), str(ui.url)].filter(Boolean).join(' · ');
+    }
     if (role === 'uml.message' && ['create', 'delete'].includes(str(message.sort)) && !title.includes('«'))
         title = '«' + str(message.sort) + '» ' + title;
     if (role === 'uml.message')
@@ -582,15 +591,9 @@ export function layoutNative(nodes, edges, all, view, frame, effective) {
         return { ...node, item: { ...node.item, bounds, ...(node.item.clip ? { clip: { ...node.item.clip, x: node.item.clip.x + dx, y: node.item.clip.y + dy } } : {}), transform: [m[0], m[1], m[2], m[3], m[4] + dx, m[5] + dy], primitives, hitTargets: node.item.hitTargets.map(hit => ({ ...hit, bounds: { ...hit.bounds, x: hit.bounds.x + dx, y: hit.bounds.y + dy } })) } };
     });
 }
-export function graphAdornments(entries, view, all, profile) {
-    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), output = [...entries];
-    for (const owner of nodes.filter(node => node.definition.record.role === 'uml.package')) {
-        const members = nodes.filter(node => { const target = resolveRecord(all, object(metadata(node.definition.record, 'x_pack')).package, node.definition.file); return target && refKey(target.ref) === refKey(owner.definition.ref); });
-        if (!members.length)
-            continue;
-        const content = [owner, ...members].map(node => node.item.bounds), x = Math.min(...content.map(b => b.x)) - 22, y = Math.min(...content.map(b => b.y)) - 35, bounds = { x, y, width: Math.max(...content.map(b => b.x + b.width)) - x + 22, height: Math.max(...content.map(b => b.y + b.height)) - y + 22 };
-        output.unshift(mark(owner, owner.definition, 'package-members', bounds, [box(bounds, 'none', '#94a3b8'), label('package ' + titleOf(owner.definition.record), x + 8, y + 19, 12)], 'Package frame for explicit x_pack.package ownership'));
-    }
+/** View regions and their drawn boxes. Shared by frame drawing and by
+ * profiles whose arrows end on a scoped frame (wireframe.flow@1). */
+export function regionFrames(view, nodes, all) {
     const regionBounds = new Map(), regions = array(view.record.regions).map(object);
     const selection = (region) => {
         const members = array(region.members).map(ref => resolveRecord(all, ref, view.file)).filter((r) => !!r), scope = resolveRecord(all, region.scope, view.file);
@@ -609,6 +612,18 @@ export function graphAdornments(entries, view, all, profile) {
         regionBounds.set(id, b);
         return b;
     };
+    return { regions, selection, regionBox };
+}
+export function graphAdornments(entries, view, all, profile) {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), output = [...entries];
+    for (const owner of nodes.filter(node => node.definition.record.role === 'uml.package')) {
+        const members = nodes.filter(node => { const target = resolveRecord(all, object(metadata(node.definition.record, 'x_pack')).package, node.definition.file); return target && refKey(target.ref) === refKey(owner.definition.ref); });
+        if (!members.length)
+            continue;
+        const content = [owner, ...members].map(node => node.item.bounds), x = Math.min(...content.map(b => b.x)) - 22, y = Math.min(...content.map(b => b.y)) - 35, bounds = { x, y, width: Math.max(...content.map(b => b.x + b.width)) - x + 22, height: Math.max(...content.map(b => b.y + b.height)) - y + 22 };
+        output.unshift(mark(owner, owner.definition, 'package-members', bounds, [box(bounds, 'none', '#94a3b8'), label('package ' + titleOf(owner.definition.record), x + 8, y + 19, 12)], 'Package frame for explicit x_pack.package ownership'));
+    }
+    const { regions, selection, regionBox } = regionFrames(view, nodes, all);
     for (const region of regions) {
         const role = str(region.role), id = str(region.id), selected = selection(region), b = regionBox(region), scope = resolveRecord(all, region.scope, view.file);
         // The subject itself already owns its boundary and title.

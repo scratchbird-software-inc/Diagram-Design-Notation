@@ -4536,6 +4536,14 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | role:relation::flow | `render.end` | {"kind":"literal","value":"filled"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:relation::flow | `render.text_label` | {"kind":"literal","value":"transfers data to"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:relation::flow | `render.token_required_when_ambiguous` | {"kind":"literal","value":true} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:relation::navigation | `render.glyph` | {"kind":"literal","value":"right"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:relation::navigation | `render.pattern` | {"kind":"literal","value":""} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:relation::navigation | `render.width` | {"kind":"literal","value":2} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:relation::navigation | `render.colour` | {"kind":"literal","value":"#0369A1"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:relation::navigation | `render.start` | {"kind":"literal","value":"none"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:relation::navigation | `render.end` | {"kind":"literal","value":"filled"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:relation::navigation | `render.text_label` | {"kind":"literal","value":"navigates to"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:relation::navigation | `render.token_required_when_ambiguous` | {"kind":"literal","value":true} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:relation::read | `render.glyph` | {"kind":"literal","value":"query"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:relation::read | `render.pattern` | {"kind":"literal","value":""} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:relation::read | `render.width` | {"kind":"literal","value":3.6} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |

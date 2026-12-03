@@ -54,5 +54,12 @@ export declare function decorateEdge(edge: ProjectedRecord, nodes: readonly Proj
 }): ProjectedRecord;
 export declare function boundaryPoint(bounds: Bounds, toward: Point): Point;
 export declare function layoutNative(nodes: readonly ProjectedRecord[], edges: readonly ProjectedRecord[], all: readonly LocatedRecord[], view: LocatedRecord, frame: Bounds, effective?: DataRecord): ProjectedRecord[];
+/** View regions and their drawn boxes. Shared by frame drawing and by
+ * profiles whose arrows end on a scoped frame (wireframe.flow@1). */
+export declare function regionFrames(view: LocatedRecord, nodes: readonly ProjectedRecord[], all: readonly LocatedRecord[]): {
+    regions: DataRecord[];
+    selection: (region: DataRecord) => ProjectedRecord[];
+    regionBox: (region: DataRecord, trail?: Set<string>) => Bounds;
+};
 export declare function graphAdornments(entries: readonly ProjectedRecord[], view: LocatedRecord, all: readonly LocatedRecord[], profile: string): ProjectedRecord[];
 export declare function inlineInteractions(snapshot: ModelSnapshot, view: LocatedRecord, input: readonly ProjectedRecord[], all: readonly LocatedRecord[], options: GraphProjectionOptions, diagnostics: Diagnostic[], unavailable: string[], fallback?: (snapshot: ModelSnapshot, view: LocatedRecord, entries: readonly ProjectedRecord[], options: GraphProjectionOptions) => GraphProjectionResult, supportsFallback?: (profile: string) => boolean): ProjectedRecord[];
