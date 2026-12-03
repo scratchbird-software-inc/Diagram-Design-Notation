@@ -140,3 +140,23 @@ The next implementation can consume this pack without inventing additional prope
 The owner-corrected [symbol presentation](SYMBOL-PRESENTATION.md) contract adds unboxed artwork/text modes and optional caption positions without changing semantic roles.
 
 View surface layout is independent of diagram profile: [VIEW-SURFACES.md](VIEW-SURFACES.md) defines `surface.preset`, dynamic omission and fixed TV dashboard recipes. Fixed dimensions remain stable as content changes; CSS and file settings override recipe defaults. Physical-page and presentation creation choices are unavailable in the open designer.
+
+## Where metadata families are accepted — 2026-12-03
+
+Owner direction (Phase 1, item Y). Each `x_*` metadata family is accepted only on the roles of the
+diagram types that use it, in native `ddn@1` views as well:
+
+- The users of a family are the profiles whose `metadata_editor_fields` list it. `ddn@1` lists
+  77 of the 78 families and is not counted.
+- On elements, a family is accepted on the users' `primary_palette` and `context_roles`. On
+  connectors, it is accepted on the users' `relation_roles`.
+- A family the renderer draws on any element, whatever the diagram type, stays on every element
+  role: `x_icon` (selects the image symbol), `x_requirement` (requirement rows), `x_record` and
+  `x_diagram`.
+- `field` is a single role, so a family with a field target keeps it. Port metadata is one shared
+  definition for `core::Port` and is unchanged.
+
+The schema (`metadata_kind_*`, `metadata_relation_*`) and `role-contracts.json` carry the result.
+A family set on any other role fails verification as an unknown property. Families stay broad where
+their notations are broad: `x_chen` is accepted on the 153 element roles of the Chen and ERD
+palettes, and `x_ui` on `assoc` because `wireframe.ui@2` uses it.
