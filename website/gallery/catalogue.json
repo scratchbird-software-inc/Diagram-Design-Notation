@@ -1216,6 +1216,14 @@
       "view": "orders",
       "svg": "gallery/profiles/wireframe-ui-2.svg",
       "description": "wireframe.ui@2: the twelve-control stencil with tabs, a dropdown, radios, a grid header with type hints and a region marked on an image."
+    },
+    {
+      "id": "wireframe.flow@1",
+      "title": "Shop screen flow",
+      "entry": "examples/basics/114-screen-flow.ddn",
+      "view": "shop-flow",
+      "svg": "gallery/profiles/wireframe-flow-1.svg",
+      "description": "wireframe.flow@1: three screens with navigation arrows from a button, a back button and a region marked on an image, labelled with trigger, action and a plain-text url."
     }
   ],
   "sheets": [
@@ -2850,6 +2858,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-113-wireframe-v2.ddn.svg"
+    },
+    {
+      "id": "examples-basics-114-screen-flow.ddn",
+      "entry": "examples/basics/114-screen-flow.ddn",
+      "title": "Shop screen flow",
+      "views": [
+        {
+          "id": "shop-flow",
+          "title": "Shop screen flow",
+          "profile": "wireframe.flow@1",
+          "elements": 6,
+          "relations": 3
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-114-screen-flow.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

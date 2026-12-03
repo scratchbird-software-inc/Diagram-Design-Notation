@@ -452,6 +452,7 @@ ladder.series = Source to destination; any transport is specified separately. S5
 refines = A more detailed item elaborates a less detailed one, for example a logical entity refines a conceptual entity. *>*;self=0;member=0;qualifiers_RL94;relmeta_ack;relprops_ack
 traces = The source traces to a related item, for example at another modelling level, without claiming refinement or implementation. *>*;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
 deployed_on = A deployed item (database, schema, table, replica, application ...) is hosted on infrastructure (host, cluster, environment, region ...). S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;relmeta_ack;relprops_ack
+navigation = A control, image region or screen leads to another screen. Trigger and action are drawn as the label; nothing is executed. S55>ui.frame;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
 ENDPOINT SETS
 + adds names; - removes names. These are reference set expressions, never DDN.
 S12=dataset,partition,shard,table
@@ -491,6 +492,7 @@ S31=S24 + soaml.message,soaml.milestone,uml.interface,uml.package
 S35=analysis.task,cmmn.casefile,cmmn.decisiontask,cmmn.humantask,cmmn.milestone,cmmn.processtask,cmmn.sentry,cmmn.stage,cmmn.task,cmmn.timerevent,cmmn.userevent
 S45=S44 + flow.choreotask,flow.datainput,flow.dataobject,flow.dataoutput,flow.datastore,flow.intermediate - analysis.task
 S48=S50 + uaf.actualresource,uaf.implementer,uaf.opexchange,uaf.opnode,uaf.opperformer,uaf.resource,uaf.resourceperformer,uaf.servicespec,uaf.system - uaf.servicefunction
+S55=ui.button,ui.checkbox,ui.dropdown,ui.frame,ui.grid,ui.image,ui.input,ui.label,ui.list,ui.radio,ui.region,ui.tabs
 S34=S35 + activity,flow.process,flow.subprocess - cmmn.sentry
 S39=flow.card,flow.collate,flow.delay,flow.display,flow.isoextract,flow.isomerge,flow.loopend,flow.loopstart,flow.manualinput,flow.manualop,flow.offpage,flow.parallelmode,flow.preparation,flow.sort
 S36=sdl.create,sdl.input,sdl.output,sdl.procedure,sdl.reset,sdl.save,sdl.set,sdl.task,state.choice,state.entrypoint,state.exitpoint,state.forkjoin,state.history_deep,state.history_shallow,state.initial,state.junction,state.state
@@ -663,7 +665,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 154 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 155 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -818,6 +820,7 @@ sdl.process@1 graph E51 L16 opts_ddn@1 R158,R159,R160,R161,R162,R287,R288,R289
 fbd.basic@1 graph E52 L56 opts_ddn@1 R290,R291
 ladder.basic@1 graph E53 L57 opts_ddn@1 defaults={"coil.mode":"normal","contact.form":"no","layout.algorithm":"ladder"} R292,R293,R294
 wireframe.ui@2 graph E54 L23 opts_ddn@1 R295,R296,R297
+wireframe.flow@1 graph E54 L58 opts_ddn@1 defaults={"layout.algorithm":"layered","layout.direction":"down"} R298,R299,R300
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -860,6 +863,7 @@ L42=family.parent_of,family.partner_of
 L51=idef0.call,idef0.flow
 L55=sdl.channel,sdl.links
 L57=L56 + ladder.series
+L58=assoc,navigation
 L9=assoc,ref
 E10=L15 + quality.category,quality.effect
 E11=state.final,state.initial,state.state
@@ -929,7 +933,7 @@ E23=E22 + uml.actor,uml.artifact,uml.class,uml.collaboration,uml.component,uml.d
 E45=E23 + msc.hmscref
 E43=E23 + c4.container,c4.person
 L12=L49 + ack,aggregates,aliases,analysis.access,analysis.assignment,analysis.decomposes,analysis.precedes,appear,archi.rel,assoc,bindfield,binds,bpmn.association,bpmn.conversationlink,bpmn.messageflow,c4.rel,calls,cancel,candidate,capture,class,cmmn.dependency,cmmn.sentryref,coloc,compat,consent,consumed,contract,copyof,decision,delete,deliver,depends,derives,dfd.data,dmn.authorityreq,dmn.inforeq,dmn.knowledgereq,domain,edge,emb,enforces,epk.assigned,epk.infoflow,epk.links,epk.next,evidence,example,export,exposes,extract,failover,family.parent_of,family.partner_of,fbd.wire,feature,filters,flow,flow.annotation,flow.continues,flow.next,gate,generates,grant,hold,idef0.call,idef0.flow,ident,implements,import,instance,invalidate,invoke,issue,joins,ladder.series,load,lookup,masks,mem,namespace,network.attaches,note,operate,orm.equality,orm.exclusion,orm.plays,orm.subset,owns,part,petri.arc,petri.inhibitor,petri.testarc,placed,policy,precede,publish,quality,quality.cause,queries,read,realizes,ref,refresh,reject,replay,replicate,report,reports_to,represents,req.derives,req.satisfies,req.verifies,resides,restore,retain,retry,same,schedule,sdl.channel,sdl.links,slo,snapshot,state.transition,steward,subtype,supersedes,sync,sysml.allocate,sysml.composition,sysml.copy,sysml.derive,sysml.flow,sysml.master,sysml.refine,sysml.satisfy,sysml.trace,sysml.verify,test,train,tree.input,trigger,uml.access,uml.application,uml.assembly,uml.association,uml.commpath,uml.connector,uml.delegation,uml.dependency,uml.deploy,uml.extend,uml.extension,uml.generalization,uml.import,uml.include,uml.link,uml.manifest,uml.merge,uml.message,uml.provided,uml.realization,uml.required,uml.uses,uses,version,vsm.einfo,vsm.material,vsm.minfo,vsm.pull,vsm.push,write
-L1=L12 + deployed_on,refines,traces
+L1=L12 + deployed_on,navigation,refines,traces
 E1=E43 + analysis.role,analysis.task,archi.application_component,archi.application_service,archi.business_actor,archi.business_interface,archi.business_process,archi.business_role,archi.business_service,archi.technology_node,archi.technology_service,c4.component,c4.queue,c4.store,c4.system,chen.association,chen.attribute,chen.entity,cmmn.casefile,cmmn.caseplan,cmmn.decisiontask,cmmn.humantask,cmmn.milestone,cmmn.processtask,cmmn.sentry,cmmn.stage,cmmn.task,cmmn.timerevent,cmmn.userevent,dfd.external,dfd.process,dfd.store,dmn.bkm,dmn.decision,dmn.decisionservice,dmn.inputdata,dmn.knowledgesource,epk.connector,epk.event,epk.function,epk.infoobject,epk.orgunit,epk.processlink,epk.role,family.person,family.union,fbd.block,fbd.variable,flow.acceptsignal,flow.annotation,flow.callconversation,flow.card,flow.choreotask,flow.collate,flow.connector,flow.conversation,flow.datainput,flow.dataobject,flow.dataoutput,flow.datastore,flow.decision,flow.delay,flow.display,flow.document,flow.end,flow.flowfinal,flow.forkjoin,flow.gateway,flow.group,flow.intermediate,flow.io,flow.isoextract,flow.isomerge,flow.loopend,flow.loopstart,flow.manualinput,flow.manualop,flow.merge,flow.objectnode,flow.offpage,flow.parallelmode,flow.preparation,flow.process,flow.sendsignal,flow.sort,flow.start,flow.storage,flow.subconversation,flow.subprocess,flow.timeevent,idef0.activity,ladder.coil,ladder.contact,ladder.jump,ladder.label,ladder.return,msc.hmscref,network.bus,network.rack,network.server,network.switch,orm.entitytype,orm.facttype,orm.valuetype,petri.place,petri.transition,quality.category,quality.cause,quality.effect,req.implementation,req.requirement,req.test,rule.row,sdl.agent,sdl.block,sdl.create,sdl.input,sdl.output,sdl.procedure,sdl.reset,sdl.save,sdl.set,sdl.signal,sdl.signalset,sdl.task,sdl.timer,soaml.agent,soaml.capability,soaml.message,soaml.milestone,soaml.participant,soaml.servicecontract,soaml.serviceinterface,state.choice,state.entrypoint,state.exitpoint,state.final,state.forkjoin,state.history_deep,state.history_shallow,state.initial,state.junction,state.state,state.terminate,sysml.block,sysml.constraint,sysml.flowspec,sysml.interfaceblock,sysml.testcase,sysml.valuetype,tree.event,tree.gate,uaf.actualorganization,uaf.actualperson,uaf.actualresource,uaf.archdesc,uaf.asset,uaf.capability,uaf.dictionaryentry,uaf.enterprisegoal,uaf.enterprisevision,uaf.implementer,uaf.modelref,uaf.opactivity,uaf.opexchange,uaf.opnode,uaf.opperformer,uaf.organization,uaf.person,uaf.post,uaf.project,uaf.projectmilestone,uaf.protocol,uaf.resource,uaf.resourcefunction,uaf.resourceperformer,uaf.responsibility,uaf.securitycontrol,uaf.securityelement,uaf.servicefunction,uaf.servicepolicy,uaf.servicespec,uaf.standard,uaf.standardcollection,uaf.strategicphase,uaf.system,uaf.systemfunction,uaf.technology,uaf.threat,uaf.viewpoint,uaf.workpackage,ui.button,ui.checkbox,ui.dropdown,ui.frame,ui.grid,ui.image,ui.input,ui.label,ui.list,ui.radio,ui.region,ui.tabs,vsm.control,vsm.customer,vsm.inventory,vsm.kaizen,vsm.operator,vsm.process,vsm.supermarket
 PROFILE RULES
 R1 Native DDN retains its complete 153-kind vocabulary, 91 relationship roles, facets, members, ports, samples, containment, routing, frames and embedded-view occurrences. A native dataset view role and a placed presentation view remain different concepts.
@@ -1229,6 +1233,9 @@ R294 Require ladder layout; render rails and right-aligned coil, contact/coil va
 R295 Use the twelve bounded UI roles; controls outside any UI frame produce a warning. An image region belongs to the image that lists it as a member and is not checked against frames.
 R296 Preserve labels, placeholders, options, checked state and column headers exactly as declared; no real widget behaviour, responsive layout, data loading or image fetching is implied.
 R297 A region's bounds are fractions of its image's drawn box: x and y from the top-left corner, width and height as parts of the whole.
+R298 Screens are ui.frame elements; each control belongs to the view region scoped to its screen. Controls outside any screen produce a warning; image regions are exempt.
+R299 A navigation arrow runs from a control, an image region (as a member of its image) or a screen to the screen it leads to. Its label is the drawn trigger and action; a url is drawn as plain text and is never a link.
+R300 Screens are placed side by side from left to right and each screen's controls top to bottom (layout direction down within a screen). Nothing is executed and no widget behaviour is implied.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1586,7 +1593,7 @@ meta_domain=meta_cls+{x_erp:partial_x_erp_domain}
 meta_field={x_erp:partial_x_erp_field;x_role:meta_x_role_field;x_chen:partial_x_chen_field;x_member:meta_x_member_field;x_part:meta_x_part_field;x_interfaces:meta_x_interfaces_port;x_block:partial_x_block_field;x_unit:partial_x_unit_field}
 meta_flow.connector={x_fbd:partial_x_fbd_port;x_icom:partial_x_icom_port;x_pin:meta_x_pin_port;x_interfaces:meta_x_interfaces_port;x_port:partial_x_port_port;x_service:partial_x_service_port}
 meta_flow.offpage=meta_flow.connector+{x_continuation:partial_x_continuation_object;x_record:typed_metadata}
-meta_issue=meta_cls+{x_ui:partial_x_ui_relation}
+meta_issue=meta_cls+{x_ui:partial_x_ui_assertion}
 meta_message=meta_cls+{x_erp:partial_x_erp_object__message}
 meta_pipeline=meta_cls+{x_erp:partial_x_erp_object__pipeline}
 meta_queue=meta_cls+{x_erp:partial_x_erp_object__queue}
@@ -1727,8 +1734,9 @@ partial_x_service_port={kind:"service"|"request"}
 partial_x_story_relation={task:reference}
 partial_x_subdiagram_object={view:text len>=1;display:"badge"|"inline"|"thumbnail";frozen:bool;snapshot:text len>=1;snapshot_at:text len>=1}
 partial_x_template_object={parameters:list<text len>=1>(1..8)}
-partial_x_ui_object=partial_x_ui_relation+{checked:bool;placeholder:text;options:list<text>(0..256);columns:list<{id:id;name!:text;width:positive;datatype:text}>(0..256);bounds:unit_rect}
-partial_x_ui_relation={bindings:list<{control:id;field:reference}>(0..10000);commands:list<{id:id;authorization:ref_or_text;validation:ref_or_text;concurrency:ref_or_text;failure:ref_or_text;audit:ref_or_text}>(0..10000)}
+partial_x_ui_assertion={bindings:list<{control:id;field:reference}>(0..10000);commands:list<{id:id;authorization:ref_or_text;validation:ref_or_text;concurrency:ref_or_text;failure:ref_or_text;audit:ref_or_text}>(0..10000)}
+partial_x_ui_object=partial_x_ui_assertion+{checked:bool;placeholder:text;options:list<text>(0..256);columns:list<{id:id;name!:text;width:positive;datatype:text}>(0..256);bounds:unit_rect}
+partial_x_ui_relation=partial_x_ui_assertion+{trigger:"click"|"hover"|"delay";action:"navigate"|"back"|"overlay";url:text}
 partial_x_unit_field={unit:text len>=1;quantity:text len>=1}
 partial_x_usecase_object={subjects:refs;extension_points:strings}
 partial_x_usecase_relation={extension_point:label;condition:text;condition_ref:reference}

@@ -19941,6 +19941,70 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "wireframe.flow@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/wireframe.flow@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/wireframe.flow@1",
+      "schema_definition": "profile_wireframe.flow@1",
+      "catalogue": [
+        "BF109"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "ui.button",
+        "ui.checkbox",
+        "ui.dropdown",
+        "ui.frame",
+        "ui.grid",
+        "ui.image",
+        "ui.input",
+        "ui.label",
+        "ui.list",
+        "ui.radio",
+        "ui.region",
+        "ui.tabs"
+      ],
+      "context_roles": [],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "Use the seven bounded UI roles; controls outside any UI frame produce a warning.",
+        "Preserve labels and declared placeholder content; no real widget behavior, responsive layout or image fetching is implied."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Fixed seven-control stencil as plain rect variants; nesting via scoped frames; classic look with neutral grey palette.",
+      "exclusions": [
+        "responsive behavior",
+        "real widget toolkit export",
+        "pixel-exact mockup fidelity",
+        "image fetching"
+      ],
+      "editor_requirements": [
+        "Create frame and controls; position/resize; edit label/placeholder; connect explicitly labelled annotations."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "wireframes"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/wireframe-ui-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "family.tree@1",
       "method": "MT01",
       "workarea": "WA01",

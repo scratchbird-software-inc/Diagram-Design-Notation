@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element Orders as ui.frame
+element OrderList as ui.list
+element CheckoutButton as ui.button
+    with
+        title "Checkout"
+element Help as ui.region
+    with
+        metadata
+            x_ui
+                bounds
+                    x 0.65
+                    y 0.15
+                    width 0.3
+                    height 0.5
+element Banner as ui.image
+    with
+        members
+            item Help
+
+element Checkout as ui.frame
+element Address as ui.input
+    with
+        metadata
+            x_ui
+                placeholder "Delivery address"
+element BackButton as ui.button
+    with
+        title "Back"
+
+element HelpPage as ui.frame
+    with
+        title "Help page"
+element HelpText as ui.label
+    with
+        title "Delivery and returns"
+
+view ShopFlow as "wireframe.flow@1"
+    with
+        id "shop-flow"
+        title "Shop screen flow"
+        style
+            theme "neutral"
+        regions
+            item
+                id "orders-screen"
+                name "Orders"
+                scope Orders
+                members
+                    item OrderList
+                    item CheckoutButton
+                    item Banner
+            item
+                id "checkout-screen"
+                name "Checkout"
+                scope Checkout
+                members
+                    item Address
+                    item BackButton
+            item
+                id "help-screen"
+                name "Help page"
+                scope HelpPage
+                members
+                    item HelpText
+    use OrderList
+    use CheckoutButton
+    use Banner
+    use Address
+    use BackButton
+    use HelpText
+    connect CheckoutButton to Checkout as navigation
+        with
+            metadata
+                x_ui
+                    trigger click
+    connect BackButton to Orders as navigation
+        with
+            metadata
+                x_ui
+                    trigger click
+                    action back
+    connect Banner at Help to HelpPage as navigation
+        with
+            metadata
+                x_ui
+                    trigger click
+                    action overlay
+                    url "https://example.com/help"

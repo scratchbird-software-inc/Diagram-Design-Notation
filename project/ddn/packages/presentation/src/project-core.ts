@@ -452,6 +452,9 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                 nodeIndex++;
             }
             const byTarget = new Map(positioned.map(e => [refKey(e.definition.ref), e]));
+            // wireframe.flow@1: a screen is drawn as the frame of the view region it scopes, not as a node.
+            // Its arrows are kept here and routed to that frame by the graph projection.
+            const screens = profile === 'wireframe.flow@1' && positioned.length ? new Map(array(view.record.regions).map(object).map(region => resolveRecord(all, region.scope, view.file)).filter((scope): scope is LocatedRecord => !!scope && scope.record.role === 'ui.frame' && !byTarget.has(refKey(scope.ref))).map(scope => [refKey(scope.ref), { ...positioned[0]!, definition: scope }] as const)) : new Map<string, ProjectedRecord>();
             const byAppearance = new Map(positioned.filter(entry => entry.appearance).map(entry => [refKey(entry.appearance!.ref), entry]));
             const selectedRelationRecords = all.filter(r => r.owner === 'definition' && r.record.category === 'relation' && !excluded.has(refKey(r.ref)) && pathValue(view.record,'selection.relations') !== 'none' && array(r.record.endpoints).every(end => { const target = resolveRecord(all, object(end).definition ?? object(end).target ?? object(end).ref ?? end, r.file); return target && byTarget.has(refKey(target.ref)) && (profile !== 'mindmap.basic@1' || selectedDefinitionKeys.has(refKey(target.ref))); }));
             for (const relation of selectedRelationRecords)
@@ -472,7 +475,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                         unavailable.push('relation-occurrence:' + refKey(appearance?.ref ?? definition.ref));
                         return undefined;
                     }
-                    return semantic ? byTarget.get(refKey(semantic.ref)) : undefined;
+                    return semantic ? byTarget.get(refKey(semantic.ref)) ?? screens.get(refKey(semantic.ref)) : undefined;
                 });
                 if (ends.length < 2 || !ends[0] || !ends[1])
                     continue;

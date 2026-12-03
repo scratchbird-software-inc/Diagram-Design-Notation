@@ -1,6 +1,6 @@
 import { graphNodeDimensions } from './node-dimensions.js';
 import { prepareRelationPresentation, relationCaption } from './relation-presentation.js';
-import { center, identity, finiteBounds, changed, mark, memberRecords, endEntry, resolvedText, provisionalNodes, styled, edgeLabel, graphLabelBounds, decorateEdge, boundaryPoint, layoutNative, graphAdornments, inlineInteractions } from './graph-common.js';
+import { center, identity, finiteBounds, changed, mark, memberRecords, endEntry, resolvedText, provisionalNodes, styled, edgeLabel, graphLabelBounds, decorateEdge, boundaryPoint, layoutNative, regionFrames, graphAdornments, inlineInteractions } from './graph-common.js';
 import { projectNativeGraph } from './graph-native.js';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
@@ -147,7 +147,7 @@ function compartmentRows(entry, all, profile) {
 }
 function glyphStyle(entry, profile) {
     const render = roleDescriptor(str(entry.definition.record.role))?.render ?? {}, borderWidth = num(styled(entry, 'border.width', 0));
-    return { fill: str(styled(entry, 'background.color', styled(entry, 'symbol.fill', render.fill)), profile.startsWith('wireframe.ui@') ? '#f8fafc' : '#fff'), stroke: str(styled(entry, borderWidth > 0 ? 'border.color' : 'symbol.color', render.colour), '#475569'), width: borderWidth > 0 ? borderWidth : num(styled(entry, 'symbol.width', 1.5), 1.5), look: str(pathValue(entry.effective, 'style.look')), seed: num(pathValue(entry.effective, 'style.seed'), 42), roughness: num(pathValue(entry.effective, 'style.roughness'), 1) };
+    return { fill: str(styled(entry, 'background.color', styled(entry, 'symbol.fill', render.fill)), profile.startsWith('wireframe.') ? '#f8fafc' : '#fff'), stroke: str(styled(entry, borderWidth > 0 ? 'border.color' : 'symbol.color', render.colour), '#475569'), width: borderWidth > 0 ? borderWidth : num(styled(entry, 'symbol.width', 1.5), 1.5), look: str(pathValue(entry.effective, 'style.look')), seed: num(pathValue(entry.effective, 'style.seed'), 42), roughness: num(pathValue(entry.effective, 'style.roughness'), 1) };
 }
 function decorateNode(entry, all, profile, preserveBounds = false) {
     if (entry.standalone)
@@ -639,6 +639,16 @@ function specializedBounds(entry, slot) {
             hitTargets: entry.item.hitTargets.map(hit => ({ ...hit, bounds: bounds(hit.bounds) })),
         } };
 }
+function screenFrames(view, nodes, all) {
+    const { regions, regionBox } = regionFrames(view, nodes, all), { appearance: _appearance, standalone: _standalone, ...base } = nodes[0];
+    return regions.flatMap(region => {
+        const scope = resolveRecord(all, region.scope, view.file);
+        if (!scope || str(scope.record.role) !== 'ui.frame')
+            return [];
+        const screen = { ...base, definition: scope, effective: scope.record, item: { ...base.item, occurrence: 'screen:' + str(region.id), target: scope.ref, bounds: regionBox(region), hitTargets: [], primitives: [] } };
+        return [screen];
+    });
+}
 function layoutGraph(nodes, edges, all, profile, frame, view, effective) {
     // Measure compartments before placement: a large class cannot grow through
     // the next rank after the layout has reserved only its title rectangle.
@@ -831,7 +841,9 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
     const nodes = layoutGraph(originalNodes, originalEdges, all, profile, frame, view, options.viewProperties).map(node => decorateNode(node, all, profile, true));
     const reservedLabels = [], labelObstacles = [{ x: frame.x, y: frame.y, width: frame.width, height: 45 }, ...nodes.flatMap(node => [...(node.definition.record.role === 'uml.subject' ? [] : [node.item.bounds]), ...node.item.primitives.flatMap(primitive => primitive.kind === 'text' ? primitive.runs.map(run => graphLabelBounds(run.text, run.x, run.y, num(run.style['font-size'], 14) * num(pathValue(node.effective, 'style.font_size'), 16) / 16, str(run.style['text-anchor'], 'start'))) : [])])];
     const priorRoutes = [];
-    let output = [...originalEdges.map(edge => decorateEdge(edge, nodes, all, profile, frame, labelObstacles, reservedLabels, priorRoutes, str(pathValue(options.viewProperties ?? view.record, 'layout.crossings'), 'gap'), options.viewProperties)), ...nodes];
+    // A screen flow's arrows end on screens, which are drawn as scoped region frames rather than nodes.
+    const ends = profile === 'wireframe.flow@1' && nodes.length ? [...nodes, ...screenFrames(view, nodes, all)] : nodes;
+    let output = [...originalEdges.map(edge => decorateEdge(edge, ends, all, profile, frame, labelObstacles, reservedLabels, priorRoutes, str(pathValue(options.viewProperties ?? view.record, 'layout.crossings'), 'gap'), options.viewProperties)), ...nodes];
     if (profile === 'pert.cpm@1')
         output = cpm(output, nodes, originalEdges, all, diagnostics, unavailable);
     if (profile === 'ladder.basic@1' && nodes.length) {

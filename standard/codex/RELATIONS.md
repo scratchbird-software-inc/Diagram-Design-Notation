@@ -204,6 +204,8 @@ Schema: `qualifiers_RL25`. Properties: `qualifiers.role`, `qualifiers.payload`, 
 
 Flow role and payload required when ambiguous; method endpoint rules retained; crossings are not junctions
 
+Native token `navigation` (2026-12-03): a wireframe control, image region or screen leads to another screen (`ui.frame`). Trigger, action and url are drawn as the arrow's label; nothing is executed and a url is never a link. See [WIREFRAME-RULES.md](WIREFRAME-RULES.md).
+
 ## RL26 — reads
 
 Actor operation reads a source

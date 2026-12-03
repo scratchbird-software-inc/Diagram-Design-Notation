@@ -9,7 +9,8 @@ attachments, tree membership, external context links and designer selection
 controls. It supersedes conflicting retained mind-map presentation restrictions.
 
 The [wireframe rules](WIREFRAME-RULES.md) specify `wireframe.ui@2`: its twelve
-controls, the drawn `x_ui` fields and how regions are placed on images.
+controls, the drawn `x_ui` fields and how regions are placed on images; and
+`wireframe.flow@1`, the screen flow with native `navigation` arrows.
 
 ## Reading the codex
 
