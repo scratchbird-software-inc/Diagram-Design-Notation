@@ -147212,6 +147212,1121 @@
       "legacy_absence": "absent / not asserted",
       "settable": true,
       "defaultable": false
+    },
+    {
+      "id": "P06691",
+      "owner": "role:ui.grid",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06692",
+      "owner": "role:ui.grid",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06693",
+      "owner": "role:ui.grid",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Wireframe grid"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06694",
+      "owner": "role:ui.grid",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#6D4C91"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06695",
+      "owner": "role:ui.grid",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#F3EFF8"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06696",
+      "owner": "role:ui.grid",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06697",
+      "owner": "role:ui.grid",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06698",
+      "owner": "role:ui.grid",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06699",
+      "owner": "role:ui.grid",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06700",
+      "owner": "role:ui.grid",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.grid"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06701",
+      "owner": "role:ui.dropdown",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06702",
+      "owner": "role:ui.dropdown",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06703",
+      "owner": "role:ui.dropdown",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Wireframe dropdown"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06704",
+      "owner": "role:ui.dropdown",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#6D4C91"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06705",
+      "owner": "role:ui.dropdown",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#F3EFF8"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06706",
+      "owner": "role:ui.dropdown",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06707",
+      "owner": "role:ui.dropdown",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06708",
+      "owner": "role:ui.dropdown",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06709",
+      "owner": "role:ui.dropdown",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06710",
+      "owner": "role:ui.dropdown",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.dropdown"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06711",
+      "owner": "role:ui.radio",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06712",
+      "owner": "role:ui.radio",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06713",
+      "owner": "role:ui.radio",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Wireframe radio"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06714",
+      "owner": "role:ui.radio",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#6D4C91"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06715",
+      "owner": "role:ui.radio",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#F3EFF8"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06716",
+      "owner": "role:ui.radio",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06717",
+      "owner": "role:ui.radio",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06718",
+      "owner": "role:ui.radio",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06719",
+      "owner": "role:ui.radio",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06720",
+      "owner": "role:ui.radio",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.radio"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06721",
+      "owner": "role:ui.tabs",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06722",
+      "owner": "role:ui.tabs",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06723",
+      "owner": "role:ui.tabs",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Wireframe tabs"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06724",
+      "owner": "role:ui.tabs",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#6D4C91"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06725",
+      "owner": "role:ui.tabs",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#F3EFF8"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06726",
+      "owner": "role:ui.tabs",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06727",
+      "owner": "role:ui.tabs",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06728",
+      "owner": "role:ui.tabs",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06729",
+      "owner": "role:ui.tabs",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06730",
+      "owner": "role:ui.tabs",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.tabs"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06731",
+      "owner": "role:ui.region",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06732",
+      "owner": "role:ui.region",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06733",
+      "owner": "role:ui.region",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Wireframe image region"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06734",
+      "owner": "role:ui.region",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#6D4C91"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06735",
+      "owner": "role:ui.region",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#F3EFF8"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06736",
+      "owner": "role:ui.region",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06737",
+      "owner": "role:ui.region",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06738",
+      "owner": "role:ui.region",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06739",
+      "owner": "role:ui.region",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06740",
+      "owner": "role:ui.region",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/ui.region"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -149139,6 +150254,7 @@
           "network.basic@1",
           "network.rack@1",
           "wireframe.ui@1",
+          "wireframe.ui@2",
           "family.tree@1",
           "chart.histogram@1",
           "chart.density@1",
@@ -160753,13 +161869,13 @@
     }
   },
   "counts": {
-    "properties": 6690,
+    "properties": 6740,
     "structured_properties": 743,
     "core_elements": 55,
     "relation_patterns": 94,
-    "retained_kinds": 375,
+    "retained_kinds": 380,
     "retained_relations": 188,
-    "profiles": 151,
+    "profiles": 154,
     "catalogue": 308
   }
 }

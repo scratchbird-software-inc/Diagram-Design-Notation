@@ -1,6 +1,6 @@
 # Complete DDN profile coverage
 
-The complete distribution contains all 153 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
+The complete distribution contains all 154 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
 
 Every row is exercised by maintained tests for new-dialect source decoding, structural and semantic verification, defaults and finite projection geometry; every row is also exercised in Chromium with real worker transport and offline SVG capture. A separate authoring test creates an empty draft, adds its first primary item, and checks undo/redo. Family-specific tests cover notation, transformations, calculations and invalid inputs beyond these per-profile smoke checks.
 
@@ -15,7 +15,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 
 | Profile | Projection | Primary roles | Relation roles | Bounded contract |
 | --- | --- | ---: | ---: | --- |
-| `ddn@1` | graph | 153 | 185 | [Scope and exclusions](../../website/reference/profiles/ddn-1.html) |
+| `ddn@1` | graph | 153 | 188 | [Scope and exclusions](../../website/reference/profiles/ddn-1.html) |
 | `flow.basic@1` | graph | 7 | 1 | [Scope and exclusions](../../website/reference/profiles/flow-basic-1.html) |
 | `dfd.gane_sarson@1` | graph | 3 | 1 | [Scope and exclusions](../../website/reference/profiles/dfd-gane-sarson-1.html) |
 | `dfd.yourdon@1` | graph | 3 | 1 | [Scope and exclusions](../../website/reference/profiles/dfd-yourdon-1.html) |
@@ -106,6 +106,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `network.basic@1` | graph | 3 | 2 | [Scope and exclusions](../../website/reference/profiles/network-basic-1.html) |
 | `network.rack@1` | graph | 4 | 1 | [Scope and exclusions](../../website/reference/profiles/network-rack-1.html) |
 | `wireframe.ui@1` | graph | 7 | 1 | [Scope and exclusions](../../website/reference/profiles/wireframe-ui-1.html) |
+| `wireframe.ui@2` | graph | 12 | 1 | [Scope and exclusions](../../website/reference/profiles/wireframe-ui-2.html) |
 | `family.tree@1` | graph | 2 | 2 | [Scope and exclusions](../../website/reference/profiles/family-tree-1.html) |
 | `chart.histogram@1` | chart | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/chart-histogram-1.html) |
 | `chart.density@1` | chart | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/chart-density-1.html) |

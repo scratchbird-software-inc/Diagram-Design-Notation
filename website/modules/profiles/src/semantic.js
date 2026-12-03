@@ -846,10 +846,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
             }
         }
     }
-    if (profileId === 'wireframe.ui@1')
-        for (const n of nodes.filter(n => role(n) !== 'ui.frame'))
+    if (profileId === 'wireframe.ui@1' || profileId === 'wireframe.ui@2')
+        for (const n of nodes.filter(n => role(n) !== 'ui.frame' && role(n) !== 'ui.region'))
             if ((!regionOwner(n) || role(regionOwner(n)) !== 'ui.frame'))
                 issue('DDN-UI-FRAME', 'Control is not assigned to a UI frame', n.ref, 'warning');
+    if (profileId === 'wireframe.ui@2')
+        for (const n of nodes.filter(n => role(n) === 'ui.region'))
+            issue('DDN-UI-REGION', 'An image region is drawn inside the image that lists it as a member; list it in the image\'s members instead of placing it in the view', n.ref, 'warning');
     if (profileId === 'idef0.basic@1') {
         unique(nodes.map(n => text(object(meta(n, 'x_idef0')).node)), 'DDN-IDEF0-NUMBER', 'IDEF0 node codes must be unique');
         for (const n of nodes)

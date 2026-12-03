@@ -1,12 +1,12 @@
 # Modular DDN distribution
 
-DDN has three delivery forms with the same `ddn-next-1` language, versioned defaults and 153 bounded profiles:
+DDN has three delivery forms with the same `ddn-next-1` language, versioned defaults and 154 bounded profiles:
 
 | Form | Use |
 | --- | --- |
 | Modular folder | Website hosting, embedding, or direct offline use. Shared code loads once; optional diagram families load when required. |
 | Native single-file HTML | Four native profiles embedded in each utility. |
-| Complete single-file HTML | All 153 profiles embedded for portability. |
+| Complete single-file HTML | All 154 profiles embedded for portability. |
 
 The [download page](../../website/download/index.html) includes the modular ZIP. Extract it before opening `viewer.html`, `designer.html` or `verifier.html`; keep the directory intact. The loader uses ordinary local scripts, so no server, CDN, import map or network font service is required. Local document includes and assets must still be supplied by the user/host.
 
@@ -14,7 +14,7 @@ The [download page](../../website/download/index.html) includes the modular ZIP.
 
 The shared foundation contains the language, model, structural schema, default resolution and native verification. Native presentation adds cards, tables, native graph layout, navigation and capture. Designer commands and controls are a separate dependency. The verifier loads no diagram renderers.
 
-The 149 optional profiles are divided into 19 packs: graphs (process, UML, ERD, architecture, systems, specialist), charts (standard, statistics, hierarchy, relationships, density/calendar), surfaces (matrices, panels, canvases, timeline, decisions), and geography (choropleth, symbols, outline). Four native profiles bring the total to 153. Each pack has independent catalogue and verification entries and an optional rendering registration. Related packs can share rendering algorithms. The four broad family aliases remain convenience entries that load all their smaller packs.
+The 150 optional profiles are divided into 19 packs: graphs (process, UML, ERD, architecture, systems, specialist), charts (standard, statistics, hierarchy, relationships, density/calendar), surfaces (matrices, panels, canvases, timeline, decisions), and geography (choropleth, symbols, outline). Four native profiles bring the total to 154. Each pack has independent catalogue and verification entries and an optional rendering registration. Related packs can share rendering algorithms. The four broad family aliases remain convenience entries that load all their smaller packs.
 
 The lightweight profile index is available at bootstrap. The full structural schema and native catalogue are loaded before the first source/model operation, then reused across utilities. Recognition of a profile does **not** install its semantic rules. Missing capabilities remain unsupported/incomplete, and failed pack loads are reported explicitly. The schema generator verifies exact equivalence with the canonical codex; normal ESM and single-file builds retain eager data.
 

@@ -92,6 +92,7 @@ const labels = {
     "network.basic@1": "Network diagram",
     "network.rack@1": "Rack layout",
     "wireframe.ui@1": "Interface wireframe",
+    "wireframe.ui@2": "Interface wireframe (twelve controls)",
     "family.tree@1": "Family tree",
     "chart.histogram@1": "Histogram",
     "chart.density@1": "Density plot",

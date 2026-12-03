@@ -3326,6 +3326,56 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | role:ui.list | `render.composition_defaults` | {"kind":"literal","value":{"sections":["name","type","table","notes"],"order":["table","notes"],"note_height":180,"note_wrap":"auto"}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:ui.list | `render.silhouette` | {"kind":"literal","value":"rect"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:ui.list | `render.fallback` | {"kind":"literal","value":"application"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.glyph` | {"kind":"literal","value":"object"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.shape` | {"kind":"literal","value":"profile"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.text_label` | {"kind":"literal","value":"Wireframe grid"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.colour` | {"kind":"literal","value":"#6D4C91"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.fill` | {"kind":"literal","value":"#F3EFF8"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.token_required_when_ambiguous` | {"kind":"literal","value":true} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.defaults` | {"kind":"literal","value":{}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.composition_defaults` | {"kind":"literal","value":{"sections":["name","type","table","notes"],"order":["table","notes"],"note_height":180,"note_wrap":"auto"}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.silhouette` | {"kind":"literal","value":"rect"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.grid | `render.fallback` | {"kind":"literal","value":"application"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.glyph` | {"kind":"literal","value":"object"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.shape` | {"kind":"literal","value":"profile"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.text_label` | {"kind":"literal","value":"Wireframe dropdown"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.colour` | {"kind":"literal","value":"#6D4C91"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.fill` | {"kind":"literal","value":"#F3EFF8"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.token_required_when_ambiguous` | {"kind":"literal","value":true} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.defaults` | {"kind":"literal","value":{}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.composition_defaults` | {"kind":"literal","value":{"sections":["name","type","table","notes"],"order":["table","notes"],"note_height":180,"note_wrap":"auto"}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.silhouette` | {"kind":"literal","value":"rect"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.dropdown | `render.fallback` | {"kind":"literal","value":"application"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.glyph` | {"kind":"literal","value":"object"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.shape` | {"kind":"literal","value":"profile"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.text_label` | {"kind":"literal","value":"Wireframe radio"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.colour` | {"kind":"literal","value":"#6D4C91"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.fill` | {"kind":"literal","value":"#F3EFF8"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.token_required_when_ambiguous` | {"kind":"literal","value":true} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.defaults` | {"kind":"literal","value":{}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.composition_defaults` | {"kind":"literal","value":{"sections":["name","type","table","notes"],"order":["table","notes"],"note_height":180,"note_wrap":"auto"}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.silhouette` | {"kind":"literal","value":"rect"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.radio | `render.fallback` | {"kind":"literal","value":"application"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.glyph` | {"kind":"literal","value":"object"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.shape` | {"kind":"literal","value":"profile"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.text_label` | {"kind":"literal","value":"Wireframe tabs"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.colour` | {"kind":"literal","value":"#6D4C91"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.fill` | {"kind":"literal","value":"#F3EFF8"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.token_required_when_ambiguous` | {"kind":"literal","value":true} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.defaults` | {"kind":"literal","value":{}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.composition_defaults` | {"kind":"literal","value":{"sections":["name","type","table","notes"],"order":["table","notes"],"note_height":180,"note_wrap":"auto"}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.silhouette` | {"kind":"literal","value":"rect"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.tabs | `render.fallback` | {"kind":"literal","value":"application"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.glyph` | {"kind":"literal","value":"object"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.shape` | {"kind":"literal","value":"profile"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.text_label` | {"kind":"literal","value":"Wireframe image region"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.colour` | {"kind":"literal","value":"#6D4C91"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.fill` | {"kind":"literal","value":"#F3EFF8"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.token_required_when_ambiguous` | {"kind":"literal","value":true} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.defaults` | {"kind":"literal","value":{}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.composition_defaults` | {"kind":"literal","value":{"sections":["name","type","table","notes"],"order":["table","notes"],"note_height":180,"note_wrap":"auto"}} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.silhouette` | {"kind":"literal","value":"rect"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
+| role:ui.region | `render.fallback` | {"kind":"literal","value":"application"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:family.person | `render.glyph` | {"kind":"literal","value":"person"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:family.person | `render.shape` | {"kind":"literal","value":"profile"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |
 | role:family.person | `render.text_label` | {"kind":"literal","value":"Family person"} | false | standard | Registered role rendering convention; preserve method symbol/endpoint distinctions. |

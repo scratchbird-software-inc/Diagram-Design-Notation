@@ -1,0 +1,91 @@
+version ddn-next-1
+
+element Orders as ui.frame
+element Heading as ui.label
+element Search as ui.input
+    with
+        metadata
+            x_ui
+                placeholder "Customer or order number"
+element Status as ui.dropdown
+    with
+        metadata
+            x_ui
+                options
+                    item "Open"
+                    item "Shipped"
+                    item "Closed"
+element Express as ui.radio
+    with
+        metadata
+            x_ui
+                checked true
+element Standard as ui.radio
+element Sections as ui.tabs
+    with
+        metadata
+            x_ui
+                options
+                    item "Orders"
+                    item "Returns"
+                    item "Invoices"
+element OrderGrid as ui.grid
+    with
+        metadata
+            x_ui
+                columns
+                    item
+                        name "Order"
+                        datatype "integer"
+                    item
+                        name "Customer"
+                        width 2
+                        datatype "text"
+                    item
+                        name "Total"
+                        datatype "decimal"
+element Help as ui.region
+    with
+        metadata
+            x_ui
+                bounds
+                    x 0.6
+                    y 0.1
+                    width 0.3
+                    height 0.4
+element Banner as ui.image
+    with
+        members
+            item Help
+element Save as ui.button
+
+view OrderScreen as "wireframe.ui@2"
+    with
+        id "orders"
+        title "Order screen"
+        style
+            theme "neutral"
+        regions
+            item
+                id "orders-area"
+                name "Orders"
+                scope Orders
+                members
+                    item Heading
+                    item Search
+                    item Status
+                    item Express
+                    item Standard
+                    item Sections
+                    item OrderGrid
+                    item Banner
+                    item Save
+    use Heading
+    use Search
+    use Status
+    use Express
+    use Standard
+    use Sections
+    use OrderGrid
+    use Banner
+    use Save

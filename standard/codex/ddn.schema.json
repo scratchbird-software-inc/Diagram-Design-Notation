@@ -10012,6 +10012,49 @@
           },
           "minItems": 0,
           "maxItems": 10000
+        },
+        "checked": {
+          "$ref": "#/$defs/bool"
+        },
+        "placeholder": {
+          "$ref": "#/$defs/text"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "width": {
+                "$ref": "#/$defs/positive"
+              },
+              "datatype": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "bounds": {
+          "$ref": "#/$defs/unit_rect"
         }
       },
       "required": [
@@ -12399,6 +12442,11 @@
         "ui.image",
         "ui.checkbox",
         "ui.list",
+        "ui.grid",
+        "ui.dropdown",
+        "ui.radio",
+        "ui.tabs",
+        "ui.region",
         "family.person",
         "family.union",
         "sysml.testcase",
@@ -14111,6 +14159,7 @@
             "network.basic@1",
             "network.rack@1",
             "wireframe.ui@1",
+            "wireframe.ui@2",
             "family.tree@1",
             "chart.histogram@1",
             "chart.density@1",
@@ -16157,6 +16206,11 @@
             "ui.image",
             "ui.checkbox",
             "ui.list",
+            "ui.grid",
+            "ui.dropdown",
+            "ui.radio",
+            "ui.tabs",
+            "ui.region",
             "family.person",
             "family.union",
             "sysml.testcase",
@@ -26175,6 +26229,176 @@
               },
               "properties": {
                 "$ref": "#/$defs/data_properties_kind_ui.list"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "ui.grid"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL16"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_ui.grid"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_ui.grid"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "ui.dropdown"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL16"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_ui.dropdown"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_ui.dropdown"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "ui.radio"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL16"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_ui.radio"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_ui.radio"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "ui.tabs"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL16"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_ui.tabs"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_ui.tabs"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "ui.region"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL16"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_ui.region"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_ui.region"
               },
               "qualifiers": {
                 "type": "object",
@@ -43125,6 +43349,11 @@
                   "ui.image",
                   "ui.checkbox",
                   "ui.list",
+                  "ui.grid",
+                  "ui.dropdown",
+                  "ui.radio",
+                  "ui.tabs",
+                  "ui.region",
                   "family.person",
                   "family.union",
                   "sysml.testcase",
@@ -44085,6 +44314,7 @@
             "network.basic@1",
             "network.rack@1",
             "wireframe.ui@1",
+            "wireframe.ui@2",
             "family.tree@1",
             "chart.histogram@1",
             "chart.density@1",
@@ -49753,6 +49983,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_wireframe.ui@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "wireframe.ui@2"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_wireframe.ui@2"
                   },
                   "defaults": {
                     "type": "object",
@@ -61195,6 +61464,49 @@
           },
           "minItems": 0,
           "maxItems": 10000
+        },
+        "checked": {
+          "$ref": "#/$defs/bool"
+        },
+        "placeholder": {
+          "$ref": "#/$defs/text"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "width": {
+                "$ref": "#/$defs/positive"
+              },
+              "datatype": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "bounds": {
+          "$ref": "#/$defs/unit_rect"
         }
       },
       "additionalProperties": false
@@ -377197,6 +377509,3014 @@
     },
     "data_property_111": {
       "$ref": "#/$defs/text"
+    },
+    "profile_wireframe.ui@2": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_kind_ui.grid": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_kind_ui.dropdown": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_kind_ui.radio": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_kind_ui.tabs": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_kind_ui.region": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_ui.grid": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/partial_meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/partial_meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/partial_meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/partial_meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/partial_meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/partial_meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/partial_meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/partial_meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/partial_meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/partial_meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/partial_meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/partial_meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/partial_meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/partial_meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/partial_meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/partial_meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/partial_meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/partial_meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/partial_meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/partial_meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/partial_meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/partial_meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/partial_meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/partial_meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/partial_meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/partial_meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/partial_meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/partial_meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/partial_meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/partial_meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/partial_meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/partial_meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/partial_meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/partial_meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/partial_meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/partial_meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/partial_meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/partial_meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/partial_meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/partial_meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/partial_meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/partial_meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/partial_meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/partial_meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/partial_meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/partial_meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/partial_meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/partial_meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/partial_meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/partial_meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/partial_meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/partial_meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/partial_meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/partial_meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/partial_meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/partial_meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/partial_meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/partial_meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_ui.dropdown": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/partial_meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/partial_meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/partial_meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/partial_meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/partial_meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/partial_meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/partial_meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/partial_meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/partial_meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/partial_meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/partial_meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/partial_meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/partial_meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/partial_meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/partial_meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/partial_meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/partial_meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/partial_meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/partial_meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/partial_meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/partial_meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/partial_meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/partial_meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/partial_meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/partial_meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/partial_meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/partial_meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/partial_meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/partial_meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/partial_meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/partial_meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/partial_meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/partial_meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/partial_meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/partial_meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/partial_meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/partial_meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/partial_meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/partial_meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/partial_meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/partial_meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/partial_meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/partial_meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/partial_meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/partial_meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/partial_meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/partial_meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/partial_meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/partial_meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/partial_meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/partial_meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/partial_meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/partial_meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/partial_meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/partial_meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/partial_meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/partial_meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/partial_meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_ui.radio": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/partial_meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/partial_meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/partial_meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/partial_meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/partial_meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/partial_meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/partial_meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/partial_meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/partial_meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/partial_meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/partial_meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/partial_meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/partial_meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/partial_meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/partial_meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/partial_meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/partial_meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/partial_meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/partial_meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/partial_meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/partial_meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/partial_meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/partial_meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/partial_meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/partial_meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/partial_meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/partial_meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/partial_meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/partial_meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/partial_meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/partial_meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/partial_meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/partial_meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/partial_meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/partial_meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/partial_meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/partial_meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/partial_meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/partial_meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/partial_meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/partial_meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/partial_meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/partial_meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/partial_meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/partial_meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/partial_meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/partial_meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/partial_meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/partial_meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/partial_meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/partial_meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/partial_meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/partial_meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/partial_meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/partial_meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/partial_meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/partial_meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/partial_meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_ui.tabs": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/partial_meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/partial_meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/partial_meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/partial_meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/partial_meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/partial_meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/partial_meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/partial_meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/partial_meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/partial_meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/partial_meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/partial_meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/partial_meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/partial_meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/partial_meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/partial_meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/partial_meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/partial_meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/partial_meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/partial_meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/partial_meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/partial_meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/partial_meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/partial_meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/partial_meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/partial_meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/partial_meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/partial_meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/partial_meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/partial_meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/partial_meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/partial_meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/partial_meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/partial_meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/partial_meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/partial_meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/partial_meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/partial_meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/partial_meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/partial_meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/partial_meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/partial_meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/partial_meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/partial_meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/partial_meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/partial_meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/partial_meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/partial_meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/partial_meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/partial_meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/partial_meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/partial_meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/partial_meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/partial_meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/partial_meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/partial_meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/partial_meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/partial_meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_ui.region": {
+      "type": "object",
+      "properties": {
+        "x_role": {
+          "$ref": "#/$defs/partial_meta_x_role_object"
+        },
+        "x_protocol_role": {
+          "$ref": "#/$defs/partial_meta_x_protocol_role_object"
+        },
+        "x_zone": {
+          "$ref": "#/$defs/partial_meta_x_zone_object"
+        },
+        "x_workflow": {
+          "$ref": "#/$defs/partial_meta_x_workflow_object"
+        },
+        "x_boundary": {
+          "$ref": "#/$defs/partial_meta_x_boundary_object"
+        },
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_evidence": {
+          "$ref": "#/$defs/partial_meta_x_evidence_object"
+        },
+        "x_constraint": {
+          "$ref": "#/$defs/partial_meta_x_constraint_object"
+        },
+        "x_affinity": {
+          "$ref": "#/$defs/partial_meta_x_affinity_object"
+        },
+        "x_reconciliation": {
+          "$ref": "#/$defs/partial_meta_x_reconciliation_object"
+        },
+        "x_ui": {
+          "$ref": "#/$defs/partial_meta_x_ui_object"
+        },
+        "x_report": {
+          "$ref": "#/$defs/partial_meta_x_report_object"
+        },
+        "x_custody": {
+          "$ref": "#/$defs/partial_meta_x_custody_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_rule": {
+          "$ref": "#/$defs/partial_meta_x_rule_object"
+        },
+        "x_usecase": {
+          "$ref": "#/$defs/partial_meta_x_usecase_object"
+        },
+        "x_chen": {
+          "$ref": "#/$defs/partial_meta_x_chen_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/partial_meta_x_continuation_object"
+        },
+        "x_state": {
+          "$ref": "#/$defs/partial_meta_x_state_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_template": {
+          "$ref": "#/$defs/partial_meta_x_template_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_epc": {
+          "$ref": "#/$defs/partial_meta_x_epc_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_sticky": {
+          "$ref": "#/$defs/partial_meta_x_sticky_object"
+        },
+        "x_art": {
+          "$ref": "#/$defs/partial_meta_x_art_object"
+        },
+        "x_invariant": {
+          "$ref": "#/$defs/partial_meta_x_invariant_object"
+        },
+        "x_activation": {
+          "$ref": "#/$defs/partial_meta_x_activation_object"
+        },
+        "x_instance": {
+          "$ref": "#/$defs/partial_meta_x_instance_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/partial_meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/partial_meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/partial_meta_x_gateway_object"
+        },
+        "x_states": {
+          "$ref": "#/$defs/partial_meta_x_states_object"
+        },
+        "x_sdl": {
+          "$ref": "#/$defs/partial_meta_x_sdl_object"
+        },
+        "x_hmscref": {
+          "$ref": "#/$defs/partial_meta_x_hmscref_object"
+        },
+        "x_contact": {
+          "$ref": "#/$defs/partial_meta_x_contact_object"
+        },
+        "x_coil": {
+          "$ref": "#/$defs/partial_meta_x_coil_object"
+        },
+        "x_jump": {
+          "$ref": "#/$defs/partial_meta_x_jump_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_vsm": {
+          "$ref": "#/$defs/partial_meta_x_vsm_object"
+        },
+        "x_values": {
+          "$ref": "#/$defs/partial_meta_x_values_object"
+        },
+        "x_objectified": {
+          "$ref": "#/$defs/partial_meta_x_objectified_object"
+        },
+        "x_derive": {
+          "$ref": "#/$defs/partial_meta_x_derive_object"
+        },
+        "x_petri": {
+          "$ref": "#/$defs/partial_meta_x_petri_object"
+        },
+        "x_idef0": {
+          "$ref": "#/$defs/partial_meta_x_idef0_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/partial_meta_x_c4tag_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/partial_meta_x_subdiagram_object"
+        },
+        "x_sentry": {
+          "$ref": "#/$defs/partial_meta_x_sentry_object"
+        },
+        "x_cmmn": {
+          "$ref": "#/$defs/partial_meta_x_cmmn_object"
+        },
+        "x_planning": {
+          "$ref": "#/$defs/partial_meta_x_planning_object"
+        },
+        "x_estimate": {
+          "$ref": "#/$defs/partial_meta_x_estimate_object"
+        },
+        "x_gate": {
+          "$ref": "#/$defs/partial_meta_x_gate_object"
+        },
+        "x_rack": {
+          "$ref": "#/$defs/partial_meta_x_rack_object"
+        },
+        "x_birth": {
+          "$ref": "#/$defs/partial_meta_x_birth_object"
+        },
+        "x_death": {
+          "$ref": "#/$defs/partial_meta_x_death_object"
+        },
+        "x_pack": {
+          "$ref": "#/$defs/partial_meta_x_pack_object"
+        },
+        "x_interfaces": {
+          "$ref": "#/$defs/partial_meta_x_interfaces_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/partial_meta_x_use_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_contract": {
+          "$ref": "#/$defs/partial_meta_x_contract_object"
+        },
+        "x_boxed": {
+          "$ref": "#/$defs/partial_meta_x_boxed_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/partial_meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/partial_meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/partial_meta_x_bands_object"
+        },
+        "x_mindmap": {
+          "$ref": "#/$defs/partial_meta_x_mindmap_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_ui.grid": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_ui.dropdown": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_ui.radio": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_ui.tabs": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_ui.region": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind_ui.grid": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL16"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_ui.grid"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_ui.grid"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "kind_ui.dropdown": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL16"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_ui.dropdown"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_ui.dropdown"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "kind_ui.radio": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL16"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_ui.radio"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_ui.radio"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "kind_ui.tabs": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL16"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_ui.tabs"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_ui.tabs"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "kind_ui.region": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL16"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_ui.region"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_ui.region"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "unit_rect": {
+      "type": "object",
+      "description": "A rectangle in fractions of its owner's box: x and y from the top-left corner, 0 to 1; width and height above 0, at most 1.",
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/opacity"
+        },
+        "y": {
+          "$ref": "#/$defs/opacity"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
     }
   },
   "$ref": "#/$defs/file"

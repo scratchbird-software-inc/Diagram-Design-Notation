@@ -1208,6 +1208,14 @@
       "view": "settings",
       "svg": "gallery/profiles/wireframe-ui-1.svg",
       "description": "Converted wireframe.ui@1 example from the original gallery."
+    },
+    {
+      "id": "wireframe.ui@2",
+      "title": "Order screen",
+      "entry": "examples/basics/113-wireframe-v2.ddn",
+      "view": "orders",
+      "svg": "gallery/profiles/wireframe-ui-2.svg",
+      "description": "wireframe.ui@2: the twelve-control stencil with tabs, a dropdown, radios, a grid header with type hints and a region marked on an image."
     }
   ],
   "sheets": [
@@ -2827,6 +2835,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-112-markings-metadata.ddn.svg"
+    },
+    {
+      "id": "examples-basics-113-wireframe-v2.ddn",
+      "entry": "examples/basics/113-wireframe-v2.ddn",
+      "title": "Order screen",
+      "views": [
+        {
+          "id": "orders",
+          "title": "Order screen",
+          "profile": "wireframe.ui@2",
+          "elements": 9,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-113-wireframe-v2.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

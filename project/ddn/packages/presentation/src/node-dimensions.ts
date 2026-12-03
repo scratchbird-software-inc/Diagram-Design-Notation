@@ -28,6 +28,8 @@ export function graphNodeDimensions(role: string, profile: string, original: Bou
         return { ...b, width: 640, height: 30 };
     if (role.startsWith('ladder.'))
         return { ...b, width: 100, height: 55 };
+    if (role === 'ui.grid' || role === 'ui.tabs')
+        return { ...b, width: Math.max(b.width, 280), height: Math.max(b.height, role === 'ui.grid' ? 140 : 100) };
     if(role==='tree.event')return {...b,width:140,height:140};
     if(profile==='dfd.yourdon@1' && role==='dfd.process')return {...b,width:170,height:170};
     if (profile.startsWith('dfd.'))
