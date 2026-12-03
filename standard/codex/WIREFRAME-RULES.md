@@ -37,8 +37,10 @@ All fields are optional and describe only what is drawn.
 
 Which data a control or grid column shows is recorded with `bind`, not in
 `x_ui` (see [Identity and data bindings](../language/09-language-reference.md#identity-and-data-bindings)).
-The existing `x_ui` fields `bindings` and `commands` are unchanged; their
-review is a separate item.
+The earlier `x_ui` fields `bindings` and `commands` were removed on 3 December
+2026: `bind` records data, and how a screen action is authorised, validated or
+audited belongs to the application, not the drawing. A note or a requirement
+(`x_requirement`) can record such intent beside a screen.
 
 ## Regions on images
 

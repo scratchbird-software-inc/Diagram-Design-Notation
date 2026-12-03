@@ -19,6 +19,7 @@ The owner requested completion using the existing version and inference of the r
 | Missing CSV/dashboard output forms | Explicit document formats and bounded recipes | Owner |
 | Property-less unknown extension records | Declared namespace/version/schema with typed data; no unqualified escape bag | Inferred closure |
 | `x_mindmap.lines` absent from schema inventory | Added retained renderer setting, default 10 | Existing renderer/test evidence |
+| `x_ui.commands` (authorization, validation, concurrency, failure, audit) and `x_ui.bindings` (control to field), carried over from `ui-contract@0.1` | Removed (2026-12-03): commands describe application behaviour, not the drawing; bindings duplicate `bind`. Neither was drawn, read or used | Owner |
 
 The generated [machine ledger](reconciliation.json) preserves all 249 advertised baseline property dispositions and 47 structured baseline entries. Source baseline IDs remain attached to each surviving shared property binding. Core and retained role contracts preserve their catalogue mappings; no NO-GO item is changed to GO by this reconciliation.
 
