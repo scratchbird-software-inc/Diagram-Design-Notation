@@ -206,24 +206,10 @@ element "ddn.examples.process::model.transfer" as "pipeline"
     with
         id "ddn.examples.process::model.transfer"
         title "Transfer boundary"
-        metadata
-            x_boundary
-                ports
-                    item
-                        id "ddn.examples.process::model.transfer.input"
-                    item
-                        id "ddn.examples.process::model.transfer.output"
-                bindings
-                    item
-                        external
-                            id "ddn.examples.process::model.transfer.input"
-                        internal
-                            id "ddn.examples.process::model.validate.input"
-                    item
-                        external
-                            id "ddn.examples.process::model.transfer.output"
-                        internal
-                            id "ddn.examples.process::model.validate.output"
+        notes
+            item
+                title "Boundary bindings"
+                text "transfer.input is bound to validate.input; transfer.output is bound to validate.output."
         members
             item
                 id "ddn.examples.process::model.transfer.input"
@@ -259,55 +245,13 @@ element "ddn.examples.process::model.validate" as "activity"
     with
         id "ddn.examples.process::model.validate"
         title "Validate and reserve"
-        metadata
-            x_workflow
-                states
-                    item "pending"
-                    item "accepted"
-                    item "rejected"
-                    item "compensated"
-                initial "pending"
-                terminal
-                    item "rejected"
-                    item "compensated"
-                transitions
-                    item
-                        id "approve"
-                        from "pending"
-                        to "accepted"
-                        event "decide"
-                        guard
-                            field "approved"
-                            op "eq"
-                            value true
-                    item
-                        id "deny"
-                        from "pending"
-                        to "rejected"
-                        event "decide"
-                        guard
-                            field "approved"
-                            op "eq"
-                            value false
-                    item
-                        id "cancel"
-                        from "accepted"
-                        to "compensated"
-                        event "cancel"
-                        guard true
-            x_reconciliation
-                owner "Inventory command service"
-                idempotency_key "command_id"
-                states
-                    item "pending"
-                    item "accepted"
-                    item "rejected"
-                    item "compensated"
-                timeout
-                    value 5
-                    unit "min"
-                compensation "release allocation once"
-                evidence "durable decision and recovery checkpoint"
+        notes
+            item
+                title "States"
+                text "Starts pending; ends rejected or compensated. pending to accepted on decide when approved; pending to rejected on decide when not approved; accepted to compensated on cancel."
+            item
+                title "Reconciliation"
+                text "Owner: Inventory command service. Idempotency key: command_id. Timeout: 5 min. Compensation: release allocation once. Evidence: durable decision and recovery checkpoint."
         members
             item
                 id "ddn.examples.process::model.validate.input"

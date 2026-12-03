@@ -92,100 +92,60 @@ element "ddn.examples.presentation-architecture::shop.customers" as "entity"
     with
         id "ddn.examples.presentation-architecture::shop.customers"
         title "Customers"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "team"
 
 
 element "ddn.examples.presentation-architecture::shop.storefront" as "entity"
     with
         id "ddn.examples.presentation-architecture::shop.storefront"
         title "Storefront office"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "office-building"
 
 
 element "ddn.examples.presentation-architecture::shop.web" as "application"
     with
         id "ddn.examples.presentation-architecture::shop.web"
         title "Web storefront"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "laptop"
 
 
 element "ddn.examples.presentation-architecture::shop.edge" as "application"
     with
         id "ddn.examples.presentation-architecture::shop.edge"
         title "Edge firewall"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "firewall"
 
 
 element "ddn.examples.presentation-architecture::shop.app" as "application"
     with
         id "ddn.examples.presentation-architecture::shop.app"
         title "Application server"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "server"
 
 
 element "ddn.examples.presentation-architecture::shop.rack" as "entity"
     with
         id "ddn.examples.presentation-architecture::shop.rack"
         title "Colocation rack"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "server-rack"
 
 
 element "ddn.examples.presentation-architecture::shop.db" as "database"
     with
         id "ddn.examples.presentation-architecture::shop.db"
         title "Order database"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "database"
 
 
 element "ddn.examples.presentation-architecture::shop.backup" as "backup"
     with
         id "ddn.examples.presentation-architecture::shop.backup"
         title "Backup storage"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "storage-array"
 
 
 element "ddn.examples.presentation-architecture::shop.plant" as "entity"
     with
         id "ddn.examples.presentation-architecture::shop.plant"
         title "Fulfillment plant"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "factory"
 
 
 element "ddn.examples.presentation-architecture::shop.courier" as "entity"
     with
         id "ddn.examples.presentation-architecture::shop.courier"
         title "Courier"
-        metadata
-            x_art
-                library "presentation-devices@1"
-                "item" "truck"
 
 
 relation "ddn.examples.presentation-architecture::shop.f1" as "assoc"
