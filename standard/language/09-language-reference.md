@@ -360,27 +360,27 @@ element Customer as entity
 
 A reference is resolved by name first and then by `id`, within the referring file (other files use the `file::` qualifier). When an item's `id` equals the name of a different item in the same file, a reference with that spelling resolves to the name; the verifier reports the collision as a warning (`DDN-NAME-ID-COLLISION`) without changing the result.
 
-**Data bindings.** `bind` records that an element, or one of its members, shows the data held by a field, a dataset column or a whole dataset:
+**Data bindings.** `bind` describes what is displayed: it records that an element, or one of its members, shows the data held by a field, a dataset column or a whole dataset. It says nothing about how that data is obtained, queried, converted, refreshed or written back:
 
 ```text
 data Customers
     id.name.email
     1.Ada."ada@example.com"
 
-element NameBox as ui.input
+element NameLabel as ui.label
 element Form as entity
     fields
         Name
 element CustomerGrid as ui.list
 
-bind NameBox to Customers.name
+bind NameLabel to Customers.name
 bind Form.Name to Customers.name
 bind CustomerGrid to Customers
 ```
 
 Each side of `bind` is a reference, optionally followed by `.member`; the last dot outside quotes separates the member. A dataset's members are its declared columns, matched by column id or label. `bind A to D.f` is the file-level relationship `connect A to D at f as binds`: it is a model fact, not a drawn connector. Nothing is drawn unless a view places the relationship, and the bound dataset need not appear in any view. `bind` is written at file level; inside a view it is an error. Inside a view or element, `bind` is a reserved first word, like `connect`; an element named `bind` there is written `element bind`.
 
-The source of a binding may be any element or member. The target is a field or port, a dataset column (which presents the role `field`) or a whole dataset (which presents the role `dataset`). A binding to a column that the file does not declare is an error, the same as any missing member: a file that declares a dataset by `from Source` declares, at least as a header, every column a binding targets. Whether the bound data is currently available or valid at its live source is the business of the software using the file.
+The source of a binding may be any element or member. The target is a field or port, a dataset column (which presents the role `field`) or a whole dataset (which presents the role `dataset`). A binding to a column that the file does not declare is an error, the same as any missing member: a file that declares a dataset by `from Source` declares, at least as a header, every column a binding targets. Fetching the data, querying or converting it, and whether it is currently available or valid at its source are the business of the software using the file.
 
 **File-level relationships.** Relationships declared outside every view belong to the main workarea and are checked against the native `ddn@1` relation contracts, with the same arity, self, endpoint-role and member checks a view applies (rule `ddn.native.file-relations`). A member endpoint satisfies a contract when either the member's role or its owner's role is admitted.
 
