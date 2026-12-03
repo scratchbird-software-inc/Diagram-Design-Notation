@@ -1,0 +1,222 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Building"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              0,
+              20
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              12,
+              7
+            ],
+            [
+              18,
+              7
+            ],
+            [
+              18,
+              13
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              12,
+              7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Office"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              12
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              0,
+              20
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Server room"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Cable run"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              26,
+              6
+            ],
+            [
+              26,
+              10
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              12
+            ]
+          ],
+          [
+            [
+              26,
+              6
+            ],
+            [
+              26,
+              16
+            ],
+            [
+              20,
+              16
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Desks"
+      },
+      "geometry": {
+        "type": "GeometryCollection",
+        "geometries": [
+          {
+            "type": "MultiPoint",
+            "coordinates": [
+              [
+                2,
+                14
+              ],
+              [
+                5,
+                14
+              ],
+              [
+                8,
+                14
+              ],
+              [
+                2,
+                18
+              ],
+              [
+                5,
+                18
+              ],
+              [
+                8,
+                18
+              ]
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                0,
+                16
+              ],
+              [
+                10,
+                16
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

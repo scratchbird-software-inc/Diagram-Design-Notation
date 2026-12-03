@@ -22,7 +22,7 @@ diagram source. Company packs can be imported and copied into user presets;
 central administration and distribution remain Weaver service work. See the
 [appearance guide](APPEARANCE.md) and [font resource guide](FONTS.md).
 
-The current gallery contains **168 example files and 476 views**, preserving all 163 converted original files and 466 views. The maintained suites cover all 155 bounded profiles, source decoding, semantic verification, editing, workers, capture and offline browser delivery. Reproduce qualification with the commands below; current public migration evidence is recorded in [the migration notes](../MIGRATION.md).
+The current gallery contains **169 example files and 477 views**, preserving all 163 converted original files and 466 views. The maintained suites cover all 155 bounded profiles, source decoding, semantic verification, editing, workers, capture and offline browser delivery. Reproduce qualification with the commands below; current public migration evidence is recorded in [the migration notes](../MIGRATION.md).
 
 ## Delivered behavior
 

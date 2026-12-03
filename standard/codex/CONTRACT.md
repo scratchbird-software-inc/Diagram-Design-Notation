@@ -12,6 +12,9 @@ The [wireframe rules](WIREFRAME-RULES.md) specify `wireframe.ui@2`: its twelve
 controls, the drawn `x_ui` fields and how regions are placed on images; and
 `wireframe.flow@1`, the screen flow with native `navigation` arrows.
 
+The [geography rules](GEOGRAPHY-RULES.md) specify projection methods,
+including plain x/y `cartesian` geometry, and the GeoJSON types drawn.
+
 ## Reading the codex
 
 A property is identified by **owner plus path**, not by its path alone. Each entry supplies its schema, default or absence rule, CSS eligibility, persistence class, meaning, version and provenance. Limits and enum values are in the referenced JSON Schema definition. Structured members, such as a column's `min_chars`, have their own index. A `literal` value may be omitted from source; an explicit equal value is still retained when saving. `absent` is a deliberate specification choice: no value or semantic assertion is manufactured. `context`, `generated` and `derived` identify the stated calculation instead of pretending there is one universal literal.

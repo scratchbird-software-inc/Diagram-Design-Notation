@@ -70,7 +70,7 @@ function realize(document, primitive, assets, effect) {
     }
     if ('paint' in primitive)
         for (const [key, value] of Object.entries(primitive.paint))
-            if (['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity', 'rx', 'ry'].includes(key))
+            if (['fill', 'fill-rule', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity', 'rx', 'ry'].includes(key))
                 result.setAttribute(key, cssPaint(value));
     if ('paint' in primitive) {
         const state = primitive.paint['ddn-design-status'];
@@ -120,7 +120,7 @@ export function renderPreviewPrimitives(document, primitives, bounds) {
     return group;
 }
 function serializeScene(document, items, bounds, assets = new Map(), background = 'transparent', texture) {
-    const svg = svgElement(document, 'svg', { xmlns: NS, viewBox: `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`, width: bounds.width, height: bounds.height, role: 'img' });
+    const svg = svgElement(document, 'svg', { viewBox: `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`, width: bounds.width, height: bounds.height, role: 'img' });
     const css = fontCSS(document, items.flatMap(item => item.primitives.flatMap(p => p.kind === 'text' ? p.runs.map(run => run.fontKey) : [])));
     if (css) {
         const style = svgElement(document, 'style');

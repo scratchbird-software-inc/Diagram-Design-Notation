@@ -18,7 +18,8 @@ await context.route(/^https?:\/\//,r=>{network.push(r.request().url());return r.
 await page.clock.setFixedTime(Date.UTC(2026,9,28,12));
 const art=JSON.parse(readFileSync(join(site,'assets/icons/map.json'),'utf8'));
 const frozen=existsSync(join(site,'assets/snapshots'))?readdirSync(join(site,'assets/snapshots')).filter(p=>p.endsWith('.svg')).map(p=>'assets/snapshots/'+p):[];
-const assetSources=Object.fromEntries([...new Set(['assets/geo/world-110m.json',...Object.values(art),...frozen])].map(path=>{const text=readFileSync(join(site,path),'utf8');return[path,{text,mime:path.endsWith('.svg')?'image/svg+xml':'application/geo+json',hash:createHash('sha256').update(text).digest('hex')}];}));
+const geography=readdirSync(join(site,'assets/geo')).filter(p=>p.endsWith('.json')&&p!=='normalization.json').sort().map(p=>'assets/geo/'+p);
+const assetSources=Object.fromEntries([...new Set([...geography,...Object.values(art),...frozen])].map(path=>{const text=readFileSync(join(site,path),'utf8');return[path,{text,mime:path.endsWith('.svg')?'image/svg+xml':'application/geo+json',hash:createHash('sha256').update(text).digest('hex')}];}));
 const evidence=[],slug=s=>s.replace(/[^\w.-]+/g,'-');
 try{
 await page.goto(pathToFileURL(join(site,'tools/index.html')).href);await page.waitForFunction(()=>!!window.DDN);

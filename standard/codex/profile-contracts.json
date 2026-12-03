@@ -509690,7 +509690,9 @@
     "profile_rules": [
       "One numeric measure per region, joined by feature ID or name. Keys are unique; unmatched features/records are explicitly reported. Fill encodes value, not region area.",
       "Load the optional geo module and host-supplied GeoJSON; DDN does not fetch arbitrary geography URLs. Supported geometry is Polygon/MultiPolygon/Point/MultiPoint, wrapped as Feature/FeatureCollection or bare geometry.",
-      "Select mercator/equirectangular/albers/equalEarth; fit the declared projection, split antimeridian crossings, clamp Mercator latitude as implemented. Missing module produces a visible error placeholder, not a successful map."
+      "Select mercator/equirectangular/albers/equalEarth; fit the declared projection, split antimeridian crossings, clamp Mercator latitude as implemented. Missing module produces a visible error placeholder, not a successful map.",
+      "Method cartesian draws plain finite x/y coordinates in one unit with no coordinate system: y points up, both axes share one scale fitted to the frame, there is no wrapping, range check or graticule, and source coordinates are kept exactly (very large values are scaled for display only). Symbols read x and y by default.",
+      "Every method draws Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon and GeometryCollection (nesting up to 32 levels; at most 100,000 coordinates in all). Lines are stroked without fill and need at least two points; geographic lines are split at the antimeridian like polygons. Polygon holes use the even-odd rule."
     ],
     "baseline_declared_validation": [
       "declared geography (registered name/URL or inline GeoJSON record) (DDN-PJ144)",
@@ -511343,7 +511345,9 @@
     "profile_rules": [
       "Declared longitude/latitude point records over a base map; optional size channel. Coordinates are finite and in range; no geocoding or geographic inference.",
       "Load the optional geo module and host-supplied GeoJSON; DDN does not fetch arbitrary geography URLs. Supported geometry is Polygon/MultiPolygon/Point/MultiPoint, wrapped as Feature/FeatureCollection or bare geometry.",
-      "Select mercator/equirectangular/albers/equalEarth; fit the declared projection, split antimeridian crossings, clamp Mercator latitude as implemented. Missing module produces a visible error placeholder, not a successful map."
+      "Select mercator/equirectangular/albers/equalEarth; fit the declared projection, split antimeridian crossings, clamp Mercator latitude as implemented. Missing module produces a visible error placeholder, not a successful map.",
+      "Method cartesian draws plain finite x/y coordinates in one unit with no coordinate system: y points up, both axes share one scale fitted to the frame, there is no wrapping, range check or graticule, and source coordinates are kept exactly (very large values are scaled for display only). Symbols read x and y by default.",
+      "Every method draws Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon and GeometryCollection (nesting up to 32 levels; at most 100,000 coordinates in all). Lines are stroked without fill and need at least two points; geographic lines are split at the antimeridian like polygons. Polygon holes use the even-odd rule."
     ],
     "baseline_declared_validation": [
       "declared geography (DDN-PJ144)",
@@ -512991,7 +512995,9 @@
     "profile_rules": [
       "Render supplied geography and optional graticule; no data-value encoding or synthetic records.",
       "Load the optional geo module and host-supplied GeoJSON; DDN does not fetch arbitrary geography URLs. Supported geometry is Polygon/MultiPolygon/Point/MultiPoint, wrapped as Feature/FeatureCollection or bare geometry.",
-      "Select mercator/equirectangular/albers/equalEarth; fit the declared projection, split antimeridian crossings, clamp Mercator latitude as implemented. Missing module produces a visible error placeholder, not a successful map."
+      "Select mercator/equirectangular/albers/equalEarth; fit the declared projection, split antimeridian crossings, clamp Mercator latitude as implemented. Missing module produces a visible error placeholder, not a successful map.",
+      "Method cartesian draws plain finite x/y coordinates in one unit with no coordinate system: y points up, both axes share one scale fitted to the frame, there is no wrapping, range check or graticule, and source coordinates are kept exactly (very large values are scaled for display only). Symbols read x and y by default.",
+      "Every method draws Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon and GeometryCollection (nesting up to 32 levels; at most 100,000 coordinates in all). Lines are stroked without fill and need at least two points; geographic lines are split at the antimeridian like polygons. Polygon holes use the even-odd rule."
     ],
     "baseline_declared_validation": [
       "declared geography (DDN-PJ144)",
