@@ -1678,7 +1678,7 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
         const fromName = fromRecord ? titleOf(fromRecord.record) : 'A', toName = toRecord ? titleOf(toRecord.record) : 'B';
         const topicKeys = new Set((mindmapSelection(handle)?.topics ?? []).map(item => refKey(item.definition.ref)));
         const internalMindmap = view.record.profile === 'mindmap.basic@1' && topicKeys.has(refKey(from)) && topicKeys.has(refKey(to));
-        const legal = new Set(profile?.relation_endpoint_contracts.filter(contract => (!internalMindmap || contract.role === 'assoc') && contract.source_roles.includes(fromRole) && contract.target_roles.includes(toRole) && (refKey(from) !== refKey(to) || contract.self_allowed)).map(contract => contract.role));
+        const legal = new Set(profile?.relation_endpoint_contracts.filter(contract => (!internalMindmap || contract.role === 'assoc') && (contract.source_roles.includes('*') || contract.source_roles.includes(fromRole)) && (contract.target_roles.includes('*') || contract.target_roles.includes(toRole)) && (refKey(from) !== refKey(to) || contract.self_allowed)).map(contract => contract.role));
         const verbs = (profile?.relation_roles ?? []).filter(role => legal.has(role));
         if (!verbs.length) {
             handle.announce(`No connection type allows ${fromName} → ${toName} in this diagram type.`);

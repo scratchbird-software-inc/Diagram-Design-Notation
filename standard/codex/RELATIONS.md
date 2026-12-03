@@ -660,7 +660,9 @@ Conflict resolution belongs to authorization contract; no CSS permission policy
 
 ## RL83 — binds
 
-Members/endpoints are paired by a declared interface or join contract
+Members/endpoints are paired by a declared interface or join contract; a data binding pairs an element or member with the field, column or dataset that holds its data
+
+Source: any element or member. Target: a field or port, a dataset column (role `field`) or a whole dataset (role `dataset`). The `bind A to D.f` statement writes this relationship at file level; see the language reference, *Identity and data bindings*. *(Before 2026-12-03 the source was a field or port only.)*
 
 Schema: `qualifiers_RL83`. Properties: `qualifiers.profile`, `qualifiers.loss`, `qualifiers.source`, `qualifiers.target`.
 

@@ -1,12 +1,14 @@
 # Element data, first-row headings and separate sources
 
+**Status (2026-12-03): adopted.** This chapter is part of the data and source contract of `ddn-next-1`. A DDN file is a snapshot of the data: it records datasets, their origin, mapping, persistence and bindings as they stood when the file was written. Refreshing, updating, editing and writing back are behaviours of the software that works with the file; they are collected, as guidance only, under [Software behaviour, outside the format](#software-behaviour-outside-the-format). *(Until 2026-12-03 this chapter was marked as planning.)*
+
 Current notation is consolidated in [the language reference](09-language-reference.md) under the owner's delegation. Its concrete syntax/interpretation choices supersede unresolved notation statements below; confirmed owner requirements and remaining semantic/default-codex work still apply.
 
 ## Confirmed directions
 
 The owner clarified that some elements, including ERD tables, can contain different data. In design/whiteboard use the body is a multiline editor, and the right-click menu for choosing displayed columns is populated from the first row's column names. The owner then required a way to define data separately for dynamic data.
 
-These directions extend the confirmed dot-separated cells, optional quoted values, empty cells and LF row boundary. They supersede any assumption that every ERD table must use one fixed list of field/type/domain/key/comment details. The exact DDN serialization and source declaration spellings below remain proposals. No parser or reader software is implemented here.
+These directions extend the confirmed dot-separated cells, optional quoted values, empty cells and LF row boundary. They supersede any assumption that every ERD table must use one fixed list of field/type/domain/key/comment details. The exact DDN serialization and source declaration spellings below remain proposals. No parser or reader software is implemented here. *(2026-12-03: the spellings are now settled in [the language reference](09-language-reference.md#named-data-and-live-sources) and implemented by the reference tools.)*
 
 ## A table defines its own columns
 
@@ -81,21 +83,33 @@ CustomerFeed denotes a separately defined source/binding; its name alone is not 
 
 The diagram binds to CustomerFields, so changing its source or receiving a new revision does not require rewriting the element or its layout. A structured provider can supply column metadata directly; a textual table can supply the equivalent header row. Consumers use one resolved column contract rather than treating the first record of every external format as headings.
 
-Minimum information to specify for the data/source contract:
+### What the file records
 
-| Concern | Required file information or declared omission behavior |
+| Concern | What the file records |
 | --- | --- |
-| Identity and shape | Dataset identity, ordered columns and stable column/row identities where available; partial data remains possible |
-| Origin | Literal content, declared file/dependency, named provider or calculation binding |
-| Mapping | Explicit source-to-column bindings when the source shape differs; no guessed semantic mappings |
+| Identity and shape | Dataset identity (name and optional `id`), ordered columns with stable column ids, and rows. Partial data remains possible |
+| Origin | Literal content, a declared file/dependency, or a named `source` (provider or calculation) |
+| Mapping | Explicit source-to-column mapping when the source shape differs; no guessed semantic mappings |
+| Persistence | Whether data is embedded, referenced or captured as a snapshot, including the source revision label and capture time of a saved snapshot |
+| Bindings | Which elements or members show which fields, columns or datasets (`bind`; see [Identity and data bindings](09-language-reference.md#identity-and-data-bindings)). A binding names only columns the file declares |
+
+These are carried by the `data_record` schema in `standard/codex/ddn.schema.json` (`id`, `name`, `columns`, `rows`, `source`, `mapping`, `key`, `persist`, `snapshot`, `revision`, `captured_at`). A dataset supplied `from` a source declares at least the header of every column a binding targets.
+
+### Moved to software behaviour (2026-12-03)
+
+Three rows of the earlier requirements table describe what software does, not what the file holds. They are kept here as written and are guidance only:
+
+| Concern | Earlier wording (now software behaviour, outside the format) |
+| --- | --- |
 | Update mode | Supplied updates, manual refresh or configured refresh policy; transport-specific details belong to the provider contract |
 | Revision and availability | Which coherent revision is displayed; distinguish current, unavailable, stale and partial data |
-| Persistence | Whether data is embedded, referenced or captured as a snapshot, including the source revision of a saved capture |
 | Editing | Whether the data is locally authored or source-controlled; viewing it does not imply write-back |
 
-Detailed fields and defaults in this table are specification requirements to finish, not already completed schemas.
+*(Earlier note, superseded: "Detailed fields and defaults in this table are specification requirements to finish, not already completed schemas." The `data_record` schema above now defines them.)*
 
-## Proposed update behavior
+## Software behaviour, outside the format
+
+The paragraphs in this section describe how software may present changing data. The file records none of it: a DDN file is a snapshot, and whether and how software refreshes, edits or writes back is its own business (owner direction, 2026-12-03). They are kept as guidance. *(Earlier heading: "Proposed update behavior".)*
 
 Apply a coherent column-and-row revision together. Preserve the element's placement, style and surviving column selections. Derive menu entries from the current dataset's columns, so new columns become available and removed columns do not remain available as if they still existed. Preserve unresolved display preferences for explanation/recovery rather than silently rebinding them to a different ordinal. Exact automatic visibility for new columns belongs to the display default contract.
 
@@ -105,8 +119,8 @@ A publication or static export captures a consistent data revision along with pr
 
 ## Model and edition integration
 
-Reuse Dataset (EL12), Record (EL13), Adapter (EL49) and Binding (EL50), with existing Field/ValueSchema and source revision concepts as appropriate. This requirement does not add a second unrelated data model or force a new core type. Headers, custom column identity, row storage, typed mappings and source declarations still require complete schemas.
+Reuse Dataset (EL12), Record (EL13), Adapter (EL49) and Binding (EL50), with existing Field/ValueSchema and source revision concepts as appropriate. This requirement does not add a second unrelated data model or force a new core type. Headers, custom column identity, row storage, typed mappings and source declarations still require complete schemas. *(2026-12-03: these are defined by the `data_record` schema; see [What the file records](#what-the-file-records).)*
 
 The open-source viewer can display supplied updates while remaining read-only. The standalone designer can edit local data using the shared viewer/verifier foundation. These capabilities do not require a commercial server. Coordinated multi-user editing, collaboration and server-managed services retain the closed-source boundary. Naming a live source is not participation in that source's activity.
 
-The language records data and binding information; software implements retrieval, updates and editing. This chapter is planning, not implementation or a claim that the full language/file contract is complete.
+The language records data and binding information; software implements retrieval, updates and editing. *(Until 2026-12-03 this sentence continued: "This chapter is planning, not implementation or a claim that the full language/file contract is complete." The chapter is now adopted; see the status at the top.)*

@@ -1,0 +1,73 @@
+{
+  "description": "Conformance fixtures for stable ids and data bindings (ddn-next-1). Each case gives the entry file and the expected verification outcome and diagnostic codes at review level, workarea scope.",
+  "cases": [
+    {
+      "entry": "language-reference-example.ddn",
+      "outcome": "valid",
+      "codes": []
+    },
+    {
+      "entry": "bind-column.ddn",
+      "outcome": "valid",
+      "codes": []
+    },
+    {
+      "entry": "bind-dataset.ddn",
+      "outcome": "valid",
+      "codes": []
+    },
+    {
+      "entry": "bind-member-to-column.ddn",
+      "outcome": "valid",
+      "codes": []
+    },
+    {
+      "entry": "bind-missing-column.ddn",
+      "outcome": "invalid",
+      "codes": [
+        "reference.member"
+      ]
+    },
+    {
+      "entry": "bind-inside-view.ddn",
+      "outcome": "invalid",
+      "codes": [
+        "syntax.statement"
+      ]
+    },
+    {
+      "entry": "binds-field-to-field.ddn",
+      "outcome": "valid",
+      "codes": []
+    },
+    {
+      "entry": "binds-file-level-bad-target.ddn",
+      "outcome": "invalid",
+      "codes": [
+        "DDN-RELATION-ENDPOINT"
+      ]
+    },
+    {
+      "entry": "reference-by-id.ddn",
+      "outcome": "valid",
+      "codes": []
+    },
+    {
+      "entry": "name-id-collision.ddn",
+      "outcome": "valid",
+      "codes": [
+        "DDN-NAME-ID-COLLISION"
+      ]
+    },
+    {
+      "entry": "id-duplicate-main.ddn",
+      "includes": [
+        "id-duplicate-included.ddn"
+      ],
+      "outcome": "invalid",
+      "codes": [
+        "reference.id-duplicate"
+      ]
+    }
+  ]
+}

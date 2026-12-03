@@ -42,7 +42,7 @@ Outside literal text/data blocks, a line whose first non-whitespace characters a
 
 ## Names, titles and quotation
 
-Every declared name is unique across its physical source file, including view, document, dataset, named element, note and named relationship declarations. Names are case-sensitive after Unicode NFC normalization. Two files can declare the same name. Inclusion does not flatten these name scopes.
+Every declared name is unique across its physical source file, including view, document, dataset, named element, note and named relationship declarations. Names are case-sensitive after Unicode NFC normalization. Two files can declare the same name. Inclusion does not flatten these name scopes. A stable `id` is separate from the name; see [Identity and data bindings](#identity-and-data-bindings).
 
 An unquoted name can contain spaces. Reserved clause words such as `as`, `from`, `to`, `at` and `named` delimit clauses only in the statement positions that define them. Quote a name that contains such a delimiter in that position. A quoted label that resembles a command stays literal.
 
@@ -345,6 +345,44 @@ connect Customer at Key to Order at CustomerKey as assoc
 A member selector is an existing stable member identity or an unambiguous member label under that owner; it does not declare another global name. Persisted endpoint records retain member identity so a display rename does not retarget the connection. Missing/ambiguous members are diagnostics. `source.cardinality` and `target.cardinality` accept the selected role's vocabulary; common native forms are 0, 1, many and ranges such as 0..1 or 1..many. These dots are property-value content, not table separators. Foreign methods retain their own rules.
 
 For a registered n-ary relationship use `relation Name as Role` with ordered `endpoint Reference [at Member]` child blocks and endpoint properties. This is not permission to make every binary role n-ary; association-type elements and participant roles remain available through their catalogue definitions. In a view, connectors bind existing local appearances; if several occurrences of an endpoint exist, name the intended occurrence. No endpoint is silently created or selected by visual proximity.
+
+## Identity and data bindings
+
+A DDN file is a snapshot: it records what exists and how items relate at the time the file was written. Creating, editing, locking, refreshing and deleting are behaviours of the software that works with the file; the notation makes no rules about them.
+
+**Identity.** Any declaration may carry an optional `id` in its `with` block. The `id` is independent of the display name, so renaming an item does not change its identity. An authored `id` is unique within the workarea, across the root file and every included file; repeating one is an error (`reference.id-duplicate`). A declaration without an authored `id` still has a stable internal identity.
+
+```text
+element Customer as entity
+    with
+        id "customer"
+```
+
+A reference is resolved by name first and then by `id`, within the referring file (other files use the `file::` qualifier). When an item's `id` equals the name of a different item in the same file, a reference with that spelling resolves to the name; the verifier reports the collision as a warning (`DDN-NAME-ID-COLLISION`) without changing the result.
+
+**Data bindings.** `bind` records that an element, or one of its members, shows the data held by a field, a dataset column or a whole dataset:
+
+```text
+data Customers
+    id.name.email
+    1.Ada."ada@example.com"
+
+element NameBox as ui.input
+element Form as entity
+    fields
+        Name
+element CustomerGrid as ui.list
+
+bind NameBox to Customers.name
+bind Form.Name to Customers.name
+bind CustomerGrid to Customers
+```
+
+Each side of `bind` is a reference, optionally followed by `.member`; the last dot outside quotes separates the member. A dataset's members are its declared columns, matched by column id or label. `bind A to D.f` is the file-level relationship `connect A to D at f as binds`: it is a model fact, not a drawn connector. Nothing is drawn unless a view places the relationship, and the bound dataset need not appear in any view. `bind` is written at file level; inside a view it is an error. Inside a view or element, `bind` is a reserved first word, like `connect`; an element named `bind` there is written `element bind`.
+
+The source of a binding may be any element or member. The target is a field or port, a dataset column (which presents the role `field`) or a whole dataset (which presents the role `dataset`). A binding to a column that the file does not declare is an error, the same as any missing member: a file that declares a dataset by `from Source` declares, at least as a header, every column a binding targets. Whether the bound data is currently available or valid at its live source is the business of the software using the file.
+
+**File-level relationships.** Relationships declared outside every view belong to the main workarea and are checked against the native `ddn@1` relation contracts, with the same arity, self, endpoint-role and member checks a view applies (rule `ddn.native.file-relations`). A member endpoint satisfies a contract when either the member's role or its owner's role is admitted.
 
 ## Documents and output
 

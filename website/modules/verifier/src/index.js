@@ -10,6 +10,16 @@ const decodedVerifiers = new WeakMap();
 /** Verify sources and return the decoded model that was verified, so a host does
  *  not decode the same sources again. `model` is absent when decoding did not
  *  complete (an interrupted, cancelled or failed verification). */
+function datasetHasColumn(dataset, id) {
+    return Array.isArray(dataset.record.columns) && dataset.record.columns.some(column => isRecord(column) && column.id === id);
+}
+/** True when a reference is an endpoint member that names a declared column of that endpoint's dataset. */
+function columnMember(records, owner, path, value) {
+    const match = /\/endpoints\/(\d+)\/member$/.exec(path);
+    const end = match && owner && Array.isArray(owner.record.endpoints) ? owner.record.endpoints[Number(match[1])] : undefined;
+    const dataset = isRecord(end) ? resolveRecord(records, owner.file, end.definition) : undefined;
+    return dataset?.owner === 'data' && datasetHasColumn(dataset, value.id);
+}
 export function verifySourcesWithModel(verifier, input, options) {
     const run = modelVerifier(verifier);
     if (!run)
@@ -501,6 +511,19 @@ export function createVerifier(runtimeOptions) {
                     byName.add(nk);
                 }
             }
+            // A reference resolves by name before id, so an id equal to another record's
+            // name in the same file can never be reached by that spelling.
+            const namedInFile = new Map();
+            for (const record of records)
+                if (reachable.has(record.file) && typeof record.record.name === 'string')
+                    namedInFile.set(record.file + '\0' + record.record.name.normalize('NFC'), record.ref);
+            for (const record of records) {
+                if (!reachable.has(record.file))
+                    continue;
+                const named = namedInFile.get(record.file + '\0' + record.ref.id.normalize('NFC'));
+                if (named && named.id !== record.ref.id)
+                    diagnostics.push({ code: 'DDN-NAME-ID-COLLISION', severity: 'warning', message: 'The id "' + record.ref.id + '" is also the name of another item in this file; a reference spelled "' + record.ref.id + '" resolves to that name', target: record.ref });
+            }
             await context.checkpoint(pendingWork);
             pendingWork = 0;
             const dependencies = new Map();
@@ -539,6 +562,8 @@ export function createVerifier(runtimeOptions) {
                     }
                 }
                 const owner = containingRecord(records, reference.file, reference.path);
+                if (columnMember(records, owner, reference.path, reference.value))
+                    continue;
                 const destination = resolveRecord(records, reference.file, reference.value);
                 const file = typeof reference.value.file === 'string' ? reference.value.file : reference.file;
                 if (!reachable.has(file) || !destination) {
@@ -686,7 +711,12 @@ export function createVerifier(runtimeOptions) {
                             continue;
                         }
                         const owner = resolveRecord(records, record.file, end.definition);
-                        if (end.member !== undefined && owner) {
+                        if (end.member !== undefined && owner?.owner === 'data') {
+                            // A dataset endpoint's member is one of its declared columns.
+                            if (!isRecord(end.member) || !datasetHasColumn(owner, end.member.id))
+                                diagnostics.push(issue('DDN-MEMBER-ENDPOINT', 'Endpoint member must be a declared column of its dataset', record.ref));
+                        }
+                        else if (end.member !== undefined && owner) {
                             const member = resolveRecord(records, record.file, end.member);
                             const members = Array.isArray(owner.record.members) ? owner.record.members : [];
                             if (!member || !members.some(ref => resolveRecord(records, owner.file, ref) === member))

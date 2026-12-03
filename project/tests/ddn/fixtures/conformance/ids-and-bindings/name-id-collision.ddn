@@ -1,0 +1,7 @@
+view M as ddn@1
+    element Customer as entity
+        with
+            id "Order"
+    element Order as entity
+    element Invoice as entity
+    connect Order to Invoice as assoc
