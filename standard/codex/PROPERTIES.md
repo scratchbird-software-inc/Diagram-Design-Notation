@@ -6610,6 +6610,8 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | retained:element,flow | `properties.recovery_window` | {"kind":"absent"} | false | authored | PITR scope, oldest/newest recoverable state, backup/log evidence. |
 | retained:element | `properties.provider` | {"kind":"absent"} | false | authored | Provider identity; never infer region or capabilities from a logo. |
 | retained:element | `properties.region` | {"kind":"absent"} | false | authored | Scope within provider/account; not a globally unique bare region token. |
+| retained:element | `properties.instance_type` | {"kind":"absent"} | false | authored | Provider's named size or class of a deployed compute or database resource (for example an instance type, VM size or machine type), recorded as the provider names it; capacity is not inferred from the name. |
+| retained:element | `properties.resource_id` | {"kind":"absent"} | false | authored | Provider's identifier for the deployed resource. Compare exactly; it is not a link to fetch and not this item's DDN identity (`id`). |
 | retained:element | `properties.environment` | {"kind":"absent"} | false | authored | Intended environment; production does not imply healthy. |
 | retained:element | `properties.partition_key` | {"kind":"absent"} | false | authored | All fields belong to the partitioned definition or an explicit mapping. |
 | retained:element | `properties.partition_rule` | {"kind":"absent"} | false | authored | Hash/range/version and boundaries are explicit policy information. |

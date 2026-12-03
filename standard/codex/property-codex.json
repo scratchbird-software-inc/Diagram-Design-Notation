@@ -147164,6 +147164,54 @@
       "version": "ddn-next-1",
       "settable": false,
       "defaultable": false
+    },
+    {
+      "id": "P06689",
+      "owner": "retained:element",
+      "path": "properties.instance_type",
+      "schema": {
+        "$ref": "#/$defs/data_property_110"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Provider's named size or class of a deployed compute or database resource (for example an instance type, VM size or machine type), recorded as the provider names it; capacity is not inferred from the name.",
+      "provenance": [
+        "owner:2026-12-03:deployment-properties"
+      ],
+      "version": "ddn-next-1",
+      "targets": [
+        "element"
+      ],
+      "legacy_absence": "absent / not asserted",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06690",
+      "owner": "retained:element",
+      "path": "properties.resource_id",
+      "schema": {
+        "$ref": "#/$defs/data_property_111"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Provider's identifier for the deployed resource. Compare exactly; it is not a link to fetch and not this item's DDN identity (`id`).",
+      "provenance": [
+        "owner:2026-12-03:deployment-properties"
+      ],
+      "version": "ddn-next-1",
+      "targets": [
+        "element"
+      ],
+      "legacy_absence": "absent / not asserted",
+      "settable": true,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -160705,7 +160753,7 @@
     }
   },
   "counts": {
-    "properties": 6688,
+    "properties": 6690,
     "structured_properties": 743,
     "core_elements": 55,
     "relation_patterns": 94,
