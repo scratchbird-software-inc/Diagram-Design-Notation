@@ -19,7 +19,7 @@ These are sizes of files currently on disk. They do not measure browser heap, do
 
 ## Existing-runtime probe
 
-The [probe](probes/current-runtime.mjs) imports the existing distributable, creates two old-dialect graphs and performs three runs each. It writes only to this workarea. Raw result (historical specification citation): Node v22.22.3, Linux x64, Intel Core Ultra 7 165U; no browser/DOM measurements.
+The [probe](probes/current-runtime.mjs) imports the existing distributable (its path is passed as an argument; the retired distributable is not part of this repository), creates two old-dialect graphs and performs three runs each. It writes only to this workarea. Raw result (historical specification citation): Node v22.22.3, Linux x64, Intel Core Ultra 7 165U; no browser/DOM measurements.
 
 | Graph | Median construction + cold render | Cached render | Render after comment-only update |
 |---|---:|---:|---:|

@@ -34,8 +34,8 @@ table. Conformance tests bind its entries and source hash to that authority.
 `DefaultSelector.subtype` accepts the canonical string-array ancestor lineage.
 It matches an ordered prefix of the selected lineage; an empty prefix matches
 any lineage. This interpretation follows the ordered lineage and ancestor
-contract in incorporated `01-default-profiles.md` and
-`2026-10-surface-contracts/defaults-and-css.md`. The existing scalar CSS subtype
+contract in incorporated `01-default-profiles.md` and a surface-contracts
+planning note on defaults and CSS that is not part of this repository. The existing scalar CSS subtype
 hook matches a single ancestor. Scalar hooks are runtime selector inputs, not a
 new normalized schema spelling.
 
