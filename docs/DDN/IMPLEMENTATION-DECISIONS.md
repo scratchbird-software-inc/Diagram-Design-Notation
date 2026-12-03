@@ -84,7 +84,7 @@ references remain excluded from embedded artwork.
 
 `ProjectionInput.resolvedProperties` is an object keyed by `JSON.stringify([file, id])` (the presentation `refKey` function), whose values are resolved property records. Supplied values override normal resolution for that record. The standard browser viewer resolves properties directly, measures with its canvas and loads assets through explicit providers.
 
-The public ABI declarations are unchanged. Complete-profile behavior and release qualification are recorded in [implementation status](IMPLEMENTATION.md); the [coverage index](PROFILE-COVERAGE.md) links all 151 bounded contracts.
+The public ABI declarations are unchanged. Complete-profile behavior and release qualification are recorded in [implementation status](IMPLEMENTATION.md); the [coverage index](PROFILE-COVERAGE.md) links all 153 bounded contracts.
 
 ### Paper surfaces, shadows and stationery
 

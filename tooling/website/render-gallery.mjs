@@ -11,12 +11,20 @@ const reportRoot=outputPath(join(env.DDN_BUILD_WORKAREA,'reports/ddn-website'));
 const destination=outputPath(join(env.DDN_BUILD_WORKAREA,'builds/ddn-website-gallery'));mkdirSync(destination,{recursive:true});
 const browser=await chromium.launch({headless:true,env:galleryFontEnvironment()}),context=await browser.newContext({viewport:{width:1600,height:1000}}),page=await context.newPage(),errors=[],network=[];
 await context.route(/^https?:\/\//,r=>{network.push(r.request().url());return r.abort();});page.on('pageerror',e=>errors.push(e.message));
+// Gallery output is committed and CI rejects any regeneration difference, so the capture must not
+// depend on the build day ($date in publication chrome) or on when deferred fonts finish loading.
+// The clock is a constant, not taken from the environment: CI and every developer must produce the
+// same committed bytes (a SOURCE_DATE_EPOCH exported by a developer's shell would not match CI).
+await page.clock.setFixedTime(Date.UTC(2026,9,28,12));
 const art=JSON.parse(readFileSync(join(site,'assets/icons/map.json'),'utf8'));
 const frozen=existsSync(join(site,'assets/snapshots'))?readdirSync(join(site,'assets/snapshots')).filter(p=>p.endsWith('.svg')).map(p=>'assets/snapshots/'+p):[];
 const assetSources=Object.fromEntries([...new Set(['assets/geo/world-110m.json',...Object.values(art),...frozen])].map(path=>{const text=readFileSync(join(site,path),'utf8');return[path,{text,mime:path.endsWith('.svg')?'image/svg+xml':'application/geo+json',hash:createHash('sha256').update(text).digest('hex')}];}));
 const evidence=[],slug=s=>s.replace(/[^\w.-]+/g,'-');
 try{
 await page.goto(pathToFileURL(join(site,'tools/index.html')).href);await page.waitForFunction(()=>!!window.DDN);
+// Fonts normally load on first use, after a fallback measurement; which measurement a capture saw
+// depended on timing. Register every bundled face before the first document so text is measured once.
+await page.evaluate(async()=>{if(typeof window.DDN_LOAD_FONTS!=='function')throw Error('DDN_LOAD_FONTS is unavailable to the gallery renderer');const resources=await window.DDN_LOAD_FONTS();if(!resources.length||resources.some(r=>!r?.dataURL))throw Error('Incomplete local font resources for the gallery renderer');await Promise.all(resources.map(async r=>document.fonts.add(await new FontFace(r.family,'url('+JSON.stringify(r.dataURL)+')',{weight:r.weight,style:r.style??'normal'}).load())));await document.fonts.ready;});
 await page.evaluate(assetSources=>{const target=document.createElement('main');target.style.cssText='position:fixed;inset:0;background:white;z-index:1000';document.body.append(target);const runtime=DDN.createRuntime(DDN.createBrowserRuntimeOptions()),viewer=DDN.createViewer(target,{runtime,assets:{read:async id=>{const[file,key]=JSON.parse(id),asset=runtime.snapshot().normalized.files.find(f=>f.location===file)?.document.assets?.find(a=>a.id===key),source=assetSources[asset?.path];if(!source)throw Error('Unsupplied asset '+id);return{bytes:new TextEncoder().encode(source.text),mime:source.mime,hash:source.hash};}}});window.gallery={runtime,viewer,handle:DDN.getViewerHandle(viewer)};},assetSources);
 for(const entry of catalogue.corpus){
  const text=readFileSync(join(site,entry.entry),'utf8');
