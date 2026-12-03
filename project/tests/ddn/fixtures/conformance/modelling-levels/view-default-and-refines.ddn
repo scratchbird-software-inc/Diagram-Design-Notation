@@ -1,0 +1,13 @@
+element A as entity
+    with
+        model.level logical
+erd Sales
+    with
+        model.level physical
+    Customer
+        Key.int
+    Order
+view All as ddn@1
+    use A
+    use Customer
+    connect Customer to A as refines

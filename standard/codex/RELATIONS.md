@@ -126,6 +126,8 @@ Composition scheme controls exclusive ownership and cycles; differs from visual 
 
 Source explicitly refers to a target
 
+Native token `traces` (2026-12-03): a link between items at different modelling levels that claims neither refinement nor implementation.
+
 Schema: `qualifiers_RL16`. Properties: `qualifiers.source`, `qualifiers.target`.
 
 No stronger causal, ownership or execution meaning; external unresolved references remain visible
@@ -478,6 +480,8 @@ Physical/logical location scheme distinct from screen position
 
 Deployable item is hosted on infrastructure
 
+Native token `deployed_on` (2026-12-03): a deployed item (database, schema, table, replica, application …) is hosted on infrastructure (host, cluster, environment, region …).
+
 Schema: `qualifiers_RL60`. Properties: `qualifiers.environment`, `qualifiers.version`, `qualifiers.source`, `qualifiers.target`.
 
 Deployment definition is not an executed deployment; environment and version qualifiers allowed
@@ -751,6 +755,8 @@ Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 ## RL94 — refines
 
 Source elaborates a target without claiming subtype identity
+
+Native token `refines` (2026-12-03): a more detailed item elaborates a less detailed one across modelling levels; see the language reference, *Modelling levels*.
 
 Schema: `qualifiers_RL94`. Properties: `qualifiers.role`, `qualifiers.evidence`, `qualifiers.source`, `qualifiers.target`.
 

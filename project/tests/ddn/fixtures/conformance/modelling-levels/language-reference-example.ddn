@@ -1,0 +1,30 @@
+erd Shop
+    with
+        model.level conceptual
+    Customer
+    Order
+    connect Customer to Order
+
+erd ShopTables
+    with
+        model.level physical
+    customer
+        id.int
+        name.varchar(80)
+
+element "eu-west-1" as region
+    with
+        model.level deployment
+        properties.provider aws
+element ShopDb as database
+    with
+        model.level deployment
+        properties.platform postgresql
+        properties.platform_version "16"
+        properties.region "eu-west-1"
+element Primary as host
+    with
+        model.level deployment
+
+connect customer to Customer as implements
+connect ShopDb to Primary as deployed_on
