@@ -1340,6 +1340,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/wireframe.ui@2",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "wireframe.ui@2",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/family.tree@1",
       "dependencies": [
         "rules-common"
@@ -2093,6 +2103,7 @@
     "network.basic@1",
     "network.rack@1",
     "wireframe.ui@1",
+    "wireframe.ui@2",
     "family.tree@1",
     "chart.histogram@1",
     "chart.density@1",

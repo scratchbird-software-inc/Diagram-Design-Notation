@@ -339,6 +339,46 @@ export function nodeGlyph(role: string, record: DataRecord, b: Bounds, options: 
     else if (role === 'ui.image') {
         ps.push(box(b, '#f1f5f9', '#64748b'), line([x, y], [x + w, y + h], '#94a3b8'), line([x + w, y], [x, y + h], '#94a3b8'));
     }
+    else if (role === 'ui.radio') {
+        ps.push(oval({ x, y: cy - 10, width: 20, height: 20 }, '#fff', '#64748b'));
+        if (m('x_ui').checked)
+            ps.push(oval({ x: x + 5, y: cy - 5, width: 10, height: 10 }, '#334155', '#334155'));
+        ps.push(label(options.title, x + 28, cy + 5));
+        title = false;
+    }
+    else if ((role === 'ui.input' && m('x_ui').placeholder !== undefined) || role === 'ui.dropdown') {
+        const ui = m('x_ui'), first = array(ui.options).map(String)[0], value = first ?? (ui.placeholder === undefined ? undefined : str(ui.placeholder));
+        ps.push(box(b, '#fff', '#64748b'));
+        if (role === 'ui.dropdown') ps.push(path(`M${x + w - 22},${cy - 3}L${x + w - 16},${cy + 3}L${x + w - 10},${cy - 3}`, 'none', '#475569', 2));
+        if (value === undefined) ps.push(label(options.title, x + 10, cy + 5));
+        else ps.push(label(options.title, x + 8, y + 14, 11, '#334155', { 'font-weight': 600 }), label(value, x + 10, cy + 10, 13, first === undefined ? '#94a3b8' : '#1e293b'));
+        title = false;
+    }
+    else if (role === 'ui.tabs') {
+        const tabs = array(m('x_ui').options).map(String), names = tabs.length ? tabs : [options.title], tw = Math.max(48, Math.min(120, w / names.length));
+        ps.push(box({ x, y: y + 24, width: w, height: Math.max(16, h - 24) }, '#fff', '#64748b'));
+        names.forEach((t, i) => ps.push(box({ x: x + i * tw, y, width: tw - 2, height: 24 }, i ? '#e2e8f0' : '#fff', '#64748b'), label(t, x + i * tw + 8, y + 16, 12, '#334155')));
+        title = false;
+    }
+    else if (role === 'ui.grid') {
+        const cols = array(m('x_ui').columns).map(object), typed = cols.some(c => c.datatype !== undefined), head = typed ? 34 : 24, top = y + 22;
+        const shown = cols.length ? cols : [{}, {}, {}], total = shown.reduce((sum, c) => sum + num(c.width, 1), 0);
+        ps.push(box(b, '#fff', '#64748b'), label(options.title, x + 8, y + 15, 12, '#334155', { 'font-weight': 600 }), box({ x, y: top, width: w, height: head }, '#f1f5f9', '#64748b'));
+        let left = x;
+        shown.forEach((c, i) => {
+            const cw = w * num(c.width, 1) / total;
+            if (i) ps.push(line([left, top], [left, y + h], '#cbd5e1', 1));
+            if (c.name !== undefined) ps.push(label(str(c.name), left + 6, top + 16, 12, '#1e293b', { 'font-weight': 600 }));
+            if (c.datatype !== undefined) ps.push(label(str(c.datatype), left + 6, top + 29, 10, '#64748b'));
+            left += cw;
+        });
+        for (let r = top + head + 20; r < y + h; r += 20) ps.push(line([x, r], [x + w, r], '#e2e8f0', 1));
+        title = false;
+    }
+    else if (role === 'ui.region') {
+        ps.push(box(b, 'none', '#0284c7', 2, '6 3'), label(options.title, x + 6, y + 15, 12, '#0369a1'));
+        title = false;
+    }
     else if (role === 'flow.annotation') {
         ps.push(path(`M${x + 16},${y}H${x}V${y + h}H${x + 16}`, 'none', stroke));
     }

@@ -95,6 +95,7 @@ const profiles = {
     'network.basic@1': ['network'],
     'network.rack@1': ['rack'],
     'wireframe.ui@1': ['wireframe'],
+    'wireframe.ui@2': ['wireframe'],
     'family.tree@1': ['tree', 3],
     'chart.histogram@1': ['histogram'],
     'chart.density@1': ['density'],

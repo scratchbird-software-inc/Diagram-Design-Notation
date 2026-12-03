@@ -61,7 +61,7 @@ function compartmentRows(entry: ProjectedRecord, all: readonly LocatedRecord[], 
     const members = memberRecords(entry, all);
     for (const member of members) {
         const meta = object(metadata(member.record, 'x_member')), content = object(member.record.content), block = object(metadata(member.record, 'x_block'));
-        if (str(member.record.role).toLowerCase().includes('port') || metadata(member.record,'x_pin') || profile === 'orm.basic@1' && record.role === 'orm.facttype')
+        if (str(member.record.role).toLowerCase().includes('port') || str(member.record.role) === 'ui.region' || metadata(member.record,'x_pin') || profile === 'orm.basic@1' && record.role === 'orm.facttype')
             continue;
         const kind = str(meta.kind, 'attribute');
         const visibility = ({ public: '+', private: '-', protected: '#', package: '~' } as Record<string, string>)[str(meta.visibility)] ?? '';
@@ -149,7 +149,7 @@ function compartmentRows(entry: ProjectedRecord, all: readonly LocatedRecord[], 
 }
 function glyphStyle(entry: ProjectedRecord, profile: string) {
     const render=roleDescriptor(str(entry.definition.record.role))?.render ?? {}, borderWidth=num(styled(entry,'border.width',0));
-    return {fill:str(styled(entry,'background.color',styled(entry,'symbol.fill',render.fill)),profile==='wireframe.ui@1'?'#f8fafc':'#fff'),stroke:str(styled(entry,borderWidth>0?'border.color':'symbol.color',render.colour),'#475569'),width:borderWidth>0?borderWidth:num(styled(entry,'symbol.width',1.5),1.5),look:str(pathValue(entry.effective,'style.look')),seed:num(pathValue(entry.effective,'style.seed'),42),roughness:num(pathValue(entry.effective,'style.roughness'),1)};
+    return {fill:str(styled(entry,'background.color',styled(entry,'symbol.fill',render.fill)),profile.startsWith('wireframe.ui@')?'#f8fafc':'#fff'),stroke:str(styled(entry,borderWidth>0?'border.color':'symbol.color',render.colour),'#475569'),width:borderWidth>0?borderWidth:num(styled(entry,'symbol.width',1.5),1.5),look:str(pathValue(entry.effective,'style.look')),seed:num(pathValue(entry.effective,'style.seed'),42),roughness:num(pathValue(entry.effective,'style.roughness'),1)};
 }
 function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], profile: string, preserveBounds = false): ProjectedRecord {
     if (entry.standalone) return entry;
@@ -178,6 +178,11 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
     const headingHeight=header?.height??(12+typeHeight+titleLines.length*18*textScale+10);
     if(!preserveBounds && pathValue(effective,'size.height')===undefined && (decorated || typed&&!actorType)) bounds={...bounds,height:Math.max(bounds.height,headingHeight+(decorated?(rows.length*23+new Set(rows.map(row=>row.group)).size*18+8)*Math.max(1,textScale):0))};
     let primitives = nodeGlyph(role, record, bounds, { profile, title: decorated || typed&&!actorType ? '' : title, textScale, ...glyphStyle(entry,profile) });
+    if (role === 'ui.image') for (const member of memberRecords(entry, all)) {
+        const area = object(object(metadata(member.record, 'x_ui')).bounds);
+        if (str(member.record.role) !== 'ui.region' || area.width === undefined) continue;
+        primitives.push(...nodeGlyph('ui.region', member.record, { x: bounds.x + num(area.x) * bounds.width, y: bounds.y + num(area.y) * bounds.height, width: num(area.width) * bounds.width, height: num(area.height) * bounds.height }, { profile, title: titleOf(member.record) }));
+    }
     if (typed) for(const [i,value] of typeLines.entries())
         primitives.push(label(value,bounds.x+bounds.width/2,actorType?bounds.y-8-(typeLines.length-1-i)*13*textScale:bounds.y+16*textScale+i*13*textScale,11,stroke,{'text-anchor':'middle'}));
     if (decorated || typed&&!actorType) {
