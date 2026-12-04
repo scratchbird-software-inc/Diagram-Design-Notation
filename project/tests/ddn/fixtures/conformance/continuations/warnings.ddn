@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element Customer as entity
+element Order as entity
+element Note as note
+connect Customer to Order as assoc
+    with
+        id "places"
+        title "places"
+
+view "Customer view" as "ddn@1"
+    with
+        selection
+            continuations show
+    use Customer
+    use "places"
+        with
+            route
+                continue "Elsewhere"
+
+view "Elsewhere" as "ddn@1"
+    use Note
+
+view "Not a view" as "ddn@1"
+    with
+        selection
+            continuations show
+    use Customer
+    use "places"
+        with
+            route
+                continue Note
+
+view "Chen" as "chen.basic@1"
+    with
+        selection
+            continuations show

@@ -475,6 +475,24 @@ view "around-customer" as "ddn@1"
 - Rules are live: a new item that matches joins the view the next time the file is read, and saving keeps the rule, not a list. A rule may visit at most 10,000 items; going over is an error, never a silently shortened view. A rule that matches nothing is a warning (`DDN-SELECTION-EMPTY`). Other checks: `DDN-SELECTION-RULE` (a rule that is not a selection, a view with both a named rule and its own fields, `from` without `via` or the reverse, `depth` or `direction` without `from`), `DDN-SELECTION-KEY` (unknown filter key), `DDN-SELECTION-SEED` (a starting item that is not an element), `DDN-SELECTION-LIMIT`.
 - `selection.mode sources` and `selection.order` are recorded but not yet acted on.
 
+### Continuation markers
+
+A connector with one end in the view and the other outside it is not drawn by default. With `selection.continuations show`, such a connector, when its type is admitted by the view's profile, is drawn from the shown item to a continuation marker labelled with the connector's title and the far item's name (`places → Order`). The connector keeps its direction, arrowheads and line style, and starts at the field or port it is attached to; this applies to connectors the view places as well. A `binds` connector never continues. Markers are part of the picture: they count for layout bounds, fitting, export and print.
+
+```text
+view "customer" as "ddn@1"
+    with
+        selection
+            continuations show
+    use Customer
+    use "places"
+        with
+            route
+                continue "orders"
+```
+
+`route.continue` on a connector's appearance names the view that shows the far end; the viewer opens it when the marker is double-clicked, and the verifier warns (`DDN-CONTINUE-TARGET`) when that view does not show the far item or is not a view. Without it the marker is only a visual sign; the viewer never guesses a view. If the shown item appears more than once, the marker starts from its first appearance unless `route.from` names one. Continuations are drawn for graph diagram types (`ddn@1`, ERD, UML structure and similar); elsewhere `show` produces the warning `DDN-CONTINUE-UNSUPPORTED` and nothing is drawn.
+
 ## Documents and output
 
 A document is an output-oriented view, with the same file-wide naming and active-workarea membership as other views:

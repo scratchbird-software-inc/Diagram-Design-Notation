@@ -160,4 +160,33 @@ export function connectorsBetween(view, records, selected, excluded, resolve, ad
 /** selection.relations none: drop every connector from the view. */
 export const showsNoConnectors = (view) => isObject(view.record.selection) && view.record.selection.relations === 'none';
 export const selectionKey = keyOf;
+/**
+ * Connectors drawn as continuation markers under selection.continuations show:
+ * two-ended (placed or not), not excluded, not binds, type admitted by the view's
+ * profile, with exactly one end shown. Model order.
+ */
+export function continuationConnectors(view, records, selected, excluded, resolve, admits) {
+    const selection = isObject(view.record.selection) ? view.record.selection : {};
+    if (selection.continuations !== 'show')
+        return [];
+    const result = [];
+    for (const relation of records) {
+        if (relation.owner !== 'definition' || relation.record.category !== 'relation')
+            continue;
+        const k = keyOf(relation), role = String(relation.record.role);
+        // A placed connector (already selected) continues too; only both-ends-shown ones are ordinary.
+        if (excluded.has(k) || role === 'binds' || !admits(role))
+            continue;
+        const ends = list(relation.record.endpoints).filter(isObject);
+        if (ends.length !== 2)
+            continue;
+        const a = resolve((ends[0].definition ?? ends[0].target ?? ends[0].ref), relation), b = resolve((ends[1].definition ?? ends[1].target ?? ends[1].ref), relation);
+        if (!a || !b)
+            continue;
+        const inA = selected.has(keyOf(a)), inB = selected.has(keyOf(b));
+        if (inA !== inB)
+            result.push(inA ? { relation, shown: a, far: b, shownEnd: 0 } : { relation, shown: b, far: a, shownEnd: 1 });
+    }
+    return result;
+}
 //# sourceMappingURL=selection.js.map

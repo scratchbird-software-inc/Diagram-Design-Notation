@@ -1,7 +1,7 @@
 import type { Diagnostic, Json, ProfileDescriptor, Ref } from '../../types/src/core.js';
 import { codex, getPath, isRecord, validateSchema } from './schema-core.js';
 import { isMindmapTopic, mindmapKey, mindmapRelationKind } from './mindmap.js';
-import { ruleItems, connectorsBetween, showsNoConnectors, selectionKey } from './selection.js';
+import { ruleItems, connectorsBetween, showsNoConnectors, selectionKey, continuationConnectors } from './selection.js';
 export const contractVersion = 'ddn-next-1';
 export const standardCommandIds: readonly string[] = Object.freeze(['ddn.add-view','ddn.create-element','ddn.set-position','ddn.set-size','ddn.set-cell','ddn.add-row','ddn.remove-row','ddn.set-columns','ddn.add-note','ddn.set-note','ddn.set-draft','ddn.set-table','ddn.add-dataset','ddn.set-records']);
 export const completeProfileIds: readonly string[] = Object.freeze(Object.keys(codex.knownProfiles));
@@ -196,6 +196,7 @@ export function nativeProfileDiagnostics(normalized: Json, view: IndexedRecord, 
     const viewSelection = selectedItems(view, records, profile.relation_roles ?? []);
     for (const [k, item] of viewSelection.selected) selected.set(k, item);
     result.push(...viewSelection.diagnostics.map(d => ({ ...d, rule: (nativeProfileIds.includes(profileId) ? 'ddn.native.' : 'ddn.profile.') + profileId })));
+    result.push(...continuationDiagnostics(view, records, profileId).map(d => ({ ...d, rule: (nativeProfileIds.includes(profileId) ? 'ddn.native.' : 'ddn.profile.') + profileId })));
     const nodes = [...selected.values()].filter(x => x.record.category !== 'relation');
     const edges = [...selected.values()].filter(x => x.record.category === 'relation');
     const mindmap = profileId === 'mindmap.basic@1';
@@ -420,4 +421,33 @@ export function selectedItems(view: IndexedRecord, records: readonly IndexedReco
     if (showsNoConnectors(view)) { for (const [k, item] of selected) if (item.record.category === 'relation') selected.delete(k); }
     else for (const relation of connectorsBetween(view, records, new Set(selected.keys()), excluded, resolve, role => relationRoles.includes('*') || relationRoles.includes(role))) add(relation);
     return { selected, diagnostics: rule.diagnostics };
+}
+
+/** Diagram types whose renderer draws continuation markers (item 1.14): two-ended graph connectors. */
+export function supportsContinuations(profileId: string): boolean {
+    return profileId === 'ddn@1' || profileId === 'concept.map@1' || (profileId !== 'mindmap.basic@1' && codex.knownProfiles[profileId]?.projection === 'graph');
+}
+/** DDN-CONTINUE-UNSUPPORTED and DDN-CONTINUE-TARGET warnings for one view. */
+export function continuationDiagnostics(view: IndexedRecord, records: readonly IndexedRecord[], profileId: string): Diagnostic[] {
+    const result: Diagnostic[] = [];
+    const show = getPath(view.record, 'selection.continuations') === 'show';
+    if (show && !supportsContinuations(profileId))
+        result.push({ code: 'DDN-CONTINUE-UNSUPPORTED', severity: 'warning', message: 'Continuation markers are not drawn for ' + profileId + ' views', target: view.ref });
+    const appearances = records.filter(r => r.owner === 'appearance' && getPath(r.record, 'route.continue') !== undefined && resolveRecord(records, r.file, r.record.parent as Json)?.ref.id === view.ref.id);
+    if (!appearances.length) return result;
+    const relationRoles = getProfile(profileId)?.relation_roles ?? [];
+    const shown = selectedItems(view, records, relationRoles).selected;
+    const resolve = (ref: Json | undefined, from: IndexedRecord) => resolveRecord(records, from.file, ref);
+    const continuations = continuationConnectors({ ...view, record: { ...view.record, selection: { ...(isRecord(view.record.selection) ? view.record.selection : {}), continuations: 'show' } } }, records, new Set(shown.keys()), new Set(), resolve, () => true);
+    for (const appearance of appearances) {
+        const relation = resolveRecord(records, appearance.file, appearance.record.target as Json);
+        const destination = resolveRecord(records, appearance.file, getPath(appearance.record, 'route.continue'));
+        if (!destination || destination.owner !== 'view_definition') { result.push({ code: 'DDN-CONTINUE-TARGET', severity: 'warning', message: 'route.continue does not name a view', target: appearance.ref }); continue; }
+        const continuation = relation && continuations.find(c => selectionKey(c.relation) === selectionKey(relation));
+        if (!continuation) continue;
+        const destinationItems = selectedItems(destination, records, getProfile(typeof destination.record.profile === 'string' ? destination.record.profile : 'ddn@1')?.relation_roles ?? []).selected;
+        if (!destinationItems.has(selectionKey(continuation.far)))
+            result.push({ code: 'DDN-CONTINUE-TARGET', severity: 'warning', message: 'The view named by route.continue does not show ' + String(continuation.far.record.name ?? continuation.far.ref.id), target: appearance.ref });
+    }
+    return result;
 }

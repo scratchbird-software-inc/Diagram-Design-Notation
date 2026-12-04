@@ -36,4 +36,17 @@ export declare function connectorsBetween<T extends SelectableRecord>(view: T, r
 /** selection.relations none: drop every connector from the view. */
 export declare const showsNoConnectors: (view: SelectableRecord) => boolean;
 export declare const selectionKey: (r: SelectableRecord) => string;
+/** A connector with exactly one end shown in a view (item 1.14). */
+export interface Continuation<T> {
+    relation: T;
+    shown: T;
+    far: T;
+    shownEnd: 0 | 1;
+}
+/**
+ * Connectors drawn as continuation markers under selection.continuations show:
+ * two-ended (placed or not), not excluded, not binds, type admitted by the view's
+ * profile, with exactly one end shown. Model order.
+ */
+export declare function continuationConnectors<T extends SelectableRecord>(view: T, records: readonly T[], selected: ReadonlySet<string>, excluded: ReadonlySet<string>, resolve: SelectionResolver<T>, admits: (role: string) => boolean): Continuation<T>[];
 export {};

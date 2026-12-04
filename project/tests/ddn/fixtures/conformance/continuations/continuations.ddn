@@ -1,0 +1,29 @@
+version ddn-next-1
+
+element Customer as entity
+element Order as entity
+element Invoice as entity
+element Address as entity
+connect Customer to Order as assoc
+    with
+        title "places"
+connect Invoice to Customer as ref
+    with
+        title "billed to"
+connect Customer to Address as assoc
+bind Customer to Ledger
+element Ledger as dataset
+
+view "Customer view" as "ddn@1"
+    with
+        selection
+            continuations show
+    use Customer
+    use Address
+
+view "Order view" as "ddn@1"
+    use Order
+    use Invoice
+
+view "No continuations" as "ddn@1"
+    use Customer
