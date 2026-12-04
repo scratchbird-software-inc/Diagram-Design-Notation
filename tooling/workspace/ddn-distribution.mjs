@@ -37,7 +37,8 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     // Viewer gzip ceiling raised from 250 KiB to 256 KiB, then to 288 KiB, on 2026-12-03 (owner decisions); see standard/utilities/contracts/budgets.json.
     ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 288 * 1024],
     ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 400 * 1024],
-    ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 100 * 1024],
+    // Verifier gzip ceiling raised from 100 KiB to 192 KiB on 2026-12-03 (owner decision, item V2); now enforced.
+    ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 192 * 1024],
 ]) {
     const script = ddnScriptNotice + bundle(join(built, 'standalone/src', (edition === 'complete' ? 'complete-' : '') + entry + '.js'), edition, { built, ts }).replace(/<\/script/gi, '<\\/script');
     const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDN</title>'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'</head><body><noscript>This local DDN utility needs JavaScript enabled.</noscript><script>\n' + script + '\n</script></body></html>\n';
@@ -55,7 +56,7 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     console.log(`${edition}/${name}: ${rawBytes} bytes, ${gzipBytes} gzip; size gate ${manifest.artifacts.at(-1).sizeGate}`);
 }
 writeFileSync(outputPath(join(destination, 'manifest.json')), JSON.stringify(manifest, null, 2) + '\n');
-if(edition==='native'&&manifest.artifacts.some(artifact=>artifact.file!=='ddn-verifier.html'&&artifact.sizeGate!=='pass'))throw Error('Native viewer/designer size regression; see manifest.json.');
+if(edition==='native'&&manifest.artifacts.some(artifact=>artifact.sizeGate!=='pass'))throw Error('Native viewer/designer/verifier size regression; see manifest.json.');
 }
 console.log('Standalone DDN distribution: ' + relative(root, output));
 

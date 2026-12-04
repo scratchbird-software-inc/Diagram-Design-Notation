@@ -7,7 +7,7 @@
     "table.records@1"
   ],
   "gzip_bytes": {
-    "verifier": 102400,
+    "verifier": 196608,
     "viewer": 294912,
     "designer_increment": 153600,
     "designer_total": 409600
@@ -52,6 +52,13 @@
       "from": 262144,
       "to": 294912,
       "reason": "Owner decision (item V): measurement found no safe saving of useful size. The shipped data has no unused fields or unreachable schema, and a structural-only verifier for the viewer would save about 2.8 KB. Raised to 288 KiB; size remains continuous work."
+    },
+    {
+      "date": "2026-12-03",
+      "target": "gzip_bytes.verifier",
+      "from": 102400,
+      "to": 196608,
+      "reason": "Owner decision (item V2): the native verifier page measured 180,196 bytes. The parts every verifier needs (schema and profile data, parser, verifier, model) come to about 115-120 KB, so 100 KiB was never attainable. Raised to 192 KiB; the page is unchanged and its gate is now enforced."
     }
   ]
 }
