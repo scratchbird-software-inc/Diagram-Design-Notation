@@ -34,6 +34,8 @@ An unset property is displayed as inherited/undecided rather than serialized as 
 7. Entering a provisional domain name creates or selects the proper reusable domain identity under file naming rules. The designer must not invent a physical datatype for it.
 8. Wrapping, alignment, percentages, character minima, line caps, ellipsis and the unfit-table indicator follow the language codex. Turning details off changes appearance, not the data.
 
+Owner direction, 2026-12-04 (item 1.16): the context menu offers both *Remove from view* (one appearance; an inline declaration moves to file level with its identity) and *Delete everywhere* (the definition, every appearance and, by default, dependents). Switching back to Draft starts from the current fields; converting again keeps existing fields' cells, matched by name. Rules in the language reference.
+
 Changing body mode or converting rows does not silently promote design status. The one-way exit from Draft occurs only through the explicit lifecycle command. Accepted/reviewed shared scopes enforce their reopening policy before protected changes.
 
 ## Commands and atomicity

@@ -255,7 +255,14 @@ export function createDesigner(viewer, options) {
         }
         panel('Edit title', body => { const input = field(body, 'Display title', str(entry.definition.record.title) || str(entry.definition.record.name)); return async () => { await set(entry.definition.ref, 'title', input.value); }; });
     }
-    function editDraft(entry = requireSelection()) { panel('Draft body', body => { const input = field(body, 'Free-form text', str(pathValue(entry.definition.record, 'draft.text')), true); const note = document.createElement('p'); note.textContent = 'Free-form text shown inside the element. Use Columns to turn each line into a field later.'; body.append(note); return async () => { await nativeCommand('ddn.set-draft', entry.definition.ref, { text: input.value, format: str(pathValue(entry.definition.record, 'draft.format'), 'text') }); }; }); }
+    function editDraft(entry = requireSelection()) { panel('Draft body', body => { const input = field(body, 'Free-form text', draftFromFields(entry) ?? str(pathValue(entry.definition.record, 'draft.text')), true); const note = document.createElement('p'); note.textContent = 'Free-form text shown inside the element. Use Columns to turn each line into a field later.'; body.append(note); return async () => { await nativeCommand('ddn.set-draft', entry.definition.ref, { text: input.value, format: str(pathValue(entry.definition.record, 'draft.format'), 'text') }); }; }); }
+    /** Switching back to Draft starts from the current fields, one per line, so the two never disagree (item 1.16). */
+    function draftFromFields(entry) {
+        const data = object(entry.definition.record.data), columns = array(data.columns), at = columns.findIndex(c => object(c).id === 'field');
+        if (at < 0 || !array(data.rows).length)
+            return undefined;
+        return array(data.rows).map(row => array(row)[at]).filter((name) => typeof name === 'string' && !!name).join('\n');
+    }
     function convert(entry = requireSelection()) {
         panel('Convert draft to columns', body => {
             const label = document.createElement('label');
@@ -1399,6 +1406,25 @@ export function createDesigner(viewer, options) {
             return async () => { await apply({ kind: 'edit-source', patches: [{ file: file.id, base: file.revision, start: 0, end: file.text.length, text: editor.value }] }); };
         });
     }
+    /** Remove from this view (item 1.16): the element stays in the model and in its other views. */
+    function removeFromView(entry = requireSelection()) {
+        const appearance = entry.appearance;
+        if (!appearance) {
+            handle.announce('This item has no appearance of its own in this view to remove.');
+            return;
+        }
+        const name = titleOf(entry.definition.record);
+        panel('Remove from this view', body => {
+            body.closest('.ddn-ui-dialog')?.querySelector('[data-ddn-apply]')?.replaceChildren('Remove');
+            const text = document.createElement('p');
+            text.textContent = `Remove "${name}" from this view? It stays in the model and in every other view.`;
+            body.append(text);
+            return async () => {
+                await apply({ kind: 'remove', target: appearance.ref, references: 'retain-diagnostic' });
+                handle.announce(`Removed ${name} from this view. Ctrl+Z undoes it.`);
+            };
+        });
+    }
     function deleteItem(entry = requireSelection()) {
         if (mindmapSelection(handle, entry)) {
             deleteTopic(entry);
@@ -1540,7 +1566,7 @@ export function createDesigner(viewer, options) {
             notifyError(error);
         }
     };
-    const tooltips = { 'Add element': 'Open the element palette — click a type, then click where it goes (A)', 'Add existing element': 'Show an element that already exists in another view here', 'Connect': 'Connect two elements: click the first, then the second — or drag from a selected element\'s handle (C)', 'Add view': 'Add another view (diagram) to this document', 'Add entity': 'Add an ERD entity to this view (ERD views only)', 'Workarea': 'Workarea settings — background, grid, allowed diagram types', 'Rename': 'Rename the selected element (F2, or double-click it)', 'Properties': 'Open the inspector for the selected element — name, description, colours, lock (P)', 'Draft': 'Free-form text inside the element', 'Columns': 'Turn the draft text into fields', 'Table': 'Edit the element\'s table rows', 'Details': 'Choose which details (columns) are shown', 'Paper & attachments': 'Paper surface, shadow, pins and tape for the selected element', 'Symbol & label': 'How the element is drawn: card, image symbol or bare text, and where its name sits', 'Appearance & presets': 'Colours, fonts, textures and saved presets', 'Profile details': 'Notation-specific details for this element', 'Projection': 'How this data-bound view is projected (chart, matrix, …)', 'Datasets': 'Datasets that feed data-bound views', 'Status': 'Design status: in progress, in review, accepted', 'Source': 'Edit the DDN source of a file in a dialog', 'Delete': 'Delete the selected element (Delete key)', 'Undo': 'Undo (Ctrl+Z)', 'Redo': 'Redo (Ctrl+Shift+Z)' };
+    const tooltips = { 'Add element': 'Open the element palette — click a type, then click where it goes (A)', 'Add existing element': 'Show an element that already exists in another view here', 'Connect': 'Connect two elements: click the first, then the second — or drag from a selected element\'s handle (C)', 'Add view': 'Add another view (diagram) to this document', 'Add entity': 'Add an ERD entity to this view (ERD views only)', 'Workarea': 'Workarea settings — background, grid, allowed diagram types', 'Rename': 'Rename the selected element (F2, or double-click it)', 'Properties': 'Open the inspector for the selected element — name, description, colours, lock (P)', 'Draft': 'Free-form text inside the element', 'Columns': 'Turn the draft text into fields', 'Table': 'Edit the element\'s table rows', 'Details': 'Choose which details (columns) are shown', 'Paper & attachments': 'Paper surface, shadow, pins and tape for the selected element', 'Symbol & label': 'How the element is drawn: card, image symbol or bare text, and where its name sits', 'Appearance & presets': 'Colours, fonts, textures and saved presets', 'Profile details': 'Notation-specific details for this element', 'Projection': 'How this data-bound view is projected (chart, matrix, …)', 'Datasets': 'Datasets that feed data-bound views', 'Status': 'Design status: in progress, in review, accepted', 'Source': 'Edit the DDN source of a file in a dialog', 'Remove from view': 'Take the selected element out of this view only; it stays in the model and in other views', 'Delete': 'Delete the selected element everywhere: from the model and every view (Delete key)', 'Undo': 'Undo (Ctrl+Z)', 'Redo': 'Redo (Ctrl+Shift+Z)' };
     const buttons = {};
     tooltips['Add element'] = 'Open the element palette — drag a type onto the view, or click a type then its position (A)';
     tooltips.Reflow = 'Release fixed and pinned element positions in this view, then arrange it using its diagram type and connections (undoable)';
@@ -1583,6 +1609,7 @@ export function createDesigner(viewer, options) {
     add('Profile details', guarded(() => profileEditor()));
     add('Projection', guarded(() => profileEditor(true)));
     add('Status', guarded(() => statusDialog()));
+    add('Remove from view', guarded(() => removeFromView()));
     add('Delete', guarded(() => deleteItem()));
     add('Datasets', datasets);
     add('Source', sourceEditor);
@@ -1605,7 +1632,7 @@ export function createDesigner(viewer, options) {
     for (const name of ['Document', 'History', 'Selection'])
         if (toolbarGroups.get(name))
             toolbar.append(toolbarGroups.get(name));
-    const moreLabels = ['Draft', 'Columns', 'Table', 'Details', 'Profile details', 'Status'];
+    const moreLabels = ['Draft', 'Columns', 'Table', 'Details', 'Profile details', 'Status', 'Remove from view'];
     const moreButton = document.createElement('button');
     moreButton.type = 'button';
     moreButton.append(document.createTextNode('More'), uiIcon(document, 'chevron'));
@@ -1669,7 +1696,7 @@ export function createDesigner(viewer, options) {
         if (selectionGroup)
             selectionGroup.dataset.empty = String(!entry);
         selectionName.textContent = entry ? (isRelation ? 'Connection: ' : isView ? 'View: ' : '') + titleOf(entry.definition.record) : 'Click an element to edit it — or right-click it';
-        const elementOnly = ['Draft', 'Columns', 'Table', 'Details', 'Symbol & label', 'Paper & attachments', 'Profile details'];
+        const elementOnly = ['Draft', 'Columns', 'Table', 'Details', 'Symbol & label', 'Paper & attachments', 'Profile details', 'Remove from view'];
         for (const label of elementOnly)
             has(label).hidden = !entry || isRelation || isView;
         for (const label of moreLabels)

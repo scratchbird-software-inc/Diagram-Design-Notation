@@ -321,7 +321,31 @@ export function createCommandService(runtime: Runtime, authority: AuthorityProvi
                 case 'remove': {
                     if (!['retain-diagnostic', 'remove-dependents'].includes(intent.references)) throw Error('Choose an explicit reference-removal policy');
                     const selected = find(decoded, intent.target), selectedNode = findNode(decoded, intent.target);
-                    if ((selected.kind === 'appearance' || selected.kind === 'placement') && selectedNode?.implicit)
+                    // Remove from this view (item 1.16): an element declared inside the view moves to
+                    // file level with its identity, so it leaves this view and stays everywhere else.
+                    if (selected.kind === 'appearance' && selectedNode?.implicit) {
+                        const definition = resolveReference(decoded.normalized, selected.file, selected.record.target);
+                        const node = definition && findNode(decoded, definition.ref);
+                        if (!definition || !node || node.implicit || node.generated || node.file !== selected.file)
+                            throw Error('This occurrence has no authored inline declaration to move');
+                        const document = decoded.documents.find(d => d.file.id === node.file)!;
+                        const lines = document.file.text.slice(node.start, node.end).replace(/\r\n/g, '\n').replace(/\n+$/, '').split('\n').map(line => line.slice(Math.min(node.indent, line.length - line.trimStart().length)));
+                        // A bare recipe child ("Customer" in an erd view) becomes an explicit element declaration.
+                        if (!/^element(\s|$)/.test(lines[0]!)) {
+                            const name = typeof definition.record.name === 'string' ? definition.record.name : undefined;
+                            lines[0] = 'element ' + (name ? quoteText(name) + ' ' : '') + 'as ' + quoteText(asString(definition.record.role, 'entity'));
+                        }
+                        if (!lines.some(line => /^        id\s/.test(line))) {
+                            const withAt = lines.findIndex((line, index) => index > 0 && /^    with\s*$/.test(line));
+                            const idLine = '        id ' + quoteText(definition.ref.id);
+                            if (withAt > 0) lines.splice(withAt + 1, 0, idLine);
+                            else lines.splice(1, 0, '    with', idLine);
+                        }
+                        apply(deleteDeclaration(decoded, definition.ref));
+                        append(node.file, lines.join('\n'));
+                        break;
+                    }
+                    if (selected.kind === 'placement' && selectedNode?.implicit)
                         throw Error('This occurrence is implicit; remove its inline declaration or author an explicit use before removing only this occurrence');
                     if (intent.references === 'remove-dependents') {
                         const removed = new Set([key(intent.target)]);
@@ -394,8 +418,13 @@ export function createCommandService(runtime: Runtime, authority: AuthorityProvi
                 case 'convert-body': {
                     if (!['field-list', 'header-table'].includes(intent.interpretation)) throw Error('Choose an explicit draft interpretation');
                     const entry = find(decoded, intent.target), draft = asRecord(entry.record.draft), text = asString(draft.text), lines = text.split(/\r?\n/).filter(line => line.trim());
-                    if (intent.interpretation === 'field-list')
-                        table(intent.target, ['field', 'type', 'domain', 'constraint', 'key', 'comment'].map(id => ({ id })), lines.map(line => [line, null, null, null, null, null]));
+                    if (intent.interpretation === 'field-list') {
+                        // Converting again keeps each existing field's other cells, matched by name (item 1.16).
+                        const existing = asRecord(entry.record.data), columns = Array.isArray(existing.columns) && existing.columns.some(c => asRecord(c).id === 'field') ? existing.columns as RecordValue[] : ['field', 'type', 'domain', 'constraint', 'key', 'comment'].map(id => ({ id }));
+                        const at = columns.findIndex(c => asRecord(c).id === 'field'), previous = (Array.isArray(existing.rows) ? existing.rows : []).filter(Array.isArray) as Json[][], used = new Set<Json[]>();
+                        const names = lines.map(line => line.trim());
+                        table(intent.target, columns, names.map(name => { const row = previous.find(r => !used.has(r) && r[at] === name); if (row) { used.add(row); return row; } return columns.map((_, i) => i === at ? name : null); }));
+                    }
                     else {
                         const temporary = decodeSources({ entry: 'conversion.ddn', files: [{ id: 'conversion.ddn', text: 'data Body\n' + lines.map(l => '    ' + l).join('\n'), revision: '1', encoding: 'utf-8', writable: true }] });
                         if (!temporary.syntaxValid)
