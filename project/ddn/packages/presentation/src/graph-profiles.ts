@@ -806,6 +806,71 @@ function blockGrid(entries: readonly ProjectedRecord[], all: readonly LocatedRec
     });
     return [...placed, ...routed];
 }
+/**
+ * git.history@1 (item 1.12e): one lane per branch (first appearance, main first), commits in source
+ * order left to right, each joined to the previous commit on its branch. Columns are as wide as their
+ * commit's title so titles never overlap. assoc connectors are branch-off and merge arrows routed with
+ * route.via: into the first commit of a branch down then along its lane (empty before that commit);
+ * otherwise along the source lane then across.
+ */
+function gitHistory(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const main = str(object(pathValue(viewProperties, 'projection.options')).main_branch, 'main');
+    const commits = nodes.filter(n => n.definition.record.role !== 'note'), notes = nodes.filter(n => n.definition.record.role === 'note');
+    const branchOf = (e: ProjectedRecord) => { const b = object(metadata(e.definition.record, 'x_git')).branch; return typeof b === 'string' && b ? b : main; };
+    const lanes = [main, ...new Set(commits.map(branchOf).filter(b => b !== main))];
+    const colours = ['#2563eb', '#16a34a', '#d97706', '#9333ea', '#dc2626', '#0891b2'], colourOf = (b: string) => colours[lanes.indexOf(b) % colours.length]!;
+    const labelWidth = Math.max(60, ...lanes.map(b => graphLabelBounds(b, 0, 0, 12).width)) + 16, left = frame.x + 20 + labelWidth, top = frame.y + 70, laneGap = 64, r = 7;
+    const laneY = (b: string) => top + lanes.indexOf(b) * laneGap;
+    const placed: ProjectedRecord[] = [], centre = new Map<string, Point>(), firstOf = new Map<string, string>(), lastOn = new Map<string, Point>(), joins: Primitive[] = [];
+    for (const c of commits) if (!firstOf.has(branchOf(c))) firstOf.set(branchOf(c), refKey(c.definition.ref));
+    // A commit whose arrow leaves or arrives below its dot has its title to the right of that line, not under the dot.
+    const laneOf = new Map(commits.map(c => [refKey(c.definition.ref), lanes.indexOf(branchOf(c))] as const)), sideTitle = new Set<string>();
+    for (const edge of edges) {
+        const [s, t] = array(edge.definition.record.endpoints).map(e => { const d = object(object(e).definition); return refKey({ file: str(d.file, edge.definition.file), id: str(d.id) } as Ref); });
+        const ls = laneOf.get(s ?? ''), lt = laneOf.get(t ?? '');
+        if (ls === undefined || lt === undefined || ls === lt) continue;
+        if ([...firstOf.values()].includes(t!)) { if (lt > ls) sideTitle.add(s!); } else if (ls > lt) sideTitle.add(t!);
+    }
+    let x = left + 30;
+    for (const c of commits) {
+        const title = titleOf(c.definition.record), width = graphLabelBounds(title, 0, 0, 11).width, branch = branchOf(c), y = laneY(branch), k = refKey(c.definition.ref), side = sideTitle.has(k);
+        x += side ? 24 : Math.max(24, width / 2);
+        const tag = str(object(metadata(c.definition.record, 'x_git')).tag), tagWidth = tag ? graphLabelBounds(tag, 0, 0, 10).width + 8 : 0;
+        const prims: Primitive[] = [oval({ x: x - r, y: y - r, width: 2 * r, height: 2 * r }, '#ffffff', colourOf(branch), 2.5), side ? label(title, x + 10, y + r + 15, 11, '#1e293b', { 'text-anchor': 'start' }) : label(title, x, y + r + 15, 11, '#1e293b', { 'text-anchor': 'middle' })];
+        if (tag) prims.push(box({ x: x - tagWidth / 2, y: y - r - 24, width: tagWidth, height: 16 }, '#fef3c7', '#b45309', 1), label(tag, x, y - r - 12, 10, '#78350f', { 'text-anchor': 'middle' }));
+        const bounds = side ? { x: x - r, y: y - r - (tag ? 24 : 0), width: width + r + 10, height: 2 * r + (tag ? 24 : 0) + 20 } : { x: x - Math.max(r, width / 2), y: y - r - (tag ? 24 : 0), width: Math.max(2 * r, width), height: 2 * r + (tag ? 24 : 0) + 20 };
+        placed.push(changed(c, bounds, prims, title));
+        centre.set(k, [x, y]);
+        const previous = lastOn.get(branch);
+        if (previous) joins.push(line([previous[0] + r, y], [x - r, y], colourOf(branch), 2.5));
+        lastOn.set(branch, [x, y]);
+        x += (side ? width + 10 : Math.max(24, width / 2)) + 14;
+    }
+    const right = x + 10, owner = placed[0] ?? nodes[0];
+    const background: Primitive[] = lanes.flatMap(b => [line([left, laneY(b)], [right, laneY(b)], '#e2e8f0', 1), label(b, left - 12, laneY(b) + 4, 12, colourOf(b), { 'text-anchor': 'end', 'font-weight': 600 })]);
+    const graph = owner ? [mark(owner, owner.definition, 'git-lanes', { x: frame.x + 20, y: top - 40, width: right - frame.x - 20, height: lanes.length * laneGap + 40 }, [...background, ...joins], 'Branch lanes and history lines')] : [];
+    let noteY = top - 30;
+    for (const note of notes) {
+        const b = { x: right + 30, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        placed.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+        noteY += b.height + 20;
+    }
+    const dots = placed.map(p => { const c = centre.get(refKey(p.definition.ref)); return c ? { ...p, item: { ...p.item, bounds: { x: c[0] - r, y: c[1] - r, width: 2 * r, height: 2 * r }, hitTargets: p.item.hitTargets.map(h => ({ ...h, bounds: { x: c[0] - r, y: c[1] - r, width: 2 * r, height: 2 * r } })) } } : p; });
+    const header = { x: frame.x, y: frame.y, width: right - frame.x, height: top - 40 - frame.y }, reserved: Bounds[] = [], routes: Point[][] = [];
+    const routed = edges.map(edge => {
+        const ends = array(edge.definition.record.endpoints).map(e => { const d = object(object(e).definition); return refKey({ file: str(d.file, edge.definition.file), id: str(d.id) } as Ref); });
+        const a = centre.get(ends[0] ?? ''), b = centre.get(ends[1] ?? '');
+        const arrow = withArrowhead(edge);
+        if (!a || !b || a[1] === b[1]) return decorateEdge(arrow, dots, all, 'git.history@1', frame, [header, ...placed.map(p => p.item.bounds)], reserved, routes, 'gap', viewProperties);
+        const branchOff = [...firstOf.values()].includes(ends[1]!), down = Math.sign(b[1] - a[1]);
+        const corner: Point = branchOff ? [a[0], b[1]] : [b[0], a[1]];
+        const source: Point = branchOff ? [a[0], a[1] + down * r] : [a[0] + r, a[1]], target: Point = branchOff ? [b[0] - r, b[1]] : [b[0], b[1] - down * r];
+        const record = object(arrow.appearance?.record), routedEdge = { ...arrow, appearance: { ...(arrow.appearance ?? {}), record: { ...record, route: { ...object(record.route), via: [{ x: corner[0] - frame.x, y: corner[1] - frame.y }] } } } } as ProjectedRecord;
+        return decorateEdge(routedEdge, dots, all, 'git.history@1', frame, [header, ...placed.map(p => p.item.bounds)], reserved, routes, 'gap', viewProperties, { source, target });
+    });
+    return [...graph, ...routed, ...placed];
+}
 function fishbone(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, diagnostics: Diagnostic[], unavailable: string[], viewProperties?: DataRecord): ProjectedRecord[] {
     const profile = 'fishbone.basic@1', nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation'), effect = nodes.find(n => n.definition.record.role === 'quality.effect');
     if (!effect) {
@@ -1103,6 +1168,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile),view,'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
     if (profile === 'quadrant.chart@1')
         return { entries: resolvedText(quadrant(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'git.history@1')
+        return { entries: resolvedText(gitHistory(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'block.grid@1')
         return { entries: resolvedText(blockGrid(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')

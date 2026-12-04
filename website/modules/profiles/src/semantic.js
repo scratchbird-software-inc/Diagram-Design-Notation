@@ -501,6 +501,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
             if (typeof q.x !== 'number' || typeof q.y !== 'number')
                 issue('DDN-QUADRANT-POSITION', 'Quadrant item needs both x_quadrant.x and x_quadrant.y (0 to 1); it is listed under the plot', n.ref, 'warning');
         }
+    if (profileId === 'git.history@1') {
+        // Commits are in source order; a branch-off or merge connector must point forward in time.
+        const order = new Map(nodes.map((n, i) => [key(n), i]));
+        for (const l of links) {
+            const a = order.get(key(l.from)), b = order.get(key(l.to));
+            if (a !== undefined && b !== undefined && b < a)
+                issue('DDN-GIT-ORDER', 'This connector points back in time: its target comes before its source', l.item.ref, 'warning');
+        }
+    }
     if (profileId === 'block.grid@1') {
         // Spans must fit their grid; a block belongs to at most one group block.
         const owner = new Map(), groups = nodes.filter(n => role(n) === 'container');

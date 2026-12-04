@@ -530,6 +530,14 @@
       "description": "block.grid@1: an online store as blocks on a three-column grid, with spanning blocks, group blocks holding their own grids, and arrows between blocks."
     },
     {
+      "id": "git.history@1",
+      "title": "Release 1.1 history",
+      "entry": "examples/basics/123-git-history.ddn",
+      "view": "release",
+      "svg": "gallery/profiles/git-history-1.svg",
+      "description": "git.history@1: commits on main, a feature branch and a hotfix branch, with branch-off and merge arrows and release tags."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -3061,6 +3069,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-122-block-grid.ddn.svg"
+    },
+    {
+      "id": "examples-basics-123-git-history.ddn",
+      "entry": "examples/basics/123-git-history.ddn",
+      "title": "Release 1.1: login feature and a hotfix",
+      "views": [
+        {
+          "id": "release",
+          "title": "Release 1.1: login feature and a hotfix",
+          "profile": "git.history@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-123-git-history.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

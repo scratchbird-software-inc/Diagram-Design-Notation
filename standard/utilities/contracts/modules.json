@@ -996,6 +996,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/git.history@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "git.history@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/block.grid@1",
       "dependencies": [
         "rules-common"
@@ -2130,6 +2140,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "git.history@1",
     "block.grid@1",
     "packet.layout@1",
     "cynefin.domains@1",

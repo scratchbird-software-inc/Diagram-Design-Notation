@@ -149124,6 +149124,26 @@
       "version": "ddn-next-1",
       "settable": true,
       "defaultable": false
+    },
+    {
+      "id": "P06778",
+      "owner": "view_definition",
+      "path": "projection.options.main_branch",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Git history: the branch of commits without x_git.branch, drawn as the first lane (default \"main\").",
+      "provenance": [
+        "owner:2026-12-04:item-1.12e"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -151023,6 +151043,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "git.history@1",
           "block.grid@1",
           "packet.layout@1",
           "cynefin.domains@1",
@@ -156565,6 +156586,36 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_git_object",
+      "path": "branch",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_git_object",
+      "path": "tag",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -156617,13 +156668,13 @@
     }
   },
   "counts": {
-    "properties": 6777,
-    "structured_properties": 422,
+    "properties": 6778,
+    "structured_properties": 424,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 380,
     "retained_relations": 189,
-    "profiles": 160,
+    "profiles": 161,
     "catalogue": 308
   }
 }

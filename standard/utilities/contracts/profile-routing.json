@@ -15604,6 +15604,61 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "git.history@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/git.history@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/git.history@1",
+      "schema_definition": "profile_git.history@1",
+      "catalogue": [
+        "C115"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "Commits (object) are drawn in source order left to right, one lane per branch: x_git.branch, or the view option main_branch (default \"main\") when absent. Lanes are ordered by first appearance, the main branch first. Each commit is joined to the previous commit on its branch.",
+        "assoc connectors are branch-off and merge arrows between lanes (open arrowhead at the target): a connector into the first commit of a branch is drawn down then along its lane; any other is drawn along the source lane then across. x_git.tag is drawn as a label above the commit.",
+        "A connector whose target comes before its source gives warning DDN-GIT-ORDER. Notes are drawn beside the graph."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Git history (commit graph): one lane per branch, commits in source order left to right, each joined to the previous commit on its branch, branch-off and merge arrows between lanes, and tags. Drawn history only: nothing reads a repository.",
+      "exclusions": [
+        "reading a repository",
+        "commit hashes and dates",
+        "rebase and cherry-pick marks"
+      ],
+      "editor_requirements": [
+        "Create commits in order, set each one's branch and tag, and connect branch-offs and merges."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "git-history"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/git-history-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "block.grid@1",
       "method": "MT01",
       "workarea": "WA01",

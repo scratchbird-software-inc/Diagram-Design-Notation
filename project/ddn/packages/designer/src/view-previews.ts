@@ -70,6 +70,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'cynefin.domains@1': ['cynefin'],
     'packet.layout@1': ['packet'],
     'block.grid@1': ['blocks'],
+    'git.history@1': ['git'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -274,6 +275,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             rect(19,10,122,75,colours[0],1);line(80,10,80,85,muted,1.5);line(19,47,141,47,muted,1.5);
             const words=variant===1?['P','E','S','T']:variant===2?['★','?','●','×']:variant===3?['Market','Product','Develop','Diversify']:['SO','WO','ST','WT'];
             words.forEach((w,i)=>{rect(24+(i%2)*61,15+Math.floor(i/2)*37,51,27,colours[i],2);text(49+(i%2)*61,33+Math.floor(i/2)*37,w,w.length>3?8:14,colours[i]);});break;
+        }
+        case 'git': {
+            line(14,30,146,30,colours[0],2);line(50,64,110,64,colours[1],2);line(30,30,50,64,colours[1],2);line(110,64,130,30,colours[1],2);
+            for(const x of [14,40,90,130,146])circle(x,30,5,colours[0]);for(const x of [50,80,110])circle(x,64,5,colours[1]);break;
         }
         case 'blocks': {
             rect(12,10,42,22,colours[0],1);rect(59,10,89,22,colours[1],1);rect(12,40,136,46,muted,1);

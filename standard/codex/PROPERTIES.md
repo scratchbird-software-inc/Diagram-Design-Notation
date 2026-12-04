@@ -733,6 +733,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | view_definition | `projection.options.q4` | {"kind":"absent"} | false | authored | Quadrant chart: name of the bottom-right quadrant. |
 | view_definition | `projection.options.row_bits` | {"kind":"absent"} | false | authored | Packet layout: bits per row (default 32). |
 | view_definition | `projection.options.bit_origin` | {"kind":"absent"} | false | authored | Packet layout: the side bit 0 is drawn on, left (default, as in RFC figures) or right. |
+| view_definition | `projection.options.main_branch` | {"kind":"absent"} | false | authored | Git history: the branch of commits without x_git.branch, drawn as the first lane (default "main"). |
 | view_definition | `animation.label` | {"kind":"absent"} | false | authored | Retained flow label; admitted only by the selected profile and mark. |
 | view_definition | `animation.steps` | {"kind":"absent"} | false | authored | Retained flow steps; admitted only by the selected profile and mark. |
 | view_definition | `animation.marker` | {"kind":"absent"} | false | authored | Retained flow marker; admitted only by the selected profile and mark. |

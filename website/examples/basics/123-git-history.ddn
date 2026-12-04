@@ -1,0 +1,41 @@
+version ddn-next-1
+
+view "release" as "git.history@1"
+    with
+        id "release"
+        title "Release 1.1: login feature and a hotfix"
+    element "Initial import"
+        with
+            metadata
+                x_git
+                    tag "v1.0"
+    element "Add readme"
+    element "Login form"
+        with
+            metadata
+                x_git
+                    branch "feature/login"
+    element "Fix crash on start"
+        with
+            metadata
+                x_git
+                    branch "hotfix"
+    element "Field validation"
+        with
+            metadata
+                x_git
+                    branch "feature/login"
+    element "Merge hotfix"
+        with
+            metadata
+                x_git
+                    tag "v1.0.1"
+    element "Merge login"
+        with
+            metadata
+                x_git
+                    tag "v1.1"
+    connect "Add readme" to "Login form"
+    connect "Add readme" to "Fix crash on start"
+    connect "Fix crash on start" to "Merge hotfix"
+    connect "Field validation" to "Merge login"
