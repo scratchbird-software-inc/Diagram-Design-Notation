@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element Customer as entity
+element Address as entity
+element Order as entity
+element "Order line" as entity
+element Product as entity
+element Invoice as entity
+connect Customer to Address as assoc
+    with
+        title "lives at"
+connect Customer to Order as assoc
+    with
+        id "places"
+        title "places"
+connect Order to "Order line" as assoc
+    with
+        title "contains"
+connect "Order line" to Product as ref
+    with
+        title "for"
+connect Invoice to Customer as ref
+    with
+        id "billed-to"
+        title "billed to"
+connect Invoice to Order as ref
+    with
+        title "bills"
+
+view "customer" as "ddn@1"
+    with
+        id "customer"
+        title "Customer (connectors to other views continue)"
+        selection
+            continuations show
+    use Customer
+    use Address
+    use "places"
+        with
+            route
+                continue "orders"
+    use "billed-to"
+        with
+            route
+                continue "orders"
+
+view "orders" as "ddn@1"
+    with
+        id "orders"
+        title "Orders and invoices"
+        selection
+            continuations show
+    use Order
+    use "Order line"
+    use Product
+    use Invoice
+    use "places"
+        with
+            route
+                continue "customer"
+    use "billed-to"
+        with
+            route
+                continue "customer"

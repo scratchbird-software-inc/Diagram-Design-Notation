@@ -1,5 +1,7 @@
 version ddn-next-1
 
+include "108-uaf-operations.ddn"
+
 publication "publication:sv"
     with
         id "publication:sv"
@@ -28,54 +30,32 @@ element "retail.strat::strat.brand" as "uaf.enterprisevision"
         title "Trusted retailer"
 
 
-element "retail.strat::strat.t1::__external" as "flow.offpage"
-    with
-        id "retail.strat::strat.t1::__external"
-        title "retail.ops::ops.deliver"
-        metadata
-            x_record
-                reference "retail.ops::ops.deliver (examples/basics/108-uaf-operations.ddn)"
-
-
-element "retail.strat::strat.t2::__external" as "flow.offpage"
-    with
-        id "retail.strat::strat.t2::__external"
-        title "retail.ops::ops.ship"
-        metadata
-            x_record
-                reference "retail.ops::ops.ship (examples/basics/108-uaf-operations.ddn)"
-
-
 relation "retail.strat::strat.t1" as "uaf.mapsto"
     with
         id "retail.strat::strat.t1"
         title "«mapsTo»"
-        metadata
-            x_record
-                reference "retail.ops::ops.deliver (examples/basics/108-uaf-operations.ddn)"
         endpoints
             item
                 definition
                     id "retail.strat::strat.fulfill"
             item
                 definition
-                    id "retail.strat::strat.t1::__external"
+                    file "108-uaf-operations.ddn"
+                    id "retail.ops::ops.deliver"
 
 
 relation "retail.strat::strat.t2" as "uaf.mapsto"
     with
         id "retail.strat::strat.t2"
         title "«mapsTo»"
-        metadata
-            x_record
-                reference "retail.ops::ops.ship (examples/basics/108-uaf-operations.ddn)"
         endpoints
             item
                 definition
                     id "retail.strat::strat.fulfill"
             item
                 definition
-                    id "retail.strat::strat.t2::__external"
+                    file "108-uaf-operations.ddn"
+                    id "retail.ops::ops.ship"
 
 
 relation "retail.strat::strat.t3" as "uaf.mapsto"
@@ -109,15 +89,12 @@ view "sv" as "uaf.strategic@1"
         id "sv"
         title "Strategic capabilities"
         selection
+            continuations show
             include
                 item
                     id "retail.strat::strat.fulfill"
                 item
                     id "retail.strat::strat.brand"
-                item
-                    id "retail.strat::strat.t1::__external"
-                item
-                    id "retail.strat::strat.t2::__external"
                 item
                     id "retail.strat::strat.t3"
                 item
@@ -144,14 +121,6 @@ view "sv" as "uaf.strategic@1"
         with
             id "appearance:sv:retail.strat::strat.brand"
 
-    use "retail.strat::strat.t1::__external" named "appearance:sv:retail.strat::strat.t1::__external"
-        with
-            id "appearance:sv:retail.strat::strat.t1::__external"
-
-    use "retail.strat::strat.t2::__external" named "appearance:sv:retail.strat::strat.t2::__external"
-        with
-            id "appearance:sv:retail.strat::strat.t2::__external"
-
     use "retail.strat::strat.t3" named "appearance:sv:retail.strat::strat.t3"
         with
             id "appearance:sv:retail.strat::strat.t3"
@@ -163,7 +132,15 @@ view "sv" as "uaf.strategic@1"
     use "retail.strat::strat.t1" named "appearance:sv:retail.strat::strat.t1"
         with
             id "appearance:sv:retail.strat::strat.t1"
+            route
+                continue
+                    file "108-uaf-operations.ddn"
+                    id "ov"
 
     use "retail.strat::strat.t2" named "appearance:sv:retail.strat::strat.t2"
         with
             id "appearance:sv:retail.strat::strat.t2"
+            route
+                continue
+                    file "108-uaf-operations.ddn"
+                    id "ov"

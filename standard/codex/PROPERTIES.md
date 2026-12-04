@@ -77,6 +77,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | view_definition | `selection.order` | {"kind":"literal","value":[]} | false | authored | Stable ordering; declaration order breaks ties unless profile algorithm prescribes order. |
 | view_definition | `selection.relations` | {"kind":"literal","value":"between_selected"} | false | authored | between_selected: connectors whose two ends are both shown and whose type the view's profile admits are shown (binds only when placed); explicit: only placed connectors; none: no connectors. Does not reveal new endpoint items. |
 | view_definition | `selection.relationships` | {"kind":"literal","value":[]} | false | authored | Ordered relation IDs for explicit inclusion. |
+| view_definition | `selection.continuations` | {"kind":"literal","value":"none"} | false | authored | show: a connector with exactly one end in the view, whose type the profile admits, is drawn as a stub from the shown item to a continuation marker labelled with its title and the far item; none: such connectors are not drawn. Graph diagram types only. |
 | view_definition | `selection.roles` | {"kind":"literal","value":[]} | false | authored | Item types (registered role tokens) the rule takes; any listed type matches. Empty means any type. |
 | view_definition | `selection.from` | {"kind":"literal","value":[]} | false | authored | Starting items for bounded traversal. Requires via. Field and port endpoints count as their owner. |
 | view_definition | `selection.via` | {"kind":"literal","value":[]} | false | authored | Connector types (registered relation role tokens) followed from the starting items. Requires from. |
@@ -732,6 +733,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | view_definition | `animation.uid` | {"kind":"absent"} | false | authored | Retained flow uid; admitted only by the selected profile and mark. |
 | appearance | `route.from` | {"kind":"absent"} | false | authored | Retained route from; admitted only by the selected profile and mark. |
 | appearance | `route.to` | {"kind":"absent"} | false | authored | Retained route to; admitted only by the selected profile and mark. |
+| appearance | `route.continue` | {"kind":"absent"} | false | authored | The view that shows the far end of this connector; the viewer opens it from the continuation marker. Never guessed; the verifier warns when that view does not show the far item. |
 | appearance | `route.via` | {"kind":"absent"} | false | authored | Retained route via; admitted only by the selected profile and mark. |
 | appearance | `route.source_side` | {"kind":"absent"} | false | authored | Retained route source_side; admitted only by the selected profile and mark. |
 | appearance | `route.target_side` | {"kind":"absent"} | false | authored | Retained route target_side; admitted only by the selected profile and mark. |

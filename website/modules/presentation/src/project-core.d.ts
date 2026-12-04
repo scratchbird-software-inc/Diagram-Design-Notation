@@ -32,6 +32,8 @@ export interface ProjectedRecord {
     readonly relationNumber?: string;
     /** Logical pre-surface world coordinates to rendered world coordinates. */
     readonly surfaceTransform?: Matrix;
+    /** A continuation marker's destination view (appearance route.continue, item 1.14). */
+    readonly continueTo?: Ref;
 }
 export interface Projection {
     readonly items: readonly SceneItem[];

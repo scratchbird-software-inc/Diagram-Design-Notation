@@ -12190,6 +12190,11 @@
         },
         "curve_radius": {
           "$ref": "#/$defs/nonnegative"
+        },
+        "continue": {
+          "$ref": "#/$defs/reference",
+          "x-ddn-property": "P06767",
+          "x-ddn-storage": "authored"
         }
       },
       "required": [],
@@ -42671,6 +42676,15 @@
               "$ref": "#/$defs/reference",
               "x-ddn-property": "P06754",
               "x-ddn-storage": "authored"
+            },
+            "continuations": {
+              "enum": [
+                "none",
+                "show"
+              ],
+              "x-ddn-property": "P06766",
+              "x-ddn-storage": "authored",
+              "default": "none"
             }
           },
           "required": [],
@@ -51401,6 +51415,15 @@
               "$ref": "#/$defs/reference",
               "x-ddn-property": "P06754",
               "x-ddn-storage": "authored"
+            },
+            "continuations": {
+              "enum": [
+                "none",
+                "show"
+              ],
+              "x-ddn-property": "P06766",
+              "x-ddn-storage": "authored",
+              "default": "none"
             }
           },
           "required": [],
@@ -54605,6 +54628,11 @@
               "$ref": "#/$defs/nonnegative",
               "x-ddn-property": "P00722",
               "x-ddn-storage": "authored"
+            },
+            "continue": {
+              "$ref": "#/$defs/reference",
+              "x-ddn-property": "P06767",
+              "x-ddn-storage": "authored"
             }
           },
           "required": [],
@@ -55413,6 +55441,11 @@
             "curve_radius": {
               "$ref": "#/$defs/nonnegative",
               "x-ddn-property": "P00722",
+              "x-ddn-storage": "authored"
+            },
+            "continue": {
+              "$ref": "#/$defs/reference",
+              "x-ddn-property": "P06767",
               "x-ddn-storage": "authored"
             }
           },

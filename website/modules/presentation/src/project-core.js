@@ -7,8 +7,10 @@ import { recordTableData } from './records.js';
 import { projectNativeGraph } from './graph-native.js';
 import { availableProjectionProfiles, graphProjector, dataProjector, isGraphProfile, isDataProfile } from './adapters.js';
 export { availableProjectionProfiles } from './adapters.js';
-import { roleDescriptor, getProfile, knownSelectionKey } from '../../profiles/src/core.js';
-import { ruleItems, connectorsBetween, showsNoConnectors } from '../../profiles/src/selection.js';
+import { roleDescriptor, getProfile, knownSelectionKey, supportsContinuations } from '../../profiles/src/core.js';
+import { ruleItems, connectorsBetween, showsNoConnectors, continuationConnectors } from '../../profiles/src/selection.js';
+import { decorateEdge } from './graph-common.js';
+import { oval, label as glyphLabel } from './graph-glyphs.js';
 import { isMindmapTopic, mindmapKey, mindmapRelationKind } from '../../profiles/src/mindmap.js';
 import { isometricGraph } from './graph-isometric.js';
 import { decoratePaper } from './stationery.js';
@@ -512,6 +514,8 @@ export function projectSnapshot(snapshot, options) {
                     },
                 });
                 entries.splice(firstEntry, entries.length - firstEntry, ...projected.entries);
+                if (pathValue(view.record, 'selection.continuations') === 'show' && supportsContinuations(profile || 'ddn@1'))
+                    entries.push(...continuationEntries(entries.slice(firstEntry), view, all, profile || 'ddn@1', effectiveView, excluded, resolveFrom, { x: viewX, y: viewY, width: viewWidth, height: viewHeight }, options.resolve, snapshot.coverage.complete));
                 diagnostics.push(...projected.diagnostics);
                 unavailable.push(...(projected.unavailable ?? []));
                 if (projected.entries.length) {
@@ -679,5 +683,90 @@ export function projectSnapshot(snapshot, options) {
         return { ...entry, item: { ...entry.item, primitives } };
     });
     return { items: painted.map(e => e.item), entries: painted, views, bounds: unionBounds(painted.map(e => e.item.bounds)), coverage: { ...snapshot.coverage, complete: snapshot.coverage.complete && !unavailable.length, unavailable: [...snapshot.coverage.unavailable, ...unavailable] }, diagnostics };
+}
+/**
+ * selection.continuations show (item 1.14): a connector with exactly one end in
+ * the view is drawn by the ordinary connector renderer to a stand-in point
+ * outside the shown item, away from the diagram's centre, and ends in a marker
+ * labelled with the connector's title and the far item's name. The stand-in is
+ * never a scene item; the connector keeps its identity, marks and style.
+ */
+function continuationEntries(projected, view, all, profile, effectiveView, excluded, resolveFrom, frame, resolve, complete) {
+    const nodes = projected.filter(e => e.definition.owner === 'definition' && e.definition.record.category !== 'relation' && e.item.layer !== 'relations');
+    if (!nodes.length)
+        return [];
+    const shown = new Set(nodes.map(e => e.definition.file + '\0' + e.definition.ref.id));
+    const excludedKeys = new Set(all.filter(r => excluded.has(refKey(r.ref))).map(r => r.file + '\0' + r.ref.id));
+    const admitted = getProfile(profile)?.relation_roles ?? [];
+    const found = continuationConnectors(view, all, shown, excludedKeys, resolveFrom, role => admitted.includes('*') || admitted.includes(role));
+    const content = nodes.map(e => e.item.bounds), cx = (Math.min(...content.map(b => b.x)) + Math.max(...content.map(b => b.x + b.width))) / 2, cy = (Math.min(...content.map(b => b.y)) + Math.max(...content.map(b => b.y + b.height))) / 2;
+    const obstacles = nodes.map(e => e.item.bounds), reserved = [], routes = [], result = [];
+    const crossings = str(pathValue(effectiveView, 'layout.crossings'), 'gap'), background = str(pathValue(effectiveView, 'background.color'), '#fff');
+    // Several continuations leaving the same side of one item are spread apart.
+    const planned = [];
+    for (const { relation, shown: item, far, shownEnd } of found) {
+        const appearance = all.find(r => r.owner === 'appearance' && refKey(resolveRecord(all, r.record.parent, r.file)?.ref ?? { file: '', id: '' }) === refKey(view.ref) && refKey(resolveRecord(all, r.record.target, r.file)?.ref ?? { file: '', id: '' }) === refKey(relation.ref));
+        const owner = nodes.find(e => refKey(e.definition.ref) === refKey(item.ref) && (!appearance || !pathValue(appearance.record, 'route.from') || refKey(e.appearance?.ref ?? { file: '', id: '' }) === refKey(resolveRecord(all, pathValue(appearance.record, 'route.from'), appearance.file)?.ref ?? { file: '', id: '' })))
+            ?? nodes.find(e => refKey(e.definition.ref) === refKey(item.ref));
+        if (!owner)
+            continue;
+        const b = owner.item.bounds;
+        let dx = b.x + b.width / 2 - cx, dy = b.y + b.height / 2 - cy;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1)
+            dx = 1;
+        const preferred = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'east' : 'west') : (dy >= 0 ? 'south' : 'north');
+        // Take the first side, preferred first, whose stub and label clear every other item.
+        const opposite = { east: 'west', west: 'east', north: 'south', south: 'north' };
+        const candidates = [preferred, ...['north', 'south', 'east', 'west'].filter(c => c !== preferred && c !== opposite[preferred]), opposite[preferred]];
+        const text = [str(relation.record.title), titleOf(far.record)].filter(Boolean).join(' \u2192 ') + '  ';
+        const clear = (side) => {
+            const w = text.length * 7 + 24, reachOut = side === 'east' || side === 'west' ? 96 : 64;
+            const box = side === 'east' ? { x: b.x + b.width, y: b.y + b.height / 2 - 10, width: reachOut + w, height: 20 } : side === 'west' ? { x: b.x - reachOut - w, y: b.y + b.height / 2 - 10, width: reachOut + w, height: 20 }
+                : side === 'south' ? { x: b.x + b.width / 2 - 8, y: b.y + b.height, width: w + 16, height: reachOut + 12 } : { x: b.x + b.width / 2 - 8, y: b.y - reachOut - 12, width: w + 16, height: reachOut + 12 };
+            return !nodes.some(n => n !== owner && n.item.bounds.x < box.x + box.width + 8 && n.item.bounds.x + n.item.bounds.width + 8 > box.x && n.item.bounds.y < box.y + box.height + 8 && n.item.bounds.y + n.item.bounds.height + 8 > box.y);
+        };
+        const side = candidates.find(clear) ?? preferred;
+        planned.push({ relation, far, shownEnd, owner, appearance, side });
+    }
+    const groups = new Map();
+    for (const plan of planned) {
+        const key = plan.owner.item.occurrence + '|' + plan.side;
+        groups.set(key, (groups.get(key) ?? 0) + 1);
+    }
+    const seen = new Map();
+    for (const { relation, far, shownEnd, owner, appearance, side } of planned) {
+        const key = owner.item.occurrence + '|' + side, count = groups.get(key), index = seen.get(key) ?? 0;
+        seen.set(key, index + 1);
+        const b = owner.item.bounds, horizontal = side === 'east' || side === 'west';
+        const normal = side === 'east' ? [1, 0] : side === 'west' ? [-1, 0] : side === 'south' ? [0, 1] : [0, -1];
+        const spread = horizontal ? Math.min(26, (b.height - 8) / Math.max(1, count)) : Math.min(26, (b.width - 8) / Math.max(1, count));
+        const offset = (index - (count - 1) / 2) * spread;
+        const attach = horizontal ? [side === 'east' ? b.x + b.width : b.x, b.y + b.height / 2 + offset] : [b.x + b.width / 2 + offset, side === 'south' ? b.y + b.height : b.y];
+        // East/west stubs stay level; north/south stubs are staggered so their labels do not overlap.
+        const reach = horizontal ? 96 : 64 + index * 22;
+        const gx = attach[0] + normal[0] * reach, gy = attach[1] + normal[1] * reach;
+        const ghost = { ...owner, definition: far, item: { ...owner.item, occurrence: 'continuation-end', bounds: { x: gx - 1, y: gy - 1, width: 2, height: 2 }, primitives: [], hitTargets: [] } };
+        delete ghost.appearance;
+        const resolved = resolve(relation.ref, { view: view.ref, ...(appearance ? { appearance: appearance.ref } : {}) });
+        const effective = { ...resolved.values, label: { ...object(resolved.values.label), visible: false } };
+        const caption = [str(relation.record.title), titleOf(far.record)].filter(Boolean);
+        const text = caption.length === 2 ? caption[0] + ' \u2192 ' + caption[1] : '\u2192 ' + caption[0];
+        const edge = { item: { occurrence: appearance?.ref.id ?? refKey(view.ref) + ':' + refKey(relation.ref), target: relation.ref, view: view.ref, layer: 'relations', bounds: { x: Math.min(attach[0], gx), y: Math.min(attach[1], gy), width: Math.max(1, Math.abs(gx - attach[0])), height: Math.max(1, Math.abs(gy - attach[1])) }, transform: identity, primitives: [], hitTargets: [], accessible: { role: 'graphics-symbol', label: titleOf(relation.record), description: 'Continues to ' + titleOf(far.record) }, evidence: complete ? 'current' : 'partial' }, definition: relation, view, ...(appearance ? { appearance } : {}), effective, propertyOrigins: Object.fromEntries(resolved.properties.map((p) => [p.path, p.origin])) };
+        const destination = appearance && pathValue(appearance.record, 'route.continue') !== undefined ? resolveRecord(all, pathValue(appearance.record, 'route.continue'), appearance.file) : undefined;
+        const ghostPoint = [gx, gy], inward = [-normal[0], -normal[1]];
+        const attachments = shownEnd === 0 ? { source: attach, target: ghostPoint, horizontal, sourceDirection: normal, targetDirection: inward } : { source: ghostPoint, target: attach, horizontal, sourceDirection: inward, targetDirection: normal };
+        const drawn = decorateEdge(edge, [...nodes, ghost], all, profile, frame, obstacles, reserved, routes, crossings, effectiveView, attachments);
+        const stroke = str(pathValue(resolved.values, 'stroke.color'), '#64748b');
+        const size = 12, width = text.length * size * .58;
+        const anchor = side === 'east' ? 'start' : side === 'west' ? 'end' : 'start';
+        const tx = side === 'west' ? gx - 12 : gx + 12, ty = gy + size / 3;
+        const textBox = { x: anchor === 'start' ? tx : tx - width, y: ty - size, width, height: size * 1.3 };
+        const marker = { x: gx - 7, y: gy - 7, width: 14, height: 14 };
+        const bounds = [drawn.item.bounds, marker, textBox], x0 = Math.min(...bounds.map(v => v.x)), y0 = Math.min(...bounds.map(v => v.y)), x1 = Math.max(...bounds.map(v => v.x + v.width)), y1 = Math.max(...bounds.map(v => v.y + v.height));
+        const extent = { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+        result.push({ ...drawn, item: { ...drawn.item, bounds: extent, primitives: [...drawn.item.primitives, oval(marker, background, stroke, 1.5), glyphLabel(text, tx, ty, size, '#334155', { 'text-anchor': anchor })], hitTargets: [{ id: relation.ref.id, target: relation.ref, bounds: extent }] }, ...(destination ? { continueTo: destination.ref } : {}) });
+        obstacles.push(textBox);
+    }
+    return result;
 }
 //# sourceMappingURL=project-core.js.map

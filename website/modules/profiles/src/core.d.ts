@@ -78,4 +78,8 @@ export declare function selectedItems(view: IndexedRecord, records: readonly Ind
     selected: Map<string, IndexedRecord>;
     diagnostics: Diagnostic[];
 };
+/** Diagram types whose renderer draws continuation markers (item 1.14): two-ended graph connectors. */
+export declare function supportsContinuations(profileId: string): boolean;
+/** DDN-CONTINUE-UNSUPPORTED and DDN-CONTINUE-TARGET warnings for one view. */
+export declare function continuationDiagnostics(view: IndexedRecord, records: readonly IndexedRecord[], profileId: string): Diagnostic[];
 export {};

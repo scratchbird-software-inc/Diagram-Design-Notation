@@ -148867,6 +148867,50 @@
       "version": "ddn-next-1",
       "settable": true,
       "defaultable": false
+    },
+    {
+      "id": "P06766",
+      "owner": "view_definition",
+      "path": "selection.continuations",
+      "schema": {
+        "enum": [
+          "none",
+          "show"
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": "none"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "show: a connector with exactly one end in the view, whose type the profile admits, is drawn as a stub from the shown item to a continuation marker labelled with its title and the far item; none: such connectors are not drawn. Graph diagram types only.",
+      "provenance": [
+        "owner:2026-12-03:item-1.14"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06767",
+      "owner": "appearance",
+      "path": "route.continue",
+      "schema": {
+        "$ref": "#/$defs/reference"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The view that shows the far end of this connector; the viewer opens it from the continuation marker. Never guessed; the verifier warns when that view does not show the far item.",
+      "provenance": [
+        "owner:2026-12-03:item-1.14"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -156253,7 +156297,7 @@
     }
   },
   "counts": {
-    "properties": 6765,
+    "properties": 6767,
     "structured_properties": 416,
     "core_elements": 55,
     "relation_patterns": 94,

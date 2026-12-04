@@ -1159,6 +1159,12 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         }
         else clearSelection();
     });
+    // A continuation marker with a destination (route.continue, item 1.14) opens that view.
+    on(svg, 'dblclick', event => {
+        const occurrence = (event.target as Element).closest('[data-occurrence]')?.getAttribute('data-occurrence');
+        const entry = occurrence ? projection?.entries.find(e => e.item.occurrence === occurrence && e.continueTo) : undefined;
+        if (entry?.continueTo) void viewer.navigate({ kind: 'expand-view', target: entry.continueTo });
+    });
     let wheelTimer: number | undefined;
     const finishWheel = () => { if (wheelTimer !== undefined) win.clearTimeout(wheelTimer); wheelTimer = undefined; updateToolbarState(); };
     cleanups.push(finishWheel);
