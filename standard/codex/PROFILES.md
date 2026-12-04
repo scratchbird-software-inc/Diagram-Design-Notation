@@ -68,6 +68,7 @@
 | git.history@1 | graph | MT01 | {} |
 | agent.flow@1 | graph | MT01 | {} |
 | event.model@1 | graph | MT01 | {} |
+| railroad.syntax@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -335,3 +336,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | git.history@1 | Git history | DDN (MT01) | Timeline and calendar (VW09) | — |
 | agent.flow@1 | Agent workflow | DDN (MT01) | Process and flow (VW03) | — |
 | event.model@1 | Event model | DDN (MT01) | Timeline and calendar (VW09) | — |
+| railroad.syntax@1 | Railroad diagram | DDN (MT01) | Graph and concept map (VW01) | — |

@@ -10718,7 +10718,8 @@
         "em.event",
         "em.view",
         "em.screen",
-        "em.automation"
+        "em.automation",
+        "rr.rule"
       ]
     },
     "data_property_5": {
@@ -12341,6 +12342,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "railroad.syntax@1",
             "event.model@1",
             "agent.flow@1",
             "git.history@1",
@@ -14898,7 +14900,8 @@
             "em.view",
             "em.screen",
             "em.automation",
-            "em.flow"
+            "em.flow",
+            "rr.rule"
           ]
         },
         "content": {
@@ -20800,6 +20803,40 @@
               },
               "properties": {
                 "$ref": "#/$defs/data_properties_kind_flow.process"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "rr.rule"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL17"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_rr.rule"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_rr.rule"
               },
               "qualifiers": {
                 "type": "object",
@@ -42359,7 +42396,8 @@
                   "em.event",
                   "em.view",
                   "em.screen",
-                  "em.automation"
+                  "em.automation",
+                  "rr.rule"
                 ]
               }
             }
@@ -43124,6 +43162,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "railroad.syntax@1",
             "event.model@1",
             "agent.flow@1",
             "git.history@1",
@@ -47661,6 +47700,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "railroad.syntax@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_railroad.syntax@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -224389,6 +224467,331 @@
       "additionalProperties": false
     },
     "profile_event.model@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_kind_rr.rule": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/meta_x_continuation_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/meta_x_gateway_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/meta_x_subdiagram_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/meta_x_use_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/meta_x_bands_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_rr.rule": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/partial_meta_x_continuation_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/partial_meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/partial_meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/partial_meta_x_gateway_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/partial_meta_x_subdiagram_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/partial_meta_x_use_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/partial_meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/partial_meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/partial_meta_x_bands_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_rr.rule": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        },
+        "syntax": {
+          "$ref": "#/$defs/data_property_112"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind_rr.rule": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL17"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_rr.rule"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_rr.rule"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "data_property_112": {
+      "$ref": "#/$defs/text"
+    },
+    "profile_railroad.syntax@1": {
       "type": "object",
       "properties": {
         "inputs": {

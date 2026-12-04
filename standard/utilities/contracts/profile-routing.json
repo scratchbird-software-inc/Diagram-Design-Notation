@@ -411,7 +411,8 @@
         "em.event",
         "em.view",
         "em.screen",
-        "em.automation"
+        "em.automation",
+        "rr.rule"
       ],
       "relation_roles": [
         "ack",
@@ -15617,6 +15618,58 @@
         "crows-foot"
       ],
       "witness": "../2026-10-profile-contracts/examples/erd-crowfoot-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "railroad.syntax@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/railroad.syntax@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/railroad.syntax@1",
+      "schema_definition": "profile_railroad.syntax@1",
+      "catalogue": [
+        "K12"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "rr.rule"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "Each rule (rr.rule) is drawn as a track from its properties.syntax expression: 'text' terminals in rounded boxes, rule names in square boxes, juxtaposition for sequence, | for choice (parallel branches), ? optional (a bypass), * zero or more and + one or more (a loop back), ( ) grouping. Rules are stacked in source order.",
+        "A syntax error gives error DDN-RR-SYNTAX; a name that is not a rule in the view gives warning DDN-RR-UNKNOWN. A rule without syntax is drawn as an empty track."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Railroad (syntax) diagrams: each grammar rule (rr.rule) drawn as a track from its EBNF-style syntax expression. Drawn only: nothing parses input with the grammar.",
+      "exclusions": [
+        "parsing input",
+        "generating parsers",
+        "grammar analysis"
+      ],
+      "editor_requirements": [
+        "Create rules and write each rule's syntax expression."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "railroad-syntax"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/railroad-syntax-v1/witness.json",
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
