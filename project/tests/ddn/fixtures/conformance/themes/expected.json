@@ -1,0 +1,16 @@
+{
+  "description": "Theme cascade fixtures (ddn-next-1, item 1.9): workarea -> view -> element -> appearance, nearest wins. For each named item, the effective style.theme and where it was set; for appearances, 'view/element' names the view and the element.",
+  "cases": [
+    {"entry": "cascade.ddn", "outcome": "valid", "codes": [], "themes": [
+      {"view": "Uses the workarea theme", "theme": "dark", "origin": "file:workarea"},
+      {"view": "Own theme", "theme": "forest", "origin": "file:definition"},
+      {"element": "Customer", "theme": "dark", "origin": "file:workarea"},
+      {"element": "Invoice", "theme": "night", "origin": "file:definition"},
+      {"appearance": "Uses the workarea theme/Customer", "theme": "dark", "origin": "file:workarea"},
+      {"appearance": "Own theme/Customer", "theme": "forest", "origin": "file:view"},
+      {"appearance": "Own theme/Order", "theme": "neutral", "origin": "file:occurrence"},
+      {"appearance": "Own theme/Invoice", "theme": "night", "origin": "file:definition"}]},
+    {"entry": "unknown.ddn", "outcome": "valid", "codes": ["DDN-THEME-UNKNOWN"], "themes": [
+      {"view": "V", "theme": "purple", "origin": "file:definition"}]}
+  ]
+}

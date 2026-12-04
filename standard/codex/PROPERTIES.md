@@ -282,12 +282,12 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | appearance | `style.look` | {"kind":"literal","value":"classic"} | true | authored | Drawing treatment; unrelated to draft/accepted state. |
 | workarea | `style.look` | {"kind":"literal","value":"classic"} | true | authored | Drawing treatment; unrelated to draft/accepted state. |
 | publication | `style.look` | {"kind":"literal","value":"classic"} | true | authored | Drawing treatment; unrelated to draft/accepted state. |
-| definition | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Registered palette; exact profile/theme capability validation applies. |
-| view_definition | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Registered palette; exact profile/theme capability validation applies. |
-| view_placement | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Registered palette; exact profile/theme capability validation applies. |
-| appearance | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Registered palette; exact profile/theme capability validation applies. |
-| workarea | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Registered palette; exact profile/theme capability validation applies. |
-| publication | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Registered palette; exact profile/theme capability validation applies. |
+| definition | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for this element in every view; wins over its view's and the workarea's theme. An appearance's own theme wins over it. |
+| view_definition | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for this view's items; without it the workarea theme applies. An element's or appearance's own theme wins. base, neutral, dark, night, forest or default. |
+| view_placement | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for this placed view's frame on the workarea canvas only; it does not change the view's items. |
+| appearance | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for this one use of an element in one view; wins over the element's, the view's and the workarea's theme. |
+| workarea | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for the whole workarea: base, neutral, dark, night or forest (default sets no colours). Reaches every view without its own theme and every element drawn there; an unknown name warns (DDN-THEME-UNKNOWN) and is drawn as default. |
+| publication | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for the publication's output chrome only; it does not change the items of included views. |
 | definition | `style.font` | {"kind":"literal","value":"sans"} | true | authored | Registered family or registered font asset; never an arbitrary fetch URL. |
 | view_definition | `style.font` | {"kind":"literal","value":"sans"} | true | authored | Registered family or registered font asset; never an arbitrary fetch URL. |
 | view_placement | `style.font` | {"kind":"literal","value":"sans"} | true | authored | Registered family or registered font asset; never an arbitrary fetch URL. |
@@ -905,7 +905,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | document | `padding` | {"kind":"literal","value":{"top":16,"right":16,"bottom":16,"left":16}} | true | authored | Inner space around content; never changes source coordinates. |
 | document | `opacity` | {"kind":"literal","value":1} | true | authored | Entire surface/occurrence opacity; distinct from background-only opacity. |
 | document | `style.look` | {"kind":"literal","value":"classic"} | true | authored | Drawing treatment; unrelated to draft/accepted state. |
-| document | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Registered palette; exact profile/theme capability validation applies. |
+| document | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for the document's output chrome only; it does not change the items of included views. |
 | document | `style.font` | {"kind":"literal","value":"sans"} | true | authored | Registered family or registered font asset; never an arbitrary fetch URL. |
 | document | `style.font_size` | {"kind":"literal","value":16} | true | authored | Base local text size; initial baseline range remains 8..64 except explicitly smaller text roles. |
 | document | `text.color` | {"kind":"literal","value":"#1f2933"} | true | authored | Default ink; does not replace semantic color tokens unless target role permits it. |
