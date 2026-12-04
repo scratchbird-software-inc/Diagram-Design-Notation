@@ -562,8 +562,75 @@ function quadrant(entries: readonly ProjectedRecord[], all: readonly LocatedReco
     const background = owner ? [mark(owner, view, 'quadrant-plot', { x: left - 90, y: top - 10, width: size + 100, height: size + 40 }, plot, 'Quadrant plot: axes and quadrant names')] : [];
     // Connectors run from dot to dot; the profile's default routing is straight.
     const anchors = placed.map(p => { const d = p.item.primitives.find(q => q.kind === 'ellipse') as { bounds?: Bounds } | undefined; return d?.bounds ? { ...p, item: { ...p.item, bounds: d.bounds, hitTargets: p.item.hitTargets.map(h => ({ ...h, bounds: d.bounds! })) } } : p; });
-    const obstacles = placed.map(p => p.item.bounds), reserved: Bounds[] = [], routes: Point[][] = [];
+    // placeGraphLabel keeps captions below obstacles[0], so the band above the plot comes first.
+    const obstacles = [{ x: left, y: frame.y, width: size, height: top - frame.y - 10 }, ...placed.map(p => p.item.bounds)], reserved: Bounds[] = [], routes: Point[][] = [];
     const routed = edges.map(edge => decorateEdge(edge, anchors, all, 'quadrant.chart@1', frame, obstacles, reserved, routes, 'gap', viewProperties));
+    return [...background, ...routed, ...placed];
+}
+/**
+ * cynefin.domains@1 (item 1.12b): the Cynefin framework in its standard arrangement: complex top left,
+ * complicated top right, chaotic bottom left, clear bottom right, confusion in the centre, with the
+ * cliff between clear and chaotic. Items are chips placed in the domain named by x_cynefin.domain,
+ * stacked from the domain's outer edge in source order. Items without a domain are listed under the
+ * canvas; notes stand to the right. assoc connectors run straight between chips by default.
+ */
+function cynefin(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const width = 800, height = 600, left = frame.x + 20, top = frame.y + 40, midX = left + width / 2, midY = top + height / 2, rx = 120, ry = 80;
+    const ink = '#334155', rule = '#94a3b8';
+    type Domain = 'complex' | 'complicated' | 'chaotic' | 'clear' | 'confusion';
+    const domains: Record<Domain, { name: string; pattern: string; fill: string; x: number; y: number; right: boolean; bottom: boolean }> = {
+        complex: { name: 'Complex', pattern: 'probe – sense – respond', fill: '#eef6ff', x: left, y: top, right: false, bottom: false },
+        complicated: { name: 'Complicated', pattern: 'sense – analyse – respond', fill: '#f0fdf4', x: midX, y: top, right: true, bottom: false },
+        chaotic: { name: 'Chaotic', pattern: 'act – sense – respond', fill: '#fef2f2', x: left, y: midY, right: false, bottom: true },
+        clear: { name: 'Clear', pattern: 'sense – categorise – respond', fill: '#fefce8', x: midX, y: midY, right: true, bottom: true },
+        confusion: { name: 'Confusion', pattern: '', fill: '#f8fafc', x: midX - rx, y: midY - ry, right: false, bottom: false },
+    };
+    const domainOf = (e: ProjectedRecord): Domain | undefined => { const d = object(metadata(e.definition.record, 'x_cynefin')).domain; return typeof d === 'string' && d in domains ? d as Domain : undefined; };
+    const placed: ProjectedRecord[] = [], unplaced: ProjectedRecord[] = [], notes: ProjectedRecord[] = [];
+    const count: Record<Domain, number> = { complex: 0, complicated: 0, chaotic: 0, clear: 0, confusion: 0 };
+    const chip = (node: ProjectedRecord, x: number, y: number, suffix = '') => {
+        const title = titleOf(node.definition.record), text = title + suffix, w = graphLabelBounds(text, 0, 0, 12).width + 18, b = { x, y, width: w, height: 22 };
+        return changed(node, b, [box(b, '#ffffff', suffix ? rule : ink, 1), label(text, x + 9, y + 15, 12, ink)], title);
+    };
+    for (const node of nodes) {
+        if (node.definition.record.role === 'note') { notes.push(node); continue; }
+        const d = domainOf(node);
+        if (!d) { unplaced.push(node); continue; }
+        const spec = domains[d], i = count[d]++, title = titleOf(node.definition.record), w = graphLabelBounds(title, 0, 0, 12).width + 18;
+        if (d === 'confusion') { placed.push(chip(node, midX - w / 2, midY + 4 + i * 28)); continue; }
+        // Stack from the outer edge, below the name on top domains and above it on bottom domains, away from the centre.
+        const column = Math.floor(i / 6), row = i % 6, step = 28;
+        const x = spec.right ? spec.x + width / 2 - 20 - w - column * 170 : spec.x + 20 + column * 170;
+        const y = spec.bottom ? spec.y + height / 2 - 70 - row * step : spec.y + 60 + row * step;
+        placed.push(chip(node, x, y));
+    }
+    unplaced.forEach((node, i) => placed.push(chip(node, left, top + height + 34 + i * 28, ' (no domain)')));
+    let noteY = top;
+    for (const note of notes) {
+        const b = { x: left + width + 40, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        placed.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+        noteY += b.height + 20;
+    }
+    const caption = (d: Domain): Primitive[] => {
+        const s = domains[d];
+        if (d === 'confusion') return [label(s.name, midX, midY - 14, 15, '#475569', { 'text-anchor': 'middle', 'font-weight': 600 })];
+        const x = s.right ? s.x + width / 2 - 16 : s.x + 16, anchor = s.right ? 'end' : 'start', y = s.bottom ? s.y + height / 2 - 30 : s.y + 26;
+        return [label(s.name, x, y, 16, '#475569', { 'text-anchor': anchor, 'font-weight': 600 }), label(s.pattern, x, y + 18, 11, '#64748b', { 'text-anchor': anchor, 'font-style': 'italic' })];
+    };
+    const half = { width: width / 2, height: height / 2 };
+    const canvas: Primitive[] = [
+        ...(['complex', 'complicated', 'chaotic', 'clear'] as const).map(d => box({ x: domains[d].x, y: domains[d].y, ...half }, domains[d].fill, rule, 1)),
+        oval({ x: midX - rx, y: midY - ry, width: rx * 2, height: ry * 2 }, domains.confusion.fill, rule, 1.2),
+        // The cliff: the clear/chaotic boundary, drawn heavier with a fold at the bottom edge.
+        line([midX, midY + ry], [midX, top + height - 24], '#1f2937', 4), line([midX, top + height - 24], [midX - 14, top + height], '#1f2937', 4), line([midX, top + height - 24], [midX + 14, top + height], '#1f2937', 4),
+        ...(['complex', 'complicated', 'chaotic', 'clear', 'confusion'] as const).flatMap(caption),
+    ];
+    const owner = placed[0] ?? nodes[0];
+    const background = owner ? [mark(owner, view, 'cynefin-canvas', { x: left, y: top, width, height }, canvas, 'Cynefin canvas: domains, response patterns and the cliff')] : [];
+    // placeGraphLabel keeps captions below obstacles[0], so the band above the canvas comes first; the band to its left keeps captions on the page.
+    const obstacles = [{ x: left, y: frame.y, width, height: top - frame.y }, { x: left - 400, y: frame.y, width: 400, height: height + 200 }, ...placed.map(p => p.item.bounds)], reserved: Bounds[] = [], routes: Point[][] = [];
+    const routed = edges.map(edge => decorateEdge(edge, placed, all, 'cynefin.domains@1', frame, obstacles, reserved, routes, 'gap', viewProperties));
     return [...background, ...routed, ...placed];
 }
 function fishbone(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, diagnostics: Diagnostic[], unavailable: string[], viewProperties?: DataRecord): ProjectedRecord[] {
@@ -863,6 +930,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile),view,'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
     if (profile === 'quadrant.chart@1')
         return { entries: resolvedText(quadrant(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'cynefin.domains@1')
+        return { entries: resolvedText(cynefin(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     const originalNodes = entries.filter(e => e.definition.record.category !== 'relation');
     // A dimension's acyclic level connectors are drawn inside its box, not as arrows.
     const internal = profile === 'dimensional.star@1' ? new Set(originalNodes.filter(n => dimensionLevels(n, all).ok).map(n => refKey(n.definition.ref))) : undefined;

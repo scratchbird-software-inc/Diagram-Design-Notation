@@ -67,6 +67,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'erd.crowfoot@1': ['erd', 1],
     'dimensional.star@1': ['star'],
     'quadrant.chart@1': ['quadrant'],
+    'cynefin.domains@1': ['cynefin'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -271,6 +272,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             rect(19,10,122,75,colours[0],1);line(80,10,80,85,muted,1.5);line(19,47,141,47,muted,1.5);
             const words=variant===1?['P','E','S','T']:variant===2?['★','?','●','×']:variant===3?['Market','Product','Develop','Diversify']:['SO','WO','ST','WT'];
             words.forEach((w,i)=>{rect(24+(i%2)*61,15+Math.floor(i/2)*37,51,27,colours[i],2);text(49+(i%2)*61,33+Math.floor(i/2)*37,w,w.length>3?8:14,colours[i]);});break;
+        }
+        case 'cynefin': {
+            ['C','Cd','Ch','Cl'].forEach((_,i)=>rect(19+(i%2)*61,10+Math.floor(i/2)*37.5,61,37.5,colours[i],1));
+            circle(80,47,15,muted);line(80,62,80,85,muted,3);text(49,26,'probe',8,colours[0]);text(110,26,'analyse',8,colours[1]);text(49,76,'act',8,colours[2]);text(110,76,'categorise',8,colours[3]);break;
         }
         case 'forces': {
             rect(58,36,44,25,colours[0]);for(const [x,y] of [[56,5],[6,39],[113,39],[56,72]] as const)rect(x,y,42,18,colours[1]);arrow(79,23,79,36);arrow(48,48,58,48);arrow(113,48,102,48);arrow(79,72,79,61);break;

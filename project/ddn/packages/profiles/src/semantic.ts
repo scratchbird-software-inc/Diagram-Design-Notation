@@ -244,6 +244,10 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const q = object(meta(n, 'x_quadrant'));
         if (typeof q.x !== 'number' || typeof q.y !== 'number') issue('DDN-QUADRANT-POSITION', 'Quadrant item needs both x_quadrant.x and x_quadrant.y (0 to 1); it is listed under the plot', n.ref, 'warning');
     }
+    if (profileId === 'cynefin.domains@1') for (const n of nodes) {
+        if (role(n) === 'note') continue;
+        if (typeof object(meta(n, 'x_cynefin')).domain !== 'string') issue('DDN-CYNEFIN-DOMAIN', 'Cynefin item needs x_cynefin.domain (clear, complicated, complex, chaotic or confusion); it is listed under the canvas', n.ref, 'warning');
+    }
     if (profileId === 'dimensional.star@1') {
         // Level connectors stay inside one dimension and must not loop; otherwise they are drawn as plain arrows.
         const levels = links.filter(l => role(l.item) === 'part'), next = new Map<string, string[]>();

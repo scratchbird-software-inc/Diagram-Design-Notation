@@ -506,6 +506,14 @@
       "description": "quadrant.chart@1: features plotted by effort and value in four named quadrants, with labelled axis ends, an arrow between two items and an item without scores listed under the plot."
     },
     {
+      "id": "cynefin.domains@1",
+      "title": "Engineering situations",
+      "entry": "examples/basics/120-cynefin-domains.ddn",
+      "view": "situations",
+      "svg": "gallery/profiles/cynefin-domains-1.svg",
+      "description": "cynefin.domains@1: engineering situations placed in the five Cynefin domains, with response patterns, the cliff, a movement arrow and an item without a domain listed under the canvas."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -2992,6 +3000,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-119-quadrant-chart.ddn.svg"
+    },
+    {
+      "id": "examples-basics-120-cynefin-domains.ddn",
+      "entry": "examples/basics/120-cynefin-domains.ddn",
+      "title": "Engineering situations by Cynefin domain",
+      "views": [
+        {
+          "id": "situations",
+          "title": "Engineering situations by Cynefin domain",
+          "profile": "cynefin.domains@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-120-cynefin-domains.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

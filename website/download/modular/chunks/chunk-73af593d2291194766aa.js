@@ -1,0 +1,9 @@
+/*! DDN — Diagram Design Notation
+ * Copyright (c) 2026 ScratchBird Software Inc. and DDN contributors.
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ * Free and open-source software. See LICENSE and NOTICE.md.
+ * Sponsored by ScratchBird Software Inc. — https://scratchbird.ca
+ * Public project: https://github.com/ScratchBird-Software-Inc/Diagram-Design-Notation
+ */
+(()=>{"use strict";const a=globalThis.DDN_MODULES;if(!a)throw Error("Missing DDN module runtime");a.register({id:"chunk-73af593d2291194766aa",version:"ddn-next-1",dependencies:["chunk-1257ee14544b28c9653a","chunk-4d73a725fa2ac99b056c","chunk-84b71bfba0c4e50d7b65","chunk-8707512e655fe2adaaec","chunk-a1d30564034acda9fd58","chunk-caff68db77c76987c3ee","chunk-eb9b1a617f878643aa23"],modules:[{id:"shared/view-picker-ZRNNCYBX.js",bytes:853,sha256:"0801382bdcc4630c4427cf64933bad55d6865a6606b56163e067599f8d881e5b",dependencies:["shared/chunk-XGGGMXJR.js","shared/chunk-ERQGJPWN.js","shared/chunk-X3UENNO2.js","shared/chunk-7JDDFSIO.js","shared/chunk-4OTD7U52.js","shared/chunk-7MMDHOPN.js","shared/chunk-XLWNFKME.js"]}],hash:"f27d092bf3fbba4fa2747a58ce5242fd2bb6c08caca46af95880e324f826b8b7"},{"shared/view-picker-ZRNNCYBX.js":function(s,e,c,h){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.viewTypePicker=e.profileDisplayName=e.diagramHeader=void 0;const d=c("shared/chunk-XGGGMXJR.js");Object.defineProperty(e,"viewTypePicker",{enumerable:!0,get:function(){return d.a}});const n=c("shared/chunk-ERQGJPWN.js");Object.defineProperty(e,"profileDisplayName",{enumerable:!0,get:function(){return n.b}}),Object.defineProperty(e,"diagramHeader",{enumerable:!0,get:function(){return n.c}}),c("shared/chunk-X3UENNO2.js"),c("shared/chunk-7JDDFSIO.js"),c("shared/chunk-4OTD7U52.js"),c("shared/chunk-7MMDHOPN.js"),c("shared/chunk-XLWNFKME.js")}})})();
+

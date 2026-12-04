@@ -1,0 +1,50 @@
+version ddn-next-1
+
+view "situations" as "cynefin.domains@1"
+    with
+        id "situations"
+        title "Engineering situations by Cynefin domain"
+    element "Password reset requests"
+        with
+            metadata
+                x_cynefin
+                    domain clear
+    element "Database failover tuning"
+        with
+            metadata
+                x_cynefin
+                    domain complicated
+    element "Capacity planning"
+        with
+            metadata
+                x_cynefin
+                    domain complicated
+    element "New market entry"
+        with
+            metadata
+                x_cynefin
+                    domain complex
+    element "Team culture change"
+        with
+            metadata
+                x_cynefin
+                    domain complex
+    element "Post-incident review"
+        with
+            metadata
+                x_cynefin
+                    domain complex
+    element "Production outage"
+        with
+            metadata
+                x_cynefin
+                    domain chaotic
+    element "Reorganisation proposal"
+        with
+            metadata
+                x_cynefin
+                    domain confusion
+    element "Vendor contract renewal"
+    connect "Production outage" to "Post-incident review"
+        with
+            title "stabilised, then probed"
