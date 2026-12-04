@@ -12,3 +12,15 @@ export declare const coreTypes: Record<string, {
     core: string;
 }>;
 export declare const profiles: readonly string[];
+export declare const knownProfiles: Record<string, {
+    id: string;
+    method: string;
+    projection: string;
+    label: string;
+    lineage: string[];
+    derivation: string[];
+    implicit?: {
+        element?: string;
+        relation?: string;
+    };
+}>;

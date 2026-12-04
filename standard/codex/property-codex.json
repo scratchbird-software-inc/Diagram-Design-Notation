@@ -149006,7 +149006,11 @@
           "cb",
           "ft",
           "fm",
-          "fb"
+          "fb",
+          "r",
+          "l",
+          "c",
+          "f"
         ],
         "default": "lt"
       },
@@ -149017,7 +149021,8 @@
       "css": false,
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
-      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1",
+      "meaning": "Horizontal r/l/c/f then vertical t/m/b; one letter gives the horizontal alignment and leaves the vertical at its default (item 1.8)."
     },
     {
       "schema": "column",

@@ -23,6 +23,8 @@ The twelve combinations are:
 | Middle | `lm` | `cm` | `rm` | `fm` |
 | Bottom | `lb` | `cb` | `rb` | `fb` |
 
+Owner direction, 2026-12-04 (item 1.8): the second letter may be omitted. `r`, `l`, `c` or `f` alone sets the horizontal alignment, and the vertical alignment stays at its default (top unless a default rule says otherwise). A column may also give a type after its name, `amount:number:r`; see the [language reference](09-language-reference.md).
+
 Full is interpreted as justified text across the available width. Exact justification behavior, including the last line of a paragraph, remains a typography detail to specify. The second letter does not mean text or a datatype. Right and left are physical alignment choices; they must not silently become direction-dependent start/end choices.
 
 ## Proposed combined example

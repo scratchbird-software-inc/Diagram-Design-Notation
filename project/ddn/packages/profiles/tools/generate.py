@@ -50,6 +50,9 @@ profiles={}
 known_profiles={}
 for name,entry in read('profile-contracts.json').items():
  known_profiles[name]={'id':name,'method':entry['method'],'projection':entry['projection'],'label':entry['label'],'lineage':entry['lineage'],'derivation':entry['derivation']}
+ # Implicit roles (item 1.8): a profile with exactly one element or relation type lets source omit `as`.
+ implicit={k:v[0] for k,v in (('element',entry['primary_palette']),('relation',entry['relation_roles'])) if len(v)==1}
+ if implicit:known_profiles[name]['implicit']=implicit
  profiles[name]={k:entry[k] for k in ['id','method','projection','primary_palette','context_roles','relation_roles','relation_endpoint_contracts','defaults','standard_overrides','inherits','projection_schema','bounded_analysis','metadata_editor_fields','designer_commands']}
  profiles[name].update({k:entry[k] for k in ['external_context_profile','external_relation_profile'] if k in entry})
  profiles[name]['relation_endpoint_contracts']=[{k:e[k] for k in ['role','source_roles','target_roles','member_endpoints','self_allowed','canonical_pattern','canonical_direction']} for e in entry['relation_endpoint_contracts']]

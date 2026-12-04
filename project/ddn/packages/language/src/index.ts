@@ -1,7 +1,7 @@
 import type { Coverage, Diagnostic, Json, Ref, SourceFile, SourcePatch, SourceSet, TaskOptions } from '../../types/src/core.js';
 import { asArray, asRecord, asString, findRecord, getPath, isRecord, listRecords, normalizeLocation, recordRef, resolveReference, safePath, setPath, withRecordIndex } from '../../model/src/index.js';
 import type { Bundle, Document, RecordEntry, RecordValue } from '../../model/src/index.js';
-import { coreTypes, profiles, roleTypes, shapes } from './schema.js';
+import { coreTypes, knownProfiles, profiles, roleTypes, shapes } from './schema.js';
 import type { Shape } from './schema.js';
 export type { Bundle, Document, RecordValue } from '../../model/src/index.js';
 export interface SyntaxNode {
@@ -336,20 +336,24 @@ function typedValue(raw: string, shape: Shape | undefined, file: string): Json {
         throw Error('Expected an indented record or collection');
     return text;
 }
+/** Registered column types; no alias spellings (owner, 2026-12-03). */
+const columnTypes = ['text', 'number', 'integer', 'boolean', 'date', 'timestamp', 'reference', 'json'];
 export function parseTableHeader(text: string): RecordValue[] {
     const used = new Set<string>();
     return splitDelimited(text, '.').map(raw => {
         const bits = splitDelimited(raw, ':');
+        // An optional type follows the name (item 1.8); type names never look like alignment codes.
+        const typed = bits.length > 1 && columnTypes.includes(decodeText(bits[1]!).trim()) ? decodeText(bits.splice(1, 1)[0]!).trim() : undefined;
         if (bits.length > 5)
-            throw Error('A column has at most alignment, percentage, minimum characters and maximum lines');
+            throw Error('A column has at most a type, alignment, percentage, minimum characters and maximum lines');
         const id = decodeText(bits[0]!).normalize('NFC');
         if (!id || used.has(id) || prohibited.has(id))
             throw Error('Column names must be nonempty and unique');
         used.add(id);
-        const c: RecordValue = { id };
+        const c: RecordValue = { id, ...(typed ? { type: typed } : {}) };
         if (bits[1]?.trim()) {
             const alignment = decodeText(bits[1]);
-            if (!/^[rlcf][tmb]$/.test(alignment))
+            if (!/^[rlcf][tmb]?$/.test(alignment))
                 throw Error('Invalid column alignment');
             c.alignment = alignment;
         }
@@ -373,6 +377,12 @@ export function parseTableRow(text: string, columns: readonly RecordValue[]): Js
             return null;
         return typedValue(cell, shapes[asString(column.type, 'text')], '');
     });
+}
+/** The single element or relation type of the enclosing view's profile, used when `as` is omitted (item 1.8). */
+function implicitRoleOf(ctx: Context, kind: 'element' | 'relation'): string | undefined {
+    const view = ctx.kind === 'view' ? ctx.record : ctx.view;
+    const profile = view ? asString(view.profile) : '';
+    return profile ? knownProfiles[profile]?.implicit?.[kind] : undefined;
 }
 function resolveSourceReference(bundle: Bundle, site: ReferenceSite, scoped: readonly RecordEntry[] = []): RecordEntry | undefined {
     const file = asString(site.reference.file, site.file), name = asString(site.reference.name), id = asString(site.reference.id);
@@ -1110,15 +1120,24 @@ class Decoder {
             let role: string, name: string;
             let nameEnd: number;
             if (keyword === 'element') {
-                if (as < 0)
+                const implicitRole = implicitRoleOf(ctx, 'element');
+                if (as < 0 && !implicitRole)
                     throw Error('Element requires as Role');
-                name = decodeText(tail(1, as));
-                const roleEnd = Math.min(...[from, using, ws.length].filter(x => x > as));
-                role = decodeText(tail(as + 1, roleEnd));
-                nameSpan(1, as);
+                if (as < 0) {
+                    nameEnd = from >= 0 ? from : using >= 0 ? using : ws.length;
+                    name = decodeText(tail(1, nameEnd));
+                    role = implicitRole!;
+                    nameSpan(1, nameEnd);
+                }
+                else {
+                    name = decodeText(tail(1, as));
+                    const roleEnd = Math.min(...[from, using, ws.length].filter(x => x > as));
+                    role = decodeText(tail(as + 1, roleEnd));
+                    nameSpan(1, as);
+                }
             }
             else {
-                role = ctx.recipe === 'erd' ? 'entity' : ctx.recipe === 'mindmap' ? 'object' : '';
+                role = ctx.recipe === 'erd' ? 'entity' : ctx.recipe === 'mindmap' ? 'object' : implicitRoleOf(ctx, 'element') ?? '';
                 if (!role)
                     throw Error('This profile requires an explicit element role');
                 nameEnd = from >= 0 ? from : ws.length;
@@ -1256,7 +1275,7 @@ class Decoder {
             if (!['file', 'view'].includes(ctx.kind))
                 throw Error('Relations belong at file or view scope');
             const as = keyword === 'bind' ? -1 : clause('as'), named = keyword === 'bind' ? -1 : clause('named');
-            let role = keyword === 'bind' ? 'binds' : as >= 0 ? decodeText(tail(as + 1, named > as ? named : ws.length)) : ctx.recipe === 'erd' || ctx.recipe === 'mindmap' ? 'assoc' : '';
+            let role = keyword === 'bind' ? 'binds' : as >= 0 ? decodeText(tail(as + 1, named > as ? named : ws.length)) : ctx.recipe === 'erd' || ctx.recipe === 'mindmap' ? 'assoc' : implicitRoleOf(ctx, 'relation') ?? '';
             if (!role)
                 throw Error('Choose a relationship role with as');
             const name = keyword === 'relation' ? decodeText(tail(1, as)) : named >= 0 ? decodeText(tail(named + 1)) : undefined;
@@ -2240,11 +2259,13 @@ export function replaceDataBody(result: DecodeResult, target: Ref, data: {
     const doc = result.documents.find(d => d.file.id === target.file)!;
     if (node.kind !== 'element')
         throw Error('Table body belongs to an element declaration');
-    const supported = new Set(['id', 'alignment', 'percentage', 'min_chars', 'max_lines']);
+    const supported = new Set(['id', 'type', 'alignment', 'percentage', 'min_chars', 'max_lines']);
+    // A typed header (item 1.8) keeps number and boolean cells in the compact form.
+    const cellFits = (cell: Json, column: RecordValue | undefined): boolean => cell === null || typeof cell === 'string' || typeof cell === 'number' && ['number', 'integer'].includes(asString(column?.type)) || typeof cell === 'boolean' && asString(column?.type) === 'boolean';
     for (const row of data.rows)
         if (row.length > data.columns.length)
             throw Error('More cells than declared columns');
-    const compact = data.columns.length > 0 && data.columns.every(c => Object.keys(c).every(k => supported.has(k))) && data.rows.every(row => row.every(cell => cell === null || typeof cell === 'string') && (data.columns.length > 1 || row.some(cell => cell !== null)));
+    const compact = data.columns.length > 0 && data.columns.every(c => Object.keys(c).every(k => supported.has(k)) && (c.type === undefined || columnTypes.includes(asString(c.type)))) && data.rows.every(row => row.every((cell, i) => cellFits(cell, data.columns[i] as RecordValue)) && (data.columns.length > 1 || row.some(cell => cell !== null)));
     const old = node.children.filter(n => n.kind === 'data' || n.kind === 'fields' || n.kind === 'field-row');
     if (!compact) {
         // Typed rows retain otherwise unrepresentable values, including a one-column null row.
@@ -2254,7 +2275,7 @@ export function replaceDataBody(result: DecodeResult, target: Ref, data: {
     const depth = old[0]?.indent ?? childIndent(result, node);
     const indent = ' '.repeat(depth), rowIndent = ' '.repeat(old[0] && old[0].kind !== 'field-row' ? literalIndent(result, old[0]) : depth + (depth - node.indent));
     const header = data.columns.map(c => {
-        const parts = [quoteText(asString(c.id))];
+        const parts = [quoteText(asString(c.id)), ...(typeof c.type === 'string' && c.type !== 'text' ? [c.type] : [])];
         const values = [c.alignment, c.percentage, c.min_chars, c.max_lines];
         let last = values.length - 1;
         while (last >= 0 && values[last] === undefined)
@@ -2263,7 +2284,7 @@ export function replaceDataBody(result: DecodeResult, target: Ref, data: {
             parts.push(values[i] === undefined ? '' : typeof values[i] === 'number' && String(values[i]).includes('.') ? quoteText(String(values[i])) : String(values[i]));
         return parts.join(':');
     }).join('.');
-    const text = indent + 'data' + doc.newline + rowIndent + header + doc.newline + data.rows.map(row => rowIndent + Array.from({ length: data.columns.length }, (_, i) => row[i] === undefined || row[i] === null ? '' : quoteCell(row[i] as string)).join('.') + doc.newline).join('');
+    const text = indent + 'data' + doc.newline + rowIndent + header + doc.newline + data.rows.map(row => rowIndent + Array.from({ length: data.columns.length }, (_, i) => row[i] === undefined || row[i] === null ? '' : quoteCell(String(row[i]))).join('.') + doc.newline).join('');
     const cleanup = patchProperty(result, target, 'data', undefined);
     if (old.length)
         return [...cleanup, ...old.map((n, i) => patch(result, target.file, n.start, n.end, i === 0 ? text : ''))];
