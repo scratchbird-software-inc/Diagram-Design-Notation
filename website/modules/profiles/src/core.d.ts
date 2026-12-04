@@ -15,6 +15,10 @@ export declare function knownProfile(id: string): {
     label: string;
     lineage: string[];
     derivation: string[];
+    implicit?: {
+        element?: string;
+        relation?: string;
+    };
 } | undefined;
 export declare function roleDescriptor(role: string, category?: string): import("./schema-core.js").RoleDescriptor | undefined;
 export declare function coreDescriptor(id: string): {

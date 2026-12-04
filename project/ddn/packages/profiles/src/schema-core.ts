@@ -97,6 +97,7 @@ interface Codex {
         label: string;
         lineage: string[];
         derivation: string[];
+        implicit?: { element?: string; relation?: string };
     }>;
     core: Record<string, {
         payload: number;

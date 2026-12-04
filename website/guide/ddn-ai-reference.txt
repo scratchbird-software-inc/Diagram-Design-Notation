@@ -1399,7 +1399,7 @@ chrome_band={left:chrome_run;center:chrome_run;right:chrome_run}
 chrome_run={text!:text;align:"left"|"center"|"right";font:id;size:page_font_size;weight:font_weight;italic:bool;color:color;lines:int>=1<=4;decoration:"none"|"strike";variant:"normal"|"small_caps"}
 code_definition={text:text;language:id;source:reference;digest:id}
 color=text regex="^(transparent|#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8})$"
-column={id!:id;path:text;label:label;type:"text"|"number"|"integer"|"boolean"|"date"|"timestamp"|"reference"|"json";alignment:"rt"|"rm"|"rb"|"lt"|"lm"|"lb"|"ct"|"cm"|"cb"|"ft"|"fm"|"fb"="lt";percentage:num>=0<=100;min_chars:int>=1<=10000=1;max_lines:int>=1<=10000=6;max_chars:int>=1<=10000;format:"plain"|"inline-markdown"="plain";visibility:"shown"|"hidden"|"on_demand"="shown"}
+column={id!:id;path:text;label:label;type:"text"|"number"|"integer"|"boolean"|"date"|"timestamp"|"reference"|"json";alignment:"rt"|"rm"|"rb"|"lt"|"lm"|"lb"|"ct"|"cm"|"cb"|"ft"|"fm"|"fb"|"r"|"l"|"c"|"f"="lt";percentage:num>=0<=100;min_chars:int>=1<=10000=1;max_lines:int>=1<=10000=6;max_chars:int>=1<=10000;format:"plain"|"inline-markdown"="plain";visibility:"shown"|"hidden"|"on_demand"="shown"}
 column_visibility={*:"shown"|"hidden"|"on_demand"}
 columns=list<column>(0..10000)
 complete_EL03={target!:reference;position:auto_point;size:auto_size}

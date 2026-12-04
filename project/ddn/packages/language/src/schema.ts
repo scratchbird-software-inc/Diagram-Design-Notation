@@ -45,3 +45,4 @@ export const coreTypes: Record<string, {
     core: string;
 }> = Object.fromEntries(Object.entries(codex.coreTypes).map(([key, value]) => [key, descriptor(value)]));
 export const profiles: readonly string[] = Object.keys(codex.knownProfiles);
+export const knownProfiles = codex.knownProfiles;
