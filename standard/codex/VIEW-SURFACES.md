@@ -28,4 +28,8 @@ Pixel dimensions disambiguate 2K from QHD. TV recipes use a logical 1080-line dr
 
 The open designer enables Dynamic and TV/dashboard layouts. Physical pages (Letter, Legal, A1–A5, Custom) and presentation proportions (PPTX/ODP 16:9, 4:3, Custom) are visible unavailable creation choices for Weaver, with explanatory hints. Those tiles neither author a fictional preset nor imply an installed publication adapter. Existing publication `page.*` settings remain a separate output contract.
 
+*Superseded 2026-12-04 (owner):* DDN is a standalone project and its proof-of-concept tools support DDN only. The
+unavailable page and presentation tiles were removed; the layout step offers the Dynamic and TV/dashboard surfaces only.
+The paragraph above is kept as the record of the earlier decision.
+
 The executable recipe catalogue is `project/ddn/packages/profiles/src/view-surfaces.ts`. Property types, omission values and CSS names are indexed in `property-codex.json`, `ddn.schema.json` and `css-map.json`. A future released default change needs a new defaults version.

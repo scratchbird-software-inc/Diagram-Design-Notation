@@ -60,11 +60,11 @@ test('the menu bar has the same seven menus in every mode and is keyboard operab
         assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Undo');
         await page.keyboard.press('Escape');
         assert.equal(await page.getByRole('menu', {name: 'Edit', exact: true}).isVisible(), false);
-        // Commercial-only entries keep their place, disabled and labelled.
+        // DDN only: no menu entries for features of other products.
         await choose(page, 'File');
-        const template = page.getByRole('menu', {name: 'File', exact: true}).locator('[aria-label="New from template…"]');
-        assert.equal(await template.getAttribute('aria-disabled'), 'true');
-        assert.match(await template.textContent(), /ScratchWeaver/);
+        const fileMenu = page.getByRole('menu', {name: 'File', exact: true});
+        assert.equal(await fileMenu.locator('[aria-label="New from template…"]').count(), 0);
+        assert.doesNotMatch(await fileMenu.textContent(), /Weaver/);
         await page.screenshot({path: join(reports, 'file-menu.png')});
         await page.keyboard.press('Escape');
     } finally {await s.close();}

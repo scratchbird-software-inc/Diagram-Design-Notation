@@ -16,15 +16,8 @@ const wizardStyle = `
 .ddn-document-choice>.ddn-ui-icon{width:36px;height:36px;color:var(--ddn-ui-accent)}
 .ddn-document-choice strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
 .ddn-document-choice small{font-size:11px;line-height:1.4;color:var(--ddn-ui-muted)}
-.ddn-workarea-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
-.ddn-workarea-option{display:block;min-width:0;border-radius:10px}
-.ddn-ui-dialog .ddn-workarea-option button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:86px;padding:12px;pointer-events:none}
-.ddn-workarea-option .ddn-ui-icon{width:28px;height:28px}
-.ddn-workarea-option-hints{min-height:46px;padding-top:6px;font-size:11px;line-height:1.4;color:var(--ddn-ui-muted)}
-.ddn-workarea-option-hints p[hidden]{display:none}
 @media(max-width:340px){.ddn-document-choices{grid-template-columns:1fr}.ddn-ui-dialog .ddn-document-choice{padding:12px}.ddn-document-choice>.ddn-ui-icon{width:28px;height:28px}}
 `;
-let nextHint = 0;
 
 /** Document hosts own replacement and persistence; this wizard only chooses new source. */
 export function newDiagramDialog(viewer: Viewer, create: (source: string) => Promise<void>): void {
@@ -73,23 +66,6 @@ export function newDiagramDialog(viewer: Viewer, create: (source: string) => Pro
             readName(name); dialog.close(); chooseLayout();
         }}); style(dialog);
         const name = field(dialog.body, 'Workarea name', workareaName);
-        const options = document.createElement('div'); options.className = 'ddn-workarea-options';
-        const hints = document.createElement('div'); hints.className = 'ddn-workarea-option-hints';
-        for (const [caption, icon, text] of [
-            ['Settings', 'settings', 'change defaults for the workarea or load a saved template'],
-            ['Permissions', 'link', 'setup user permissions for sharing and concurrent editing'],
-        ]) {
-            // A disabled button cannot receive keyboard focus; its wrapper exposes the same hint.
-            const wrapper = document.createElement('span'); wrapper.className = 'ddn-workarea-option'; wrapper.tabIndex = 0; wrapper.title = text!;
-            wrapper.setAttribute('role', 'group'); wrapper.setAttribute('aria-label', `${caption} — unavailable in the open-source designer`);
-            const button = document.createElement('button'); button.type = 'button'; button.disabled = true; button.textContent = caption!; button.title = text!; button.prepend(uiIcon(document, icon!));
-            const hint = document.createElement('p'); hint.id = 'ddn-workarea-option-hint-' + (++nextHint); hint.setAttribute('role', 'tooltip'); hint.textContent = text!; hint.hidden = true;
-            wrapper.setAttribute('aria-describedby', hint.id); button.setAttribute('aria-describedby', hint.id);
-            const updateHint = () => {hint.hidden = !wrapper.matches(':hover') && document.activeElement !== wrapper;};
-            for (const event of ['mouseenter', 'mouseleave', 'focus', 'blur']) wrapper.addEventListener(event, updateHint);
-            wrapper.append(button); options.append(wrapper); hints.append(hint);
-        }
-        dialog.body.append(options, hints);
         back(dialog, 'Back', () => {workareaName = name.value; chooseDocument();});
     }
     function chooseLayout() {

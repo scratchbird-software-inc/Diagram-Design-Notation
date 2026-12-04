@@ -2624,11 +2624,6 @@ export function createDesigner(viewer, options) {
             output.setAttribute('aria-label', 'Output');
             for (const format of DOCUMENT_OUTPUTS)
                 output.add(new Option(format.toUpperCase(), format));
-            for (const format of ['PPTX', 'Email']) {
-                const option = new Option(format + ' — ScratchWeaver', '');
-                option.disabled = true;
-                output.add(option);
-            }
             const outputLabel = document.createElement('label');
             outputLabel.append('Output', output);
             body.append(outputLabel);
@@ -2681,7 +2676,7 @@ export function createDesigner(viewer, options) {
         const format = str(view.record.format, 'pdf');
         const result = await viewer.capture({ scope: { kind: 'document', target: view.ref }, format, extent: 'content', includePreview: false, partial: 'reject', stale: 'reject' });
         if (!result.ok)
-            throw Error(result.reason === 'unsupported' ? `No ${format.toUpperCase()} output adapter is installed in this build. Export the figure as SVG or PNG from File › Export, or use ScratchWeaver for managed output.` : result.diagnostics.map(d => d.message).join('; ') || result.reason);
+            throw Error(result.reason === 'unsupported' ? `No ${format.toUpperCase()} output adapter is installed in this build. Export the figure as SVG or PNG from File › Export.` : result.diagnostics.map(d => d.message).join('; ') || result.reason);
         for (const artifact of result.artifacts) {
             const url = URL.createObjectURL(artifact.blob), link = document.createElement('a');
             link.href = url;

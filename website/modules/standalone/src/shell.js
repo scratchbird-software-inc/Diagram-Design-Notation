@@ -1206,7 +1206,6 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     // ===== Menu bar, panels, view settings and shortcuts =====
     // Every edition shows the same menus in the same places; what this edition or mode
     // cannot do stays visible but disabled, with the reason, so nothing needs relearning.
-    const WEAVER = 'Available in ScratchWeaver, the commercial edition';
     const LATER = 'Planned for a later iteration of the designer';
     const command = (id) => findUICommand(surface, id);
     const runCommand = (id, argument) => {
@@ -1221,7 +1220,6 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         enabled: () => commandEnabled(command(id)), run: () => { runCommand(id, extra.argument); },
         ...(extra.checked ? { checked: extra.checked, radio: !!extra.radio } : {}),
     });
-    const weaver = (label) => ({ label, badge: 'ScratchWeaver', hint: WEAVER, enabled: () => false });
     const later = (label, shortcut) => ({ label, hint: LATER, enabled: () => false, ...(shortcut ? { shortcut } : {}) });
     const separator = { kind: 'separator' };
     const heading = (label) => ({ kind: 'heading', label });
@@ -1629,14 +1627,14 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                 { label: 'Open files…', shortcut: 'Ctrl+O', run: openFiles }, { label: 'Open a sample…', run: openSampleDialog }, separator,
                 heading('Report'), { label: 'Download report', run: downloadSource }, separator, { label: 'Keyboard shortcuts', shortcut: '?', run: showShortcuts },
             ] : [
-                ...(isDesigner ? [{ label: 'New diagram…', shortcut: 'Ctrl+Alt+N', run: newDocument }, weaver('New from template…')] : []),
+                ...(isDesigner ? [{ label: 'New diagram…', shortcut: 'Ctrl+Alt+N', run: newDocument }] : []),
                 { label: 'Open files…', shortcut: 'Ctrl+O', run: openFiles }, { label: 'Open a sample…', run: openSampleDialog },
                 ...(isDesigner ? [{ kind: 'submenu', label: 'Open recent', items: recentItems }] : []),
                 separator, heading('Save'),
                 { label: 'Download .ddn', shortcut: 'Ctrl+S', run: downloadSource },
                 { label: 'Save as bundle (.zip)', shortcut: 'Ctrl+Shift+S', run: saveBundle },
                 { label: 'Download assets', run: downloadAssets },
-                ...(isDesigner ? [weaver('Save as template…'), { label: 'Revert to last opened', enabled: () => !!lastOpened, hint: 'Nothing has been opened yet', run: revert }] : []),
+                ...(isDesigner ? [{ label: 'Revert to last opened', enabled: () => !!lastOpened, hint: 'Nothing has been opened yet', run: revert }] : []),
                 separator, heading('Import'),
                 needsDesigner(bus('CSV as dataset…', 'workarea.import-csv')), needsDesigner({ label: 'CSS stylesheet…', run: importStylesheet, enabled: () => !!viewer }),
                 separator, heading('Export'),
@@ -1662,7 +1660,6 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                 later('Layers'), later('Regions'), later('Bookmarks'), separator, heading('Data'),
                 bus('Data sources and datasets…', 'workarea.datasets'), bus('Import CSV as dataset…', 'workarea.import-csv'), bus('Projection settings…', 'workarea.projection', { hint: 'Data-bound views only' }),
                 separator, heading('Styles'), later('Workarea defaults…'), needsDesigner({ label: 'Import stylesheet…', run: importStylesheet, enabled: () => !!viewer }),
-                separator, weaver('Managed connectors…'), weaver('Collaborators and presence'),
             ]).map(needsDesigner) },
         { label: 'View', items: () => documentItems([
                 bus('Zoom in', 'view.zoom-in', { shortcut: 'Ctrl+=' }), bus('Zoom out', 'view.zoom-out', { shortcut: 'Ctrl+−' }),
@@ -1683,8 +1680,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                 { label: 'Full screen', shortcut: 'F11', run: toggleFullScreen, checked: () => !!doc.fullscreenElement },
             ]) },
         { label: 'Document', items: () => documentItems([
-                bus('New document view…', 'document.new', { hint: 'Open a document in the designer first' }),
-                weaver('PPTX output'), weaver('Send by email…'), separator,
+                bus('New document view…', 'document.new', { hint: 'Open a document in the designer first' }), separator,
                 bus('Page setup…', 'document.page-setup'), bus('Header…', 'document.header'), bus('Footer…', 'document.footer'),
                 { label: 'Capture scope…', run: chooseCaptureScope, enabled: () => !!viewer }, later('Page preview'), later('Document defaults and stylesheet…'), separator,
                 bus('Export document…', 'document.export', { shortcut: 'Ctrl+E' }), { label: 'Print…', shortcut: 'Ctrl+P', run: printCurrent, enabled: () => !!viewer },
