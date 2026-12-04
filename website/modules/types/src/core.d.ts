@@ -227,6 +227,8 @@ export interface RuleDefinition {
 }
 export interface ProfileDescriptor {
   readonly id: ProfileId; readonly method: string; readonly inherits?: ProfileId;
+  /** Display name, classification path (method, diagram kind, profile) and built-on chain, nearest first (item 1.15). */
+  readonly label: string; readonly lineage: readonly string[]; readonly derivation: readonly ProfileId[];
   readonly roles: readonly string[]; readonly relations: readonly string[];
   readonly ruleIds: readonly string[]; readonly projectionId: string;
   readonly commandIds: readonly string[]; readonly schemaIds: readonly string[];

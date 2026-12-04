@@ -42,7 +42,8 @@ export function profileDescriptor(id: string): ProfileDescriptor | undefined {
     const p = getProfile(id);
     if (!p)
         return undefined;
-    return freezeProfileData({ id: p.id, method: p.method, ...(p.inherits ? { inherits: p.inherits } : {}), roles: [...new Set([...p.primary_palette, ...p.context_roles])], relations: [...p.relation_roles], ruleIds: [(nativeProfileIds.includes(p.id) ? 'ddn.native.' : 'ddn.profile.') + p.id], projectionId: p.projection, commandIds: [...standardCommandIds], schemaIds: [p.projection_schema], codexHash: codex.sourceHashes['ddn.schema.json'] ?? '', boundedScope: p.scope, exclusions: [...p.exclusions] });
+    const known = codex.knownProfiles[p.id];
+    return freezeProfileData({ id: p.id, method: p.method, ...(p.inherits ? { inherits: p.inherits } : {}), label: known?.label ?? p.id, lineage: [...(known?.lineage ?? [p.method, p.id])], derivation: [...(known?.derivation ?? [])], roles: [...new Set([...p.primary_palette, ...p.context_roles])], relations: [...p.relation_roles], ruleIds: [(nativeProfileIds.includes(p.id) ? 'ddn.native.' : 'ddn.profile.') + p.id], projectionId: p.projection, commandIds: [...standardCommandIds], schemaIds: [p.projection_schema], codexHash: codex.sourceHashes['ddn.schema.json'] ?? '', boundedScope: p.scope, exclusions: [...p.exclusions] });
 }
 export interface IndexedRecord {
     file: string;

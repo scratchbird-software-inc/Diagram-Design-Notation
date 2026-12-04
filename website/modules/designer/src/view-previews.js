@@ -2,6 +2,7 @@
  * Every catalogue profile has an explicit label and representative drawing.
  * This module deliberately does not load a renderer or a catalogue family. */
 import { profileLabel } from './view-labels.js';
+import { methodLabels } from '../../defaults/src/method-names.js';
 export { profileLabel } from './view-labels.js';
 const profiles = {
     'ddn@1': ['erd'],
@@ -170,7 +171,7 @@ const methods = {
     MT16: ['Value stream', 'vsm'], MT17: ['SDL', 'sdl'], MT18: ['MSC', 'sequence', 2],
     MT19: ['SoaML', 'services'], MT20: ['UAF', 'uaf'], MT21: ['Electrical / control', 'circuit'],
 };
-export const methodLabel = (id) => methods[id]?.[0] ?? id;
+export const methodLabel = (id) => methodLabels[id] ?? id;
 const NS = 'http://www.w3.org/2000/svg';
 const ink = 'var(--ddn-ui-text, #334155)', muted = 'var(--ddn-ui-muted, #64748b)';
 const colours = ['#639cea', '#38b5a1', '#bf8bea', '#dba34c'];

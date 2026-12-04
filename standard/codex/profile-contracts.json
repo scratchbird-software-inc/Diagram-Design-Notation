@@ -63771,7 +63771,14 @@
       "vsm.pull": "relation_vsm.pull",
       "vsm.push": "relation_vsm.push",
       "write": "relation_write"
-    }
+    },
+    "label": "DDN / ERD",
+    "lineage": [
+      "MT01",
+      "VW01",
+      "ddn@1"
+    ],
+    "derivation": []
   },
   "flow.basic@1": {
     "id": "flow.basic@1",
@@ -64777,7 +64784,14 @@
     },
     "relation_contracts": {
       "flow.next": "relation_flow.next"
-    }
+    },
+    "label": "Flowchart",
+    "lineage": [
+      "MT04",
+      "VW03",
+      "flow.basic@1"
+    ],
+    "derivation": []
   },
   "dfd.gane_sarson@1": {
     "id": "dfd.gane_sarson@1",
@@ -65538,7 +65552,14 @@
     },
     "relation_contracts": {
       "dfd.data": "relation_dfd.data"
-    }
+    },
+    "label": "Gane\u2013Sarson data flow",
+    "lineage": [
+      "MT09",
+      "VW03",
+      "dfd.gane_sarson@1"
+    ],
+    "derivation": []
   },
   "dfd.yourdon@1": {
     "id": "dfd.yourdon@1",
@@ -66297,7 +66318,14 @@
     },
     "relation_contracts": {
       "dfd.data": "relation_dfd.data"
-    }
+    },
+    "label": "Yourdon data flow",
+    "lineage": [
+      "MT09",
+      "VW03",
+      "dfd.yourdon@1"
+    ],
+    "derivation": []
   },
   "uml.structure@1": {
     "id": "uml.structure@1",
@@ -67478,7 +67506,14 @@
       "uml.provided": "relation_uml.provided",
       "uml.realization": "relation_uml.realization",
       "uml.required": "relation_uml.required"
-    }
+    },
+    "label": "Class diagram",
+    "lineage": [
+      "MT02",
+      "VW04",
+      "uml.structure@1"
+    ],
+    "derivation": []
   },
   "uml.structure@2": {
     "id": "uml.structure@2",
@@ -68372,7 +68407,16 @@
       "uml.provided": "relation_uml.provided",
       "uml.realization": "relation_uml.realization",
       "uml.required": "relation_uml.required"
-    }
+    },
+    "label": "Class diagram \u2014 detailed",
+    "lineage": [
+      "MT02",
+      "VW04",
+      "uml.structure@2"
+    ],
+    "derivation": [
+      "uml.structure@1"
+    ]
   },
   "uml.deployment@1": {
     "id": "uml.deployment@1",
@@ -68962,7 +69006,14 @@
       "uml.dependency": "relation_uml.dependency",
       "uml.deploy": "relation_uml.deploy",
       "uml.manifest": "relation_uml.manifest"
-    }
+    },
+    "label": "Deployment diagram",
+    "lineage": [
+      "MT02",
+      "VW04",
+      "uml.deployment@1"
+    ],
+    "derivation": []
   },
   "uml.composite@1": {
     "id": "uml.composite@1",
@@ -69652,7 +69703,14 @@
       "uml.provided": "relation_uml.provided",
       "uml.realization": "relation_uml.realization",
       "uml.required": "relation_uml.required"
-    }
+    },
+    "label": "Composite structure",
+    "lineage": [
+      "MT02",
+      "VW04",
+      "uml.composite@1"
+    ],
+    "derivation": []
   },
   "uml.usecase@1": {
     "id": "uml.usecase@1",
@@ -70494,7 +70552,14 @@
       "uml.generalization": "relation_uml.generalization",
       "uml.include": "relation_uml.include",
       "uml.uses": "relation_uml.uses"
-    }
+    },
+    "label": "Use cases",
+    "lineage": [
+      "MT02",
+      "VW01",
+      "uml.usecase@1"
+    ],
+    "derivation": []
   },
   "requirements.basic@1": {
     "id": "requirements.basic@1",
@@ -71307,7 +71372,14 @@
       "req.derives": "relation_req.derives",
       "req.satisfies": "relation_req.satisfies",
       "req.verifies": "relation_req.verifies"
-    }
+    },
+    "label": "Requirements",
+    "lineage": [
+      "MT01",
+      "VW16",
+      "requirements.basic@1"
+    ],
+    "derivation": []
   },
   "chen.basic@1": {
     "id": "chen.basic@1",
@@ -72321,7 +72393,14 @@
     "relation_contracts": {
       "assoc": "relation_assoc",
       "ref": "relation_ref"
-    }
+    },
+    "label": "Chen ERD",
+    "lineage": [
+      "MT03",
+      "VW02",
+      "chen.basic@1"
+    ],
+    "derivation": []
   },
   "matrix.raci@1": {
     "id": "matrix.raci@1",
@@ -74781,7 +74860,16 @@
     "relation_contracts": {
       "analysis.assignment": "relation_analysis.assignment",
       "flow.next": "relation_flow.next"
-    }
+    },
+    "label": "RACI responsibilities",
+    "lineage": [
+      "MT01",
+      "VW06",
+      "matrix.raci@1"
+    ],
+    "derivation": [
+      "matrix.relations@1"
+    ]
   },
   "matrix.crud@1": {
     "id": "matrix.crud@1",
@@ -78039,7 +78127,16 @@
       "analysis.access": "relation_analysis.access",
       "assoc": "relation_assoc",
       "flow.next": "relation_flow.next"
-    }
+    },
+    "label": "CRUD matrix",
+    "lineage": [
+      "MT01",
+      "VW06",
+      "matrix.crud@1"
+    ],
+    "derivation": [
+      "matrix.relations@1"
+    ]
   },
   "matrix.relations@1": {
     "id": "matrix.relations@1",
@@ -140965,7 +141062,14 @@
       "vsm.pull": "relation_vsm.pull",
       "vsm.push": "relation_vsm.push",
       "write": "relation_write"
-    }
+    },
+    "label": "Relationship matrix",
+    "lineage": [
+      "MT01",
+      "VW06",
+      "matrix.relations@1"
+    ],
+    "derivation": []
   },
   "panels.basic@1": {
     "id": "panels.basic@1",
@@ -142894,7 +142998,14 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Panels",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "panels.basic@1"
+    ],
+    "derivation": []
   },
   "canvas.bmc@1": {
     "id": "canvas.bmc@1",
@@ -144491,7 +144602,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Business model canvas",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "canvas.bmc@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "canvas.lean@1": {
     "id": "canvas.lean@1",
@@ -146088,7 +146208,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Lean canvas",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "canvas.lean@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "canvas.pest@1": {
     "id": "canvas.pest@1",
@@ -147674,7 +147803,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "PEST analysis",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "canvas.pest@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "canvas.pestle@1": {
     "id": "canvas.pestle@1",
@@ -149263,7 +149401,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "PESTLE analysis",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "canvas.pestle@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "canvas.porter5@1": {
     "id": "canvas.porter5@1",
@@ -150851,7 +150998,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Porter\u2019s five forces",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "canvas.porter5@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "canvas.empathy@1": {
     "id": "canvas.empathy@1",
@@ -152440,7 +152596,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Empathy map",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "canvas.empathy@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "canvas.scorecard@1": {
     "id": "canvas.scorecard@1",
@@ -154027,7 +154192,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Balanced scorecard",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "canvas.scorecard@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "table.records@1": {
     "id": "table.records@1",
@@ -156435,7 +156609,14 @@
     },
     "relation_contracts": {
       "flow.next": "relation_flow.next"
-    }
+    },
+    "label": "Table",
+    "lineage": [
+      "MT01",
+      "VW07",
+      "table.records@1"
+    ],
+    "derivation": []
   },
   "chart.basic@1": {
     "id": "chart.basic@1",
@@ -158440,7 +158621,14 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Bar, line & area chart",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.basic@1"
+    ],
+    "derivation": []
   },
   "chart.radar@1": {
     "id": "chart.radar@1",
@@ -160099,7 +160287,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Radar chart",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.radar@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.funnel@1": {
     "id": "chart.funnel@1",
@@ -161772,7 +161969,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Funnel chart",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.funnel@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "timeline.basic@1": {
     "id": "timeline.basic@1",
@@ -164698,7 +164904,14 @@
       "analysis.precedes": "relation_analysis.precedes",
       "depends": "relation_depends",
       "flow.next": "relation_flow.next"
-    }
+    },
+    "label": "Timeline",
+    "lineage": [
+      "MT01",
+      "VW09",
+      "timeline.basic@1"
+    ],
+    "derivation": []
   },
   "fishbone.basic@1": {
     "id": "fishbone.basic@1",
@@ -165479,7 +165692,14 @@
     },
     "relation_contracts": {
       "quality.cause": "relation_quality.cause"
-    }
+    },
+    "label": "Fishbone",
+    "lineage": [
+      "MT01",
+      "VW16",
+      "fishbone.basic@1"
+    ],
+    "derivation": []
   },
   "matrix.heatmap@1": {
     "id": "matrix.heatmap@1",
@@ -228415,7 +228635,16 @@
       "vsm.pull": "relation_vsm.pull",
       "vsm.push": "relation_vsm.push",
       "write": "relation_write"
-    }
+    },
+    "label": "Matrix heatmap",
+    "lineage": [
+      "MT01",
+      "VW06",
+      "matrix.heatmap@1"
+    ],
+    "derivation": [
+      "matrix.relations@1"
+    ]
   },
   "chart.quality@1": {
     "id": "chart.quality@1",
@@ -230446,7 +230675,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Quality / control chart",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.quality@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "state.flat@1": {
     "id": "state.flat@1",
@@ -231389,7 +231627,14 @@
     },
     "relation_contracts": {
       "state.transition": "relation_state.transition"
-    }
+    },
+    "label": "State transitions",
+    "lineage": [
+      "MT01",
+      "VW12",
+      "state.flat@1"
+    ],
+    "derivation": []
   },
   "decision.rules@1": {
     "id": "decision.rules@1",
@@ -232227,7 +232472,14 @@
     "element_contracts": {
       "rule.row": "kind_rule.row"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Decision table",
+    "lineage": [
+      "MT01",
+      "VW17",
+      "decision.rules@1"
+    ],
+    "derivation": []
   },
   "panels.composed@1": {
     "id": "panels.composed@1",
@@ -234147,7 +234399,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Composed dashboard",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "panels.composed@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "uml.usecase@2": {
     "id": "uml.usecase@2",
@@ -235034,7 +235295,16 @@
       "uml.generalization": "relation_uml.generalization",
       "uml.include": "relation_uml.include",
       "uml.uses": "relation_uml.uses"
-    }
+    },
+    "label": "Use cases \u2014 detailed",
+    "lineage": [
+      "MT02",
+      "VW01",
+      "uml.usecase@2"
+    ],
+    "derivation": [
+      "uml.usecase@1"
+    ]
   },
   "uml.usecase@3": {
     "id": "uml.usecase@3",
@@ -235605,7 +235875,17 @@
       "uml.generalization": "relation_uml.generalization",
       "uml.include": "relation_uml.include",
       "uml.uses": "relation_uml.uses"
-    }
+    },
+    "label": "Use cases \u2014 extended",
+    "lineage": [
+      "MT02",
+      "VW01",
+      "uml.usecase@3"
+    ],
+    "derivation": [
+      "uml.usecase@2",
+      "uml.usecase@1"
+    ]
   },
   "chen.binary@2": {
     "id": "chen.binary@2",
@@ -236658,7 +236938,16 @@
     "relation_contracts": {
       "assoc": "relation_assoc",
       "ref": "relation_ref"
-    }
+    },
+    "label": "Binary relationships",
+    "lineage": [
+      "MT03",
+      "VW02",
+      "chen.binary@2"
+    ],
+    "derivation": [
+      "chen.basic@1"
+    ]
   },
   "chen.nary@3": {
     "id": "chen.nary@3",
@@ -237357,7 +237646,17 @@
     "relation_contracts": {
       "assoc": "relation_assoc",
       "ref": "relation_ref"
-    }
+    },
+    "label": "N-ary relationships",
+    "lineage": [
+      "MT03",
+      "VW02",
+      "chen.nary@3"
+    ],
+    "derivation": [
+      "chen.binary@2",
+      "chen.basic@1"
+    ]
   },
   "chebotko.conceptual@1": {
     "id": "chebotko.conceptual@1",
@@ -237994,7 +238293,17 @@
     "relation_contracts": {
       "assoc": "relation_assoc",
       "ref": "relation_ref"
-    }
+    },
+    "label": "Chebotko conceptual",
+    "lineage": [
+      "MT22",
+      "VW02",
+      "chebotko.conceptual@1"
+    ],
+    "derivation": [
+      "chen.binary@2",
+      "chen.basic@1"
+    ]
   },
   "chebotko.logical@1": {
     "id": "chebotko.logical@1",
@@ -238363,7 +238672,14 @@
     },
     "relation_contracts": {
       "ref": "relation_ref"
-    }
+    },
+    "label": "Chebotko logical",
+    "lineage": [
+      "MT22",
+      "VW02",
+      "chebotko.logical@1"
+    ],
+    "derivation": []
   },
   "flow.documented@2": {
     "id": "flow.documented@2",
@@ -239507,7 +239823,16 @@
       "flow.annotation": "relation_flow.annotation",
       "flow.continues": "relation_flow.continues",
       "flow.next": "relation_flow.next"
-    }
+    },
+    "label": "Documented flowchart",
+    "lineage": [
+      "MT04",
+      "VW03",
+      "flow.documented@2"
+    ],
+    "derivation": [
+      "flow.basic@1"
+    ]
   },
   "chart.gauge@1": {
     "id": "chart.gauge@1",
@@ -241176,7 +241501,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Gauge",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.gauge@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.candlestick@1": {
     "id": "chart.candlestick@1",
@@ -242835,7 +243169,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Candlestick chart",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.candlestick@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.treemap@1": {
     "id": "chart.treemap@1",
@@ -244494,7 +244837,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Treemap",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.treemap@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.sankey@1": {
     "id": "chart.sankey@1",
@@ -246152,7 +246504,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Sankey diagram",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.sankey@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "c4.context@1": {
     "id": "c4.context@1",
@@ -246624,7 +246985,14 @@
     },
     "relation_contracts": {
       "c4.rel": "relation_c4.rel"
-    }
+    },
+    "label": "System context",
+    "lineage": [
+      "MT08",
+      "VW04",
+      "c4.context@1"
+    ],
+    "derivation": []
   },
   "c4.container@1": {
     "id": "c4.container@1",
@@ -247117,7 +247485,16 @@
     },
     "relation_contracts": {
       "c4.rel": "relation_c4.rel"
-    }
+    },
+    "label": "Containers",
+    "lineage": [
+      "MT08",
+      "VW04",
+      "c4.container@1"
+    ],
+    "derivation": [
+      "c4.context@1"
+    ]
   },
   "c4.component@1": {
     "id": "c4.component@1",
@@ -247608,7 +247985,16 @@
     },
     "relation_contracts": {
       "c4.rel": "relation_c4.rel"
-    }
+    },
+    "label": "Components",
+    "lineage": [
+      "MT08",
+      "VW04",
+      "c4.component@1"
+    ],
+    "derivation": [
+      "c4.context@1"
+    ]
   },
   "org.tree@1": {
     "id": "org.tree@1",
@@ -248084,7 +248470,14 @@
     },
     "relation_contracts": {
       "reports_to": "relation_reports_to"
-    }
+    },
+    "label": "Organization chart",
+    "lineage": [
+      "MT01",
+      "VW01",
+      "org.tree@1"
+    ],
+    "derivation": []
   },
   "wbs.tree@1": {
     "id": "wbs.tree@1",
@@ -248533,7 +248926,14 @@
     },
     "relation_contracts": {
       "analysis.decomposes": "relation_analysis.decomposes"
-    }
+    },
+    "label": "Work breakdown",
+    "lineage": [
+      "MT01",
+      "VW01",
+      "wbs.tree@1"
+    ],
+    "derivation": []
   },
   "mindmap.basic@1": {
     "id": "mindmap.basic@1",
@@ -249029,7 +249429,14 @@
     },
     "owner_correction": "MINDMAP-RULES.md \u2014 24 October 2026; supersedes historical pure-profile participant restrictions for directly linked external context.",
     "external_context_profile": "ddn@1",
-    "external_relation_profile": "ddn@1"
+    "external_relation_profile": "ddn@1",
+    "label": "Mind map",
+    "lineage": [
+      "MT01",
+      "VW01",
+      "mindmap.basic@1"
+    ],
+    "derivation": []
   },
   "concept.map@1": {
     "id": "concept.map@1",
@@ -249763,7 +250170,14 @@
     "relation_contracts": {
       "assoc": "relation_assoc",
       "ref": "relation_ref"
-    }
+    },
+    "label": "Concept map",
+    "lineage": [
+      "MT01",
+      "VW01",
+      "concept.map@1"
+    ],
+    "derivation": []
   },
   "epc.basic@1": {
     "id": "epc.basic@1",
@@ -250292,7 +250706,14 @@
     },
     "relation_contracts": {
       "epk.next": "relation_epk.next"
-    }
+    },
+    "label": "Event-driven process",
+    "lineage": [
+      "MT12",
+      "VW03",
+      "epc.basic@1"
+    ],
+    "derivation": []
   },
   "matrix.bcg@1": {
     "id": "matrix.bcg@1",
@@ -312901,7 +313322,16 @@
       "vsm.pull": "relation_vsm.pull",
       "vsm.push": "relation_vsm.push",
       "write": "relation_write"
-    }
+    },
+    "label": "BCG portfolio matrix",
+    "lineage": [
+      "MT01",
+      "VW06",
+      "matrix.bcg@1"
+    ],
+    "derivation": [
+      "matrix.relations@1"
+    ]
   },
   "matrix.ansoff@1": {
     "id": "matrix.ansoff@1",
@@ -375510,7 +375940,16 @@
       "vsm.pull": "relation_vsm.pull",
       "vsm.push": "relation_vsm.push",
       "write": "relation_write"
-    }
+    },
+    "label": "Ansoff growth matrix",
+    "lineage": [
+      "MT01",
+      "VW06",
+      "matrix.ansoff@1"
+    ],
+    "derivation": [
+      "matrix.relations@1"
+    ]
   },
   "matrix.tows@1": {
     "id": "matrix.tows@1",
@@ -438119,7 +438558,16 @@
       "vsm.pull": "relation_vsm.pull",
       "vsm.push": "relation_vsm.push",
       "write": "relation_write"
-    }
+    },
+    "label": "TOWS strategy matrix",
+    "lineage": [
+      "MT01",
+      "VW06",
+      "matrix.tows@1"
+    ],
+    "derivation": [
+      "matrix.relations@1"
+    ]
   },
   "panels.journey@1": {
     "id": "panels.journey@1",
@@ -439720,7 +440168,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Customer journey",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "panels.journey@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "matrix.storymap@1": {
     "id": "matrix.storymap@1",
@@ -442109,7 +442566,16 @@
     },
     "relation_contracts": {
       "assoc": "relation_assoc"
-    }
+    },
+    "label": "User story map",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "matrix.storymap@1"
+    ],
+    "derivation": [
+      "matrix.relations@1"
+    ]
   },
   "erd.crowfoot@1": {
     "id": "erd.crowfoot@1",
@@ -443845,7 +444311,14 @@
     "relation_contracts": {
       "assoc": "relation_assoc",
       "ref": "relation_ref"
-    }
+    },
+    "label": "Crow\u2019s-foot ERD",
+    "lineage": [
+      "MT01",
+      "VW02",
+      "erd.crowfoot@1"
+    ],
+    "derivation": []
   },
   "panels.pyramid@1": {
     "id": "panels.pyramid@1",
@@ -445427,7 +445900,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Pyramid",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "panels.pyramid@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "panels.venn@1": {
     "id": "panels.venn@1",
@@ -447011,7 +447493,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Venn diagram",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "panels.venn@1"
+    ],
+    "derivation": [
+      "panels.basic@1"
+    ]
   },
   "uml.sequence@1": {
     "id": "uml.sequence@1",
@@ -448476,7 +448967,14 @@
     },
     "relation_contracts": {
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "Sequence diagram",
+    "lineage": [
+      "MT02",
+      "VW10",
+      "uml.sequence@1"
+    ],
+    "derivation": []
   },
   "uml.sequence@2": {
     "id": "uml.sequence@2",
@@ -450011,7 +450509,16 @@
     },
     "relation_contracts": {
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "Sequence diagram \u2014 detailed",
+    "lineage": [
+      "MT02",
+      "VW10",
+      "uml.sequence@2"
+    ],
+    "derivation": [
+      "uml.sequence@1"
+    ]
   },
   "uml.communication@1": {
     "id": "uml.communication@1",
@@ -451688,7 +452195,14 @@
     "relation_contracts": {
       "assoc": "relation_assoc",
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "Communication diagram",
+    "lineage": [
+      "MT02",
+      "VW10",
+      "uml.communication@1"
+    ],
+    "derivation": []
   },
   "uml.communication@2": {
     "id": "uml.communication@2",
@@ -453026,7 +453540,16 @@
     },
     "relation_contracts": {
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "Communication diagram \u2014 detailed",
+    "lineage": [
+      "MT02",
+      "VW10",
+      "uml.communication@2"
+    ],
+    "derivation": [
+      "uml.communication@1"
+    ]
   },
   "uml.object@1": {
     "id": "uml.object@1",
@@ -454395,7 +454918,14 @@
       "assoc": "relation_assoc",
       "uml.association": "relation_uml.association",
       "uml.link": "relation_uml.link"
-    }
+    },
+    "label": "Object diagram",
+    "lineage": [
+      "MT02",
+      "VW04",
+      "uml.object@1"
+    ],
+    "derivation": []
   },
   "uml.object@2": {
     "id": "uml.object@2",
@@ -455436,7 +455966,16 @@
     "relation_contracts": {
       "uml.association": "relation_uml.association",
       "uml.link": "relation_uml.link"
-    }
+    },
+    "label": "Object diagram \u2014 detailed",
+    "lineage": [
+      "MT02",
+      "VW04",
+      "uml.object@2"
+    ],
+    "derivation": [
+      "uml.object@1"
+    ]
   },
   "state.composite@1": {
     "id": "state.composite@1",
@@ -455909,7 +456448,14 @@
     },
     "relation_contracts": {
       "state.transition": "relation_state.transition"
-    }
+    },
+    "label": "Nested states",
+    "lineage": [
+      "MT01",
+      "VW12",
+      "state.composite@1"
+    ],
+    "derivation": []
   },
   "uml.statemachine@1": {
     "id": "uml.statemachine@1",
@@ -456475,7 +457021,16 @@
     },
     "relation_contracts": {
       "state.transition": "relation_state.transition"
-    }
+    },
+    "label": "State machine",
+    "lineage": [
+      "MT02",
+      "VW12",
+      "uml.statemachine@1"
+    ],
+    "derivation": [
+      "state.composite@1"
+    ]
   },
   "uml.activity@1": {
     "id": "uml.activity@1",
@@ -457172,7 +457727,14 @@
     },
     "relation_contracts": {
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "Activity diagram",
+    "lineage": [
+      "MT02",
+      "VW03",
+      "uml.activity@1"
+    ],
+    "derivation": []
   },
   "uml.activity@2": {
     "id": "uml.activity@2",
@@ -457863,7 +458425,16 @@
     },
     "relation_contracts": {
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "Activity diagram \u2014 detailed",
+    "lineage": [
+      "MT02",
+      "VW03",
+      "uml.activity@2"
+    ],
+    "derivation": [
+      "uml.activity@1"
+    ]
   },
   "bpmn.basic@1": {
     "id": "bpmn.basic@1",
@@ -458755,7 +459326,14 @@
       "bpmn.messageflow": "relation_bpmn.messageflow",
       "flow.next": "relation_flow.next",
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "Collaboration",
+    "lineage": [
+      "MT05",
+      "VW03",
+      "bpmn.basic@1"
+    ],
+    "derivation": []
   },
   "bpmn.process@1": {
     "id": "bpmn.process@1",
@@ -459683,7 +460261,16 @@
       "bpmn.messageflow": "relation_bpmn.messageflow",
       "flow.next": "relation_flow.next",
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "Process",
+    "lineage": [
+      "MT05",
+      "VW03",
+      "bpmn.process@1"
+    ],
+    "derivation": [
+      "bpmn.basic@1"
+    ]
   },
   "bpmn.choreography@1": {
     "id": "bpmn.choreography@1",
@@ -460599,7 +461186,17 @@
       "bpmn.messageflow": "relation_bpmn.messageflow",
       "flow.next": "relation_flow.next",
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "Choreography",
+    "lineage": [
+      "MT05",
+      "VW03",
+      "bpmn.choreography@1"
+    ],
+    "derivation": [
+      "bpmn.process@1",
+      "bpmn.basic@1"
+    ]
   },
   "bpmn.conversation@1": {
     "id": "bpmn.conversation@1",
@@ -461092,7 +461689,14 @@
     },
     "relation_contracts": {
       "bpmn.conversationlink": "relation_bpmn.conversationlink"
-    }
+    },
+    "label": "Conversation",
+    "lineage": [
+      "MT05",
+      "VW03",
+      "bpmn.conversation@1"
+    ],
+    "derivation": []
   },
   "uml.timing@1": {
     "id": "uml.timing@1",
@@ -462369,7 +462973,14 @@
     },
     "relation_contracts": {
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "Timing diagram",
+    "lineage": [
+      "MT02",
+      "VW11",
+      "uml.timing@1"
+    ],
+    "derivation": []
   },
   "uml.timing@2": {
     "id": "uml.timing@2",
@@ -463693,7 +464304,16 @@
     },
     "relation_contracts": {
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "Timing diagram \u2014 detailed",
+    "lineage": [
+      "MT02",
+      "VW11",
+      "uml.timing@2"
+    ],
+    "derivation": [
+      "uml.timing@1"
+    ]
   },
   "uml.interaction_overview@1": {
     "id": "uml.interaction_overview@1",
@@ -464431,7 +465051,14 @@
     "relation_contracts": {
       "flow.next": "relation_flow.next",
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "Interaction overview",
+    "lineage": [
+      "MT02",
+      "VW10",
+      "uml.interaction_overview@1"
+    ],
+    "derivation": []
   },
   "uml.interaction_overview@2": {
     "id": "uml.interaction_overview@2",
@@ -465212,7 +465839,16 @@
     "relation_contracts": {
       "flow.next": "relation_flow.next",
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "Interaction overview \u2014 detailed",
+    "lineage": [
+      "MT02",
+      "VW10",
+      "uml.interaction_overview@2"
+    ],
+    "derivation": [
+      "uml.interaction_overview@1"
+    ]
   },
   "uml.profile@1": {
     "id": "uml.profile@1",
@@ -465830,7 +466466,14 @@
       "uml.generalization": "relation_uml.generalization",
       "uml.import": "relation_uml.import",
       "uml.merge": "relation_uml.merge"
-    }
+    },
+    "label": "UML profile",
+    "lineage": [
+      "MT02",
+      "VW04",
+      "uml.profile@1"
+    ],
+    "derivation": []
   },
   "cmmn.basic@1": {
     "id": "cmmn.basic@1",
@@ -466453,7 +467096,14 @@
       "analysis.precedes": "relation_analysis.precedes",
       "assoc": "relation_assoc",
       "cmmn.dependency": "relation_cmmn.dependency"
-    }
+    },
+    "label": "Case management",
+    "lineage": [
+      "MT06",
+      "VW12",
+      "cmmn.basic@1"
+    ],
+    "derivation": []
   },
   "cmmn.complete@1": {
     "id": "cmmn.complete@1",
@@ -467031,7 +467681,16 @@
     "relation_contracts": {
       "cmmn.dependency": "relation_cmmn.dependency",
       "cmmn.sentryref": "relation_cmmn.sentryref"
-    }
+    },
+    "label": "Case management \u2014 detailed",
+    "lineage": [
+      "MT06",
+      "VW12",
+      "cmmn.complete@1"
+    ],
+    "derivation": [
+      "cmmn.basic@1"
+    ]
   },
   "sysml.bdd@1": {
     "id": "sysml.bdd@1",
@@ -467587,7 +468246,14 @@
       "sysml.allocate": "relation_sysml.allocate",
       "sysml.flow": "relation_sysml.flow",
       "uml.generalization": "relation_uml.generalization"
-    }
+    },
+    "label": "Block definition",
+    "lineage": [
+      "MT10",
+      "VW04",
+      "sysml.bdd@1"
+    ],
+    "derivation": []
   },
   "sysml.ibd@1": {
     "id": "sysml.ibd@1",
@@ -468143,7 +468809,14 @@
       "sysml.allocate": "relation_sysml.allocate",
       "sysml.flow": "relation_sysml.flow",
       "uml.generalization": "relation_uml.generalization"
-    }
+    },
+    "label": "Internal blocks",
+    "lineage": [
+      "MT10",
+      "VW04",
+      "sysml.ibd@1"
+    ],
+    "derivation": []
   },
   "sysml.parametric@1": {
     "id": "sysml.parametric@1",
@@ -468709,7 +469382,16 @@
       "sysml.allocate": "relation_sysml.allocate",
       "sysml.flow": "relation_sysml.flow",
       "uml.generalization": "relation_uml.generalization"
-    }
+    },
+    "label": "Parametric constraints",
+    "lineage": [
+      "MT10",
+      "VW04",
+      "sysml.parametric@1"
+    ],
+    "derivation": [
+      "sysml.ibd@1"
+    ]
   },
   "archimate.basic@1": {
     "id": "archimate.basic@1",
@@ -469213,7 +469895,14 @@
     },
     "relation_contracts": {
       "archi.rel": "relation_archi.rel"
-    }
+    },
+    "label": "Architecture layers",
+    "lineage": [
+      "MT11",
+      "VW04",
+      "archimate.basic@1"
+    ],
+    "derivation": []
   },
   "pert.cpm@1": {
     "id": "pert.cpm@1",
@@ -469676,7 +470365,14 @@
     },
     "relation_contracts": {
       "analysis.precedes": "relation_analysis.precedes"
-    }
+    },
+    "label": "PERT / critical path",
+    "lineage": [
+      "MT01",
+      "VW09",
+      "pert.cpm@1"
+    ],
+    "derivation": []
   },
   "fault.tree@1": {
     "id": "fault.tree@1",
@@ -470106,7 +470802,14 @@
     },
     "relation_contracts": {
       "tree.input": "relation_tree.input"
-    }
+    },
+    "label": "Fault tree",
+    "lineage": [
+      "MT01",
+      "VW16",
+      "fault.tree@1"
+    ],
+    "derivation": []
   },
   "event.tree@1": {
     "id": "event.tree@1",
@@ -470536,7 +471239,14 @@
     },
     "relation_contracts": {
       "tree.input": "relation_tree.input"
-    }
+    },
+    "label": "Event tree",
+    "lineage": [
+      "MT01",
+      "VW16",
+      "event.tree@1"
+    ],
+    "derivation": []
   },
   "network.basic@1": {
     "id": "network.basic@1",
@@ -471023,7 +471733,14 @@
     "relation_contracts": {
       "network.attaches": "relation_network.attaches",
       "assoc": "relation_assoc"
-    }
+    },
+    "label": "Network diagram",
+    "lineage": [
+      "MT01",
+      "VW15",
+      "network.basic@1"
+    ],
+    "derivation": []
   },
   "network.rack@1": {
     "id": "network.rack@1",
@@ -471464,7 +472181,16 @@
     },
     "relation_contracts": {
       "network.attaches": "relation_network.attaches"
-    }
+    },
+    "label": "Rack layout",
+    "lineage": [
+      "MT01",
+      "VW15",
+      "network.rack@1"
+    ],
+    "derivation": [
+      "network.basic@1"
+    ]
   },
   "wireframe.ui@1": {
     "id": "wireframe.ui@1",
@@ -471914,7 +472640,14 @@
     },
     "relation_contracts": {
       "assoc": "relation_assoc"
-    }
+    },
+    "label": "Interface wireframe",
+    "lineage": [
+      "MT01",
+      "VW15",
+      "wireframe.ui@1"
+    ],
+    "derivation": []
   },
   "family.tree@1": {
     "id": "family.tree@1",
@@ -472389,7 +473122,14 @@
     "relation_contracts": {
       "family.parent_of": "relation_family.parent_of",
       "family.partner_of": "relation_family.partner_of"
-    }
+    },
+    "label": "Family tree",
+    "lineage": [
+      "MT01",
+      "VW01",
+      "family.tree@1"
+    ],
+    "derivation": []
   },
   "chart.histogram@1": {
     "id": "chart.histogram@1",
@@ -474062,7 +474802,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Histogram",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.histogram@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.density@1": {
     "id": "chart.density@1",
@@ -475728,7 +476477,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Density plot",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.density@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.qq@1": {
     "id": "chart.qq@1",
@@ -477394,7 +478152,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Q\u2013Q plot",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.qq@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.quantiledot@1": {
     "id": "chart.quantiledot@1",
@@ -479058,7 +479825,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Quantile dot plot",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.quantiledot@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.dotplot@1": {
     "id": "chart.dotplot@1",
@@ -480723,7 +481499,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Dot plot",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.dotplot@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.boxplot@1": {
     "id": "chart.boxplot@1",
@@ -482389,7 +483174,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Box plot",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.boxplot@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.violin@1": {
     "id": "chart.violin@1",
@@ -484054,7 +484848,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Violin plot",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.violin@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.beeswarm@1": {
     "id": "chart.beeswarm@1",
@@ -485719,7 +486522,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Beeswarm plot",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.beeswarm@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.topk@1": {
     "id": "chart.topk@1",
@@ -487395,7 +488207,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Ranked values",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.topk@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.tidytree@1": {
     "id": "chart.tidytree@1",
@@ -489038,7 +489859,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Tidy tree",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.tidytree@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.radialtree@1": {
     "id": "chart.radialtree@1",
@@ -490678,7 +491508,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Radial tree",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.radialtree@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.circlepack@1": {
     "id": "chart.circlepack@1",
@@ -492318,7 +493157,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Circle packing",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.circlepack@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.sunburst@1": {
     "id": "chart.sunburst@1",
@@ -493959,7 +494807,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Sunburst",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.sunburst@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.packedbubble@1": {
     "id": "chart.packedbubble@1",
@@ -495599,7 +496456,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Packed bubbles",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.packedbubble@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.heatmap@1": {
     "id": "chart.heatmap@1",
@@ -497254,7 +498120,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Heatmap",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.heatmap@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.densityheatmap@1": {
     "id": "chart.densityheatmap@1",
@@ -498914,7 +499789,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Density heatmap",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.densityheatmap@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.calendar@1": {
     "id": "chart.calendar@1",
@@ -500568,7 +501452,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Calendar heatmap",
+    "lineage": [
+      "MT01",
+      "VW09",
+      "chart.calendar@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.parallelcoords@1": {
     "id": "chart.parallelcoords@1",
@@ -502223,7 +503116,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Parallel coordinates",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.parallelcoords@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.wordcloud@1": {
     "id": "chart.wordcloud@1",
@@ -503877,7 +504779,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Word cloud",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.wordcloud@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.arc@1": {
     "id": "chart.arc@1",
@@ -505513,7 +506424,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Arc diagram",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.arc@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.force@1": {
     "id": "chart.force@1",
@@ -507146,7 +508066,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Force-directed graph",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.force@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "chart.edgebundle@1": {
     "id": "chart.edgebundle@1",
@@ -508781,7 +509710,16 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Bundled edges",
+    "lineage": [
+      "MT01",
+      "VW08",
+      "chart.edgebundle@1"
+    ],
+    "derivation": [
+      "chart.basic@1"
+    ]
   },
   "geo.choropleth@1": {
     "id": "geo.choropleth@1",
@@ -510435,7 +511373,14 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Choropleth map",
+    "lineage": [
+      "MT01",
+      "VW14",
+      "geo.choropleth@1"
+    ],
+    "derivation": []
   },
   "geo.symbols@1": {
     "id": "geo.symbols@1",
@@ -512085,7 +513030,14 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Symbol map",
+    "lineage": [
+      "MT01",
+      "VW14",
+      "geo.symbols@1"
+    ],
+    "derivation": []
   },
   "geo.outline@1": {
     "id": "geo.outline@1",
@@ -513731,7 +514683,14 @@
       "ui.tabs": "kind_ui.tabs",
       "ui.region": "kind_ui.region"
     },
-    "relation_contracts": {}
+    "relation_contracts": {},
+    "label": "Outline map",
+    "lineage": [
+      "MT01",
+      "VW14",
+      "geo.outline@1"
+    ],
+    "derivation": []
   },
   "sysml.requirements@1": {
     "id": "sysml.requirements@1",
@@ -514731,7 +515690,14 @@
       "sysml.trace": "relation_sysml.trace",
       "sysml.verify": "relation_sysml.verify",
       "uml.generalization": "relation_uml.generalization"
-    }
+    },
+    "label": "SysML requirements",
+    "lineage": [
+      "MT10",
+      "VW16",
+      "sysml.requirements@1"
+    ],
+    "derivation": []
   },
   "sysml.bdd@2": {
     "id": "sysml.bdd@2",
@@ -515754,7 +516720,16 @@
       "sysml.trace": "relation_sysml.trace",
       "sysml.verify": "relation_sysml.verify",
       "uml.generalization": "relation_uml.generalization"
-    }
+    },
+    "label": "Block definition \u2014 detailed",
+    "lineage": [
+      "MT10",
+      "VW04",
+      "sysml.bdd@2"
+    ],
+    "derivation": [
+      "sysml.bdd@1"
+    ]
   },
   "sysml.ibd@2": {
     "id": "sysml.ibd@2",
@@ -516772,7 +517747,16 @@
       "sysml.trace": "relation_sysml.trace",
       "sysml.verify": "relation_sysml.verify",
       "uml.generalization": "relation_uml.generalization"
-    }
+    },
+    "label": "Internal blocks \u2014 detailed",
+    "lineage": [
+      "MT10",
+      "VW04",
+      "sysml.ibd@2"
+    ],
+    "derivation": [
+      "sysml.ibd@1"
+    ]
   },
   "sysml.parametric@2": {
     "id": "sysml.parametric@2",
@@ -517797,7 +518781,17 @@
       "sysml.trace": "relation_sysml.trace",
       "sysml.verify": "relation_sysml.verify",
       "uml.generalization": "relation_uml.generalization"
-    }
+    },
+    "label": "Parametric constraints \u2014 detailed",
+    "lineage": [
+      "MT10",
+      "VW04",
+      "sysml.parametric@2"
+    ],
+    "derivation": [
+      "sysml.ibd@2",
+      "sysml.ibd@1"
+    ]
   },
   "sysml.package@1": {
     "id": "sysml.package@1",
@@ -518416,7 +519410,14 @@
       "uml.access": "relation_uml.access",
       "uml.import": "relation_uml.import",
       "uml.merge": "relation_uml.merge"
-    }
+    },
+    "label": "Package diagram",
+    "lineage": [
+      "MT10",
+      "VW04",
+      "sysml.package@1"
+    ],
+    "derivation": []
   },
   "sysml.usecase@1": {
     "id": "sysml.usecase@1",
@@ -519093,7 +520094,18 @@
       "uml.generalization": "relation_uml.generalization",
       "uml.include": "relation_uml.include",
       "uml.uses": "relation_uml.uses"
-    }
+    },
+    "label": "SysML use cases",
+    "lineage": [
+      "MT10",
+      "VW04",
+      "sysml.usecase@1"
+    ],
+    "derivation": [
+      "uml.usecase@3",
+      "uml.usecase@2",
+      "uml.usecase@1"
+    ]
   },
   "sysml.activity@1": {
     "id": "sysml.activity@1",
@@ -519830,7 +520842,17 @@
     },
     "relation_contracts": {
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "SysML activities",
+    "lineage": [
+      "MT10",
+      "VW03",
+      "sysml.activity@1"
+    ],
+    "derivation": [
+      "uml.activity@2",
+      "uml.activity@1"
+    ]
   },
   "sysml.sequence@1": {
     "id": "sysml.sequence@1",
@@ -521198,7 +522220,17 @@
     },
     "relation_contracts": {
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "SysML sequence",
+    "lineage": [
+      "MT10",
+      "VW10",
+      "sysml.sequence@1"
+    ],
+    "derivation": [
+      "uml.sequence@2",
+      "uml.sequence@1"
+    ]
   },
   "sysml.statemachine@1": {
     "id": "sysml.statemachine@1",
@@ -521784,7 +522816,17 @@
     },
     "relation_contracts": {
       "state.transition": "relation_state.transition"
-    }
+    },
+    "label": "SysML state machine",
+    "lineage": [
+      "MT10",
+      "VW12",
+      "sysml.statemachine@1"
+    ],
+    "derivation": [
+      "uml.statemachine@1",
+      "state.composite@1"
+    ]
   },
   "dmn.drd@1": {
     "id": "dmn.drd@1",
@@ -522346,7 +523388,14 @@
       "dmn.authorityreq": "relation_dmn.authorityreq",
       "dmn.inforeq": "relation_dmn.inforeq",
       "dmn.knowledgereq": "relation_dmn.knowledgereq"
-    }
+    },
+    "label": "Decision requirements",
+    "lineage": [
+      "MT07",
+      "VW17",
+      "dmn.drd@1"
+    ],
+    "derivation": []
   },
   "soaml.services@1": {
     "id": "soaml.services@1",
@@ -523258,7 +524307,14 @@
       "uml.provided": "relation_uml.provided",
       "uml.realization": "relation_uml.realization",
       "uml.required": "relation_uml.required"
-    }
+    },
+    "label": "Service architecture",
+    "lineage": [
+      "MT19",
+      "VW04",
+      "soaml.services@1"
+    ],
+    "derivation": []
   },
   "uaf.strategic@1": {
     "id": "uaf.strategic@1",
@@ -524553,7 +525609,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Strategic architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.strategic@1"
+    ],
+    "derivation": []
   },
   "uaf.operational@1": {
     "id": "uaf.operational@1",
@@ -525901,7 +526964,14 @@
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports",
       "uml.flow": "relation_uml.flow"
-    }
+    },
+    "label": "Operational architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.operational@1"
+    ],
+    "derivation": []
   },
   "uaf.services@1": {
     "id": "uaf.services@1",
@@ -527179,7 +528249,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Service architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.services@1"
+    ],
+    "derivation": []
   },
   "uaf.systems@1": {
     "id": "uaf.systems@1",
@@ -528457,7 +529534,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Systems architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.systems@1"
+    ],
+    "derivation": []
   },
   "uaf.personnel@1": {
     "id": "uaf.personnel@1",
@@ -529735,7 +530819,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Personnel architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.personnel@1"
+    ],
+    "derivation": []
   },
   "uaf.resources@1": {
     "id": "uaf.resources@1",
@@ -531013,7 +532104,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Resource architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.resources@1"
+    ],
+    "derivation": []
   },
   "uaf.security@1": {
     "id": "uaf.security@1",
@@ -532291,7 +533389,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Security architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.security@1"
+    ],
+    "derivation": []
   },
   "uaf.projects@1": {
     "id": "uaf.projects@1",
@@ -533568,7 +534673,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Project architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.projects@1"
+    ],
+    "derivation": []
   },
   "uaf.standards@1": {
     "id": "uaf.standards@1",
@@ -534846,7 +535958,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Standards architecture",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.standards@1"
+    ],
+    "derivation": []
   },
   "uaf.actualresources@1": {
     "id": "uaf.actualresources@1",
@@ -536124,7 +537243,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Actual resources",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.actualresources@1"
+    ],
+    "derivation": []
   },
   "uaf.dictionary@1": {
     "id": "uaf.dictionary@1",
@@ -537401,7 +538527,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Architecture dictionary",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.dictionary@1"
+    ],
+    "derivation": []
   },
   "uaf.summary@1": {
     "id": "uaf.summary@1",
@@ -538679,7 +539812,14 @@
       "uaf.performs": "relation_uaf.performs",
       "uaf.satisfiescapability": "relation_uaf.satisfiescapability",
       "uaf.supports": "relation_uaf.supports"
-    }
+    },
+    "label": "Architecture summary",
+    "lineage": [
+      "MT20",
+      "VW04",
+      "uaf.summary@1"
+    ],
+    "derivation": []
   },
   "flow.iso5807@1": {
     "id": "flow.iso5807@1",
@@ -539332,7 +540472,16 @@
     },
     "relation_contracts": {
       "flow.next": "relation_flow.next"
-    }
+    },
+    "label": "ISO 5807 flowchart",
+    "lineage": [
+      "MT04",
+      "VW03",
+      "flow.iso5807@1"
+    ],
+    "derivation": [
+      "flow.basic@1"
+    ]
   },
   "c4.deployment@1": {
     "id": "c4.deployment@1",
@@ -539913,7 +541062,16 @@
       "uml.dependency": "relation_uml.dependency",
       "uml.deploy": "relation_uml.deploy",
       "uml.manifest": "relation_uml.manifest"
-    }
+    },
+    "label": "Deployment",
+    "lineage": [
+      "MT08",
+      "VW04",
+      "c4.deployment@1"
+    ],
+    "derivation": [
+      "uml.deployment@1"
+    ]
   },
   "c4.dynamic@1": {
     "id": "c4.dynamic@1",
@@ -541240,7 +542398,17 @@
     },
     "relation_contracts": {
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "Dynamic interactions",
+    "lineage": [
+      "MT08",
+      "VW10",
+      "c4.dynamic@1"
+    ],
+    "derivation": [
+      "uml.communication@2",
+      "uml.communication@1"
+    ]
   },
   "epc.complete@1": {
     "id": "epc.complete@1",
@@ -541833,7 +543001,16 @@
       "epk.infoflow": "relation_epk.infoflow",
       "epk.links": "relation_epk.links",
       "epk.next": "relation_epk.next"
-    }
+    },
+    "label": "Event-driven process \u2014 detailed",
+    "lineage": [
+      "MT12",
+      "VW03",
+      "epc.complete@1"
+    ],
+    "derivation": [
+      "epc.basic@1"
+    ]
   },
   "msc.basic@1": {
     "id": "msc.basic@1",
@@ -543201,7 +544378,17 @@
     },
     "relation_contracts": {
       "uml.message": "relation_uml.message"
-    }
+    },
+    "label": "Message sequence chart",
+    "lineage": [
+      "MT18",
+      "VW10",
+      "msc.basic@1"
+    ],
+    "derivation": [
+      "uml.sequence@2",
+      "uml.sequence@1"
+    ]
   },
   "idef0.basic@1": {
     "id": "idef0.basic@1",
@@ -543665,7 +544852,14 @@
     "relation_contracts": {
       "idef0.call": "relation_idef0.call",
       "idef0.flow": "relation_idef0.flow"
-    }
+    },
+    "label": "Function model",
+    "lineage": [
+      "MT13",
+      "VW03",
+      "idef0.basic@1"
+    ],
+    "derivation": []
   },
   "petri.basic@1": {
     "id": "petri.basic@1",
@@ -544184,7 +545378,14 @@
       "petri.arc": "relation_petri.arc",
       "petri.inhibitor": "relation_petri.inhibitor",
       "petri.testarc": "relation_petri.testarc"
-    }
+    },
+    "label": "Petri net",
+    "lineage": [
+      "MT14",
+      "VW03",
+      "petri.basic@1"
+    ],
+    "derivation": []
   },
   "orm.basic@1": {
     "id": "orm.basic@1",
@@ -544724,7 +545925,14 @@
       "orm.exclusion": "relation_orm.exclusion",
       "orm.plays": "relation_orm.plays",
       "orm.subset": "relation_orm.subset"
-    }
+    },
+    "label": "Object-role model",
+    "lineage": [
+      "MT15",
+      "VW02",
+      "orm.basic@1"
+    ],
+    "derivation": []
   },
   "vsm.basic@1": {
     "id": "vsm.basic@1",
@@ -545404,7 +546612,14 @@
       "vsm.minfo": "relation_vsm.minfo",
       "vsm.pull": "relation_vsm.pull",
       "vsm.push": "relation_vsm.push"
-    }
+    },
+    "label": "Value stream map",
+    "lineage": [
+      "MT16",
+      "VW03",
+      "vsm.basic@1"
+    ],
+    "derivation": []
   },
   "sdl.basic@1": {
     "id": "sdl.basic@1",
@@ -545910,7 +547125,14 @@
     "relation_contracts": {
       "sdl.channel": "relation_sdl.channel",
       "sdl.links": "relation_sdl.links"
-    }
+    },
+    "label": "Specification & description",
+    "lineage": [
+      "MT17",
+      "VW03",
+      "sdl.basic@1"
+    ],
+    "derivation": []
   },
   "sdl.process@1": {
     "id": "sdl.process@1",
@@ -546496,7 +547718,17 @@
     },
     "relation_contracts": {
       "state.transition": "relation_state.transition"
-    }
+    },
+    "label": "SDL process",
+    "lineage": [
+      "MT17",
+      "VW03",
+      "sdl.process@1"
+    ],
+    "derivation": [
+      "uml.statemachine@1",
+      "state.composite@1"
+    ]
   },
   "fbd.basic@1": {
     "id": "fbd.basic@1",
@@ -546932,7 +548164,14 @@
     },
     "relation_contracts": {
       "fbd.wire": "relation_fbd.wire"
-    }
+    },
+    "label": "Function block diagram",
+    "lineage": [
+      "MT21",
+      "VW03",
+      "fbd.basic@1"
+    ],
+    "derivation": []
   },
   "ladder.basic@1": {
     "id": "ladder.basic@1",
@@ -547488,7 +548727,14 @@
     "relation_contracts": {
       "fbd.wire": "relation_fbd.wire",
       "ladder.series": "relation_ladder.series"
-    }
+    },
+    "label": "Ladder logic",
+    "lineage": [
+      "MT21",
+      "VW03",
+      "ladder.basic@1"
+    ],
+    "derivation": []
   },
   "wireframe.ui@2": {
     "id": "wireframe.ui@2",
@@ -547911,7 +549157,14 @@
     },
     "relation_contracts": {
       "assoc": "relation_assoc"
-    }
+    },
+    "label": "Interface wireframe (twelve controls)",
+    "lineage": [
+      "MT01",
+      "VW15",
+      "wireframe.ui@2"
+    ],
+    "derivation": []
   },
   "wireframe.flow@1": {
     "id": "wireframe.flow@1",
@@ -548395,7 +549648,14 @@
     "relation_contracts": {
       "assoc": "relation_assoc",
       "navigation": "relation_navigation"
-    }
+    },
+    "label": "Screen flow",
+    "lineage": [
+      "MT01",
+      "VW15",
+      "wireframe.flow@1"
+    ],
+    "derivation": []
   },
   "dimensional.star@1": {
     "id": "dimensional.star@1",
@@ -548922,6 +550182,13 @@
       "assoc": "relation_assoc",
       "part": "relation_part",
       "ref": "relation_ref"
-    }
+    },
+    "label": "Dimensional model (star / snowflake)",
+    "lineage": [
+      "MT01",
+      "VW02",
+      "dimensional.star@1"
+    ],
+    "derivation": []
   }
 }

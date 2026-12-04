@@ -49,7 +49,7 @@ native=['ddn@1','mindmap.basic@1','concept.map@1','table.records@1']
 profiles={}
 known_profiles={}
 for name,entry in read('profile-contracts.json').items():
- known_profiles[name]={'id':name,'method':entry['method'],'projection':entry['projection']}
+ known_profiles[name]={'id':name,'method':entry['method'],'projection':entry['projection'],'label':entry['label'],'lineage':entry['lineage'],'derivation':entry['derivation']}
  profiles[name]={k:entry[k] for k in ['id','method','projection','primary_palette','context_roles','relation_roles','relation_endpoint_contracts','defaults','standard_overrides','inherits','projection_schema','bounded_analysis','metadata_editor_fields','designer_commands']}
  profiles[name].update({k:entry[k] for k in ['external_context_profile','external_relation_profile'] if k in entry})
  profiles[name]['relation_endpoint_contracts']=[{k:e[k] for k in ['role','source_roles','target_roles','member_endpoints','self_allowed','canonical_pattern','canonical_direction']} for e in entry['relation_endpoint_contracts']]
@@ -287,6 +287,9 @@ for parent in ['graphs','charts','geography','surfaces']:
 native_data={**data,'profiles':families['native']}
 native_expression='decodeCatalogue('+encoded(native_data,compact=True)+')'
 native_hash=hashlib.sha256(native_expression.encode()).hexdigest()
+# Method slugs and display names (item 1.15) are read by defaults, designer and verifier from one file.
+methods_source=SOURCE/'view-workarea-application.json';method_rows=json.loads(methods_source.read_text())['methods']
+emit(ROOT/'project/ddn/packages/defaults/src/method-names.ts','// SPDX-License-Identifier: GPL-2.0-or-later\n'+header+'// Method IDs, slugs and display names from view-workarea-application.json.\nexport const methodNamesSourceHash = '+json.dumps(hashlib.sha256(methods_source.read_bytes()).hexdigest())+';\nexport const methodNames: Readonly<Record<string, string>> = Object.freeze('+json.dumps({m['id']:m['method'] for m in method_rows},indent=4)+');\nexport const methodLabels: Readonly<Record<string, string>> = Object.freeze('+json.dumps({m['id']:m['label'] for m in method_rows},indent=4,ensure_ascii=False)+');\n')
 emit(TARGET.with_name('generated-native-data.ts'),header+"import {decodeCatalogue} from './generated-codec.js';\nexport const nativeSchemaHash="+json_text(native_hash)+';\nexport const nativeCatalogue='+native_expression+';\n')
 index={key:deepcopy(original_data[key]) for key in ['version','nativeProfiles','knownProfiles','sourceHashes','coreTypes']}
 index['roles']={key:{field:value[field] for field in ['role','category','core','schema']} for key,value in original_data['roles'].items()}

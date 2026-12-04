@@ -2550,177 +2550,280 @@
       "id": "MT01",
       "method": "ddn",
       "workarea": "WA01",
-      "views": "VW01 VW02 VW03 VW04 VW05 VW06 VW07 VW08 VW09 VW10 VW11 VW12 VW13 VW14 VW15 VW16 VW17 VW18 VW19 VW20 VW21 VW22",
+      "views": [
+        "VW01",
+        "VW02",
+        "VW03",
+        "VW04",
+        "VW05",
+        "VW06",
+        "VW07",
+        "VW08",
+        "VW09",
+        "VW10",
+        "VW11",
+        "VW12",
+        "VW13",
+        "VW14",
+        "VW15",
+        "VW16",
+        "VW17",
+        "VW18",
+        "VW19",
+        "VW20",
+        "VW21",
+        "VW22"
+      ],
       "role_prefixes": "native analysis quality tree network ui family",
-      "scope": "Primary integrated method; its native subtypes choose precise roles and rules; domain-specific baseline packs remain labelled"
+      "scope": "Primary integrated method; its native subtypes choose precise roles and rules; domain-specific baseline packs remain labelled",
+      "label": "DDN"
     },
     {
       "id": "MT02",
       "method": "uml",
       "workarea": "WA02",
-      "views": "VW01 VW03 VW04 VW10 VW11 VW12",
+      "views": [
+        "VW01",
+        "VW03",
+        "VW04",
+        "VW10",
+        "VW11",
+        "VW12"
+      ],
       "role_prefixes": "uml flow state",
-      "scope": "Retain existing bounded UML profiles; no claim of full UML execution/interchange"
+      "scope": "Retain existing bounded UML profiles; no claim of full UML execution/interchange",
+      "label": "UML"
     },
     {
       "id": "MT03",
       "method": "chen",
       "workarea": "WA02",
-      "views": "VW02",
+      "views": [
+        "VW02"
+      ],
       "role_prefixes": "chen",
-      "scope": "Separate binary and n-ary Chen contracts; never imposed on native ERD"
+      "scope": "Separate binary and n-ary Chen contracts; never imposed on native ERD",
+      "label": "Chen"
     },
     {
       "id": "MT04",
       "method": "flowchart",
       "workarea": "WA02",
-      "views": "VW03",
+      "views": [
+        "VW03"
+      ],
       "role_prefixes": "flow",
-      "scope": "Existing basic/documented/ISO-shaped flowchart subsets"
+      "scope": "Existing basic/documented/ISO-shaped flowchart subsets",
+      "label": "Flowchart"
     },
     {
       "id": "MT05",
       "method": "bpmn",
       "workarea": "WA02",
-      "views": "VW03 VW10",
+      "views": [
+        "VW03",
+        "VW10"
+      ],
       "role_prefixes": "flow bpmn analysis",
-      "scope": "Existing bounded process/collaboration/choreography/conversation visuals; no engine/XML conformance claim"
+      "scope": "Existing bounded process/collaboration/choreography/conversation visuals; no engine/XML conformance claim",
+      "label": "BPMN"
     },
     {
       "id": "MT06",
       "method": "cmmn",
       "workarea": "WA02",
-      "views": "VW12",
+      "views": [
+        "VW12"
+      ],
       "role_prefixes": "cmmn analysis",
-      "scope": "Existing bounded case authoring; demonstrator is not a general execution engine"
+      "scope": "Existing bounded case authoring; demonstrator is not a general execution engine",
+      "label": "CMMN"
     },
     {
       "id": "MT07",
       "method": "dmn",
       "workarea": "WA02",
-      "views": "VW17",
+      "views": [
+        "VW17"
+      ],
       "role_prefixes": "dmn rule",
-      "scope": "Bounded DRD/decision-table profile; expression semantics must be named"
+      "scope": "Bounded DRD/decision-table profile; expression semantics must be named",
+      "label": "DMN"
     },
     {
       "id": "MT08",
       "method": "c4",
       "workarea": "WA02",
-      "views": "VW04 VW10",
+      "views": [
+        "VW04",
+        "VW10"
+      ],
       "role_prefixes": "c4",
-      "scope": "Existing context/container/component/dynamic/deployment contracts"
+      "scope": "Existing context/container/component/dynamic/deployment contracts",
+      "label": "C4"
     },
     {
       "id": "MT09",
       "method": "dfd",
       "workarea": "WA02",
-      "views": "VW03",
+      "views": [
+        "VW03"
+      ],
       "role_prefixes": "dfd",
-      "scope": "Separate Gane-Sarson/Yourdon render contracts and balance rules"
+      "scope": "Separate Gane-Sarson/Yourdon render contracts and balance rules",
+      "label": "DFD"
     },
     {
       "id": "MT10",
       "method": "sysml",
       "workarea": "WA02",
-      "views": "VW01 VW03 VW04 VW10 VW12 VW16",
+      "views": [
+        "VW01",
+        "VW03",
+        "VW04",
+        "VW10",
+        "VW12",
+        "VW16"
+      ],
       "role_prefixes": "sysml req uml flow state",
-      "scope": "Existing bounded SysML 1.x profiles only; full new method and SysML 2 remain NO-GO"
+      "scope": "Existing bounded SysML 1.x profiles only; full new method and SysML 2 remain NO-GO",
+      "label": "SysML"
     },
     {
       "id": "MT11",
       "method": "archimate",
       "workarea": "WA02",
-      "views": "VW04",
+      "views": [
+        "VW04"
+      ],
       "role_prefixes": "archi",
-      "scope": "Existing bounded visual roles only; new complete standards pack remains NO-GO"
+      "scope": "Existing bounded visual roles only; new complete standards pack remains NO-GO",
+      "label": "ArchiMate"
     },
     {
       "id": "MT12",
       "method": "epc",
       "workarea": "WA02",
-      "views": "VW03",
+      "views": [
+        "VW03"
+      ],
       "role_prefixes": "epk",
-      "scope": "Existing basic/complete-named profile subsets, within their stated limitations"
+      "scope": "Existing basic/complete-named profile subsets, within their stated limitations",
+      "label": "EPC"
     },
     {
       "id": "MT13",
       "method": "idef0",
       "workarea": "WA02",
-      "views": "VW03",
+      "views": [
+        "VW03"
+      ],
       "role_prefixes": "idef0",
-      "scope": "Input/control/output/mechanism role contract"
+      "scope": "Input/control/output/mechanism role contract",
+      "label": "IDEF0"
     },
     {
       "id": "MT14",
       "method": "petri",
       "workarea": "WA02",
-      "views": "VW03",
+      "views": [
+        "VW03"
+      ],
       "role_prefixes": "petri",
-      "scope": "Existing place/transition/arc roles; analysis/execution must name a bounded engine"
+      "scope": "Existing place/transition/arc roles; analysis/execution must name a bounded engine",
+      "label": "Petri nets"
     },
     {
       "id": "MT15",
       "method": "orm",
       "workarea": "WA02",
-      "views": "VW02",
+      "views": [
+        "VW02"
+      ],
       "role_prefixes": "orm",
-      "scope": "Existing entity/value/fact types and role constraints"
+      "scope": "Existing entity/value/fact types and role constraints",
+      "label": "ORM"
     },
     {
       "id": "MT16",
       "method": "vsm",
       "workarea": "WA02",
-      "views": "VW03",
+      "views": [
+        "VW03"
+      ],
       "role_prefixes": "vsm",
-      "scope": "Existing value-stream symbols and flow roles"
+      "scope": "Existing value-stream symbols and flow roles",
+      "label": "Value stream"
     },
     {
       "id": "MT17",
       "method": "sdl",
       "workarea": "WA02",
-      "views": "VW03 VW12",
+      "views": [
+        "VW03",
+        "VW12"
+      ],
       "role_prefixes": "sdl state",
-      "scope": "Existing structural/process profiles only"
+      "scope": "Existing structural/process profiles only",
+      "label": "SDL"
     },
     {
       "id": "MT18",
       "method": "msc",
       "workarea": "WA02",
-      "views": "VW10",
+      "views": [
+        "VW10"
+      ],
       "role_prefixes": "msc",
-      "scope": "Existing bounded message-sequence profile"
+      "scope": "Existing bounded message-sequence profile",
+      "label": "MSC"
     },
     {
       "id": "MT19",
       "method": "soaml",
       "workarea": "WA02",
-      "views": "VW04 VW10",
+      "views": [
+        "VW04",
+        "VW10"
+      ],
       "role_prefixes": "soaml uml",
-      "scope": "Existing bounded service-model vocabulary/profile"
+      "scope": "Existing bounded service-model vocabulary/profile",
+      "label": "SoaML"
     },
     {
       "id": "MT20",
       "method": "uaf",
       "workarea": "WA02",
-      "views": "VW03 VW04",
+      "views": [
+        "VW03",
+        "VW04"
+      ],
       "role_prefixes": "uaf uml",
-      "scope": "Existing bounded viewpoint profiles only; no full framework certification/interchange"
+      "scope": "Existing bounded viewpoint profiles only; no full framework certification/interchange",
+      "label": "UAF"
     },
     {
       "id": "MT21",
       "method": "electrical",
       "workarea": "WA02",
-      "views": "VW03 VW04",
+      "views": [
+        "VW03",
+        "VW04"
+      ],
       "role_prefixes": "fbd ladder",
-      "scope": "Existing FBD/ladder and illustrative asset scope only; no CAD, circuit solver or normative electrical/P&ID method"
+      "scope": "Existing FBD/ladder and illustrative asset scope only; no CAD, circuit solver or normative electrical/P&ID method",
+      "label": "Electrical / control"
     },
     {
       "id": "MT22",
       "method": "chebotko",
       "workarea": "WA02",
-      "views": "VW02",
+      "views": [
+        "VW02"
+      ],
       "role_prefixes": "chebotko",
-      "scope": "Chebotko data-modeling method for Cassandra and YCQL: conceptual, workflow and logical diagrams in their published notation"
+      "scope": "Chebotko data-modeling method for Cassandra and YCQL: conceptual, workflow and logical diagrams in their published notation",
+      "label": "Chebotko"
     }
   ],
   "modules": [

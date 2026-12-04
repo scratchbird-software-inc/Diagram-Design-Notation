@@ -1,3 +1,4 @@
+import { methodNames } from '../../defaults/src/method-names.js';
 import { allNodes, decodeSources, decodedSourceSet } from '../../language/src/index.js';
 import { modelVerifier, registerModelVerifier, verifiedModel } from './model-verifiers.js';
 import { fingerprint, createContext, ComputationStopped, clone, freeze } from '../../execution/src/index.js';
@@ -494,7 +495,6 @@ export function createVerifier(runtimeOptions) {
                 diagnostics.push(issue('DDN-STANDALONE-VIEWS', 'A standalone workarea can contain only one view or document across its included files', activeWorkarea?.ref));
             const method = typeof wa.method === 'string' ? wa.method : 'ddn';
             const allowedForeign = typeof wa.allow_foreign_views === 'boolean' ? wa.allow_foreign_views : method === 'ddn';
-            const methodNames = { MT01: 'ddn', MT02: 'uml', MT03: 'chen', MT04: 'flowchart', MT05: 'bpmn', MT06: 'cmmn', MT07: 'dmn', MT08: 'c4', MT09: 'dfd', MT10: 'sysml', MT11: 'archimate', MT12: 'epc', MT13: 'idef0', MT14: 'petri', MT15: 'orm', MT16: 'vsm', MT17: 'sdl', MT18: 'msc', MT19: 'soaml', MT20: 'uaf', MT21: 'electrical' };
             const byIdentity = new Set(), byName = new Set();
             for (const record of records) {
                 if (!reachable.has(record.file))

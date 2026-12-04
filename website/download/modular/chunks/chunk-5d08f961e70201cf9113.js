@@ -1,9 +1,0 @@
-/*! DDN — Diagram Design Notation
- * Copyright (c) 2026 ScratchBird Software Inc. and DDN contributors.
- * SPDX-License-Identifier: GPL-2.0-or-later
- * Free and open-source software. See LICENSE and NOTICE.md.
- * Sponsored by ScratchBird Software Inc. — https://scratchbird.ca
- * Public project: https://github.com/ScratchBird-Software-Inc/Diagram-Design-Notation
- */
-(()=>{"use strict";const h=globalThis.DDN_MODULES;if(!h)throw Error("Missing DDN module runtime");h.register({id:"chunk-5d08f961e70201cf9113",version:"ddn-next-1",dependencies:["chunk-027e53fb5b6fa8daa952","chunk-045816c6bbd33f9a8734","chunk-1707a43479178fbeb2e2","chunk-2089f35518d4184f81c8","chunk-2bf74549083288464990","chunk-3832beda1dae9e0193cf","chunk-460b83287ba4eb99160e","chunk-84b71bfba0c4e50d7b65","chunk-8db2bf665aa9a4111008","chunk-cc7d36530ed148a502d7","chunk-d58c5f4a1d372ff2f4a5"],modules:[{id:"render-graphs-uml.js",bytes:484,sha256:"9720b135b8983526d955be9cfddfb02ff525c71f64d25bfa44fea7d02b5de628",dependencies:["shared/chunk-ZYDAH36Z.js","shared/chunk-QP73FSXX.js","shared/chunk-67KME6JD.js","shared/chunk-LWDZTQME.js","shared/chunk-ANIYDUHA.js","shared/chunk-ZHQOQ4T7.js","shared/chunk-K77VII2P.js","shared/chunk-I23HXAWP.js","shared/chunk-XL7EY5IN.js","shared/chunk-QTI3S7GH.js","shared/chunk-XLWNFKME.js"]}],hash:"d3cacfe2e23b19e98b58e26ab5eab23775d098c14abfad8e4e3c2ab8dc554315"},{"render-graphs-uml.js":function(c,d,s,e){"use strict";Object.defineProperty(d,"__esModule",{value:!0}),s("shared/chunk-ZYDAH36Z.js"),s("shared/chunk-QP73FSXX.js"),s("shared/chunk-67KME6JD.js"),s("shared/chunk-LWDZTQME.js"),s("shared/chunk-ANIYDUHA.js"),s("shared/chunk-ZHQOQ4T7.js"),s("shared/chunk-K77VII2P.js"),s("shared/chunk-I23HXAWP.js"),s("shared/chunk-XL7EY5IN.js"),s("shared/chunk-QTI3S7GH.js"),s("shared/chunk-XLWNFKME.js")}})})();
-

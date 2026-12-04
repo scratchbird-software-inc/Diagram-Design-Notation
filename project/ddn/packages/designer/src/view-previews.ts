@@ -2,6 +2,7 @@
  * Every catalogue profile has an explicit label and representative drawing.
  * This module deliberately does not load a renderer or a catalogue family. */
 import {profileLabel} from './view-labels.js';
+import { methodLabels } from '../../defaults/src/method-names.js';
 export {profileLabel} from './view-labels.js';
 type Example = readonly [label: string, drawing: string, variant?: number];
 type Drawing = readonly [drawing:string,variant?:number];
@@ -173,7 +174,7 @@ const methods: Readonly<Record<string, Example>> = {
     MT19: ['SoaML', 'services'], MT20: ['UAF', 'uaf'], MT21: ['Electrical / control', 'circuit'],
 };
 
-export const methodLabel = (id: string): string => methods[id]?.[0] ?? id;
+export const methodLabel = (id: string): string => methodLabels[id] ?? id;
 
 
 const NS = 'http://www.w3.org/2000/svg';
