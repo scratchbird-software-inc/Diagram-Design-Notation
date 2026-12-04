@@ -160,3 +160,14 @@ The schema (`metadata_kind_*`, `metadata_relation_*`) and `role-contracts.json` 
 A family set on any other role fails verification as an unknown property. Families stay broad where
 their notations are broad: `x_chen` is accepted on the 153 element roles of the Chen and ERD
 palettes, and `x_ui` on `assoc` because `wireframe.ui@2` uses it.
+
+## Diagram-type classification and derivation — 2026-12-03
+
+Owner direction (Phase 1, item 1.15). Each profile records two separate relationships, and software reads both from the codex rather than from its own tables:
+
+- **Classification** (`lineage`): where the diagram type is filed. The path is the method (for example `MT01`, DDN), the primary diagram kind (for example `VW02`, native ERD and separate ERD methods), then the profile itself. A profile with two kinds files under the first.
+- **Derivation** (`derivation`): what the profile is built on. `inherits` names the parent; the profile starts from the parent's roles, rules and presentation and refines them. A parent may belong to another method (`sysml.activity@1` is built on `uml.activity@2`). `derivation` lists the whole chain, nearest first. Chains have no cycles and every parent exists.
+- **Display names**: each profile has a `label` ("Crow's-foot ERD") and each method in `view-workarea-application.json` a `label` ("DDN", "UML"), alongside its slug. Each method's diagram kinds (`views`) are a list.
+
+The profile descriptor exposes `label`, `lineage` and `derivation`. The designer's chooser, the verifier's foreign-method check and the defaults read method slugs and names from the generated `defaults/src/method-names.ts`.
+

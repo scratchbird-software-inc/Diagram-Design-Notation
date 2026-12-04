@@ -1,3 +1,4 @@
+import {methodNames} from '../../defaults/src/method-names.js';
 import {elementPreview} from './element-preview.js';
 import {createDrawer, drawerFor} from '../../viewer/src/drawer.js';
 import {sideTabs} from '../../viewer/src/side-tabs.js';
@@ -651,8 +652,7 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
         const workarea = snapshot && records(snapshot).find(record => record.owner === 'workarea' && record.file === snapshot.rootFile)?.record;
         const rootMethod = str(workarea?.method, 'ddn'), foreign = workarea?.allow_foreign_views ?? rootMethod === 'ddn';
         const allowed = array(workarea?.allowed_profiles);
-        const names: Record<string, string> = { MT01: 'ddn', MT02: 'uml', MT03: 'chen', MT04: 'flowchart', MT05: 'bpmn', MT06: 'cmmn', MT07: 'dmn', MT08: 'c4', MT09: 'dfd', MT10: 'sysml', MT11: 'archimate', MT12: 'epc', MT13: 'idef0', MT14: 'petri', MT15: 'orm', MT16: 'vsm', MT17: 'sdl', MT18: 'msc', MT19: 'soaml', MT20: 'uaf', MT21: 'electrical' };
-        return (profileLoadingHost(handle.runtime)?.profiles ?? registrations(handle.runtime.registry).profiles ?? []).filter(profile => (foreign || names[profile.method] === rootMethod) && (!allowed.length || allowed.includes(profile.id)));
+        return (profileLoadingHost(handle.runtime)?.profiles ?? registrations(handle.runtime.registry).profiles ?? []).filter(profile => (foreign || methodNames[profile.method] === rootMethod) && (!allowed.length || allowed.includes(profile.id)));
     }
     function viewCanChooseType(view: ViewRecord): boolean {
         const decoded = runtimeState(handle.runtime).decoded, node = decoded && findNode(decoded, view.ref);

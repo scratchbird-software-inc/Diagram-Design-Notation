@@ -94,6 +94,9 @@ interface Codex {
         id: string;
         method: string;
         projection: string;
+        label: string;
+        lineage: string[];
+        derivation: string[];
     }>;
     core: Record<string, {
         payload: number;
