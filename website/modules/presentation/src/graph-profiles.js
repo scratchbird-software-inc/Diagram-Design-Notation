@@ -559,6 +559,60 @@ function timing(entries, all, profile, frame, diagnostics, unavailable, viewProp
     }
     return result;
 }
+/**
+ * quadrant.chart@1 (item 1.12a): a square plot split by two axes into four named quadrants;
+ * items are dots at x_quadrant.x / x_quadrant.y (0-1, y upward). Items without both scores are
+ * listed under the plot; notes stand to the right. assoc connectors are ordinary arrows.
+ */
+function quadrant(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const size = 520, left = frame.x + 90, top = frame.y + 80, mid = size / 2, ink = '#334155', rule = '#94a3b8';
+    const score = (e, axis) => { const v = object(metadata(e.definition.record, 'x_quadrant'))[axis]; return typeof v === 'number' && v >= 0 && v <= 1 ? v : undefined; };
+    const placed = [], unplaced = [], notes = [];
+    for (const node of nodes) {
+        if (node.definition.record.role === 'note') {
+            notes.push(node);
+            continue;
+        }
+        const x = score(node, 'x'), y = score(node, 'y');
+        if (x === undefined || y === undefined) {
+            unplaced.push(node);
+            continue;
+        }
+        const cx = left + x * size, cy = top + (1 - y) * size, title = titleOf(node.definition.record), width = graphLabelBounds(title, 0, 0, 13).width;
+        const bounds = { x: cx - 7, y: cy - 9, width: width + 22, height: 18 };
+        placed.push(changed(node, bounds, [oval({ x: cx - 6, y: cy - 6, width: 12, height: 12 }, '#2563eb', '#1e3a8a', 1.2), label(title, cx + 11, cy + 4, 13, ink)], title));
+    }
+    unplaced.forEach((node, i) => {
+        const title = titleOf(node.definition.record), y = top + size + 64 + i * 22;
+        placed.push(changed(node, { x: left, y: y - 14, width: graphLabelBounds(title, 0, 0, 13).width + 22, height: 18 }, [oval({ x: left, y: y - 10, width: 10, height: 10 }, 'none', rule, 1.2), label(title + ' (no position)', left + 16, y, 13, ink)], title));
+    });
+    let noteY = top;
+    for (const note of notes) {
+        const b = { x: left + size + 60, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        placed.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+        noteY += b.height + 20;
+    }
+    const text = (k) => str(options[k]);
+    const plot = [
+        box({ x: left, y: top, width: size, height: size }, '#f8fafc', rule, 1),
+        line([left, top + mid], [left + size, top + mid], rule, 1.5), line([left + mid, top], [left + mid, top + size], rule, 1.5),
+        ...[['q2', left + 12, top + 24, 'start'], ['q1', left + size - 12, top + 24, 'end'], ['q3', left + 12, top + size - 14, 'start'], ['q4', left + size - 12, top + size - 14, 'end']]
+            .filter(([k]) => text(k)).map(([k, x, y, anchor]) => label(text(k), x, y, 15, '#475569', { 'text-anchor': anchor, 'font-weight': 600 })),
+        ...(text('x_low') ? [label(text('x_low'), left, top + size + 22, 12, ink, { 'text-anchor': 'start' })] : []),
+        ...(text('x_high') ? [label(text('x_high'), left + size, top + size + 22, 12, ink, { 'text-anchor': 'end' })] : []),
+        ...(text('y_low') ? [label(text('y_low'), left - 10, top + size, 12, ink, { 'text-anchor': 'end' })] : []),
+        ...(text('y_high') ? [label(text('y_high'), left - 10, top + 12, 12, ink, { 'text-anchor': 'end' })] : []),
+    ];
+    const owner = placed[0] ?? nodes[0];
+    const background = owner ? [mark(owner, view, 'quadrant-plot', { x: left - 90, y: top - 10, width: size + 100, height: size + 40 }, plot, 'Quadrant plot: axes and quadrant names')] : [];
+    // Connectors run from dot to dot; the profile's default routing is straight.
+    const anchors = placed.map(p => { const d = p.item.primitives.find(q => q.kind === 'ellipse'); return d?.bounds ? { ...p, item: { ...p.item, bounds: d.bounds, hitTargets: p.item.hitTargets.map(h => ({ ...h, bounds: d.bounds })) } } : p; });
+    const obstacles = placed.map(p => p.item.bounds), reserved = [], routes = [];
+    const routed = edges.map(edge => decorateEdge(edge, anchors, all, 'quadrant.chart@1', frame, obstacles, reserved, routes, 'gap', viewProperties));
+    return [...background, ...routed, ...placed];
+}
 function fishbone(entries, all, frame, diagnostics, unavailable, viewProperties) {
     const profile = 'fishbone.basic@1', nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation'), effect = nodes.find(n => n.definition.record.role === 'quality.effect');
     if (!effect) {
@@ -886,6 +940,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: methodCaption(resolvedText(timing(entries, all, profile, frame, diagnostics, unavailable, options.viewProperties), profile), view, `Supplied time points, not a simulation · ${entries.filter(e => e.definition.record.category !== 'relation').length} participants · abstract numeric time axis in the author's unit.`), diagnostics, unavailable };
     if (contract.projection === 'fishbone')
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile), view, 'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
+    if (profile === 'quadrant.chart@1')
+        return { entries: resolvedText(quadrant(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     const originalNodes = entries.filter(e => e.definition.record.category !== 'relation');
     // A dimension's acyclic level connectors are drawn inside its box, not as arrows.
     const internal = profile === 'dimensional.star@1' ? new Set(originalNodes.filter(n => dimensionLevels(n, all).ok).map(n => refKey(n.definition.ref))) : undefined;

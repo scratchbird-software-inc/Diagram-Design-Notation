@@ -740,7 +740,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 156 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 157 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -897,6 +897,7 @@ ladder.basic@1 graph E53 L57 opts_ddn@1 defaults={"coil.mode":"normal","contact.
 wireframe.ui@2 graph E54 L23 opts_ddn@1 R297,R298,R299
 wireframe.flow@1 graph E54 L58 opts_ddn@1 defaults={"layout.algorithm":"layered","layout.direction":"down"} R300,R301,R302
 dimensional.star@1 graph E55 L59 opts_ddn@1 defaults={"layout.algorithm":"star"} R303,R304,R305,R306,R307
+quadrant.chart@1 graph E56 L23 opts_quadrant.chart@1 defaults={"layout.routing":"straight"} R308,R309,R310
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -928,6 +929,7 @@ E31=tree.event,tree.gate
 E35=family.person,family.union
 E47=petri.place,petri.transition
 E52=fbd.block,fbd.variable
+E56=note,object
 E7=uml.actor,uml.usecase
 L10=L2 + analysis.assignment
 L25=L24 + assoc
@@ -1321,6 +1323,9 @@ R304 ref runs from a fact to a dimension, from a dimension to a snowflaked dimen
 R305 part runs from a hierarchy level field to the coarser level field it rolls up to, inside one dimension. Such connectors are drawn as the dimension's level tree inside its box, fine to coarse; branching hierarchies are allowed.
 R306 A part connector between fields of different dimensions, or levels that form a cycle, produce warning DDN-DIM-LEVEL and are drawn as ordinary arrows.
 R307 The default layout is star. Nothing about model quality is checked (grain, time keys, measures).
+R308 Items are drawn as dots in a square plot at x_quadrant.x (left to right) and x_quadrant.y (bottom to top), each 0 to 1. An item without both is listed under the plot and gives warning DDN-QUADRANT-POSITION.
+R309 Projection options x_low, x_high, y_low and y_high label the axis ends; q1 to q4 name the quadrants (q1 top right, q2 top left, q3 bottom left, q4 bottom right).
+R310 assoc connectors are optional arrows between items. Notes are drawn beside the plot.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1687,7 +1692,7 @@ meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_o
 meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
 meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object}
 meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
-meta_object=meta_api+{x_partition:partial_x_partition_object}
+meta_object=meta_api+{x_partition:partial_x_partition_object;x_quadrant:partial_x_quadrant_object}
 meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
 meta_petri.place=meta_dfd.store+{x_petri:meta_x_petri_object}
 meta_req.implementation=meta_dfd.store+{x_evidence:partial_x_evidence_object}
@@ -1765,6 +1770,7 @@ opts_decision.rules@1=opts_chen.nary@3+{records:(reference|refs);inputs:(refs|st
 opts_fishbone.basic@1=opts_chen.nary@3+{effect:text;relation:id}
 opts_geo.outline@1=opts_chen.nary@3+{records:(reference|refs);mark:"bar"|"point"|"line"|"area"|"pie"|"donut"|"radar"|"funnel"|"gauge"|"candlestick"|"treemap"|"sankey"|"histogram"|"density"|"qq"|"quantiledot"|"dotplot"|"boxplot"|"violin"|"beeswarm"|"topk"|"tidytree"|"radialtree"|"circlepack"|"sunburst"|"packedbubble"|"heatmap"|"densityheatmap"|"calendar"|"parallelcoords"|"wordcloud"|"arc"|"force"|"edgebundle"|"outline"|"symbol"|"choropleth";x:text;y:text;value:text;size:text;unit:text;filter:filters;order:ordering;missing:"error"|"skip"|"gap";geography:text;method:"mercator"|"equirectangular"|"albers"|"orthographic"|"equalEarth"|"cartesian";graticule:bool}
 opts_matrix.bcg@1=opts_chen.nary@3+{write_data:bool;rows:(refs|strings);columns:(positive_integer|columns|refs);relation:id;value:text;duplicates:"error"|"join"|"first"|"last"|"sum";encoding:{mode:id;scale:id;colors:strings;domain:bounds;range:bounds;labels:list<(text|number|bool)>(1..12) unique;boundaries:list<number>(2..13)}}
+opts_quadrant.chart@1=opts_ddn@1+{x_low:label;x_high:label;y_low:label;y_high:label;q1:label;q2:label;q3:label;q4:label}
 opts_table.records@1=opts_chen.nary@3+{records:(reference|refs);columns:(positive_integer|columns|refs);filter:filters;order:ordering;missing:"error"|"skip"|"gap"}
 opts_timeline.basic@1=opts_chen.nary@3+{records:(reference|refs);start:text;end:text;label:text;dependencies:refs;filter:filters;order:ordering;fiscal_year_start:int>=1<=12;calendar:text;timezone:text}
 order_direction="asc"|"desc"
@@ -1813,6 +1819,7 @@ partial_x_objectified_object={name:text len>=1}
 partial_x_partition_object={lane:text len>=1}
 partial_x_planning_object={items:list<text len>=1>(1..10)}
 partial_x_port_port={type:"proxy"|"full";conjugated:bool;multiplicity:text len>=1;nested:list<{name:text len>=1;direction:"in"|"out"|"inout";type:"proxy"|"full"}>(1..4)}
+partial_x_quadrant_object={x:num>=0<=1;y:num>=0<=1}
 partial_x_requirement_object={id:id;owner:ref_or_text;acceptance:ref_or_text;state:"proposed"|"required"|"accepted"|"rejected"|"waived";evidence:refs}
 partial_x_rule_object={inputs:json_record;outputs:json_record;priority:integer;condition:guard;annotation:text}
 partial_x_sentry_object={on:"entry"|"exit";attach:{*:json_value};on_part:{*:json_value};if_part:text len>=1}

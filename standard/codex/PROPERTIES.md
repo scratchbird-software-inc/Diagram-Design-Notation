@@ -723,6 +723,14 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | view_definition | `projection.options.height` | {"kind":"absent"} | true | authored | Retained projection height; admitted only by the selected profile and mark. |
 | view_definition | `projection.options.inner_radius` | {"kind":"absent"} | true | authored | Retained projection inner_radius; admitted only by the selected profile and mark. |
 | view_definition | `projection.options.depth` | {"kind":"absent"} | true | authored | Retained projection depth; admitted only by the selected profile and mark. |
+| view_definition | `projection.options.x_low` | {"kind":"absent"} | false | authored | Quadrant chart: label of the low end of the x axis. |
+| view_definition | `projection.options.x_high` | {"kind":"absent"} | false | authored | Quadrant chart: label of the high end of the x axis. |
+| view_definition | `projection.options.y_low` | {"kind":"absent"} | false | authored | Quadrant chart: label of the low end of the y axis. |
+| view_definition | `projection.options.y_high` | {"kind":"absent"} | false | authored | Quadrant chart: label of the high end of the y axis. |
+| view_definition | `projection.options.q1` | {"kind":"absent"} | false | authored | Quadrant chart: name of the top-right quadrant. |
+| view_definition | `projection.options.q2` | {"kind":"absent"} | false | authored | Quadrant chart: name of the top-left quadrant. |
+| view_definition | `projection.options.q3` | {"kind":"absent"} | false | authored | Quadrant chart: name of the bottom-left quadrant. |
+| view_definition | `projection.options.q4` | {"kind":"absent"} | false | authored | Quadrant chart: name of the bottom-right quadrant. |
 | view_definition | `animation.label` | {"kind":"absent"} | false | authored | Retained flow label; admitted only by the selected profile and mark. |
 | view_definition | `animation.steps` | {"kind":"absent"} | false | authored | Retained flow steps; admitted only by the selected profile and mark. |
 | view_definition | `animation.marker` | {"kind":"absent"} | false | authored | Retained flow marker; admitted only by the selected profile and mark. |

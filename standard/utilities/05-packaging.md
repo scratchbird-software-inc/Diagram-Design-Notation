@@ -28,7 +28,7 @@ These are proposed packaging routes. A route is not evidence that its implementa
 
 The **native distribution** contains `ddn@1`, `mindmap.basic@1`, `concept.map@1` and `table.records@1`, with native draft/table/note handling, shared surfaces and native workarea navigation. Native ERD uses the native DDN catalogue/element contracts; it must not inherit Chen or crow's-foot constraints. Additional catalogue subtypes use their codex mappings and any required profile packs. Native-only packaging is not a restriction on the full standard.
 
-The **complete offline distribution** includes all 156 retained profile descriptors, their rule and projection packs, and all required editor descriptors. Specialized exports remain separate capabilities unless bundled explicitly. Completeness means the bounded scope of each retained contract, not unrestricted conformance to every external notation standard.
+The **complete offline distribution** includes all 157 retained profile descriptors, their rule and projection packs, and all required editor descriptors. Specialized exports remain separate capabilities unless bundled explicitly. Completeness means the bounded scope of each retained contract, not unrestricted conformance to every external notation standard.
 
 Descriptors are generated from the authoritative codex at build time. Runtime bundles contain compact applicable fields/checks and lazily exposed help text, not copies of all expanded planning schemas, witnesses and example workspaces. A searchable reference/help pack can be shipped separately. Module manifests MUST distinguish required, optional and worker dependencies; payload accounting includes all transitive dependencies.
 

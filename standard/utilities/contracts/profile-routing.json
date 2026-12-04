@@ -15604,6 +15604,60 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "quadrant.chart@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/quadrant.chart@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/quadrant.chart@1",
+      "schema_definition": "profile_quadrant.chart@1",
+      "catalogue": [
+        "BF018"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "Items are drawn as dots in a square plot at x_quadrant.x (left to right) and x_quadrant.y (bottom to top), each 0 to 1. An item without both is listed under the plot and gives warning DDN-QUADRANT-POSITION.",
+        "Projection options x_low, x_high, y_low and y_high label the axis ends; q1 to q4 name the quadrants (q1 top right, q2 top left, q3 bottom left, q4 bottom right).",
+        "assoc connectors are optional arrows between items. Notes are drawn beside the plot."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Quadrant chart: a square plot divided by two axes into four named quadrants, with items placed by two scores (x and y, 0 to 1). Display only: scores are authored, never computed.",
+      "exclusions": [
+        "computing scores from data",
+        "more than two axes"
+      ],
+      "editor_requirements": [
+        "Create items and set their two scores; name the axes and the quadrants in the view options."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "quadrant-chart"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/quadrant-chart-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "dimensional.star@1",
       "method": "MT01",
       "workarea": "WA01",

@@ -9,7 +9,7 @@ const root=fileURLToPath(new URL('../../../../',import.meta.url)),site=join(root
 const catalogue=JSON.parse(readFileSync(join(site,'gallery/catalogue.json'))),manifest=JSON.parse(readFileSync(join(site,'gallery/conversion-manifest.json')));
 const all=(dir)=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?all(join(dir,e.name)):[join(dir,e.name)]);
 test('DDN website preserves original profiles, variation sheets and every inventoried view',()=>{
- assert.equal(catalogue.profiles.length,154);assert.equal(new Set(catalogue.profiles.map(p=>p.id)).size,154);assert.equal(manifest.examples.length,163);assert.equal(catalogue.sheets.length,9);assert.equal(catalogue.corpus.length,172);assert.equal(catalogue.corpus.reduce((n,e)=>n+e.views.length,0),484);assert.deepEqual(manifest.conflicts,[]);
+ assert.equal(catalogue.profiles.length,155);assert.equal(new Set(catalogue.profiles.map(p=>p.id)).size,155);assert.equal(manifest.examples.length,163);assert.equal(catalogue.sheets.length,9);assert.equal(catalogue.corpus.length,173);assert.equal(catalogue.corpus.reduce((n,e)=>n+e.views.length,0),485);assert.deepEqual(manifest.conflicts,[]);
  for(const original of manifest.examples)assert.ok(catalogue.corpus.some(e=>e.entry===original.entry&&e.views.length===original.views.length));
  for(const item of [...catalogue.profiles,...catalogue.sheets.flatMap(s=>s.items),...catalogue.corpus]){assert.ok(existsSync(join(site,item.entry)),item.entry);assert.ok(existsSync(join(site,item.svg)),item.svg);assert.match(readFileSync(join(site,item.svg),'utf8'),/<svg/);}
 });

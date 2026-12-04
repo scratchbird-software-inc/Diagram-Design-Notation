@@ -66,6 +66,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'matrix.storymap@1': ['storymap'],
     'erd.crowfoot@1': ['erd', 1],
     'dimensional.star@1': ['star'],
+    'quadrant.chart@1': ['quadrant'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
