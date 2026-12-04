@@ -1,0 +1,23 @@
+version ddn-next-1
+
+workarea Shop
+    with
+        style.theme dark
+
+element Customer as entity
+element Order as entity
+element Invoice as entity
+    with
+        style.theme night
+
+view "Uses the workarea theme" as "ddn@1"
+    use Customer
+
+view "Own theme" as "ddn@1"
+    with
+        style.theme forest
+    use Customer
+    use Order
+        with
+            style.theme neutral
+    use Invoice

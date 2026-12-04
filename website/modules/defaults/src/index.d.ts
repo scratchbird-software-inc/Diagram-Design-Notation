@@ -24,6 +24,8 @@ export interface StyleRule extends DefaultRule {
 }
 export interface ResolutionContext {
     theme?: string;
+    /** Where an inherited theme was set: 'file:view' or 'file:workarea' (item 1.9). */
+    themeOrigin?: string;
     /** Standard fallback inherited from a fixed dashboard view, before CSS/file settings. */
     surfacePreset?: string;
     surfaceTypography?: {
@@ -53,6 +55,8 @@ export interface Resolution {
     }[];
     diagnostics: Diagnostic[];
 }
+/** Registered theme names (item 1.9); `default` sets no colours. */
+export declare const themeNames: readonly string[];
 /** Checks a single supplied setting using the exact generated owner/role schema. */
 export declare function validateProperty(owner: string, path: string, value: Json, context?: Pick<ResolutionContext, 'role' | 'profile' | 'category'>): Diagnostic[];
 /** Resolves omission without mutating source or manufacturing missing semantic facts. */

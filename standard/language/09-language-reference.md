@@ -493,6 +493,26 @@ view "customer" as "ddn@1"
 
 `route.continue` on a connector's appearance names the view that shows the far end; the viewer opens it when the marker is double-clicked, and the verifier warns (`DDN-CONTINUE-TARGET`) when that view does not show the far item or is not a view. Without it the marker is only a visual sign; the viewer never guesses a view. If the shown item appears more than once, the marker starts from its first appearance unless `route.from` names one. Continuations are drawn for graph diagram types (`ddn@1`, ERD, UML structure and similar); elsewhere `show` produces the warning `DDN-CONTINUE-UNSUPPORTED` and nothing is drawn.
 
+## Themes
+
+A theme sets an item's background, surface, text, line and accent colours together. The registered themes are `base`, `neutral`, `dark`, `night` and `forest`; `default` sets no colours. A theme name that is not registered gives the warning `DDN-THEME-UNKNOWN`, and the item is drawn as `default`.
+
+```text
+workarea Shop
+    with
+        style.theme dark
+
+view "Sales" as "ddn@1"
+    with
+        style.theme forest
+    use Customer
+    use Order
+        with
+            style.theme neutral
+```
+
+Themes cascade, and the nearest setting wins: workarea → view → element → appearance. A workarea theme reaches every view without its own theme and every element drawn there; a view theme reaches its items; an element's own theme applies in every view; an appearance's applies only to that use. At each level the file beats CSS, which beats the standard defaults, and a colour set explicitly on an item is never replaced by a theme colour. Every item reports the theme in effect and where it was set, so inspectors and exports agree with the picture. A view placement's theme applies only to that view's frame on the workarea canvas; document and publication themes apply only to their output chrome.
+
 ## Documents and output
 
 A document is an output-oriented view, with the same file-wide naming and active-workarea membership as other views:

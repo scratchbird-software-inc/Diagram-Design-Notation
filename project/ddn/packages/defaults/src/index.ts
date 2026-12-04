@@ -28,6 +28,8 @@ export interface StyleRule extends DefaultRule {
 }
 export interface ResolutionContext {
     theme?: string;
+    /** Where an inherited theme was set: 'file:view' or 'file:workarea' (item 1.9). */
+    themeOrigin?: string;
     /** Standard fallback inherited from a fixed dashboard view, before CSS/file settings. */
     surfacePreset?: string;
     surfaceTypography?: { font: string; fontSize: number };
@@ -59,7 +61,7 @@ const schemas: Record<string, string> = { data: 'data_record', source: 'source_r
 const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const own = (v: object, k: string) => Object.prototype.hasOwnProperty.call(v, k);
 // Versioned presentation presets. File and CSS paint settings retain priority.
-const viewThemes = new WeakMap<ModelSnapshot, Map<string, { theme: string; typography?: { font: string; fontSize: number } }>>();
+const viewThemes = new WeakMap<ModelSnapshot, Map<string, { theme?: string; themeOrigin?: string; typography?: { font: string; fontSize: number } }>>();
 interface SnapshotRecords {
     records: ReturnType<typeof indexRecords>;
     files: ReturnType<typeof bundleFiles>;
@@ -105,6 +107,8 @@ const themePaint: Record<string, { background: string; surface: string; ink: str
     night: { background: '#2d3b50', surface: '#394b63', ink: '#f1f5fc', rule: '#93a8c1', accent: '#c3daff' },
     forest: { background: '#f2f6ef', surface: '#fbfdf9', ink: '#20342b', rule: '#d6e0d0', accent: '#375a42' },
 };
+/** Registered theme names (item 1.9); `default` sets no colours. */
+export const themeNames: readonly string[] = Object.freeze(['default', ...Object.keys(themePaint)]);
 const defs = new Map<string, PropertyDefinition[]>();
 let definitionsReady=false;
 function ownerDefinitions(owner:string):PropertyDefinition[]|undefined{
@@ -338,7 +342,11 @@ export function resolve(record: Record<string, Json>, owner: string, context: Re
         merge(values, inherited, 'file:definition', origins);
     }
     merge(values, record, owner === 'appearance' || owner === 'view_placement' ? 'file:occurrence' : 'file:definition', origins);
-    const theme = String(origins.get('style.theme')?.startsWith('file:') || origins.get('style.theme') === 'css' ? getPath(values, 'style.theme') : context.theme ?? getPath(values, 'style.theme'));
+    const ownTheme = origins.get('style.theme')?.startsWith('file:') || origins.get('style.theme') === 'css';
+    // Theme cascade (item 1.9): workarea → view → element → appearance, nearest wins.
+    // An inherited theme is reported as the item's own value, with where it was set.
+    if (!ownTheme && context.theme !== undefined) set('style.theme', context.theme, context.themeOrigin ?? 'file:view');
+    const theme = String(getPath(values, 'style.theme'));
     const paint = themePaint[theme];
     if (paint && ['definition', 'appearance', 'view_definition', 'workarea'].includes(owner)) {
         for (const [path, value] of Object.entries({ 'background.color': owner === 'view_definition' || owner === 'workarea' ? paint.background : paint.surface, 'text.color': paint.ink, 'border.color': paint.rule, 'symbol.color': paint.accent, 'symbol.fill': paint.surface, 'stroke.color': paint.accent })) {
@@ -433,7 +441,19 @@ export function resolveProperties(snapshot: ModelSnapshot, target: Ref, context:
     };
     const profile = typeof view?.record.profile === 'string' ? view.record.profile : typeof item.record.profile === 'string' ? item.record.profile : 'ddn@1';
     const method = view ? methodNames[getProfile(profile)?.method ?? ''] : typeof wa?.method === 'string' ? wa.method : 'ddn';
-    let theme: string | undefined, surfaceTypography: ResolutionContext['surfaceTypography'];
+    let theme: string | undefined, themeOrigin: string | undefined, surfaceTypography: ResolutionContext['surfaceTypography'];
+    // A workarea theme reaches views without their own and elements resolved outside a view.
+    const workareaRecord = item.owner === 'workarea' ? undefined : records.find(r => r.owner === 'workarea' && r.file === snapshot.rootFile);
+    const workareaTheme = () => {
+        if (!workareaRecord) return undefined;
+        const resolved = resolveProperties(snapshot, workareaRecord.ref, { styles: context.styles ?? [] });
+        const origin = resolved.properties.find(p => p.path === 'style.theme')?.origin;
+        return origin?.startsWith('file:') || origin === 'css' ? String(getPath(resolved.values, 'style.theme')) : undefined;
+    };
+    if (item.owner === 'view_definition' || item.owner === 'document' || !view && item.owner === 'definition') {
+        const inherited = workareaTheme();
+        if (inherited !== undefined) { theme = inherited; themeOrigin = 'file:workarea'; }
+    }
     const surfacePreset = getPath(view?.record, 'surface.preset');
     if (view && item.owner !== 'view_definition' && item.owner !== 'document') {
         let cache = viewThemes.get(snapshot);
@@ -441,15 +461,19 @@ export function resolveProperties(snapshot: ModelSnapshot, target: Ref, context:
         const key = JSON.stringify([view.ref, context.styles ?? []]);
         let settings = cache.get(key);
         if (settings === undefined) {
-            const values = resolveProperties(snapshot, view.ref, { styles: context.styles ?? [] }).values;
+            const viewResolution = resolveProperties(snapshot, view.ref, { styles: context.styles ?? [] }), values = viewResolution.values;
             const surface = getViewSurfacePreset(surfacePreset);
-            settings = {theme: String(getPath(values, 'style.theme') ?? 'default'), ...(surface && surface.id !== 'dynamic' ? {typography: {font: String(getPath(values, 'style.font') ?? 'sans'), fontSize: Number(getPath(values, 'style.font_size') ?? 24)}} : {})};
+            // Only a theme set by the file or CSS (on the view or its workarea) is passed down.
+            const viewThemeOrigin = viewResolution.properties.find(p => p.path === 'style.theme')?.origin;
+            const inheritedTheme = viewThemeOrigin?.startsWith('file:') || viewThemeOrigin === 'css';
+            settings = {...(inheritedTheme ? {theme: String(getPath(values, 'style.theme')), themeOrigin: viewThemeOrigin === 'file:workarea' ? 'file:workarea' : 'file:view'} : {}), ...(surface && surface.id !== 'dynamic' ? {typography: {font: String(getPath(values, 'style.font') ?? 'sans'), fontSize: Number(getPath(values, 'style.font_size') ?? 24)}} : {})};
             if (cache.size > 512) cache.clear();
             cache.set(key, settings);
         }
-        theme = settings.theme; surfaceTypography = settings.typography;
+        if (settings.theme !== undefined) { theme = settings.theme; themeOrigin = settings.themeOrigin; }
+        surfaceTypography = settings.typography;
     }
-    const resolved = resolve(item.record, item.owner, { ...(typeof theme === 'string' ? { theme } : {}), ...(typeof surfacePreset === 'string' ? {surfacePreset} : {}), ...(surfaceTypography ? {surfaceTypography} : {}), file: definitionRecord?.file ?? item.file, ...(method ? {method} : {}), profile, ...(typeof view?.record.subtype === 'string' ? { subtype: view.record.subtype } : Array.isArray(view?.record.subtype) ? { subtype: view.record.subtype.filter((x): x is string => typeof x === 'string') } : {}), ...(typeof view?.record.catalogue === 'string' ? { catalogue: view.record.catalogue } : {}), ...(typeof definitionRecord?.record.role === 'string' ? { role: definitionRecord.record.role } : {}), ...(typeof definitionRecord?.record.category === 'string' ? { category: definitionRecord.record.category } : {}), ...(definitionRecord ? { definition: definitionRecord.record } : {}), fileDefaults: rules(file?.defaults), workareaDefaults: defaultProviders(wa?.defaults, snapshot.rootFile), viewDefaults: [...defaultProviders(view?.record.defaults, view?.file ?? item.file), ...rules(view?.record.role_defaults)], styles: styleRules });
+    const resolved = resolve(item.record, item.owner, { ...(typeof theme === 'string' ? { theme } : {}), ...(themeOrigin ? { themeOrigin } : {}), ...(typeof surfacePreset === 'string' ? {surfacePreset} : {}), ...(surfaceTypography ? {surfaceTypography} : {}), file: definitionRecord?.file ?? item.file, ...(method ? {method} : {}), profile, ...(typeof view?.record.subtype === 'string' ? { subtype: view.record.subtype } : Array.isArray(view?.record.subtype) ? { subtype: view.record.subtype.filter((x): x is string => typeof x === 'string') } : {}), ...(typeof view?.record.catalogue === 'string' ? { catalogue: view.record.catalogue } : {}), ...(typeof definitionRecord?.record.role === 'string' ? { role: definitionRecord.record.role } : {}), ...(typeof definitionRecord?.record.category === 'string' ? { category: definitionRecord.record.category } : {}), ...(definitionRecord ? { definition: definitionRecord.record } : {}), fileDefaults: rules(file?.defaults), workareaDefaults: defaultProviders(wa?.defaults, snapshot.rootFile), viewDefaults: [...defaultProviders(view?.record.defaults, view?.file ?? item.file), ...rules(view?.record.role_defaults)], styles: styleRules });
     resolved.diagnostics.unshift(...providerDiagnostics);
     return resolved;
 }

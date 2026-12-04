@@ -7,7 +7,7 @@ import { fingerprint, createContext, ComputationStopped, clone, freeze, type Acc
 import { normalizeLocation } from '../../model/src/index.js';
 import { bundleFiles, getProfile, indexRecords, enclosingDefinitions, nativeProfileDiagnostics, normalizedReference, resolveRecord as resolveUnindexedRecord, roleDescriptor, coreTypeDescriptor, coreDescriptor, safeLocation, type IndexedRecord } from '../../profiles/src/core.js';
 import { codex, getPath, isRecord, stableStringify, stableStringifyLength, validateSchema } from '../../profiles/src/schema-core.js';
-import { resolveProperties } from '../../defaults/src/index.js';
+import { resolveProperties, themeNames } from '../../defaults/src/index.js';
 const levelOrder = ['decode', 'structural', 'semantic', 'review', 'publication'];
 type DecodedVerifier = (input: ModelSnapshot, options: VerifyOptions, diagnostics: readonly Diagnostic[]) => Promise<VerificationReport>;
 const decodedVerifiers = new WeakMap<Verifier, DecodedVerifier>();
@@ -478,6 +478,13 @@ export function createVerifier(runtimeOptions: RuntimeOptions): Verifier {
                 const named = namedInFile.get(record.file + '\0' + record.ref.id.normalize('NFC'));
                 if (named && named.id !== record.ref.id)
                     diagnostics.push({ code: 'DDN-NAME-ID-COLLISION', severity: 'warning', message: 'The id "' + record.ref.id + '" is also the name of another item in this file; a reference spelled "' + record.ref.id + '" resolves to that name', target: record.ref });
+            }
+            // A theme name must be registered (item 1.9); an unknown one is drawn as default.
+            for (const record of records) {
+                if (!reachable.has(record.file)) continue;
+                const theme = getPath(record.record, 'style.theme');
+                if (typeof theme === 'string' && !themeNames.includes(theme))
+                    diagnostics.push({ code: 'DDN-THEME-UNKNOWN', severity: 'warning', message: 'Unknown theme "' + theme + '"; it is drawn as default. Registered themes: ' + themeNames.join(', '), target: record.ref });
             }
             // refines and implements run from a more detailed modelling level to a less detailed one.
             const levels = ['conceptual', 'logical', 'physical', 'deployment'];

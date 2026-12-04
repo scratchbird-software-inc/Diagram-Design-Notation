@@ -6198,9 +6198,10 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Registered palette; exact profile/theme capability validation applies.",
+      "meaning": "Theme for this element in every view; wins over its view's and the workarea's theme. An appearance's own theme wins over it.",
       "provenance": [
-        "baseline:surface/SF128"
+        "baseline:surface/SF128",
+        "owner:2026-12-03:item-1.9"
       ],
       "version": "ddn-next-1",
       "baseline_property": "SF128",
@@ -6221,9 +6222,10 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Registered palette; exact profile/theme capability validation applies.",
+      "meaning": "Theme for this view's items; without it the workarea theme applies. An element's or appearance's own theme wins. base, neutral, dark, night, forest or default.",
       "provenance": [
-        "baseline:surface/SF128"
+        "baseline:surface/SF128",
+        "owner:2026-12-03:item-1.9"
       ],
       "version": "ddn-next-1",
       "baseline_property": "SF128",
@@ -6244,9 +6246,10 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Registered palette; exact profile/theme capability validation applies.",
+      "meaning": "Theme for this placed view's frame on the workarea canvas only; it does not change the view's items.",
       "provenance": [
-        "baseline:surface/SF128"
+        "baseline:surface/SF128",
+        "owner:2026-12-03:item-1.9"
       ],
       "version": "ddn-next-1",
       "baseline_property": "SF128",
@@ -6267,9 +6270,10 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Registered palette; exact profile/theme capability validation applies.",
+      "meaning": "Theme for this one use of an element in one view; wins over the element's, the view's and the workarea's theme.",
       "provenance": [
-        "baseline:surface/SF128"
+        "baseline:surface/SF128",
+        "owner:2026-12-03:item-1.9"
       ],
       "version": "ddn-next-1",
       "baseline_property": "SF128",
@@ -6290,9 +6294,10 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Registered palette; exact profile/theme capability validation applies.",
+      "meaning": "Theme for the whole workarea: base, neutral, dark, night or forest (default sets no colours). Reaches every view without its own theme and every element drawn there; an unknown name warns (DDN-THEME-UNKNOWN) and is drawn as default.",
       "provenance": [
-        "baseline:surface/SF128"
+        "baseline:surface/SF128",
+        "owner:2026-12-03:item-1.9"
       ],
       "version": "ddn-next-1",
       "baseline_property": "SF128",
@@ -6313,9 +6318,10 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Registered palette; exact profile/theme capability validation applies.",
+      "meaning": "Theme for the publication's output chrome only; it does not change the items of included views.",
       "provenance": [
-        "baseline:surface/SF128"
+        "baseline:surface/SF128",
+        "owner:2026-12-03:item-1.9"
       ],
       "version": "ddn-next-1",
       "baseline_property": "SF128",
@@ -20094,9 +20100,10 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Registered palette; exact profile/theme capability validation applies.",
+      "meaning": "Theme for the document's output chrome only; it does not change the items of included views.",
       "provenance": [
-        "owner:document-is-view; baseline:surface/SF128"
+        "owner:document-is-view; baseline:surface/SF128",
+        "owner:2026-12-03:item-1.9"
       ],
       "version": "ddn-next-1",
       "settable": true,
