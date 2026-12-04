@@ -58,7 +58,7 @@ test('offline designer shell synchronizes visual edits and source edits in both 
    await page.locator('.ddn-viewer-stage [data-ref][aria-label="Customer"]').dblclick();
    await inlineName(page,'Customer records');
    assert.match(await editor.inputValue(),/Customer records/);
-   await editor.fill(await editor.inputValue()+'\n    AddedFromSource\n');await page.getByRole('button',{name:'Apply source',exact:true}).click();
+   await editor.fill(await editor.inputValue()+'\n    AddedFromSource\n');await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
    await page.locator('.ddn-viewer-stage [data-ref][aria-label="AddedFromSource"]').waitFor();await workerEvidence(page);
    await page.screenshot({path:join(reports,'standalone-designer.png'),fullPage:true});assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
  }finally{await context.close();}

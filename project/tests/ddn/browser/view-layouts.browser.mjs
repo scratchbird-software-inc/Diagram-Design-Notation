@@ -30,7 +30,7 @@ async function create(page,preset='dynamic',name='Sales') {
     await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).whenRendered());
 }
 async function load(page,text) {
-    await source(page).fill(text);await page.getByRole('button',{name:'Apply source',exact:true}).click();
+    await source(page).fill(text);await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
     await page.waitForFunction(text=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime.sources().files[0].text===text,text);
     await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).whenRendered());
 }

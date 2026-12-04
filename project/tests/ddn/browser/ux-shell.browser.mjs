@@ -196,7 +196,7 @@ test('Download still materializes explicitly requested live-data snapshots', asy
     const s = await session(); const {page} = s;
     try {
         await source(page).fill('source Live as host\n    with\n        channel updates\ndata Rows from Live\n    with\n        persist snapshot\nview Grid as table.records@1\n    with\n        projection.options\n            records Rows\n            columns 2\n            missing gap\n');
-        await page.getByRole('button', {name: 'Apply source', exact: true}).click();
+        await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
         await page.waitForFunction(() => DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime.sources().files[0].text.includes('source Live'));
         await page.evaluate(async () => {
             const runtime = DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime;
@@ -210,7 +210,7 @@ test('Download still materializes explicitly requested live-data snapshots', asy
 test('mobile palette and inspector remain usable together without clipping the canvas', async () => {
     const s = await session(); const {page} = s;
     try {
-        await source(page).fill('erd Main\n    Customer\n'); await page.getByRole('button', {name: 'Apply source', exact: true}).click();
+        await source(page).fill('erd Main\n    Customer\n'); await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
         await page.waitForFunction(() => DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene()?.entries.some(entry => entry.definition.record.name === 'Customer'));
         await page.getByRole('button', {name: 'Add element', exact: true}).click();
         await page.evaluate(() => {
