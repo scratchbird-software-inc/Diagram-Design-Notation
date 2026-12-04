@@ -10,7 +10,7 @@ scores. It is display only: scores are written by the author, never computed.
 |---|---|
 | `object` | A dot at its scores, with its title beside it. This is the only element type, so `as` may be omitted (`element "Offline mode"`). |
 | `note` | A note beside the plot |
-| `assoc` | An optional arrow between two items, for example "builds on". The only connector type, so `as` may be omitted. |
+| `assoc` | An optional arrow between two items (an open arrowhead at the target), for example "builds on". The only connector type, so `as` may be omitted. |
 
 ## Position (`metadata.x_quadrant`)
 

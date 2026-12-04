@@ -47,6 +47,7 @@ test('items are drawn in their domain in the standard arrangement, with names, p
  assert.ok(cliff.every(p=>Number(p.d.match(/^M([\d.]+)/)[1])===mx),'on the clear/chaotic boundary');
  assert.ok(all.some(i=>texts(i).includes('Vendor contract renewal (no domain)')));
  assert.ok(all.some(i=>i.layer==='relations'),'the movement arrow is drawn');
+ assert.ok(all.filter(i=>i.layer==='relations').every(i=>i.primitives.filter(p=>p.kind==='path').length>=2),'drawn with an arrowhead');
 });
 test('an unknown domain is rejected',async()=>{
  assert.equal((await verify(example.replace('domain chaotic','domain disorder'))).outcome,'invalid');
