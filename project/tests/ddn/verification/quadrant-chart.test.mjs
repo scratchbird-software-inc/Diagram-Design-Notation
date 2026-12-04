@@ -40,6 +40,7 @@ test('items are placed by their scores, y upward, with labels and quadrant names
  assert.ok(plot,'quadrant names drawn');for(const t of ['Major projects','Fill-ins','Thankless tasks','Low effort','High effort','Low value','High value'])assert.ok(texts(plot).includes(t),t);
  assert.ok(all.some(i=>texts(i).includes('Audit export (no position)')));
  assert.ok(all.some(i=>i.layer==='relations'),'the builds-on arrow is drawn');
+ assert.ok(all.filter(i=>i.layer==='relations').every(i=>i.primitives.filter(p=>p.kind==='path').length>=2),'drawn with an arrowhead');
 });
 test('as may be omitted; scores outside 0 to 1 are rejected',async()=>{
  const bad=example.replace('x 0.2\n','x 1.5\n');

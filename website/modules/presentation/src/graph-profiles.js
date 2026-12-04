@@ -611,7 +611,7 @@ function quadrant(entries, all, frame, viewProperties, view) {
     const anchors = placed.map(p => { const d = p.item.primitives.find(q => q.kind === 'ellipse'); return d?.bounds ? { ...p, item: { ...p.item, bounds: d.bounds, hitTargets: p.item.hitTargets.map(h => ({ ...h, bounds: d.bounds })) } } : p; });
     // placeGraphLabel keeps captions below obstacles[0], so the band above the plot comes first.
     const obstacles = [{ x: left, y: frame.y, width: size, height: top - frame.y - 10 }, ...placed.map(p => p.item.bounds)], reserved = [], routes = [];
-    const routed = edges.map(edge => decorateEdge(edge, anchors, all, 'quadrant.chart@1', frame, obstacles, reserved, routes, 'gap', viewProperties));
+    const routed = edges.map(edge => decorateEdge(withArrowhead(edge), anchors, all, 'quadrant.chart@1', frame, obstacles, reserved, routes, 'gap', viewProperties));
     return [...background, ...routed, ...placed];
 }
 /**
@@ -686,7 +686,7 @@ function cynefin(entries, all, frame, viewProperties, view) {
     const background = owner ? [mark(owner, view, 'cynefin-canvas', { x: left, y: top, width, height }, canvas, 'Cynefin canvas: domains, response patterns and the cliff')] : [];
     // placeGraphLabel keeps captions below obstacles[0], so the band above the canvas comes first; the band to its left keeps captions on the page.
     const obstacles = [{ x: left, y: frame.y, width, height: top - frame.y }, { x: left - 400, y: frame.y, width: 400, height: height + 200 }, ...placed.map(p => p.item.bounds)], reserved = [], routes = [];
-    const routed = edges.map(edge => decorateEdge(edge, placed, all, 'cynefin.domains@1', frame, obstacles, reserved, routes, 'gap', viewProperties));
+    const routed = edges.map(edge => decorateEdge(withArrowhead(edge), placed, all, 'cynefin.domains@1', frame, obstacles, reserved, routes, 'gap', viewProperties));
     return [...background, ...routed, ...placed];
 }
 /**

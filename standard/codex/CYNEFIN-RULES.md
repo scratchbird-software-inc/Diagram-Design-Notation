@@ -11,7 +11,7 @@ is placed in a domain. It is display only: the domain is written by the author, 
 |---|---|
 | `object` | A labelled chip inside its domain. This is the only element type, so `as` may be omitted (`element "Production outage"`). |
 | `note` | A note beside the canvas |
-| `assoc` | An optional arrow between two items, for example movement from one domain to another. The only connector type, so `as` may be omitted. |
+| `assoc` | An optional arrow between two items (an open arrowhead at the target), for example movement from one domain to another. The only connector type, so `as` may be omitted. |
 
 ## Domain (`metadata.x_cynefin`)
 
