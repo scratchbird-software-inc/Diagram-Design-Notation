@@ -53,6 +53,8 @@ export interface Viewer {
 }
 export interface DesignerOptions {
   readonly controls?: 'standard' | 'host'; readonly authority: AuthorityProvider;
+  /** Designer plan D3b: show the live "DDN source" drawer (default true). Hosts with their own source panel pass false. */
+  readonly sourcePanel?: boolean;
   readonly history?: { readonly maxCommands: number; readonly maxBytes: number };
 }
 export interface SaveArtifact { readonly name: string; readonly blob: Blob; readonly revision: RevisionVector }

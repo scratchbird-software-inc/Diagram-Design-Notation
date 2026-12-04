@@ -20,7 +20,7 @@ Object.defineProperty(globalThis, 'DDN', { configurable: true, value: Object.fre
 mountShell({
     edition: 'complete', mode, options, verifier: createVerifier,
     ...(mode === 'verifier' ? {} : { viewer: createViewer, getRuntime: (viewer) => getViewerHandle(viewer).runtime }),
-    ...(mode === 'designer' ? { newDiagram: newDiagramDialog, designer: (viewer) => createDesigner(viewer, { authority: { async authorize(action) {
+    ...(mode === 'designer' ? { newDiagram: newDiagramDialog, designer: (viewer) => createDesigner(viewer, { sourcePanel: false, authority: { async authorize(action) {
                     const grants = ['model.edit', 'model.verify', 'lifecycle.review', 'lifecycle.accept', 'lifecycle.reopen'];
                     return { allowed: grants.includes(action), principal: 'local-user', grants };
                 } } }) } : {}),
