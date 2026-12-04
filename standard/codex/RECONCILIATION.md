@@ -83,3 +83,5 @@ Owner-requested P06651 `workarea.mode` adds explicit `standalone` to the unrelea
 ## Fixed dashboard surfaces, 25 October 2026
 
 The owner added a surface-layout choice before diagram type: dynamic and TV dashboards in open DDN, with physical-page and presentation choices shown unavailable for Weaver. [View surfaces](VIEW-SURFACES.md) freezes the pixel presets and inference for font/scale/paint defaults. The six new view properties are opt-in; existing dynamic rendering and publication page settings remain unchanged.
+*Superseded 2026-12-04 (owner):* the unavailable physical-page and presentation choices were removed; DDN's tools offer
+only what DDN itself supports. See [View surfaces](VIEW-SURFACES.md).

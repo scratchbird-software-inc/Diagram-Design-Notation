@@ -105,21 +105,19 @@ test('scaled dashboards preserve logical coordinates during keyboard movement, d
     }finally{await s.close();}
 });
 
-for(const [width,theme] of [[1440,'dark'],[375,'light']])test(`layout previews and unavailable page/slide hints are accessible at ${width}px in ${theme}`,async()=>{
+for(const [width,theme] of [[1440,'dark'],[375,'light']])test(`layout previews offer only the open surfaces and are accessible at ${width}px in ${theme}`,async()=>{
     const s=await session(width,theme);const {page}=s;
     try{
         await page.getByRole('button',{name:'New document…',exact:true}).click();
         const first=page.getByRole('dialog',{name:'New document',exact:true});await first.getByLabel('Workarea name').fill('Operations');await first.getByRole('button',{name:'Create Standalone View',exact:true}).click();
         const layout=page.getByRole('dialog',{name:'Choose view layout',exact:true});await layout.waitFor();
         assert.equal(await layout.locator('button[data-surface-preset]').count(),7);
-        for(const name of ['Letter','Legal','A1','A2','A3','A4','A5','Custom page','Widescreen','Standard','Custom slide']){
-            const tile=layout.getByRole('button',{name,exact:true});assert.equal(await tile.getAttribute('aria-disabled'),'true');
-            await tile.focus();await layout.getByRole('tooltip').waitFor();
-            assert.match(await layout.getByRole('tooltip').innerText(),/Weaver/);
-            const hintBounds=await layout.getByRole('tooltip').boundingBox(), formBounds=await layout.boundingBox();
-            assert.ok(hintBounds.y>=formBounds.y && hintBounds.y+hintBounds.height<=formBounds.y+formBounds.height);
-            await tile.click({force:true});await tile.press('Enter');assert.equal(await layout.isVisible(),true);assert.equal(await source(page).inputValue(),'');
-        }
+        assert.equal(await layout.locator('button[data-layout]').count(),7,'only the open surfaces');
+        assert.equal(await layout.locator('[aria-disabled="true"]').count(),0);
+        for(const name of ['Letter','A4','Widescreen'])assert.equal(await layout.getByRole('button',{name,exact:true}).count(),0,name);
+        const tile=layout.locator('button[data-surface-preset]').first();await tile.focus();await layout.getByRole('tooltip').waitFor();
+        const hintBounds=await layout.getByRole('tooltip').boundingBox(), formBounds=await layout.boundingBox();
+        assert.ok(hintBounds.y>=formBounds.y && hintBounds.y+hintBounds.height<=formBounds.y+formBounds.height);
         await layout.locator('button[data-surface-preset="tv-4k"]').click();
         await layout.getByRole('button',{name:'Continue',exact:true}).click();
         const type=page.getByRole('dialog',{name:'Choose diagram type',exact:true});await type.getByRole('button',{name:'Back',exact:true}).click();

@@ -37,7 +37,7 @@ for (const item of lock.packages) {
   if (actual !== item.integrity) throw new Error(`Cached archive integrity mismatch: ${item.package}`);
   const name = item.package.startsWith('node-') ? 'node' : item.package;
   const destination = outputPath(join(target, name));
-  const receipt = join(destination, '.weaver-integrity');
+  const receipt = join(destination, '.ddn-integrity');
   if (existsSync(receipt) && readFileSync(receipt,'utf8').trim()===item.integrity) continue;
   const staging = outputPath(join(target, `${name}.pending`));
   rmSync(staging,{recursive:true,force:true}); mkdirSync(staging,{recursive:true});
@@ -48,7 +48,7 @@ for (const item of lock.packages) {
   }
   const result=spawnSync('tar',['-xzf',archive,'--strip-components=1','-C',staging],{stdio:'inherit',env});
   if(result.status!==0) throw new Error(`Cannot unpack ${item.package}`);
-  writeFileSync(join(staging,'.weaver-integrity'),`${item.integrity}\n`);
+  writeFileSync(join(staging,'.ddn-integrity'),`${item.integrity}\n`);
   rmSync(destination,{recursive:true,force:true}); renameSync(staging,destination);
 }
 const node=join(target,'node/bin/node');

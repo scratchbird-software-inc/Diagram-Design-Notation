@@ -2152,7 +2152,6 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
             const name = field(body, 'Document name', 'Report');
             const output = document.createElement('select'); output.setAttribute('aria-label', 'Output');
             for (const format of DOCUMENT_OUTPUTS) output.add(new Option(format.toUpperCase(), format));
-            for (const format of ['PPTX', 'Email']) { const option = new Option(format + ' — ScratchWeaver', ''); option.disabled = true; output.add(option); }
             const outputLabel = document.createElement('label'); outputLabel.append('Output', output); body.append(outputLabel);
             const include = document.createElement('input'); include.type = 'checkbox'; include.checked = !!source && str(source.record.kind) !== 'document';
             const includeLabel = document.createElement('label'); includeLabel.append(include, ` Include the current view${source ? ` (${titleOf(source.record)})` : ''} as a figure`); include.disabled = !source || str(source.record.kind) === 'document';
@@ -2190,7 +2189,7 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
         if (!view) throw Error('Show a document view first.');
         const format = str(view.record.format, 'pdf');
         const result = await viewer.capture({ scope: { kind: 'document', target: view.ref }, format, extent: 'content', includePreview: false, partial: 'reject', stale: 'reject' });
-        if (!result.ok) throw Error(result.reason === 'unsupported' ? `No ${format.toUpperCase()} output adapter is installed in this build. Export the figure as SVG or PNG from File › Export, or use ScratchWeaver for managed output.` : result.diagnostics.map(d => d.message).join('; ') || result.reason);
+        if (!result.ok) throw Error(result.reason === 'unsupported' ? `No ${format.toUpperCase()} output adapter is installed in this build. Export the figure as SVG or PNG from File › Export.` : result.diagnostics.map(d => d.message).join('; ') || result.reason);
         for (const artifact of result.artifacts) { const url = URL.createObjectURL(artifact.blob), link = document.createElement('a'); link.href = url; link.download = artifact.name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
         handle.announce('Document export requested.');
     }

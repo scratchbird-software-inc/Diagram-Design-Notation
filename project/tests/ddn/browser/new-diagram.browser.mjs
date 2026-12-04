@@ -195,7 +195,7 @@ test('viewer and verifier do not expose New or diagram creation forms', async ()
     }
 });
 
-test('workarea wizard keeps its name, explains disabled options and retains multi-view editing', async () => {
+test('workarea wizard keeps its name, offers no unavailable options and retains multi-view editing', async () => {
     const s = await session('website'); const {page} = s;
     try {
         await page.getByRole('button', {name: 'New document…', exact: true}).click();
@@ -204,12 +204,8 @@ test('workarea wizard keeps its name, explains disabled options and retains mult
         await initial.getByRole('button', {name: 'Create WorkArea', exact: true}).click();
         const setup = page.getByRole('dialog', {name: 'Create WorkArea', exact: true});
         assert.equal(await setup.getByLabel('Workarea name').inputValue(), 'Product planning');
-        for (const [label, hint] of [['Settings', 'change defaults for the workarea or load a saved template'], ['Permissions', 'setup user permissions for sharing and concurrent editing']]) {
-            assert.equal(await setup.getByRole('button', {name: label, exact: true}).isDisabled(), true);
-            const option = setup.getByRole('group', {name: label + ' — unavailable in the open-source designer', exact: true});
-            await option.hover(); await setup.getByRole('tooltip').filter({hasText: hint}).waitFor();
-            await option.focus(); assert.equal(await setup.getByRole('tooltip').filter({hasText: hint}).isVisible(), true);
-        }
+        // DDN only: no placeholders for features of other products.
+        for (const label of ['Settings', 'Permissions']) assert.equal(await setup.getByRole('button', {name: label, exact: true}).count(), 0, label);
         await page.screenshot({path: join(reports, 'create-workarea.png')});
         await setup.getByRole('button', {name: 'Apply', exact: true}).click();
         await chooseViewLayout(page);
