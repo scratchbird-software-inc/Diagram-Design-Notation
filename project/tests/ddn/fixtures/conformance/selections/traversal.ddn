@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element A as entity
+element B as entity
+element C as entity
+element D as entity
+element E as entity
+connect A to B as assoc
+connect B to C as assoc
+connect C to D as assoc
+connect D to E as ref
+
+view "Zero" as "ddn@1"
+    with
+        selection
+            from
+                item A
+            via
+                item assoc
+            depth 0
+
+view "One out of B" as "ddn@1"
+    with
+        selection
+            from
+                item B
+            via
+                item assoc
+            direction out
+
+view "Two in from D" as "ddn@1"
+    with
+        selection
+            from
+                item D
+            via
+                item assoc
+            depth 2
+            direction in
+
+view "All from C" as "ddn@1"
+    with
+        selection
+            from
+                item C
+            via
+                item assoc
+                item ref
+            depth 8

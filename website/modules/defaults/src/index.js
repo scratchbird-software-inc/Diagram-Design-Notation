@@ -3,7 +3,7 @@ import { bundleFiles, getProfile, indexRecords, resolveRecord, roleDescriptor, c
 import { getViewSurfacePreset } from '../../profiles/src/view-surfaces.js';
 import { methodNames } from './method-names.js';
 const aliases = { element: 'definition', relation: 'definition', view: 'view_definition' };
-const schemas = { data: 'data_record', source: 'source_record', asset: 'asset_record', template: 'template_record', publication: 'publication', file: 'file' };
+const schemas = { data: 'data_record', source: 'source_record', asset: 'asset_record', template: 'template_record', publication: 'publication', selection: 'selection_rule', file: 'file' };
 const copy = (v) => JSON.parse(JSON.stringify(v));
 const own = (v, k) => Object.prototype.hasOwnProperty.call(v, k);
 // Versioned presentation presets. File and CSS paint settings retain priority.

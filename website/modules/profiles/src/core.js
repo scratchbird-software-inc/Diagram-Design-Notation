@@ -1,5 +1,6 @@
 import { codex, getPath, isRecord, validateSchema } from './schema-core.js';
 import { isMindmapTopic, mindmapKey, mindmapRelationKind } from './mindmap.js';
+import { ruleItems, connectorsBetween, showsNoConnectors, selectionKey } from './selection.js';
 export const contractVersion = 'ddn-next-1';
 export const standardCommandIds = Object.freeze(['ddn.add-view', 'ddn.create-element', 'ddn.set-position', 'ddn.set-size', 'ddn.set-cell', 'ddn.add-row', 'ddn.remove-row', 'ddn.set-columns', 'ddn.add-note', 'ddn.set-note', 'ddn.set-draft', 'ddn.set-table', 'ddn.add-dataset', 'ddn.set-records']);
 export const completeProfileIds = Object.freeze(Object.keys(codex.knownProfiles));
@@ -49,7 +50,7 @@ export function profileDescriptor(id) {
         return undefined;
     return freezeProfileData({ id: p.id, method: p.method, ...(p.inherits ? { inherits: p.inherits } : {}), roles: [...new Set([...p.primary_palette, ...p.context_roles])], relations: [...p.relation_roles], ruleIds: [(nativeProfileIds.includes(p.id) ? 'ddn.native.' : 'ddn.profile.') + p.id], projectionId: p.projection, commandIds: [...standardCommandIds], schemaIds: [p.projection_schema], codexHash: codex.sourceHashes['ddn.schema.json'] ?? '', boundedScope: p.scope, exclusions: [...p.exclusions] });
 }
-const owners = { definitions: 'definition', views: 'view_definition', placements: 'view_placement', appearances: 'appearance', data: 'data', sources: 'source', assets: 'asset', templates: 'template', publications: 'publication' };
+const owners = { definitions: 'definition', views: 'view_definition', placements: 'view_placement', appearances: 'appearance', data: 'data', sources: 'source', assets: 'asset', templates: 'template', publications: 'publication', selections: 'selection_rule' };
 export function bundleFiles(normalized) {
     if (!isRecord(normalized) || !Array.isArray(normalized.files))
         return [];
@@ -200,28 +201,10 @@ export function nativeProfileDiagnostics(normalized, view, records, review = fal
         return result;
     const issue = (code, message, target = view.ref) => result.push({ code, severity: 'error', message, target, rule: (nativeProfileIds.includes(profileId) ? 'ddn.native.' : 'ddn.profile.') + profileId });
     const selected = new Map();
-    const add = (x) => {
-        if (x && x.owner === 'definition')
-            selected.set(x.file + '\0' + x.ref.id, x);
-    };
-    for (const appearance of records.filter(x => x.owner === 'appearance')) {
-        const parent = resolveRecord(records, appearance.file, appearance.record.parent);
-        if (parent?.ref.id === view.ref.id && parent.file === view.file)
-            add(resolveRecord(records, appearance.file, appearance.record.target));
-    }
-    for (const path of ['sources', 'selection.items', 'selection.include', 'projection.inputs']) {
-        const refs = getPath(view.record, path);
-        if (Array.isArray(refs))
-            for (const ref of refs)
-                add(resolveRecord(records, view.file, ref));
-    }
-    const excluded = getPath(view.record, 'selection.exclude');
-    if (Array.isArray(excluded))
-        for (const ref of excluded) {
-            const item = resolveRecord(records, view.file, ref);
-            if (item)
-                selected.delete(item.file + '\0' + item.ref.id);
-        }
+    const viewSelection = selectedItems(view, records, profile.relation_roles ?? []);
+    for (const [k, item] of viewSelection.selected)
+        selected.set(k, item);
+    result.push(...viewSelection.diagnostics.map(d => ({ ...d, rule: (nativeProfileIds.includes(profileId) ? 'ddn.native.' : 'ddn.profile.') + profileId })));
     const nodes = [...selected.values()].filter(x => x.record.category !== 'relation');
     const edges = [...selected.values()].filter(x => x.record.category === 'relation');
     const mindmap = profileId === 'mindmap.basic@1';
@@ -418,5 +401,69 @@ export function nativeProfileDiagnostics(normalized, view, records, review = fal
             incomplete('Record table needs a records binding or explicit empty records');
     }
     return result;
+}
+let definitionPaths;
+/**
+ * A selection filter key: an authored definition property, or a role-specific
+ * content/properties/metadata path. The native viewer does not load the
+ * property table; there every key is accepted and the verifier, which always
+ * has the table, reports unknown keys.
+ */
+export function knownSelectionKey(key) {
+    if (/^(content|properties|metadata|qualifiers|model)\./.test(key))
+        return true;
+    if (definitionPaths === undefined) {
+        try {
+            definitionPaths = new Set(codex.properties.filter(p => p.owner === 'definition').map(p => p.path));
+        }
+        catch {
+            definitionPaths = null;
+        }
+    }
+    return definitionPaths === null || definitionPaths.has(key);
+}
+/**
+ * The items a view shows, in the order the verifier and renderer use: its
+ * appearances and sources, its rule's items, its explicit includes, minus its
+ * excludes; then connectors between the shown items (selection.relations).
+ */
+export function selectedItems(view, records, relationRoles) {
+    const selected = new Map();
+    const resolve = (ref, from) => resolveRecord(records, from.file, ref);
+    const add = (x) => { if (x && x.owner === 'definition')
+        selected.set(selectionKey(x), x); };
+    for (const appearance of records.filter(x => x.owner === 'appearance')) {
+        const parent = resolveRecord(records, appearance.file, appearance.record.parent);
+        if (parent?.ref.id === view.ref.id && parent.file === view.file)
+            add(resolveRecord(records, appearance.file, appearance.record.target));
+    }
+    const rule = ruleItems(view, records, resolve, knownSelectionKey);
+    for (const item of rule.items)
+        add(item);
+    for (const path of ['sources', 'selection.items', 'selection.include', 'projection.inputs']) {
+        const refs = getPath(view.record, path);
+        if (Array.isArray(refs))
+            for (const ref of refs)
+                add(resolveRecord(records, view.file, ref));
+    }
+    const excluded = new Set();
+    const exclusions = getPath(view.record, 'selection.exclude');
+    if (Array.isArray(exclusions))
+        for (const ref of exclusions) {
+            const item = resolveRecord(records, view.file, ref);
+            if (item) {
+                excluded.add(selectionKey(item));
+                selected.delete(selectionKey(item));
+            }
+        }
+    if (showsNoConnectors(view)) {
+        for (const [k, item] of selected)
+            if (item.record.category === 'relation')
+                selected.delete(k);
+    }
+    else
+        for (const relation of connectorsBetween(view, records, new Set(selected.keys()), excluded, resolve, role => relationRoles.includes('*') || relationRoles.includes(role)))
+            add(relation);
+    return { selected, diagnostics: rule.diagnostics };
 }
 //# sourceMappingURL=core.js.map

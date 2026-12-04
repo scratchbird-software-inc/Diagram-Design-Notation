@@ -11,7 +11,7 @@ export interface Bundle {
     entry: string;
     files: BundleFile[];
 }
-export type RecordKind = 'workarea' | 'definition' | 'view' | 'placement' | 'appearance' | 'data' | 'source' | 'asset' | 'template' | 'publication' | 'note';
+export type RecordKind = 'workarea' | 'definition' | 'view' | 'placement' | 'appearance' | 'data' | 'source' | 'asset' | 'template' | 'publication' | 'selection' | 'note';
 export interface RecordEntry {
     file: string;
     kind: RecordKind;

@@ -1,4 +1,4 @@
-import { getProfile, resolveRecord } from './core.js';
+import { getProfile, resolveRecord, selectedItems } from './core.js';
 import { getPath, isRecord, stableStringify, validateSchema } from './schema-core.js';
 import { analyzeDecision, calculateCriticalPath } from './analysis.js';
 import { flatTraceAnalysis } from './analysis-profile.js';
@@ -13,19 +13,8 @@ const meta = (v, name) => getPath(v.record, 'metadata.' + name);
 export function profileSelection(view, records) {
     const selected = new Map();
     const resolve = (ref, owner = view) => typeof ref === 'string' ? records.find(r => r.file === owner.file && (r.record.name === ref || r.ref.id === ref)) : resolveRecord(records, owner.file, ref);
-    const add = (r) => { if (r?.owner === 'definition')
-        selected.set(key(r), r); };
-    for (const appearance of records.filter(r => r.owner === 'appearance'))
-        if (resolve(appearance.record.parent, appearance) === view)
-            add(resolve(appearance.record.target, appearance));
-    for (const path of ['sources', 'selection.items', 'selection.include', 'projection.inputs'])
-        for (const ref of array(getPath(view.record, path)))
-            add(resolve(ref));
-    for (const ref of array(getPath(view.record, 'selection.exclude'))) {
-        const item = resolve(ref);
-        if (item)
-            selected.delete(key(item));
-    }
+    for (const [k, item] of selectedItems(view, records, getProfile(typeof view.record.profile === 'string' ? view.record.profile : 'ddn@1')?.relation_roles ?? []).selected)
+        selected.set(k, item);
     const nodes = [...selected.values()].filter(r => r.record.category !== 'relation'), edges = [...selected.values()].filter(r => r.record.category === 'relation');
     const links = [];
     for (const item of edges) {

@@ -22,7 +22,7 @@ export function records(snapshot: ModelSnapshot): LocatedRecord[] {
             const record = object(document.workarea);
             result.push({ file, record, owner: 'workarea', ref: { file, id: str(record.id, str(record.name, 'workarea')) } });
         }
-        for (const [plural, owner] of Object.entries({ definitions: 'definition', views: 'view', appearances: 'appearance', placements: 'placement', data: 'data', sources: 'source', assets: 'asset', templates: 'template', publications: 'publication' }))
+        for (const [plural, owner] of Object.entries({ definitions: 'definition', views: 'view', appearances: 'appearance', placements: 'placement', data: 'data', sources: 'source', assets: 'asset', templates: 'template', publications: 'publication', selections: 'selection' }))
             for (const rawRecord of array(document[plural])) {
                 const record = object(rawRecord);
                 result.push({ file, record, owner, ref: { file, id: str(record.id, str(record.name)) } });

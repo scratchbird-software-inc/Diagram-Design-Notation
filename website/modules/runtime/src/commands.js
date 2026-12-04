@@ -53,7 +53,7 @@ function checkedArguments(command, value) {
     check(asRecord(argumentSchema(command)), value, command);
     return asRecord(value);
 }
-const ownerOf = (entry) => ({ view: entry.record.kind === 'document' ? 'document' : 'view_definition', placement: 'view_placement', data: 'data', source: 'source', asset: 'asset', template: 'template', publication: 'publication', note: 'note', workarea: 'workarea', definition: 'definition', appearance: 'appearance' })[entry.kind];
+const ownerOf = (entry) => ({ view: entry.record.kind === 'document' ? 'document' : 'view_definition', placement: 'view_placement', data: 'data', source: 'source', asset: 'asset', template: 'template', publication: 'publication', selection: 'selection_rule', note: 'note', workarea: 'workarea', definition: 'definition', appearance: 'appearance' })[entry.kind];
 const key = (ref) => ref.file + '\0' + ref.id;
 const status = (record) => asString(asRecord(record?.design).state, 'draft');
 const ref = (value) => {
@@ -323,7 +323,7 @@ export function createCommandService(runtime, authority, limits = { maxCommands:
                         }
                         // Explicit selection lists survive; remove only their deleted references.
                         for (const entry of listRecords(decoded.normalized).filter(e => e.kind === 'view'))
-                            for (const path of ['selection.include', 'selection.items', 'sources']) {
+                            for (const path of ['selection.include', 'selection.items', 'selection.from', 'sources']) {
                                 const value = getPath(entry.record, path);
                                 if (Array.isArray(value) && value.some(v => mentions(v, entry.file)))
                                     setInternal(entry.ref, path, value.filter(v => !mentions(v, entry.file)));

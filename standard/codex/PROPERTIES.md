@@ -73,10 +73,16 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | view_definition | `selection.mode` | {"kind":"literal","value":"explicit"} | false | authored | Explicit refs or all definitions in declared sources, then scoped filters/exclusions. |
 | view_definition | `selection.include` | {"kind":"literal","value":[]} | false | authored | Ordered selected identities; known empty selection is valid for a draft view. |
 | view_definition | `selection.exclude` | {"kind":"literal","value":[]} | false | authored | Excluded identities; exclusions win within the selected source universe. |
-| view_definition | `selection.filters` | {"kind":"literal","value":[]} | false | authored | Bounded conjunction of own-property eq/in filters; no executable expression. |
+| view_definition | `selection.filters` | {"kind":"literal","value":[]} | false | authored | Bounded conjunction of eq/in conditions on an item's own authored properties (for example model.level); typed equality; a missing property never matches; no executable expression. |
 | view_definition | `selection.order` | {"kind":"literal","value":[]} | false | authored | Stable ordering; declaration order breaks ties unless profile algorithm prescribes order. |
-| view_definition | `selection.relations` | {"kind":"literal","value":"between_selected"} | false | authored | Relationship inclusion policy; does not automatically reveal new endpoint nodes. |
+| view_definition | `selection.relations` | {"kind":"literal","value":"between_selected"} | false | authored | between_selected: connectors whose two ends are both shown and whose type the view's profile admits are shown (binds only when placed); explicit: only placed connectors; none: no connectors. Does not reveal new endpoint items. |
 | view_definition | `selection.relationships` | {"kind":"literal","value":[]} | false | authored | Ordered relation IDs for explicit inclusion. |
+| view_definition | `selection.roles` | {"kind":"literal","value":[]} | false | authored | Item types (registered role tokens) the rule takes; any listed type matches. Empty means any type. |
+| view_definition | `selection.from` | {"kind":"literal","value":[]} | false | authored | Starting items for bounded traversal. Requires via. Field and port endpoints count as their owner. |
+| view_definition | `selection.via` | {"kind":"literal","value":[]} | false | authored | Connector types (registered relation role tokens) followed from the starting items. Requires from. |
+| view_definition | `selection.depth` | {"kind":"literal","value":1} | false | authored | Number of connector steps from the starting items, 0 to 8; 0 selects only the starting items. Only with from. |
+| view_definition | `selection.direction` | {"kind":"literal","value":"both"} | false | authored | Follow connectors from their stored source to target (out), the reverse (in) or both; never inferred from arrowheads. Only with from. |
+| view_definition | `selection.rule` | {"kind":"absent"} | false | authored | A named selection rule (file-level selection declaration) that chooses this view's items. A view uses either rule or its own roles/filters/from fields, not both. |
 | view_definition | `projection.options` | {"kind":"literal","value":{}} | false | authored | Only properties admitted by the selected profile and active mark; typed by the 151-profile contracts. |
 | view_definition | `bindings` | {"kind":"literal","value":[]} | false | authored | Adapter/data Binding references; credentials never belong in this record. |
 | view_definition | `refresh.mode` | {"kind":"literal","value":"supplied"} | false | authored | Local display consumes supplied changes; interval invokes an explicitly configured adapter. |
@@ -560,6 +566,16 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | workarea | `extensions` | {"kind":"literal","value":[]} | false | authored | Explicit namespaced data under a registered schema; no unknown unqualified properties or implicit executable behavior. |
 | publication | `incomplete` | {"kind":"literal","value":[]} | false | authored | Unfilled scalar tokens preserved by source decoding; errors for review, distinct from explicitly absent optional properties. |
 | publication | `extensions` | {"kind":"literal","value":[]} | false | authored | Explicit namespaced data under a registered schema; no unknown unqualified properties or implicit executable behavior. |
+| selection_rule | `id` | {"kind":"generated","rule":"Stable identity allocated at creation; does not depend on the display name."} | false | authored | Stable identity allocated at creation; does not depend on the display name. |
+| selection_rule | `name` | {"kind":"absent"} | false | authored | Declared name; views refer to the rule by it. |
+| selection_rule | `title` | {"kind":"absent"} | false | authored | Display title. |
+| selection_rule | `description` | {"kind":"literal","value":""} | false | authored | Description of what the rule selects. |
+| selection_rule | `filters` | {"kind":"literal","value":[]} | false | authored | Bounded conjunction of eq/in conditions on an item's own authored properties; typed equality; a missing property never matches. |
+| selection_rule | `roles` | {"kind":"literal","value":[]} | false | authored | Item types (registered role tokens) the rule takes; any listed type matches. Empty means any type. |
+| selection_rule | `from` | {"kind":"literal","value":[]} | false | authored | Starting items for bounded traversal. Requires via. Field and port endpoints count as their owner. |
+| selection_rule | `via` | {"kind":"literal","value":[]} | false | authored | Connector types (registered relation role tokens) followed from the starting items. Requires from. |
+| selection_rule | `depth` | {"kind":"literal","value":1} | false | authored | Number of connector steps from the starting items, 0 to 8; 0 selects only the starting items. Only with from. |
+| selection_rule | `direction` | {"kind":"literal","value":"both"} | false | authored | Follow connectors from their stored source to target (out), the reverse (in) or both; never inferred from arrowheads. Only with from. |
 | definition | `defaults` | {"kind":"literal","value":[]} | false | authored | Ordered scoped defaults; narrower owner/profile selectors win within the same file priority layer. |
 | definition | `notes` | {"kind":"literal","value":[]} | false | authored | Named optional Markdown blocks; preserve raw physical lines and paragraph breaks. |
 | view_definition | `notes` | {"kind":"literal","value":[]} | false | authored | Named optional Markdown blocks; preserve raw physical lines and paragraph breaks. |
@@ -741,6 +757,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | file | `assets` | {"kind":"absent"} | false | authored | Typed file assets; dedicated source declaration, not CSS. |
 | file | `templates` | {"kind":"absent"} | false | authored | Typed file templates; dedicated source declaration, not CSS. |
 | file | `publications` | {"kind":"absent"} | false | authored | Named publication records with typed targets and output settings; dedicated publication declarations, not CSS. |
+| file | `selections` | {"kind":"absent"} | false | authored | Named selection rules; file-level declarations that views use through selection.rule. |
 | data | `id` | {"kind":"absent"} | false | authored | Typed data id; dedicated source declaration, not CSS. |
 | data | `name` | {"kind":"absent"} | false | authored | Typed data name; dedicated source declaration, not CSS. |
 | data | `columns` | {"kind":"absent"} | false | authored | Typed data columns; dedicated source declaration, not CSS. |

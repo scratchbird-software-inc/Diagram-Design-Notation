@@ -60,7 +60,7 @@ function checkedArguments(command: string, value: Json): RecordValue {
     check(asRecord(argumentSchema(command)), value, command);
     return asRecord(value);
 }
-const ownerOf = (entry: RecordEntry): string => ({ view: entry.record.kind === 'document' ? 'document' : 'view_definition', placement: 'view_placement', data: 'data', source: 'source', asset: 'asset', template: 'template', publication: 'publication', note: 'note', workarea: 'workarea', definition: 'definition', appearance: 'appearance' })[entry.kind];
+const ownerOf = (entry: RecordEntry): string => ({ view: entry.record.kind === 'document' ? 'document' : 'view_definition', placement: 'view_placement', data: 'data', source: 'source', asset: 'asset', template: 'template', publication: 'publication', selection: 'selection_rule', note: 'note', workarea: 'workarea', definition: 'definition', appearance: 'appearance' })[entry.kind];
 const key = (ref: Ref): string => ref.file + '\0' + ref.id;
 const status = (record: RecordValue | undefined): Status => asString(asRecord(record?.design).state, 'draft') as Status;
 const ref = (value: Json | undefined): Ref => {
@@ -338,7 +338,7 @@ export function createCommandService(runtime: Runtime, authority: AuthorityProvi
                         }
                         // Explicit selection lists survive; remove only their deleted references.
                         for (const entry of listRecords(decoded.normalized).filter(e => e.kind === 'view'))
-                            for (const path of ['selection.include', 'selection.items', 'sources']) {
+                            for (const path of ['selection.include', 'selection.items', 'selection.from', 'sources']) {
                                 const value = getPath(entry.record, path);
                                 if (Array.isArray(value) && value.some(v => mentions(v, entry.file)))
                                     setInternal(entry.ref, path, value.filter(v => !mentions(v, entry.file)));

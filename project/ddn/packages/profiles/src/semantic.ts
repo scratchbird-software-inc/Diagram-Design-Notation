@@ -1,5 +1,5 @@
 import type { Diagnostic, Json, Ref } from '../../types/src/core.js';
-import { getProfile, resolveRecord, type IndexedRecord } from './core.js';
+import { getProfile, resolveRecord, selectedItems, type IndexedRecord } from './core.js';
 import { getPath, isRecord, stableStringify, validateSchema } from './schema-core.js';
 import { analyzeDecision, calculateCriticalPath, type DecisionDomain, type DecisionRule } from './analysis.js';
 import { flatTraceAnalysis } from './analysis-profile.js';
@@ -16,10 +16,7 @@ export interface ProfileSelection { nodes: IndexedRecord[]; edges: IndexedRecord
 export function profileSelection(view: IndexedRecord, records: readonly IndexedRecord[]): ProfileSelection {
     const selected = new Map<string, IndexedRecord>();
     const resolve = (ref: Json | undefined, owner = view) => typeof ref === 'string' ? records.find(r => r.file === owner.file && (r.record.name === ref || r.ref.id === ref)) : resolveRecord(records, owner.file, ref);
-    const add = (r: IndexedRecord | undefined) => { if (r?.owner === 'definition') selected.set(key(r), r); };
-    for (const appearance of records.filter(r => r.owner === 'appearance')) if (resolve(appearance.record.parent, appearance) === view) add(resolve(appearance.record.target, appearance));
-    for (const path of ['sources', 'selection.items', 'selection.include', 'projection.inputs']) for (const ref of array(getPath(view.record, path))) add(resolve(ref));
-    for (const ref of array(getPath(view.record, 'selection.exclude'))) { const item = resolve(ref); if (item) selected.delete(key(item)); }
+    for (const [k, item] of selectedItems(view, records, getProfile(typeof view.record.profile === 'string' ? view.record.profile : 'ddn@1')?.relation_roles ?? []).selected) selected.set(k, item);
     const nodes = [...selected.values()].filter(r => r.record.category !== 'relation'), edges = [...selected.values()].filter(r => r.record.category === 'relation');
     const links: Link[] = [];
     for (const item of edges) { const ends = array(item.record.endpoints).filter(isRecord), from = resolve(ends[0]?.definition, item), to = resolve(ends[1]?.definition, item); if (from && to) links.push({ item, from, to, ends }); }

@@ -436,6 +436,45 @@ Native DDN links items across levels with relationships that already exist in th
 
 `refines` and `implements` should run from the more detailed level to the less detailed one; when both ends have a level and the link runs the other way, the verifier reports a warning (`DDN-LEVEL-DIRECTION`). Nothing requires a concept to exist at every level. Deployment items use the native roles (`database`, `schema`, `host`, `cluster`, `environment`, `region`, `shard`, `replica`, `replica_set`, `partition`, `pipeline`, `job`, `queue` and others) and their existing properties, such as `properties.platform`, `properties.platform_version`, `properties.provider`, `properties.region` (a reference to a `region` item), `properties.instance_type` (the provider's named size or class, such as an instance type, VM size or machine type) and `properties.resource_id` (the provider's identifier for the resource, compared exactly and never fetched). Completeness checks by level (for example "every logical attribute has a type") are not part of this version; the `physical-schema` verification purpose already requires typed fields.
 
+## Selection rules
+
+A view normally shows the items it declares or `use`s. It can instead, or as well, pick items by a rule. A rule says which items the view shows; it is not a query language and it never changes the items themselves.
+
+```text
+selection "logical model"
+    with
+        roles
+            item entity
+        filters
+            item
+                key "model.level"
+                op eq
+                value "logical"
+
+view "logical" as "ddn@1"
+    with
+        selection
+            rule "logical model"
+
+view "around-customer" as "ddn@1"
+    with
+        selection
+            from
+                item Customer
+            via
+                item assoc
+                item refines
+            depth 1
+```
+
+- `roles` lists item types; any of them matches. `filters` lists conditions on an item's own properties, all of which must hold: `op eq` compares one value, `op in` a list of values. Equality is typed (`1` is not `"1"`), and a missing property never matches. A level inherited from the view or workarea counts as the item's level. A filter key must be a known property of the item; colours and other appearance settings are never selection keys.
+- `from` names starting items and `via` the connector types to follow; `depth` is the number of steps (0 to 8, default 1; 0 keeps only the starting items) and `direction` is `out`, `in` or `both` (default) relative to how each connector is stored, never to its arrowheads. A connector attached to a field or port counts as attached to its owner. Traversal passes through items that `roles` or `filters` then leave out; connectors with more than two ends are not followed.
+- A file-level `selection "Name"` declares a rule that several views share through `rule "Name"`. A view uses either a named rule or its own rule fields.
+- The view shows its own items, the rule's items and `include`, minus `exclude`. Explicit `use` entries keep their appearance settings; a rule never adds a second appearance of an item.
+- `selection.relations` decides which connectors are drawn: `between_selected` (the default) adds every connector whose ends are all shown and whose type the view's profile admits; `explicit` draws only connectors the view places; `none` draws none. A `binds` connector is drawn only where a view places it.
+- Rules are live: a new item that matches joins the view the next time the file is read, and saving keeps the rule, not a list. A rule may visit at most 10,000 items; going over is an error, never a silently shortened view. A rule that matches nothing is a warning (`DDN-SELECTION-EMPTY`). Other checks: `DDN-SELECTION-RULE` (a rule that is not a selection, a view with both a named rule and its own fields, `from` without `via` or the reverse, `depth` or `direction` without `from`), `DDN-SELECTION-KEY` (unknown filter key), `DDN-SELECTION-SEED` (a starting item that is not an element), `DDN-SELECTION-LIMIT`.
+- `selection.mode sources` and `selection.order` are recorded but not yet acted on.
+
 ## Documents and output
 
 A document is an output-oriented view, with the same file-wide naming and active-workarea membership as other views:
