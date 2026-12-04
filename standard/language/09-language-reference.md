@@ -493,6 +493,14 @@ view "customer" as "ddn@1"
 
 `route.continue` on a connector's appearance names the view that shows the far end; the viewer opens it when the marker is double-clicked, and the verifier warns (`DDN-CONTINUE-TARGET`) when that view does not show the far item or is not a view. Without it the marker is only a visual sign; the viewer never guesses a view. If the shown item appears more than once, the marker starts from its first appearance unless `route.from` names one. Continuations are drawn for graph diagram types (`ddn@1`, ERD, UML structure and similar); elsewhere `show` produces the warning `DDN-CONTINUE-UNSUPPORTED` and nothing is drawn.
 
+## Domain cells, removing and Draft/Columns
+
+**Domain cells.** A field's `domain` cell names a domain, by name or as `file::name`, and is resolved like any other reference. Typing a new name in the designer adds a file-level `element "Name" as domain` with nothing else declared; no datatype is invented. A name that belongs to something other than a domain is an error. A cell that names no domain gives the warning `field.domain`. Renaming the domain rewrites every cell that names it.
+
+**Removing.** *Remove from this view* takes one appearance out of a view; the element, its data and its other appearances stay. If the element was declared inside that view, its declaration moves to file level with the same identity (an explicit `id` is written if it had a generated one), so other views keep it. *Delete everywhere* removes the definition, every appearance and, unless asked to keep them as reported problems, the connections and other items that depend on it. Undo reverses either.
+
+**Draft and Columns.** Converting a draft to columns is explicit: either every line is a field, or the first line is a table header; blank lines are dropped. Converting again matches lines to the existing fields by name, so each field keeps its type, domain, key and other cells; new lines become new fields and missing ones are removed. Switching back to Draft starts from the current fields, one per line, so the text and the fields agree. A field name that appears more than once in a table gives the warning `DDN-FIELD-DUPLICATE`.
+
 ## Themes
 
 A theme sets an item's background, surface, text, line and accent colours together. The registered themes are `base`, `neutral`, `dark`, `night` and `forest`; `default` sets no colours. A theme name that is not registered gives the warning `DDN-THEME-UNKNOWN`, and the item is drawn as `default`.

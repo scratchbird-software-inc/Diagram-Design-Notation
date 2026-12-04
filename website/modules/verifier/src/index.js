@@ -524,6 +524,23 @@ export function createVerifier(runtimeOptions) {
                 if (named && named.id !== record.ref.id)
                     diagnostics.push({ code: 'DDN-NAME-ID-COLLISION', severity: 'warning', message: 'The id "' + record.ref.id + '" is also the name of another item in this file; a reference spelled "' + record.ref.id + '" resolves to that name', target: record.ref });
             }
+            // Field names in an element's table are unique (item 1.16).
+            for (const record of records) {
+                if (!reachable.has(record.file) || record.owner !== 'definition' || !isRecord(record.record.data))
+                    continue;
+                const columns = Array.isArray(record.record.data.columns) ? record.record.data.columns : [], at = columns.findIndex(c => isRecord(c) && c.id === 'field');
+                if (at < 0 || !Array.isArray(record.record.data.rows))
+                    continue;
+                const seen = new Set();
+                for (const row of record.record.data.rows) {
+                    const name = Array.isArray(row) ? row[at] : undefined;
+                    if (typeof name !== 'string' || !name)
+                        continue;
+                    if (seen.has(name))
+                        diagnostics.push({ code: 'DDN-FIELD-DUPLICATE', severity: 'warning', message: 'Field "' + name + '" appears more than once', target: record.ref });
+                    seen.add(name);
+                }
+            }
             // A theme name must be registered (item 1.9); an unknown one is drawn as default.
             for (const record of records) {
                 if (!reachable.has(record.file))
