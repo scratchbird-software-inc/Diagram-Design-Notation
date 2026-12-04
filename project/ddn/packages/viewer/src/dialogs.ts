@@ -1,5 +1,4 @@
 import { installUITheme } from './ui-theme.js';
-import { popOut, type Detached } from './popout.js';
 import { resizeGrip } from './resize-grip.js';
 
 export interface StandardDialogOptions {
@@ -60,23 +59,8 @@ export function createStandardDialog(host: HTMLElement, options: StandardDialogO
         heading.append(move);
     } else heading.textContent = options.title;
     const dismiss = document.createElement('button'); dismiss.type = 'button'; dismiss.className = 'ddn-ui-dialog-dismiss'; dismiss.textContent = '×'; dismiss.setAttribute('aria-label', 'Close ' + options.title);
-    // Modeless editors can move to their own window, e.g. onto a second monitor.
-    let popped: Detached | undefined, detach: HTMLButtonElement | undefined;
     if (!modal) {
-        detach = document.createElement('button'); detach.type = 'button'; detach.className = 'ddn-ui-dialog-popout'; detach.textContent = '⧉';
-        detach.setAttribute('aria-label', 'Pop out ' + options.title); detach.title = 'Open in its own window, for example on a second monitor';
-        detach.addEventListener('click', () => {
-            if (popped) { popped.dock(); return; }
-            popped = popOut(element, { title: options.title, name: 'dialog-' + options.title, width: 460, height: 620, onKeydown: keydown, onReturn() {
-                popped = undefined;
-                detach!.textContent = '⧉'; detach!.setAttribute('aria-label', 'Pop out ' + options.title); detach!.title = 'Open in its own window, for example on a second monitor';
-                if (!closed) { layer.hidden = false; clamp(); }
-            } });
-            if (!popped) { showError('The browser blocked the new window. Allow pop-ups for this page to detach editors.'); return; }
-            layer.hidden = true;
-            detach!.textContent = '↩'; detach!.setAttribute('aria-label', 'Return ' + options.title + ' to the page'); detach!.title = 'Return this editor to the page';
-        });
-        header.append(heading, detach, dismiss);
+        header.append(heading, dismiss);
     }
     else header.append(heading, dismiss);
     const body = document.createElement('div'); body.className = 'ddn-ui-dialog-body';
@@ -112,7 +96,7 @@ export function createStandardDialog(host: HTMLElement, options: StandardDialogO
         error.hidden = !error.textContent;
     }
     function position(left: number, top: number) {
-        if (closed || popped) return;
+        if (closed) return;
         positioned = true; layer.dataset.positioned = '';
         const frame = layer.getBoundingClientRect(), bounds = element.getBoundingClientRect(), gap = parseFloat(window.getComputedStyle(layer).paddingLeft) || 0;
         element.style.left = Math.max(gap, Math.min(left, frame.width - bounds.width - gap)) + 'px';
@@ -126,7 +110,6 @@ export function createStandardDialog(host: HTMLElement, options: StandardDialogO
     function close() {
         if (closed) return;
         closed = true;
-        popped?.dock();
         let heldFocus = element.contains(document.activeElement);
         for (const child of [...stack].reverse()) if (child.parent === state) child.close();
         heldFocus ||= element.contains(document.activeElement);
@@ -190,7 +173,7 @@ export function createStandardDialog(host: HTMLElement, options: StandardDialogO
         bringForward(); const bounds = element.getBoundingClientRect(), frame = layer.getBoundingClientRect();
         position(bounds.left - frame.left, bounds.top - frame.top);
     }, resize(width, height) {
-        if (closed || popped) return;
+        if (closed) return;
         const frame = layer.getBoundingClientRect(), gap = parseFloat(window.getComputedStyle(layer).paddingLeft) || 0;
         const maxWidth = Math.max(0, frame.width - parseFloat(element.style.left) - gap), maxHeight = Math.max(0, frame.height - parseFloat(element.style.top) - gap);
         element.dataset.ddnResized = '';

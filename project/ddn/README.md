@@ -67,6 +67,8 @@ inheritance, local persistence and host integration. Keep optional `ddn-fonts.js
 beside the downloaded viewer/designer HTML to use the bundled font families
 offline; system defaults remain unchanged when the pack is omitted.
 
+*Superseded 2026-12-04 (owner, designer plan D2):* the tools no longer offer an interface theme choice, UI colours, pop-out windows, command search or What's new. A host page may still choose the tools' look with the `theme` URL parameter.
+
 ## Embed the modules
 
 The build also produces `ddn-viewer.js`, `ddn-visual-designer.js`, `ddn-verifier.js` and their shared `modules/` tree. Keep that directory structure. ESM loading follows the host's ordinary policy; the HTML files provide direct-from-disk use.

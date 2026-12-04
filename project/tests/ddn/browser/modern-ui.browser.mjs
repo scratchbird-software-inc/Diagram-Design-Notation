@@ -16,13 +16,12 @@ const themes = ['light', 'dark', 'midnight', 'warm'];
 before(async () => { await mkdir(reports, { recursive: true }); browser = await chromium.launch({ headless: true }); });
 after(async () => { await browser?.close(); });
 
-async function open(t, mode = 'designer', viewport = { width: 1440, height: 1000 }, preference) {
+async function open(t, mode = 'designer', viewport = { width: 1440, height: 1000 }, theme) {
     const context = await browser.newContext({ viewport }), network = [], errors = [];
     t.after(() => context.close());
     await context.route(/^https?:\/\//, route => { network.push(route.request().url()); return route.abort(); });
-    if (preference) await context.addInitScript(saved => localStorage.setItem('ddn.interface.v1', JSON.stringify(saved)), preference);
     const page = await context.newPage(); page.on('pageerror', error => errors.push(error.message));
-    await page.goto(pathToFileURL(join(distribution, 'complete', names[mode] + '.html')).href);
+    await page.goto(pathToFileURL(join(distribution, 'complete', names[mode] + '.html')).href + (theme ? '?theme=' + theme : ''));
     await page.waitForFunction(() => !!window.DDN && !!document.querySelector('#ddn-source'));
     if (mode === 'designer') await openSample(page);
     if (mode !== 'verifier') await page.locator('.ddn-viewer-stage svg [data-ref]').first().waitFor();
@@ -39,14 +38,16 @@ test('all standalone utilities carry the maintained local DDN marks across four 
     for (const mode of Object.keys(names)) await t.test(mode, async t => {
         const { page, network, errors } = await open(t, mode);
         assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'), 'dark');
-        const choice = page.getByLabel('Interface theme', { exact: true });
-        assert.deepEqual(await choice.locator('option').evaluateAll(options => options.map(option => option.value)), themes);
+        // No user setting since designer plan D2; a host page chooses the look with the theme URL parameter.
+        assert.equal(await page.getByLabel('Interface theme', { exact: true }).count(), 0);
         const light = page.locator('.app-logo-light'), dark = page.locator('.app-logo-dark');
         assert.equal(await light.getAttribute('src'), expected.light); assert.equal(await dark.getAttribute('src'), expected.dark);
         await page.waitForFunction(() => [...document.querySelectorAll('.app-logo-light,.app-logo-dark')].every(image => image.complete && image.naturalWidth > 0));
         for (const theme of themes) {
-            await choice.selectOption(theme);
+            await page.goto(pathToFileURL(join(distribution, 'complete', names[mode] + '.html')).href + '?theme=' + theme);
+            await page.waitForFunction(() => !!window.DDN && !!document.querySelector('#ddn-source'));
             assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'), theme);
+            await page.waitForFunction(() => [...document.querySelectorAll('.app-logo-light,.app-logo-dark')].every(image => image.complete && image.naturalWidth > 0));
             assert.equal(await light.isVisible(), theme === 'light' || theme === 'warm');
             assert.equal(await dark.isVisible(), theme === 'dark' || theme === 'midnight');
         }
@@ -54,18 +55,18 @@ test('all standalone utilities carry the maintained local DDN marks across four 
     });
 });
 
-test('interface changes and source visibility retain document paint, source drafts and saved preference', async t => {
+test('the host theme parameter leaves document paint and source alone; source visibility keeps drafts', async t => {
     const { page, network, errors } = await open(t);
     const source = page.getByRole('textbox', { name: 'DDN source', exact: true });
     const original = await source.inputValue(), beforePaint = await paint(page), beforeStage = await page.locator('.ddn-viewer-stage').evaluate(element => getComputedStyle(element).backgroundColor);
-    for (const theme of themes) {
-        await page.getByLabel('Interface theme', { exact: true }).selectOption(theme);
+    for (const theme of [...themes, 'midnight']) {
+        await page.goto(pathToFileURL(join(distribution, 'complete', names.designer + '.html')).href + '?theme=' + theme);
+        await page.waitForFunction(() => !!window.DDN && !!document.querySelector('#ddn-source')); await openSample(page);
+        await page.locator('.ddn-viewer-stage svg [data-ref]').first().waitFor();
+        assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'), theme);
         assert.equal(await source.inputValue(), original); assert.deepEqual(await paint(page), beforePaint);
         assert.equal(await page.locator('.ddn-viewer-stage').evaluate(element=>getComputedStyle(element).backgroundColor),beforeStage);
     }
-    await page.getByLabel('Interface theme', { exact: true }).selectOption('midnight');
-    await page.reload(); await page.waitForFunction(() => !!window.DDN && !!document.querySelector('#ddn-source')); await openSample(page);
-    assert.equal(await page.getByLabel('Interface theme', { exact: true }).inputValue(), 'midnight');
     const draft = original + '\n# Unsaved local drafting comment\n'; await source.fill(draft);
     const oldWidth = (await page.locator('.app-surface').boundingBox()).width;
     const hide = page.getByRole('button', { name: 'Hide source', exact: true });
@@ -78,9 +79,9 @@ test('interface changes and source visibility retain document paint, source draf
     assert.deepEqual(errors, []); assert.deepEqual(network, []);
 });
 
-test('modern shell and floating controls fit narrow viewports while saved light preferences remain respected', async t => {
-    const { page, network, errors } = await open(t, 'designer', { width: 390, height: 844 }, { name: 'light', overrides: {} });
-    assert.equal(await page.getByLabel('Interface theme', { exact: true }).inputValue(), 'light');
+test('modern shell and floating controls fit narrow viewports in the light look', async t => {
+    const { page, network, errors } = await open(t, 'designer', { width: 390, height: 844 }, 'light');
+    assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'), 'light');
     const source = page.locator('#ddn-source'), before = await source.inputValue();
     assert.equal(await source.isVisible(),false);
     assert.equal(await page.getByRole('button',{name:'Document tools',exact:true}).getAttribute('aria-expanded'),'false');

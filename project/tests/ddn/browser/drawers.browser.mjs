@@ -38,38 +38,28 @@ test('palette tabs group admitted catalog roles and search works across sections
     }finally{await s.close();}
 });
 
-test('palette float, pop-out and dock retain state; separate window edits the same document',async()=>{
-    const s=await session();const {page,host,context}=s;
+test('palette float and dock retain state; the floating palette edits the document; no pop-out is offered',async()=>{
+    const s=await session();const {page,host}=s;
     try{
-        await host.getByRole('button',{name:'Add element',exact:true}).click();await host.getByRole('button',{name:'Float Element palette',exact:true}).click();
+        await host.getByRole('button',{name:'Add element',exact:true}).click();
+        assert.equal(await host.getByRole('button',{name:'Pop out Element palette',exact:true}).count(),0,'pop-out windows were removed (designer plan D2)');
+        await host.getByRole('button',{name:'Float Element palette',exact:true}).click();
         const floating=page.locator('.ddn-float').filter({has:page.locator('[data-ddn-drawer=palette]')});await floating.waitFor();assert.equal(await host.locator('[data-ddn-dock-left]').count(),0);
-        await floating.getByRole('searchbox').fill('note');const next=context.waitForEvent('page');await floating.getByRole('button',{name:'Pop out Element palette',exact:true}).click();const popup=await next;await popup.waitForLoadState();
-        const palette=popup.locator('[data-ddn-drawer=palette]');assert.equal(await palette.getByRole('searchbox').inputValue(),'note');
-        await palette.locator('button').filter({has:popup.locator('.ddn-palette-id').filter({hasText:/^note$/})}).dblclick();await host.getByRole('textbox',{name:'Element name',exact:true}).waitFor();await host.getByRole('textbox',{name:'Element name',exact:true}).press('Escape');assert.match(await text(page),/as "note"/);
-        await palette.getByRole('button',{name:'Dock Element palette',exact:true}).click().catch(error=>{if(!popup.isClosed())throw error;});await page.waitForFunction(()=>document.querySelector('#drawer-fixture [data-ddn-drawer=palette]')?.dataset.ddnDrawerMode==='docked');assert.equal(popup.isClosed(),true);
-    }finally{await s.close();}
-});
-
-test('closing a pop-out returns its drawer and a blocked pop-out floats locally',async()=>{
-    const s=await session();const {page,host,context}=s;
-    try{
-        await host.getByRole('button',{name:'Add element',exact:true}).click();let next=context.waitForEvent('page');await host.getByRole('button',{name:'Pop out Element palette',exact:true}).click();let popup=await next;await popup.close();await host.locator('[data-ddn-drawer=palette][data-ddn-drawer-mode=docked]').waitFor();
-        await page.evaluate(()=>{window.originalOpen=window.open;window.open=()=>null;});await host.getByRole('button',{name:'Pop out Element palette',exact:true}).click();await page.locator('.ddn-float [data-ddn-drawer=palette]').waitFor();assert.match(await host.locator('.ddn-viewer-status').innerText(),/blocked/);
-        await page.locator('.ddn-float').getByRole('button',{name:'Close the palette',exact:true}).click();assert.equal(await page.locator('.ddn-float').count(),0);await host.getByRole('button',{name:'Show Element palette',exact:true}).click();
-        await page.evaluate(()=>{window.open=window.originalOpen;});next=context.waitForEvent('page');await host.getByRole('button',{name:'Pop out Element palette',exact:true}).click();popup=await next;await page.evaluate(()=>fixture.designer.destroy());await page.waitForFunction(()=>!document.querySelector('#drawer-fixture [data-ddn-drawer=palette]'));assert.equal(popup.isClosed(),true);
+        await floating.getByRole('searchbox').fill('note');
+        await floating.locator('button').filter({has:page.locator('.ddn-palette-id').filter({hasText:/^note$/})}).dblclick();await host.getByRole('textbox',{name:'Element name',exact:true}).waitFor();await host.getByRole('textbox',{name:'Element name',exact:true}).press('Escape');assert.match(await text(page),/as "note"/);
+        await floating.getByRole('button',{name:'Dock Element palette',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#drawer-fixture [data-ddn-drawer=palette]')?.dataset.ddnDrawerMode==='docked');
+        assert.equal(await page.locator('#drawer-fixture [data-ddn-drawer=palette]').getByRole('searchbox').inputValue(),'note','search kept after docking');
     }finally{await s.close();}
 });
 
 test('inspector sliders update the diagram while focused, and undo restores the settings session',async()=>{
-    const s=await session('element Customer as entity\nerd Studio\n    use Customer named Here\n        with\n            opacity 0.123456\n');const {page,host,context}=s;
+    const s=await session('element Customer as entity\nerd Studio\n    use Customer named Here\n        with\n            opacity 0.123456\n');const {page,host}=s;
     try{
         await select(page,'Customer');const before=await text(page);await host.getByRole('button',{name:'Properties',exact:true}).click();
         const inspector=host.getByRole('region',{name:'Inspector',exact:true});await inspector.getByRole('tab',{name:'Appearance',exact:true}).click();const size=inspector.getByRole('spinbutton',{name:'Font size (pt)',exact:true});
         await size.fill('21');await page.waitForFunction(()=>fixture.runtime.sources().files[0].text.includes('font_size 28'));assert.equal(await size.evaluate(input=>input===input.ownerDocument.activeElement),true);
         const opacity=inspector.getByRole('slider',{name:'Opacity (0–1) slider',exact:true});await opacity.fill('0.4');await page.waitForFunction(()=>fixture.runtime.sources().files[0].text.includes('opacity 0.4'));
         await host.getByRole('button',{name:'Undo',exact:true}).click();await page.waitForFunction(before=>fixture.runtime.sources().files[0].text===before,before);
-        const next=context.waitForEvent('page');await inspector.getByRole('button',{name:'Pop out Inspector',exact:true}).click();const popup=await next;const popped=popup.locator('[data-ddn-drawer=inspector]');await popped.getByRole('spinbutton',{name:'Font size (pt)',exact:true}).fill('18');await page.waitForFunction(()=>fixture.runtime.sources().files[0].text.includes('font_size 24'));
-        await popped.getByRole('button',{name:'Close the inspector',exact:true}).click().catch(error=>{if(!popup.isClosed())throw error;});await host.getByRole('button',{name:'Show Inspector',exact:true}).waitFor();assert.equal(popup.isClosed(),true);
     }finally{await s.close();}
 });
 
@@ -90,15 +80,16 @@ test('profile-specific palettes do not offer unrelated catalog sections',async()
 });
 
 test('standalone source and navigator expose panel controls and share Window menu state',async()=>{
-    const s=await session();const {page,context}=s;
+    const s=await session();const {page}=s;
     try{
         await page.evaluate(()=>{fixture.designer.destroy();fixture.viewer.destroy();fixture.runtime.destroy();fixture.host.remove();});
         await page.locator('input[type=file]').setInputFiles({name:'source.ddn',mimeType:'text/plain',buffer:Buffer.from('erd SourceTest\n    Customer\n')});
         await page.waitForFunction(()=>document.querySelector('#ddn-source')?.value.includes('SourceTest'));
-        const next=context.waitForEvent('page');await page.getByRole('button',{name:'Pop out source',exact:true}).click();const popup=await next;await popup.waitForLoadState();
-        const editor=popup.getByRole('textbox',{name:'DDN source',exact:true});await editor.fill('erd ChangedFromOtherMonitor\n    Customer\n');await editor.press('Control+Enter');
+        assert.equal(await page.getByRole('button',{name:'Pop out source',exact:true}).count(),0,'pop-out windows were removed (designer plan D2)');
+        await page.getByRole('button',{name:'Float source',exact:true}).click();
+        const editor=page.locator('.ddn-float').getByRole('textbox',{name:'DDN source',exact:true});await editor.fill('erd ChangedFromOtherMonitor\n    Customer\n');await editor.press('Control+Enter');
         await page.waitForFunction(()=>document.querySelector('.ddn-viewer-stage')?.textContent.includes('ChangedFromOtherMonitor'));
-        await popup.getByRole('button',{name:'Dock source',exact:true}).click().catch(error=>{if(!popup.isClosed())throw error;});
+        await page.locator('.ddn-float').getByRole('button',{name:'Dock source',exact:true}).first().click();
         assert.match(await page.locator('#ddn-source').inputValue(),/ChangedFromOtherMonitor/);
         await page.getByRole('button',{name:'Hide source',exact:true}).click();await page.getByRole('button',{name:'Show source',exact:true}).click();
         await page.getByRole('button',{name:'Float Navigator',exact:true}).click();await page.locator('.ddn-float [data-ddn-drawer=navigator]').waitFor();
@@ -121,11 +112,10 @@ test('switching shared-element occurrences cancels pending edits to the previous
 });
 
 
-test('independent embedded designers keep separate pop-out palettes and edit their own documents',async()=>{
-    const s=await session('erd FirstBoard\n    Customer\n');const {page,context,host}=s;
+test('independent embedded designers keep separate floating palettes and edit their own documents',async()=>{
+    const s=await session('erd FirstBoard\n    Customer\n');const {page,host}=s;
     try{
-        await host.getByRole('button',{name:'Add element',exact:true}).click();
-        const firstOpened=context.waitForEvent('page');await host.getByRole('button',{name:'Pop out Element palette',exact:true}).click();const first=await firstOpened;
+        await host.getByRole('button',{name:'Add element',exact:true}).click();await host.getByRole('button',{name:'Float Element palette',exact:true}).click();
         await page.evaluate(async()=>{
             const host=document.createElement('main');host.id='second-drawer-fixture';host.style.cssText='position:fixed;inset:0;z-index:1001;background:white';document.body.append(host);
             const runtime=DDN.createRuntime(DDN.createNativeRuntimeOptions()),viewer=DDN.createViewer(host,{runtime});
@@ -133,35 +123,34 @@ test('independent embedded designers keep separate pop-out palettes and edit the
             const designer=DDN.createDesigner(viewer,{authority:{authorize:async action=>({allowed:true,principal:'test',grants:[action]})}}),handle=DDN.getViewerHandle(viewer);
             window.secondFixture={host,runtime,viewer,designer,handle};await handle.whenRendered();
         });
-        const secondHost=page.locator('#second-drawer-fixture');await secondHost.getByRole('button',{name:'Add element',exact:true}).click();
-        const secondOpened=context.waitForEvent('page');await secondHost.getByRole('button',{name:'Pop out Element palette',exact:true}).click();const second=await secondOpened;
-        assert.notEqual(first,second);assert.equal(first.isClosed(),false);assert.equal(second.isClosed(),false);
-        for(const [popup,role] of [[first,'note'],[second,'table']]){
-            const palette=popup.locator('[data-ddn-drawer=palette]');await palette.getByRole('searchbox').fill(role);
-            await palette.locator('button').filter({has:popup.locator('.ddn-palette-id').filter({hasText:new RegExp('^'+role+'$')})}).dblclick();
+        const secondHost=page.locator('#second-drawer-fixture');await secondHost.getByRole('button',{name:'Add element',exact:true}).click();await secondHost.getByRole('button',{name:'Float Element palette',exact:true}).click();
+        const floats=page.locator('.ddn-float').filter({has:page.locator('[data-ddn-drawer=palette]')});await page.waitForFunction(()=>document.querySelectorAll('.ddn-float [data-ddn-drawer=palette]').length===2);
+        // Both open at the remembered spot; move the first aside, as a user would drag it.
+        await floats.nth(0).evaluate(frame=>{frame.style.left='40px';frame.style.top='120px';frame.style.zIndex='1003';});
+        for(const [index,role] of [[0,'note'],[1,'table']]){
+            const palette=floats.nth(index).locator('[data-ddn-drawer=palette]');await palette.getByRole('searchbox').fill(role);
+            await palette.locator('button').filter({has:page.locator('.ddn-palette-id').filter({hasText:new RegExp('^'+role+'$')})}).dblclick();
+            const name=page.getByRole('textbox',{name:'Element name',exact:true});await name.waitFor();await name.press('Escape');
         }
         await page.waitForFunction(()=>fixture.runtime.sources().files[0].text.includes('as "note"')&&secondFixture.runtime.sources().files[0].text.includes('as "table"'));
         assert.doesNotMatch(await text(page),/as "table"/);
         assert.doesNotMatch(await page.evaluate(()=>secondFixture.runtime.sources().files[0].text),/as "note"/);
-        await first.close();assert.equal(second.isClosed(),false);await second.locator('[data-ddn-drawer=palette]').getByRole('searchbox').fill('entity');
-        const secondClosed=second.waitForEvent('close');await page.evaluate(()=>{secondFixture.designer.destroy();secondFixture.viewer.destroy();secondFixture.runtime.destroy();secondFixture.host.remove();});await secondClosed;assert.equal(second.isClosed(),true);
+        await page.evaluate(()=>{secondFixture.designer.destroy();secondFixture.viewer.destroy();secondFixture.runtime.destroy();secondFixture.host.remove();});
+        await page.waitForFunction(()=>document.querySelectorAll('.ddn-float [data-ddn-drawer=palette]').length===1);
     }finally{await s.close();}
 });
 
 
-test('an open palette window follows active views without opening another window',async()=>{
-    const s=await session('erd Database\n    Customer\nmindmap Plan\n    Research\n');const {page,context,host}=s;
+test('a floating palette follows active views',async()=>{
+    const s=await session('erd Database\n    Customer\nmindmap Plan\n    Research\n');const {page,host}=s;
     try{
         await page.evaluate(async()=>{const view=fixture.handle.scene().views.find(v=>v.record.name==='Database');await fixture.viewer.navigate({kind:'fit-view',target:view.ref});});
-        await host.getByRole('button',{name:'Add element',exact:true}).click();const next=context.waitForEvent('page');await host.getByRole('button',{name:'Pop out Element palette',exact:true}).click();const popup=await next;
-        const palette=popup.locator('[data-ddn-drawer=palette]');assert.equal(await palette.getByRole('tab',{name:'SQL objects',exact:true}).count(),1);
-        const originalPages=context.pages().length;
-        await page.evaluate(async()=>{window.originalOpen=window.open;window.open=()=>{throw Error('View changes must not open windows');};const view=fixture.handle.scene().views.find(v=>v.record.name==='Plan');await fixture.viewer.navigate({kind:'fit-view',target:view.ref});await fixture.handle.whenRendered();});
-        assert.equal(popup.isClosed(),false);assert.equal(context.pages().length,originalPages);
+        await host.getByRole('button',{name:'Add element',exact:true}).click();await host.getByRole('button',{name:'Float Element palette',exact:true}).click();
+        const palette=page.locator('.ddn-float [data-ddn-drawer=palette]');await palette.waitFor();assert.equal(await palette.getByRole('tab',{name:'SQL objects',exact:true}).count(),1);
+        await page.evaluate(async()=>{const view=fixture.handle.scene().views.find(v=>v.record.name==='Plan');await fixture.viewer.navigate({kind:'fit-view',target:view.ref});await fixture.handle.whenRendered();});
         await palette.getByRole('tab',{name:'Concepts & notes',exact:true}).waitFor();assert.equal(await palette.getByRole('tab',{name:'SQL objects',exact:true}).count(),0);
-        await palette.getByRole('searchbox').fill('object');await palette.locator('button').filter({has:popup.locator('.ddn-palette-id').filter({hasText:/^object$/})}).dblclick();await page.waitForFunction(()=>fixture.runtime.sources().files[0].text.includes('as "object"'));
+        await palette.getByRole('searchbox').fill('object');await palette.locator('button').filter({has:page.locator('.ddn-palette-id').filter({hasText:/^object$/})}).dblclick();await page.waitForFunction(()=>fixture.runtime.sources().files[0].text.includes('as "object"'));
         assert.match(await text(page),/mindmap Plan[\s\S]*as "object"/);
-        await page.evaluate(()=>{window.open=window.originalOpen;});
     }finally{await s.close();}
 });
 

@@ -1,7 +1,7 @@
-import {popOut, floatPanel, type Detached} from './popout.js';
+import {floatPanel, type Detached} from './popout.js';
 import {uiIcon} from './ui-icons.js';
 
-export type DrawerMode = 'docked' | 'floating' | 'popout' | 'hidden';
+export type DrawerMode = 'docked' | 'floating' | 'hidden';
 export interface Drawer {
     readonly element: HTMLElement;
     readonly mode: DrawerMode;
@@ -20,7 +20,6 @@ export interface DrawerOptions {
     readonly width?: number;
     readonly onMode?: (mode: DrawerMode) => void;
     readonly onHide?: () => void;
-    readonly onBlocked?: () => void;
     readonly onKeydown?: (event: KeyboardEvent) => void;
     readonly closeLabel?: string;
 }
@@ -44,7 +43,6 @@ export function createDrawer(element: HTMLElement, options: DrawerOptions): Draw
     const buttons = new Map<DrawerMode, HTMLButtonElement>();
     for (const [value, label, icon, hint] of [
         ['floating', 'Float ' + title, 'layers', 'Float this panel over the page. Drag its title to move it.'],
-        ['popout', 'Pop out ' + title, 'expand', 'Open this panel in its own window, which you can move to another monitor.'],
         ['docked', 'Dock ' + title, 'fit', 'Return this panel to its drawer.'],
         ['hidden', options.closeLabel ?? 'Close ' + title, 'minus', 'Close this drawer. Its edge tab opens it again.'],
     ] as const) { const button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-label', label); button.title = hint; button.append(uiIcon(document, icon)); button.addEventListener('click', () => setMode(value)); controls.append(button); buttons.set(value, button); }
@@ -59,14 +57,12 @@ export function createDrawer(element: HTMLElement, options: DrawerOptions): Draw
         if (mode === next) { detached?.focus(); return; }
         moving = true; detached?.dock(); detached = undefined; moving = false;
         mode = next; element.hidden = next === 'hidden';
-        if (next === 'floating' || next === 'popout') {
+        if (next === 'floating') {
             const detachOptions = {title, name: windowKey, width: options.width ?? 400, hostClass: options.hostClass ?? 'ddn-viewer', ...(options.onKeydown ? {onKeydown: options.onKeydown} : {}), onReturn() {
                 if (disposed || moving) return;
                 detached = undefined; mode = 'docked'; element.hidden = false; announce();
             }};
-            detached = next === 'popout' ? popOut(element, detachOptions) : undefined;
-            if (next === 'popout' && !detached) { mode = 'floating'; options.onBlocked?.(); }
-            detached ??= floatPanel(element, detachOptions);
+            detached = floatPanel(element, detachOptions);
         }
         if (next === 'hidden') options.onHide?.();
         announce();

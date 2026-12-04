@@ -1162,8 +1162,7 @@ export function createDesigner(viewer, options) {
         else
             createDrawer(dock, { id: 'palette', title: 'Element palette', container: handle.container, header: head, closeLabel: 'Close the palette', width: 400,
                 onMode(mode) { handle.container.toggleAttribute('data-ddn-dock-left', mode === 'docked'); buttons['Add element']?.setAttribute('aria-pressed', String(mode !== 'hidden')); },
-                onHide() { paletteDrag = undefined; cancelPlacing(); },
-                onBlocked() { handle.announce('The browser blocked the new window. The palette floats here; allow pop-ups to move it to another monitor.'); } });
+                onHide() { paletteDrag = undefined; cancelPlacing(); } });
         if (!reuse)
             search.focus();
     }
@@ -1795,8 +1794,7 @@ export function createDesigner(viewer, options) {
         else
             drawer = createDrawer(dock, { id: 'inspector', title: 'Inspector', container: handle.container, header: head, side: 'right', closeLabel: 'Close the inspector', width: 420,
                 onMode(mode) { handle.container.toggleAttribute('data-ddn-dock-right', mode === 'docked'); },
-                onHide() { void inspectorLive?.flush().catch(notifyError); },
-                onBlocked() { handle.announce('The browser blocked the new window. The inspector floats here; allow pop-ups to move it to another monitor.'); } });
+                onHide() { void inspectorLive?.flush().catch(notifyError); } });
         function filterSections() { for (const child of content.children) {
             const section = child;
             section.hidden = inspectorSection !== 'all' && section.dataset.inspectorSection !== inspectorSection;

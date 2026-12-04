@@ -83,10 +83,11 @@ test('workarea backgrounds and local custom fonts use the same live editors',asy
  assert.equal(await page.evaluate(()=>appearanceFixture.handle.scene().entries.find(e=>e.definition.record.name==='Idea').effective.style.font),'WorkshopHand');
 });
 
-test('detached appearance controls update the main diagram and flush before changing scope',async()=>{
+test('modeless appearance controls update the main diagram and flush before changing scope',async()=>{
  const fixture=await setup(),before=await text(),dialog=await open();
- const popupPromise=context.waitForEvent('page');await dialog.getByRole('button',{name:'Pop out Appearance & presets',exact:true}).click();const popup=await popupPromise;
- const detached=popup.getByRole('dialog',{name:'Appearance & presets',exact:true});
+ // Pop-out windows were removed (designer plan D2); the modeless dialog stays in the page.
+ assert.equal(await dialog.getByRole('button',{name:'Pop out Appearance & presets',exact:true}).count(),0);
+ const detached=dialog;
  assert.equal(await detached.getByRole('button',{name:'Apply',exact:true}).count(),0);
  await detached.getByRole('tab',{name:'Font',exact:true}).click();
  await detached.getByRole('tab',{name:'Font',exact:true}).press('ArrowLeft');await detached.getByRole('group',{name:'Texture',exact:true}).waitFor();await detached.getByRole('tab',{name:'Background',exact:true}).press('ArrowRight');
@@ -100,22 +101,16 @@ test('detached appearance controls update the main diagram and flush before chan
  await detached.getByRole('group',{name:'Texture',exact:true}).getByRole('button',{name:'grid',exact:true}).click();
  await page.waitForFunction(()=>appearanceFixture.runtime.snapshot().normalized.files[0].document.workarea.background.texture.kind==='grid');
  await detached.getByText('Changes update the diagram immediately.',{exact:true}).waitFor();
- const closed=popup.waitForEvent('close');
- // A native Close handler may destroy its window before Chromium acknowledges
- // the click. Accept only that expected popup closure; keep all state/undo checks.
- try {await detached.getByRole('button',{name:'Close',exact:true}).click();}
- catch(error){if(!popup.isClosed() || !/has been closed/.test(error.message))throw error;}
- await closed;
+ await detached.getByRole('button',{name:'Close',exact:true}).click();await detached.waitFor({state:'detached'});
  await fixture.getByRole('button',{name:'Undo',exact:true}).click();await page.waitForFunction(before=>appearanceFixture.runtime.sources().files[0].text===before,before);
  assert.deepEqual(errors,[]);
 });
 
-test('light, dark and warm interface looks do not alter document source',async()=>{
+test('the tools offer no interface theme setting or UI colours, and opening appearance does not alter the source',async()=>{
  await setup();const before=await text();
- for(const theme of ['light','dark','warm']){
-  await page.getByLabel('Interface theme',{exact:true}).selectOption(theme);const dialog=await open();assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'),theme);await page.screenshot({path:join(reports,theme+'-appearance.png')});await dialog.getByRole('button',{name:'Close',exact:true}).click();assert.equal(await text(),before);
- }
- await page.evaluate(()=>{const f=appearanceFixture;f.designer.destroy();f.viewer.destroy();f.runtime.destroy();f.container.remove();delete window.appearanceFixture;});
- await page.getByRole('button',{name:'UI colours',exact:true}).click();let dialog=page.getByRole('dialog',{name:'Interface colours'});const beforeAccent=await dialog.getByLabel('Accent',{exact:true}).inputValue();await dialog.getByLabel('Accent',{exact:true}).fill('not-a-colour');await dialog.getByRole('alert').waitFor();await dialog.getByRole('button',{name:'Close',exact:true}).click();
- await page.getByRole('button',{name:'UI colours',exact:true}).click();dialog=page.getByRole('dialog',{name:'Interface colours'});assert.equal(await dialog.getByLabel('Accent',{exact:true}).inputValue(),beforeAccent);await dialog.getByRole('button',{name:'Close',exact:true}).click();assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+ // Removed in designer plan D2: the look is fixed (a host page may set it with the theme URL parameter).
+ assert.equal(await page.getByLabel('Interface theme',{exact:true}).count(),0);
+ assert.equal(await page.getByRole('button',{name:'UI colours',exact:true}).count(),0);
+ const dialog=await open();await page.screenshot({path:join(reports,'appearance.png')});await dialog.getByRole('button',{name:'Close',exact:true}).click();
+ assert.equal(await text(),before);assert.deepEqual(errors,[]);
 });
