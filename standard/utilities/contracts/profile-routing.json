@@ -399,7 +399,14 @@
         "vsm.kaizen",
         "vsm.operator",
         "vsm.process",
-        "vsm.supermarket"
+        "vsm.supermarket",
+        "agent.start",
+        "agent.end",
+        "agent.agent",
+        "agent.tool",
+        "agent.model",
+        "agent.human",
+        "agent.memory"
       ],
       "relation_roles": [
         "ack",
@@ -586,7 +593,10 @@
         "vsm.minfo",
         "vsm.pull",
         "vsm.push",
-        "write"
+        "write",
+        "agent.flow",
+        "agent.call",
+        "agent.handoff"
       ],
       "rule_requirements": [
         "Native DDN retains its complete 153-kind vocabulary, 91 relationship roles, facets, members, ports, samples, containment, routing, frames and embedded-view occurrences. A native dataset view role and a placed presentation view remain different concepts.",
@@ -15601,6 +15611,69 @@
         "crows-foot"
       ],
       "witness": "../2026-10-profile-contracts/examples/erd-crowfoot-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "agent.flow@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/agent.flow@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/agent.flow@1",
+      "schema_definition": "profile_agent.flow@1",
+      "catalogue": [
+        "C049"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "agent.start",
+        "agent.end",
+        "agent.agent",
+        "agent.tool",
+        "agent.model",
+        "agent.human",
+        "agent.memory",
+        "flow.decision"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "agent.flow",
+        "agent.call",
+        "agent.handoff"
+      ],
+      "rule_requirements": [
+        "Steps (agent.start, agent.agent, agent.human, flow.decision, agent.end) are joined by agent.flow arrows and laid out left to right. agent.call joins an agent to the tool, model or memory it calls (dashed, arrowheads at both ends); agent.handoff joins one agent to another (bold arrow).",
+        "A workflow has at most one start (error DDN-AGENT-START); an end should be reachable from the start (warning DDN-AGENT-END); a flow.decision should have at least two outgoing flows (warning DDN-AGENT-DECISION). Notes are drawn beside the workflow."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "AI agent workflow: start, agents, the tools, models and memory they call, human checkpoints, decisions and an end, with hand-offs between agents. Drawn workflow only: nothing runs.",
+      "exclusions": [
+        "running agents or tools",
+        "prompts and model parameters",
+        "cost and timing"
+      ],
+      "editor_requirements": [
+        "Create steps, tools, models and memory; connect steps with flows, agents to what they call, and hand-offs between agents."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "agent-flow"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/agent-flow-v1/witness.json",
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {

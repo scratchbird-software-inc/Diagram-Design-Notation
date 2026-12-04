@@ -1,0 +1,39 @@
+version ddn-next-1
+
+view "support" as "agent.flow@1"
+    with
+        id "support"
+        title "Customer support agents"
+    element "Ticket received" as agent.start
+        with
+            content
+                form "definition"
+    element "Triage agent" as agent.agent
+    element "Is it a refund?" as flow.decision
+    element "Refund agent" as agent.agent
+    element "Answer agent" as agent.agent
+    element "Supervisor approval" as agent.human
+    element "Reply sent" as agent.end
+        with
+            content
+                form "definition"
+    element "Order lookup" as agent.tool
+    element "Language model" as agent.model
+    element "Knowledge base" as agent.memory
+    connect "Ticket received" to "Triage agent" as agent.flow
+    connect "Triage agent" to "Is it a refund?" as agent.flow
+    connect "Is it a refund?" to "Refund agent" as agent.flow
+        with
+            title "yes"
+    connect "Is it a refund?" to "Answer agent" as agent.flow
+        with
+            title "no"
+    connect "Refund agent" to "Supervisor approval" as agent.flow
+    connect "Supervisor approval" to "Reply sent" as agent.flow
+    connect "Answer agent" to "Refund agent" as agent.handoff
+        with
+            title "refund needed"
+    connect "Answer agent" to "Reply sent" as agent.flow
+    connect "Triage agent" to "Language model" as agent.call
+    connect "Refund agent" to "Order lookup" as agent.call
+    connect "Answer agent" to "Knowledge base" as agent.call

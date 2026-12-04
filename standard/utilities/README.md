@@ -25,7 +25,7 @@ The specifications target the [ddn-next-1 language/property contract](../codex/R
 
 These specifications use MUST for required behavior and SHOULD for a recommendation with a documented reason to deviate. Numeric performance/size budgets are proposed release targets, not measurements of the new design. Existing runtime evidence is kept separate in `evidence/`.
 
-The default installation is small because it loads the native features actually needed. Every one of the 161 retained profiles has an explicit pack route; an optional **complete offline edition** includes all of them without a network dependency. Method-specific rules remain distinct. Optional publication adapters and collaboration services do not become mandatory dependencies of the three utilities.
+The default installation is small because it loads the native features actually needed. Every one of the 162 retained profiles has an explicit pack route; an optional **complete offline edition** includes all of them without a network dependency. Method-specific rules remain distinct. Optional publication adapters and collaboration services do not become mandatory dependencies of the three utilities.
 
 The artifact directory is `standard/utilities`. Maintained project source is unchanged by this specification task.
 

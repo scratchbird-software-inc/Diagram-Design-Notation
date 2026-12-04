@@ -416,6 +416,11 @@ export function nodeGlyph(role, record, b, options) {
         ps.push(oval(b, fill, stroke, width));
     else if (silhouette === 'diamond')
         ps.push(diamond());
+    // Generic silhouettes for profile roles (item 1.12f): a terminal is a pill; a hexagon has pointed short sides.
+    else if (silhouette === 'terminal')
+        ps.push(rounded(b, fill, stroke, h / 2, width));
+    else if (silhouette === 'hexagon')
+        ps.push(polygon([[x + 14, y], [x + w - 14, y], [x + w, cy], [x + w - 14, y + h], [x + 14, y + h], [x, cy]], fill, stroke, width));
     else if (silhouette === 'tag')
         ps.push(polygon([[x, y], [x + w - 20, y], [x + w, cy], [x + w - 20, y + h], [x, y + h]], fill, stroke, width));
     else if (silhouette === 'arrow')

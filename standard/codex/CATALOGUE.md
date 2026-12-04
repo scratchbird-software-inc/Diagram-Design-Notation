@@ -92,7 +92,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C046 | Story mapping | GO | matrix.storymap@1 | 29 / 20 |
 | C047 | Kanban workflow | GO |  | 34 / 25 |
 | C048 | Flow metrics | GO |  | 32 / 26 |
-| C049 | Workflow improvement | GO |  | 32 / 24 |
+| C049 | Workflow improvement | GO | agent.flow@1 | 32 / 24 |
 | C050 | Work breakdown structures | GO | wbs.tree@1 | 31 / 23 |
 | C051 | Critical-path schedules | GO | pert.cpm@1 | 33 / 25 |
 | C052 | Gantt and milestones | GO |  | 32 / 24 |

@@ -538,6 +538,14 @@
       "description": "git.history@1: commits on main, a feature branch and a hotfix branch, with branch-off and merge arrows and release tags."
     },
     {
+      "id": "agent.flow@1",
+      "title": "Customer support agents",
+      "entry": "examples/basics/124-agent-flow.ddn",
+      "view": "support",
+      "svg": "gallery/profiles/agent-flow-1.svg",
+      "description": "agent.flow@1: a support workflow with a triage agent, a decision, refund and answer agents, a human approval, and the model, tool and memory the agents call."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -3084,6 +3092,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-123-git-history.ddn.svg"
+    },
+    {
+      "id": "examples-basics-124-agent-flow.ddn",
+      "entry": "examples/basics/124-agent-flow.ddn",
+      "title": "Customer support agents",
+      "views": [
+        {
+          "id": "support",
+          "title": "Customer support agents",
+          "profile": "agent.flow@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-124-agent-flow.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

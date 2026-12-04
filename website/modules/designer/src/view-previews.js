@@ -69,6 +69,7 @@ const profiles = {
     'packet.layout@1': ['packet'],
     'block.grid@1': ['blocks'],
     'git.history@1': ['git'],
+    'agent.flow@1': ['agents'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -449,6 +450,18 @@ function preview(document, example) {
             line(19, 47, 141, 47, muted, 1.5);
             const words = variant === 1 ? ['P', 'E', 'S', 'T'] : variant === 2 ? ['★', '?', '●', '×'] : variant === 3 ? ['Market', 'Product', 'Develop', 'Diversify'] : ['SO', 'WO', 'ST', 'WT'];
             words.forEach((w, i) => { rect(24 + (i % 2) * 61, 15 + Math.floor(i / 2) * 37, 51, 27, colours[i], 2); text(49 + (i % 2) * 61, 33 + Math.floor(i / 2) * 37, w, w.length > 3 ? 8 : 14, colours[i]); });
+            break;
+        }
+        case 'agents': {
+            rect(6, 36, 18, 14, colours[0], 7);
+            rect(36, 32, 34, 22, colours[1], 5);
+            rect(92, 32, 34, 22, colours[1], 5);
+            rect(138, 36, 16, 14, colours[3], 7);
+            arrow(24, 43, 36, 43);
+            arrow(70, 43, 92, 43);
+            arrow(126, 43, 138, 43);
+            rect(40, 68, 26, 16, colours[2], 1);
+            line(53, 54, 53, 68, muted, 1);
             break;
         }
         case 'git': {

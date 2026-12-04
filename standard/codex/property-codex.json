@@ -149144,6 +149144,2071 @@
       "version": "ddn-next-1",
       "settable": true,
       "defaultable": false
+    },
+    {
+      "id": "P06779",
+      "owner": "role:agent.start",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06780",
+      "owner": "role:agent.start",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06781",
+      "owner": "role:agent.start",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Start"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06782",
+      "owner": "role:agent.start",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#15803D"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06783",
+      "owner": "role:agent.start",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#ECFDF3"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06784",
+      "owner": "role:agent.start",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06785",
+      "owner": "role:agent.start",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06786",
+      "owner": "role:agent.start",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06787",
+      "owner": "role:agent.start",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "terminal"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06788",
+      "owner": "role:agent.start",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "activity"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.start"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06789",
+      "owner": "role:agent.end",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06790",
+      "owner": "role:agent.end",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06791",
+      "owner": "role:agent.end",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "End"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06792",
+      "owner": "role:agent.end",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#B42318"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06793",
+      "owner": "role:agent.end",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#FEF3F2"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06794",
+      "owner": "role:agent.end",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06795",
+      "owner": "role:agent.end",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06796",
+      "owner": "role:agent.end",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06797",
+      "owner": "role:agent.end",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "terminal"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06798",
+      "owner": "role:agent.end",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "activity"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.end"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06799",
+      "owner": "role:agent.agent",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06800",
+      "owner": "role:agent.agent",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06801",
+      "owner": "role:agent.agent",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Agent"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06802",
+      "owner": "role:agent.agent",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#4338CA"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06803",
+      "owner": "role:agent.agent",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#EEF2FF"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06804",
+      "owner": "role:agent.agent",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06805",
+      "owner": "role:agent.agent",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06806",
+      "owner": "role:agent.agent",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06807",
+      "owner": "role:agent.agent",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "round"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06808",
+      "owner": "role:agent.agent",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "role"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.agent"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06809",
+      "owner": "role:agent.tool",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06810",
+      "owner": "role:agent.tool",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06811",
+      "owner": "role:agent.tool",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Tool"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06812",
+      "owner": "role:agent.tool",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#7C2D12"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06813",
+      "owner": "role:agent.tool",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#FFF7ED"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06814",
+      "owner": "role:agent.tool",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06815",
+      "owner": "role:agent.tool",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06816",
+      "owner": "role:agent.tool",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06817",
+      "owner": "role:agent.tool",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "component"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06818",
+      "owner": "role:agent.tool",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.tool"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06819",
+      "owner": "role:agent.model",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06820",
+      "owner": "role:agent.model",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06821",
+      "owner": "role:agent.model",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Model"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06822",
+      "owner": "role:agent.model",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#6D28D9"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06823",
+      "owner": "role:agent.model",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#F5F3FF"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06824",
+      "owner": "role:agent.model",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06825",
+      "owner": "role:agent.model",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06826",
+      "owner": "role:agent.model",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06827",
+      "owner": "role:agent.model",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "hexagon"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06828",
+      "owner": "role:agent.model",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.model"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06829",
+      "owner": "role:agent.human",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06830",
+      "owner": "role:agent.human",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06831",
+      "owner": "role:agent.human",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Human"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06832",
+      "owner": "role:agent.human",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#526525"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06833",
+      "owner": "role:agent.human",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#F2F5E9"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06834",
+      "owner": "role:agent.human",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06835",
+      "owner": "role:agent.human",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06836",
+      "owner": "role:agent.human",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06837",
+      "owner": "role:agent.human",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "actor"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06838",
+      "owner": "role:agent.human",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "role"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.human"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06839",
+      "owner": "role:agent.memory",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06840",
+      "owner": "role:agent.memory",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06841",
+      "owner": "role:agent.memory",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Memory"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06842",
+      "owner": "role:agent.memory",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#006D77"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06843",
+      "owner": "role:agent.memory",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#EBF5F5"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06844",
+      "owner": "role:agent.memory",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06845",
+      "owner": "role:agent.memory",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06846",
+      "owner": "role:agent.memory",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06847",
+      "owner": "role:agent.memory",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "cylinder"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06848",
+      "owner": "role:agent.memory",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "dataset"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.memory"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06849",
+      "owner": "role:relation::agent.flow",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "link"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06850",
+      "owner": "role:relation::agent.flow",
+      "path": "render.pattern",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": ""
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06851",
+      "owner": "role:relation::agent.flow",
+      "path": "render.width",
+      "schema": {
+        "type": "number"
+      },
+      "default": {
+        "kind": "literal",
+        "value": 2
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06852",
+      "owner": "role:relation::agent.flow",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#596579"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06853",
+      "owner": "role:relation::agent.flow",
+      "path": "render.start",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "none"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06854",
+      "owner": "role:relation::agent.flow",
+      "path": "render.end",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "open"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06855",
+      "owner": "role:relation::agent.flow",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "then"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06856",
+      "owner": "role:relation::agent.flow",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06857",
+      "owner": "role:relation::agent.call",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "link"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.call"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06858",
+      "owner": "role:relation::agent.call",
+      "path": "render.pattern",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "5 4"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.call"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06859",
+      "owner": "role:relation::agent.call",
+      "path": "render.width",
+      "schema": {
+        "type": "number"
+      },
+      "default": {
+        "kind": "literal",
+        "value": 1.5
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.call"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06860",
+      "owner": "role:relation::agent.call",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#596579"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.call"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06861",
+      "owner": "role:relation::agent.call",
+      "path": "render.start",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "open"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.call"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06862",
+      "owner": "role:relation::agent.call",
+      "path": "render.end",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "open"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.call"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06863",
+      "owner": "role:relation::agent.call",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "calls"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.call"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06864",
+      "owner": "role:relation::agent.call",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.call"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06865",
+      "owner": "role:relation::agent.handoff",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "link"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.handoff"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06866",
+      "owner": "role:relation::agent.handoff",
+      "path": "render.pattern",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": ""
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.handoff"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06867",
+      "owner": "role:relation::agent.handoff",
+      "path": "render.width",
+      "schema": {
+        "type": "number"
+      },
+      "default": {
+        "kind": "literal",
+        "value": 3
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.handoff"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06868",
+      "owner": "role:relation::agent.handoff",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#596579"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.handoff"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06869",
+      "owner": "role:relation::agent.handoff",
+      "path": "render.start",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "none"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.handoff"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06870",
+      "owner": "role:relation::agent.handoff",
+      "path": "render.end",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "open"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.handoff"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06871",
+      "owner": "role:relation::agent.handoff",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "hands off to"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.handoff"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06872",
+      "owner": "role:relation::agent.handoff",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/agent.handoff"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -151043,6 +153108,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "agent.flow@1",
           "git.history@1",
           "block.grid@1",
           "packet.layout@1",
@@ -156668,13 +158734,13 @@
     }
   },
   "counts": {
-    "properties": 6778,
+    "properties": 6872,
     "structured_properties": 424,
     "core_elements": 55,
     "relation_patterns": 94,
-    "retained_kinds": 380,
-    "retained_relations": 189,
-    "profiles": 161,
+    "retained_kinds": 387,
+    "retained_relations": 192,
+    "profiles": 162,
     "catalogue": 308
   }
 }
