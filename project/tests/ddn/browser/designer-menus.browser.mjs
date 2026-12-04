@@ -34,7 +34,7 @@ async function choose(page, top, ...path) {
 }
 async function load(page, text = erd) {
     await source(page).fill(text);
-    await page.getByRole('button', {name: 'Apply source', exact: true}).click();
+    await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
     await page.locator('.ddn-viewer-stage [data-ref][aria-label="Customer"]').waitFor();
 }
 async function select(page, name) {

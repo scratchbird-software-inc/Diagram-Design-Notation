@@ -194,6 +194,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     toasts.setAttribute('aria-live', 'polite');
     doc.body.replaceChildren(bar, tools, main, status, toasts);
     const files = new Map<string, SourceFile>(), assets = new Map<string, File>();
+    let liveApplying = false; // designer plan D3a: a live source apply is in progress
     let entry = 'main.ddn', sequence = 0, lastReport: VerificationReport | undefined, viewer: Viewer | undefined, designer: Designer | undefined, editorDirty = false, sourceConflict = false, editGeneration = 0, openGeneration = 0, pendingDocument = false;
     let cleanState = '', dirty = false, documentEntry = entry, replacing = false;
     let draftAssets: DraftAsset[] = [], recoveryBanner: HTMLElement | undefined;
@@ -563,8 +564,23 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     dirtyLabel.setAttribute('aria-live', 'polite');
     // Primary action: in the designer it lives beside the source it applies to; viewer/verifier keep it in the tools row.
     const applyHost = isDesigner ? sourceToolbar : tools;
+    // Designer plan D3a: in the designer the text is live both ways, so there is no Apply button (Ctrl+Enter still applies at once).
     const applyButton = makeButton(isVerifier ? 'Verify' : factories.mode === 'viewer' ? 'Open' : 'Apply source', () => open(), applyHost);
-    applyButton.title = isDesigner ? 'Apply the source text to the diagram (Ctrl+Enter)' : isVerifier ? 'Verify the source text' : 'Open the source text in the viewer';
+    applyButton.title = isVerifier ? 'Verify the source text' : 'Open the source text in the viewer';
+    if (isDesigner) applyButton.hidden = true;
+    const copyButton = makeButton('Copy source', () => copySource(), isDesigner ? sourceToolbar : tools);
+    copyButton.title = 'Copy the DDN source text to the clipboard';
+    async function copySource() {
+        const text = editor.value;
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+            // file:// pages may not expose the asynchronous clipboard: fall back to a selection copy.
+            const start = editor.selectionStart, end = editor.selectionEnd; editor.focus(); editor.select();
+            const copied = doc.execCommand?.('copy'); editor.setSelectionRange(start, end);
+            if (!copied) { notify('Copy is not available here: select the text and copy it with the keyboard.'); return; }
+        }
+        notify('Source copied to the clipboard.');
+    }
     if (isDesigner) {
         const reload = makeButton('Reload source', () => {
             const current = viewer && factories.getRuntime?.(viewer).sources();
@@ -693,11 +709,21 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         try {
             const decoded = decodeSources(workingSources());
             renderDiagnostics(decoded.diagnostics);
+            if (isDesigner && designer && editorDirty && !pendingDocument && !replacing && !decoded.diagnostics.some(d => d.severity === 'error'))
+                void liveApply();
         }
         catch {
             /* validation is advisory */
         }
     };
+    // Designer plan D3a: valid text applies itself after a short pause, as one undoable source edit.
+    async function liveApply() {
+        if (liveApplying) { validateSoon(); return; }
+        liveApplying = true;
+        try { await open(false, true); }
+        catch (error) { notify(error instanceof Error ? error.message : String(error)); }
+        finally { liveApplying = false; }
+    }
     const validateSoon = () => { clearTimeout(validateTimer); validateTimer = setTimeout(validateNow, 600); };
     editor.addEventListener('input', () => { editorDirty = true; editGeneration++; setDirty(contentState() !== cleanState); validateSoon(); scheduleDraft(); });
     // ----- Autosave (designer): the working document is kept in this browser and offered back on the next visit -----
@@ -747,7 +773,8 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         unsubscribe = runtime?.subscribe(event => {
             if (attached !== viewer || event.kind !== 'revision') return;
             const source = runtime.sources(); if (!source) return;
-            if (editorDirty) {sourceConflict = true; notify('The diagram changed while you were editing the source text. Reload source to see the change, then reapply your edit.');}
+            if (editorDirty && liveApplying) validateSoon();
+            else if (editorDirty) {sourceConflict = true; notify('The diagram changed while you were editing the source text. Reload source to see the change, then reapply your edit.');}
             else syncSources(source);
             const views = refreshViews(true);
             if (views?.newView) {viewSelect.value = views.newView; void attached.navigate({kind: 'fit-view', target: JSON.parse(views.newView)}).catch(showError);}
@@ -771,7 +798,13 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         documentEntry = source.entry;
         if (!files.has(entry)) entry = source.entry;
         refreshFiles();
-        editor.value = files.get(entry)?.text ?? '';
+        const next = files.get(entry)?.text ?? '';
+        if (editor.value !== next) {
+            const start = editor.selectionStart, end = editor.selectionEnd, scroll = editor.scrollTop;
+            editor.value = next;
+            if (doc.activeElement === editor) editor.setSelectionRange(Math.min(start, next.length), Math.min(end, next.length));
+            editor.scrollTop = scroll;
+        }
         editorDirty = false;
         sourceConflict = false;
         renderDiagnostics([]);
@@ -837,7 +870,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         fill();
         surface.append(body);
     }
-    async function open(replace = false) {
+    async function open(replace = false, live = false) {
         const operation = ++openGeneration, bufferGeneration = editGeneration;
         const currentViewer = viewer, currentDesigner = designer;
         try {
@@ -876,6 +909,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                         if (operation !== openGeneration) return;
                         if (bufferGeneration !== editGeneration) {
                             if (prepared.ok) currentDesigner.commands.discard(prepared.command.id);
+                            if (live) { validateSoon(); return; }
                             notify('Your newer source text is retained. Apply again to use the current edit.');
                             return;
                         }
@@ -900,6 +934,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                 if (operation !== openGeneration)
                     return;
                 if (bufferGeneration !== editGeneration) {
+                    if (live) { editorDirty = true; validateSoon(); return; }
                     sourceConflict = true;
                     notify('Your newer source text is retained. The completed operation used an earlier buffer; reconcile before applying.');
                     return;

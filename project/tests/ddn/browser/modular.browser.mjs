@@ -145,7 +145,7 @@ test('a missing optional family reports a visible failure and cannot produce a s
  assert.equal(candidates.length,1,'the chart catalogue belongs to exactly one active local chunk');const missing=join(base,'modular',candidates[0].file);await rename(missing,missing+'.unavailable');
  const {context,page,network}=await open('designer',{base});
  try{
-  const editor=page.getByRole('textbox',{name:'DDN source',exact:true});await editor.fill(profileSource('chart.arc@1',language));await page.getByRole('button',{name:'Apply source',exact:true}).click();
+  const editor=page.getByRole('textbox',{name:'DDN source',exact:true});await editor.fill(profileSource('chart.arc@1',language));await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
   await page.waitForFunction(()=>/failed|unable|missing|error|could not/i.test([...document.querySelectorAll('.app-status,[role="alert"]')].map(e=>e.textContent).join(' ')));
   assert.ok(!(await moduleEvidence(page)).registry.modules.some(id=>id==='profiles/src/shards/data-charts-relationships.js'));
   assert.equal(await page.locator('.ddn-viewer-stage svg').getByText('Example chart.arc@1',{exact:true}).count(),0);

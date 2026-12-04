@@ -140,7 +140,7 @@ test('New invalidates pending source application and delayed file success or fai
     try {
         await source(page).fill('erd Obsolete\n    WrongEntity\n');
         await page.evaluate(() => {
-            [...document.querySelectorAll('.app-source-toolbar button')].find(button => button.textContent === 'Apply source').click();
+            document.querySelector('#ddn-source').dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', ctrlKey: true, bubbles: true}));
             document.dispatchEvent(new CustomEvent('ddn:new-document'));
         });
         const confirmation = page.getByRole('dialog', {name: 'Replace your unsaved changes?', exact: true});
@@ -278,7 +278,7 @@ test('standalone extent grows and shrinks with the view and rejects a second vie
     const s = await session('website'); const {page} = s;
     try {
         const load = async text => {
-            await source(page).fill(text); await page.getByRole('button', {name:'Apply source',exact:true}).click();
+            await source(page).fill(text); await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
             await page.waitForFunction(text => DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime.sources().files[0].text === text, text);
             await page.evaluate(() => DDN.getViewerHandle(DDN_SITE_STATE.viewer).whenRendered());
         };
@@ -293,7 +293,7 @@ test('standalone extent grows and shrinks with the view and rejects a second vie
         assert.deepEqual(shrunk.bounds, small.bounds);
         assert.ok(shrunk.camera.bounds.width / shrunk.camera.zoom <= shrunk.bounds.width + .01);
         await source(page).fill(basic + 'erd Forbidden\n    Hidden\n');
-        await page.getByRole('button', {name:'Apply source',exact:true}).click();
+        await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
         await page.locator('.app-status.app-error').waitFor();
         assert.equal(await page.locator('.ddn-viewer-stage [aria-label="Hidden"]').count(), 0);
         assert.equal(await page.getByLabel('Current view', {exact:true}).locator('option').count(), 1);
