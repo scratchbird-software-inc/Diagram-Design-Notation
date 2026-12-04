@@ -1266,6 +1266,11 @@ class Decoder {
                 if (to < 0)
                     throw Error('connect requires to');
                 const limit = Math.min(...[as, named, ws.length].filter(x => x > to));
+                // A half-typed line (common while the source is edited live) gets a plain syntax error.
+                if (to === 1)
+                    throw Error('connect needs a source before to');
+                if (to + 1 >= limit)
+                    throw Error('connect needs a target after to');
                 record.endpoints = [endpoint(tail(1, to), line.contentStart + ws[1].start), endpoint(tail(to + 1, limit), line.contentStart + ws[to + 1].start)];
                 this.sequence(index + 1, end, line.indent, { kind: 'element', record, owner: 'definition', ...(appearance ? { appearance } : {}) }, node.children);
             }

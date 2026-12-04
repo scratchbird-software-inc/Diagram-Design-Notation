@@ -9,6 +9,7 @@ import {createStandardDialog,numberField} from '../../viewer/src/dialogs.js';
 import {choiceField} from '../../viewer/src/choice-field.js';
 import {DRAFT_KEY, encodeDraftAsset, readDocumentDraft, restoreDraftAssets, type DocumentDraft, type DraftAsset} from './document-draft.js';
 import {decodeSources} from '../../language/src/index.js';
+import {replaceKeepingCaret} from '../../viewer/src/text-area.js';
 import {findUICommand, commandEnabled, UI_COMMANDS_CHANGED} from '../../viewer/src/ui-commands.js';
 import {floatPanel, type Detached} from '../../viewer/src/popout.js';
 import {createMenuBar, openPopupMenu, type MenuItem, type MenuSpec} from './menus.js';
@@ -798,13 +799,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         documentEntry = source.entry;
         if (!files.has(entry)) entry = source.entry;
         refreshFiles();
-        const next = files.get(entry)?.text ?? '';
-        if (editor.value !== next) {
-            const start = editor.selectionStart, end = editor.selectionEnd, scroll = editor.scrollTop;
-            editor.value = next;
-            if (doc.activeElement === editor) editor.setSelectionRange(Math.min(start, next.length), Math.min(end, next.length));
-            editor.scrollTop = scroll;
-        }
+        replaceKeepingCaret(editor, files.get(entry)?.text ?? '');
         editorDirty = false;
         sourceConflict = false;
         renderDiagnostics([]);
@@ -903,25 +898,19 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
             else if (currentViewer) {
                 const runtime = factories.getRuntime?.(currentViewer), currentSources = runtime?.sources();
                 if (!replace && currentDesigner && currentSources && currentSources.entry === documentEntry && currentSources.files.length === source.files.length && currentSources.files.every(f => source.files.some(next => next.id === f.id))) {
-                    const patches = source.files.flatMap(file => { const previous = currentSources.files.find(f => f.id === file.id)!; return previous.text === file.text ? [] : [{ file: file.id, base: previous.revision, start: 0, end: previous.text.length, text: file.text }]; });
-                    if (patches.length) {
-                        const prepared = await currentDesigner.commands.prepare({ kind: 'edit-source', patches }, { cancel });
-                        if (operation !== openGeneration) return;
-                        if (bufferGeneration !== editGeneration) {
-                            if (prepared.ok) currentDesigner.commands.discard(prepared.command.id);
-                            if (live) { validateSoon(); return; }
-                            notify('Your newer source text is retained. Apply again to use the current edit.');
-                            return;
-                        }
-                        if (!prepared.ok) {renderDiagnostics(prepared.failure.diagnostics); throw Error(prepared.failure.diagnostics.map(d => d.message).join('; '));}
-                        editorDirty = false;
-                        const committed = await currentDesigner.commands.commit(prepared.command.id, { cancel });
-                        if (operation !== openGeneration) return;
-                        if (!committed.ok) {
-                            editorDirty = true; renderDiagnostics(committed.failure.diagnostics);
-                            throw Error(committed.failure.diagnostics.map(d => d.message).join('; '));
-                        }
+                    // The shared live-source core (designer plan D3b): one undoable edit-source command.
+                    editorDirty = false;
+                    // Loaded on demand: the viewer and verifier never load designer code.
+                    const {applySourceTexts} = await import('../../designer/src/live-source.js');
+                    const result = await applySourceTexts(currentDesigner, runtime!, new Map(source.files.map(file => [file.id, file.text])), () => operation === openGeneration && bufferGeneration === editGeneration, { cancel });
+                    if (operation !== openGeneration) return;
+                    if (result.kind === 'superseded') {
+                        editorDirty = true;
+                        if (live) { validateSoon(); return; }
+                        notify('Your newer source text is retained. Apply again to use the current edit.');
+                        return;
                     }
+                    if (result.kind === 'rejected') { editorDirty = true; renderDiagnostics(result.diagnostics); throw Error(result.diagnostics.map(d => d.message).join('; ')); }
                 }
                 else {
                     editorDirty = false;

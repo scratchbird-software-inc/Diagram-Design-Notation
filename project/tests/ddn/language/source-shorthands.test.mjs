@@ -48,3 +48,11 @@ test('a typed table is written back in the compact header form and reads back th
     assert.match(patched.files[0].text, /"field"\."amount":number:r/);
     assert.deepEqual(definitions(language.decodeSources(patched))[0].data, entity.data);
 });
+
+test('a half-typed connect line gets a plain syntax error, not an internal one', () => {
+    for (const [text, message] of [['erd S\n    A\n    connect A to\n', 'connect needs a target after to'], ['erd S\n    A\n    connect to A\n', 'connect needs a source before to']]) {
+        const messages = decode(text).diagnostics.map(d => d.message);
+        assert.ok(messages.includes(message), JSON.stringify(messages));
+        assert.ok(!messages.some(m => /Cannot read properties/.test(m)), JSON.stringify(messages));
+    }
+});

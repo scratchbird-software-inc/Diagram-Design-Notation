@@ -168,3 +168,41 @@ test('navigator tabs stack icons above intact labels at desktop and mobile width
         }
     }finally{await s.close();}
 });
+
+// Designer plan D3b: a designer embedded without the shell has its own live "DDN source" drawer.
+test('an embedded designer has a live DDN source drawer with Copy and undo',async()=>{
+    const s=await session();const {page,host,context}=s;
+    try{
+        await context.grantPermissions(['clipboard-read','clipboard-write']);
+        await host.getByRole('button',{name:'Source',exact:true}).click();
+        const drawer=page.locator('.ddn-designer-source');await drawer.waitFor();
+        const editor=drawer.getByRole('textbox',{name:'DDN source',exact:true});
+        assert.equal(await editor.inputValue(),await text(page));
+        await editor.fill('erd Studio\n    Customer\n    Order\n    Invoice\n    connect Customer to Order\n');
+        await page.waitForFunction(()=>fixture.runtime.sources().files[0].text.includes('Invoice'));
+        await host.locator('.ddn-viewer-stage [data-ref][aria-label="Invoice"]').waitFor();
+        await editor.fill('erd Studio\n    Customer\n    connect Customer to\n');
+        await drawer.locator('.ddn-designer-source-diagnostics p').first().waitFor();await page.waitForTimeout(1200);
+        assert.match(await text(page),/Invoice/,'invalid text leaves the diagram unchanged');
+        await editor.fill(await text(page));await page.waitForTimeout(900);
+        await host.getByRole('button',{name:'Undo',exact:true}).click();
+        await page.waitForFunction(()=>!fixture.runtime.sources().files[0].text.includes('Invoice'));
+        await page.waitForFunction(()=>!document.querySelector('.ddn-designer-source textarea').value.includes('Invoice'));
+        await drawer.getByRole('button',{name:'Copy source',exact:true}).click();
+        assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await editor.inputValue());
+    }finally{await s.close();}
+});
+
+test('hosts with their own source panel can turn the drawer off',async()=>{
+    const s=await session();const {page}=s;
+    try{
+        const hasSource=await page.evaluate(async()=>{
+            const host=document.createElement('main');host.style.cssText='position:fixed;inset:0;z-index:1002;background:white';document.body.append(host);
+            const runtime=DDN.createRuntime(DDN.createNativeRuntimeOptions()),viewer=DDN.createViewer(host,{runtime});
+            await viewer.open({entry:'x.ddn',files:[{id:'x.ddn',text:'erd X\n    A\n',revision:'one',encoding:'utf-8',writable:true}]});
+            const designer=DDN.createDesigner(viewer,{sourcePanel:false,authority:{authorize:async action=>({allowed:true,principal:'test',grants:[action]})}});
+            const found=[...host.querySelectorAll('button')].some(b=>b.textContent.trim()==='Source');designer.destroy();viewer.destroy();runtime.destroy();host.remove();return found;
+        });
+        assert.equal(hasSource,false);
+    }finally{await s.close();}
+});

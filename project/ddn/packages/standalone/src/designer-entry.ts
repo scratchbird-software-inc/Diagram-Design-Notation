@@ -15,6 +15,7 @@ mountShell({
     viewer: createViewer, getRuntime: viewer => getViewerHandle(viewer).runtime,
     newDiagram: newDiagramDialog,
     designer: viewer => createDesigner(viewer, {
+        sourcePanel: false, // the shell has its own source panel on the shared live-source core
         authority: { async authorize(action) {
                 const grants = ['model.edit', 'model.verify', 'lifecycle.review', 'lifecycle.accept', 'lifecycle.reopen'];
                 return { allowed: grants.includes(action), principal: 'local-user', grants };

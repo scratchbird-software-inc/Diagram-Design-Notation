@@ -1,6 +1,7 @@
 import {methodNames} from '../../defaults/src/method-names.js';
 import {elementPreview} from './element-preview.js';
 import {createDrawer, drawerFor} from '../../viewer/src/drawer.js';
+import {createLiveSource, type LiveSource} from './live-source.js';
 import {sideTabs} from '../../viewer/src/side-tabs.js';
 import {paletteGroup, paletteGroupOrder} from './palette-groups.js';
 import {createStandardDialog,colourField,syncColourField,numberField,syncNumberField} from './dialogs.js';
@@ -84,6 +85,7 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
     const css = document.createElement('style');
     css.textContent = `.ddn-designer-toolbar{grid-row:2;row-gap:2px}.ddn-viewer .ddn-designer-toolbar .ddn-toolbar-group[hidden],.ddn-viewer .ddn-designer-toolbar button[hidden]{display:none}.ddn-viewer .ddn-designer-toolbar button[data-primary]{background:var(--ddn-ui-accent);color:var(--ddn-ui-accent-text);border-color:transparent;font-weight:650}.ddn-viewer .ddn-designer-toolbar button[data-primary]:hover{filter:brightness(1.08);color:var(--ddn-ui-accent-text)}.ddn-viewer .ddn-designer-toolbar button[data-primary][aria-pressed=true]{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ddn-ui-accent-text) 55%,transparent)}.ddn-designer-toolbar button[aria-pressed=true]{background:color-mix(in srgb,var(--ddn-ui-accent) 18%,var(--ddn-ui-surface));color:var(--ddn-ui-accent);border-color:color-mix(in srgb,var(--ddn-ui-accent) 50%,transparent)}.ddn-designer-toolbar .ddn-selection-name{font-size:11px;color:var(--ddn-ui-muted);padding:0 6px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:32px}.ddn-designer-toolbar .ddn-toolbar-group[data-empty=true]{flex-basis:100%;border-right:0}.ddn-designer-toolbar .ddn-toolbar-group[data-empty=true] button{display:none}.ddn-designer-toolbar .ddn-toolbar-group[data-empty=true] .ddn-selection-name{max-width:none}.ddn-designer-toolbar .ddn-toolbar-group[data-empty=false]{flex-basis:100%;border-right:0}.ddn-designer-toolbar .ddn-toolbar-group[data-empty=false] .ddn-selection-name{color:var(--ddn-ui-text);font-weight:600}.ddn-viewer .ddn-designer-toolbar button[data-in-menu]{display:none}.ddn-designer-toolbar button:disabled{opacity:.4}
 .ddn-viewer[data-ddn-dock-left] .ddn-viewer-outline{display:none}.ddn-viewer[data-ddn-dock-left]{grid-template-columns:320px minmax(0,1fr)}.ddn-viewer[data-ddn-dock-left] .ddn-designer-dock-left{grid-column:1;grid-row:3}.ddn-viewer[data-ddn-dock-right]{grid-template-columns:250px minmax(0,1fr) 320px}.ddn-viewer[data-ddn-dock-left][data-ddn-dock-right]{grid-template-columns:320px minmax(0,1fr) 320px}.ddn-viewer[data-ddn-dock-right] .ddn-designer-dock-right{grid-column:3;grid-row:3}.ddn-viewer[data-ddn-dock-right] .ddn-viewer-toolbar,.ddn-viewer[data-ddn-dock-right] .ddn-viewer-status{grid-column:1/-1}
+.ddn-designer-source{display:flex;flex-direction:column;gap:6px;min-height:0;background:var(--ddn-ui-surface);color:var(--ddn-ui-text)}.ddn-designer-source-head{display:flex;align-items:center;justify-content:flex-end;gap:8px}.ddn-designer-source-text{flex:1;min-height:220px;width:100%;box-sizing:border-box;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;background:var(--ddn-ui-input,var(--ddn-ui-bg));color:var(--ddn-ui-text);border:1px solid var(--ddn-ui-border);border-radius:6px;padding:8px}.ddn-designer-source-diagnostics p{margin:2px 0;font-size:12px}.ddn-designer-source-diagnostics p[data-severity=error]{color:var(--ddn-ui-danger,#b91c1c)}.ddn-designer-source[data-ddn-drawer-mode=docked]{position:absolute;left:0;right:0;bottom:0;height:min(40%,340px);z-index:6;padding:8px;border-top:1px solid var(--ddn-ui-border)}
 .ddn-designer-dock{min-height:0;overflow:auto;background:color-mix(in srgb,var(--ddn-ui-surface) 70%,var(--ddn-ui-bg));font-size:12px;scrollbar-width:thin;scrollbar-color:var(--ddn-ui-border) transparent}.ddn-designer-dock-left{border-right:1px solid var(--ddn-ui-border)}.ddn-designer-dock-right{border-left:1px solid var(--ddn-ui-border)}.ddn-dock-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--ddn-ui-surface);border-bottom:1px solid var(--ddn-ui-border);font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ddn-ui-muted)}.ddn-dock-head button{margin-left:auto;min-height:24px;padding:2px 6px;font-size:14px;line-height:1}.ddn-dock-body{padding:8px 10px}.ddn-dock-body label{display:block;margin:6px 0 8px;font-size:11px;color:var(--ddn-ui-muted)}.ddn-dock-body label>input:not([type=checkbox]),.ddn-dock-body label>select,.ddn-dock-body label>textarea{display:block;width:100%;margin-top:3px;min-height:30px;padding:4px 7px;border:1px solid var(--ddn-ui-border);border-radius:8px;background:var(--ddn-ui-input);color:var(--ddn-ui-text);font:inherit}.ddn-dock-body textarea{min-height:56px;resize:vertical}.ddn-dock-body input[type=color]{width:100%;height:30px;padding:2px}.ddn-dock-body .ddn-dock-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ddn-dock-row>.ddn-ui-number-field{grid-column:1/-1}.ddn-dock-body .ddn-dock-help{font-size:11px;color:var(--ddn-ui-muted);margin:0 0 8px;line-height:1.45}.ddn-dock-body .ddn-dock-actions{display:grid;gap:4px;margin-top:8px}.ddn-dock-body .ddn-dock-actions button{justify-content:flex-start;font-size:12px;padding:6px 8px;min-height:30px}.ddn-dock-body .ddn-dock-actions button[data-danger]{color:var(--ddn-ui-danger)}.ddn-dock-body .ddn-dock-kind{display:flex;align-items:center;gap:8px;padding:6px 0 2px;font-size:12px}.ddn-dock-body .ddn-dock-kind .ddn-dock-swatch{width:14px;height:14px;border-radius:4px;border:1px solid var(--ddn-ui-border);flex:none}.ddn-dock-body .ddn-dock-kind small{color:var(--ddn-ui-muted);font-size:10px}
 .ddn-palette-search{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:0 8px;border:1px solid var(--ddn-ui-border);border-radius:8px;background:var(--ddn-ui-input)}.ddn-palette-search[hidden]{display:none}.ddn-palette-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ddn-ui-text);padding:7px 0;font-size:12px;outline-offset:1px}.ddn-palette-group{margin:6px 0 2px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ddn-ui-muted)}.ddn-palette-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:6px}.ddn-viewer .ddn-palette-grid button{min-width:0;display:grid;grid-template-rows:auto auto;justify-items:center;gap:3px;padding:7px 4px 6px;min-height:0;border:1px solid var(--ddn-ui-border);border-radius:9px;background:var(--ddn-ui-surface);color:var(--ddn-ui-text);text-align:center;font-size:11px;line-height:1.25;cursor:grab}.ddn-viewer .ddn-palette-grid button:hover,.ddn-viewer .ddn-palette-grid button:focus-visible{border-color:var(--ddn-ui-accent);color:var(--ddn-ui-text)}.ddn-viewer .ddn-palette-grid button[aria-pressed=true]{border-color:var(--ddn-ui-accent);box-shadow:inset 0 0 0 1px var(--ddn-ui-accent)}.ddn-palette-grid svg{width:54px;height:34px;display:block}.ddn-palette-grid .ddn-palette-id{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;color:var(--ddn-ui-muted);font-family:ui-monospace,monospace}.ddn-palette-empty{font-size:11px;color:var(--ddn-ui-muted);padding:6px 2px}
 .ddn-port{fill:#ffffff;stroke:#2563eb;stroke-width:1.5;cursor:crosshair}.ddn-port:hover{fill:#2563eb}.ddn-connect-line{fill:none;stroke:#2563eb;stroke-width:2;stroke-dasharray:6 4;pointer-events:none}.ddn-connect-target{filter:drop-shadow(0 0 4px #2563eb)}.ddn-placing .ddn-viewer-stage>svg{cursor:crosshair}
@@ -1119,37 +1121,53 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
         input.select();
         handle.announce(isNew ? 'Type a name for the new element, then press Enter.' : 'Type the new name, then press Enter.');
     }
-    function sourceEditor() {
+    /**
+     * Designer plan D3b: the "DDN source" drawer, a live text area for designers embedded without the
+     * standalone shell (which has its own panel on the same live-source core). It replaces the former modal
+     * Source dialog: valid text applies after a pause, invalid text shows diagnostics, diagram edits rewrite it.
+     */
+    let liveSource: LiveSource | undefined, sourceDock: HTMLElement | undefined;
+    function sourceDrawer() {
+        const existing = drawerFor(handle.container, 'source');
+        if (existing) { existing.setMode(existing.mode === 'hidden' ? 'floating' : 'hidden'); return; }
         const input = handle.runtime.sources();
-        if (!input)
-            return;
-        panel('DDN source', body => {
-            const select = document.createElement('select');
-            for (const file of input.files) {
-                const option = document.createElement('option');
-                option.value = file.id;
-                option.textContent = file.id;
-                select.append(option);
-            }
-            body.append(select);
-            let file: SourceFile = input.files.find(f => f.id === input.entry) ?? input.files[0]!;
-            select.value = file.id;
-            const editor = field(body, 'Source', file.text, true);
-            editor.style.minHeight = '300px';
-            let changed = false;
-            editor.addEventListener('input', () => { changed = true; });
-            select.addEventListener('change', () => {
-                if (changed) {
-                    select.value = file.id;
-                    handle.announce('Apply or cancel your current source edit before switching files.');
-                    return;
-                }
-                file = input.files.find(f => f.id === select.value)!;
-                editor.value = file.text;
-            });
-            return async () => { await apply({ kind: 'edit-source', patches: [{ file: file.id, base: file.revision, start: 0, end: file.text.length, text: editor.value }] }); };
+        if (!input) return;
+        let file = (input.files.find(f => f.id === input.entry) ?? input.files[0]!).id;
+        const dock = document.createElement('section'); dock.className = 'ddn-designer-source'; dock.setAttribute('aria-label', 'DDN source');
+        const head = document.createElement('div'); head.className = 'ddn-designer-source-head';
+        const select = document.createElement('select'); select.setAttribute('aria-label', 'Source file');
+        for (const f of input.files) select.add(new Option(f.id, f.id));
+        select.value = file; select.hidden = input.files.length < 2;
+        const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copy source'; copy.title = 'Copy the DDN source text to the clipboard';
+        head.append(select, copy);
+        const editor = document.createElement('textarea'); editor.className = 'ddn-designer-source-text'; editor.setAttribute('aria-label', 'DDN source'); editor.spellcheck = false;
+        editor.value = input.files.find(f => f.id === file)!.text;
+        const diagnostics = document.createElement('div'); diagnostics.className = 'ddn-designer-source-diagnostics'; diagnostics.setAttribute('role', 'status');
+        dock.append(head, editor, diagnostics);
+        liveSource = createLiveSource({
+            editor, designer, runtime: handle.runtime, file: () => file,
+            onDiagnostics(list) { diagnostics.replaceChildren(...list.map(d => { const row = document.createElement('p'); row.dataset.severity = d.severity; row.textContent = d.message; return row; })); },
+            onStatus(text) { handle.announce(text); },
         });
+        select.addEventListener('change', () => {
+            if (liveSource!.dirty()) { select.value = file; handle.announce('Finish or undo the current source edit before switching files.'); return; }
+            file = select.value; liveSource!.reload();
+        });
+        editor.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void liveSource!.applyNow(); } });
+        copy.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(editor.value); }
+            catch {
+                const start = editor.selectionStart, end = editor.selectionEnd; editor.focus(); editor.select();
+                const copied = document.execCommand?.('copy'); editor.setSelectionRange(start, end);
+                if (!copied) { handle.announce('Copy is not available here: select the text and copy it with the keyboard.'); return; }
+            }
+            handle.announce('Source copied to the clipboard.');
+        });
+        sourceDock = dock; handle.container.append(dock);
+        createDrawer(dock, {id: 'source', title: 'DDN source', container: handle.container, header: head, closeLabel: 'Close the source', width: 520}).setMode('floating');
+        editor.focus();
     }
+    function closeSourceDrawer() { liveSource?.destroy(); liveSource = undefined; drawerFor(handle.container, 'source')?.destroy(); sourceDock?.remove(); sourceDock = undefined; }
     /** Remove from this view (item 1.16): the element stays in the model and in its other views. */
     function removeFromView(entry = requireSelection()) {
         const appearance = entry.appearance;
@@ -1306,7 +1324,7 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
     add('Remove from view', guarded(() => removeFromView()));
     add('Delete', guarded(() => deleteItem()));
     add('Datasets', datasets);
-    add('Source', sourceEditor);
+    if (options.sourcePanel !== false) add('Source', sourceDrawer);
     add('Undo', () => run(async () => {
         const result = await commands.undo();
         if (!result.ok)
@@ -2281,6 +2299,7 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
             menu?.remove();
             closePaletteDock();
             closeInspectorDock();
+            closeSourceDrawer();
             finishConnectDrag(undefined, false);
             clearTimeout(longPress);
             portGroup?.remove();
