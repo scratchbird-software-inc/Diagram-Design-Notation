@@ -245,7 +245,7 @@ decision = EL27;content_EL27;meta_api;props_api
 issue = EL26;content_EL26;meta_api;props_issue
 observation = EL25;content_EL25;meta_api;props_api
 change = EL44;content_EL44;meta_api;props_api
-flow.start,flow.end,flow.timeevent,flow.flowfinal,flow.intermediate = EL19;content_EL19;meta_flow.io;props_api
+flow.start,flow.end,flow.timeevent,flow.flowfinal,flow.intermediate,agent.start,agent.end = EL19;content_EL19;meta_flow.io;props_api
 flow.process,flow.decision,flow.io,flow.subprocess,flow.forkjoin,flow.merge,flow.sendsignal,flow.acceptsignal,flow.gateway,flow.choreotask,flow.conversation,flow.subconversation,flow.callconversation,flow.manualinput,flow.manualop,flow.preparation,flow.display,flow.delay,flow.loopstart,flow.loopend,flow.isomerge,flow.isoextract,flow.collate,flow.sort,flow.parallelmode = EL17;content_EL17;meta_flow.io;props_api
 flow.document = EL31;content_EL31;meta_flow.io;props_api
 dfd.process,archi.business_process = EL17;content_EL17;meta_dfd.store;props_api
@@ -278,10 +278,10 @@ flow.offpage = EL11;content_EL11;meta_flow.offpage;props_flow.offpage
 flow.annotation = EL30;content_EL30;meta_flow.io;props_api
 flow.storage,flow.dataobject,flow.datainput,flow.dataoutput,flow.datastore = EL12;content_EL12;meta_flow.io;props_api
 flow.objectnode = EL07;content_EL07;meta_flow.io;props_api
-c4.person = EL14;content_EL14;meta_c4.person;props_api
-c4.system,c4.queue,c4.component = EL16;content_EL16;meta_c4.queue;props_api
+c4.person,agent.agent,agent.human = EL14;content_EL14;meta_c4.person;props_api
+c4.system,c4.queue,c4.component,agent.tool,agent.model = EL16;content_EL16;meta_c4.queue;props_api
 c4.container = EL16;content_EL16;meta_c4.person;props_api
-c4.store = EL12;content_EL12;meta_c4.queue;props_api
+c4.store,agent.memory = EL12;content_EL12;meta_c4.queue;props_api
 epk.event = EL19;content_EL19;meta_epk.role;props_api
 epk.function,epk.connector,epk.processlink = EL17;content_EL17;meta_epk.role;props_api
 flow.group = EL04;content_EL04;meta_flow.io;props_api
@@ -337,7 +337,7 @@ sdl.timer = EL19;content_EL19;meta_sdl.set;props_api
 fbd.block,ladder.contact,ladder.coil,ladder.label,ladder.jump,ladder.return = EL17;content_EL17;meta_fbd.block;props_api
 fbd.variable = EL16;content_EL16;meta_fbd.block;props_api
 ROLE LABELS
-object=Unspecified object; entity=Business entity / concept; rel=Relationship concept; domain=Semantic domain; term=Glossary term; enumeration=Enumeration / code set; rule=Business rule; unit=Unit / quantity definition; aggregate=Aggregate definition; context=Bounded context; binding=Representation binding; identity=Business identity definition; table=Table; view=View; materialized_view=Materialized view; foreign_table=Foreign / external table; function=Function; procedure=Procedure; trigger=Trigger; sequence=Sequence / identity generator; sql_domain=SQL domain; sql_type=SQL user-defined type; constraint=Constraint; index=Index; synonym=Synonym / database alias; opr=Operator; pkg=Package / module; ext=Database extension; qry=Query definition; pol=Database policy object; pub=Replication publication; sub=Replication subscription; dataset=Logical dataset; record=Record / payload shape; field=Field / attribute / property; collection=Document collection; document=Embedded document / object; array=Array / ordered collection; map=Map / dictionary; set=Set / unordered collection; variant=Union / structural variant; graph=Property graph / graph dataset; graph_node=Graph node type; graph_edge=Graph edge type; key_value=Key-value collection; wide_column=Wide-column family; time_series=Time-series dataset; file=File / file object; file_set=File set / table-format dataset; bucket=Object-storage bucket; manifest=Manifest / data-file metadata; search_index=Search index / collection; vector=Vector collection / index; blob=Blob / binary asset; tensor=Tensor / multidimensional array; rdf=RDF dataset / named graph; fact=Fact representation; dimension=Dimension representation; bridge=Bridge representation; cube=Cube / analytic model; semantic_model=Semantic model; metric=Metric definition; report=Report; dashboard=Dashboard; data_product=Data product; feature=Feature definition / feature view; model_artifact=Model artifact; export=Extract / export definition; api=Data API / interface; endpoint=Endpoint / port definition; topic=Topic / retained event channel; queue=Queue; message=Message / event schema; command=Command schema; consumer_group=Consumer group; subscription=Subscription; schema_registry=Schema registry; connector=Connector definition; webhook=Webhook definition; federation=Federation / query interface; activity=Activity / transformation; pipeline=Pipeline / workflow; job=Job definition; run=Run / execution instance; schedule=Schedule / timer; application=Application / data service; query_operation=Query / read operation; write_operation=Write / mutation operation; checkpoint=Checkpoint / progress marker; test=Validation / test execution; manual_activity=Manual data-handling activity; gateway=Decision / routing activity; catalog=Catalog / metastore; database=Database; schema=SQL schema; keyspace=Keyspace; namespace=Generic namespace; workspace=Project / workspace; folder=Folder / prefix; registry=Metadata registry; cloud=Cloud provider / cloud scope; cloud_account=Cloud account / subscription; region=Region / geography; zone=Availability / fault zone; site=Local site / data centre; network=Network / connectivity zone; cluster=Cluster; service=Database / storage service instance; host=Host / machine / VM; container=Container / process instance; volume=Volume / tablespace / filegroup; device=Edge device / sensor; environment=Environment; security_zone=Security / trust zone; partition_rule=Partitioning rule; partition=Logical partition; shard=Shard; placement=Placement binding; replica=Replica / deployed copy; replica_set=Replica set / replication group; colocation=Co-location group; cache=Cache representation; log=Durable log / journal; router=Router / placement directory; snapshot=Data snapshot; backup=Backup artifact; archive=Archive dataset; timeline=Timeline / version branch; recovery=Recovery plan / recovery point; window=Time window / watermark definition; history=History representation; retention=Retention / expiry definition; organization=Organization / party; team=Team / owner group; role=Role / principal; dct=Data contract; gpo=Governance policy; qlr=Quality assertion; slo=Service-level objective / agreement; entl=Entitlement / grant; cls=Classification definition; prv=Provenance record; dcl=Deletion / legal-hold instruction; note=Note / explanation; sample=Sample-data grid; fixture=Test fixture / expected output; decision=Decision record; issue=Open question / issue; observation=Observation / evidence; change=Change / migration proposal; saved_view=Diagram / saved view; extension=Extension / unknown-kind fallback; flow.end=End; flow.io=Input / output; uml.node=Node; req.test=Verification case; analysis.role=Responsible role; analysis.task=Activity / task; rule.row=Decision rule; cmmn.task=Task; tree.gate=Logic gate; network.bus=Network bus; network.rack=Equipment rack; ui.list=Wireframe list; dmn.bkm=Business knowledge model; uaf.post=Post; flow.card=Card; flow.sort=Sort; epk.role=Role; sdl.task=Task; sdl.save=Save; sdl.set=Timer set; ladder.coil=Coil; ladder.jump=Jump; ui.grid=Wireframe grid; ui.tabs=Wireframe tabs
+object=Unspecified object; entity=Business entity / concept; rel=Relationship concept; domain=Semantic domain; term=Glossary term; enumeration=Enumeration / code set; rule=Business rule; unit=Unit / quantity definition; aggregate=Aggregate definition; context=Bounded context; binding=Representation binding; identity=Business identity definition; table=Table; view=View; materialized_view=Materialized view; foreign_table=Foreign / external table; function=Function; procedure=Procedure; trigger=Trigger; sequence=Sequence / identity generator; sql_domain=SQL domain; sql_type=SQL user-defined type; constraint=Constraint; index=Index; synonym=Synonym / database alias; opr=Operator; pkg=Package / module; ext=Database extension; qry=Query definition; pol=Database policy object; pub=Replication publication; sub=Replication subscription; dataset=Logical dataset; record=Record / payload shape; field=Field / attribute / property; collection=Document collection; document=Embedded document / object; array=Array / ordered collection; map=Map / dictionary; set=Set / unordered collection; variant=Union / structural variant; graph=Property graph / graph dataset; graph_node=Graph node type; graph_edge=Graph edge type; key_value=Key-value collection; wide_column=Wide-column family; time_series=Time-series dataset; file=File / file object; file_set=File set / table-format dataset; bucket=Object-storage bucket; manifest=Manifest / data-file metadata; search_index=Search index / collection; vector=Vector collection / index; blob=Blob / binary asset; tensor=Tensor / multidimensional array; rdf=RDF dataset / named graph; fact=Fact representation; dimension=Dimension representation; bridge=Bridge representation; cube=Cube / analytic model; semantic_model=Semantic model; metric=Metric definition; report=Report; dashboard=Dashboard; data_product=Data product; feature=Feature definition / feature view; model_artifact=Model artifact; export=Extract / export definition; api=Data API / interface; endpoint=Endpoint / port definition; topic=Topic / retained event channel; queue=Queue; message=Message / event schema; command=Command schema; consumer_group=Consumer group; subscription=Subscription; schema_registry=Schema registry; connector=Connector definition; webhook=Webhook definition; federation=Federation / query interface; activity=Activity / transformation; pipeline=Pipeline / workflow; job=Job definition; run=Run / execution instance; schedule=Schedule / timer; application=Application / data service; query_operation=Query / read operation; write_operation=Write / mutation operation; checkpoint=Checkpoint / progress marker; test=Validation / test execution; manual_activity=Manual data-handling activity; gateway=Decision / routing activity; catalog=Catalog / metastore; database=Database; schema=SQL schema; keyspace=Keyspace; namespace=Generic namespace; workspace=Project / workspace; folder=Folder / prefix; registry=Metadata registry; cloud=Cloud provider / cloud scope; cloud_account=Cloud account / subscription; region=Region / geography; zone=Availability / fault zone; site=Local site / data centre; network=Network / connectivity zone; cluster=Cluster; service=Database / storage service instance; host=Host / machine / VM; container=Container / process instance; volume=Volume / tablespace / filegroup; device=Edge device / sensor; environment=Environment; security_zone=Security / trust zone; partition_rule=Partitioning rule; partition=Logical partition; shard=Shard; placement=Placement binding; replica=Replica / deployed copy; replica_set=Replica set / replication group; colocation=Co-location group; cache=Cache representation; log=Durable log / journal; router=Router / placement directory; snapshot=Data snapshot; backup=Backup artifact; archive=Archive dataset; timeline=Timeline / version branch; recovery=Recovery plan / recovery point; window=Time window / watermark definition; history=History representation; retention=Retention / expiry definition; organization=Organization / party; team=Team / owner group; role=Role / principal; dct=Data contract; gpo=Governance policy; qlr=Quality assertion; slo=Service-level objective / agreement; entl=Entitlement / grant; cls=Classification definition; prv=Provenance record; dcl=Deletion / legal-hold instruction; note=Note / explanation; sample=Sample-data grid; fixture=Test fixture / expected output; decision=Decision record; issue=Open question / issue; observation=Observation / evidence; change=Change / migration proposal; saved_view=Diagram / saved view; extension=Extension / unknown-kind fallback; flow.end=End; flow.io=Input / output; uml.node=Node; req.test=Verification case; analysis.role=Responsible role; analysis.task=Activity / task; rule.row=Decision rule; cmmn.task=Task; tree.gate=Logic gate; network.bus=Network bus; network.rack=Equipment rack; ui.list=Wireframe list; dmn.bkm=Business knowledge model; uaf.post=Post; flow.card=Card; flow.sort=Sort; epk.role=Role; sdl.task=Task; sdl.save=Save; sdl.set=Timer set; ladder.coil=Coil; ladder.jump=Jump; ui.grid=Wireframe grid; ui.tabs=Wireframe tabs; agent.end=End; agent.tool=Tool
 RELATION ROLES
 Each line: exact role = meaning; permitted source>target role selectors; self/member 1=yes 0=no; qualifier, metadata and properties types. * permits any role in that profile; prefix.* matches that role namespace. S labels expand in ENDPOINT SETS. Endpoints must also satisfy the profile rules. Use "as ROLE"; these names are not commands.
 assoc = Concept or structure to related concept or structure; no enforcement implied. *>*;self=1;member=1;qualifiers_RL17;relmeta_assoc;relprops_ack
@@ -529,6 +529,9 @@ refines = A more detailed item elaborates a less detailed one, for example a log
 traces = The source traces to a related item, for example at another modelling level, without claiming refinement or implementation. *>*;self=0;member=0;qualifiers_RL03;endpoint;relprops_ack
 deployed_on = A deployed item (database, schema, table, replica, application ...) is hosted on infrastructure (host, cluster, environment, region ...). S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;endpoint;relprops_ack
 navigation = A control, image region or screen leads to another screen. Trigger and action are drawn as the label; nothing is executed. S55>ui.frame;self=0;member=0;qualifiers_RL25;relmeta_navigation;relprops_ack
+agent.flow = Control passes to the next step. S56>S57;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
+agent.call = An agent calls a tool, model or memory and gets a result back. agent.agent>agent.memory,agent.model,agent.tool;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
+agent.handoff = One agent hands the task to another. agent.agent>agent.agent;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
 ENDPOINT SETS
 + adds names; - removes names. These are reference set expressions, never DDN.
 S12=dataset,partition,shard,table
@@ -542,6 +545,8 @@ S32=activity,analysis.task,flow.process,flow.subprocess
 S42=S27 + *,soaml.message - soaml.agent,uml.component
 S50=uaf.opactivity,uaf.resourcefunction,uaf.servicefunction,uaf.systemfunction
 S53=sdl.agent,sdl.block,sdl.signal,sdl.signalset
+S56=agent.agent,agent.human,agent.start,flow.decision
+S57=S56 + agent.end - agent.start
 S8=binding,domain,sql_domain,sql_type
 S26=uml.artifact,uml.component,uml.device,uml.executionenv,uml.node
 S28=S27 + uml.class
@@ -741,7 +746,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 161 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 162 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -753,163 +758,164 @@ uml.composite@1 graph E6 L6 opts_ddn@1 R22,R23,R24
 uml.usecase@1 graph E7 L7 opts_ddn@1 R25,R26
 requirements.basic@1 graph E8 L8 opts_ddn@1 R27,R28,R29
 chen.basic@1 chen E9 L9 opts_chen.nary@3 R30,R31,R32,R33
-matrix.raci@1 matrix E1 L10 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"error"} R34,R35,R36,R37
-matrix.crud@1 matrix E1 L11 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"error"} R34,R35,R36,R38
-matrix.relations@1 matrix E1 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"error"} R34,R35,R36
-panels.basic@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40
-canvas.bmc@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":10,"template.required_panel_ids":["kp","ka","kr","vp","cr","ch","cs","cost","rev"]} R39,R40,R41,R42
-canvas.lean@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":10,"template.required_panel_ids":["problem","solution","keymetrics","uvp","unfair","channels","segments","cost","revenue"]} R39,R40,R43,R42
-canvas.pest@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":4,"template.required_panel_ids":["political","economic","social","technological"]} R39,R40,R44,R42
-canvas.pestle@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":3,"template.required_panel_ids":["political","economic","social","technological","legal","environmental"]} R39,R40,R45,R42
-canvas.porter5@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":3,"template.required_panel_ids":["entrants","supplier","rivalry","buyer","substitutes"]} R39,R40,R46,R42
-canvas.empathy@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":3,"template.required_panel_ids":["says","thinks","persona","does","feels"]} R39,R40,R47,R42
-canvas.scorecard@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1,"template.required_panel_ids":["financial","customer","internal","learning"]} R39,R40,R48,R42
-table.records@1 table E1 L2 opts_table.records@1 defaults={"projection.options.missing":"error"} R49,R50
-chart.basic@1 chart E1 L13 opts_chart.basic@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"bar","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55
-chart.radar@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"radar","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R56
-chart.funnel@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"funnel","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R57
-timeline.basic@1 timeline E1 L14 opts_timeline.basic@1 defaults={"calendar.fiscal_start_month":1,"calendar.weekdays":[1,2,3,4,5],"projection.options.calendar":"gregorian","projection.options.timezone":"UTC"} R58,R59,R60,R61
-fishbone.basic@1 fishbone E10 L15 opts_fishbone.basic@1 defaults={"projection.options.relation":"quality.cause"} R62,R63,R64
-matrix.heatmap@1 matrix E1 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"error"} R34,R35,R36,R65,R66,R67
-chart.quality@1 chart E1 L13 opts_chart.basic@1 defaults={"projection.options.aggregate":"none","projection.options.arrangement":"group","projection.options.mark":"bar","projection.options.missing":"error","projection.options.series_missing":"gap","projection.options.transform":"identity","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R68,R69,R70,R71,R72,R73
-state.flat@1 graph E11 L16 opts_ddn@1 defaults={"projection.options.analysis_budget":4096} R74,R75,R76,R77
-decision.rules@1 decision E12 L13 opts_decision.rules@1 defaults={"projection.options.analysis_budget":4096,"projection.options.coverage":"report"} R78,R79,R80,R81
-panels.composed@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40,R82,R83
-uml.usecase@2 graph E13 L7 opts_ddn@1 R25,R84,R85
-uml.usecase@3 graph E13 L7 opts_ddn@1 R25,R84,R85,R86,R87
+matrix.raci@1 matrix E10 L10 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"error"} R34,R35,R36,R37
+matrix.crud@1 matrix E10 L11 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"error"} R34,R35,R36,R38
+matrix.relations@1 matrix E10 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"error"} R34,R35,R36
+panels.basic@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40
+canvas.bmc@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":10,"template.required_panel_ids":["kp","ka","kr","vp","cr","ch","cs","cost","rev"]} R39,R40,R41,R42
+canvas.lean@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":10,"template.required_panel_ids":["problem","solution","keymetrics","uvp","unfair","channels","segments","cost","revenue"]} R39,R40,R43,R42
+canvas.pest@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":4,"template.required_panel_ids":["political","economic","social","technological"]} R39,R40,R44,R42
+canvas.pestle@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":3,"template.required_panel_ids":["political","economic","social","technological","legal","environmental"]} R39,R40,R45,R42
+canvas.porter5@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":3,"template.required_panel_ids":["entrants","supplier","rivalry","buyer","substitutes"]} R39,R40,R46,R42
+canvas.empathy@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":3,"template.required_panel_ids":["says","thinks","persona","does","feels"]} R39,R40,R47,R42
+canvas.scorecard@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1,"template.required_panel_ids":["financial","customer","internal","learning"]} R39,R40,R48,R42
+table.records@1 table E10 L2 opts_table.records@1 defaults={"projection.options.missing":"error"} R49,R50
+chart.basic@1 chart E10 L13 opts_chart.basic@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"bar","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55
+chart.radar@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"radar","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R56
+chart.funnel@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"funnel","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R57
+timeline.basic@1 timeline E10 L14 opts_timeline.basic@1 defaults={"calendar.fiscal_start_month":1,"calendar.weekdays":[1,2,3,4,5],"projection.options.calendar":"gregorian","projection.options.timezone":"UTC"} R58,R59,R60,R61
+fishbone.basic@1 fishbone E11 L15 opts_fishbone.basic@1 defaults={"projection.options.relation":"quality.cause"} R62,R63,R64
+matrix.heatmap@1 matrix E10 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"error"} R34,R35,R36,R65,R66,R67
+chart.quality@1 chart E10 L13 opts_chart.basic@1 defaults={"projection.options.aggregate":"none","projection.options.arrangement":"group","projection.options.mark":"bar","projection.options.missing":"error","projection.options.series_missing":"gap","projection.options.transform":"identity","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R68,R69,R70,R71,R72,R73
+state.flat@1 graph E12 L16 opts_ddn@1 defaults={"projection.options.analysis_budget":4096} R74,R75,R76,R77
+decision.rules@1 decision E13 L13 opts_decision.rules@1 defaults={"projection.options.analysis_budget":4096,"projection.options.coverage":"report"} R78,R79,R80,R81
+panels.composed@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40,R82,R83
+uml.usecase@2 graph E14 L7 opts_ddn@1 R25,R84,R85
+uml.usecase@3 graph E14 L7 opts_ddn@1 R25,R84,R85,R86,R87
 chen.binary@2 chen E9 L9 opts_chen.nary@3 R30,R31,R32,R88,R89,R90,R91,R33
 chen.nary@3 chen E9 L9 opts_chen.nary@3 R92,R31,R88,R89,R90,R93,R94,R33
 chebotko.conceptual@1 chen E9 L9 opts_chen.nary@3 R95,R96,R97,R98
-chebotko.logical@1 graph E14 L17 opts_ddn@1 R99,R100,R101,R102,R103
+chebotko.logical@1 graph E15 L17 opts_ddn@1 R99,R100,R101,R102,R103
 flow.documented@2 graph E2 L18 opts_ddn@1 R5,R6,R7,R104,R105
-chart.gauge@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"gauge","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R106
-chart.candlestick@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"candlestick","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R107
-chart.treemap@1 chart E1 L13 opts_chart.basic@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"treemap","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R108
-chart.sankey@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"sankey","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R109
-c4.context@1 graph E15 L19 opts_ddn@1 R110,R111
-c4.container@1 graph E16 L19 opts_ddn@1 R112,R111,R113
-c4.component@1 graph E17 L19 opts_ddn@1 R112,R111,R114
-org.tree@1 graph E18 L20 opts_ddn@1 defaults={"layout.algorithm":"tree"} R115,R116
-wbs.tree@1 graph E19 L21 opts_ddn@1 defaults={"layout.algorithm":"tree","layout.direction":"down"} R117,R118
+chart.gauge@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"gauge","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R106
+chart.candlestick@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"candlestick","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R107
+chart.treemap@1 chart E10 L13 opts_chart.basic@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"treemap","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R108
+chart.sankey@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"sankey","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R109
+c4.context@1 graph E16 L19 opts_ddn@1 R110,R111
+c4.container@1 graph E17 L19 opts_ddn@1 R112,R111,R113
+c4.component@1 graph E18 L19 opts_ddn@1 R112,R111,R114
+org.tree@1 graph E19 L20 opts_ddn@1 defaults={"layout.algorithm":"tree"} R115,R116
+wbs.tree@1 graph E20 L21 opts_ddn@1 defaults={"layout.algorithm":"tree","layout.direction":"down"} R117,R118
 mindmap.basic@1 graph E1 L1 opts_ddn@1 defaults={"layout.algorithm":"mindmap"} R119,R120,R121,R122,R123,R124,R125,R126
-concept.map@1 graph E20 L9 opts_ddn@1 R127,R128
-epc.basic@1 graph E21 L22 opts_ddn@1 R129,R130
-matrix.bcg@1 matrix E1 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"join"} R34,R35,R36,R131
-matrix.ansoff@1 matrix E1 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"join"} R34,R35,R36,R132
-matrix.tows@1 matrix E1 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"join"} R34,R35,R36,R133
-panels.journey@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40,R134,R135
-matrix.storymap@1 matrix E1 L23 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"join"} R34,R35,R36,R136,R137
-erd.crowfoot@1 graph E22 L9 opts_ddn@1 defaults={"appearance.body":"title"} R138,R139,R140
-panels.pyramid@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40,R141,R142
-panels.venn@1 panels E1 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40,R143,R144
-uml.sequence@1 sequence E23 L24 opts_chen.nary@3 R145,R146,R147
-uml.sequence@2 sequence E23 L24 opts_chen.nary@3 R145,R146,R148,R149,R150,R151
-uml.communication@1 graph E23 L25 opts_ddn@1 R152,R153
-uml.communication@2 graph E23 L24 opts_ddn@1 R152,R153,R154
-uml.object@1 graph E23 L26 opts_ddn@1 R155,R156
-uml.object@2 graph E23 L27 opts_ddn@1 R155,R156,R157
-state.composite@1 graph E11 L16 opts_ddn@1 R158,R159
-uml.statemachine@1 graph E24 L16 opts_ddn@1 R158,R159,R160,R161,R162
+concept.map@1 graph E21 L9 opts_ddn@1 R127,R128
+epc.basic@1 graph E22 L22 opts_ddn@1 R129,R130
+matrix.bcg@1 matrix E10 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"join"} R34,R35,R36,R131
+matrix.ansoff@1 matrix E10 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"join"} R34,R35,R36,R132
+matrix.tows@1 matrix E10 L12 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"join"} R34,R35,R36,R133
+panels.journey@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40,R134,R135
+matrix.storymap@1 matrix E10 L23 opts_matrix.bcg@1 defaults={"projection.options.duplicates":"join"} R34,R35,R36,R136,R137
+erd.crowfoot@1 graph E23 L9 opts_ddn@1 defaults={"appearance.body":"title"} R138,R139,R140
+panels.pyramid@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40,R141,R142
+panels.venn@1 panels E10 L13 opts_canvas.bmc@1 defaults={"projection.options.columns":1} R39,R40,R143,R144
+uml.sequence@1 sequence E24 L24 opts_chen.nary@3 R145,R146,R147
+uml.sequence@2 sequence E24 L24 opts_chen.nary@3 R145,R146,R148,R149,R150,R151
+uml.communication@1 graph E24 L25 opts_ddn@1 R152,R153
+uml.communication@2 graph E24 L24 opts_ddn@1 R152,R153,R154
+uml.object@1 graph E24 L26 opts_ddn@1 R155,R156
+uml.object@2 graph E24 L27 opts_ddn@1 R155,R156,R157
+state.composite@1 graph E12 L16 opts_ddn@1 R158,R159
+uml.statemachine@1 graph E25 L16 opts_ddn@1 R158,R159,R160,R161,R162
 uml.activity@1 graph E2 L28 opts_ddn@1 R163,R164,R165
 uml.activity@2 graph E2 L28 opts_ddn@1 R163,R164,R165,R166,R167,R168
 bpmn.basic@1 graph E2 L29 opts_ddn@1 R169,R170
 bpmn.process@1 graph E2 L30 opts_ddn@1 R169,R170,R171,R172,R173
 bpmn.choreography@1 graph E2 L30 opts_ddn@1 R169,R170,R171,R172,R173,R174,R175
-bpmn.conversation@1 graph E25 L31 opts_ddn@1 R176,R177
-uml.timing@1 timing E23 L24 opts_chen.nary@3 R178,R179
-uml.timing@2 timing E23 L24 opts_chen.nary@3 R178,R179,R180
+bpmn.conversation@1 graph E26 L31 opts_ddn@1 R176,R177
+uml.timing@1 timing E24 L24 opts_chen.nary@3 R178,R179
+uml.timing@2 timing E24 L24 opts_chen.nary@3 R178,R179,R180
 uml.interaction_overview@1 graph E2 L32 opts_ddn@1 R181,R182
 uml.interaction_overview@2 graph E2 L32 opts_ddn@1 R181,R182,R183
-uml.profile@1 graph E26 L33 opts_ddn@1 R184,R185
-cmmn.basic@1 graph E27 L34 opts_ddn@1 R186,R187
-cmmn.complete@1 graph E28 L35 opts_ddn@1 R186,R187,R188,R189,R190
-sysml.bdd@1 graph E29 L36 opts_ddn@1 R191,R192
-sysml.ibd@1 graph E29 L36 opts_ddn@1 R191,R192
-sysml.parametric@1 graph E29 L36 opts_ddn@1 R191,R192,R193
-archimate.basic@1 graph E30 L37 opts_ddn@1 R194,R195,R196
-pert.cpm@1 graph E19 L38 opts_ddn@1 R197,R198,R199
-fault.tree@1 graph E31 L39 opts_ddn@1 R200,R201
-event.tree@1 graph E31 L39 opts_ddn@1 R200,R201
-network.basic@1 graph E32 L40 opts_ddn@1 R202,R203
-network.rack@1 graph E33 L41 opts_ddn@1 R202,R203,R204,R205
-wireframe.ui@1 graph E34 L23 opts_ddn@1 R206,R207
-family.tree@1 graph E35 L42 opts_ddn@1 R208,R209
-chart.histogram@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"histogram","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R210
-chart.density@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"density","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R211
-chart.qq@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"qq","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R212
-chart.quantiledot@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"quantiledot","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R213
-chart.dotplot@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"dotplot","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R214
-chart.boxplot@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"boxplot","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R215
-chart.violin@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"violin","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R216
-chart.beeswarm@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"beeswarm","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R217
-chart.topk@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.k":10,"projection.options.mark":"topk","projection.options.missing":"error","projection.options.others":true,"projection.options.x_type":"category"} R51,R52,R53,R54,R55,R218
-chart.tidytree@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"tidytree","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R219
-chart.radialtree@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"radialtree","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R220
-chart.circlepack@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"circlepack","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R221
-chart.sunburst@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"sunburst","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R222
-chart.packedbubble@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"packedbubble","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R223
-chart.heatmap@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"heatmap","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R224,R225
-chart.densityheatmap@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.bin_count":20,"projection.options.mark":"densityheatmap","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R226
-chart.calendar@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"calendar","projection.options.missing":"error","projection.options.x_type":"date"} R51,R52,R53,R54,R55,R227
-chart.parallelcoords@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"parallelcoords","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R228
-chart.wordcloud@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"wordcloud","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R229
-chart.arc@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"arc","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R230
-chart.force@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"force","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R231
-chart.edgebundle@1 chart E1 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"edgebundle","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R232
-geo.choropleth@1 geo E1 L13 opts_geo.outline@1 defaults={"projection.options.graticule":false,"projection.options.mark":"choropleth","projection.options.method":"mercator"} R233,R234,R235,R236,R237
-geo.symbols@1 geo E1 L13 opts_geo.outline@1 defaults={"projection.options.graticule":false,"projection.options.mark":"symbol","projection.options.method":"mercator"} R238,R234,R235,R236,R237
-geo.outline@1 geo E1 L13 opts_geo.outline@1 defaults={"projection.options.graticule":false,"projection.options.mark":"outline","projection.options.method":"mercator"} R239,R234,R235,R236,R237
-sysml.requirements@1 graph E36 L43 opts_ddn@1 R240,R241,R242
-sysml.bdd@2 graph E37 L44 opts_ddn@1 R191,R192,R243,R244
-sysml.ibd@2 graph E37 L44 opts_ddn@1 R191,R192,R245,R246
-sysml.parametric@2 graph E37 L44 opts_ddn@1 R191,R192,R245,R246,R247
-sysml.package@1 graph E38 L45 opts_ddn@1 R248,R249
-sysml.usecase@1 graph E13 L7 opts_ddn@1 R25,R84,R85,R86,R87,R250
+uml.profile@1 graph E27 L33 opts_ddn@1 R184,R185
+cmmn.basic@1 graph E28 L34 opts_ddn@1 R186,R187
+cmmn.complete@1 graph E29 L35 opts_ddn@1 R186,R187,R188,R189,R190
+sysml.bdd@1 graph E30 L36 opts_ddn@1 R191,R192
+sysml.ibd@1 graph E30 L36 opts_ddn@1 R191,R192
+sysml.parametric@1 graph E30 L36 opts_ddn@1 R191,R192,R193
+archimate.basic@1 graph E31 L37 opts_ddn@1 R194,R195,R196
+pert.cpm@1 graph E20 L38 opts_ddn@1 R197,R198,R199
+fault.tree@1 graph E32 L39 opts_ddn@1 R200,R201
+event.tree@1 graph E32 L39 opts_ddn@1 R200,R201
+network.basic@1 graph E33 L40 opts_ddn@1 R202,R203
+network.rack@1 graph E34 L41 opts_ddn@1 R202,R203,R204,R205
+wireframe.ui@1 graph E35 L23 opts_ddn@1 R206,R207
+family.tree@1 graph E36 L42 opts_ddn@1 R208,R209
+chart.histogram@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"histogram","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R210
+chart.density@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"density","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R211
+chart.qq@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"qq","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R212
+chart.quantiledot@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"quantiledot","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R213
+chart.dotplot@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"dotplot","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R214
+chart.boxplot@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"boxplot","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R215
+chart.violin@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"violin","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R216
+chart.beeswarm@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"beeswarm","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R217
+chart.topk@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.k":10,"projection.options.mark":"topk","projection.options.missing":"error","projection.options.others":true,"projection.options.x_type":"category"} R51,R52,R53,R54,R55,R218
+chart.tidytree@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"tidytree","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R219
+chart.radialtree@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"radialtree","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R220
+chart.circlepack@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"circlepack","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R221
+chart.sunburst@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"sunburst","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R222
+chart.packedbubble@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"packedbubble","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R223
+chart.heatmap@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"heatmap","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R224,R225
+chart.densityheatmap@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.bin_count":20,"projection.options.mark":"densityheatmap","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R226
+chart.calendar@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"calendar","projection.options.missing":"error","projection.options.x_type":"date"} R51,R52,R53,R54,R55,R227
+chart.parallelcoords@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"parallelcoords","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R228
+chart.wordcloud@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"wordcloud","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R229
+chart.arc@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"arc","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R230
+chart.force@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"force","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R231
+chart.edgebundle@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"edgebundle","projection.options.missing":"error","projection.options.x_type":"category"} R51,R52,R53,R54,R55,R232
+geo.choropleth@1 geo E10 L13 opts_geo.outline@1 defaults={"projection.options.graticule":false,"projection.options.mark":"choropleth","projection.options.method":"mercator"} R233,R234,R235,R236,R237
+geo.symbols@1 geo E10 L13 opts_geo.outline@1 defaults={"projection.options.graticule":false,"projection.options.mark":"symbol","projection.options.method":"mercator"} R238,R234,R235,R236,R237
+geo.outline@1 geo E10 L13 opts_geo.outline@1 defaults={"projection.options.graticule":false,"projection.options.mark":"outline","projection.options.method":"mercator"} R239,R234,R235,R236,R237
+sysml.requirements@1 graph E37 L43 opts_ddn@1 R240,R241,R242
+sysml.bdd@2 graph E38 L44 opts_ddn@1 R191,R192,R243,R244
+sysml.ibd@2 graph E38 L44 opts_ddn@1 R191,R192,R245,R246
+sysml.parametric@2 graph E38 L44 opts_ddn@1 R191,R192,R245,R246,R247
+sysml.package@1 graph E39 L45 opts_ddn@1 R248,R249
+sysml.usecase@1 graph E14 L7 opts_ddn@1 R25,R84,R85,R86,R87,R250
 sysml.activity@1 graph E2 L28 opts_ddn@1 R163,R164,R165,R166,R167,R168,R250,R251
-sysml.sequence@1 sequence E23 L24 opts_chen.nary@3 R145,R146,R148,R149,R150,R151,R250
-sysml.statemachine@1 graph E24 L16 opts_ddn@1 R158,R159,R160,R161,R162,R250
-dmn.drd@1 graph E39 L46 opts_ddn@1 R252,R253,R254
-soaml.services@1 graph E40 L47 opts_ddn@1 defaults={"compatibility.mode":"same"} R255,R256,R257
-uaf.strategic@1 graph E41 L48 opts_ddn@1 R258,R259,R260
-uaf.operational@1 graph E42 L49 opts_ddn@1 R261,R259,R260
-uaf.services@1 graph E42 L48 opts_ddn@1 R262,R259,R260
-uaf.systems@1 graph E42 L48 opts_ddn@1 R263,R259,R260
-uaf.personnel@1 graph E42 L48 opts_ddn@1 R264,R259,R260
-uaf.resources@1 graph E42 L48 opts_ddn@1 R265,R259,R260
-uaf.security@1 graph E42 L48 opts_ddn@1 R266,R259,R260
-uaf.projects@1 graph E42 L48 opts_ddn@1 R267,R259,R260
-uaf.standards@1 graph E42 L48 opts_ddn@1 R268,R259,R260
-uaf.actualresources@1 graph E42 L48 opts_ddn@1 R269,R259,R260
-uaf.dictionary@1 graph E42 L48 opts_ddn@1 R270,R259,R260
-uaf.summary@1 graph E42 L48 opts_ddn@1 R271,R259,R260
+sysml.sequence@1 sequence E24 L24 opts_chen.nary@3 R145,R146,R148,R149,R150,R151,R250
+sysml.statemachine@1 graph E25 L16 opts_ddn@1 R158,R159,R160,R161,R162,R250
+dmn.drd@1 graph E40 L46 opts_ddn@1 R252,R253,R254
+soaml.services@1 graph E41 L47 opts_ddn@1 defaults={"compatibility.mode":"same"} R255,R256,R257
+uaf.strategic@1 graph E42 L48 opts_ddn@1 R258,R259,R260
+uaf.operational@1 graph E43 L49 opts_ddn@1 R261,R259,R260
+uaf.services@1 graph E43 L48 opts_ddn@1 R262,R259,R260
+uaf.systems@1 graph E43 L48 opts_ddn@1 R263,R259,R260
+uaf.personnel@1 graph E43 L48 opts_ddn@1 R264,R259,R260
+uaf.resources@1 graph E43 L48 opts_ddn@1 R265,R259,R260
+uaf.security@1 graph E43 L48 opts_ddn@1 R266,R259,R260
+uaf.projects@1 graph E43 L48 opts_ddn@1 R267,R259,R260
+uaf.standards@1 graph E43 L48 opts_ddn@1 R268,R259,R260
+uaf.actualresources@1 graph E43 L48 opts_ddn@1 R269,R259,R260
+uaf.dictionary@1 graph E43 L48 opts_ddn@1 R270,R259,R260
+uaf.summary@1 graph E43 L48 opts_ddn@1 R271,R259,R260
 flow.iso5807@1 graph E2 L2 opts_ddn@1 R5,R6,R7,R272
 c4.deployment@1 graph E5 L5 opts_ddn@1 R19,R20,R21,R250
-c4.dynamic@1 graph E43 L24 opts_ddn@1 R152,R153,R154,R250
-epc.complete@1 graph E44 L50 opts_ddn@1 R129,R130,R273,R274
-msc.basic@1 sequence E45 L24 opts_chen.nary@3 R145,R146,R148,R149,R150,R151,R250,R275
-idef0.basic@1 graph E46 L51 opts_ddn@1 R276,R277,R278
-petri.basic@1 graph E47 L52 opts_ddn@1 defaults={"petri.tokens":0,"petri.weight":1} R279,R280,R281,R282
-orm.basic@1 graph E48 L53 opts_ddn@1 R283,R284,R285
-vsm.basic@1 graph E49 L54 opts_ddn@1 R286,R287
-sdl.basic@1 graph E50 L55 opts_ddn@1 R288
-sdl.process@1 graph E51 L16 opts_ddn@1 R158,R159,R160,R161,R162,R289,R290,R291
-fbd.basic@1 graph E52 L56 opts_ddn@1 R292,R293
-ladder.basic@1 graph E53 L57 opts_ddn@1 defaults={"coil.mode":"normal","contact.form":"no","layout.algorithm":"ladder"} R294,R295,R296
-wireframe.ui@2 graph E54 L23 opts_ddn@1 R297,R298,R299
-wireframe.flow@1 graph E54 L58 opts_ddn@1 defaults={"layout.algorithm":"layered","layout.direction":"down"} R300,R301,R302
-dimensional.star@1 graph E55 L59 opts_ddn@1 defaults={"layout.algorithm":"star"} R303,R304,R305,R306,R307
-quadrant.chart@1 graph E56 L23 opts_quadrant.chart@1 defaults={"layout.routing":"straight"} R308,R309,R310
-cynefin.domains@1 graph E56 L23 opts_ddn@1 defaults={"layout.routing":"straight"} R311,R312,R313
-packet.layout@1 graph E57 L13 opts_packet.layout@1 R314,R315,R316
-block.grid@1 graph E58 L23 opts_ddn@1 defaults={"layout.port_clearance":12} R317,R318,R319
-git.history@1 graph E56 L23 opts_git.history@1 R320,R321,R322
+c4.dynamic@1 graph E44 L24 opts_ddn@1 R152,R153,R154,R250
+epc.complete@1 graph E45 L50 opts_ddn@1 R129,R130,R273,R274
+msc.basic@1 sequence E46 L24 opts_chen.nary@3 R145,R146,R148,R149,R150,R151,R250,R275
+idef0.basic@1 graph E47 L51 opts_ddn@1 R276,R277,R278
+petri.basic@1 graph E48 L52 opts_ddn@1 defaults={"petri.tokens":0,"petri.weight":1} R279,R280,R281,R282
+orm.basic@1 graph E49 L53 opts_ddn@1 R283,R284,R285
+vsm.basic@1 graph E50 L54 opts_ddn@1 R286,R287
+sdl.basic@1 graph E51 L55 opts_ddn@1 R288
+sdl.process@1 graph E52 L16 opts_ddn@1 R158,R159,R160,R161,R162,R289,R290,R291
+fbd.basic@1 graph E53 L56 opts_ddn@1 R292,R293
+ladder.basic@1 graph E54 L57 opts_ddn@1 defaults={"coil.mode":"normal","contact.form":"no","layout.algorithm":"ladder"} R294,R295,R296
+wireframe.ui@2 graph E55 L23 opts_ddn@1 R297,R298,R299
+wireframe.flow@1 graph E55 L58 opts_ddn@1 defaults={"layout.algorithm":"layered","layout.direction":"down"} R300,R301,R302
+dimensional.star@1 graph E56 L59 opts_ddn@1 defaults={"layout.algorithm":"star"} R303,R304,R305,R306,R307
+quadrant.chart@1 graph E57 L23 opts_quadrant.chart@1 defaults={"layout.routing":"straight"} R308,R309,R310
+cynefin.domains@1 graph E57 L23 opts_ddn@1 defaults={"layout.routing":"straight"} R311,R312,R313
+packet.layout@1 graph E58 L13 opts_packet.layout@1 R314,R315,R316
+block.grid@1 graph E59 L23 opts_ddn@1 defaults={"layout.port_clearance":12} R317,R318,R319
+git.history@1 graph E57 L23 opts_git.history@1 R320,R321,R322
+agent.flow@1 graph E60 L60 opts_ddn@1 R323,R324
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
-E12=rule.row
-E14=table
-E19=analysis.task
-E46=idef0.activity
+E13=rule.row
+E15=table
+E20=analysis.task
+E47=idef0.activity
 E9=entity
 L15=quality.cause
 L16=state.transition
@@ -929,12 +935,12 @@ L38=analysis.precedes
 L39=tree.input
 L41=network.attaches
 L56=fbd.wire
-E15=c4.person,c4.system
-E31=tree.event,tree.gate
-E35=family.person,family.union
-E47=petri.place,petri.transition
-E52=fbd.block,fbd.variable
-E56=note,object
+E16=c4.person,c4.system
+E32=tree.event,tree.gate
+E36=family.person,family.union
+E48=petri.place,petri.transition
+E53=fbd.block,fbd.variable
+E57=note,object
 E7=uml.actor,uml.usecase
 L10=L2 + analysis.assignment
 L25=L24 + assoc
@@ -948,14 +954,14 @@ L55=sdl.channel,sdl.links
 L57=L56 + ladder.series
 L58=assoc,navigation
 L9=assoc,ref
-E10=L15 + quality.category,quality.effect
-E11=state.final,state.initial,state.state
-E13=E7 + uml.subject
-E21=epk.connector,epk.event,epk.function
+E11=L15 + quality.category,quality.effect
+E12=state.final,state.initial,state.state
+E14=E7 + uml.subject
+E22=epk.connector,epk.event,epk.function
 E3=dfd.external,dfd.process,dfd.store
-E48=orm.entitytype,orm.facttype,orm.valuetype
-E57=field,note,record
-E58=E56 + container
+E49=orm.entitytype,orm.facttype,orm.valuetype
+E58=field,note,record
+E59=E57 + container
 E8=req.implementation,req.requirement,req.test
 L11=L2 + analysis.access,assoc
 L14=L38 + depends,flow.next
@@ -967,12 +973,13 @@ L45=uml.access,uml.import,uml.merge
 L46=dmn.authorityreq,dmn.inforeq,dmn.knowledgereq
 L52=petri.arc,petri.inhibitor,petri.testarc
 L59=L9 + part
+L60=agent.call,agent.flow,agent.handoff
 L8=req.derives,req.satisfies,req.verifies
-E18=analysis.role,organization,role,team
-E20=E9 + domain,object,term
-E26=uml.class,uml.metaclass,uml.package,uml.stereotype
-E33=network.bus,network.rack,network.server,network.switch
-E50=sdl.agent,sdl.block,sdl.signal,sdl.signalset
+E19=analysis.role,organization,role,team
+E21=E9 + domain,object,term
+E27=uml.class,uml.metaclass,uml.package,uml.stereotype
+E34=network.bus,network.rack,network.server,network.switch
+E51=sdl.agent,sdl.block,sdl.signal,sdl.signalset
 E6=uml.class,uml.collaboration,uml.component,uml.interface
 L30=L29 + bpmn.association
 L36=assoc,sysml.allocate,sysml.flow,uml.generalization
@@ -980,48 +987,50 @@ L5=uml.commpath,uml.dependency,uml.deploy,uml.manifest
 L50=L22 + epk.assigned,epk.infoflow,epk.links
 L53=orm.equality,orm.exclusion,orm.plays,orm.subset
 L7=uml.extend,uml.generalization,uml.include,uml.uses
-E16=E15 + c4.container,c4.queue,c4.store
-E17=E16 + c4.component - c4.queue
-E27=E19 + cmmn.milestone,cmmn.sentry,cmmn.stage,cmmn.task
-E29=req.requirement,req.test,sysml.block,sysml.constraint,sysml.testcase
-E32=E33 + router
-E39=dmn.bkm,dmn.decision,dmn.decisionservice,dmn.inputdata,dmn.knowledgesource
+E17=E16 + c4.container,c4.queue,c4.store
+E18=E17 + c4.component - c4.queue
+E28=E20 + cmmn.milestone,cmmn.sentry,cmmn.stage,cmmn.task
+E30=req.requirement,req.test,sysml.block,sysml.constraint,sysml.testcase
+E33=E34 + router
 E4=E6 + uml.enumeration,uml.package - uml.collaboration
+E40=dmn.bkm,dmn.decision,dmn.decisionservice,dmn.inputdata,dmn.knowledgesource
 E5=uml.artifact,uml.component,uml.device,uml.executionenv,uml.node
 L54=vsm.einfo,vsm.material,vsm.minfo,vsm.pull,vsm.push
 L33=L45 + uml.application,uml.extension,uml.generalization
-E25=flow.callconversation,flow.conversation,flow.process,flow.subconversation,flow.subprocess,object,uml.actor
-E34=ui.button,ui.checkbox,ui.frame,ui.image,ui.input,ui.label,ui.list
-E44=E21 + epk.infoobject,epk.orgunit,epk.processlink,epk.role
-E49=vsm.control,vsm.customer,vsm.inventory,vsm.kaizen,vsm.operator,vsm.process,vsm.supermarket
-E53=E52 + ladder.coil,ladder.contact,ladder.jump,ladder.label,ladder.return
+E26=flow.callconversation,flow.conversation,flow.process,flow.subconversation,flow.subprocess,object,uml.actor
+E35=ui.button,ui.checkbox,ui.frame,ui.image,ui.input,ui.label,ui.list
+E45=E22 + epk.infoobject,epk.orgunit,epk.processlink,epk.role
+E50=vsm.control,vsm.customer,vsm.inventory,vsm.kaizen,vsm.operator,vsm.process,vsm.supermarket
+E54=E53 + ladder.coil,ladder.contact,ladder.jump,ladder.label,ladder.return
 L6=uml.assembly,uml.connector,uml.delegation,uml.generalization,uml.provided,uml.realization,uml.required
-E37=E29 + sysml.flowspec,sysml.interfaceblock,sysml.valuetype
+E38=E30 + sysml.flowspec,sysml.interfaceblock,sysml.valuetype
 L47=L6 + uml.dependency
-E30=archi.application_component,archi.application_service,archi.business_actor,archi.business_interface,archi.business_process,archi.business_role,archi.business_service,archi.technology_node,archi.technology_service
-E36=E37 + req.implementation
-E55=aggregate,bridge,cube,dimension,fact,field,materialized_view,metric,semantic_model
+E31=archi.application_component,archi.application_service,archi.business_actor,archi.business_interface,archi.business_process,archi.business_role,archi.business_service,archi.technology_node,archi.technology_service
+E37=E38 + req.implementation
+E56=aggregate,bridge,cube,dimension,fact,field,materialized_view,metric,semantic_model
+E60=agent.agent,agent.end,agent.human,agent.memory,agent.model,agent.start,agent.tool,flow.decision,note
 L4=L45 + uml.association,uml.dependency,uml.generalization,uml.provided,uml.realization,uml.required
-E24=E11 + state.choice,state.entrypoint,state.exitpoint,state.forkjoin,state.history_deep,state.history_shallow,state.junction,state.terminate
+E25=E12 + state.choice,state.entrypoint,state.exitpoint,state.forkjoin,state.history_deep,state.history_shallow,state.junction,state.terminate
 L43=L36 + sysml.composition,sysml.copy,sysml.derive,sysml.master,sysml.refine,sysml.satisfy,sysml.trace,sysml.verify - assoc
-E28=E27 + cmmn.casefile,cmmn.caseplan,cmmn.decisiontask,cmmn.humantask,cmmn.processtask,cmmn.timerevent,cmmn.userevent
-E54=E34 + ui.dropdown,ui.grid,ui.radio,ui.region,ui.tabs
+E29=E28 + cmmn.casefile,cmmn.caseplan,cmmn.decisiontask,cmmn.humantask,cmmn.processtask,cmmn.timerevent,cmmn.userevent
+E55=E35 + ui.dropdown,ui.grid,ui.radio,ui.region,ui.tabs
 L44=L43 + assoc
 L48=uaf.assignedto,uaf.capabilitydependency,uaf.complieswith,uaf.exhibits,uaf.forecast,uaf.mapsto,uaf.milestonedependency,uaf.mitigates,uaf.owns,uaf.performs,uaf.satisfiescapability,uaf.supports
 L49=L48 + uml.flow
-E51=E11 + sdl.create,sdl.input,sdl.output,sdl.procedure,sdl.reset,sdl.save,sdl.set,sdl.task,sdl.timer,state.choice,state.junction
-E38=E37 + uml.actor,uml.artifact,uml.class,uml.collaboration,uml.component,uml.device,uml.enumeration,uml.executionenv,uml.interface,uml.metaclass,uml.node,uml.package,uml.stereotype,uml.subject,uml.usecase - req.requirement,req.test
-E40=E38 + soaml.agent,soaml.capability,soaml.message,soaml.milestone,soaml.participant,soaml.servicecontract,soaml.serviceinterface - sysml.block,sysml.constraint,sysml.flowspec,sysml.interfaceblock,sysml.testcase,sysml.valuetype
-E42=uaf.actualorganization,uaf.actualperson,uaf.actualresource,uaf.archdesc,uaf.asset,uaf.capability,uaf.dictionaryentry,uaf.enterprisegoal,uaf.enterprisevision,uaf.implementer,uaf.modelref,uaf.opactivity,uaf.opexchange,uaf.opnode,uaf.opperformer,uaf.organization,uaf.person,uaf.post,uaf.project,uaf.projectmilestone,uaf.protocol,uaf.resource,uaf.resourcefunction,uaf.resourceperformer,uaf.responsibility,uaf.securitycontrol,uaf.securityelement,uaf.servicefunction,uaf.servicepolicy,uaf.servicespec,uaf.standard,uaf.standardcollection,uaf.strategicphase,uaf.system,uaf.systemfunction,uaf.technology,uaf.threat,uaf.viewpoint,uaf.workpackage
-E41=E42 + flow.offpage
-E2=E25 + flow.acceptsignal,flow.annotation,flow.card,flow.choreotask,flow.collate,flow.connector,flow.datainput,flow.dataobject,flow.dataoutput,flow.datastore,flow.decision,flow.delay,flow.display,flow.document,flow.end,flow.flowfinal,flow.forkjoin,flow.gateway,flow.group,flow.intermediate,flow.io,flow.isoextract,flow.isomerge,flow.loopend,flow.loopstart,flow.manualinput,flow.manualop,flow.merge,flow.objectnode,flow.offpage,flow.parallelmode,flow.preparation,flow.sendsignal,flow.sort,flow.start,flow.storage,flow.timeevent - object,uml.actor
-E22=E55 + activity,api,application,archive,array,backup,binding,blob,bucket,cache,catalog,change,checkpoint,cloud,cloud_account,cls,cluster,collection,colocation,command,connector,constraint,consumer_group,container,context,dashboard,data_product,database,dataset,dcl,dct,decision,device,document,domain,endpoint,entity,entl,enumeration,environment,export,ext,extension,feature,federation,file,file_set,fixture,folder,foreign_table,function,gateway,gpo,graph,graph_edge,graph_node,history,host,identity,index,issue,job,key_value,keyspace,log,manifest,manual_activity,map,message,model_artifact,namespace,network,note,note.sticky,object,observation,opr,organization,partition,partition_rule,pipeline,pkg,placement,pol,procedure,prv,pub,qlr,qry,query_operation,queue,rdf,record,recovery,region,registry,rel,replica,replica_set,report,retention,role,router,rule,run,sample,saved_view,schedule,schema,schema_registry,search_index,security_zone,sequence,service,set,shard,site,slo,snapshot,sql_domain,sql_type,sub,subscription,synonym,table,team,tensor,term,test,time_series,timeline,topic,trigger,unit,variant,vector,view,volume,webhook,wide_column,window,workspace,write_operation,zone
-E23=E22 + uml.actor,uml.artifact,uml.class,uml.collaboration,uml.component,uml.device,uml.enumeration,uml.executionenv,uml.interface,uml.metaclass,uml.node,uml.package,uml.stereotype,uml.subject,uml.usecase
-E45=E23 + msc.hmscref
-E43=E23 + c4.container,c4.person
+E52=E12 + sdl.create,sdl.input,sdl.output,sdl.procedure,sdl.reset,sdl.save,sdl.set,sdl.task,sdl.timer,state.choice,state.junction
+E39=E38 + uml.actor,uml.artifact,uml.class,uml.collaboration,uml.component,uml.device,uml.enumeration,uml.executionenv,uml.interface,uml.metaclass,uml.node,uml.package,uml.stereotype,uml.subject,uml.usecase - req.requirement,req.test
+E41=E39 + soaml.agent,soaml.capability,soaml.message,soaml.milestone,soaml.participant,soaml.servicecontract,soaml.serviceinterface - sysml.block,sysml.constraint,sysml.flowspec,sysml.interfaceblock,sysml.testcase,sysml.valuetype
+E43=uaf.actualorganization,uaf.actualperson,uaf.actualresource,uaf.archdesc,uaf.asset,uaf.capability,uaf.dictionaryentry,uaf.enterprisegoal,uaf.enterprisevision,uaf.implementer,uaf.modelref,uaf.opactivity,uaf.opexchange,uaf.opnode,uaf.opperformer,uaf.organization,uaf.person,uaf.post,uaf.project,uaf.projectmilestone,uaf.protocol,uaf.resource,uaf.resourcefunction,uaf.resourceperformer,uaf.responsibility,uaf.securitycontrol,uaf.securityelement,uaf.servicefunction,uaf.servicepolicy,uaf.servicespec,uaf.standard,uaf.standardcollection,uaf.strategicphase,uaf.system,uaf.systemfunction,uaf.technology,uaf.threat,uaf.viewpoint,uaf.workpackage
+E42=E43 + flow.offpage
+E2=E26 + flow.acceptsignal,flow.annotation,flow.card,flow.choreotask,flow.collate,flow.connector,flow.datainput,flow.dataobject,flow.dataoutput,flow.datastore,flow.decision,flow.delay,flow.display,flow.document,flow.end,flow.flowfinal,flow.forkjoin,flow.gateway,flow.group,flow.intermediate,flow.io,flow.isoextract,flow.isomerge,flow.loopend,flow.loopstart,flow.manualinput,flow.manualop,flow.merge,flow.objectnode,flow.offpage,flow.parallelmode,flow.preparation,flow.sendsignal,flow.sort,flow.start,flow.storage,flow.timeevent - object,uml.actor
+E23=E56 + activity,api,application,archive,array,backup,binding,blob,bucket,cache,catalog,change,checkpoint,cloud,cloud_account,cls,cluster,collection,colocation,command,connector,constraint,consumer_group,container,context,dashboard,data_product,database,dataset,dcl,dct,decision,device,document,domain,endpoint,entity,entl,enumeration,environment,export,ext,extension,feature,federation,file,file_set,fixture,folder,foreign_table,function,gateway,gpo,graph,graph_edge,graph_node,history,host,identity,index,issue,job,key_value,keyspace,log,manifest,manual_activity,map,message,model_artifact,namespace,network,note,note.sticky,object,observation,opr,organization,partition,partition_rule,pipeline,pkg,placement,pol,procedure,prv,pub,qlr,qry,query_operation,queue,rdf,record,recovery,region,registry,rel,replica,replica_set,report,retention,role,router,rule,run,sample,saved_view,schedule,schema,schema_registry,search_index,security_zone,sequence,service,set,shard,site,slo,snapshot,sql_domain,sql_type,sub,subscription,synonym,table,team,tensor,term,test,time_series,timeline,topic,trigger,unit,variant,vector,view,volume,webhook,wide_column,window,workspace,write_operation,zone
+E24=E23 + uml.actor,uml.artifact,uml.class,uml.collaboration,uml.component,uml.device,uml.enumeration,uml.executionenv,uml.interface,uml.metaclass,uml.node,uml.package,uml.stereotype,uml.subject,uml.usecase
+E46=E24 + msc.hmscref
+E44=E24 + c4.container,c4.person
 L12=L49 + ack,aggregates,aliases,analysis.access,analysis.assignment,analysis.decomposes,analysis.precedes,appear,archi.rel,assoc,bindfield,binds,bpmn.association,bpmn.conversationlink,bpmn.messageflow,c4.rel,calls,cancel,candidate,capture,class,cmmn.dependency,cmmn.sentryref,coloc,compat,consent,consumed,contract,copyof,decision,delete,deliver,depends,derives,dfd.data,dmn.authorityreq,dmn.inforeq,dmn.knowledgereq,domain,edge,emb,enforces,epk.assigned,epk.infoflow,epk.links,epk.next,evidence,example,export,exposes,extract,failover,family.parent_of,family.partner_of,fbd.wire,feature,filters,flow,flow.annotation,flow.continues,flow.next,gate,generates,grant,hold,idef0.call,idef0.flow,ident,implements,import,instance,invalidate,invoke,issue,joins,ladder.series,load,lookup,masks,mem,namespace,network.attaches,note,operate,orm.equality,orm.exclusion,orm.plays,orm.subset,owns,part,petri.arc,petri.inhibitor,petri.testarc,placed,policy,precede,publish,quality,quality.cause,queries,read,realizes,ref,refresh,reject,replay,replicate,report,reports_to,represents,req.derives,req.satisfies,req.verifies,resides,restore,retain,retry,same,schedule,sdl.channel,sdl.links,slo,snapshot,state.transition,steward,subtype,supersedes,sync,sysml.allocate,sysml.composition,sysml.copy,sysml.derive,sysml.flow,sysml.master,sysml.refine,sysml.satisfy,sysml.trace,sysml.verify,test,train,tree.input,trigger,uml.access,uml.application,uml.assembly,uml.association,uml.commpath,uml.connector,uml.delegation,uml.dependency,uml.deploy,uml.extend,uml.extension,uml.generalization,uml.import,uml.include,uml.link,uml.manifest,uml.merge,uml.message,uml.provided,uml.realization,uml.required,uml.uses,uses,version,vsm.einfo,vsm.material,vsm.minfo,vsm.pull,vsm.push,write
-L1=L12 + deployed_on,navigation,refines,traces
-E1=E43 + analysis.role,analysis.task,archi.application_component,archi.application_service,archi.business_actor,archi.business_interface,archi.business_process,archi.business_role,archi.business_service,archi.technology_node,archi.technology_service,c4.component,c4.queue,c4.store,c4.system,chen.association,chen.attribute,chen.entity,cmmn.casefile,cmmn.caseplan,cmmn.decisiontask,cmmn.humantask,cmmn.milestone,cmmn.processtask,cmmn.sentry,cmmn.stage,cmmn.task,cmmn.timerevent,cmmn.userevent,dfd.external,dfd.process,dfd.store,dmn.bkm,dmn.decision,dmn.decisionservice,dmn.inputdata,dmn.knowledgesource,epk.connector,epk.event,epk.function,epk.infoobject,epk.orgunit,epk.processlink,epk.role,family.person,family.union,fbd.block,fbd.variable,flow.acceptsignal,flow.annotation,flow.callconversation,flow.card,flow.choreotask,flow.collate,flow.connector,flow.conversation,flow.datainput,flow.dataobject,flow.dataoutput,flow.datastore,flow.decision,flow.delay,flow.display,flow.document,flow.end,flow.flowfinal,flow.forkjoin,flow.gateway,flow.group,flow.intermediate,flow.io,flow.isoextract,flow.isomerge,flow.loopend,flow.loopstart,flow.manualinput,flow.manualop,flow.merge,flow.objectnode,flow.offpage,flow.parallelmode,flow.preparation,flow.process,flow.sendsignal,flow.sort,flow.start,flow.storage,flow.subconversation,flow.subprocess,flow.timeevent,idef0.activity,ladder.coil,ladder.contact,ladder.jump,ladder.label,ladder.return,msc.hmscref,network.bus,network.rack,network.server,network.switch,orm.entitytype,orm.facttype,orm.valuetype,petri.place,petri.transition,quality.category,quality.cause,quality.effect,req.implementation,req.requirement,req.test,rule.row,sdl.agent,sdl.block,sdl.create,sdl.input,sdl.output,sdl.procedure,sdl.reset,sdl.save,sdl.set,sdl.signal,sdl.signalset,sdl.task,sdl.timer,soaml.agent,soaml.capability,soaml.message,soaml.milestone,soaml.participant,soaml.servicecontract,soaml.serviceinterface,state.choice,state.entrypoint,state.exitpoint,state.final,state.forkjoin,state.history_deep,state.history_shallow,state.initial,state.junction,state.state,state.terminate,sysml.block,sysml.constraint,sysml.flowspec,sysml.interfaceblock,sysml.testcase,sysml.valuetype,tree.event,tree.gate,uaf.actualorganization,uaf.actualperson,uaf.actualresource,uaf.archdesc,uaf.asset,uaf.capability,uaf.dictionaryentry,uaf.enterprisegoal,uaf.enterprisevision,uaf.implementer,uaf.modelref,uaf.opactivity,uaf.opexchange,uaf.opnode,uaf.opperformer,uaf.organization,uaf.person,uaf.post,uaf.project,uaf.projectmilestone,uaf.protocol,uaf.resource,uaf.resourcefunction,uaf.resourceperformer,uaf.responsibility,uaf.securitycontrol,uaf.securityelement,uaf.servicefunction,uaf.servicepolicy,uaf.servicespec,uaf.standard,uaf.standardcollection,uaf.strategicphase,uaf.system,uaf.systemfunction,uaf.technology,uaf.threat,uaf.viewpoint,uaf.workpackage,ui.button,ui.checkbox,ui.dropdown,ui.frame,ui.grid,ui.image,ui.input,ui.label,ui.list,ui.radio,ui.region,ui.tabs,vsm.control,vsm.customer,vsm.inventory,vsm.kaizen,vsm.operator,vsm.process,vsm.supermarket
+L1=L12 + agent.call,agent.flow,agent.handoff,deployed_on,navigation,refines,traces
+E10=E44 + analysis.role,analysis.task,archi.application_component,archi.application_service,archi.business_actor,archi.business_interface,archi.business_process,archi.business_role,archi.business_service,archi.technology_node,archi.technology_service,c4.component,c4.queue,c4.store,c4.system,chen.association,chen.attribute,chen.entity,cmmn.casefile,cmmn.caseplan,cmmn.decisiontask,cmmn.humantask,cmmn.milestone,cmmn.processtask,cmmn.sentry,cmmn.stage,cmmn.task,cmmn.timerevent,cmmn.userevent,dfd.external,dfd.process,dfd.store,dmn.bkm,dmn.decision,dmn.decisionservice,dmn.inputdata,dmn.knowledgesource,epk.connector,epk.event,epk.function,epk.infoobject,epk.orgunit,epk.processlink,epk.role,family.person,family.union,fbd.block,fbd.variable,flow.acceptsignal,flow.annotation,flow.callconversation,flow.card,flow.choreotask,flow.collate,flow.connector,flow.conversation,flow.datainput,flow.dataobject,flow.dataoutput,flow.datastore,flow.decision,flow.delay,flow.display,flow.document,flow.end,flow.flowfinal,flow.forkjoin,flow.gateway,flow.group,flow.intermediate,flow.io,flow.isoextract,flow.isomerge,flow.loopend,flow.loopstart,flow.manualinput,flow.manualop,flow.merge,flow.objectnode,flow.offpage,flow.parallelmode,flow.preparation,flow.process,flow.sendsignal,flow.sort,flow.start,flow.storage,flow.subconversation,flow.subprocess,flow.timeevent,idef0.activity,ladder.coil,ladder.contact,ladder.jump,ladder.label,ladder.return,msc.hmscref,network.bus,network.rack,network.server,network.switch,orm.entitytype,orm.facttype,orm.valuetype,petri.place,petri.transition,quality.category,quality.cause,quality.effect,req.implementation,req.requirement,req.test,rule.row,sdl.agent,sdl.block,sdl.create,sdl.input,sdl.output,sdl.procedure,sdl.reset,sdl.save,sdl.set,sdl.signal,sdl.signalset,sdl.task,sdl.timer,soaml.agent,soaml.capability,soaml.message,soaml.milestone,soaml.participant,soaml.servicecontract,soaml.serviceinterface,state.choice,state.entrypoint,state.exitpoint,state.final,state.forkjoin,state.history_deep,state.history_shallow,state.initial,state.junction,state.state,state.terminate,sysml.block,sysml.constraint,sysml.flowspec,sysml.interfaceblock,sysml.testcase,sysml.valuetype,tree.event,tree.gate,uaf.actualorganization,uaf.actualperson,uaf.actualresource,uaf.archdesc,uaf.asset,uaf.capability,uaf.dictionaryentry,uaf.enterprisegoal,uaf.enterprisevision,uaf.implementer,uaf.modelref,uaf.opactivity,uaf.opexchange,uaf.opnode,uaf.opperformer,uaf.organization,uaf.person,uaf.post,uaf.project,uaf.projectmilestone,uaf.protocol,uaf.resource,uaf.resourcefunction,uaf.resourceperformer,uaf.responsibility,uaf.securitycontrol,uaf.securityelement,uaf.servicefunction,uaf.servicepolicy,uaf.servicespec,uaf.standard,uaf.standardcollection,uaf.strategicphase,uaf.system,uaf.systemfunction,uaf.technology,uaf.threat,uaf.viewpoint,uaf.workpackage,ui.button,ui.checkbox,ui.dropdown,ui.frame,ui.grid,ui.image,ui.input,ui.label,ui.list,ui.radio,ui.region,ui.tabs,vsm.control,vsm.customer,vsm.inventory,vsm.kaizen,vsm.operator,vsm.process,vsm.supermarket
+E1=E10 + agent.agent,agent.end,agent.human,agent.memory,agent.model,agent.start,agent.tool
 PROFILE RULES
 R1 Native DDN retains its complete 153-kind vocabulary, 91 relationship roles, facets, members, ports, samples, containment, routing, frames and embedded-view occurrences. A native dataset view role and a placed presentation view remain different concepts.
 R2 A name-only or unnamed entity is a valid draft. Display <table> for the unnamed title; do not infer required fields, types, primary keys or database bindings.
@@ -1345,6 +1354,8 @@ R319 assoc connectors are arrows between blocks (drawn with an arrowhead at the 
 R320 Commits (object) are drawn in source order left to right, one lane per branch: x_git.branch, or the view option main_branch (default "main") when absent. Lanes are ordered by first appearance, the main branch first. Each commit is joined to the previous commit on its branch.
 R321 assoc connectors are branch-off and merge arrows between lanes (open arrowhead at the target): a connector into the first commit of a branch is drawn down then along its lane; any other is drawn along the source lane then across. x_git.tag is drawn as a label above the commit.
 R322 A connector whose target comes before its source gives warning DDN-GIT-ORDER. Notes are drawn beside the graph.
+R323 Steps (agent.start, agent.agent, agent.human, flow.decision, agent.end) are joined by agent.flow arrows and laid out left to right. agent.call joins an agent to the tool, model or memory it calls (dashed, arrowheads at both ends); agent.handoff joins one agent to another (bold arrow).
+R324 A workflow has at most one start (error DDN-AGENT-START); an end should be reachable from the start (warning DDN-AGENT-END); a flow.decision should have at least two outgoing flows (warning DDN-AGENT-DECISION). Notes are drawn beside the workflow.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 

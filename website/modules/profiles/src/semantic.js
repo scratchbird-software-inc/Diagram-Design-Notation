@@ -501,6 +501,31 @@ export function completeProfileDiagnostics(view, records, review = false) {
             if (typeof q.x !== 'number' || typeof q.y !== 'number')
                 issue('DDN-QUADRANT-POSITION', 'Quadrant item needs both x_quadrant.x and x_quadrant.y (0 to 1); it is listed under the plot', n.ref, 'warning');
         }
+    if (profileId === 'agent.flow@1') {
+        // One start; an end reachable from it along flows and hand-offs; a decision branches.
+        const starts = nodes.filter(n => role(n) === 'agent.start'), ends = nodes.filter(n => role(n) === 'agent.end');
+        if (starts.length > 1)
+            for (const s of starts.slice(1))
+                issue('DDN-AGENT-START', 'An agent workflow has one start', s.ref);
+        const next = new Map();
+        for (const l of links.filter(l => ['agent.flow', 'agent.handoff'].includes(role(l.item))))
+            next.set(key(l.from), [...(next.get(key(l.from)) ?? []), key(l.to)]);
+        if (starts.length && ends.length) {
+            const seen = new Set(), queue = [key(starts[0])];
+            while (queue.length) {
+                const k = queue.shift();
+                if (seen.has(k))
+                    continue;
+                seen.add(k);
+                queue.push(...(next.get(k) ?? []));
+            }
+            if (!ends.some(e => seen.has(key(e))))
+                issue('DDN-AGENT-END', 'No end is reachable from the start along flows and hand-offs', starts[0].ref, 'warning');
+        }
+        for (const d of nodes.filter(n => role(n) === 'flow.decision'))
+            if ((next.get(key(d)) ?? []).length < 2)
+                issue('DDN-AGENT-DECISION', 'A decision should have at least two outgoing flows', d.ref, 'warning');
+    }
     if (profileId === 'git.history@1') {
         // Commits are in source order; a branch-off or merge connector must point forward in time.
         const order = new Map(nodes.map((n, i) => [key(n), i]));

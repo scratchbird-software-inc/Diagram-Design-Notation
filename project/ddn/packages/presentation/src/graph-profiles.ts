@@ -871,6 +871,98 @@ function gitHistory(entries: readonly ProjectedRecord[], all: readonly LocatedRe
     });
     return [...graph, ...routed, ...placed];
 }
+/**
+ * agent.flow@1 (item 1.12f): steps (start, agent, human, decision, end) in columns by longest path along
+ * agent.flow and agent.handoff, each on its first predecessor's row when free; tools, models and memory
+ * directly below the agent that first calls them. Arrows are routed through the gaps (route.via): calls
+ * straight down; flows to the next column in a lane of the gap between; longer flows straight when their
+ * row is clear, otherwise over a channel above the steps; same-column or backward flows in a lane to the
+ * right of the source column. Each lane is used by one arrow.
+ */
+function agentFlow(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord): ProjectedRecord[] {
+    const profile = 'agent.flow@1', role = (e: ProjectedRecord) => str(e.definition.record.role);
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const isResource = (e: ProjectedRecord) => ['agent.tool', 'agent.model', 'agent.memory'].includes(role(e));
+    const steps = nodes.filter(n => role(n) !== 'note' && !isResource(n)), resources = nodes.filter(isResource), notes = nodes.filter(n => role(n) === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(nodes.map(n => [key(n), n] as const));
+    const endsOf = (edge: ProjectedRecord) => array(edge.definition.record.endpoints).map(e => { const d = object(object(e).definition); return refKey({ file: str(d.file, edge.definition.file), id: str(d.id) } as Ref); });
+    const flows = edges.filter(e => ['agent.flow', 'agent.handoff'].includes(role(e))), calls = edges.filter(e => role(e) === 'agent.call');
+    const size = (e: ProjectedRecord): { width: number; height: number } => { const r = role(e), w = Math.max(120, graphLabelBounds(titleOf(e.definition.record), 0, 0, 13).width + 30);
+        return r === 'agent.start' || r === 'agent.end' ? { width: Math.max(130, w), height: 44 } : r === 'flow.decision' ? { width: 120, height: 76 } : r === 'agent.human' ? { width: Math.max(110, w), height: 86 } : { width: Math.max(150, w), height: 56 }; };
+    // Columns: longest path from the sources along flows (edges that would close a cycle are ignored).
+    const out = new Map<string, string[]>(), indegree = new Map<string, number>(steps.map(s => [key(s), 0]));
+    for (const f of flows) { const [a, b] = endsOf(f); if (a && b && indegree.has(a) && indegree.has(b) && a !== b) { out.set(a, [...(out.get(a) ?? []), b]); indegree.set(b, indegree.get(b)! + 1); } }
+    const column = new Map<string, number>(), order: string[] = [], queue = steps.map(key).filter(k => !indegree.get(k));
+    for (const k of queue) column.set(k, 0);
+    while (queue.length) { const k = queue.shift()!; order.push(k); for (const t of out.get(k) ?? []) { column.set(t, Math.max(column.get(t) ?? 0, column.get(k)! + 1)); indegree.set(t, indegree.get(t)! - 1); if (!indegree.get(t)) queue.push(t); } }
+    for (const s of steps.map(key)) if (!order.includes(s)) { column.set(s, Math.max(0, ...[...column.values()].map(v => v + 1))); order.push(s); }
+    // Rows: a step takes its first placed predecessor's row when that cell is free.
+    const row = new Map<string, number>(), taken = new Set<string>(), firstPred = new Map<string, string>();
+    for (const f of flows) { const [a, b] = endsOf(f); if (a && b && !firstPred.has(b) && a !== b) firstPred.set(b, a); }
+    for (const k of order) { let r = row.get(firstPred.get(k) ?? '') ?? 0; while (taken.has(column.get(k) + ':' + r)) r++; row.set(k, r); taken.add(column.get(k) + ':' + r); }
+    // Resources go under the step that first calls them.
+    const owner = new Map<string, string>(), underneath = new Map<string, ProjectedRecord[]>();
+    for (const c of calls) { const [a, b] = endsOf(c); if (a && b && row.has(a) && byKey.has(b) && !owner.has(b)) { owner.set(b, a); underneath.set(a, [...(underneath.get(a) ?? []), byKey.get(b)!]); } }
+    const loose = resources.filter(r => !owner.has(key(r)));
+    const colCount = Math.max(1, ...[...column.values()].map(v => v + 1)), rowCount = Math.max(1, ...[...row.values()].map(v => v + 1)), gap = 104, resGap = 16;
+    const colWidth = Array.from({ length: colCount }, (_, c) => Math.max(0, ...steps.filter(s => column.get(key(s)) === c).map(s => Math.max(size(s).width, (underneath.get(key(s)) ?? []).reduce((w, r) => w + size(r).width + resGap, -resGap)))));
+    const stepHeight = Array.from({ length: rowCount }, (_, r) => Math.max(44, ...steps.filter(s => row.get(key(s)) === r).map(s => size(s).height)));
+    const resHeight = Array.from({ length: rowCount }, (_, r) => steps.some(s => row.get(key(s)) === r && underneath.has(key(s))) ? 56 + 56 : 0);
+    const left = frame.x + 30, channel = frame.y + 70, top = channel + 30;
+    const colX: number[] = []; colWidth.reduce((x, w, i) => { colX[i] = x; return x + w + gap; }, left);
+    const rowY: number[] = []; stepHeight.reduce((y, h, i) => { rowY[i] = y; return y + h + resHeight[i]! + 40; }, top);
+    const placed: ProjectedRecord[] = [], areas = new Map<string, Bounds>();
+    const draw = (e: ProjectedRecord, b: Bounds) => { areas.set(key(e), b); placed.push(changed(e, b, nodeGlyph(role(e), e.definition.record, b, { title: titleOf(e.definition.record), profile, ...glyphStyle(e, profile) }), titleOf(e.definition.record))); };
+    for (const s of steps) {
+        const c = column.get(key(s))!, r = row.get(key(s))!, { width, height } = size(s);
+        draw(s, { x: colX[c]! + (colWidth[c]! - width) / 2, y: rowY[r]! + (stepHeight[r]! - height) / 2, width, height });
+        const below = underneath.get(key(s)) ?? [], total = below.reduce((w, x) => w + size(x).width + resGap, -resGap);
+        let x = colX[c]! + (colWidth[c]! - total) / 2;
+        for (const res of below) { const z = size(res); draw(res, { x, y: rowY[r]! + stepHeight[r]! + 56, width: z.width, height: z.height }); x += z.width + resGap; }
+    }
+    const right = colX[colCount - 1]! + colWidth[colCount - 1]!, bottom = Math.max(top, ...[...areas.values()].map(b => b.y + b.height));
+    let lx = left;
+    for (const res of loose) { const z = size(res); draw(res, { x: lx, y: bottom + 40, width: z.width, height: z.height }); lx += z.width + resGap; }
+    let noteY = top;
+    for (const note of notes) { const b = { x: right + 40, y: noteY, width: 220, height: note.item.bounds.height || 80 }; placed.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record))); noteY += b.height + 20; }
+    // Routing.
+    const lanes = new Map<string, number>(), lane = (id: string, start: number, step: number) => { const k = lanes.get(id) ?? 0; lanes.set(id, k + 1); return start + step * k; };
+    const sideSlots = new Map<string, number>(), sideSeen = new Map<string, number>();
+    type Side = 'east' | 'west' | 'south' | 'north';
+    const plans = edges.map(edge => {
+        // A human is drawn as a figure narrower than its title, so arrows attach to the figure's body.
+        const body = (k: string | undefined) => { const r = areas.get(k ?? ''); return r && role(byKey.get(k!)!) === 'agent.human' ? { x: r.x + r.width / 2 - 20, y: r.y, width: 40, height: r.height - 24 } : r; };
+        const [s, t] = endsOf(edge), a = body(s), b = body(t);
+        if (!a || !b || s === t) return { edge };
+        if (role(edge) === 'agent.call') return { edge, s, t, a, b, sides: ['south', 'north'] as [Side, Side] };
+        const cs = column.get(s!) ?? -1, ct = column.get(t!) ?? -1;
+        return { edge, s, t, a, b, sides: (ct > cs ? ['east', 'west'] : ['east', 'east']) as [Side, Side] };
+    });
+    for (const p of plans) if (p.sides) for (const [i, k] of [p.s!, p.t!].entries()) sideSlots.set(k + p.sides[i], (sideSlots.get(k + p.sides[i]) ?? 0) + 1);
+    const at = (k: string, b: Bounds, side: Side): Point => { const id = k + side, i = (sideSeen.get(id) ?? 0) + 1, n = sideSlots.get(id) ?? 1; sideSeen.set(id, i); const t = i / (n + 1);
+        return side === 'east' ? [b.x + b.width, b.y + b.height * t] : side === 'west' ? [b.x, b.y + b.height * t] : side === 'south' ? [b.x + b.width * t, b.y + b.height] : [b.x + b.width * t, b.y]; };
+    const blockers = (y: number, x0: number, x1: number, skip: string[]) => [...areas.entries()].some(([k, r]) => !skip.includes(k) && r.x < Math.max(x0, x1) && r.x + r.width > Math.min(x0, x1) && r.y < y && r.y + r.height > y);
+    const header = { x: frame.x, y: frame.y, width: right - frame.x, height: channel - 20 - frame.y }, reserved: Bounds[] = [], routes: Point[][] = [];
+    // Captioned arrows are routed last, so their captions can avoid the arrows already drawn.
+    const routeBounds = () => routes.flatMap(r => r.slice(1).map((q, i) => { const p = r[i]!; return { x: Math.min(p[0], q[0]) - 3, y: Math.min(p[1], q[1]) - 3, width: Math.abs(q[0] - p[0]) + 6, height: Math.abs(q[1] - p[1]) + 6 }; }));
+    const captioned = (e: ProjectedRecord) => !!titleOf(e.definition.record) && e.definition.record.title !== undefined;
+    const routedPlans = [...plans.filter(p => !captioned(p.edge)), ...plans.filter(p => captioned(p.edge))];
+    const routed = routedPlans.map(({ edge, s, t, a, b, sides }) => {
+        if (!a || !b || !sides) return decorateEdge(edge, placed, all, profile, frame, [header, ...placed.map(p => p.item.bounds), ...routeBounds()], reserved, routes, 'gap', viewProperties);
+        const source = at(s!, a, sides[0]), target = at(t!, b, sides[1]);
+        let via: Point[] = [];
+        if (sides[0] === 'south') { if (Math.abs(source[0] - target[0]) > 1) { const y = lane('call:' + s, source[1] + 18, 6); via = [[source[0], y], [target[0], y]]; } }
+        else if (sides[1] === 'west') {
+            const cs = column.get(s!)!, ct = column.get(t!)!, gapX = (c: number) => colX[c]! + colWidth[c]!;
+            if (ct === cs + 1) { const x = lane('gap:' + cs, gapX(cs) + 18, 9); via = [[x, source[1]], [x, target[1]]]; }
+            else if (!blockers(target[1], gapX(cs), target[0], [s!, t!])) { const x = lane('gap:' + cs, gapX(cs) + 18, 9); via = [[x, source[1]], [x, target[1]]]; }
+            else { const x0 = lane('gap:' + cs, gapX(cs) + 18, 9), x1 = lane('gap:' + (ct - 1), gapX(ct - 1) + 18, 9), y = lane('channel', channel, -8); via = [[x0, source[1]], [x0, y], [x1, y], [x1, target[1]]]; }
+        } else { const x = lane('right:' + column.get(s!), Math.max(a.x + a.width, b.x + b.width) + 18, 9); via = [[x, source[1]], [x, target[1]]]; }
+        const record = object(edge.appearance?.record), routedEdge = { ...edge, appearance: { ...(edge.appearance ?? {}), record: { ...record, route: { ...object(record.route), via: via.map(([x, y]) => ({ x: x - frame.x, y: y - frame.y })) } } } } as ProjectedRecord;
+        return decorateEdge(routedEdge, placed, all, profile, frame, [header, ...placed.map(p => p.item.bounds), ...routeBounds()], reserved, routes, 'gap', viewProperties, { source, target });
+    });
+    return [...routed, ...placed];
+}
 function fishbone(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, diagnostics: Diagnostic[], unavailable: string[], viewProperties?: DataRecord): ProjectedRecord[] {
     const profile = 'fishbone.basic@1', nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation'), effect = nodes.find(n => n.definition.record.role === 'quality.effect');
     if (!effect) {
@@ -1168,6 +1260,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile),view,'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
     if (profile === 'quadrant.chart@1')
         return { entries: resolvedText(quadrant(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'agent.flow@1')
+        return { entries: resolvedText(agentFlow(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'git.history@1')
         return { entries: resolvedText(gitHistory(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'block.grid@1')
