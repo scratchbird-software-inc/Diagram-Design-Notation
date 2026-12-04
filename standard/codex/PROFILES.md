@@ -63,6 +63,7 @@
 | dimensional.star@1 | graph | MT01 | {"layout.algorithm":{"kind":"literal","value":"star"}} |
 | quadrant.chart@1 | graph | MT01 | {"layout.routing":{"kind":"literal","value":"straight"}} |
 | cynefin.domains@1 | graph | MT01 | {"layout.routing":{"kind":"literal","value":"straight"}} |
+| packet.layout@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -325,3 +326,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | dimensional.star@1 | Dimensional model (star / snowflake) | DDN (MT01) | Native ERD and separate ERD methods (VW02) | — |
 | quadrant.chart@1 | Quadrant chart | DDN (MT01) | Board and structured canvas (VW05) | — |
 | cynefin.domains@1 | Cynefin framework | DDN (MT01) | Board and structured canvas (VW05) | — |
+| packet.layout@1 | Packet layout | DDN (MT01) | Record and field table (VW07) | — |

@@ -149078,6 +149078,52 @@
       "version": "ddn-next-1",
       "settable": true,
       "defaultable": false
+    },
+    {
+      "id": "P06776",
+      "owner": "view_definition",
+      "path": "projection.options.row_bits",
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 128
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Packet layout: bits per row (default 32).",
+      "provenance": [
+        "owner:2026-12-04:item-1.12c"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06777",
+      "owner": "view_definition",
+      "path": "projection.options.bit_origin",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Packet layout: the side bit 0 is drawn on, left (default, as in RFC figures) or right.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12c"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -150977,6 +151023,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "packet.layout@1",
           "cynefin.domains@1",
           "quadrant.chart@1",
           "dimensional.star@1",
@@ -156524,13 +156571,13 @@
     }
   },
   "counts": {
-    "properties": 6775,
+    "properties": 6777,
     "structured_properties": 419,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 380,
     "retained_relations": 189,
-    "profiles": 158,
+    "profiles": 159,
     "catalogue": 308
   }
 }

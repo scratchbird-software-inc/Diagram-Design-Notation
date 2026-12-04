@@ -1,0 +1,36 @@
+version ddn-next-1
+
+view "headers" as "packet.layout@1"
+    with
+        id "headers"
+        title "IPv4 and UDP headers"
+    element "IPv4 header" as record
+        with
+            content
+                shape "record"
+        data
+            field.bits:integer.variable:boolean
+            "Version".4.false
+            "IHL".4.false
+            "DSCP".6.false
+            "ECN".2.false
+            "Total length".16.false
+            "Identification".16.false
+            "Flags".3.false
+            "Fragment offset".13.false
+            "Time to live".8.false
+            "Protocol".8.false
+            "Header checksum".16.false
+            "Source address".32.false
+            "Destination address".32.false
+            "Options".32.true
+    element "UDP header" as record
+        with
+            content
+                shape "record"
+        data
+            field.bits:integer
+            "Source port".16
+            "Destination port".16
+            "Length".16
+            "Checksum".16

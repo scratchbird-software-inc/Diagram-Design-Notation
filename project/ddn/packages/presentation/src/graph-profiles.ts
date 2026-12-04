@@ -633,6 +633,83 @@ function cynefin(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
     const routed = edges.map(edge => decorateEdge(edge, placed, all, 'cynefin.domains@1', frame, obstacles, reserved, routes, 'gap', viewProperties));
     return [...background, ...routed, ...placed];
 }
+/**
+ * packet.layout@1 (item 1.12c): each record is a packet. Its data table gives the fields: a field
+ * column (name), an integer bits column (width), optional start (bit position) and variable (boolean).
+ * Fields are drawn as boxes on rows of row_bits bits under a bit ruler; bit_origin sets the side of
+ * bit 0. Each box targets the field element derived from its row (or the packet), so it can be selected.
+ */
+function packetFields(record: DataRecord): { name: string; start: number; bits: number; variable: boolean; row: number }[] {
+    const data = object(record.data), columns = array(data.columns).map(c => str(object(c).id)), at = (name: string) => columns.indexOf(name);
+    const nameAt = at('field') >= 0 ? at('field') : 0, bitsAt = at('bits'), startAt = at('start'), variableAt = at('variable');
+    const result: { name: string; start: number; bits: number; variable: boolean; row: number }[] = [];
+    let next = 0;
+    array(data.rows).forEach((row, i) => {
+        const cells = array(row), bits = bitsAt >= 0 ? cells[bitsAt] : undefined, start = startAt >= 0 ? cells[startAt] : undefined;
+        const width = typeof bits === 'number' && Number.isInteger(bits) && bits > 0 ? bits : 0, from = typeof start === 'number' && Number.isInteger(start) && start >= 0 ? start : next;
+        result.push({ name: String(cells[nameAt] ?? ''), start: from, bits: width, variable: variableAt >= 0 && cells[variableAt] === true, row: i });
+        next = Math.max(next, from + width);
+    });
+    return result;
+}
+function packet(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const rowBits = typeof options.row_bits === 'number' && options.row_bits >= 1 ? Math.floor(options.row_bits) : 32, fromRight = options.bit_origin === 'right';
+    const cell = Math.max(6, Math.min(24, 768 / rowBits)), rowHeight = 34, left = frame.x + 20, ink = '#1e293b', rule = '#94a3b8';
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const records = nodes.filter(e => e.definition.record.role === 'record'), notes = nodes.filter(e => e.definition.record.role === 'note');
+    const byRef = new Map(nodes.map(e => [refKey(e.definition.ref), e] as const)), used = new Set<string>();
+    const output: ProjectedRecord[] = [];
+    const column = (bit: number, bits: number) => fromRight ? rowBits - bit - bits : bit;
+    let y = frame.y + 50;
+    for (const rec of records) {
+        const fields = packetFields(rec.definition.record), members = memberRecords(rec, all);
+        const end = Math.max(rowBits, ...fields.map(f => f.start + Math.max(f.bits, 1))), rows = Math.ceil(end / rowBits), title = titleOf(rec.definition.record);
+        const top = y + 46, frameBounds = { x: left, y, width: rowBits * cell, height: 46 + rows * rowHeight };
+        // Title and ruler: every bit numbered when there is room, otherwise every fourth.
+        const step = cell >= 16 ? 1 : cell >= 8 ? 4 : 8, ruler: Primitive[] = [label(title, left, y + 14, 15, ink, { 'font-weight': 600 })];
+        for (let bit = 0; bit < rowBits; bit++) {
+            const x = left + column(bit, 1) * cell;
+            ruler.push(line([x, top - 6], [x, top], rule, .7));
+            if (bit % step === 0) ruler.push(label(String(bit), x + cell / 2, top - 10, cell >= 16 ? 10 : 9, '#64748b', { 'text-anchor': 'middle' }));
+        }
+        // Uncovered bits before the end of the last field are drawn as hatched gap boxes.
+        const covered = new Array<boolean>(end).fill(false);
+        for (const f of fields) for (let b = f.start; b < f.start + f.bits && b < end; b++) covered[b] = true;
+        for (let b = 0; b < end; b++) if (!covered[b] && b < Math.max(...fields.map(f => f.start + f.bits), 0)) {
+            const r = Math.floor(b / rowBits), x = left + column(b % rowBits, 1) * cell;
+            ruler.push(box({ x, y: top + r * rowHeight, width: cell, height: rowHeight }, '#e2e8f0', rule, 1, '3 2'));
+        }
+        output.push(changed(rec, frameBounds, ruler, title));
+        fields.forEach(f => {
+            const member = members[f.row], entry = member ? byRef.get(refKey(member.ref)) : undefined;
+            const parts: Primitive[] = [], spans: Bounds[] = [];
+            for (let b = f.start, first = true; b < f.start + Math.max(f.bits, 1); first = false) {
+                const r = Math.floor(b / rowBits), within = b % rowBits, count = Math.min(rowBits - within, f.start + Math.max(f.bits, 1) - b);
+                const bounds = { x: left + column(within, count) * cell, y: top + r * rowHeight, width: count * cell, height: rowHeight };
+                spans.push(bounds); parts.push(box(bounds, f.bits ? '#ffffff' : '#fee2e2', ink, 1, f.variable ? '5 3' : undefined));
+                const text = (first ? f.name : f.name + ' (cont.)') + (f.variable && first ? ' …' : ''), room = bounds.width - 6;
+                let size = 12; while (size > 8 && graphLabelBounds(text, 0, 0, size).width > room) size--;
+                let shown = text; while (shown.length > 1 && graphLabelBounds(shown, 0, 0, size).width > room) shown = shown.slice(0, -2) + '…';
+                parts.push(label(shown, bounds.x + bounds.width / 2, bounds.y + rowHeight / 2 + size / 3, size, ink, { 'text-anchor': 'middle' }));
+                b += count;
+            }
+            const span = spans.reduce((a, s) => ({ x: Math.min(a.x, s.x), y: Math.min(a.y, s.y), width: Math.max(a.x + a.width, s.x + s.width) - Math.min(a.x, s.x), height: Math.max(a.y + a.height, s.y + s.height) - Math.min(a.y, s.y) }));
+            if (entry) { used.add(refKey(entry.definition.ref)); output.push(changed(entry, span, parts, f.name)); }
+            else output.push(mark(rec, member ?? rec.definition, `packet-field-${f.row}`, span, parts, f.name));
+        });
+        y += frameBounds.height + 40;
+    }
+    let noteY = frame.y + 50;
+    for (const note of notes) {
+        const b = { x: left + rowBits * cell + 40, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        output.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+        noteY += b.height + 20;
+    }
+    // Anything else (a field shown without its record) is drawn as before.
+    const drawn = new Set([...records, ...notes].map(e => refKey(e.definition.ref)));
+    return [...output, ...nodes.filter(e => !drawn.has(refKey(e.definition.ref)) && !used.has(refKey(e.definition.ref)))];
+}
 function fishbone(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, diagnostics: Diagnostic[], unavailable: string[], viewProperties?: DataRecord): ProjectedRecord[] {
     const profile = 'fishbone.basic@1', nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation'), effect = nodes.find(n => n.definition.record.role === 'quality.effect');
     if (!effect) {
@@ -930,6 +1007,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile),view,'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
     if (profile === 'quadrant.chart@1')
         return { entries: resolvedText(quadrant(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'packet.layout@1')
+        return { entries: resolvedText(packet(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'cynefin.domains@1')
         return { entries: resolvedText(cynefin(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     const originalNodes = entries.filter(e => e.definition.record.category !== 'relation');

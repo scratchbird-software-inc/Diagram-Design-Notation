@@ -8,7 +8,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | K02 | Spatial workareas and linked views | GO |  | 5 / 5 |
 | K03 | Progressive authoring and defaults | GO |  | 7 / 5 |
 | K04 | Scoped verification and acceptance | GO |  | 5 / 5 |
-| K05 | Typed records and editing | GO | table.records@1 | 5 / 4 |
+| K05 | Typed records and editing | GO | table.records@1, packet.layout@1 | 5 / 4 |
 | K06 | Collections, annotations and workflows | GO |  | 6 / 7 |
 | K07 | Time, events and measurement | GO |  | 5 / 5 |
 | K08 | Deterministic calculations | GO |  | 6 / 4 |

@@ -68,6 +68,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'dimensional.star@1': ['star'],
     'quadrant.chart@1': ['quadrant'],
     'cynefin.domains@1': ['cynefin'],
+    'packet.layout@1': ['packet'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -272,6 +273,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             rect(19,10,122,75,colours[0],1);line(80,10,80,85,muted,1.5);line(19,47,141,47,muted,1.5);
             const words=variant===1?['P','E','S','T']:variant===2?['★','?','●','×']:variant===3?['Market','Product','Develop','Diversify']:['SO','WO','ST','WT'];
             words.forEach((w,i)=>{rect(24+(i%2)*61,15+Math.floor(i/2)*37,51,27,colours[i],2);text(49+(i%2)*61,33+Math.floor(i/2)*37,w,w.length>3?8:14,colours[i]);});break;
+        }
+        case 'packet': {
+            for(let i=0;i<8;i++)line(17+i*18,8,17+i*18,14,muted,1);
+            [[0,4,0],[4,4,1],[0,2,2],[2,6,3],[0,8,0]].forEach(([s,w,c],r)=>{const row=r===0||r===1?0:r-1;rect(17+s!*18,18+row*22,w!*18,18,colours[c!],1);});break;
         }
         case 'cynefin': {
             ['C','Cd','Ch','Cl'].forEach((_,i)=>rect(19+(i%2)*61,10+Math.floor(i/2)*37.5,61,37.5,colours[i],1));

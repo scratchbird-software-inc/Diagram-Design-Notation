@@ -501,6 +501,36 @@ export function completeProfileDiagnostics(view, records, review = false) {
             if (typeof q.x !== 'number' || typeof q.y !== 'number')
                 issue('DDN-QUADRANT-POSITION', 'Quadrant item needs both x_quadrant.x and x_quadrant.y (0 to 1); it is listed under the plot', n.ref, 'warning');
         }
+    if (profileId === 'packet.layout@1')
+        for (const n of nodes.filter(n => role(n) === 'record')) {
+            // Fields come from the record's data table: field (name), bits (width), optional start and variable.
+            const data = object(n.record.data), columns = (Array.isArray(data.columns) ? data.columns : []).map(c => text(object(c).id)), rows = Array.isArray(data.rows) ? data.rows : [];
+            const bitsAt = columns.indexOf('bits'), startAt = columns.indexOf('start'), nameAt = Math.max(0, columns.indexOf('field'));
+            // A record with no fields yet is an empty packet (drawn as its ruler), as when it is first created.
+            if (!rows.length)
+                continue;
+            if (bitsAt < 0) {
+                issue('DDN-PACKET-WIDTH', 'A packet record with fields needs an integer bits column in its data table', n.ref);
+                continue;
+            }
+            let next = 0;
+            const used = [];
+            for (const row of rows) {
+                const cells = Array.isArray(row) ? row : [], bits = cells[bitsAt], start = startAt >= 0 ? cells[startAt] : undefined, name = String(cells[nameAt] ?? '');
+                if (typeof bits !== 'number' || !Number.isInteger(bits) || bits <= 0) {
+                    issue('DDN-PACKET-WIDTH', `Packet field "${name}" needs a positive whole number of bits`, n.ref);
+                    continue;
+                }
+                const from = typeof start === 'number' && Number.isInteger(start) && start >= 0 ? start : next;
+                const clash = used.find(([a, b]) => from < b && a < from + bits);
+                if (clash)
+                    issue('DDN-PACKET-OVERLAP', `Packet field "${name}" overlaps "${clash[2]}"`, n.ref);
+                else if (from > next)
+                    issue('DDN-PACKET-GAP', `Bits ${next} to ${from - 1} before packet field "${name}" are not covered`, n.ref, 'warning');
+                used.push([from, from + bits, name]);
+                next = Math.max(next, from + bits);
+            }
+        }
     if (profileId === 'cynefin.domains@1')
         for (const n of nodes) {
             if (role(n) === 'note')

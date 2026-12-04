@@ -514,6 +514,14 @@
       "description": "cynefin.domains@1: engineering situations placed in the five Cynefin domains, with response patterns, the cliff, a movement arrow and an item without a domain listed under the canvas."
     },
     {
+      "id": "packet.layout@1",
+      "title": "IPv4 and UDP headers",
+      "entry": "examples/basics/121-packet-layout.ddn",
+      "view": "headers",
+      "svg": "gallery/profiles/packet-layout-1.svg",
+      "description": "packet.layout@1: the IPv4 header (RFC 791) and UDP header (RFC 768) as bit fields on 32-bit rows under a bit ruler, with a variable-length options field."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -3015,6 +3023,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-120-cynefin-domains.ddn.svg"
+    },
+    {
+      "id": "examples-basics-121-packet-layout.ddn",
+      "entry": "examples/basics/121-packet-layout.ddn",
+      "title": "IPv4 and UDP headers",
+      "views": [
+        {
+          "id": "headers",
+          "title": "IPv4 and UDP headers",
+          "profile": "packet.layout@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-121-packet-layout.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
