@@ -522,6 +522,14 @@
       "description": "packet.layout@1: the IPv4 header (RFC 791) and UDP header (RFC 768) as bit fields on 32-bit rows under a bit ruler, with a variable-length options field."
     },
     {
+      "id": "block.grid@1",
+      "title": "Online store overview",
+      "entry": "examples/basics/122-block-grid.ddn",
+      "view": "overview",
+      "svg": "gallery/profiles/block-grid-1.svg",
+      "description": "block.grid@1: an online store as blocks on a three-column grid, with spanning blocks, group blocks holding their own grids, and arrows between blocks."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -3038,6 +3046,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-121-packet-layout.ddn.svg"
+    },
+    {
+      "id": "examples-basics-122-block-grid.ddn",
+      "entry": "examples/basics/122-block-grid.ddn",
+      "title": "Online store: system overview",
+      "views": [
+        {
+          "id": "overview",
+          "title": "Online store: system overview",
+          "profile": "block.grid@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-122-block-grid.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

@@ -294,6 +294,13 @@ export function parseTableRow(text, columns) {
     });
 }
 /** The single element or relation type of the enclosing view's profile, used when `as` is omitted (item 1.8). */
+/** Item 1.12d: the default role of an element indented under ctx's element, when the view's profile allows nesting there. */
+function nestedRoleOf(ctx) {
+    if (ctx.kind !== 'element' || ctx.recipe || !ctx.view)
+        return undefined;
+    const profile = asString(ctx.view.profile);
+    return profile ? knownProfiles[profile]?.nested?.[asString(ctx.record.role)] : undefined;
+}
 function implicitRoleOf(ctx, kind) {
     const view = ctx.kind === 'view' ? ctx.record : ctx.view;
     const profile = view ? asString(view.profile) : '';
@@ -1040,13 +1047,14 @@ class Decoder {
             }
             if (!['file', 'view', 'element', 'template'].includes(ctx.kind))
                 throw Error('Element is not permitted here');
-            if (ctx.kind === 'element' && ctx.recipe !== 'mindmap')
+            const nestedRole = nestedRoleOf(ctx);
+            if (ctx.kind === 'element' && ctx.recipe !== 'mindmap' && !nestedRole)
                 throw Error('This recipe does not define nested elements');
             const as = clause('as'), from = clause('from'), using = clause('using');
             let role, name;
             let nameEnd;
             if (keyword === 'element') {
-                const implicitRole = implicitRoleOf(ctx, 'element');
+                const implicitRole = nestedRole ?? implicitRoleOf(ctx, 'element');
                 if (as < 0 && !implicitRole)
                     throw Error('Element requires as Role');
                 if (as < 0) {
@@ -1063,7 +1071,7 @@ class Decoder {
                 }
             }
             else {
-                role = ctx.recipe === 'erd' ? 'entity' : ctx.recipe === 'mindmap' ? 'object' : implicitRoleOf(ctx, 'element') ?? '';
+                role = ctx.recipe === 'erd' ? 'entity' : ctx.recipe === 'mindmap' ? 'object' : nestedRole ?? implicitRoleOf(ctx, 'element') ?? '';
                 if (!role)
                     throw Error('This profile requires an explicit element role');
                 nameEnd = from >= 0 ? from : ws.length;
@@ -1093,6 +1101,10 @@ class Decoder {
             if (ctx.view) {
                 this.selection(ctx.view, { file: this.current.id, id: asString(record.id) });
                 occurrence = this.appearance({ file: this.current.id, id: asString(record.id) }, ctx.view, node);
+            }
+            if (nestedRole) {
+                const members = Array.isArray(ctx.record.members) ? ctx.record.members : [];
+                ctx.record.members = [...members, { file: this.current.id, id: asString(record.id) }];
             }
             if (ctx.recipe === 'mindmap' && (ctx.parent || ctx.root)) {
                 const parent = ctx.parent || ctx.root;

@@ -98,6 +98,7 @@ interface Codex {
         lineage: string[];
         derivation: string[];
         implicit?: { element?: string; relation?: string };
+        nested?: Record<string, string>;
     }>;
     core: Record<string, {
         payload: number;

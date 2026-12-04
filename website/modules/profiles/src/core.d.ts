@@ -19,6 +19,7 @@ export declare function knownProfile(id: string): {
         element?: string;
         relation?: string;
     };
+    nested?: Record<string, string>;
 } | undefined;
 export declare function roleDescriptor(role: string, category?: string): import("./schema-core.js").RoleDescriptor | undefined;
 export declare function coreDescriptor(id: string): {

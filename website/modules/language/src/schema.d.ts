@@ -23,4 +23,5 @@ export declare const knownProfiles: Record<string, {
         element?: string;
         relation?: string;
     };
+    nested?: Record<string, string>;
 }>;

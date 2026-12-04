@@ -53,6 +53,8 @@ for name,entry in read('profile-contracts.json').items():
  # Implicit roles (item 1.8): a profile with exactly one element or relation type lets source omit `as`.
  implicit={k:v[0] for k,v in (('element',entry['primary_palette']),('relation',entry['relation_roles'])) if len(v)==1}
  if implicit:known_profiles[name]['implicit']=implicit
+ # Nested children (item 1.12d): an element indented under a parent of this role becomes its member; without `as` it takes the given role.
+ if entry.get('nested_children'):known_profiles[name]['nested']=entry['nested_children']
  profiles[name]={k:entry[k] for k in ['id','method','projection','primary_palette','context_roles','relation_roles','relation_endpoint_contracts','defaults','standard_overrides','inherits','projection_schema','bounded_analysis','metadata_editor_fields','designer_commands']}
  profiles[name].update({k:entry[k] for k in ['external_context_profile','external_relation_profile'] if k in entry})
  profiles[name]['relation_endpoint_contracts']=[{k:e[k] for k in ['role','source_roles','target_roles','member_endpoints','self_allowed','canonical_pattern','canonical_direction']} for e in entry['relation_endpoint_contracts']]
@@ -243,7 +245,7 @@ def family_for(profile):
  return 'surfaces'
 families={name:{} for name in ['native','graphs','charts','geography','surfaces']}
 for name,profile in profiles.items():families[family_for(profile)][name]=profile
-assert len({key for family in families.values() for key in family})==159
+assert len({key for family in families.values() for key in family})==160
 assert {key:value for family in families.values() for key,value in family.items()}==profiles
 manifests={name:{'id':name,'version':'1.0.0','contract':data['version'],'codexHash':data['sourceHashes']['ddn.schema.json'],'hash':hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'profiles':list(value)} for name,value in families.items()}
 header='// Generated from the adopted codex; run profiles/tools/generate.py.\n'
@@ -275,7 +277,7 @@ shards={}
 for name,profile in profiles.items():
  key=shard_for(profile)
  if key!='native':shards.setdefault(key,{})[name]=profile
-assert sum(map(len,shards.values()))==155
+assert sum(map(len,shards.values()))==156
 assert {key:value for group in shards.values() for key,value in group.items()}=={key:value for key,value in profiles.items() if key not in native}
 shard_manifests={name:{'id':name,'parent':family_for(next(iter(value.values()))),'version':'1.0.0','contract':data['version'],'codexHash':data['sourceHashes']['ddn.schema.json'],'hash':hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'profiles':list(value)} for name,value in shards.items()}
 shard_text=header+"import type { CatalogueFamilyManifest } from './catalogue-store.js';\n"+'export const catalogueShards:Readonly<Record<string,CatalogueFamilyManifest & {readonly parent:string}>>='+json_text(shard_manifests)+';\n'

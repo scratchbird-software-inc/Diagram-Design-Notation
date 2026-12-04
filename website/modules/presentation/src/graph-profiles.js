@@ -690,6 +690,17 @@ function cynefin(entries, all, frame, viewProperties, view) {
     return [...background, ...routed, ...placed];
 }
 /**
+ * Profiles whose own drawing makes assoc connectors directional (items 1.12a, b, d): the target end gets an
+ * open arrowhead unless the author set stroke.target_mark on the connector's appearance. assoc stays the role,
+ * so the connector is valid wherever ddn@1 allows assoc.
+ */
+function withArrowhead(edge) {
+    const record = object(edge.appearance?.record);
+    if (pathValue(record, 'stroke.target_mark') !== undefined)
+        return edge;
+    return { ...edge, appearance: { ...(edge.appearance ?? {}), record: { ...record, stroke: { ...object(record.stroke), target_mark: 'open' } } } };
+}
+/**
  * packet.layout@1 (item 1.12c): each record is a packet. Its data table gives the fields: a field
  * column (name), an integer bits column (width), optional start (bit position) and variable (boolean).
  * Fields are drawn as boxes on rows of row_bits bits under a bit ruler; bit_origin sets the side of
@@ -778,6 +789,108 @@ function packet(entries, all, frame, viewProperties) {
     // Anything else (a field shown without its record) is drawn as before.
     const drawn = new Set([...records, ...notes].map(e => refKey(e.definition.ref)));
     return [...output, ...nodes.filter(e => !drawn.has(refKey(e.definition.ref)) && !used.has(refKey(e.definition.ref)))];
+}
+/**
+ * block.grid@1 (item 1.12d): blocks fill a grid of layout.columns columns in source order and wrap
+ * to new rows; x_grid.span widens a block; a group block (container) draws its members inside a
+ * titled frame on its own grid (x_grid.columns, default its member count up to 3). Each row is as
+ * tall as its tallest block, so nested groups are laid out while their row is placed.
+ */
+function blockGrid(entries, all, frame, viewProperties) {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const byRef = new Map(nodes.map(e => [refKey(e.definition.ref), e])), parentOf = new Map();
+    const childrenOf = (group) => memberRecords(group, all).map(m => byRef.get(refKey(m.ref))).filter((e) => !!e && e.definition.record.role !== 'note');
+    for (const group of nodes.filter(n => n.definition.record.role === 'container'))
+        for (const child of childrenOf(group))
+            if (!parentOf.has(refKey(child.definition.ref)))
+                parentOf.set(refKey(child.definition.ref), refKey(group.definition.ref));
+    const columns = Math.max(1, Math.floor(num(pathValue(viewProperties, 'layout.columns'), 3))), cell = 180, gap = 32, pad = 20, head = 30, blockHeight = 56;
+    const placed = [], depth = new Map();
+    const setting = (e, key) => { const v = object(metadata(e.definition.record, 'x_grid'))[key]; return typeof v === 'number' && Number.isInteger(v) && v >= 1 ? v : undefined; };
+    const layout = (items, x, y, width, count, level) => {
+        const colWidth = (width - (count - 1) * gap) / count;
+        let col = 0, rowY = y, rowHeight = 0;
+        for (const item of items) {
+            const span = Math.min(setting(item, 'span') ?? 1, count);
+            if (col + span > count) {
+                rowY += rowHeight + gap;
+                col = 0;
+                rowHeight = 0;
+            }
+            const bx = x + col * (colWidth + gap), w = span * colWidth + (span - 1) * gap, title = titleOf(item.definition.record);
+            depth.set(refKey(item.definition.ref), level);
+            let h = blockHeight;
+            if (item.definition.record.role === 'container') {
+                const kids = childrenOf(item).filter(k => parentOf.get(refKey(k.definition.ref)) === refKey(item.definition.ref));
+                const inner = Math.max(1, setting(item, 'columns') ?? Math.min(3, kids.length || 1));
+                const innerHeight = kids.length ? layout(kids, bx + pad, rowY + head, w - 2 * pad, inner, level + 1) : 0;
+                h = head + innerHeight + pad;
+                const b = { x: bx, y: rowY, width: w, height: h };
+                placed.push(changed(item, b, [box(b, level % 2 ? '#ffffff' : '#f1f5f9', '#64748b', 1.2), label(title, bx + 10, rowY + 20, 13, '#1e293b', { 'font-weight': 600 })], title));
+            }
+            else {
+                const b = { x: bx, y: rowY, width: w, height: h };
+                placed.push(changed(item, b, [box(b, '#ffffff', '#334155', 1.4), label(title, bx + w / 2, rowY + h / 2 + 5, 13, '#1e293b', { 'text-anchor': 'middle' })], title));
+            }
+            rowHeight = Math.max(rowHeight, h);
+            col += span;
+        }
+        return items.length ? rowY + rowHeight - y : 0;
+    };
+    const left = frame.x + 20, top = frame.y + 50, width = columns * cell + (columns - 1) * gap;
+    const roots = nodes.filter(n => n.definition.record.role !== 'note' && !parentOf.has(refKey(n.definition.ref)));
+    layout(roots, left, top, width, columns, 0);
+    let noteY = top;
+    for (const note of nodes.filter(n => n.definition.record.role === 'note')) {
+        const b = { x: left + width + 40, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        placed.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+        noteY += b.height + 20;
+    }
+    // Groups are drawn before their members; an arrow is not blocked by the groups that contain its ends.
+    placed.sort((a, b) => (depth.get(refKey(a.definition.ref)) ?? 0) - (depth.get(refKey(b.definition.ref)) ?? 0));
+    const byKey = new Map(placed.map(p => [refKey(p.definition.ref), p])), blocks = placed.filter(p => p.definition.record.role !== 'note');
+    const between = (a, b) => {
+        const y = (Math.max(a.y, b.y) + Math.min(a.y + a.height, b.y + b.height)) / 2, x0 = Math.min(a.x + a.width, b.x + b.width), x1 = Math.max(a.x, b.x);
+        return blocks.some(p => { const r = p.item.bounds; return p.definition.record.role !== 'container' && r.x < x1 && r.x + r.width > x0 && r.y < y && r.y + r.height > y; });
+    };
+    const plans = edges.map(edge => {
+        const ends = array(edge.definition.record.endpoints).map(e => { const d = object(object(e).definition); return refKey({ file: str(d.file, edge.definition.file), id: str(d.id) }); });
+        const from = byKey.get(ends[0] ?? ''), to = byKey.get(ends[1] ?? '');
+        if (!from || !to || from === to)
+            return { edge, ends };
+        const a = from.item.bounds, b = to.item.bounds, sameRow = a.y < b.y + b.height && b.y < a.y + a.height;
+        const kind = sameRow ? (between(a, b) ? 'under' : 'across') : b.y >= a.y ? 'down' : 'up';
+        const sides = kind === 'across' ? (b.x >= a.x ? ['east', 'west'] : ['west', 'east']) : kind === 'under' ? ['south', 'south'] : kind === 'down' ? ['south', 'north'] : ['north', 'south'];
+        const lane = kind === 'across' ? undefined : kind === 'under' ? Math.max(a.y + a.height, b.y + b.height) : kind === 'down' ? a.y + a.height : b.y + b.height;
+        return { edge, ends, from, to, sides, lane };
+    });
+    const slots = new Map(), seen = new Map(), lanes = new Map();
+    for (const p of plans)
+        if (p.sides)
+            for (const [i, k] of [p.ends[0], p.ends[1]].entries())
+                slots.set(k + p.sides[i], (slots.get(k + p.sides[i]) ?? 0) + 1);
+    const point = (b, side, t) => side === 'north' ? [b.x + b.width * t, b.y] : side === 'south' ? [b.x + b.width * t, b.y + b.height] : side === 'east' ? [b.x + b.width, b.y + b.height * t] : [b.x, b.y + b.height * t];
+    const header = { x: left, y: frame.y, width, height: top - frame.y - 10 }, reserved = [], routes = [];
+    const routed = plans.map(({ edge, ends, from, to, sides, lane }) => {
+        if (!from || !to || !sides)
+            return decorateEdge(withArrowhead(edge), blocks, all, 'block.grid@1', frame, [header, ...blocks.map(p => p.item.bounds)], reserved, routes, 'gap', viewProperties);
+        const at = (k, side, box) => { const id = k + side, i = (seen.get(id) ?? 0) + 1; seen.set(id, i); return point(box, side, i / ((slots.get(id) ?? 1) + 1)); };
+        const source = at(ends[0], sides[0], from.item.bounds), target = at(ends[1], sides[1], to.item.bounds);
+        let via = [];
+        if (lane !== undefined) {
+            const key = Math.round(lane), k = lanes.get(key) ?? 0;
+            lanes.set(key, k + 1);
+            const y = lane + 8 + 7 * k;
+            via = [[source[0], y], [target[0], y]];
+        }
+        else if (source[1] !== target[1]) {
+            const x = (source[0] + target[0]) / 2;
+            via = [[x, source[1]], [x, target[1]]];
+        }
+        const arrow = withArrowhead(edge), record = object(arrow.appearance?.record), routedEdge = { ...arrow, appearance: { ...(arrow.appearance ?? {}), record: { ...record, route: { ...object(record.route), via: via.map(([x, y]) => ({ x: x - frame.x, y: y - frame.y })) } } } };
+        return decorateEdge(routedEdge, blocks, all, 'block.grid@1', frame, [header, ...blocks.map(p => p.item.bounds)], reserved, routes, 'gap', viewProperties, { source, target });
+    });
+    return [...placed, ...routed];
 }
 function fishbone(entries, all, frame, diagnostics, unavailable, viewProperties) {
     const profile = 'fishbone.basic@1', nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation'), effect = nodes.find(n => n.definition.record.role === 'quality.effect');
@@ -1108,6 +1221,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile), view, 'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
     if (profile === 'quadrant.chart@1')
         return { entries: resolvedText(quadrant(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'block.grid@1')
+        return { entries: resolvedText(blockGrid(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')
         return { entries: resolvedText(packet(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'cynefin.domains@1')

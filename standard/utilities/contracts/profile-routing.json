@@ -15604,6 +15604,62 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "block.grid@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/block.grid@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/block.grid@1",
+      "schema_definition": "profile_block.grid@1",
+      "catalogue": [
+        "C127"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object",
+        "container"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "Blocks (object) and group blocks (container) fill a grid of layout.columns columns (default 3) in source order, wrapping to new rows. x_grid.span (default 1) makes a block span columns; a span wider than its grid is drawn full width with warning DDN-GRID-SPAN.",
+        "A group block draws its members inside a titled frame on its own grid of x_grid.columns columns (default: its number of members, at most 3). In source, an element indented under a group block is its member; a member without as is a block. A block in two group blocks gives error DDN-GRID-PARENT.",
+        "assoc connectors are arrows between blocks (drawn with an arrowhead at the target), routed around other blocks. Notes are drawn beside the grid."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Block diagram on a column grid: blocks fill the columns in source order and wrap to new rows, a block may span columns, a group block holds its own grid, and arrows join blocks. Display only.",
+      "exclusions": [
+        "explicit cell positions",
+        "empty cells",
+        "block shapes other than boxes"
+      ],
+      "editor_requirements": [
+        "Create blocks and group blocks; set spans and group columns; connect blocks with arrows."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "block-grid"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/block-grid-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "packet.layout@1",
       "method": "MT01",
       "workarea": "WA01",

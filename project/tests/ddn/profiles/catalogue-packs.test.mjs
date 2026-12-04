@@ -14,7 +14,7 @@ const contracts=JSON.parse(readFileSync('standard/codex/profile-contracts.json',
 
 test('native catalogue has four descriptors and a complete recognition/schema vocabulary',()=>{
  assert.deepEqual(Object.keys(codex.profiles).sort(),['ddn@1','mindmap.basic@1','concept.map@1','table.records@1'].sort());
- assert.equal(Object.keys(codex.knownProfiles).length,159);
+ assert.equal(Object.keys(codex.knownProfiles).length,160);
  assert.deepEqual(native.installedCatalogueFamilies(),['native']);
  assert.equal(profileCatalogueFamily('uml.sequence@1'),'graphs');
  assert.equal(profileCatalogueFamily('chart.arc@1'),'charts');
@@ -57,7 +57,7 @@ test('complete assembly reproduces all152 profile contracts without changing nat
  const full=await load('generated');
  assert.strictEqual(full.compiledCodex,native.compiledCodex);
  assert.deepEqual(Object.keys(codex.profiles),Object.keys(contracts));
- assert.equal(Object.values(catalogueFamilies).reduce((sum,f)=>sum+f.profiles.length,0),159);
+ assert.equal(Object.values(catalogueFamilies).reduce((sum,f)=>sum+f.profiles.length,0),160);
  for(const [id,actual]of Object.entries(codex.profiles)){
   const expected=contracts[id];
   for(const key of ['id','method','projection','primary_palette','context_roles','relation_roles','defaults','standard_overrides','inherits','projection_schema','bounded_analysis','metadata_editor_fields','designer_commands','scope'])
@@ -71,7 +71,7 @@ test('complete assembly reproduces all152 profile contracts without changing nat
 test('deferred native schema keeps a stable frozen facade and rejects incompatible data before installation',async()=>{
  const {createCatalogue}=await load('catalogue-store'),{nativeIndex,nativeSchemaHash}=await load('generated-native-index'),{nativeCatalogue}=await load('generated-native-data');
  const store=createCatalogue(nativeIndex,catalogueFamilies,nativeSchemaHash),facade=store.compiledCodex;
- assert.equal(Object.keys(facade.knownProfiles).length,159);assert.ok(Object.isFrozen(facade));
+ assert.equal(Object.keys(facade.knownProfiles).length,160);assert.ok(Object.isFrozen(facade));
  assert.throws(()=>facade.nodes,/not loaded/);assert.throws(()=>facade.properties,/not loaded/);
  assert.throws(()=>store.installCore(nativeCatalogue,'wrong'),/Incompatible/);assert.throws(()=>facade.roots,/not loaded/);
  store.installCore(nativeCatalogue,nativeSchemaHash);assert.strictEqual(store.compiledCodex,facade);
@@ -95,4 +95,9 @@ test('compact wire retains literal negative numbers, empty containers and shared
  const packed=JSON.parse(execFileSync('python3',['-c',script],{input:JSON.stringify(wire),encoding:'utf8',maxBuffer:4*1024*1024,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}}));
  const {decodeWire}=await load('generated-codec'),actual=decodeWire(packed),expected=decodeWire(wire);
  assert.deepEqual(actual,expected);assert.strictEqual(actual.a,actual.b);assert.equal(JSON.stringify(actual),JSON.stringify(expected));
+});
+test('each profile is listed under exactly the catalogue entries its contract names',()=>{
+ const profiles=JSON.parse(readFileSync('standard/codex/profile-contracts.json','utf8')),catalogue=JSON.parse(readFileSync('standard/codex/catalogue-contracts.json','utf8'));
+ for(const [id,p] of Object.entries(profiles))for(const entry of p.catalogue??[])assert.ok((catalogue[entry]?.profiles??[]).includes(id),`${id} missing from ${entry}`);
+ for(const [entry,c] of Object.entries(catalogue))for(const id of c.profiles??[])assert.ok([...(profiles[id]?.catalogue??[]),...(profiles[id]?.related_catalogue??[])].includes(entry),`${entry} lists ${id}, whose contract does not name it`);
 });

@@ -67,6 +67,7 @@ const profiles = {
     'quadrant.chart@1': ['quadrant'],
     'cynefin.domains@1': ['cynefin'],
     'packet.layout@1': ['packet'],
+    'block.grid@1': ['blocks'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -447,6 +448,16 @@ function preview(document, example) {
             line(19, 47, 141, 47, muted, 1.5);
             const words = variant === 1 ? ['P', 'E', 'S', 'T'] : variant === 2 ? ['★', '?', '●', '×'] : variant === 3 ? ['Market', 'Product', 'Develop', 'Diversify'] : ['SO', 'WO', 'ST', 'WT'];
             words.forEach((w, i) => { rect(24 + (i % 2) * 61, 15 + Math.floor(i / 2) * 37, 51, 27, colours[i], 2); text(49 + (i % 2) * 61, 33 + Math.floor(i / 2) * 37, w, w.length > 3 ? 8 : 14, colours[i]); });
+            break;
+        }
+        case 'blocks': {
+            rect(12, 10, 42, 22, colours[0], 1);
+            rect(59, 10, 89, 22, colours[1], 1);
+            rect(12, 40, 136, 46, muted, 1);
+            rect(20, 52, 36, 26, colours[2], 1);
+            rect(62, 52, 36, 26, colours[3], 1);
+            rect(104, 52, 36, 26, colours[0], 1);
+            arrow(33, 32, 33, 40);
             break;
         }
         case 'packet': {

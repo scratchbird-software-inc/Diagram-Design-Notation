@@ -501,6 +501,28 @@ export function completeProfileDiagnostics(view, records, review = false) {
             if (typeof q.x !== 'number' || typeof q.y !== 'number')
                 issue('DDN-QUADRANT-POSITION', 'Quadrant item needs both x_quadrant.x and x_quadrant.y (0 to 1); it is listed under the plot', n.ref, 'warning');
         }
+    if (profileId === 'block.grid@1') {
+        // Spans must fit their grid; a block belongs to at most one group block.
+        const owner = new Map(), groups = nodes.filter(n => role(n) === 'container');
+        const grid = (v) => typeof v === 'number' && Number.isInteger(v) && v >= 1 ? v : undefined;
+        const viewColumns = grid(getPath(view.record, 'layout.columns')) ?? 3, columnsOf = new Map();
+        for (const g of groups) {
+            const members = Array.isArray(g.record.members) ? g.record.members : [];
+            columnsOf.set(key(g), grid(object(meta(g, 'x_grid')).columns) ?? Math.min(3, Math.max(1, members.length)));
+            for (const m of members) {
+                const member = object(m), k = (text(member.file) || g.file) + '\0' + text(member.id), first = owner.get(k);
+                if (first && first !== g)
+                    issue('DDN-GRID-PARENT', 'A block can be in only one group block', g.ref);
+                else
+                    owner.set(k, g);
+            }
+        }
+        for (const n of nodes) {
+            const span = grid(object(meta(n, 'x_grid')).span), parent = owner.get(key(n)), limit = parent ? columnsOf.get(key(parent)) ?? 3 : viewColumns;
+            if (span && span > limit)
+                issue('DDN-GRID-SPAN', `Block spans ${span} columns but its grid has ${limit}; it is drawn full width`, n.ref, 'warning');
+        }
+    }
     if (profileId === 'packet.layout@1')
         for (const n of nodes.filter(n => role(n) === 'record')) {
             // Fields come from the record's data table: field (name), bits (width), optional start and variable.
