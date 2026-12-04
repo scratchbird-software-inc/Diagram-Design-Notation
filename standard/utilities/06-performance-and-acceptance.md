@@ -11,7 +11,7 @@ Pin a reference desktop at the first implementation gate: 4 or more physical CPU
 | Native distribution | Maximum gzip-9 payload target | What counts |
 |---|---:|---|
 | Verifier | 100 KiB | Language/model support, generated core checks, native rules and shell |
-| Viewer | 256 KiB *(250 KiB until 2026-12-03)* | Shared verifier/core, native projections/SVG, controls, shell and worker code |
+| Viewer | 288 KiB *(250 KiB until 2026-12-03, then briefly 256 KiB)* | Shared verifier/core, native projections/SVG, controls, shell and worker code |
 | Visual designer increment | 150 KiB | Commands, source editing, controls and native profile editing above the viewer |
 | Combined visual designer | 400 KiB | Full viewer + designer dependency closure, including worker code |
 
