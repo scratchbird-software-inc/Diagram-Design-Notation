@@ -1,0 +1,48 @@
+version ddn-next-1
+
+view "Logical" as "ddn@1"
+    with
+        model
+            level logical
+    element Customer as entity
+    element Order as entity
+    element Remark as note
+    connect Customer to Order as assoc
+
+view "Physical" as "ddn@1"
+    with
+        model
+            level physical
+    element customer as table
+    element orders as table
+    connect customer to orders as assoc
+
+selection "logical entities"
+    with
+        roles
+            item entity
+        filters
+            item
+                key "model.level"
+                op eq
+                value "logical"
+
+selection "stored"
+    with
+        filters
+            item
+                key "model.level"
+                op in
+                value
+                    item "physical"
+                    item "deployment"
+
+view "Logical entities" as "ddn@1"
+    with
+        selection
+            rule "logical entities"
+
+view "Stored" as "ddn@1"
+    with
+        selection
+            rule "stored"

@@ -1,0 +1,18 @@
+version ddn-next-1
+
+element Start as entity
+element Hub as note
+element End as entity
+connect Start to Hub as assoc
+connect Hub to End as assoc
+
+view "Entities near Start" as "ddn@1"
+    with
+        selection
+            roles
+                item entity
+            from
+                item Start
+            via
+                item assoc
+            depth 2

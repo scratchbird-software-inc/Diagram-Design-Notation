@@ -42630,6 +42630,47 @@
               "x-ddn-property": "P00073",
               "x-ddn-storage": "authored",
               "default": []
+            },
+            "roles": {
+              "$ref": "#/$defs/strings",
+              "x-ddn-property": "P06749",
+              "x-ddn-storage": "authored",
+              "default": []
+            },
+            "from": {
+              "$ref": "#/$defs/refs",
+              "x-ddn-property": "P06750",
+              "x-ddn-storage": "authored",
+              "default": []
+            },
+            "via": {
+              "$ref": "#/$defs/strings",
+              "x-ddn-property": "P06751",
+              "x-ddn-storage": "authored",
+              "default": []
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "x-ddn-property": "P06752",
+              "x-ddn-storage": "authored",
+              "default": 1
+            },
+            "direction": {
+              "enum": [
+                "out",
+                "in",
+                "both"
+              ],
+              "x-ddn-property": "P06753",
+              "x-ddn-storage": "authored",
+              "default": "both"
+            },
+            "rule": {
+              "$ref": "#/$defs/reference",
+              "x-ddn-property": "P06754",
+              "x-ddn-storage": "authored"
             }
           },
           "required": [],
@@ -51319,6 +51360,47 @@
               "x-ddn-property": "P00073",
               "x-ddn-storage": "authored",
               "default": []
+            },
+            "roles": {
+              "$ref": "#/$defs/strings",
+              "x-ddn-property": "P06749",
+              "x-ddn-storage": "authored",
+              "default": []
+            },
+            "from": {
+              "$ref": "#/$defs/refs",
+              "x-ddn-property": "P06750",
+              "x-ddn-storage": "authored",
+              "default": []
+            },
+            "via": {
+              "$ref": "#/$defs/strings",
+              "x-ddn-property": "P06751",
+              "x-ddn-storage": "authored",
+              "default": []
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "x-ddn-property": "P06752",
+              "x-ddn-storage": "authored",
+              "default": 1
+            },
+            "direction": {
+              "enum": [
+                "out",
+                "in",
+                "both"
+              ],
+              "x-ddn-property": "P06753",
+              "x-ddn-storage": "authored",
+              "default": "both"
+            },
+            "rule": {
+              "$ref": "#/$defs/reference",
+              "x-ddn-property": "P06754",
+              "x-ddn-storage": "authored"
             }
           },
           "required": [],
@@ -216286,6 +216368,16 @@
           "maxItems": 10000,
           "x-ddn-property": "P06624",
           "x-ddn-storage": "authored"
+        },
+        "selections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/selection_rule"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "x-ddn-property": "P06765",
+          "x-ddn-storage": "authored"
         }
       },
       "required": [],
@@ -218712,6 +218804,76 @@
           ]
         }
       },
+      "additionalProperties": false
+    },
+    "selection_rule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "x-ddn-property": "P06755",
+          "x-ddn-storage": "authored"
+        },
+        "name": {
+          "$ref": "#/$defs/name",
+          "x-ddn-property": "P06756",
+          "x-ddn-storage": "authored"
+        },
+        "title": {
+          "$ref": "#/$defs/label",
+          "x-ddn-property": "P06757",
+          "x-ddn-storage": "authored"
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "x-ddn-property": "P06758",
+          "x-ddn-storage": "authored",
+          "default": ""
+        },
+        "filters": {
+          "$ref": "#/$defs/filters",
+          "x-ddn-property": "P06759",
+          "x-ddn-storage": "authored",
+          "default": []
+        },
+        "roles": {
+          "$ref": "#/$defs/strings",
+          "x-ddn-property": "P06760",
+          "x-ddn-storage": "authored",
+          "default": []
+        },
+        "from": {
+          "$ref": "#/$defs/refs",
+          "x-ddn-property": "P06761",
+          "x-ddn-storage": "authored",
+          "default": []
+        },
+        "via": {
+          "$ref": "#/$defs/strings",
+          "x-ddn-property": "P06762",
+          "x-ddn-storage": "authored",
+          "default": []
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "x-ddn-property": "P06763",
+          "x-ddn-storage": "authored",
+          "default": 1
+        },
+        "direction": {
+          "enum": [
+            "out",
+            "in",
+            "both"
+          ],
+          "x-ddn-property": "P06764",
+          "x-ddn-storage": "authored",
+          "default": "both"
+        }
+      },
+      "required": [],
       "additionalProperties": false
     }
   },

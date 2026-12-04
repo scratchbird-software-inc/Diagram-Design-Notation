@@ -62,4 +62,20 @@ export declare function endpointRoles(records: readonly IndexedRecord[], file: s
  */
 export declare function fileLevelRelationDiagnostics(records: readonly IndexedRecord[]): Diagnostic[];
 export declare function nativeProfileDiagnostics(normalized: Json, view: IndexedRecord, records: readonly IndexedRecord[], review?: boolean): Diagnostic[];
+/**
+ * A selection filter key: an authored definition property, or a role-specific
+ * content/properties/metadata path. The native viewer does not load the
+ * property table; there every key is accepted and the verifier, which always
+ * has the table, reports unknown keys.
+ */
+export declare function knownSelectionKey(key: string): boolean;
+/**
+ * The items a view shows, in the order the verifier and renderer use: its
+ * appearances and sources, its rule's items, its explicit includes, minus its
+ * excludes; then connectors between the shown items (selection.relations).
+ */
+export declare function selectedItems(view: IndexedRecord, records: readonly IndexedRecord[], relationRoles: readonly string[]): {
+    selected: Map<string, IndexedRecord>;
+    diagnostics: Diagnostic[];
+};
 export {};

@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element A as entity
+element B as entity
+connect A to B as assoc
+
+selection "entities"
+    with
+        roles
+            item entity
+
+view "Both" as "ddn@1"
+    with
+        selection
+            rule "entities"
+            roles
+                item entity
+
+view "From without via" as "ddn@1"
+    with
+        selection
+            from
+                item A
+
+view "Unknown key" as "ddn@1"
+    with
+        selection
+            filters
+                item
+                    key "colour"
+                    op eq
+                    value "red"
+
+view "Not a rule" as "ddn@1"
+    with
+        selection
+            rule A

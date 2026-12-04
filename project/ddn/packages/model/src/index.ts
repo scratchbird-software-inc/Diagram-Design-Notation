@@ -11,7 +11,7 @@ export interface Bundle {
     entry: string;
     files: BundleFile[];
 }
-export type RecordKind = 'workarea' | 'definition' | 'view' | 'placement' | 'appearance' | 'data' | 'source' | 'asset' | 'template' | 'publication' | 'note';
+export type RecordKind = 'workarea' | 'definition' | 'view' | 'placement' | 'appearance' | 'data' | 'source' | 'asset' | 'template' | 'publication' | 'selection' | 'note';
 export interface RecordEntry {
     file: string;
     kind: RecordKind;
@@ -94,7 +94,7 @@ export function normalizeLocation(value: string, fromFile = ''): string {
 const collections: readonly [
     string,
     RecordKind
-][] = [['definitions', 'definition'], ['views', 'view'], ['placements', 'placement'], ['appearances', 'appearance'], ['data', 'data'], ['sources', 'source'], ['assets', 'asset'], ['templates', 'template'], ['publications', 'publication']];
+][] = [['definitions', 'definition'], ['views', 'view'], ['placements', 'placement'], ['appearances', 'appearance'], ['data', 'data'], ['sources', 'source'], ['assets', 'asset'], ['templates', 'template'], ['publications', 'publication'], ['selections', 'selection']];
 interface FileRecords {
     records: RecordEntry[];
     byId: Map<string, RecordEntry[]>;

@@ -71,7 +71,7 @@ export function normalizeLocation(value, fromFile = '') {
         throw new Error('Location must not be empty');
     return (value.startsWith('/') || base.startsWith('/') ? '/' : '') + parts.join('/');
 }
-const collections = [['definitions', 'definition'], ['views', 'view'], ['placements', 'placement'], ['appearances', 'appearance'], ['data', 'data'], ['sources', 'source'], ['assets', 'asset'], ['templates', 'template'], ['publications', 'publication']];
+const collections = [['definitions', 'definition'], ['views', 'view'], ['placements', 'placement'], ['appearances', 'appearance'], ['data', 'data'], ['sources', 'source'], ['assets', 'asset'], ['templates', 'template'], ['publications', 'publication'], ['selections', 'selection']];
 let recordScope;
 /** Run a phase that adds, removes and renames no records of `bundle`.
  *  Inside it, record listing and reference resolution for that bundle use

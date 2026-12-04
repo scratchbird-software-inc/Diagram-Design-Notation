@@ -2,7 +2,7 @@ import { asArray, asRecord, asString, findRecord, getPath, isRecord, listRecords
 import { coreTypes, profiles, roleTypes, shapes } from './schema.js';
 const aliases = { look: 'style.look', font: 'style.font', 'font-size': 'style.font_size', status: 'design.state', paper: 'style.paper' };
 const recipeProfiles = { erd: 'ddn@1', mindmap: 'mindmap.basic@1', bar: 'chart.basic@1' };
-const rootKeys = { definition: 'definitions', view: 'views', placement: 'placements', appearance: 'appearances', data: 'data', source: 'sources', asset: 'assets', template: 'templates', publication: 'publications' };
+const rootKeys = { definition: 'definitions', view: 'views', placement: 'placements', appearance: 'appearances', data: 'data', source: 'sources', asset: 'assets', template: 'templates', publication: 'publications', selection: 'selections' };
 const prohibited = new Set(['__proto__', 'constructor', 'prototype']);
 function array(record, key) {
     if (!Array.isArray(record[key]))
@@ -994,6 +994,16 @@ class Decoder {
             nameSpan(1);
             const record = this.add('publication', {}, node, name);
             this.sequence(index + 1, end, line.indent, { kind: 'element', record, owner: 'publication' }, node.children);
+            return;
+        }
+        if (keyword === 'selection' && ctx.kind === 'file') {
+            const name = decodeText(tail(1));
+            if (!name)
+                throw Error('selection requires a name');
+            node.kind = 'selection';
+            nameSpan(1);
+            const record = this.add('selection', {}, node, name);
+            this.sequence(index + 1, end, line.indent, { kind: 'element', record, owner: 'selection_rule' }, node.children);
             return;
         }
         if (keyword === 'element' || (!['connect', 'bind', 'relation', 'use', 'notes', 'data', 'source', 'asset', 'template', 'draft', 'fields', 'endpoint'].includes(keyword) && ['view', 'element'].includes(ctx.kind))) {

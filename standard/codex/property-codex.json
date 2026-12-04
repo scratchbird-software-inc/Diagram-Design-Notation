@@ -1530,7 +1530,7 @@
       },
       "css": false,
       "storage": "authored",
-      "meaning": "Bounded conjunction of own-property eq/in filters; no executable expression.",
+      "meaning": "Bounded conjunction of eq/in conditions on an item's own authored properties (for example model.level); typed equality; a missing property never matches; no executable expression.",
       "provenance": [
         "baseline:surface/SF030"
       ],
@@ -1574,7 +1574,7 @@
       },
       "css": false,
       "storage": "authored",
-      "meaning": "Relationship inclusion policy; does not automatically reveal new endpoint nodes.",
+      "meaning": "between_selected: connectors whose two ends are both shown and whose type the view's profile admits are shown (binds only when placed); explicit: only placed connectors; none: no connectors. Does not reveal new endpoint items.",
       "provenance": [
         "baseline:surface/SF032"
       ],
@@ -148497,6 +148497,376 @@
       "version": "ddn-next-1",
       "settable": false,
       "defaultable": false
+    },
+    {
+      "id": "P06749",
+      "owner": "view_definition",
+      "path": "selection.roles",
+      "schema": {
+        "$ref": "#/$defs/strings"
+      },
+      "default": {
+        "kind": "literal",
+        "value": []
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Item types (registered role tokens) the rule takes; any listed type matches. Empty means any type.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06750",
+      "owner": "view_definition",
+      "path": "selection.from",
+      "schema": {
+        "$ref": "#/$defs/refs"
+      },
+      "default": {
+        "kind": "literal",
+        "value": []
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Starting items for bounded traversal. Requires via. Field and port endpoints count as their owner.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06751",
+      "owner": "view_definition",
+      "path": "selection.via",
+      "schema": {
+        "$ref": "#/$defs/strings"
+      },
+      "default": {
+        "kind": "literal",
+        "value": []
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Connector types (registered relation role tokens) followed from the starting items. Requires from.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06752",
+      "owner": "view_definition",
+      "path": "selection.depth",
+      "schema": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 8
+      },
+      "default": {
+        "kind": "literal",
+        "value": 1
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Number of connector steps from the starting items, 0 to 8; 0 selects only the starting items. Only with from.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06753",
+      "owner": "view_definition",
+      "path": "selection.direction",
+      "schema": {
+        "enum": [
+          "out",
+          "in",
+          "both"
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": "both"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Follow connectors from their stored source to target (out), the reverse (in) or both; never inferred from arrowheads. Only with from.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06754",
+      "owner": "view_definition",
+      "path": "selection.rule",
+      "schema": {
+        "$ref": "#/$defs/reference"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "A named selection rule (file-level selection declaration) that chooses this view's items. A view uses either rule or its own roles/filters/from fields, not both.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06755",
+      "owner": "selection_rule",
+      "path": "id",
+      "schema": {
+        "$ref": "#/$defs/id"
+      },
+      "default": {
+        "kind": "generated",
+        "rule": "Stable identity allocated at creation; does not depend on the display name."
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Stable identity allocated at creation; does not depend on the display name.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06756",
+      "owner": "selection_rule",
+      "path": "name",
+      "schema": {
+        "$ref": "#/$defs/name"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Declared name; views refer to the rule by it.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06757",
+      "owner": "selection_rule",
+      "path": "title",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Display title.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06758",
+      "owner": "selection_rule",
+      "path": "description",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "literal",
+        "value": ""
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Description of what the rule selects.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06759",
+      "owner": "selection_rule",
+      "path": "filters",
+      "schema": {
+        "$ref": "#/$defs/filters"
+      },
+      "default": {
+        "kind": "literal",
+        "value": []
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Bounded conjunction of eq/in conditions on an item's own authored properties; typed equality; a missing property never matches.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06760",
+      "owner": "selection_rule",
+      "path": "roles",
+      "schema": {
+        "$ref": "#/$defs/strings"
+      },
+      "default": {
+        "kind": "literal",
+        "value": []
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Item types (registered role tokens) the rule takes; any listed type matches. Empty means any type.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06761",
+      "owner": "selection_rule",
+      "path": "from",
+      "schema": {
+        "$ref": "#/$defs/refs"
+      },
+      "default": {
+        "kind": "literal",
+        "value": []
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Starting items for bounded traversal. Requires via. Field and port endpoints count as their owner.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06762",
+      "owner": "selection_rule",
+      "path": "via",
+      "schema": {
+        "$ref": "#/$defs/strings"
+      },
+      "default": {
+        "kind": "literal",
+        "value": []
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Connector types (registered relation role tokens) followed from the starting items. Requires from.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06763",
+      "owner": "selection_rule",
+      "path": "depth",
+      "schema": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 8
+      },
+      "default": {
+        "kind": "literal",
+        "value": 1
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Number of connector steps from the starting items, 0 to 8; 0 selects only the starting items. Only with from.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06764",
+      "owner": "selection_rule",
+      "path": "direction",
+      "schema": {
+        "enum": [
+          "out",
+          "in",
+          "both"
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": "both"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Follow connectors from their stored source to target (out), the reverse (in) or both; never inferred from arrowheads. Only with from.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06765",
+      "owner": "file",
+      "path": "selections",
+      "schema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/selection_rule"
+        },
+        "minItems": 0,
+        "maxItems": 10000
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Named selection rules; file-level declarations that views use through selection.rule.",
+      "provenance": [
+        "owner:2026-12-03:item-1.13"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -155883,7 +156253,7 @@
     }
   },
   "counts": {
-    "properties": 6748,
+    "properties": 6765,
     "structured_properties": 416,
     "core_elements": 55,
     "relation_patterns": 94,

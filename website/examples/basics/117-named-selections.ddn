@@ -1,0 +1,81 @@
+version ddn-next-1
+
+workarea "Order model"
+    with
+        model.level logical
+
+element Customer as entity
+element Order as entity
+element "Order line" as entity
+element Product as entity
+connect Customer to Order as assoc
+connect Order to "Order line" as assoc
+connect "Order line" to Product as assoc
+
+element customer as table
+    with
+        model.level physical
+element orders as table
+    with
+        model.level physical
+element order_line as table
+    with
+        model.level physical
+element product as table
+    with
+        model.level physical
+connect orders to customer as ref
+connect order_line to orders as ref
+connect order_line to product as ref
+connect customer to Customer as refines
+connect orders to Order as refines
+connect order_line to "Order line" as refines
+connect product to Product as refines
+
+selection "logical model"
+    with
+        description "Every entity at the logical level"
+        roles
+            item entity
+        filters
+            item
+                key "model.level"
+                op eq
+                value "logical"
+
+selection "physical model"
+    with
+        description "Every table at the physical level"
+        roles
+            item table
+        filters
+            item
+                key "model.level"
+                op eq
+                value "physical"
+
+view "logical" as "ddn@1"
+    with
+        id "logical"
+        title "Logical model (named rule)"
+        selection
+            rule "logical model"
+
+view "physical" as "ddn@1"
+    with
+        id "physical"
+        title "Physical model (named rule)"
+        selection
+            rule "physical model"
+
+view "around-customer" as "ddn@1"
+    with
+        id "around-customer"
+        title "Around Customer: one step along assoc and refines"
+        selection
+            from
+                item Customer
+            via
+                item assoc
+                item refines
+            depth 1

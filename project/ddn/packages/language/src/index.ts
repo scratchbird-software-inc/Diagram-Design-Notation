@@ -86,7 +86,7 @@ interface Word {
 }
 const aliases: Record<string, string> = { look: 'style.look', font: 'style.font', 'font-size': 'style.font_size', status: 'design.state', paper: 'style.paper' };
 const recipeProfiles: Record<string, string> = { erd: 'ddn@1', mindmap: 'mindmap.basic@1', bar: 'chart.basic@1' };
-const rootKeys: Record<string, string> = { definition: 'definitions', view: 'views', placement: 'placements', appearance: 'appearances', data: 'data', source: 'sources', asset: 'assets', template: 'templates', publication: 'publications' };
+const rootKeys: Record<string, string> = { definition: 'definitions', view: 'views', placement: 'placements', appearance: 'appearances', data: 'data', source: 'sources', asset: 'assets', template: 'templates', publication: 'publications', selection: 'selections' };
 const prohibited = new Set(['__proto__', 'constructor', 'prototype']);
 function array(record: RecordValue, key: string): Json[] {
     if (!Array.isArray(record[key]))
@@ -1070,6 +1070,14 @@ class Decoder {
             node.kind = 'publication'; nameSpan(1);
             const record = this.add('publication', {}, node, name);
             this.sequence(index + 1, end, line.indent, { kind: 'element', record, owner: 'publication' }, node.children);
+            return;
+        }
+        if (keyword === 'selection' && ctx.kind === 'file') {
+            const name = decodeText(tail(1));
+            if (!name) throw Error('selection requires a name');
+            node.kind = 'selection'; nameSpan(1);
+            const record = this.add('selection', {}, node, name);
+            this.sequence(index + 1, end, line.indent, { kind: 'element', record, owner: 'selection_rule' }, node.children);
             return;
         }
         if (keyword === 'element' || (!['connect', 'bind', 'relation', 'use', 'notes', 'data', 'source', 'asset', 'template', 'draft', 'fields', 'endpoint'].includes(keyword) && ['view', 'element'].includes(ctx.kind))) {

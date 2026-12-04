@@ -1,0 +1,21 @@
+{
+  "description": "Conformance fixtures for view selection rules, named selection rules, bounded traversal and selection.relations (ddn-next-1, item 1.13). Each case gives the expected verification outcome and diagnostic codes at review level, workarea scope, and the items each named view shows in order. Connectors are listed as role:source>target.",
+  "cases": [
+    {"entry": "named-rule-inherited-level.ddn", "outcome": "valid", "codes": [], "views": {
+      "Logical entities": ["Customer", "Order", "assoc:Customer>Order"],
+      "Stored": ["customer", "orders", "assoc:customer>orders"]}},
+    {"entry": "traversal.ddn", "outcome": "valid", "codes": [], "views": {
+      "Zero": ["A"],
+      "One out of B": ["B", "C", "assoc:B>C"],
+      "Two in from D": ["B", "C", "D", "assoc:B>C", "assoc:C>D"],
+      "All from C": ["A", "B", "C", "D", "E", "assoc:A>B", "assoc:B>C", "assoc:C>D", "ref:D>E"]}},
+    {"entry": "traversal-through-filtered.ddn", "outcome": "valid", "codes": [], "views": {
+      "Entities near Start": ["Start", "End"]}},
+    {"entry": "connectors.ddn", "outcome": "valid", "codes": [], "views": {
+      "Between": ["A", "B", "Data", "assoc:A>B"],
+      "Explicit": ["A", "B"],
+      "None": ["B", "C"]}},
+    {"entry": "empty.ddn", "outcome": "valid", "codes": ["DDN-SELECTION-EMPTY"], "views": {"Nothing": []}},
+    {"entry": "rule-errors.ddn", "outcome": "invalid", "codes": ["DDN-SELECTION-KEY", "DDN-SELECTION-RULE"], "views": {}}
+  ]
+}

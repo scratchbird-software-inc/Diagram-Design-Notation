@@ -1,6 +1,7 @@
 import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive } from '@ddn/types';
 import type { ProjectedRecord } from './project-core.js';
-import { roleDescriptor } from '../../profiles/src/core.js';
+import { roleDescriptor, knownSelectionKey } from '../../profiles/src/core.js';
+import { ruleItems } from '../../profiles/src/selection.js';
 import { isMindmapTopic } from '../../profiles/src/mindmap.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
@@ -593,7 +594,8 @@ export function inlineInteractions(snapshot: ModelSnapshot, view: LocatedRecord,
             unavailable.push('inline:' + refKey(node.definition.ref));
             continue;
         }
-        const selected = array(pathValue(target!.record, 'selection.include')).map(ref => resolveRecord(all, ref, target!.file)).filter((record): record is LocatedRecord => !!record);
+        const ruled = ruleItems(target!, all, (reference, from) => resolveRecord(all, reference, from.file), knownSelectionKey).items;
+        const selected = [...new Map([...ruled, ...array(pathValue(target!.record, 'selection.include')).map(ref => resolveRecord(all, ref, target!.file))].filter((record): record is LocatedRecord => !!record).map(record => [refKey(record.ref), record] as const)).values()];
         const appearances = all.filter(record => record.owner === 'appearance' && refKey(resolveRecord(all, record.record.parent, record.file)?.ref ?? { file: '', id: '' }) === refKey(target!.ref));
         const candidates = appearances.length ? appearances.map(appearance => ({ definition: resolveRecord(all, appearance.record.target, appearance.file), appearance })) : selected.map(definition => ({ definition, appearance: undefined }));
         const childEntries: ProjectedRecord[] = [];

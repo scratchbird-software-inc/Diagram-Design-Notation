@@ -7,7 +7,8 @@ import { recordTableData } from './records.js';
 import { projectNativeGraph } from './graph-native.js';
 import { availableProjectionProfiles, graphProjector, dataProjector, isGraphProfile, isDataProfile } from './adapters.js';
 export { availableProjectionProfiles } from './adapters.js';
-import { roleDescriptor } from '../../profiles/src/core.js';
+import { roleDescriptor, getProfile, knownSelectionKey } from '../../profiles/src/core.js';
+import { ruleItems, connectorsBetween, showsNoConnectors } from '../../profiles/src/selection.js';
 import { isMindmapTopic, mindmapKey, mindmapRelationKind } from '../../profiles/src/mindmap.js';
 import { isometricGraph } from './graph-isometric.js';
 import { decoratePaper } from './stationery.js';
@@ -153,7 +154,9 @@ export function projectSnapshot(snapshot, options) {
         const isDocument = view.record.kind === 'document' || !!view.record.publication && profile === '';
         const appearances = all.filter(r => r.owner === 'appearance' && resolveRecord(all, r.record.parent, r.file)?.ref.id === view.ref.id && resolveRecord(all, r.record.parent, r.file)?.file === view.file);
         const excluded = new Set(array(pathValue(view.record, 'selection.exclude')).map(ref => resolveRecord(all, ref, view.file)).filter((record) => !!record).map(record => refKey(record.ref)));
-        const selected = array(pathValue(view.record, 'selection.include')).map(r => resolveRecord(all, r, view.file)).filter((v) => !!v && !excluded.has(refKey(v.ref)));
+        const resolveFrom = (reference, from) => resolveRecord(all, reference, from.file);
+        const ruled = ruleItems(view, all, resolveFrom, knownSelectionKey).items;
+        const selected = [...new Map([...ruled, ...array(pathValue(view.record, 'selection.include')).map(r => resolveRecord(all, r, view.file))].filter((v) => !!v && !excluded.has(refKey(v.ref))).map(v => [refKey(v.ref), v])).values()];
         const candidates = [];
         // Selection order determines automatic branch and sibling order. Explicit
         // occurrences may add targets, while exclusions always remain authoritative.
@@ -169,6 +172,9 @@ export function projectSnapshot(snapshot, options) {
             if (definition && !excluded.has(refKey(definition.ref)) && !candidates.some(c => c.appearance === appearance))
                 candidates.push({ definition, appearance });
         }
+        // selection.relations: connectors between shown items (between_selected, the default) or none.
+        if (showsNoConnectors(view))
+            candidates.splice(0, candidates.length, ...candidates.filter(c => c.definition?.record.category !== 'relation'));
         const selectedDefinitionKeys = new Set(candidates.filter(candidate => candidate.definition).map(candidate => refKey(candidate.definition.ref)));
         const mindmapTopicKeys = new Set(candidates.filter(candidate => candidate.definition && isMindmapTopic(candidate.definition.record)).map(candidate => mindmapKey(candidate.definition)));
         if (profile === 'mindmap.basic@1')
@@ -442,7 +448,11 @@ export function projectSnapshot(snapshot, options) {
             // Its arrows are kept here and routed to that frame by the graph projection.
             const screens = profile === 'wireframe.flow@1' && positioned.length ? new Map(array(view.record.regions).map(object).map(region => resolveRecord(all, region.scope, view.file)).filter((scope) => !!scope && scope.record.role === 'ui.frame' && !byTarget.has(refKey(scope.ref))).map(scope => [refKey(scope.ref), { ...positioned[0], definition: scope }])) : new Map();
             const byAppearance = new Map(positioned.filter(entry => entry.appearance).map(entry => [refKey(entry.appearance.ref), entry]));
-            const selectedRelationRecords = all.filter(r => r.owner === 'definition' && r.record.category === 'relation' && !excluded.has(refKey(r.ref)) && pathValue(view.record, 'selection.relations') !== 'none' && array(r.record.endpoints).every(end => { const target = resolveRecord(all, object(end).definition ?? object(end).target ?? object(end).ref ?? end, r.file); return target && byTarget.has(refKey(target.ref)) && (profile !== 'mindmap.basic@1' || selectedDefinitionKeys.has(refKey(target.ref))); }));
+            // selection.relations between_selected: the same connectors the verifier checks (profiles/src/selection.ts).
+            const shownKeys = new Set([...byTarget.values()].filter(e => profile !== 'mindmap.basic@1' || selectedDefinitionKeys.has(refKey(e.definition.ref))).map(e => e.definition.file + '\0' + e.definition.ref.id));
+            const excludedKeys = new Set(all.filter(r => excluded.has(refKey(r.ref))).map(r => r.file + '\0' + r.ref.id));
+            const admitted = getProfile(profile || 'ddn@1')?.relation_roles ?? [];
+            const selectedRelationRecords = connectorsBetween(view, all, shownKeys, excludedKeys, resolveFrom, role => admitted.includes('*') || admitted.includes(role));
             for (const relation of selectedRelationRecords)
                 if (!relations.some(c => c.definition === relation))
                     relations.push({ definition: relation, appearance: undefined });

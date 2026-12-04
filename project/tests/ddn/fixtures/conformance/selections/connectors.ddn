@@ -1,0 +1,29 @@
+version ddn-next-1
+
+element A as entity
+element B as entity
+element C as entity
+element Data as dataset
+connect A to B as assoc
+connect B to C as assoc
+bind A to Data
+
+view "Between" as "ddn@1"
+    use A
+    use B
+    use Data
+
+view "Explicit" as "ddn@1"
+    with
+        selection
+            relations explicit
+    use A
+    use B
+
+view "None" as "ddn@1"
+    with
+        selection
+            relations none
+    use B
+    use C
+    connect B to C as ref

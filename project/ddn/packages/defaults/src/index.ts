@@ -55,7 +55,7 @@ export interface Resolution {
     diagnostics: Diagnostic[];
 }
 const aliases: Record<string, string> = { element: 'definition', relation: 'definition', view: 'view_definition' };
-const schemas: Record<string, string> = { data: 'data_record', source: 'source_record', asset: 'asset_record', template: 'template_record', publication: 'publication', file: 'file' };
+const schemas: Record<string, string> = { data: 'data_record', source: 'source_record', asset: 'asset_record', template: 'template_record', publication: 'publication', selection: 'selection_rule', file: 'file' };
 const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const own = (v: object, k: string) => Object.prototype.hasOwnProperty.call(v, k);
 // Versioned presentation presets. File and CSS paint settings retain priority.
