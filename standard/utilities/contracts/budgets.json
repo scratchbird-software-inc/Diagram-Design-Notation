@@ -8,7 +8,7 @@
   ],
   "gzip_bytes": {
     "verifier": 102400,
-    "viewer": 262144,
+    "viewer": 294912,
     "designer_increment": 153600,
     "designer_total": 409600
   },
@@ -45,6 +45,13 @@
       "from": 256000,
       "to": 262144,
       "reason": "Owner decision: the native viewer had 291 bytes of headroom, so each format expansion exceeded it. Raised to 256 KiB; reducing the viewer itself (verifier split, profile data) is a separate item."
+    },
+    {
+      "date": "2026-12-03",
+      "target": "gzip_bytes.viewer",
+      "from": 262144,
+      "to": 294912,
+      "reason": "Owner decision (item V): measurement found no safe saving of useful size. The shipped data has no unused fields or unreachable schema, and a structural-only verifier for the viewer would save about 2.8 KB. Raised to 288 KiB; size remains continuous work."
     }
   ]
 }
