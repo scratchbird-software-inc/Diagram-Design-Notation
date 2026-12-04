@@ -151209,6 +151209,1289 @@
       "version": "ddn-next-1",
       "settable": false,
       "defaultable": false
+    },
+    {
+      "id": "P06873",
+      "owner": "role:em.command",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06874",
+      "owner": "role:em.command",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06875",
+      "owner": "role:em.command",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Command"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06876",
+      "owner": "role:em.command",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#1D4ED8"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06877",
+      "owner": "role:em.command",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#DBEAFE"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06878",
+      "owner": "role:em.command",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06879",
+      "owner": "role:em.command",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06880",
+      "owner": "role:em.command",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06881",
+      "owner": "role:em.command",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06882",
+      "owner": "role:em.command",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "activity"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.command"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06883",
+      "owner": "role:em.event",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06884",
+      "owner": "role:em.event",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06885",
+      "owner": "role:em.event",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Event"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06886",
+      "owner": "role:em.event",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#C2410C"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06887",
+      "owner": "role:em.event",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#FFEDD5"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06888",
+      "owner": "role:em.event",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06889",
+      "owner": "role:em.event",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06890",
+      "owner": "role:em.event",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06891",
+      "owner": "role:em.event",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06892",
+      "owner": "role:em.event",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "activity"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.event"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06893",
+      "owner": "role:em.view",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06894",
+      "owner": "role:em.view",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06895",
+      "owner": "role:em.view",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Read model"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06896",
+      "owner": "role:em.view",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#15803D"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06897",
+      "owner": "role:em.view",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#DCFCE7"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06898",
+      "owner": "role:em.view",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06899",
+      "owner": "role:em.view",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06900",
+      "owner": "role:em.view",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06901",
+      "owner": "role:em.view",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06902",
+      "owner": "role:em.view",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "dataset"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.view"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06903",
+      "owner": "role:em.screen",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06904",
+      "owner": "role:em.screen",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06905",
+      "owner": "role:em.screen",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Screen"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06906",
+      "owner": "role:em.screen",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#475569"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06907",
+      "owner": "role:em.screen",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#FFFFFF"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06908",
+      "owner": "role:em.screen",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06909",
+      "owner": "role:em.screen",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06910",
+      "owner": "role:em.screen",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06911",
+      "owner": "role:em.screen",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "rect"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06912",
+      "owner": "role:em.screen",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.screen"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06913",
+      "owner": "role:em.automation",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "object"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06914",
+      "owner": "role:em.automation",
+      "path": "render.shape",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "profile"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06915",
+      "owner": "role:em.automation",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "Automation"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06916",
+      "owner": "role:em.automation",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#4B5563"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06917",
+      "owner": "role:em.automation",
+      "path": "render.fill",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#F3F4F6"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06918",
+      "owner": "role:em.automation",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06919",
+      "owner": "role:em.automation",
+      "path": "render.defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {}
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06920",
+      "owner": "role:em.automation",
+      "path": "render.composition_defaults",
+      "schema": {
+        "$ref": "#/$defs/json_record"
+      },
+      "default": {
+        "kind": "literal",
+        "value": {
+          "sections": [
+            "name",
+            "type",
+            "table",
+            "notes"
+          ],
+          "order": [
+            "table",
+            "notes"
+          ],
+          "note_height": 180,
+          "note_wrap": "auto"
+        }
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06921",
+      "owner": "role:em.automation",
+      "path": "render.silhouette",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "round"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06922",
+      "owner": "role:em.automation",
+      "path": "render.fallback",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "application"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.automation"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06923",
+      "owner": "role:relation::em.flow",
+      "path": "render.glyph",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "link"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06924",
+      "owner": "role:relation::em.flow",
+      "path": "render.pattern",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": ""
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06925",
+      "owner": "role:relation::em.flow",
+      "path": "render.width",
+      "schema": {
+        "type": "number"
+      },
+      "default": {
+        "kind": "literal",
+        "value": 1.5
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06926",
+      "owner": "role:relation::em.flow",
+      "path": "render.colour",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "#596579"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06927",
+      "owner": "role:relation::em.flow",
+      "path": "render.start",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "none"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06928",
+      "owner": "role:relation::em.flow",
+      "path": "render.end",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "open"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06929",
+      "owner": "role:relation::em.flow",
+      "path": "render.text_label",
+      "schema": {
+        "type": "string"
+      },
+      "default": {
+        "kind": "literal",
+        "value": "then"
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
+    },
+    {
+      "id": "P06930",
+      "owner": "role:relation::em.flow",
+      "path": "render.token_required_when_ambiguous",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "literal",
+        "value": true
+      },
+      "css": false,
+      "storage": "standard",
+      "meaning": "Registered role rendering convention; preserve method symbol/endpoint distinctions.",
+      "provenance": [
+        "baseline:role-registry/em.flow"
+      ],
+      "version": "ddn-next-1",
+      "settable": false,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -153108,6 +154391,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "event.model@1",
           "agent.flow@1",
           "git.history@1",
           "block.grid@1",
@@ -158682,6 +159966,51 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_em_em_screen",
+      "path": "lane",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_em_em_automation",
+      "path": "lane",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_em_em_event",
+      "path": "lane",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -158734,13 +160063,13 @@
     }
   },
   "counts": {
-    "properties": 6872,
-    "structured_properties": 424,
+    "properties": 6930,
+    "structured_properties": 427,
     "core_elements": 55,
     "relation_patterns": 94,
-    "retained_kinds": 387,
-    "retained_relations": 192,
-    "profiles": 162,
+    "retained_kinds": 392,
+    "retained_relations": 193,
+    "profiles": 163,
     "catalogue": 308
   }
 }

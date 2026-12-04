@@ -951,7 +951,8 @@ function agentFlow(entries: readonly ProjectedRecord[], all: readonly LocatedRec
         if (!a || !b || !sides) return decorateEdge(edge, placed, all, profile, frame, [header, ...placed.map(p => p.item.bounds), ...routeBounds()], reserved, routes, 'gap', viewProperties);
         const source = at(s!, a, sides[0]), target = at(t!, b, sides[1]);
         let via: Point[] = [];
-        if (sides[0] === 'south') { if (Math.abs(source[0] - target[0]) > 1) { const y = lane('call:' + s, source[1] + 18, 6); via = [[source[0], y], [target[0], y]]; } }
+        // An explicit route even when straight: without one the port router adds end stubs that can loop.
+        if (sides[0] === 'south') { const y = lane('call:' + s, source[1] + 18, 6); via = [[source[0], y], [target[0], y]]; }
         else if (sides[1] === 'west') {
             const cs = column.get(s!)!, ct = column.get(t!)!, gapX = (c: number) => colX[c]! + colWidth[c]!;
             if (ct === cs + 1) { const x = lane('gap:' + cs, gapX(cs) + 18, 9); via = [[x, source[1]], [x, target[1]]]; }
@@ -962,6 +963,93 @@ function agentFlow(entries: readonly ProjectedRecord[], all: readonly LocatedRec
         return decorateEdge(routedEdge, placed, all, profile, frame, [header, ...placed.map(p => p.item.bounds), ...routeBounds()], reserved, routes, 'gap', viewProperties, { source, target });
     });
     return [...routed, ...placed];
+}
+/**
+ * event.model@1 (item 1.12g): Event Modeling bands, top to bottom: interaction lanes (screens and
+ * automations, by x_em.lane), one lane for commands and read models, then event-stream lanes. Time runs
+ * left to right in source order; an element joins the column of the element that flows into it when its
+ * lane is free there, so a screen, its command and its event form one vertical slice. Arrows: within a
+ * column straight up or down; forward through the gap before the target column in its own lane (over a
+ * channel above the bands when the target row is blocked); backward in a lane right of the source.
+ */
+function eventModel(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord): ProjectedRecord[] {
+    const profile = 'event.model@1', role = (e: ProjectedRecord) => str(e.definition.record.role), key = (e: ProjectedRecord) => refKey(e.definition.ref);
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const items = nodes.filter(n => role(n).startsWith('em.')), notes = nodes.filter(n => !role(n).startsWith('em.'));
+    const endsOf = (edge: ProjectedRecord) => array(edge.definition.record.endpoints).map(e => { const d = object(object(e).definition); return refKey({ file: str(d.file, edge.definition.file), id: str(d.id) } as Ref); });
+    const laneName = (e: ProjectedRecord) => { const l = object(metadata(e.definition.record, 'x_em')).lane; const r = role(e);
+        return typeof l === 'string' && l ? l : r === 'em.screen' ? 'User' : r === 'em.automation' ? 'Automation' : r === 'em.event' ? 'Events' : 'Commands and read models'; };
+    const band = (e: ProjectedRecord) => role(e) === 'em.screen' || role(e) === 'em.automation' ? 0 : role(e) === 'em.event' ? 2 : 1;
+    const lanesIn = (b: number) => [...new Set(items.filter(i => band(i) === b).map(laneName))];
+    const lanes = [...lanesIn(0), ...(items.some(i => band(i) === 1) ? ['Commands and read models'] : []), ...lanesIn(2)];
+    const laneOf = (e: ProjectedRecord) => band(e) === 1 ? lanes.indexOf('Commands and read models') : lanes.indexOf(laneName(e));
+    // Columns: join the column of the element flowing in when this lane is free there.
+    const pred = new Map<string, string>();
+    for (const edge of edges) { const [a, b] = endsOf(edge); if (a && b && !pred.has(b)) pred.set(b, a); }
+    const column = new Map<string, number>(), used = new Set<string>();
+    let next = 0;
+    for (const item of items) {
+        const p = column.get(pred.get(key(item)) ?? ''), lane = laneOf(item);
+        const c = p !== undefined && !used.has(p + ':' + lane) ? p : next;
+        column.set(key(item), c); used.add(c + ':' + lane); next = Math.max(next, c + 1);
+    }
+    // Automations are wider so the centred title clears the gear mark in the corner.
+    const size = (e: ProjectedRecord) => ({ width: Math.max(130, graphLabelBounds(titleOf(e.definition.record), 0, 0, 13).width + 30) + (role(e) === 'em.automation' ? 36 : 0), height: role(e) === 'em.screen' ? 70 : 52 });
+    const colCount = Math.max(1, next), gap = 64, laneGap = 34, labelWidth = Math.max(90, ...lanes.map(l => graphLabelBounds(l, 0, 0, 12).width + 16));
+    const colWidth = Array.from({ length: colCount }, (_, c) => Math.max(130, ...items.filter(i => column.get(key(i)) === c).map(i => size(i).width)));
+    const laneHeight = lanes.map((_, l) => Math.max(52, ...items.filter(i => laneOf(i) === l).map(i => size(i).height)));
+    const left = frame.x + 20 + labelWidth, channel = frame.y + 70, top = channel + 30;
+    const colX: number[] = []; colWidth.reduce((x, w, i) => { colX[i] = x; return x + w + gap; }, left + 20);
+    const laneY: number[] = []; laneHeight.reduce((y, h, i) => { laneY[i] = y; return y + h + laneGap; }, top);
+    const right = colX[colCount - 1]! + colWidth[colCount - 1]! + 20;
+    const placed: ProjectedRecord[] = [], areas = new Map<string, Bounds>();
+    for (const item of items) {
+        const c = column.get(key(item))!, l = laneOf(item), z = size(item), b = { x: colX[c]! + (colWidth[c]! - z.width) / 2, y: laneY[l]! + (laneHeight[l]! - z.height) / 2, ...z };
+        const ps = nodeGlyph(role(item), item.definition.record, b, { title: titleOf(item.definition.record), profile, ...glyphStyle(item, profile) });
+        if (role(item) === 'em.screen') ps.push(line([b.x, b.y + 14], [b.x + b.width, b.y + 14], '#94a3b8', 1));
+        if (role(item) === 'em.automation') ps.push(label('⚙', b.x + 8, b.y + 19, 13, '#4b5563'));
+        areas.set(key(item), b); placed.push(changed(item, b, ps, titleOf(item.definition.record)));
+    }
+    // Lane rules and names behind everything; band separators between interaction, commands and events.
+    const owner = placed[0] ?? nodes[0], bandOf = (l: number) => l < lanesIn(0).length ? 0 : lanes[l] === 'Commands and read models' ? 1 : 2;
+    const backdrop: Primitive[] = lanes.flatMap((name, l) => [box({ x: left, y: laneY[l]! - laneGap / 2 + 2, width: right - left, height: laneHeight[l]! + laneGap - 4 }, ['#f8fafc', '#eff6ff', '#fff7ed'][bandOf(l)]!, '#e2e8f0', 1), label(name, left - 10, laneY[l]! + laneHeight[l]! / 2 + 4, 12, '#334155', { 'text-anchor': 'end', 'font-weight': 600 })]);
+    const background = owner ? [mark(owner, owner.definition, 'em-lanes', { x: frame.x + 20, y: top - laneGap / 2, width: right - frame.x - 20, height: laneY[lanes.length - 1]! + laneHeight[lanes.length - 1]! + laneGap / 2 - top + laneGap / 2 }, backdrop, 'Event Modeling bands and lanes')] : [];
+    let noteY = top;
+    for (const note of notes) { const b = { x: right + 30, y: noteY, width: 220, height: note.item.bounds.height || 80 }; placed.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record))); noteY += b.height + 20; }
+    // Routing.
+    type Side = 'east' | 'west' | 'south' | 'north';
+    const lanesUsed = new Map<string, number>(), lane = (id: string, start: number, step: number) => { const k = lanesUsed.get(id) ?? 0; lanesUsed.set(id, k + 1); return start + step * k; };
+    const plans = edges.map(edge => {
+        const [s, t] = endsOf(edge), a = areas.get(s ?? ''), b = areas.get(t ?? '');
+        if (!a || !b || s === t) return { edge };
+        const cs = column.get(s!)!, ct = column.get(t!)!;
+        const sides: [Side, Side] = cs === ct ? (b.y > a.y ? ['south', 'north'] : ['north', 'south']) : ct > cs ? ['east', 'west'] : ['east', 'east'];
+        return { edge, s, t, a, b, cs, ct, sides };
+    });
+    const slots = new Map<string, number>(), seen = new Map<string, number>();
+    for (const p of plans) if (p.sides) for (const [i, k] of [p.s!, p.t!].entries()) slots.set(k + p.sides[i], (slots.get(k + p.sides[i]) ?? 0) + 1);
+    const at = (k: string, b: Bounds, side: Side): Point => { const id = k + side, i = (seen.get(id) ?? 0) + 1, n = slots.get(id) ?? 1; seen.set(id, i); const f = i / (n + 1);
+        return side === 'east' ? [b.x + b.width, b.y + b.height * f] : side === 'west' ? [b.x, b.y + b.height * f] : side === 'south' ? [b.x + b.width * f, b.y + b.height] : [b.x + b.width * f, b.y]; };
+    const blocked = (y: number, x0: number, x1: number, skip: string[]) => [...areas.entries()].some(([k, r]) => !skip.includes(k) && r.x < Math.max(x0, x1) && r.x + r.width > Math.min(x0, x1) && r.y < y && r.y + r.height > y);
+    const header = { x: frame.x, y: frame.y, width: right - frame.x, height: channel - 20 - frame.y }, reserved: Bounds[] = [], routes: Point[][] = [];
+    const routeBounds = () => routes.flatMap(r => r.slice(1).map((q, i) => { const p = r[i]!; return { x: Math.min(p[0], q[0]) - 3, y: Math.min(p[1], q[1]) - 3, width: Math.abs(q[0] - p[0]) + 6, height: Math.abs(q[1] - p[1]) + 6 }; }));
+    const captioned = (e: ProjectedRecord) => e.definition.record.title !== undefined;
+    const ordered = [...plans.filter(p => !captioned(p.edge)), ...plans.filter(p => captioned(p.edge))];
+    const routed = ordered.map(({ edge, s, t, a, b, cs, ct, sides }) => {
+        if (!a || !b || !sides) return decorateEdge(edge, placed, all, profile, frame, [header, ...placed.map(p => p.item.bounds), ...routeBounds()], reserved, routes, 'gap', viewProperties);
+        const source = at(s!, a, sides[0]), target = at(t!, b, sides[1]), gapX = (c: number) => colX[c]! + colWidth[c]!;
+        let via: Point[] = [];
+        // An explicit route even when straight: without one the port router adds end stubs that loop.
+        if (cs === ct) { const y = (source[1] + target[1]) / 2; via = [[source[0], y], [target[0], y]]; }
+        else if (ct! > cs!) {
+            const x = lane('gap:' + (ct! - 1), gapX(ct! - 1) + 14, 8);
+            if (ct === cs! + 1 || !blocked(source[1], gapX(cs!), x, [s!, t!])) via = [[x, source[1]], [x, target[1]]];
+            else { const x0 = lane('gap:' + cs, gapX(cs!) + 14, 8), y = lane('channel', channel, -8); via = [[x0, source[1]], [x0, y], [x, y], [x, target[1]]]; }
+        } else { const x = lane('right:' + cs, gapX(cs!) + 14, 8); via = [[x, source[1]], [x, target[1]]]; }
+        const record = object(edge.appearance?.record), routedEdge = { ...edge, appearance: { ...(edge.appearance ?? {}), record: { ...record, route: { ...object(record.route), via: via.map(([x, y]) => ({ x: x - frame.x, y: y - frame.y })) } } } } as ProjectedRecord;
+        return decorateEdge(routedEdge, placed, all, profile, frame, [header, ...placed.map(p => p.item.bounds), ...routeBounds()], reserved, routes, 'gap', viewProperties, { source, target });
+    });
+    return [...background, ...routed, ...placed];
 }
 function fishbone(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, diagnostics: Diagnostic[], unavailable: string[], viewProperties?: DataRecord): ProjectedRecord[] {
     const profile = 'fishbone.basic@1', nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation'), effect = nodes.find(n => n.definition.record.role === 'quality.effect');
@@ -1260,6 +1348,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile),view,'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
     if (profile === 'quadrant.chart@1')
         return { entries: resolvedText(quadrant(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'event.model@1')
+        return { entries: resolvedText(eventModel(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'agent.flow@1')
         return { entries: resolvedText(agentFlow(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'git.history@1')

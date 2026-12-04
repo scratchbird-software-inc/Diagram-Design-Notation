@@ -244,6 +244,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const q = object(meta(n, 'x_quadrant'));
         if (typeof q.x !== 'number' || typeof q.y !== 'number') issue('DDN-QUADRANT-POSITION', 'Quadrant item needs both x_quadrant.x and x_quadrant.y (0 to 1); it is listed under the plot', n.ref, 'warning');
     }
+    if (profileId === 'event.model@1') {
+        // The method's arrow pairs; commands produce events; read models are fed by events.
+        const allowed = new Set(['em.screen>em.command', 'em.automation>em.command', 'em.command>em.event', 'em.event>em.view', 'em.view>em.screen', 'em.view>em.automation']);
+        for (const l of links) if (!allowed.has(role(l.from) + '>' + role(l.to))) issue('DDN-EM-FLOW', `Event Modeling arrows do not run from ${role(l.from)} to ${role(l.to)}`, l.item.ref);
+        for (const c of nodes.filter(n => role(n) === 'em.command')) if (!links.some(l => l.from === c && role(l.to) === 'em.event')) issue('DDN-EM-COMMAND', 'This command produces no event', c.ref, 'warning');
+        for (const v of nodes.filter(n => role(n) === 'em.view')) if (!links.some(l => l.to === v && role(l.from) === 'em.event')) issue('DDN-EM-VIEW', 'This read model is fed by no event', v.ref, 'warning');
+    }
     if (profileId === 'agent.flow@1') {
         // One start; an end reachable from it along flows and hand-offs; a decision branches.
         const starts = nodes.filter(n => role(n) === 'agent.start'), ends = nodes.filter(n => role(n) === 'agent.end');

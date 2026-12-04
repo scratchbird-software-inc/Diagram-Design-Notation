@@ -70,6 +70,7 @@ const profiles = {
     'block.grid@1': ['blocks'],
     'git.history@1': ['git'],
     'agent.flow@1': ['agents'],
+    'event.model@1': ['eventmodel'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -450,6 +451,20 @@ function preview(document, example) {
             line(19, 47, 141, 47, muted, 1.5);
             const words = variant === 1 ? ['P', 'E', 'S', 'T'] : variant === 2 ? ['★', '?', '●', '×'] : variant === 3 ? ['Market', 'Product', 'Develop', 'Diversify'] : ['SO', 'WO', 'ST', 'WT'];
             words.forEach((w, i) => { rect(24 + (i % 2) * 61, 15 + Math.floor(i / 2) * 37, 51, 27, colours[i], 2); text(49 + (i % 2) * 61, 33 + Math.floor(i / 2) * 37, w, w.length > 3 ? 8 : 14, colours[i]); });
+            break;
+        }
+        case 'eventmodel': {
+            rect(10, 8, 30, 18, muted, 1);
+            rect(10, 36, 30, 14, colours[0], 1);
+            rect(10, 62, 30, 14, colours[2], 1);
+            rect(56, 36, 30, 14, colours[1], 1);
+            rect(102, 8, 30, 18, muted, 1);
+            rect(102, 36, 30, 14, colours[0], 1);
+            rect(102, 62, 30, 14, colours[2], 1);
+            arrow(25, 26, 25, 36);
+            arrow(25, 50, 25, 62);
+            arrow(40, 69, 56, 45);
+            arrow(86, 43, 102, 17);
             break;
         }
         case 'agents': {
