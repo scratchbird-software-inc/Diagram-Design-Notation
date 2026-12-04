@@ -554,6 +554,14 @@
       "description": "event.model@1: an Event Modeling timeline for sign-up, ordering and shipping, with screens and an automation, commands, events in two streams, and read models."
     },
     {
+      "id": "railroad.syntax@1",
+      "title": "Arithmetic grammar",
+      "entry": "examples/basics/126-railroad-syntax.ddn",
+      "view": "grammar",
+      "svg": "gallery/profiles/railroad-syntax-1.svg",
+      "description": "railroad.syntax@1: an arithmetic expression grammar as railroad tracks, with sequences, choices, optional parts and repetition."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -3130,6 +3138,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-125-event-model.ddn.svg"
+    },
+    {
+      "id": "examples-basics-126-railroad-syntax.ddn",
+      "entry": "examples/basics/126-railroad-syntax.ddn",
+      "title": "Arithmetic expressions",
+      "views": [
+        {
+          "id": "grammar",
+          "title": "Arithmetic expressions",
+          "profile": "railroad.syntax@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-126-railroad-syntax.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

@@ -1,0 +1,26 @@
+version ddn-next-1
+
+view "grammar" as "railroad.syntax@1"
+    with
+        id "grammar"
+        title "Arithmetic expressions"
+    element "expression" as rr.rule
+        with
+            properties
+                syntax "term (('+' | '-') term)*"
+    element "term" as rr.rule
+        with
+            properties
+                syntax "factor (('*' | '/') factor)*"
+    element "factor" as rr.rule
+        with
+            properties
+                syntax "number | '(' expression ')' | '-' factor"
+    element "number" as rr.rule
+        with
+            properties
+                syntax "digit+ ('.' digit+)?"
+    element "digit" as rr.rule
+        with
+            properties
+                syntax "'0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'"

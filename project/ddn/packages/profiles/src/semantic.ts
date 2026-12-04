@@ -4,6 +4,7 @@ import { getPath, isRecord, stableStringify, validateSchema } from './schema-cor
 import { analyzeDecision, calculateCriticalPath, type DecisionDomain, type DecisionRule } from './analysis.js';
 import { flatTraceAnalysis } from './analysis-profile.js';
 import { projectionDiagnostics, projectionRows } from './projection-rules.js';
+import { parseRailroad, railroadReferences } from './railroad.js';
 const object = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
 const array = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
 const text = (v: unknown): string => typeof v === 'string' ? v : '';
@@ -243,6 +244,17 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         if (role(n) === 'note') continue;
         const q = object(meta(n, 'x_quadrant'));
         if (typeof q.x !== 'number' || typeof q.y !== 'number') issue('DDN-QUADRANT-POSITION', 'Quadrant item needs both x_quadrant.x and x_quadrant.y (0 to 1); it is listed under the plot', n.ref, 'warning');
+    }
+    if (profileId === 'railroad.syntax@1') {
+        // Each rule's syntax expression must parse; the rules it refers to should exist in the view.
+        const names = new Set(nodes.filter(n => role(n) === 'rr.rule').map(n => text(n.record.title) || text(n.record.name)));
+        for (const n of nodes.filter(n => role(n) === 'rr.rule')) {
+            const syntax = getPath(n.record, 'properties.syntax');
+            if (typeof syntax !== 'string' || !syntax.trim()) continue;
+            const parsed = parseRailroad(syntax);
+            if (!parsed.ok) { issue('DDN-RR-SYNTAX', `Syntax error at position ${parsed.at + 1}: ${parsed.error}`, n.ref); continue; }
+            for (const name of new Set(railroadReferences(parsed.node))) if (!names.has(name)) issue('DDN-RR-UNKNOWN', `No rule named ${name} in this view`, n.ref, 'warning');
+        }
     }
     if (profileId === 'event.model@1') {
         // The method's arrow pairs; commands produce events; read models are fed by events.

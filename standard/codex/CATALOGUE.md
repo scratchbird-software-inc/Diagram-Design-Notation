@@ -15,7 +15,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | K09 | Text and evidence | GO |  | 4 / 4 |
 | K10 | Publication composition | GO |  | 5 / 5 |
 | K11 | Feeds and portable connectors | GO |  | 6 / 4 |
-| K12 | Method and notation packs | GO |  | 3 / 4 |
+| K12 | Method and notation packs | GO | railroad.syntax@1 | 3 / 4 |
 | K13 | Revisions and scenarios | GO |  | 5 / 6 |
 | K14 | Explicit interchange adapters | GO |  | 4 / 3 |
 | K15 | Optional AI assistance | GO |  | 4 / 3 |

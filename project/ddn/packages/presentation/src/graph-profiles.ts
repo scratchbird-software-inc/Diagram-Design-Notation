@@ -5,12 +5,13 @@ import { projectNativeGraph } from './graph-native.js';
 export type { GraphProjectionResult, GraphProjectionOptions } from './graph-common.js';
 import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive, Ref } from '@ddn/types';
 import { roleDescriptor } from '../../profiles/src/core.js';
+import { parseRailroad, type RailNode } from '../../profiles/src/railroad.js';
 import type { ProjectedRecord } from './project-core.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
 import { graphCatalogue } from './graph-catalogue.js';
-import { nodeGlyph, coreCardText, metadata, arrowMarker, sketchPrimitive, shadowPrimitive, line, label, box, oval, path, polygon, type Point } from './graph-glyphs.js';
+import { nodeGlyph, coreCardText, metadata, arrowMarker, sketchPrimitive, shadowPrimitive, line, label, box, oval, path, polygon, rounded, type Point } from './graph-glyphs.js';
 // Chen-style projection profiles (chen.*, chebotko.conceptual@1) share one renderer.
 const isChenFamily = (id: string): boolean => graphCatalogue[id]?.projection === 'chen';
 export const graphProfileIds: readonly string[] = Object.freeze(Object.keys(graphCatalogue));
@@ -1051,6 +1052,84 @@ function eventModel(entries: readonly ProjectedRecord[], all: readonly LocatedRe
     });
     return [...background, ...routed, ...placed];
 }
+/**
+ * railroad.syntax@1 (item 1.12h): each rule is a track read left to right, built from its syntax
+ * expression. Every construct has a width and extents above (up) and below (down) its track line:
+ * terminals are rounded boxes, rule references square boxes; a sequence joins its items along the
+ * line; a choice stacks its branches below the first, joined by rails at both ends; an optional
+ * part has a bypass above it; a repetition has a loop below it (and, for zero or more, a bypass above).
+ * Rules are stacked in source order with their names at the left.
+ */
+type RailSize = { readonly width: number; readonly up: number; readonly down: number };
+function railSize(node: RailNode): RailSize {
+    const pad = 20, box = (text: string) => ({ width: graphLabelBounds(text, 0, 0, 12).width + 16, up: 12, down: 12 });
+    switch (node.kind) {
+        case 'terminal': return box(node.text);
+        case 'rule': return box(node.name);
+        case 'sequence': { const s = node.items.map(railSize); return s.length ? { width: s.reduce((w, x) => w + x.width, 0) + (s.length - 1) * 14, up: Math.max(...s.map(x => x.up)), down: Math.max(...s.map(x => x.down)) } : { width: 14, up: 0, down: 0 }; }
+        case 'choice': { const s = node.items.map(railSize); return { width: Math.max(...s.map(x => x.width)) + 2 * pad, up: s[0]!.up, down: s[0]!.down + s.slice(1).reduce((h, x) => h + x.up + x.down + 12, 0) }; }
+        case 'optional': { const s = railSize(node.item); return { width: s.width + 2 * pad, up: s.up + 12, down: s.down }; }
+        case 'zeroOrMore': { const s = railSize(node.item); return { width: s.width + 2 * pad, up: s.up + 12, down: s.down + 12 }; }
+        case 'oneOrMore': { const s = railSize(node.item); return { width: s.width + 2 * pad, up: s.up, down: s.down + 12 }; }
+    }
+}
+function railDraw(node: RailNode, x: number, y: number, ink: string, out: Primitive[]): void {
+    const pad = 20, size = railSize(node), seg = (a: Point, b: Point) => out.push(line(a, b, ink, 1.5));
+    const mark = (at: Point, left: boolean) => out.push(path(`M${at[0] + (left ? 4 : -4)},${at[1] - 4}L${at[0]},${at[1]}L${at[0] + (left ? 4 : -4)},${at[1] + 4}`, 'none', ink, 1.5));
+    switch (node.kind) {
+        case 'terminal': case 'rule': {
+            const text = node.kind === 'terminal' ? node.text : node.name, b = { x, y: y - 12, width: size.width, height: 24 };
+            out.push(node.kind === 'terminal' ? rounded(b, '#ecfdf5', '#047857', 12, 1.5) : box(b, '#eff6ff', '#1d4ed8', 1.5), label(text, x + size.width / 2, y + 4, 12, node.kind === 'terminal' ? '#065f46' : '#1e3a8a', { 'text-anchor': 'middle', ...(node.kind === 'terminal' ? { 'font-family': 'monospace' } : {}) }));
+            return;
+        }
+        case 'sequence': {
+            if (!node.items.length) { seg([x, y], [x + size.width, y]); return; }
+            let cx = x;
+            node.items.forEach((item, i) => { if (i) { seg([cx, y], [cx + 14, y]); cx += 14; } railDraw(item, cx, y, ink, out); cx += railSize(item).width; });
+            return;
+        }
+        case 'choice': {
+            let by = y; const right = x + size.width;
+            node.items.forEach((item, i) => {
+                const s = railSize(item);
+                if (i) by += railSize(node.items[i - 1]!).down + 12 + s.up;
+                if (i) { seg([x + pad / 2, y], [x + pad / 2, by]); seg([right - pad / 2, by], [right - pad / 2, y]); }
+                seg([i ? x + pad / 2 : x, by], [x + pad, by]); railDraw(item, x + pad, by, ink, out); seg([x + pad + s.width, by], [i ? right - pad / 2 : right, by]);
+            });
+            return;
+        }
+        default: {
+            const s = railSize(node.item), right = x + size.width;
+            seg([x, y], [x + pad, y]); railDraw(node.item, x + pad, y, ink, out); seg([x + pad + s.width, y], [right, y]);
+            if (node.kind !== 'oneOrMore') { const top = y - s.up - 12; seg([x + pad / 2, y], [x + pad / 2, top]); seg([x + pad / 2, top], [right - pad / 2, top]); seg([right - pad / 2, top], [right - pad / 2, y]); }
+            if (node.kind !== 'optional') { const low = y + s.down + 12; seg([right - pad / 2, y], [right - pad / 2, low]); seg([right - pad / 2, low], [x + pad / 2, low]); seg([x + pad / 2, low], [x + pad / 2, y]); mark([x + size.width / 2, low], true); }
+        }
+    }
+}
+function railroadSyntax(entries: readonly ProjectedRecord[], frame: Bounds): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const rules = nodes.filter(n => n.definition.record.role === 'rr.rule'), others = nodes.filter(n => n.definition.record.role !== 'rr.rule');
+    const nameWidth = Math.max(80, ...rules.map(r => graphLabelBounds(titleOf(r.definition.record), 0, 0, 14).width + 12));
+    const left = frame.x + 24, start = left + nameWidth, ink = '#334155', placed: ProjectedRecord[] = [];
+    let y = frame.y + 64, right = start;
+    for (const rule of rules) {
+        const title = titleOf(rule.definition.record), syntax = str(pathValue(rule.definition.record, 'properties.syntax')), parsed = syntax ? parseRailroad(syntax) : undefined;
+        const node: RailNode = parsed?.ok ? parsed.node : { kind: 'sequence', items: [] }, size = railSize(node), base = y + size.up + 6;
+        const ps: Primitive[] = [label(title, left, base + 5, 14, '#0f172a', { 'font-weight': 600 })];
+        // Entry and exit: a double bar at each end of the track.
+        ps.push(line([start, base - 8], [start, base + 8], ink, 2), line([start + 5, base - 8], [start + 5, base + 8], ink, 2), line([start + 5, base], [start + 20, base], ink, 1.5));
+        railDraw(node, start + 20, base, ink, ps);
+        const end = start + 20 + size.width;
+        ps.push(line([end, base], [end + 15, base], ink, 1.5), line([end + 15, base - 8], [end + 15, base + 8], ink, 2), line([end + 20, base - 8], [end + 20, base + 8], ink, 2));
+        if (parsed && !parsed.ok) ps.push(label('syntax error: ' + parsed.error, start + 30, base + 26, 11, '#b91c1c'));
+        const bounds = { x: left, y, width: end + 20 - left, height: size.up + size.down + 12 + (parsed && !parsed.ok ? 20 : 0) };
+        placed.push(changed(rule, bounds, ps, title));
+        right = Math.max(right, end + 20); y += bounds.height + 28;
+    }
+    let noteY = frame.y + 64;
+    for (const note of others) { const b = { x: right + 40, y: noteY, width: 220, height: note.item.bounds.height || 80 }; placed.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record))); noteY += b.height + 20; }
+    return placed;
+}
 function fishbone(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, diagnostics: Diagnostic[], unavailable: string[], viewProperties?: DataRecord): ProjectedRecord[] {
     const profile = 'fishbone.basic@1', nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation'), effect = nodes.find(n => n.definition.record.role === 'quality.effect');
     if (!effect) {
@@ -1348,6 +1427,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: methodCaption(resolvedText(fishbone(entries, all, frame, diagnostics, unavailable, options.viewProperties), profile),view,'Possible causes, not proven causality · branches are source relationships · repeated appearances retain one identity.'), diagnostics, unavailable };
     if (profile === 'quadrant.chart@1')
         return { entries: resolvedText(quadrant(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'railroad.syntax@1')
+        return { entries: resolvedText(railroadSyntax(entries, frame), profile), diagnostics, unavailable };
     if (profile === 'event.model@1')
         return { entries: resolvedText(eventModel(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'agent.flow@1')
