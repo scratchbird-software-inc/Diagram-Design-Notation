@@ -11896,6 +11896,9 @@
             "left",
             "right"
           ]
+        },
+        "main_branch": {
+          "$ref": "#/$defs/label"
         }
       },
       "required": [],
@@ -12322,6 +12325,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "git.history@1",
             "block.grid@1",
             "packet.layout@1",
             "cynefin.domains@1",
@@ -42522,6 +42526,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "git.history@1",
             "block.grid@1",
             "packet.layout@1",
             "cynefin.domains@1",
@@ -43469,6 +43474,11 @@
                     "right"
                   ],
                   "x-ddn-property": "P06777",
+                  "x-ddn-storage": "authored"
+                },
+                "main_branch": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06778",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -47051,6 +47061,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "git.history@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_git.history@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -52420,6 +52469,11 @@
                     "right"
                   ],
                   "x-ddn-property": "P06777",
+                  "x-ddn-storage": "authored"
+                },
+                "main_branch": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06778",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -59741,6 +59795,9 @@
         },
         "x_grid": {
           "$ref": "#/$defs/meta_x_grid_object"
+        },
+        "x_git": {
+          "$ref": "#/$defs/meta_x_git_object"
         }
       },
       "required": [],
@@ -60733,6 +60790,9 @@
         },
         "x_grid": {
           "$ref": "#/$defs/partial_meta_x_grid_object"
+        },
+        "x_git": {
+          "$ref": "#/$defs/partial_meta_x_git_object"
         }
       },
       "required": [],
@@ -219513,6 +219573,67 @@
         "columns": {
           "type": "integer",
           "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_git.history@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "main_branch": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_git_object": {
+      "type": "object",
+      "properties": {
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_git_object": {
+      "type": "object",
+      "properties": {
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false

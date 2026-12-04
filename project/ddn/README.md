@@ -9,7 +9,7 @@ See [notices and sponsorship](NOTICE.md).
 
 This is the new `ddn-next-1` implementation: a standalone viewer, a visual designer that extends that viewer, and a shared headless verifier. It uses the [adopted dialect and property codex](../../docs/DDN/README.md). It contains no code or grammar from the incompatible proof of concept.
 
-The complete edition implements all **160 adopted bounded profiles**, with method-specific palettes, relation rules, defaults, projections and editing controls. The [coverage index](../../docs/DDN/PROFILE-COVERAGE.md) links every contract and its tests. The native edition retains the four-profile capability set (`ddn@1`, `mindmap.basic@1`, `concept.map@1`, `table.records@1`). Missing or deliberately uninstalled packs still produce explicit unsupported/partial results.
+The complete edition implements all **161 adopted bounded profiles**, with method-specific palettes, relation rules, defaults, projections and editing controls. The [coverage index](../../docs/DDN/PROFILE-COVERAGE.md) links every contract and its tests. The native edition retains the four-profile capability set (`ddn@1`, `mindmap.basic@1`, `concept.map@1`, `table.records@1`). Missing or deliberately uninstalled packs still produce explicit unsupported/partial results.
 
 ## Run locally
 
@@ -102,7 +102,7 @@ runtime.destroy(); // The host owns a supplied runtime.
 | `profiles`, `defaults` | Complete compiled codex, profile rules and file > CSS > standard resolution |
 | `execution` | Fingerprints, budgets, cancellation and worker/local execution |
 | `runtime` | Immutable revisions, providers, commands, lifecycle protection and history |
-| `presentation`, `viewer` | All 160 profile scenes, tables, safe Markdown, navigation, inspection and capture |
+| `presentation`, `viewer` | All 161 profile scenes, tables, safe Markdown, navigation, inspection and capture |
 | `designer` | Editing controls using the shared viewer and command service |
 | `verifier`, `standalone` | Staged verification and offline application shells |
 
