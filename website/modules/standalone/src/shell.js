@@ -3,12 +3,12 @@ import { ddnLogoDataURL, ddnLogoDarkDataURL } from './brand.js';
 import { uiIcon } from '../../viewer/src/ui-icons.js';
 import { normalizeLocation, listRecords } from '../../model/src/index.js';
 import { installUITheme, setUITheme, UI_THEME_NAMES } from '../../viewer/src/ui-theme.js';
-import { createStandardDialog, colourField, syncColourField, numberField } from '../../viewer/src/dialogs.js';
+import { createStandardDialog, numberField } from '../../viewer/src/dialogs.js';
 import { choiceField } from '../../viewer/src/choice-field.js';
 import { DRAFT_KEY, encodeDraftAsset, readDocumentDraft, restoreDraftAssets } from './document-draft.js';
 import { decodeSources } from '../../language/src/index.js';
 import { findUICommand, commandEnabled, UI_COMMANDS_CHANGED } from '../../viewer/src/ui-commands.js';
-import { popOut, floatPanel, syncDetachedThemes } from '../../viewer/src/popout.js';
+import { floatPanel } from '../../viewer/src/popout.js';
 import { createMenuBar, openPopupMenu } from './menus.js';
 const BLANK_DOCUMENT = '';
 const examples = {
@@ -21,24 +21,12 @@ export function mountShell(factories) {
     const doc = document;
     const host = doc.defaultView;
     installUITheme(doc.body);
-    let interfaceTheme = 'dark', interfaceTokens = {};
-    setUITheme(doc.body, interfaceTheme);
-    try {
-        const saved = JSON.parse(localStorage.getItem('ddn.interface.v1') ?? 'null');
-        if (saved) {
-            setUITheme(doc.body, saved.name, saved.overrides);
-            interfaceTheme = saved.name;
-            interfaceTokens = saved.overrides ?? {};
-        }
-    }
-    catch { }
+    // The tools' look is fixed; a host page may choose it with the theme URL parameter (no user setting).
+    setUITheme(doc.body, 'dark');
     const query = new URLSearchParams(doc.defaultView?.location.search);
     const requestedTheme = query.get('theme');
-    if (UI_THEME_NAMES.includes(requestedTheme)) {
-        interfaceTheme = requestedTheme;
-        interfaceTokens = {};
-        setUITheme(doc.body, interfaceTheme);
-    }
+    if (UI_THEME_NAMES.includes(requestedTheme))
+        setUITheme(doc.body, requestedTheme);
     const isDesigner = factories.mode === 'designer', isVerifier = factories.mode === 'verifier';
     doc.title = 'DDN ' + (isDesigner ? 'Designer' : isVerifier ? 'Verifier' : 'Viewer');
     const style = doc.createElement('style');
@@ -73,7 +61,6 @@ button>svg,.app-source-heading>svg{width:16px;height:16px;flex:none}select,input
 .app-menu{max-height:calc(100dvh - 90px);overflow:auto;min-width:260px}.app-menu button{gap:6px}.app-menu button[aria-disabled=true]{opacity:.5;cursor:default}.app-menu button[aria-disabled=true]:hover{background:transparent}.app-menu .app-menu-check{width:14px;flex:none;text-align:center;color:var(--ddn-ui-accent);font-weight:700}.app-menu .app-menu-label{flex:1 1 auto;white-space:nowrap}.app-menu .app-menu-arrow{margin-left:auto;color:var(--ddn-ui-muted)}.app-menu .app-menu-badge{font-size:9.5px;letter-spacing:.04em;padding:1px 6px;border-radius:999px;border:1px solid var(--ddn-ui-border);color:var(--ddn-ui-muted);white-space:nowrap}.app-menu .app-menu-head{padding-left:29px}
 .app-submenu-host{position:relative}.app-submenu{position:absolute;top:-6px;left:calc(100% + 2px);z-index:61}.app-submenu[data-flip]{left:auto;right:calc(100% + 2px)}
 .app-bar .app-site-links:not(.app-mode-links) a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.app-bar .app-site-links:not(.app-mode-links) a{padding:5px 6px}
-.app-interface>label>.app-theme-word{display:none}
 .app-main{grid-template-columns:var(--ddn-source-width,340px) 6px minmax(0,1fr);gap:0 4px}.app-main>.app-source{grid-column:1}.app-main>.app-splitter{grid-column:2}.app-main>.app-surface{grid-column:3}.app-main>.app-rail{display:none}
 .app-splitter{cursor:col-resize;border-radius:4px;align-self:stretch;position:relative;outline-offset:-2px;touch-action:none}.app-splitter::after{content:'';position:absolute;inset:30% 2px;border-radius:2px;background:var(--ddn-ui-border);opacity:0;transition:opacity .15s}.app-splitter:hover::after,.app-splitter:focus-visible::after,.app-splitter[data-dragging]::after{opacity:1}
 .app-rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;border:1px solid var(--ddn-ui-border);border-radius:10px;background:var(--ddn-ui-surface)}.app-rail button{writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 4px;min-height:0;font-size:11.5px;border:0;background:transparent;gap:6px}.app-rail button svg{transform:rotate(90deg)}
@@ -235,66 +222,6 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         return result;
     };
     const labelled = (label, control, host = tools) => { const tag = doc.createElement('label'); tag.append(doc.createTextNode(label), control); host.append(tag); return tag; };
-    const themeChoice = doc.createElement('select');
-    themeChoice.setAttribute('aria-label', 'Interface theme');
-    themeChoice.title = 'Interface theme — colours of the tools, not the diagram';
-    for (const name of UI_THEME_NAMES)
-        themeChoice.add(new Option(name.charAt(0).toUpperCase() + name.slice(1), name));
-    themeChoice.value = interfaceTheme;
-    const saveInterface = () => {
-        setUITheme(doc.body, interfaceTheme, interfaceTokens);
-        doc.dispatchEvent(new CustomEvent('ddn:interface-theme', { detail: { name: interfaceTheme } }));
-        try {
-            localStorage.setItem('ddn.interface.v1', JSON.stringify({ name: interfaceTheme, overrides: interfaceTokens }));
-        }
-        catch {
-            notify('Interface style changed for this session. Browser preference storage is unavailable.');
-        }
-    };
-    themeChoice.addEventListener('change', () => { interfaceTheme = themeChoice.value; interfaceTokens = {}; saveInterface(); });
-    const themeLabel = doc.createElement('label');
-    const themeWord = doc.createElement('span');
-    themeWord.className = 'app-theme-word';
-    themeWord.textContent = 'Theme ';
-    themeLabel.append(themeWord, themeChoice);
-    interfaceControls.append(themeLabel);
-    const customise = doc.createElement('button');
-    customise.type = 'button';
-    customise.textContent = 'UI colours';
-    customise.title = 'Customise the page, panel, text and accent colours of the tools';
-    customise.prepend(uiIcon(doc, 'palette'));
-    interfaceControls.append(customise);
-    customise.addEventListener('click', () => {
-        const original = { ...interfaceTokens }, dialog = createStandardDialog(doc.body, { title: 'Interface colours', modal: false });
-        const note = doc.createElement('p');
-        note.textContent = 'These colours change the tools, not the diagram or its exported appearance.';
-        dialog.body.append(note);
-        const fields = [];
-        for (const [label, token] of [['Page', '--ddn-ui-bg'], ['Panels', '--ddn-ui-surface'], ['Text', '--ddn-ui-text'], ['Accent', '--ddn-ui-accent']]) {
-            const input = colourField(dialog.body, label, String(interfaceTokens[token] ?? getComputedStyle(doc.body).getPropertyValue(token).trim()));
-            fields.push({ input, token });
-            input.addEventListener('input', () => {
-                try {
-                    const next = { ...interfaceTokens, [token]: input.value };
-                    setUITheme(doc.body, interfaceTheme, next);
-                    interfaceTokens = next;
-                    saveInterface();
-                    dialog.showError('');
-                }
-                catch (error) {
-                    dialog.showError(error);
-                }
-            });
-        }
-        const reset = doc.createElement('button');
-        reset.type = 'button';
-        reset.textContent = 'Revert colours';
-        reset.addEventListener('click', () => { interfaceTokens = { ...original }; saveInterface(); for (const { input, token } of fields) {
-            input.value = String(interfaceTokens[token] ?? getComputedStyle(doc.body).getPropertyValue(token).trim());
-            syncColourField(input);
-        } dialog.showError(''); });
-        dialog.footer.prepend(reset);
-    });
     // ----- Source drawer: docked at the left, collapses to a rail, resizes, floats or pops out -----
     panel.id = 'ddn-source-panel';
     const collapseSource = doc.createElement('button');
@@ -832,7 +759,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         const dialog = createStandardDialog(doc.body, { title: 'Keyboard shortcuts' });
         const dl = doc.createElement('dl');
         dl.className = 'app-shortcuts';
-        const rows = [['Ctrl+K', 'Command search: find any menu command'], ['Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y', 'Undo / redo'], ['Ctrl+X / Ctrl+C / Ctrl+V', 'Cut / copy / paste the selected element'], ['Ctrl+Shift+V / Ctrl+Alt+V', 'Paste in place / paste as reference'], ['Ctrl+D', 'Duplicate the selected element'], ['Delete', 'Delete the selected element'], ['Arrow keys', 'Move the selected element 16 px (Shift: 1 px; snaps to the grid when snapping is on)'], ['Enter', 'Select the focused element'], ['Escape', 'Cancel a drag, close a menu or dialog, clear the selection'], ['Ctrl+= / Ctrl+− / Ctrl+0', 'Zoom in / out / actual size'], ['Shift+1 / Shift+2 / Shift+3', 'Fit workarea / fit selection / fit current view'], ['Alt+← / Alt+→', 'Previous / next position'], ['+ / − / 0', 'Zoom in / out / fit the workarea (diagram focused)'], ['Mouse wheel', 'Designer: scroll the workarea (Ctrl+wheel or pinch zooms) · Viewer: zoom at the pointer'], ['A', 'Add element (opens the palette)'], ['C', 'Connect: click the first element, then the second'], ['P', 'Properties of the selected element (inspector)'], ['F2', 'Rename the selected element'], ['Double-click', 'Rename an element'], ['Right-click / long-press', 'Context menu for the element'], ['Ctrl+Enter', 'Apply the source text'], ['Ctrl+S / Ctrl+Shift+S', 'Download the .ddn source / the whole document as a .zip'], ['Ctrl+O', 'Open files'], ['Ctrl+Alt+N', 'New diagram'], ['Ctrl+F', 'Find a view or element'], ['Ctrl+\\', 'Collapse or open the source drawer'], ['Ctrl+I', 'Show or hide the inspector'], ['Ctrl+Shift+E', 'Show or hide the navigator'], ['Ctrl+E / Ctrl+P', 'Export / print the current document view'], ['F1', 'Open the guide'], ['Esc then Tab', 'Leave the source editor'], ['?', 'This list']];
+        const rows = [['Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y', 'Undo / redo'], ['Ctrl+X / Ctrl+C / Ctrl+V', 'Cut / copy / paste the selected element'], ['Ctrl+Shift+V / Ctrl+Alt+V', 'Paste in place / paste as reference'], ['Ctrl+D', 'Duplicate the selected element'], ['Delete', 'Delete the selected element'], ['Arrow keys', 'Move the selected element 16 px (Shift: 1 px; snaps to the grid when snapping is on)'], ['Enter', 'Select the focused element'], ['Escape', 'Cancel a drag, close a menu or dialog, clear the selection'], ['Ctrl+= / Ctrl+− / Ctrl+0', 'Zoom in / out / actual size'], ['Shift+1 / Shift+2 / Shift+3', 'Fit workarea / fit selection / fit current view'], ['Alt+← / Alt+→', 'Previous / next position'], ['+ / − / 0', 'Zoom in / out / fit the workarea (diagram focused)'], ['Mouse wheel', 'Designer: scroll the workarea (Ctrl+wheel or pinch zooms) · Viewer: zoom at the pointer'], ['A', 'Add element (opens the palette)'], ['C', 'Connect: click the first element, then the second'], ['P', 'Properties of the selected element (inspector)'], ['F2', 'Rename the selected element'], ['Double-click', 'Rename an element'], ['Right-click / long-press', 'Context menu for the element'], ['Ctrl+Enter', 'Apply the source text'], ['Ctrl+S / Ctrl+Shift+S', 'Download the .ddn source / the whole document as a .zip'], ['Ctrl+O', 'Open files'], ['Ctrl+Alt+N', 'New diagram'], ['Ctrl+F', 'Find a view or element'], ['Ctrl+\\', 'Collapse or open the source drawer'], ['Ctrl+I', 'Show or hide the inspector'], ['Ctrl+Shift+E', 'Show or hide the navigator'], ['Ctrl+E / Ctrl+P', 'Export / print the current document view'], ['F1', 'Open the guide'], ['Esc then Tab', 'Leave the source editor'], ['?', 'This list']];
         for (const [keys = '', text = ''] of rows) {
             const dt = doc.createElement('dt'), dd = doc.createElement('dd');
             dt.textContent = keys;
@@ -1377,96 +1304,6 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         link.textContent = 'scratchbird.ca';
         dialog.body.append(link);
     };
-    const showWhatsNew = () => {
-        const dialog = createStandardDialog(doc.body, { title: "What's new" });
-        const list = doc.createElement('ul');
-        for (const text of ['A menu bar: File, Edit, WorkArea, View, Document, Window and Help, the same in every edition.', 'The source panel is a drawer: collapse it to a rail, drag its edge to resize it, float it or pop it out.', 'Pop-out windows for the source, inspector, palette, navigator and the appearance editors, for a second monitor.', 'Cut, copy, paste, paste in place, paste as reference and duplicate.', 'Zoom presets, actual size, fit selection, and a zoom control in the status bar.', 'View settings: grid, snap to grid, mini-views, mouse wheel behaviour, toolbar and status bar.', 'Documents: new document views, page setup, header and footer, export, capture scope and print.', 'Command search (Ctrl+K) finds any menu command.']) {
-            const item = doc.createElement('li');
-            item.textContent = text;
-            list.append(item);
-        }
-        dialog.body.append(list);
-    };
-    const commandSearch = () => {
-        const entries = [];
-        const walk = (items, path) => {
-            for (const item of items) {
-                if (item.kind === 'separator' || item.kind === 'heading')
-                    continue;
-                if (item.kind === 'submenu') {
-                    walk(item.items(), path + ' › ' + item.label);
-                    continue;
-                }
-                entries.push({ path, item });
-            }
-        };
-        for (const spec of menuSpecs)
-            walk(spec.items(), spec.label);
-        const dialog = createStandardDialog(doc.body, { title: 'Command search' });
-        const search = doc.createElement('input');
-        search.type = 'search';
-        search.placeholder = 'Type a command, e.g. "zoom" or "paste"';
-        search.setAttribute('aria-label', 'Search commands');
-        const list = doc.createElement('div');
-        list.className = 'app-command-list';
-        list.setAttribute('role', 'listbox');
-        list.setAttribute('aria-label', 'Commands');
-        dialog.body.append(search, list);
-        let matches = [], active = 0;
-        const usable = (item) => { try {
-            return item.kind !== 'separator' && item.kind !== 'heading' && (!('enabled' in item) || !item.enabled || item.enabled());
-        }
-        catch {
-            return false;
-        } };
-        const choose = (match) => { if (!match || !usable(match.item))
-            return; dialog.close(); Promise.resolve().then(() => match.item.run?.()).catch(showError); };
-        const render = () => {
-            const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-            matches = entries.filter(entry => usable(entry.item) && words.every(word => (entry.path + ' ' + entry.item.label).toLowerCase().includes(word))).slice(0, 60);
-            active = Math.min(active, Math.max(0, matches.length - 1));
-            list.replaceChildren();
-            matches.forEach((match, index) => {
-                const option = doc.createElement('button');
-                option.type = 'button';
-                option.setAttribute('role', 'option');
-                option.setAttribute('aria-selected', String(index === active));
-                const label = doc.createElement('span');
-                label.textContent = match.item.label;
-                const where = doc.createElement('small');
-                where.textContent = match.path;
-                option.append(label, where);
-                if (match.item.shortcut) {
-                    const kbd = doc.createElement('kbd');
-                    kbd.textContent = match.item.shortcut;
-                    option.append(kbd);
-                }
-                option.addEventListener('click', () => choose(match));
-                list.append(option);
-            });
-            if (!matches.length) {
-                const empty = doc.createElement('p');
-                empty.textContent = 'No available command matches.';
-                list.append(empty);
-            }
-        };
-        search.addEventListener('input', () => { active = 0; render(); });
-        search.addEventListener('keydown', event => {
-            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                event.preventDefault();
-                active = (active + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % Math.max(1, matches.length);
-                render();
-                list.children[active]?.scrollIntoView({ block: 'nearest' });
-            }
-            else if (event.key === 'Enter') {
-                event.preventDefault();
-                choose(matches[active]);
-            }
-        });
-        render();
-        queueMicrotask(() => search.focus());
-    };
-    // ----- View settings: session display preferences, remembered in this browser -----
     const applyViewSettings = (redraw = true) => {
         if (isDesigner)
             surface.dataset.ddnMenus = '';
@@ -1505,8 +1342,6 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     const showSetting = (key) => { viewPrefs[key] = viewPrefs[key] === false; saveViewPrefs(); applyViewSettings(false); };
     const setting = (label, checked, change, shortcut) => ({ label, checked, run: change, ...(shortcut ? { shortcut } : {}) });
     const choice = (label, current, value, change) => ({ label, radio: true, checked: () => current() === value, run: () => change(value) });
-    const setTheme = (name) => { themeChoice.value = name; themeChoice.dispatchEvent(new Event('change')); };
-    doc.addEventListener('ddn:interface-theme', () => syncDetachedThemes(doc));
     const toggleFullScreen = () => { if (doc.fullscreenElement)
         void doc.exitFullscreen();
     else
@@ -1532,7 +1367,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     ];
     const panelOf = (id) => windowPanels.find(item => item.id === id);
     const panelMode = (definition) => { const drawer = drawerFor(viewerContainer(), definition.id); if (drawer)
-        return drawer.mode; const detached = detachedPanels.get(definition.id); return detached ? (detached.kind === 'window' ? 'popout' : 'floating') : definition.shown() ? 'docked' : 'hidden'; };
+        return drawer.mode; const detached = detachedPanels.get(definition.id); return detached ? 'floating' : definition.shown() ? 'docked' : 'hidden'; };
     function setPanelMode(definition, mode) {
         if (definition.id !== 'source') {
             if (!drawerFor(viewerContainer(), definition.id) && mode !== 'hidden')
@@ -1559,10 +1394,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         }
         definition.detaching?.();
         const options = { title: definition.title, name: definition.id, hostClass: definition.hostClass ?? '', onKeydown: globalKeydown, onReturn: () => { detachedPanels.delete(definition.id); definition.returned?.(); refreshSourcePanelControls(); refreshMenus(); } };
-        let result = mode === 'popout' ? popOut(element, options) : undefined;
-        if (mode === 'popout' && !result)
-            toast('The browser blocked the new window, so the panel floats in the page instead. Allow pop-ups for this page to use a second monitor.', 'error');
-        result ??= floatPanel(element, { ...options, actions: [{ label: 'Dock', title: 'Return the panel to its place', run: () => setPanelMode(definition, 'docked') }, { label: 'Pop out', title: 'Open in its own window, for example on a second monitor', run: () => setPanelMode(definition, 'popout') }] });
+        const result = floatPanel(element, { ...options, actions: [{ label: 'Dock', title: 'Return the panel to its place', run: () => setPanelMode(definition, 'docked') }] });
         detachedPanels.set(definition.id, result);
         refreshSourcePanelControls();
         refreshMenus();
@@ -1573,7 +1405,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     sourceModes.setAttribute('aria-label', 'Source panel controls');
     sourceHeading.insertBefore(sourceModes, collapseSource);
     const sourceModeButtons = new Map();
-    for (const [mode, label, icon, hint] of [['floating', 'Float source', 'layers', 'Float the source panel over the page.'], ['popout', 'Pop out source', 'expand', 'Open the source in its own window; move that window to another monitor.'], ['docked', 'Dock source', 'fit', 'Return the source to its drawer.']]) {
+    for (const [mode, label, icon, hint] of [['floating', 'Float source', 'layers', 'Float the source panel over the page.'], ['docked', 'Dock source', 'fit', 'Return the source to its drawer.']]) {
         const button = doc.createElement('button');
         button.type = 'button';
         button.setAttribute('aria-label', label);
@@ -1614,7 +1446,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     const panelMenu = (id, shortcut) => {
         const definition = panelOf(id), usable = () => panelMode(definition) !== 'hidden' || !definition.available || definition.available();
         const mode = (label, value) => ({ label, radio: true, checked: () => panelMode(definition) === value, enabled: usable, ...(definition.hint ? { hint: definition.hint } : {}), run: () => setPanelMode(definition, value) });
-        return { kind: 'submenu', label: definition.title, items: () => [mode('Docked', 'docked'), mode('Floating', 'floating'), mode('Pop out to a window', 'popout'), { ...mode('Hidden', 'hidden'), ...(shortcut ? { shortcut } : {}) }] };
+        return { kind: 'submenu', label: definition.title, items: () => [mode('Docked', 'docked'), mode('Floating', 'floating'), { ...mode('Hidden', 'hidden'), ...(shortcut ? { shortcut } : {}) }] };
     };
     const toggleSource = () => { const definition = panelOf('source'), current = panelMode(definition); setPanelMode(definition, current === 'hidden' ? 'docked' : current === 'docked' ? 'hidden' : 'docked'); };
     const runFind = () => { if (panelMode(panelOf('navigator')) === 'hidden')
@@ -1675,7 +1507,6 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                 later('Show documents at print size'), separator,
                 ...(isDesigner ? [setting('Quick-access toolbar', () => viewPrefs.quick !== false, () => showSetting('quick'))] : []),
                 setting('Status bar', () => viewPrefs.status !== false, () => showSetting('status')),
-                { kind: 'submenu', label: 'Interface theme', items: () => [...UI_THEME_NAMES.map(name => choice(name.charAt(0).toUpperCase() + name.slice(1), () => interfaceTheme, name, value => setTheme(value))), separator, { label: 'Interface colours…', run: () => customise.click() }] },
                 setting('Reduced motion', () => !!viewPrefs.motion, () => toggleSetting('motion')), setting('High contrast', () => !!viewPrefs.contrast, () => toggleSetting('contrast')),
                 { label: 'Full screen', shortcut: 'F11', run: toggleFullScreen, checked: () => !!doc.fullscreenElement },
             ]) },
@@ -1688,7 +1519,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         { label: 'Window', items: () => [
                 panelMenu('source', 'Ctrl+\\'), panelMenu('inspector', 'Ctrl+I'), panelMenu('palette'), panelMenu('navigator', 'Ctrl+Shift+E'), separator,
                 heading('Open windows'),
-                ...(detachedPanels.size ? [...detachedPanels].map(([id, detached]) => ({ label: panelOf(id).title + (detached.kind === 'window' ? ' (window)' : ' (floating)'), run: () => detached.focus() })) : [{ label: 'No detached panels', enabled: () => false }]),
+                ...(detachedPanels.size ? [...detachedPanels].map(([id, detached]) => ({ label: panelOf(id).title + ' (floating)', run: () => detached.focus() })) : [{ label: 'No detached panels', enabled: () => false }]),
                 separator, { label: 'Dock all', enabled: () => detachedPanels.size > 0, run: () => { for (const detached of [...detachedPanels.values()])
                         detached.dock(); } },
                 { label: 'Reset layout', run: () => { for (const detached of [...detachedPanels.values()])
@@ -1700,9 +1531,9 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                     catch { /* optional */ } delete viewPrefs.sourceWidth; viewPrefs.sourceHidden = false; viewPrefs.outline = true; saveViewPrefs(); setSourceWidth(340, false); showSource(false); applyViewSettings(); toast('Layout reset'); } },
             ] },
         { label: 'Help', items: () => [
-                { label: 'Command search…', shortcut: 'Ctrl+K', run: commandSearch }, { label: 'Keyboard shortcuts', shortcut: '?', run: showShortcuts }, separator,
+                { label: 'Keyboard shortcuts', shortcut: '?', run: showShortcuts }, separator,
                 help('Guide', 'guide/index.html', 'F1'), help('Language reference', 'reference/index.html'), help('Field guide', 'field-guide/index.html'), help('Gallery', 'gallery/index.html'), separator,
-                { label: "What's new", run: showWhatsNew }, { label: 'About DDN', run: showAbout },
+                { label: 'About DDN', run: showAbout },
             ] },
     ];
     const menuBar = createMenuBar(doc, menuSpecs, { label: isDesigner ? 'Designer menu' : isVerifier ? 'Verifier menu' : 'Viewer menu', onError: showError });
@@ -1775,12 +1606,6 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         if (mod && event.key === '\\') {
             event.preventDefault();
             toggleSource();
-            return;
-        }
-        if (mod && !event.altKey && !event.shiftKey && letter === 'k') {
-            event.preventDefault();
-            if (!doc.querySelector('.ddn-ui-dialog[aria-modal=true]'))
-                commandSearch();
             return;
         }
         if (event.key === 'F1') {

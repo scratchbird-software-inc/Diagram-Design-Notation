@@ -310,7 +310,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     container.dataset.controls = options.controls ?? 'standard';
     container.append(style, toolbar, outline, stage, status);
     element.append(container);
-    const navigatorDrawer=createDrawer(outline,{id:'navigator',title:'Navigator',container,header:outlineHeading,width:380,onMode(mode){container.dataset.ddnNavigator=mode;},onBlocked(){announce('The browser blocked the new window. The navigator floats here; allow pop-ups to move it to another monitor.');}});
+    const navigatorDrawer=createDrawer(outline,{id:'navigator',title:'Navigator',container,header:outlineHeading,width:380,onMode(mode){container.dataset.ddnNavigator=mode;}});
     cleanups.push(()=>navigatorDrawer.destroy());
     const emit = (event: ViewerEvent) => {
         for (const listener of [...listeners])

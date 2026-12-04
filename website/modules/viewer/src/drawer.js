@@ -1,4 +1,4 @@
-import { popOut, floatPanel } from './popout.js';
+import { floatPanel } from './popout.js';
 import { uiIcon } from './ui-icons.js';
 let serial = 0;
 const drawers = new WeakMap();
@@ -42,7 +42,6 @@ export function createDrawer(element, options) {
     const buttons = new Map();
     for (const [value, label, icon, hint] of [
         ['floating', 'Float ' + title, 'layers', 'Float this panel over the page. Drag its title to move it.'],
-        ['popout', 'Pop out ' + title, 'expand', 'Open this panel in its own window, which you can move to another monitor.'],
         ['docked', 'Dock ' + title, 'fit', 'Return this panel to its drawer.'],
         ['hidden', options.closeLabel ?? 'Close ' + title, 'minus', 'Close this drawer. Its edge tab opens it again.'],
     ]) {
@@ -78,7 +77,7 @@ export function createDrawer(element, options) {
         moving = false;
         mode = next;
         element.hidden = next === 'hidden';
-        if (next === 'floating' || next === 'popout') {
+        if (next === 'floating') {
             const detachOptions = { title, name: windowKey, width: options.width ?? 400, hostClass: options.hostClass ?? 'ddn-viewer', ...(options.onKeydown ? { onKeydown: options.onKeydown } : {}), onReturn() {
                     if (disposed || moving)
                         return;
@@ -87,12 +86,7 @@ export function createDrawer(element, options) {
                     element.hidden = false;
                     announce();
                 } };
-            detached = next === 'popout' ? popOut(element, detachOptions) : undefined;
-            if (next === 'popout' && !detached) {
-                mode = 'floating';
-                options.onBlocked?.();
-            }
-            detached ??= floatPanel(element, detachOptions);
+            detached = floatPanel(element, detachOptions);
         }
         if (next === 'hidden')
             options.onHide?.();

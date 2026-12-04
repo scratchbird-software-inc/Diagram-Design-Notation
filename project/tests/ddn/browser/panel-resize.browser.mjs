@@ -119,16 +119,8 @@ test('floating panels keep their controls and remembered size across resize and 
     await grip.press('ArrowLeft'); closeTo((await panel.boundingBox()).width, after.width - 10);
 });
 
-test('detached dialogs expose one window resize grip and restore their panel grip on return', async t => {
-    const {page, dialog} = await session(t, {modal: false, nativeWindow: true});
-    const popped = page.waitForEvent('popup'); await dialog.getByRole('button', {name: 'Pop out Resize example', exact: true}).click(); const popup = await popped;
-    await popup.getByRole('dialog', {name: 'Resize example', exact: true}).waitFor();
-    assert.equal(await popup.locator('.ddn-resize-grip:visible').count(), 1);
-    const grip = popup.getByRole('button', {name: 'Resize Resize example window', exact: true});
-    const width = await popup.evaluate(() => outerWidth);
-    await grip.press('Shift+ArrowRight'); await popup.waitForFunction(width => outerWidth > width, width, {timeout: 5000});
-    await popup.getByLabel('Paper colour', {exact: true}).fill('#fedcba'); assert.equal(await page.evaluate(() => paints.at(-1)), '#fedcba');
-    await popup.getByRole('button', {name: 'Return Resize example to the page', exact: true}).click();
-    await dialog.getByRole('button', {name: 'Resize Resize example', exact: true}).waitFor();
-    assert.equal(await dialog.getByLabel('Paper colour', {exact: true}).inputValue(), '#fedcba');
+test('modeless dialogs offer no pop-out window (designer plan D2)', async t => {
+    const {dialog} = await session(t, {modal: false, nativeWindow: true});
+    assert.equal(await dialog.getByRole('button', {name: 'Pop out Resize example', exact: true}).count(), 0);
+    assert.equal(await dialog.getByRole('button', {name: 'Resize Resize example', exact: true}).count(), 1);
 });

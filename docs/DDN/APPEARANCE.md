@@ -50,6 +50,8 @@ web page resources include the [optional local font pack](FONTS.md); font
 resources can also be exported/imported from the Font tab. Loading a custom
 font stays on the client. Keep its resources with the documents that use it.
 
+*Superseded 2026-12-04 (owner, designer plan D2):* the tools no longer offer an interface theme choice, UI colours, pop-out windows, command search or What's new. A host page may still choose the tools' look with the `theme` URL parameter.
+
 Hosts can reuse the modules directly:
 
 ```js

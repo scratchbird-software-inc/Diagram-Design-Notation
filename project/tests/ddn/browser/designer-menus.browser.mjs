@@ -136,7 +136,7 @@ test('zoom presets, actual size and fit commands drive the status-bar control; t
     } finally {await s.close();}
 });
 
-test('panels float, pop out to their own window from a local file, and come back', async () => {
+test('panels float and come back; the source edits the diagram from a floating panel', async () => {
     const s = await session(); const {page} = s;
     try {
         await load(page);
@@ -148,16 +148,18 @@ test('panels float, pop out to their own window from a local file, and come back
         await page.locator('.ddn-float').getByRole('button', {name: 'Dock Inspector', exact: true}).click();
         await page.locator('.ddn-viewer[data-ddn-dock-right] .ddn-designer-dock-right').waitFor();
         assert.equal(await page.locator('.ddn-float').count(), 0);
-        const popup = page.waitForEvent('popup');
-        await choose(page, 'Window', 'DDN source', 'Pop out to a window');
-        const window = await popup;
-        const editor = window.locator('#ddn-source');
+        // Pop-out windows were removed (designer plan D2): panels dock, float or hide.
+        await menu(page).getByRole('menuitem', {name: 'Window', exact: true}).click();
+        await page.getByRole('menu', {name: 'Window', exact: true}).getByRole('menuitem', {name: 'DDN source', exact: true}).click();
+        assert.equal(await page.getByRole('menuitem', {name: 'Pop out to a window', exact: true}).count(), 0);
+        await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
+        await choose(page, 'Window', 'DDN source', 'Floating');
+        const editor = page.locator('.ddn-float #ddn-source');
         await editor.waitFor();
-        assert.equal(await page.locator('#ddn-source').count(), 0);
         await editor.fill(erd + '    Invoice\n');
         await editor.press('Control+Enter');
         await page.locator('.ddn-viewer-stage [data-ref][aria-label="Invoice"]').waitFor();
-        await window.close();
+        await choose(page, 'Window', 'DDN source', 'Docked');
         await page.locator('.app-main #ddn-source').waitFor();
         assert.equal(await page.locator('.app-main').getAttribute('data-source-detached'), null);
     } finally {await s.close();}
@@ -183,17 +185,20 @@ test('document views, page setup and capture scope work from the Document menu',
     } finally {await s.close();}
 });
 
-test('command search finds and runs menu commands; the viewer keeps editing entries visible but disabled', async () => {
+test('command search and What\'s new are gone; the viewer keeps editing entries visible but disabled', async () => {
     let s = await session(); let {page} = s;
     try {
         await load(page);
+        // Removed in designer plan D2.
         await page.locator('.ddn-viewer-stage svg').focus();
         await page.keyboard.press('Control+k');
-        const dialog = page.getByRole('dialog', {name: 'Command search', exact: true});
-        await dialog.getByRole('searchbox', {name: 'Search commands'}).fill('actual size');
-        await dialog.getByRole('searchbox', {name: 'Search commands'}).press('Enter');
-        await dialog.waitFor({state: 'detached'});
-        assert.equal(await page.getByRole('button', {name: 'Zoom level', exact: true}).textContent(), '100%');
+        assert.equal(await page.getByRole('dialog', {name: 'Command search', exact: true}).count(), 0);
+        await menu(page).getByRole('menuitem', {name: 'Help', exact: true}).click();
+        const help = page.getByRole('menu', {name: 'Help', exact: true});
+        assert.equal(await help.locator('[aria-label="Command search…"]').count(), 0);
+        assert.equal(await help.locator('[aria-label="What\'s new"]').count(), 0);
+        assert.equal(await help.locator('[aria-label="About DDN"]').count(), 1);
+        await page.keyboard.press('Escape');
     } finally {await s.close();}
     s = await session({mode: 'view'}); page = s.page;
     try {
