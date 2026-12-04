@@ -12322,6 +12322,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "block.grid@1",
             "packet.layout@1",
             "cynefin.domains@1",
             "quadrant.chart@1",
@@ -42521,6 +42522,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "block.grid@1",
             "packet.layout@1",
             "cynefin.domains@1",
             "quadrant.chart@1",
@@ -47049,6 +47051,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "block.grid@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_block.grid@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -59697,6 +59738,9 @@
         },
         "x_cynefin": {
           "$ref": "#/$defs/meta_x_cynefin_object"
+        },
+        "x_grid": {
+          "$ref": "#/$defs/meta_x_grid_object"
         }
       },
       "required": [],
@@ -60686,6 +60730,9 @@
         },
         "x_cynefin": {
           "$ref": "#/$defs/partial_meta_x_cynefin_object"
+        },
+        "x_grid": {
+          "$ref": "#/$defs/partial_meta_x_grid_object"
         }
       },
       "required": [],
@@ -91514,6 +91561,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_grid": {
+          "$ref": "#/$defs/meta_x_grid_container"
         }
       },
       "required": [],
@@ -91563,6 +91613,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_grid": {
+          "$ref": "#/$defs/partial_meta_x_grid_container"
         }
       },
       "required": [],
@@ -219383,6 +219436,85 @@
         }
       },
       "required": [],
+      "additionalProperties": false
+    },
+    "profile_block.grid@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_grid_object": {
+      "type": "object",
+      "properties": {
+        "span": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_grid_object": {
+      "type": "object",
+      "properties": {
+        "span": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_grid_container": {
+      "type": "object",
+      "properties": {
+        "span": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_grid_container": {
+      "type": "object",
+      "properties": {
+        "span": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
       "additionalProperties": false
     }
   },

@@ -219,7 +219,7 @@ rule,constraint,pol,partition_rule,retention,dct,gpo,qlr,slo,dcl = EL21;content_
 binding,placement,colocation = EL50;content_EL50;meta_api;props_api
 table,view,materialized_view,foreign_table,dataset,collection,graph,key_value,wide_column,time_series,file_set,search_index,vector,blob,tensor,rdf,feature,partition,shard,cache,log,archive,history = EL12;content_EL12;meta_api;props_api
 function,procedure,trigger,opr,qry,activity,pipeline,job,query_operation,write_operation,test,manual_activity,gateway,recovery = EL17;content_EL17;meta_api;props_api
-sequence,index,ext,pub,sub,api,endpoint,topic,queue,consumer_group,subscription,schema_registry,connector,webhook,federation,application,cloud,cloud_account,region,zone,site,network,cluster,service,host,container,volume,device,environment,security_zone,replica,replica_set,backup = EL16;content_EL16;meta_api;props_api
+sequence,index,ext,pub,sub,api,endpoint,topic,queue,consumer_group,subscription,schema_registry,connector,webhook,federation,application,cloud,cloud_account,region,zone,site,network,cluster,service,host,volume,device,environment,security_zone,replica,replica_set,backup = EL16;content_EL16;meta_api;props_api
 pkg,bucket,catalog,database,schema,keyspace,namespace,workspace,folder,registry = EL54;content_EL54;meta_api;props_api
 field = EL10;content_EL10;meta_field;props_field
 file,model_artifact = EL32;asset_record;meta_api;props_api
@@ -232,6 +232,7 @@ message,command = EL18;content_EL18;meta_api;props_api
 run = EL36;content_EL36;meta_api;props_api
 schedule,timeline,window = EL51;content_EL51;meta_api;props_api
 checkpoint,fixture = EL13;content_EL13;meta_api;props_api
+container = EL16;content_EL16;meta_container;props_api
 router = EL16;content_EL16;meta_router;props_api
 snapshot = EL45;content_EL45;meta_api;props_api
 organization,team = EL14;content_EL14;meta_api;props_api
@@ -740,7 +741,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 159 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 160 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -900,6 +901,7 @@ dimensional.star@1 graph E55 L59 opts_ddn@1 defaults={"layout.algorithm":"star"}
 quadrant.chart@1 graph E56 L23 opts_quadrant.chart@1 defaults={"layout.routing":"straight"} R308,R309,R310
 cynefin.domains@1 graph E56 L23 opts_ddn@1 defaults={"layout.routing":"straight"} R311,R312,R313
 packet.layout@1 graph E57 L13 opts_packet.layout@1 R314,R315,R316
+block.grid@1 graph E58 L23 opts_ddn@1 defaults={"layout.port_clearance":12} R317,R318,R319
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -952,6 +954,7 @@ E21=epk.connector,epk.event,epk.function
 E3=dfd.external,dfd.process,dfd.store
 E48=orm.entitytype,orm.facttype,orm.valuetype
 E57=field,note,record
+E58=E56 + container
 E8=req.implementation,req.requirement,req.test
 L11=L2 + analysis.access,assoc
 L14=L38 + depends,flow.next
@@ -1335,6 +1338,9 @@ R313 assoc connectors are optional arrows showing movement between items or doma
 R314 Each record is one packet: its data table has a field column (the field name) and an integer bits column (its width); an optional integer start column places a field at a given bit, and an optional boolean variable column marks a field of variable length drawn at its stated width.
 R315 Fields are drawn in order as boxes on rows of row_bits bits (projection option, default 32) under a bit ruler; bit_origin (left, the default, or right) sets the side of bit 0. A field crossing a row end continues on the next row. Several records are drawn one under another.
 R316 A field without a positive bits value gives error DDN-PACKET-WIDTH; a field that starts before the previous one ends gives error DDN-PACKET-OVERLAP; uncovered bits are drawn hatched and give warning DDN-PACKET-GAP. Notes are drawn beside the packets.
+R317 Blocks (object) and group blocks (container) fill a grid of layout.columns columns (default 3) in source order, wrapping to new rows. x_grid.span (default 1) makes a block span columns; a span wider than its grid is drawn full width with warning DDN-GRID-SPAN.
+R318 A group block draws its members inside a titled frame on its own grid of x_grid.columns columns (default: its number of members, at most 3). In source, an element indented under a group block is its member; a member without as is a block. A block in two group blocks gives error DDN-GRID-PARENT.
+R319 assoc connectors are arrows between blocks (drawn with an arrowhead at the target), routed around other blocks. Notes are drawn beside the grid.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1689,6 +1695,7 @@ meta_api=meta_msc.hmscref+{x_chen:partial_x_chen_object;x_instance:partial_x_ins
 meta_c4.person=meta_c4.queue+{x_timeconstraint:meta_x_timeconstraint_object}
 meta_c4.queue=meta_dfd.store+{x_c4tag:partial_x_c4tag_object}
 meta_cmmn.task=meta_dfd.store+{x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object}
+meta_container=meta_api+{x_grid:partial_x_grid_container}
 meta_dfd.store={x_requirement:partial_x_requirement_object;x_record:typed_metadata;x_category:partial_x_category_object;x_diagram:meta_x_diagram_object;x_sets:meta_x_sets_object;x_icon:partial_x_icon_object}
 meta_dmn.bkm=meta_uaf.post+{x_boxed:partial_x_boxed_object}
 meta_epk.role=meta_dfd.store+{x_epc:meta_x_epc_object}
@@ -1701,7 +1708,7 @@ meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_o
 meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
 meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object}
 meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
-meta_object=meta_api+{x_partition:partial_x_partition_object;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object}
+meta_object=meta_api+{x_partition:partial_x_partition_object;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object}
 meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
 meta_petri.place=meta_dfd.store+{x_petri:meta_x_petri_object}
 meta_req.implementation=meta_dfd.store+{x_evidence:partial_x_evidence_object}
@@ -1819,6 +1826,8 @@ partial_x_fragment_relation={operator:"alt"|"opt"|"loop"|"break"|"par"|"neg"|"cr
 partial_x_gate_object={type:"and"|"or"}
 partial_x_gateway_object={type:"exclusive"|"parallel"|"inclusive"|"complex"|"event"|"event_exclusive"}
 partial_x_genset_relation={name:text len>=1;disjoint:bool;complete:bool}
+partial_x_grid_container={span:int>=1;columns:int>=1}
+partial_x_grid_object={span:int>=1}
 partial_x_icom_port={type:"input"|"control"|"output"|"mechanism"}
 partial_x_icon_object={library:text len>=1;icon:text len>=1}
 partial_x_idef0_object={node:text regex="^A\\d+$" len>=2}

@@ -151023,6 +151023,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "block.grid@1",
           "packet.layout@1",
           "cynefin.domains@1",
           "quadrant.chart@1",
@@ -156519,6 +156520,51 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_grid_object",
+      "path": "span",
+      "type": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_grid_container",
+      "path": "span",
+      "type": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_grid_container",
+      "path": "columns",
+      "type": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -156572,12 +156618,12 @@
   },
   "counts": {
     "properties": 6777,
-    "structured_properties": 419,
+    "structured_properties": 422,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 380,
     "retained_relations": 189,
-    "profiles": 159,
+    "profiles": 160,
     "catalogue": 308
   }
 }

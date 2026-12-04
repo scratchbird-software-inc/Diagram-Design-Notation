@@ -170,7 +170,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C124 | How-to guidance | GO |  | 30 / 21 |
 | C125 | Reference documentation | GO |  | 29 / 20 |
 | C126 | Explanations | GO |  | 29 / 20 |
-| C127 | Architecture documentation | GO |  | 30 / 21 |
+| C127 | Architecture documentation | GO | block.grid@1 | 30 / 21 |
 | C128 | Reusable topics and document maps | GO |  | 28 / 20 |
 | C129 | Conditional publication | GO |  | 30 / 23 |
 | C130 | Decision histories | GO |  | 32 / 21 |

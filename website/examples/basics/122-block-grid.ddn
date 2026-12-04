@@ -1,0 +1,45 @@
+version ddn-next-1
+
+view "overview" as "block.grid@1"
+    with
+        id "overview"
+        title "Online store: system overview"
+        layout
+            columns 3
+    element "Clients" as container
+        with
+            metadata
+                x_grid
+                    span 3
+                    columns 2
+        element "Web app"
+        element "Mobile app"
+    element "API gateway" as object
+        with
+            metadata
+                x_grid
+                    span 3
+    element "Services" as container
+        with
+            metadata
+                x_grid
+                    span 2
+        element "Orders"
+        element "Payments"
+        element "Catalogue"
+    element "Message bus" as object
+    element "Data" as container
+        with
+            metadata
+                x_grid
+                    span 3
+        element "Orders DB"
+        element "Payments DB"
+        element "Search index"
+    connect "Web app" to "API gateway"
+    connect "Mobile app" to "API gateway"
+    connect "API gateway" to "Orders"
+    connect "Orders" to "Message bus"
+        with
+            title "order events"
+    connect "Orders" to "Orders DB"
