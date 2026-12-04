@@ -740,7 +740,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 158 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 159 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -899,6 +899,7 @@ wireframe.flow@1 graph E54 L58 opts_ddn@1 defaults={"layout.algorithm":"layered"
 dimensional.star@1 graph E55 L59 opts_ddn@1 defaults={"layout.algorithm":"star"} R303,R304,R305,R306,R307
 quadrant.chart@1 graph E56 L23 opts_quadrant.chart@1 defaults={"layout.routing":"straight"} R308,R309,R310
 cynefin.domains@1 graph E56 L23 opts_ddn@1 defaults={"layout.routing":"straight"} R311,R312,R313
+packet.layout@1 graph E57 L13 opts_packet.layout@1 R314,R315,R316
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -950,6 +951,7 @@ E13=E7 + uml.subject
 E21=epk.connector,epk.event,epk.function
 E3=dfd.external,dfd.process,dfd.store
 E48=orm.entitytype,orm.facttype,orm.valuetype
+E57=field,note,record
 E8=req.implementation,req.requirement,req.test
 L11=L2 + analysis.access,assoc
 L14=L38 + depends,flow.next
@@ -1330,6 +1332,9 @@ R310 assoc connectors are optional arrows between items. Notes are drawn beside 
 R311 The canvas has five domains in the standard arrangement: complex top left, complicated top right, chaotic bottom left, clear bottom right and confusion in the centre. Each domain shows its name and its response pattern; the clear/chaotic boundary is drawn as the cliff.
 R312 Items are placed in the domain named by x_cynefin.domain (clear, complicated, complex, chaotic or confusion) and arranged inside it in source order. An item without a domain is listed under the canvas and gives warning DDN-CYNEFIN-DOMAIN.
 R313 assoc connectors are optional arrows showing movement between items or domains. Notes are drawn beside the canvas.
+R314 Each record is one packet: its data table has a field column (the field name) and an integer bits column (its width); an optional integer start column places a field at a given bit, and an optional boolean variable column marks a field of variable length drawn at its stated width.
+R315 Fields are drawn in order as boxes on rows of row_bits bits (projection option, default 32) under a bit ruler; bit_origin (left, the default, or right) sets the side of bit 0. A field crossing a row end continues on the next row. Several records are drawn one under another.
+R316 A field without a positive bits value gives error DDN-PACKET-WIDTH; a field that starts before the previous one ends gives error DDN-PACKET-OVERLAP; uncovered bits are drawn hatched and give warning DDN-PACKET-GAP. Notes are drawn beside the packets.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1774,6 +1779,7 @@ opts_decision.rules@1=opts_chen.nary@3+{records:(reference|refs);inputs:(refs|st
 opts_fishbone.basic@1=opts_chen.nary@3+{effect:text;relation:id}
 opts_geo.outline@1=opts_chen.nary@3+{records:(reference|refs);mark:"bar"|"point"|"line"|"area"|"pie"|"donut"|"radar"|"funnel"|"gauge"|"candlestick"|"treemap"|"sankey"|"histogram"|"density"|"qq"|"quantiledot"|"dotplot"|"boxplot"|"violin"|"beeswarm"|"topk"|"tidytree"|"radialtree"|"circlepack"|"sunburst"|"packedbubble"|"heatmap"|"densityheatmap"|"calendar"|"parallelcoords"|"wordcloud"|"arc"|"force"|"edgebundle"|"outline"|"symbol"|"choropleth";x:text;y:text;value:text;size:text;unit:text;filter:filters;order:ordering;missing:"error"|"skip"|"gap";geography:text;method:"mercator"|"equirectangular"|"albers"|"orthographic"|"equalEarth"|"cartesian";graticule:bool}
 opts_matrix.bcg@1=opts_chen.nary@3+{write_data:bool;rows:(refs|strings);columns:(positive_integer|columns|refs);relation:id;value:text;duplicates:"error"|"join"|"first"|"last"|"sum";encoding:{mode:id;scale:id;colors:strings;domain:bounds;range:bounds;labels:list<(text|number|bool)>(1..12) unique;boundaries:list<number>(2..13)}}
+opts_packet.layout@1=opts_ddn@1+{row_bits:int>=1<=128;bit_origin:"left"|"right"}
 opts_quadrant.chart@1=opts_ddn@1+{x_low:label;x_high:label;y_low:label;y_high:label;q1:label;q2:label;q3:label;q4:label}
 opts_table.records@1=opts_chen.nary@3+{records:(reference|refs);columns:(positive_integer|columns|refs);filter:filters;order:ordering;missing:"error"|"skip"|"gap"}
 opts_timeline.basic@1=opts_chen.nary@3+{records:(reference|refs);start:text;end:text;label:text;dependencies:refs;filter:filters;order:ordering;fiscal_year_start:int>=1<=12;calendar:text;timezone:text}

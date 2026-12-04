@@ -11884,6 +11884,18 @@
         },
         "q4": {
           "$ref": "#/$defs/label"
+        },
+        "row_bits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "bit_origin": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
         }
       },
       "required": [],
@@ -12310,6 +12322,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "packet.layout@1",
             "cynefin.domains@1",
             "quadrant.chart@1",
             "dimensional.star@1",
@@ -42508,6 +42521,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "packet.layout@1",
             "cynefin.domains@1",
             "quadrant.chart@1",
             "dimensional.star@1",
@@ -43437,6 +43451,22 @@
                 "q4": {
                   "$ref": "#/$defs/label",
                   "x-ddn-property": "P06775",
+                  "x-ddn-storage": "authored"
+                },
+                "row_bits": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 128,
+                  "x-ddn-property": "P06776",
+                  "x-ddn-storage": "authored"
+                },
+                "bit_origin": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right"
+                  ],
+                  "x-ddn-property": "P06777",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -47019,6 +47049,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "packet.layout@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_packet.layout@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -52294,6 +52363,22 @@
                 "q4": {
                   "$ref": "#/$defs/label",
                   "x-ddn-property": "P06775",
+                  "x-ddn-storage": "authored"
+                },
+                "row_bits": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 128,
+                  "x-ddn-property": "P06776",
+                  "x-ddn-storage": "authored"
+                },
+                "bit_origin": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right"
+                  ],
+                  "x-ddn-property": "P06777",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -219257,6 +219342,47 @@
           ]
         }
       },
+      "additionalProperties": false
+    },
+    "profile_packet.layout@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "row_bits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "bit_origin": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [],
       "additionalProperties": false
     }
   },

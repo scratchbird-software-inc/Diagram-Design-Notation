@@ -21,7 +21,7 @@ async function setup(profile='uml.structure@2'){
 }
 test('portable presentation pack registers every adopted profile exactly once',()=>{
  const p=createCompletePresentationPack(),profiles=p.registrations.projections.flatMap(p=>p.profiles);
- assert.equal(profiles.length,158);assert.deepEqual([...profiles].sort(),[...completeProfileIds].sort());assert.equal(new Set(profiles).size,158);
+ assert.equal(profiles.length,159);assert.deepEqual([...profiles].sort(),[...completeProfileIds].sort());assert.equal(new Set(profiles).size,159);
 });
 test('portable projection produces scoped patches and removes retired occurrences',async()=>{
  const f=await setup();try{
