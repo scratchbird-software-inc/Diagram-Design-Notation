@@ -148918,6 +148918,166 @@
       "version": "ddn-next-1",
       "settable": true,
       "defaultable": false
+    },
+    {
+      "id": "P06768",
+      "owner": "view_definition",
+      "path": "projection.options.x_low",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Quadrant chart: label of the low end of the x axis.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12a"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06769",
+      "owner": "view_definition",
+      "path": "projection.options.x_high",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Quadrant chart: label of the high end of the x axis.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12a"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06770",
+      "owner": "view_definition",
+      "path": "projection.options.y_low",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Quadrant chart: label of the low end of the y axis.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12a"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06771",
+      "owner": "view_definition",
+      "path": "projection.options.y_high",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Quadrant chart: label of the high end of the y axis.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12a"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06772",
+      "owner": "view_definition",
+      "path": "projection.options.q1",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Quadrant chart: name of the top-right quadrant.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12a"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06773",
+      "owner": "view_definition",
+      "path": "projection.options.q2",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Quadrant chart: name of the top-left quadrant.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12a"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06774",
+      "owner": "view_definition",
+      "path": "projection.options.q3",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Quadrant chart: name of the bottom-left quadrant.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12a"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06775",
+      "owner": "view_definition",
+      "path": "projection.options.q4",
+      "schema": {
+        "$ref": "#/$defs/label"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Quadrant chart: name of the bottom-right quadrant.",
+      "provenance": [
+        "owner:2026-12-04:item-1.12a"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -150817,6 +150977,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "quadrant.chart@1",
           "dimensional.star@1",
           "panels.pyramid@1",
           "panels.venn@1",
@@ -156257,6 +156418,38 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_quadrant_object",
+      "path": "x",
+      "type": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_quadrant_object",
+      "path": "y",
+      "type": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -156309,13 +156502,13 @@
     }
   },
   "counts": {
-    "properties": 6767,
-    "structured_properties": 416,
+    "properties": 6775,
+    "structured_properties": 418,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 380,
     "retained_relations": 189,
-    "profiles": 156,
+    "profiles": 157,
     "catalogue": 308
   }
 }

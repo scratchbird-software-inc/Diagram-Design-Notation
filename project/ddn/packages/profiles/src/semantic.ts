@@ -239,6 +239,11 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         }
     }
     if (profileId === 'erd.crowfoot@1') for (const l of links) { const ends = object(meta(l.item, 'x_endlabels')); for (const side of ['source', 'target']) { const card = object(object(meta(l.item, 'x_chen'))[side === 'source' ? 'from' : 'to']); const derived = card.min === 1 && card.max === 1 ? 'one' : card.min === 0 && card.max === 1 ? 'zeroone' : card.min === 1 && card.max === 'many' ? 'many' : card.min === 0 && card.max === 'many' ? 'zeromany' : undefined; const mark = getPath(l.item.record, 'properties.' + (side === 'source' ? 'source_mark' : 'target_mark')) ?? object(ends[side]).multiplicity ?? derived; if (mark === undefined) incomplete('Crows-foot connections require both endpoint marks', l.item.ref); else if (!['one', 'zeroone', 'many', 'zeromany'].includes(String(mark))) issue('DDN-CROWFOOT-MARK', 'Unknown crows-foot endpoint mark', l.item.ref); } }
+    if (profileId === 'quadrant.chart@1') for (const n of nodes) {
+        if (role(n) === 'note') continue;
+        const q = object(meta(n, 'x_quadrant'));
+        if (typeof q.x !== 'number' || typeof q.y !== 'number') issue('DDN-QUADRANT-POSITION', 'Quadrant item needs both x_quadrant.x and x_quadrant.y (0 to 1); it is listed under the plot', n.ref, 'warning');
+    }
     if (profileId === 'dimensional.star@1') {
         // Level connectors stay inside one dimension and must not loop; otherwise they are drawn as plain arrows.
         const levels = links.filter(l => role(l.item) === 'part'), next = new Map<string, string[]>();

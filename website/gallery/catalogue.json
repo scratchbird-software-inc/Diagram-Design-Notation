@@ -498,6 +498,14 @@
       "description": "dimensional.star@1: a sales fact with grain and tagged measures in the centre, its Date, Product and Store dimensions around it, a snowflaked Category, a role-playing Date (order date, ship date) and branching level trees drawn inside the dimensions."
     },
     {
+      "id": "quadrant.chart@1",
+      "title": "Feature priorities",
+      "entry": "examples/basics/119-quadrant-chart.ddn",
+      "view": "priorities",
+      "svg": "gallery/profiles/quadrant-chart-1.svg",
+      "description": "quadrant.chart@1: features plotted by effort and value in four named quadrants, with labelled axis ends, an arrow between two items and an item without scores listed under the plot."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -2969,6 +2977,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-118-continuations.ddn.svg"
+    },
+    {
+      "id": "examples-basics-119-quadrant-chart.ddn",
+      "entry": "examples/basics/119-quadrant-chart.ddn",
+      "title": "Feature priorities: value against effort",
+      "views": [
+        {
+          "id": "priorities",
+          "title": "Feature priorities: value against effort",
+          "profile": "quadrant.chart@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-119-quadrant-chart.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

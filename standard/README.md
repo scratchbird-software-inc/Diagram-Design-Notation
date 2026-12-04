@@ -4,7 +4,7 @@ Current language: **ddn-next-1**. Utility API: **1.0**. The reconciled codex and
 
 - [Language reference](language/09-language-reference.md), [grammar](language/10-grammar.ebnf), [consolidated examples](language/examples/consolidated/README.md).
 - [Normalized values and defaults](codex/CONTRACT.md), [properties](codex/PROPERTIES.md), [machine schema](codex/ddn.schema.json).
-- [Core elements](codex/CORE.md), [relations](codex/RELATIONS.md), [roles and profiles](codex/PROFILES.md), [156 profile contracts](codex/profile-contracts.json).
+- [Core elements](codex/CORE.md), [relations](codex/RELATIONS.md), [roles and profiles](codex/PROFILES.md), [157 profile contracts](codex/profile-contracts.json).
 - [Viewer/designer/verifier specification](utilities/README.md), [core ABI](utilities/contracts/core.d.ts), [scene ABI](utilities/contracts/scene.d.ts), [browser ABI](utilities/contracts/browser.d.ts).
 - [All-profile reference](../website/reference/profiles.html), [views and workareas](../website/guide/language.html), [bounded profile coverage](../docs/DDN/PROFILE-COVERAGE.md).
 

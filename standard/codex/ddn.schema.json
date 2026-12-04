@@ -11860,6 +11860,30 @@
               "maxLength": 256
             }
           ]
+        },
+        "x_low": {
+          "$ref": "#/$defs/label"
+        },
+        "x_high": {
+          "$ref": "#/$defs/label"
+        },
+        "y_low": {
+          "$ref": "#/$defs/label"
+        },
+        "y_high": {
+          "$ref": "#/$defs/label"
+        },
+        "q1": {
+          "$ref": "#/$defs/label"
+        },
+        "q2": {
+          "$ref": "#/$defs/label"
+        },
+        "q3": {
+          "$ref": "#/$defs/label"
+        },
+        "q4": {
+          "$ref": "#/$defs/label"
         }
       },
       "required": [],
@@ -12286,6 +12310,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "quadrant.chart@1",
             "dimensional.star@1",
             "panels.pyramid@1",
             "panels.venn@1",
@@ -42482,6 +42507,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "quadrant.chart@1",
             "dimensional.star@1",
             "panels.pyramid@1",
             "panels.venn@1",
@@ -43369,6 +43395,46 @@
                     }
                   ],
                   "x-ddn-property": "P00701",
+                  "x-ddn-storage": "authored"
+                },
+                "x_low": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06768",
+                  "x-ddn-storage": "authored"
+                },
+                "x_high": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06769",
+                  "x-ddn-storage": "authored"
+                },
+                "y_low": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06770",
+                  "x-ddn-storage": "authored"
+                },
+                "y_high": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06771",
+                  "x-ddn-storage": "authored"
+                },
+                "q1": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06772",
+                  "x-ddn-storage": "authored"
+                },
+                "q2": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06773",
+                  "x-ddn-storage": "authored"
+                },
+                "q3": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06774",
+                  "x-ddn-storage": "authored"
+                },
+                "q4": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06775",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -46951,6 +47017,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "quadrant.chart@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_quadrant.chart@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -52108,6 +52213,46 @@
                     }
                   ],
                   "x-ddn-property": "P00701",
+                  "x-ddn-storage": "authored"
+                },
+                "x_low": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06768",
+                  "x-ddn-storage": "authored"
+                },
+                "x_high": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06769",
+                  "x-ddn-storage": "authored"
+                },
+                "y_low": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06770",
+                  "x-ddn-storage": "authored"
+                },
+                "y_high": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06771",
+                  "x-ddn-storage": "authored"
+                },
+                "q1": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06772",
+                  "x-ddn-storage": "authored"
+                },
+                "q2": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06773",
+                  "x-ddn-storage": "authored"
+                },
+                "q3": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06774",
+                  "x-ddn-storage": "authored"
+                },
+                "q4": {
+                  "$ref": "#/$defs/label",
+                  "x-ddn-property": "P06775",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -59420,6 +59565,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_quadrant": {
+          "$ref": "#/$defs/meta_x_quadrant_object"
         }
       },
       "required": [],
@@ -60403,6 +60551,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_quadrant": {
+          "$ref": "#/$defs/partial_meta_x_quadrant_object"
         }
       },
       "required": [],
@@ -218911,6 +219062,92 @@
         }
       },
       "required": [],
+      "additionalProperties": false
+    },
+    "profile_quadrant.chart@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "x_low": {
+          "$ref": "#/$defs/label"
+        },
+        "x_high": {
+          "$ref": "#/$defs/label"
+        },
+        "y_low": {
+          "$ref": "#/$defs/label"
+        },
+        "y_high": {
+          "$ref": "#/$defs/label"
+        },
+        "q1": {
+          "$ref": "#/$defs/label"
+        },
+        "q2": {
+          "$ref": "#/$defs/label"
+        },
+        "q3": {
+          "$ref": "#/$defs/label"
+        },
+        "q4": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_quadrant_object": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_quadrant_object": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
       "additionalProperties": false
     }
   },

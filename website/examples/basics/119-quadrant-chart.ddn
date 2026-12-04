@@ -1,0 +1,50 @@
+version ddn-next-1
+
+view "priorities" as "quadrant.chart@1"
+    with
+        id "priorities"
+        title "Feature priorities: value against effort"
+        projection
+            options
+                x_low "Low effort"
+                x_high "High effort"
+                y_low "Low value"
+                y_high "High value"
+                q1 "Major projects"
+                q2 "Quick wins"
+                q3 "Fill-ins"
+                q4 "Thankless tasks"
+    element "Saved searches"
+        with
+            metadata
+                x_quadrant
+                    x 0.2
+                    y 0.85
+    element "Offline mode"
+        with
+            metadata
+                x_quadrant
+                    x 0.8
+                    y 0.9
+    element "Dark theme"
+        with
+            metadata
+                x_quadrant
+                    x 0.15
+                    y 0.3
+    element "Legacy import"
+        with
+            metadata
+                x_quadrant
+                    x 0.85
+                    y 0.2
+    element "Bulk edit"
+        with
+            metadata
+                x_quadrant
+                    x 0.45
+                    y 0.65
+    element "Audit export"
+    connect "Bulk edit" to "Saved searches"
+        with
+            title "builds on"
