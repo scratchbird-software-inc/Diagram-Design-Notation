@@ -996,6 +996,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/cynefin.domains@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "cynefin.domains@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/quadrant.chart@1",
       "dependencies": [
         "rules-common"
@@ -2100,6 +2110,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "cynefin.domains@1",
     "quadrant.chart@1",
     "dimensional.star@1",
     "panels.pyramid@1",

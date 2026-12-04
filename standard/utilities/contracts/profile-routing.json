@@ -15604,6 +15604,61 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "cynefin.domains@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/cynefin.domains@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/cynefin.domains@1",
+      "schema_definition": "profile_cynefin.domains@1",
+      "catalogue": [
+        "C111"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "The canvas has five domains in the standard arrangement: complex top left, complicated top right, chaotic bottom left, clear bottom right and confusion in the centre. Each domain shows its name and its response pattern; the clear/chaotic boundary is drawn as the cliff.",
+        "Items are placed in the domain named by x_cynefin.domain (clear, complicated, complex, chaotic or confusion) and arranged inside it in source order. An item without a domain is listed under the canvas and gives warning DDN-CYNEFIN-DOMAIN.",
+        "assoc connectors are optional arrows showing movement between items or domains. Notes are drawn beside the canvas."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Cynefin framework: four domains (clear, complicated, complex, chaotic) around a central confusion domain, with the cliff between clear and chaotic; items are placed in a domain. Display only: domains are authored, never assessed.",
+      "exclusions": [
+        "assessing which domain applies",
+        "positions inside a domain",
+        "older domain names (simple, obvious, disorder)"
+      ],
+      "editor_requirements": [
+        "Create items and choose each item's domain."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "cynefin-domains"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/cynefin-domains-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "quadrant.chart@1",
       "method": "MT01",
       "workarea": "WA01",
@@ -15615,7 +15670,7 @@
       "contract": "../2026-10-property-codex/profile-contracts.json#/quadrant.chart@1",
       "schema_definition": "profile_quadrant.chart@1",
       "catalogue": [
-        "BF018"
+        "C035"
       ],
       "related_catalogue": [],
       "admitted_roles": [

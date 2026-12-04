@@ -12310,6 +12310,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "cynefin.domains@1",
             "quadrant.chart@1",
             "dimensional.star@1",
             "panels.pyramid@1",
@@ -42507,6 +42508,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "cynefin.domains@1",
             "quadrant.chart@1",
             "dimensional.star@1",
             "panels.pyramid@1",
@@ -47017,6 +47019,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "cynefin.domains@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_cynefin.domains@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -59568,6 +59609,9 @@
         },
         "x_quadrant": {
           "$ref": "#/$defs/meta_x_quadrant_object"
+        },
+        "x_cynefin": {
+          "$ref": "#/$defs/meta_x_cynefin_object"
         }
       },
       "required": [],
@@ -60554,6 +60598,9 @@
         },
         "x_quadrant": {
           "$ref": "#/$defs/partial_meta_x_quadrant_object"
+        },
+        "x_cynefin": {
+          "$ref": "#/$defs/partial_meta_x_cynefin_object"
         }
       },
       "required": [],
@@ -219146,6 +219193,68 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_cynefin.domains@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_cynefin_object": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "enum": [
+            "clear",
+            "complicated",
+            "complex",
+            "chaotic",
+            "confusion"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_cynefin_object": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "enum": [
+            "clear",
+            "complicated",
+            "complex",
+            "chaotic",
+            "confusion"
+          ]
         }
       },
       "additionalProperties": false

@@ -150977,6 +150977,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "cynefin.domains@1",
           "quadrant.chart@1",
           "dimensional.star@1",
           "panels.pyramid@1",
@@ -156450,6 +156451,27 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_cynefin_object",
+      "path": "domain",
+      "type": {
+        "type": "string",
+        "enum": [
+          "clear",
+          "complicated",
+          "complex",
+          "chaotic",
+          "confusion"
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -156503,12 +156525,12 @@
   },
   "counts": {
     "properties": 6775,
-    "structured_properties": 418,
+    "structured_properties": 419,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 380,
     "retained_relations": 189,
-    "profiles": 157,
+    "profiles": 158,
     "catalogue": 308
   }
 }

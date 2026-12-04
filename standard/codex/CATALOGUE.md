@@ -78,7 +78,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C032 | Nominal group technique | GO |  | 31 / 25 |
 | C033 | Multivoting | GO |  | 29 / 24 |
 | C034 | Decision matrices | GO | matrix.crud@1, matrix.relations@1 | 31 / 22 |
-| C035 | Impact-effort comparisons | GO |  | 32 / 23 |
+| C035 | Impact-effort comparisons | GO | quadrant.chart@1 | 32 / 23 |
 | C036 | 1-2-4-All | GO |  | 32 / 22 |
 | C037 | EventStorming | GO |  | 35 / 26 |
 | C038 | Interrelationship diagrams | GO |  | 31 / 22 |
@@ -154,7 +154,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C108 | Risk response planning | GO |  | 32 / 25 |
 | C109 | Incident response | GO |  | 36 / 27 |
 | C110 | Postmortems | GO |  | 34 / 23 |
-| C111 | Problem management | GO |  | 37 / 26 |
+| C111 | Problem management | GO | cynefin.domains@1 | 37 / 26 |
 | C112 | Request management | GO |  | 36 / 26 |
 | C113 | Monitoring and event management | GO |  | 34 / 28 |
 | C114 | Change enablement | GO |  | 34 / 22 |
@@ -218,7 +218,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | BF015 | shape contours and classifier compartments | PRESERVE-SCOPE |  | 5 / 4 |
 | BF016 | binary scalar Chen source-linked occurrences | PRESERVE-SCOPE |  | 4 / 3 |
 | BF017 | derived RACI CRUD relation matrices | PRESERVE-SCOPE | matrix.crud@1, matrix.relations@1 | 4 / 3 |
-| BF018 | BCG/Ansoff/TOWS quadrant matrices via matrix.bcg@1, matrix.ansoff@1, matrix.tows@1 (declared category axes, DDN-PJ082) | PRESERVE-SCOPE | quadrant.chart@1 | 4 / 3 |
+| BF018 | BCG/Ansoff/TOWS quadrant matrices via matrix.bcg@1, matrix.ansoff@1, matrix.tows@1 (declared category axes, DDN-PJ082) | PRESERVE-SCOPE |  | 4 / 3 |
 | BF019 | record tables with safe bindings and explicit missing policies | PRESERVE-SCOPE |  | 4 / 3 |
 | BF020 | spanning panel compositor | PRESERVE-SCOPE |  | 4 / 3 |
 | BF021 | native bar line area point pie donut and UTC intervals | PRESERVE-SCOPE |  | 4 / 3 |
