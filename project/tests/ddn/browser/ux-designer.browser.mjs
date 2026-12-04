@@ -58,6 +58,8 @@ test('palette creation pins the element in one undoable command and opens inline
     await page.waitForFunction(before => uxFixture.runtime.sources().files[0].text === before, before[0]);
     await fixture.getByRole('button', { name: 'Redo', exact: true }).click();
     await page.waitForFunction(after => uxFixture.runtime.sources().files[0].text === after, after[0]);
+    // The scene follows the source asynchronously: wait for it rather than reading it at once (a race under load).
+    await page.waitForFunction(() => uxFixture.handle.scene().entries.filter(e => e.definition.owner === 'definition').length === 1, undefined, { timeout: 5000 }).catch(() => {});
     assert.equal(await page.evaluate(() => uxFixture.handle.scene().entries.filter(e => e.definition.owner === 'definition').length), 1);
 });
 

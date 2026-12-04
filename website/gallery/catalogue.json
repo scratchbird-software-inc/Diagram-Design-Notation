@@ -546,6 +546,14 @@
       "description": "agent.flow@1: a support workflow with a triage agent, a decision, refund and answer agents, a human approval, and the model, tool and memory the agents call."
     },
     {
+      "id": "event.model@1",
+      "title": "Online shop event model",
+      "entry": "examples/basics/125-event-model.ddn",
+      "view": "shop",
+      "svg": "gallery/profiles/event-model-1.svg",
+      "description": "event.model@1: an Event Modeling timeline for sign-up, ordering and shipping, with screens and an automation, commands, events in two streams, and read models."
+    },
+    {
       "id": "event.tree@1",
       "title": "Alarm event tree",
       "entry": "examples/basics/53-fault-event-tree.ddn",
@@ -3107,6 +3115,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-124-agent-flow.ddn.svg"
+    },
+    {
+      "id": "examples-basics-125-event-model.ddn",
+      "entry": "examples/basics/125-event-model.ddn",
+      "title": "Online shop: sign-up, order and shipping",
+      "views": [
+        {
+          "id": "shop",
+          "title": "Online shop: sign-up, order and shipping",
+          "profile": "event.model@1",
+          "elements": 0,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-125-event-model.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",

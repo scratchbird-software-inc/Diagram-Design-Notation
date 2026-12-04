@@ -10713,7 +10713,12 @@
         "agent.tool",
         "agent.model",
         "agent.human",
-        "agent.memory"
+        "agent.memory",
+        "em.command",
+        "em.event",
+        "em.view",
+        "em.screen",
+        "em.automation"
       ]
     },
     "data_property_5": {
@@ -11044,7 +11049,8 @@
         "navigation",
         "agent.flow",
         "agent.call",
-        "agent.handoff"
+        "agent.handoff",
+        "em.flow"
       ]
     },
     "data_property_36": {
@@ -12335,6 +12341,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "event.model@1",
             "agent.flow@1",
             "git.history@1",
             "block.grid@1",
@@ -14885,7 +14892,13 @@
             "agent.memory",
             "agent.flow",
             "agent.call",
-            "agent.handoff"
+            "agent.handoff",
+            "em.command",
+            "em.event",
+            "em.view",
+            "em.screen",
+            "em.automation",
+            "em.flow"
           ]
         },
         "content": {
@@ -20631,6 +20644,40 @@
           "if": {
             "properties": {
               "role": {
+                "const": "em.event"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL19"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_em.event"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_em.event"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
                 "const": "agent.start"
               },
               "category": {
@@ -20753,6 +20800,40 @@
               },
               "properties": {
                 "$ref": "#/$defs/data_properties_kind_flow.process"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "em.command"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL17"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_em.command"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_em.command"
               },
               "qualifiers": {
                 "type": "object",
@@ -22807,6 +22888,40 @@
           "if": {
             "properties": {
               "role": {
+                "const": "em.automation"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL16"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_em.automation"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_em.automation"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
                 "const": "agent.model"
               },
               "category": {
@@ -22875,6 +22990,40 @@
           "if": {
             "properties": {
               "role": {
+                "const": "em.screen"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL16"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_em.screen"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_em.screen"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
                 "const": "c4.store"
               },
               "category": {
@@ -22895,6 +23044,40 @@
               },
               "properties": {
                 "$ref": "#/$defs/data_properties_kind_c4.store"
+              },
+              "qualifiers": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "em.view"
+              },
+              "category": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/content_EL12"
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_kind_em.view"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_kind_em.view"
               },
               "qualifiers": {
                 "type": "object",
@@ -33068,6 +33251,41 @@
           "if": {
             "properties": {
               "role": {
+                "const": "em.flow"
+              },
+              "category": {
+                "const": "relation"
+              }
+            },
+            "required": [
+              "role",
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "metadata": {
+                "$ref": "#/$defs/metadata_partial_relation_em.flow"
+              },
+              "properties": {
+                "$ref": "#/$defs/data_properties_relation_em.flow"
+              },
+              "qualifiers": {
+                "$ref": "#/$defs/qualifiers_RL17"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
                 "const": "agent.handoff"
               },
               "category": {
@@ -41685,7 +41903,8 @@
                   "navigation",
                   "agent.flow",
                   "agent.call",
-                  "agent.handoff"
+                  "agent.handoff",
+                  "em.flow"
                 ]
               }
             }
@@ -42135,7 +42354,12 @@
                   "agent.tool",
                   "agent.model",
                   "agent.human",
-                  "agent.memory"
+                  "agent.memory",
+                  "em.command",
+                  "em.event",
+                  "em.view",
+                  "em.screen",
+                  "em.automation"
                 ]
               }
             }
@@ -42900,6 +43124,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "event.model@1",
             "agent.flow@1",
             "git.history@1",
             "block.grid@1",
@@ -47436,6 +47661,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "event.model@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_event.model@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -222491,6 +222755,1640 @@
       "additionalProperties": true
     },
     "profile_agent.flow@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_kind_em.command": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/meta_x_continuation_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/meta_x_gateway_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/meta_x_subdiagram_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/meta_x_use_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/meta_x_bands_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_em.command": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/partial_meta_x_continuation_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/partial_meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/partial_meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/partial_meta_x_gateway_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/partial_meta_x_subdiagram_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/partial_meta_x_use_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/partial_meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/partial_meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/partial_meta_x_bands_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_em.command": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind_em.command": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL17"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_em.command"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_em.command"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "metadata_kind_em.event": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/meta_x_continuation_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/meta_x_gateway_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/meta_x_subdiagram_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/meta_x_use_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/meta_x_bands_object"
+        },
+        "x_em": {
+          "$ref": "#/$defs/meta_x_em_em_event"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_em.event": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_continuation": {
+          "$ref": "#/$defs/partial_meta_x_continuation_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_partition": {
+          "$ref": "#/$defs/partial_meta_x_partition_object"
+        },
+        "x_event": {
+          "$ref": "#/$defs/partial_meta_x_event_object"
+        },
+        "x_gateway": {
+          "$ref": "#/$defs/partial_meta_x_gateway_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_subdiagram": {
+          "$ref": "#/$defs/partial_meta_x_subdiagram_object"
+        },
+        "x_use": {
+          "$ref": "#/$defs/partial_meta_x_use_object"
+        },
+        "x_activity": {
+          "$ref": "#/$defs/partial_meta_x_activity_object"
+        },
+        "x_io": {
+          "$ref": "#/$defs/partial_meta_x_io_object"
+        },
+        "x_bands": {
+          "$ref": "#/$defs/partial_meta_x_bands_object"
+        },
+        "x_em": {
+          "$ref": "#/$defs/partial_meta_x_em_em_event"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_em.event": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind_em.event": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL19"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_em.event"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_em.event"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "metadata_kind_em.view": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/meta_x_c4tag_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_em.view": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/partial_meta_x_c4tag_object"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_em.view": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind_em.view": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL12"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_em.view"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_em.view"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "metadata_kind_em.screen": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/meta_x_c4tag_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_em": {
+          "$ref": "#/$defs/meta_x_em_em_screen"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_em.screen": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/partial_meta_x_c4tag_object"
+        },
+        "x_timeconstraint": {
+          "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_em": {
+          "$ref": "#/$defs/partial_meta_x_em_em_screen"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_em.screen": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind_em.screen": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL16"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_em.screen"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_em.screen"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "metadata_kind_em.automation": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/meta_x_sets_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/meta_x_icon_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/meta_x_c4tag_object"
+        },
+        "x_em": {
+          "$ref": "#/$defs/meta_x_em_em_automation"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_kind_em.automation": {
+      "type": "object",
+      "properties": {
+        "x_requirement": {
+          "$ref": "#/$defs/partial_meta_x_requirement_object"
+        },
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_object"
+        },
+        "x_category": {
+          "$ref": "#/$defs/partial_meta_x_category_object"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_object"
+        },
+        "x_sets": {
+          "$ref": "#/$defs/partial_meta_x_sets_object"
+        },
+        "x_icon": {
+          "$ref": "#/$defs/partial_meta_x_icon_object"
+        },
+        "x_c4tag": {
+          "$ref": "#/$defs/partial_meta_x_c4tag_object"
+        },
+        "x_em": {
+          "$ref": "#/$defs/partial_meta_x_em_em_automation"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_kind_em.automation": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_4"
+        },
+        "level": {
+          "$ref": "#/$defs/data_property_5"
+        },
+        "maturity": {
+          "$ref": "#/$defs/data_property_6"
+        },
+        "meaning": {
+          "$ref": "#/$defs/data_property_7"
+        },
+        "workload": {
+          "$ref": "#/$defs/data_property_8"
+        },
+        "role": {
+          "$ref": "#/$defs/data_property_9"
+        },
+        "location": {
+          "$ref": "#/$defs/data_property_10"
+        },
+        "distribution": {
+          "$ref": "#/$defs/data_property_11"
+        },
+        "representation": {
+          "$ref": "#/$defs/data_property_12"
+        },
+        "allowed_values": {
+          "$ref": "#/$defs/data_property_27"
+        },
+        "unit": {
+          "$ref": "#/$defs/data_property_28"
+        },
+        "normalization": {
+          "$ref": "#/$defs/data_property_29"
+        },
+        "equality": {
+          "$ref": "#/$defs/data_property_30"
+        },
+        "platform": {
+          "$ref": "#/$defs/data_property_31"
+        },
+        "platform_version": {
+          "$ref": "#/$defs/data_property_32"
+        },
+        "precision": {
+          "$ref": "#/$defs/data_property_33"
+        },
+        "scale": {
+          "$ref": "#/$defs/data_property_34"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "provider": {
+          "$ref": "#/$defs/data_property_65"
+        },
+        "region": {
+          "$ref": "#/$defs/data_property_66"
+        },
+        "environment": {
+          "$ref": "#/$defs/data_property_67"
+        },
+        "partition_key": {
+          "$ref": "#/$defs/data_property_68"
+        },
+        "partition_rule": {
+          "$ref": "#/$defs/data_property_69"
+        },
+        "replication_factor": {
+          "$ref": "#/$defs/data_property_70"
+        },
+        "replica_role": {
+          "$ref": "#/$defs/data_property_71"
+        },
+        "consistency": {
+          "$ref": "#/$defs/data_property_72"
+        },
+        "residency": {
+          "$ref": "#/$defs/data_property_73"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "depth": {
+          "$ref": "#/$defs/data_property_107"
+        },
+        "instance_type": {
+          "$ref": "#/$defs/data_property_110"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/data_property_111"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind_em.automation": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/content_EL16"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_kind_em.automation"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_kind_em.automation"
+        },
+        "qualifiers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "metadata_relation_em.flow": {
+      "type": "object",
+      "properties": {
+        "x_record": {
+          "$ref": "#/$defs/meta_x_record_relation"
+        },
+        "x_assignment": {
+          "$ref": "#/$defs/meta_x_assignment_relation"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/meta_x_diagram_relation"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata_partial_relation_em.flow": {
+      "type": "object",
+      "properties": {
+        "x_record": {
+          "$ref": "#/$defs/partial_meta_x_record_relation"
+        },
+        "x_assignment": {
+          "$ref": "#/$defs/partial_meta_x_assignment_relation"
+        },
+        "x_diagram": {
+          "$ref": "#/$defs/partial_meta_x_diagram_relation"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "data_properties_relation_em.flow": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "$ref": "#/$defs/data_property_1"
+        },
+        "description": {
+          "$ref": "#/$defs/data_property_2"
+        },
+        "aliases": {
+          "$ref": "#/$defs/data_property_3"
+        },
+        "kind": {
+          "$ref": "#/$defs/data_property_35"
+        },
+        "source_mark": {
+          "$ref": "#/$defs/data_property_36"
+        },
+        "target_mark": {
+          "$ref": "#/$defs/data_property_37"
+        },
+        "enforcement": {
+          "$ref": "#/$defs/data_property_38"
+        },
+        "scope": {
+          "$ref": "#/$defs/data_property_39"
+        },
+        "source_min": {
+          "$ref": "#/$defs/data_property_40"
+        },
+        "source_max": {
+          "$ref": "#/$defs/data_property_41"
+        },
+        "target_min": {
+          "$ref": "#/$defs/data_property_42"
+        },
+        "target_max": {
+          "$ref": "#/$defs/data_property_43"
+        },
+        "capture": {
+          "$ref": "#/$defs/data_property_44"
+        },
+        "transport": {
+          "$ref": "#/$defs/data_property_45"
+        },
+        "transformation": {
+          "$ref": "#/$defs/data_property_46"
+        },
+        "cadence": {
+          "$ref": "#/$defs/data_property_47"
+        },
+        "delivery": {
+          "$ref": "#/$defs/data_property_48"
+        },
+        "payload": {
+          "$ref": "#/$defs/data_property_49"
+        },
+        "ordering": {
+          "$ref": "#/$defs/data_property_50"
+        },
+        "initial_load": {
+          "$ref": "#/$defs/data_property_51"
+        },
+        "delete_handling": {
+          "$ref": "#/$defs/data_property_52"
+        },
+        "retry": {
+          "$ref": "#/$defs/data_property_53"
+        },
+        "freshness": {
+          "$ref": "#/$defs/data_property_54"
+        },
+        "temporal": {
+          "$ref": "#/$defs/data_property_55"
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "valid": {
+              "$ref": "#/$defs/data_property_57"
+            },
+            "recorded": {
+              "$ref": "#/$defs/data_property_58"
+            },
+            "retention": {
+              "$ref": "#/$defs/data_property_59"
+            },
+            "event": {
+              "$ref": "#/$defs/data_property_60"
+            },
+            "arrival": {
+              "$ref": "#/$defs/data_property_61"
+            },
+            "processing": {
+              "$ref": "#/$defs/data_property_62"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "snapshot_at": {
+          "$ref": "#/$defs/data_property_63"
+        },
+        "recovery_window": {
+          "$ref": "#/$defs/data_property_64"
+        },
+        "owner": {
+          "$ref": "#/$defs/data_property_74"
+        },
+        "classification": {
+          "$ref": "#/$defs/data_property_75"
+        },
+        "contract": {
+          "$ref": "#/$defs/data_property_76"
+        },
+        "quality": {
+          "$ref": "#/$defs/data_property_77"
+        },
+        "dialect": {
+          "$ref": "#/$defs/data_property_78"
+        },
+        "definition": {
+          "$ref": "#/$defs/data_property_79"
+        },
+        "parameters": {
+          "$ref": "#/$defs/data_property_80"
+        },
+        "refresh": {
+          "$ref": "#/$defs/data_property_81"
+        },
+        "index_method": {
+          "$ref": "#/$defs/data_property_82"
+        },
+        "motion": {
+          "$ref": "#/$defs/data_property_100"
+        },
+        "marker": {
+          "$ref": "#/$defs/data_property_101"
+        },
+        "marker_size": {
+          "$ref": "#/$defs/data_property_102"
+        },
+        "marker_color": {
+          "$ref": "#/$defs/data_property_103"
+        },
+        "rate": {
+          "$ref": "#/$defs/data_property_104"
+        },
+        "speed": {
+          "$ref": "#/$defs/data_property_105"
+        },
+        "pulse_color": {
+          "$ref": "#/$defs/data_property_106"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "relation_em.flow": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata_partial_relation_em.flow"
+        },
+        "properties": {
+          "$ref": "#/$defs/data_properties_relation_em.flow"
+        },
+        "qualifiers": {
+          "$ref": "#/$defs/qualifiers_RL17"
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "meta_x_em_em_screen": {
+      "type": "object",
+      "properties": {
+        "lane": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_em_em_screen": {
+      "type": "object",
+      "properties": {
+        "lane": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_em_em_automation": {
+      "type": "object",
+      "properties": {
+        "lane": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_em_em_automation": {
+      "type": "object",
+      "properties": {
+        "lane": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_em_em_event": {
+      "type": "object",
+      "properties": {
+        "lane": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_em_em_event": {
+      "type": "object",
+      "properties": {
+        "lane": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_event.model@1": {
       "type": "object",
       "properties": {
         "inputs": {

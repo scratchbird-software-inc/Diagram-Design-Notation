@@ -406,7 +406,12 @@
         "agent.tool",
         "agent.model",
         "agent.human",
-        "agent.memory"
+        "agent.memory",
+        "em.command",
+        "em.event",
+        "em.view",
+        "em.screen",
+        "em.automation"
       ],
       "relation_roles": [
         "ack",
@@ -596,7 +601,8 @@
         "write",
         "agent.flow",
         "agent.call",
-        "agent.handoff"
+        "agent.handoff",
+        "em.flow"
       ],
       "rule_requirements": [
         "Native DDN retains its complete 153-kind vocabulary, 91 relationship roles, facets, members, ports, samples, containment, routing, frames and embedded-view occurrences. A native dataset view role and a placed presentation view remain different concepts.",
@@ -15611,6 +15617,64 @@
         "crows-foot"
       ],
       "witness": "../2026-10-profile-contracts/examples/erd-crowfoot-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "event.model@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/event.model@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/event.model@1",
+      "schema_definition": "profile_event.model@1",
+      "catalogue": [
+        "C037"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "em.command",
+        "em.event",
+        "em.view",
+        "em.screen",
+        "em.automation"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "em.flow"
+      ],
+      "rule_requirements": [
+        "Three bands, top to bottom: screens (em.screen) and automations (em.automation) in actor lanes; commands (em.command) and read models (em.view); events (em.event) in stream lanes. x_em.lane names the lane (defaults User, Automation, Events). Time runs left to right in source order; an element joins the column of the element that flows into it when its band is free there.",
+        "em.flow arrows follow the method: screen or automation to command, command to event, event to read model, read model to screen or automation; any other pair is error DDN-EM-FLOW. A command without a resulting event (DDN-EM-COMMAND) or a read model fed by no event (DDN-EM-VIEW) gives a warning."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Event Modeling: a timeline left to right in three bands: screens and automations per actor lane, commands and read models, and events per stream lane. Drawn model only: nothing generates code.",
+      "exclusions": [
+        "code or schema generation",
+        "given/when/then scenarios",
+        "slice specifications"
+      ],
+      "editor_requirements": [
+        "Create screens, commands, events and read models along the timeline; set lanes; connect them."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "event-model"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/event-model-v1/witness.json",
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {

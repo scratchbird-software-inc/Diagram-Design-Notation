@@ -1,0 +1,59 @@
+version ddn-next-1
+
+view "shop" as "event.model@1"
+    with
+        id "shop"
+        title "Online shop: sign-up, order and shipping"
+    element "Sign-up form" as em.screen
+        with
+            metadata
+                x_em
+                    lane "Customer"
+    element "Register" as em.command
+    element "Customer registered" as em.event
+        with
+            content
+                form "definition"
+            metadata
+                x_em
+                    lane "Account"
+    element "Customer profile" as em.view
+    element "Shop page" as em.screen
+        with
+            metadata
+                x_em
+                    lane "Customer"
+    element "Place order" as em.command
+    element "Order placed" as em.event
+        with
+            content
+                form "definition"
+            metadata
+                x_em
+                    lane "Order"
+    element "Orders to ship" as em.view
+    element "Shipping process" as em.automation
+        with
+            metadata
+                x_em
+                    lane "Fulfilment"
+    element "Ship order" as em.command
+    element "Order shipped" as em.event
+        with
+            content
+                form "definition"
+            metadata
+                x_em
+                    lane "Order"
+    element "Order status" as em.view
+    connect "Sign-up form" to "Register"
+    connect "Register" to "Customer registered"
+    connect "Customer registered" to "Customer profile"
+    connect "Customer profile" to "Shop page"
+    connect "Shop page" to "Place order"
+    connect "Place order" to "Order placed"
+    connect "Order placed" to "Orders to ship"
+    connect "Orders to ship" to "Shipping process"
+    connect "Shipping process" to "Ship order"
+    connect "Ship order" to "Order shipped"
+    connect "Order shipped" to "Order status"
