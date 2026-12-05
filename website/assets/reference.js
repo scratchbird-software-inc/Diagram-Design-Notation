@@ -63,7 +63,7 @@
                 swatch.append(preview);
                 swatch.title = 'Base contour from the current renderer; open its profile for complete context';
                 const text = element('div');
-                text.append(element('h3', item.name || item.role), element('code', item.role), element('p', item.meaning ? 'Recorded core meaning: ' + item.meaning : item.category));
+                text.append(element('h3', item.name || item.role), element('code', item.role), element('p', item.meaning ? item.meaning : item.category));
                 const meta = element('p', `${item.category} · ${item.profiles.length} profile${item.profiles.length === 1 ? '' : 's'}`, 'role-meta');
                 text.append(meta);
                 const link = element('a', 'Role contract');

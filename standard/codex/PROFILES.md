@@ -41,6 +41,8 @@
 | uml.usecase@3 | graph | MT02 | {} |
 | chen.binary@2 | chen | MT03 | {} |
 | chen.nary@3 | chen | MT03 | {} |
+| chebotko.conceptual@1 | chen | MT22 | {} |
+| chebotko.logical@1 | graph | MT22 | {} |
 | flow.documented@2 | graph | MT04 | {} |
 | chart.gauge@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"gauge"},"projection.options.x_type":{"kind":"literal","value":"category"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal", |
 | chart.candlestick@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"candlestick"},"projection.options.x_type":{"kind":"literal","value":"category"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"lit |
