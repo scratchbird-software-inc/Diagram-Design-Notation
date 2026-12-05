@@ -215,6 +215,8 @@ qualification claim.
 
 ## View layout selection — 25 October 2026
 
+*Superseded 2026-12-04 (owner, designer plan D4):* the separate layout step was removed from view creation; a view's surface is an ordinary view property (`surface.preset`), dynamic by default. Workarea setup now creates views, dashboards (composed views) and data sources. The text below is kept as the record of the earlier decision.
+
 View creation selects a surface layout before selecting the diagram method and profile. Dynamic preserves content-sized views. Open dashboard recipes provide HD, Full HD, 2K, QHD, 4K UHD and 8K UHD dimensions with shared logical typography and display scaling. Fixed surfaces fit content without growing their outer extent. Source stores only the selected preset unless the author overrides a setting. Physical-page and presentation tiles remain disabled in the open designer. See the [surface contract](../../standard/codex/VIEW-SURFACES.md).
 
 A fixed surface applies a presentation transform after diagram layout; designer edits invert that transform to keep source positions and sizes in logical units. Workarea placement coordinates remain independent. Save/reopen and capture retain the selected surface.

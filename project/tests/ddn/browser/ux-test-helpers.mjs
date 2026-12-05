@@ -21,25 +21,34 @@ export async function openSample(page, name = 'ERD whiteboard') {
 }
 
 /** Complete the document-mode steps, leaving the method/type chooser open. */
-export async function chooseNewDocument(page, {mode = 'workarea', name = 'Untitled', layout = 'dynamic'} = {}) {
+/** New document → a standalone view → the "Choose diagram type" dialog (designer plan D4: no layout step). */
+export async function chooseNewDocument(page, {mode = 'standalone', name = 'Untitled'} = {}) {
+    if (mode !== 'standalone') throw Error('Workarea setup has its own flow since designer plan D4; use createWorkarea.');
     const first = page.getByRole('dialog', {name: 'New document', exact: true});
     await first.getByLabel('Workarea name', {exact: true}).fill(name);
-    await first.getByRole('button', {name: mode === 'standalone' ? 'Create Standalone View' : 'Create WorkArea', exact: true}).click();
-    if (mode === 'workarea') {
-        const setup = page.getByRole('dialog', {name: 'Create WorkArea', exact: true});
-        await setup.getByRole('button', {name: 'Apply', exact: true}).click();
-    }
-    await chooseViewLayout(page, layout);
+    await first.getByRole('button', {name: 'Create Standalone View', exact: true}).click();
     const chooser = page.getByRole('dialog', {name: 'Choose diagram type', exact: true});
     await chooser.waitFor();
     return chooser;
 }
 
+/** New document → Create WorkArea → one view of `profile` named `view` → Create (designer plan D4). */
+export async function createWorkarea(page, {name = 'Untitled', view = 'View 1', profile = 'ddn@1', method = 'MT01'} = {}) {
+    const first = page.getByRole('dialog', {name: 'New document', exact: true});
+    await first.getByLabel('Workarea name', {exact: true}).fill(name);
+    await first.getByRole('button', {name: 'Create WorkArea', exact: true}).click();
+    const setup = page.getByRole('dialog', {name: 'Create WorkArea', exact: true});
+    await setup.getByLabel('Name of view 1', {exact: true}).fill(view);
+    await setup.getByRole('button', {name: 'Choose the type of view 1', exact: true}).click();
+    const picker = page.getByRole('dialog', {name: 'Choose diagram type', exact: true});
+    await selectDiagramProfile(picker, profile, method); await picker.getByRole('button', {name: 'Choose', exact: true}).click(); await picker.waitFor({state: 'detached'});
+    await setup.getByRole('button', {name: 'Create', exact: true}).click(); await setup.waitFor({state: 'detached'});
+}
+
+/** Designer plan D4 removed the separate layout step: views are dynamic unless the source sets surface.preset. */
 export async function chooseViewLayout(scope, preset = 'dynamic') {
-    const dialog = scope.getByRole('dialog', {name: 'Choose view layout', exact: true});
-    await dialog.locator(`button[data-surface-preset="${preset}"]`).click();
-    await dialog.getByRole('button', {name: 'Continue', exact: true}).click();
-    await dialog.waitFor({state: 'detached'});
+    if (preset !== 'dynamic') throw Error('The layout step was removed (designer plan D4); set surface.preset in the source instead.');
+    if (await scope.getByRole('dialog', {name: 'Choose view layout', exact: true}).count()) throw Error('The removed layout step appeared.');
 }
 
 export async function moreAction(scope, name) {

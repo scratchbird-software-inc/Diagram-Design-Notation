@@ -1,4 +1,4 @@
-import {chooseNewDocument, chooseViewLayout, fileAction, selectDiagramProfile} from './ux-test-helpers.mjs';
+import {createWorkarea, chooseNewDocument, chooseViewLayout, fileAction, selectDiagramProfile} from './ux-test-helpers.mjs';
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
@@ -22,11 +22,13 @@ async function session(width=1440, theme='dark') {
 const source=page=>page.locator('#ddn-source');
 async function create(page,preset='dynamic',name='Sales') {
     await fileAction(page,'New diagram…',{replace:true});
-    const type=await chooseNewDocument(page,{mode:'standalone',layout:preset});
+    const type=await chooseNewDocument(page,{mode:'standalone'});
     await selectDiagramProfile(type);
     await type.getByLabel('View name',{exact:true}).fill(name);
     await type.getByRole('button',{name:'Create view',exact:true}).click();
     await type.waitFor({state:'detached'});
+    // Designer plan D4: a fixed surface is set in the source, not in a creation step.
+    if(preset!=='dynamic'){await source(page).fill((await source(page).inputValue()).replace('erd "'+name+'"\n','erd "'+name+'"\n    with\n        surface.preset '+preset+'\n'));await source(page).press('Control+Enter');await page.waitForFunction(p=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.some(e=>e.definition.owner==='view'&&e.effective.surface.preset===p),preset);}
     await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).whenRendered());
 }
 async function load(page,text) {
@@ -64,16 +66,18 @@ test('dashboard choices save compact source and reopen/capture at exact target d
     }finally{await s.close();}
 });
 
-test('dynamic stays compact, while added dashboard views keep their own surface settings',async()=>{
+test('dynamic stays compact, while a view keeps its own surface settings set in the source',async()=>{
     const s=await session();const {page}=s;
     try{
         await fileAction(page,'New diagram…');
-        const type=await chooseNewDocument(page);await selectDiagramProfile(type);
-        await type.getByLabel('View name').fill('Dynamic');await type.getByRole('button',{name:'Create view',exact:true}).click();await type.waitFor({state:'detached'});
+        await createWorkarea(page,{view:'Dynamic'});
         assert.doesNotMatch(await source(page).inputValue(),/surface\./);
-        await page.getByRole('button',{name:'Add view',exact:true}).click();await chooseViewLayout(page,'tv-fhd');
+        await page.getByRole('button',{name:'Add view',exact:true}).click();await chooseViewLayout(page);
         const add=page.getByRole('dialog',{name:'Add view',exact:true});await selectDiagramProfile(add,'mindmap.basic@1');await add.getByLabel('Unique view name').fill('Dashboard');
         await add.getByRole('button',{name:'Apply',exact:true}).click();await add.waitFor({state:'detached'});
+        // The surface is an ordinary view property (designer plan D4): set it in the source.
+        await source(page).fill((await source(page).inputValue()).replace(/mindmap "?Dashboard"?\n/,match=>match+'    with\n        surface.preset tv-fhd\n'));await source(page).press('Control+Enter');
+        await page.waitForFunction(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.some(e=>e.definition.owner==='view'&&e.definition.record.name==='Dashboard'&&e.effective.surface.preset==='tv-fhd'));
         const frames=await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.filter(e=>e.definition.owner==='view').map(e=>({name:e.definition.record.name,bounds:e.item.bounds,preset:e.effective.surface.preset})));
         assert.equal(frames.length,2);assert.equal(frames.find(f=>f.name==='Dynamic').preset,'dynamic');
         assert.equal(frames.find(f=>f.name==='Dashboard').bounds.width,1920);assert.equal(frames.find(f=>f.name==='Dashboard').bounds.height,1080);
@@ -105,26 +109,16 @@ test('scaled dashboards preserve logical coordinates during keyboard movement, d
     }finally{await s.close();}
 });
 
-for(const [width,theme] of [[1440,'dark'],[375,'light']])test(`layout previews offer only the open surfaces and are accessible at ${width}px in ${theme}`,async()=>{
+for(const [width,theme] of [[1440,'dark'],[375,'light']])test(`a standalone view goes straight to the diagram type at ${width}px in ${theme} (no layout step)`,async()=>{
     const s=await session(width,theme);const {page}=s;
     try{
         await page.getByRole('button',{name:'New document…',exact:true}).click();
         const first=page.getByRole('dialog',{name:'New document',exact:true});await first.getByLabel('Workarea name').fill('Operations');await first.getByRole('button',{name:'Create Standalone View',exact:true}).click();
-        const layout=page.getByRole('dialog',{name:'Choose view layout',exact:true});await layout.waitFor();
-        assert.equal(await layout.locator('button[data-surface-preset]').count(),7);
-        assert.equal(await layout.locator('button[data-layout]').count(),7,'only the open surfaces');
-        assert.equal(await layout.locator('[aria-disabled="true"]').count(),0);
-        for(const name of ['Letter','A4','Widescreen'])assert.equal(await layout.getByRole('button',{name,exact:true}).count(),0,name);
-        const tile=layout.locator('button[data-surface-preset]').first();await tile.focus();await layout.getByRole('tooltip').waitFor();
-        const hintBounds=await layout.getByRole('tooltip').boundingBox(), formBounds=await layout.boundingBox();
-        assert.ok(hintBounds.y>=formBounds.y && hintBounds.y+hintBounds.height<=formBounds.y+formBounds.height);
-        await layout.locator('button[data-surface-preset="tv-4k"]').click();
-        await layout.getByRole('button',{name:'Continue',exact:true}).click();
-        const type=page.getByRole('dialog',{name:'Choose diagram type',exact:true});await type.getByRole('button',{name:'Back',exact:true}).click();
-        assert.equal(await layout.locator('button[data-surface-preset="tv-4k"]').getAttribute('aria-pressed'),'true');
-        const bounds=await layout.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+.5);assert.ok(bounds.y>=0&&bounds.y+bounds.height<=1000+.5);
-        await layout.locator('button[data-surface-preset="tv-4k"]').focus();
-        await page.screenshot({path:join(reports,`layout-chooser-${width}-${theme}.png`)});
-        await layout.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await source(page).inputValue(),'');
+        const type=page.getByRole('dialog',{name:'Choose diagram type',exact:true});await type.waitFor();
+        assert.equal(await page.getByRole('dialog',{name:'Choose view layout',exact:true}).count(),0);
+        const bounds=await type.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+.5);
+        await page.screenshot({path:join(reports,`diagram-type-${width}-${theme}.png`)});
+        await type.getByRole('button',{name:'Back',exact:true}).click();await page.getByRole('dialog',{name:'New document',exact:true}).waitFor();
+        await page.getByRole('dialog',{name:'New document',exact:true}).getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await source(page).inputValue(),'');
     }finally{await s.close();}
 });

@@ -65,7 +65,7 @@ test('native New clears edits and history; Cancel stays empty; a new ERD is imme
         await dialog.getByRole('button', {name: 'Create view', exact: true}).click();
         await dialog.getByText('Enter a view name.', {exact: true}).waitFor();
         await create(dialog, 'Fresh sales');
-        assert.equal(await source(page).inputValue(), 'workarea "Untitled"\nerd "Fresh sales"\n');
+        assert.equal(await source(page).inputValue(), 'workarea "Untitled"\n    with\n        mode standalone\nerd "Fresh sales"\n');
         await addFromPalette(page, 'entity', 'NewCustomer');
         assert.doesNotMatch(await source(page).inputValue(), /OldCustomer|unapplied|Order/);
         await page.locator('.ddn-viewer-stage [data-ref][aria-label="NewCustomer"]').waitFor();
@@ -73,7 +73,7 @@ test('native New clears edits and history; Cancel stays empty; a new ERD is imme
         await page.waitForFunction(() => !document.querySelector('#ddn-source').value.includes('NewCustomer'));
         assert.match(await source(page).inputValue(), /position/);
         await page.getByRole('button', {name: 'Undo', exact: true}).click();
-        await page.waitForFunction(() => document.querySelector('#ddn-source').value === 'workarea "Untitled"\nerd "Fresh sales"\n');
+        await page.waitForFunction(() => document.querySelector('#ddn-source').value === 'workarea "Untitled"\n    with\n        mode standalone\nerd "Fresh sales"\n');
         await page.getByRole('button', {name: 'Redo', exact: true}).click();
         await page.waitForFunction(() => document.querySelector('#ddn-source').value.includes('position'));
         await page.getByRole('button', {name: 'Redo', exact: true}).click();
@@ -93,12 +93,12 @@ for (const edition of ['complete', 'modular']) test(`${edition} New offers all 1
         assert.equal(profiles.length, 164); assert.equal(new Set(profiles).size, 164);
         if (edition === 'modular') assert.equal(await page.evaluate(() => DDN_LOADER.describe().loadedEntries.includes('verify:graphs-uml')), false);
         await create(dialog, 'ClassDesign', 'uml.structure@2', 'MT02');
-        assert.equal(await source(page).inputValue(), 'workarea "Untitled"\nview "ClassDesign" as "uml.structure@2"\n');
+        assert.equal(await source(page).inputValue(), 'workarea "Untitled"\n    with\n        mode standalone\nview "ClassDesign" as "uml.structure@2"\n');
         await addFromPalette(page, 'uml.class', 'CustomerClass');
         if (edition === 'modular') assert.equal(await page.evaluate(() => DDN_LOADER.describe().loadedEntries.includes('verify:graphs-uml')), true);
         dialog = await start(page);
         await create(dialog, 'Ideas', 'mindmap.basic@1');
-        assert.equal(await source(page).inputValue(), 'workarea "Untitled"\nmindmap "Ideas"\n');
+        assert.equal(await source(page).inputValue(), 'workarea "Untitled"\n    with\n        mode standalone\nmindmap "Ideas"\n');
         await page.locator('.ddn-viewer-stage [data-ref][aria-label="Ideas"]').dblclick();
         await inlineName(page, 'Next release');
         assert.match(await source(page).inputValue(), /Next release/);
@@ -170,7 +170,7 @@ test('New invalidates pending source application and delayed file success or fai
             assert.doesNotMatch(await page.locator('.app-status').innerText(), /Files loaded|failed|obsolete/);
             await create(dialog, fail ? 'AfterFailure' : 'AfterRead');
         }
-        assert.equal(await source(page).inputValue(), 'workarea "Untitled"\nerd "AfterFailure"\n');
+        assert.equal(await source(page).inputValue(), 'workarea "Untitled"\n    with\n        mode standalone\nerd "AfterFailure"\n');
     } finally {await s.close();}
 });
 
@@ -179,7 +179,7 @@ test('empty data-dependent diagrams can be created and their setup controls open
     try {
         for (const profile of ['chart.basic@1', 'fishbone.basic@1']) {
             const dialog = await start(page); await create(dialog, 'Draft', profile);
-            assert.equal(await source(page).inputValue(), 'workarea "Untitled"\nview "Draft" as "' + profile + '"\n');
+            assert.equal(await source(page).inputValue(), 'workarea "Untitled"\n    with\n        mode standalone\nview "Draft" as "' + profile + '"\n');
             await page.getByRole('button', {name: 'Projection', exact: true}).click();
             const settings = page.getByRole('dialog'); await settings.waitFor();
             await settings.getByRole('button', {name: 'Close', exact: true}).click();
@@ -195,7 +195,7 @@ test('viewer and verifier do not expose New or diagram creation forms', async ()
     }
 });
 
-test('workarea wizard keeps its name, offers no unavailable options and retains multi-view editing', async () => {
+test('workarea setup creates views, a dashboard and a data source, opens the chosen view, and keeps multi-view editing', async () => {
     const s = await session('website'); const {page} = s;
     try {
         await page.getByRole('button', {name: 'New document…', exact: true}).click();
@@ -206,25 +206,57 @@ test('workarea wizard keeps its name, offers no unavailable options and retains 
         assert.equal(await setup.getByLabel('Workarea name').inputValue(), 'Product planning');
         // DDN only: no placeholders for features of other products.
         for (const label of ['Settings', 'Permissions']) assert.equal(await setup.getByRole('button', {name: label, exact: true}).count(), 0, label);
+        // Designer plan D4: views, dashboards and data sources are set up here, then one view opens.
+        const chooseType = async (row, profile) => {
+            await setup.getByRole('button', {name: `Choose the type of ${row}`, exact: true}).click();
+            const picker = page.getByRole('dialog', {name: 'Choose diagram type', exact: true});
+            await selectDiagramProfile(picker, profile); await picker.getByRole('button', {name: 'Choose', exact: true}).click(); await picker.waitFor({state: 'detached'});
+        };
+        await setup.getByLabel('Name of view 1', {exact: true}).fill('Product planning');
+        await chooseType('view 1', 'ddn@1');
+        await setup.getByRole('button', {name: 'Create', exact: true}).click();
+        await setup.getByText('A view and the workarea must have different names.', {exact: true}).waitFor();
+        await setup.getByLabel('Name of view 1', {exact: true}).fill('Sales');
+        await setup.getByRole('button', {name: 'Add view', exact: true}).click();
+        await setup.getByLabel('Name of view 2', {exact: true}).fill('Ideas');
+        await chooseType('view 2', 'mindmap.basic@1');
+        await setup.getByRole('button', {name: 'Add dashboard', exact: true}).click();
+        await setup.getByLabel('Name of dashboard 3', {exact: true}).fill('Overview');
+        for (const name of ['Sales', 'Ideas']) await setup.getByRole('listitem').filter({has: page.getByLabel('Name of dashboard 3', {exact: true})}).getByLabel(name, {exact: true}).check();
+        await setup.getByRole('button', {name: 'Add data source', exact: true}).click();
+        const grid = page.getByRole('dialog', {name: 'Data source', exact: true});
+        await grid.getByLabel('Data source name', {exact: true}).fill('Budget');
+        await grid.getByLabel('Column 1 name', {exact: true}).fill('month'); await grid.getByLabel('Column 2 name', {exact: true}).fill('amount');
+        await grid.getByLabel('Row 1 column 1', {exact: true}).fill('Jan'); await grid.getByLabel('Row 1 column 2', {exact: true}).fill('120');
+        await grid.getByRole('button', {name: 'Apply', exact: true}).click(); await grid.waitFor({state: 'detached'});
+        await setup.getByText('Budget · 2 columns, 1 rows', {exact: true}).waitFor();
+        await setup.getByLabel('Open first', {exact: true}).selectOption({label: 'Ideas'});
         await page.screenshot({path: join(reports, 'create-workarea.png')});
-        await setup.getByRole('button', {name: 'Apply', exact: true}).click();
-        await chooseViewLayout(page);
-        const chooser = page.getByRole('dialog', {name: 'Choose diagram type', exact: true});
-        await selectDiagramProfile(chooser);
-        await chooser.getByLabel('View name').fill('Product planning');
-        await chooser.getByRole('button', {name: 'Create view', exact: true}).click();
-        await chooser.getByText('The view and workarea must have different names.', {exact: true}).waitFor();
-        await create(chooser, 'Sales');
-        assert.equal(await source(page).inputValue(), 'workarea "Product planning"\nerd "Sales"\n');
+        await setup.getByRole('button', {name: 'Create', exact: true}).click(); await setup.waitFor({state: 'detached'});
+        const text = await source(page).inputValue();
+        assert.match(text, /^workarea "Product planning"\nerd "Sales"\n    with\n        id "sales"\nmindmap "Ideas"\n    with\n        id "ideas"\nview "Overview" as "panels.composed@1"/);
+        assert.match(text, /panels[\s\S]*id "sales"[\s\S]*id "ideas"/);
+        assert.match(text, /data "Budget"[\s\S]*id "amount"\n\s+type "number"/);
         assert.equal(await page.locator('.ddn-viewer').getAttribute('data-ddn-document-mode'), 'workarea');
+        assert.equal(await page.getByLabel('Current view', {exact: true}).locator('option').count(), 3);
         await page.getByRole('button', {name: 'Add view', exact: true}).click();
-        await chooseViewLayout(page);
         const add = page.getByRole('dialog', {name: 'Add view', exact: true});
         await selectDiagramProfile(add, 'mindmap.basic@1');
-        await add.getByLabel('Unique view name').fill('Ideas');
+        await add.getByLabel('Unique view name').fill('More ideas');
         await add.getByRole('button', {name: 'Apply', exact: true}).click();
         await add.waitFor({state: 'detached'});
-        assert.equal(await page.getByLabel('Current view', {exact: true}).locator('option').count(), 2);
+        assert.equal(await page.getByLabel('Current view', {exact: true}).locator('option').count(), 4);
+        // The Datasets dialog edits existing data in the same grid (designer plan D4).
+        await page.getByRole('menubar').getByRole('menuitem', {name: 'WorkArea', exact: true}).click();
+        await page.getByRole('menuitem', {name: 'Data sources and datasets…', exact: true}).click();
+        const datasets = page.getByRole('dialog', {name: 'Datasets', exact: true});
+        await datasets.getByLabel('Dataset', {exact: true}).selectOption({label: 'Budget'});
+        await datasets.getByRole('button', {name: 'Enter data in a grid…', exact: true}).click();
+        const edit = page.getByRole('dialog', {name: 'Edit data in a grid', exact: true});
+        assert.equal(await edit.getByLabel('Row 1 column 2', {exact: true}).inputValue(), '120');
+        await edit.getByLabel('Row 1 column 2', {exact: true}).fill('175');
+        await edit.getByRole('button', {name: 'Apply', exact: true}).click(); await edit.waitFor({state: 'detached'});
+        await page.waitForFunction(() => /item 175/.test(document.querySelector('#ddn-source').value));
     } finally {await s.close();}
 });
 

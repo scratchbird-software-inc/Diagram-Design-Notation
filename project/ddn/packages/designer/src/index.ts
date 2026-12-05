@@ -2,6 +2,7 @@ import {methodNames} from '../../defaults/src/method-names.js';
 import {elementPreview} from './element-preview.js';
 import {createDrawer, drawerFor} from '../../viewer/src/drawer.js';
 import {createLiveSource, type LiveSource} from './live-source.js';
+import {openDataGrid} from './data-grid.js';
 import {sideTabs} from '../../viewer/src/side-tabs.js';
 import {paletteGroup, paletteGroupOrder} from './palette-groups.js';
 import {createStandardDialog,colourField,syncColourField,numberField,syncNumberField} from './dialogs.js';
@@ -16,7 +17,6 @@ import {mindmapSource} from './mindmap-source.js';
 import type {ViewTypePicker} from './view-picker.js';
 import {profileDisplayName,diagramHeader} from './view-labels.js';
 import {viewLayoutSource} from './layout-source.js';
-import {getViewSurfacePreset} from '../../profiles/src/view-surfaces.js';
 export {createStandardDialog,colourField} from './dialogs.js';
 export {parsePresetPack,serializePresetPack} from './presets.js';
 import type { Ref, Json, CommandIntent, CommandService, SourceFile, Status, TransitionRequest } from '@ddn/types';
@@ -68,7 +68,6 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
     const openSymbol=(...args:Parameters<typeof import('./symbol.js').openSymbol>):void=>deferred(import('./symbol.js'),module=>{module.openSymbol(...args);});
     const openProperties=(...args:Parameters<typeof import('./properties.js').openProperties>):void=>deferred(import('./properties.js'),module=>{module.openProperties(...args);});
     const newDiagramDialog=(...args:Parameters<typeof import('./new-diagram.js').newDiagramDialog>):void=>deferred(import('./new-diagram.js'),module=>{module.newDiagramDialog(...args);});
-    const viewLayoutDialog=(...args:Parameters<typeof import('./view-layout-picker.js').viewLayoutDialog>):void=>deferred(import('./view-layout-picker.js'),module=>{module.viewLayoutDialog(...args);});
 
     const cleanups: (() => void)[] = [];
     // The verifier checks what a user edits; the viewer alone only renders.
@@ -580,6 +579,18 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
             updateChoices(selected); body.append(choice);
             const name = field(body, 'Dataset name', 'NewData'), area = document.createElement('div'); body.append(area);
             const create = document.createElement('button'); create.type = 'button'; create.textContent = 'Create dataset'; body.append(create);
+            // Designer plan D4: a manual grid editor (first row = column names, the rest = data).
+            const grid = document.createElement('button'); grid.type = 'button'; grid.textContent = 'Enter data in a grid…'; body.append(grid);
+            grid.addEventListener('click', () => {
+                const record = available().find(record => refKey(record.ref) === selected);
+                const initial = record ? {columns: (Array.isArray(record.record.columns) ? record.record.columns : []).map(c => ({id: str((c as {id?: unknown}).id), type: str((c as {type?: unknown}).type) === 'number' ? 'number' as const : 'text' as const})), rows: (Array.isArray(record.record.rows) ? record.record.rows : []) as (string | number | null)[][]} : undefined;
+                openDataGrid(handle.overlays, {title: record ? 'Edit data in a grid' : 'New data source', name: record ? str(record.record.name) : name.value, ...(initial ? {initial} : {}), async done(data) {
+                    const profile = str(view?.record.profile, 'ddn@1');
+                    if (record) await nativeCommand('ddn.set-records', record.ref, {columns: data.columns as never, rows: data.rows as never}, profile);
+                    else await nativeCommand('ddn.add-dataset', view?.ref ?? {file: snapshot.rootFile, id: ''}, {name: data.name, columns: data.columns as never, rows: data.rows as never}, profile);
+                    updateChoices(selected); render();
+                }});
+            });
             let columns: ReturnType<typeof createFieldEditor>, rows: ReturnType<typeof createFieldEditor>;
             const render = () => {
                 area.replaceChildren();
@@ -701,18 +712,13 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
         let initialName = 'NewView', index = 2, layout = 'dynamic';
         const names = new Set(records(snapshot).map(record => record.record.name));
         while (names.has(initialName)) initialName = 'NewView' + index++;
-        const chooseLayout = () => viewLayoutDialog(handle.overlays, {selected: layout, onContinue(preset) {layout = preset; chooseProfile();}});
         const chooseProfile = () => {
             const existing = [...panels][0];
             if (existing) {existing.focus(); handle.announce('Close the open editor before adding a view.'); return;}
-            let input: HTMLInputElement | HTMLTextAreaElement;
-            const form = panel(chooseType ? 'Choose diagram type' : 'Add view', (body, applyButton) => {
-                const summary = document.createElement('p'); summary.className = 'ddn-appearance-message';
-                summary.textContent = 'View layout: ' + getViewSurfacePreset(layout)!.label; body.append(summary);
+            panel(chooseType ? 'Choose diagram type' : 'Add view', (body, applyButton) => {
                 const type = viewTypePicker(body, profiles, chooseType ? 'Diagram type' : 'View profile');
                 const settings = viewTypeSettings(body, type, applyButton);
                 const name = field(settings, chooseType ? 'View name' : 'Unique view name', initialName);
-                input = name;
                 const note = document.createElement('p'); note.className = 'ddn-appearance-message';
                 note.textContent = 'The chosen type supplies the view defaults, available elements and connection rules.'; settings.append(note);
                 return async () => {
@@ -721,14 +727,9 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
                     await createView(name.value.trim(), type.value, layout);
                 };
             }, chooseType ? 'Create view' : undefined);
-            const back = document.createElement('button'); back.type = 'button'; back.textContent = 'Back';
-            back.addEventListener('click', () => {
-                if (form.getAttribute('aria-busy') === 'true') return;
-                initialName = input.value; panelClosers.get(form)?.(); chooseLayout();
-            });
-            form.querySelector('footer')?.prepend(back);
         };
-        chooseLayout();
+        // Designer plan D4: no separate layout step; the view's surface is an ordinary view property (dynamic by default).
+        chooseProfile();
 
         });
     }
