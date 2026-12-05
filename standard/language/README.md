@@ -22,6 +22,7 @@ The [completed property/default codex and reconciled schemas](../codex/README.md
 | [User-set status and acceptance](08-status-and-acceptance.md) | Draft, In-progress, In-review and Accepted; completeness/verification for In-review; acceptance date/time/user and authorized returns to review/progress |
 | [Language reference](09-language-reference.md) / [grammar](10-grammar.ebnf) | Complete notation draft for declarations, properties, includes, values, data, text, relationships, output, templates, lifecycle and DDN/DDNA/DDNN composition |
 | [DDNN keyed text](13-ddnn-text.md) | DDNN companion files: `text KEY` entries used from DDN with `text @KEY`, the newline symbol, and their diagnostics (2026-12-04; settles multiline text) |
+| [DDNA animation](14-ddna-animation.md) | DDNA companion files: step-by-step animation of DDN elements, its player and exports; DDN's own connector motion (2026-12-04) |
 | [Inferred decisions](11-notation-decisions.md) | Concrete choices made under the owner's delegation; distinguishes them from explicit owner decisions |
 | [Notation coverage](12-notation-coverage.md) | Enumerated routes for all 151 retained profiles, 375 element roles, 185 relation roles, core vocabulary and property trees; bounded audit, not implementation evidence |
 | [Semantic persistence contract](../codex/CONTRACT.md) | Typed records, file identity, status/acceptance, document views, dynamic data and versioned defaults reconciled; software implementation remains separate |

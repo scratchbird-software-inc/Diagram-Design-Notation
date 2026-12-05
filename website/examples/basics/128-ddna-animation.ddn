@@ -1,0 +1,20 @@
+version ddn-next-1
+
+// The steps that animate this diagram are in 128-ddna-animation.ddna.
+// Open both files together and use Play, Step and Restart in the toolbar.
+include "128-ddna-animation.ddna"
+
+view Checkout as ddn@1
+    with
+        id checkout
+        title Checkout
+    element Storefront as application
+    element "Cart service" as service
+    element "Payment gateway" as service
+    element Orders as table
+    connect Storefront to "Cart service" as flow named "Add to cart"
+    connect "Cart service" to "Payment gateway" as flow named Pay
+    connect "Payment gateway" to Orders as flow named Record
+        with
+            properties
+                motion pulse

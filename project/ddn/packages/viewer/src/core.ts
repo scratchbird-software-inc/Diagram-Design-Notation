@@ -18,6 +18,7 @@ import {registerUICommands,notifyUICommands} from './ui-commands.js';
 import {gridStep,viewSetting} from './grid.js';
 import {installStatusHint,statusHint} from './status-hint.js';
 import {constrainStandaloneViewport, sameBounds} from './standalone-viewport.js';
+import {appendMotion} from './motion.js';
 export {setUITheme,installUITheme,UI_THEME_NAMES,UI_THEME_TOKEN_NAMES} from './ui-theme.js';
 export {installFontResources,listFonts,loadFontFile,getFontResources} from './fonts.js';
 const NS = 'http://www.w3.org/2000/svg';
@@ -111,6 +112,13 @@ function realize(document: Document, primitive: Primitive, assets: ReadonlyMap<s
         for (const [key, value] of Object.entries(primitive.paint))
             if (['fill', 'fill-rule', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity', 'rx', 'ry'].includes(key))
                 result.setAttribute(key, cssPaint(value));
+    if (primitive.kind === 'path' && primitive.paint['ddn-motion'] !== undefined) {
+        // Item 1.18: connector motion; the route keeps its own attributes and hit testing.
+        const group = svgElement(document, 'g');
+        group.append(result);
+        appendMotion(document, group, result as SVGPathElement, primitive.d, primitive.paint['ddn-motion']);
+        return group;
+    }
     if ('paint' in primitive) {
         const state = primitive.paint['ddn-design-status'];
         if (typeof state === 'string') {
@@ -207,6 +215,9 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     const ownsRuntime = !options.runtime;
     const runtime: Runtime = options.runtime ?? createRuntime(options.runtimeOptions!);
     let disposed = false, projection: Projection | undefined, currentSnapshot: ModelSnapshot | undefined, selection: Ref | undefined, selectedOccurrence: string | undefined;
+    // Item 1.18: the DDNA animation being played, if any (the module is loaded on demand).
+    let playback: { module: typeof import('./animation.js'); plans: import('./animation.js').Plan[]; index: number; step: number; timer: ReturnType<typeof setTimeout> | undefined } | undefined;
+    const drawnItems = (items: readonly SceneItem[]): readonly SceneItem[] => { const plan = playback?.plans[playback.index]; return playback && plan && playback.step > 0 ? playback.module.applyStep(items, plan, playback.step) : items; };
     let viewport: Viewport = { bounds: { x: 0, y: 0, width: 1280, height: 800 }, zoom: 1 };
     let preview: Readonly<Record<string, Json>> | undefined;
     let stale = false, diagnostics: Diagnostic[] = [];
@@ -383,7 +394,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             svg.setAttribute('data-lod', 'mini');
         else
             svg.removeAttribute('data-lod');
-        for (const item of projection.items) {
+        for (const item of drawnItems(projection.items)) {
             if (!intersects(item.bounds, overscan))
                 continue;
             let group = existing.get(item.occurrence) as SVGGElement | undefined;
@@ -425,6 +436,9 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         for (const child of existing.values())
             child.remove();
         drawMiniCards(mini, scale);
+        // Item 1.18: connector motion stops at its first frame when the reader asks for reduced motion.
+        const reduced = !!document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !!svg.closest('[data-ddn-motion=reduced]');
+        if (reduced) { svg.pauseAnimations?.(); svg.setCurrentTime?.(0); } else svg.unpauseAnimations?.();
     }
     /** A session-only alignment grid; it is never part of captures or the source. */
     function drawGrid(visible: Bounds, scale: number) {
@@ -944,6 +958,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         const viewChanged = nextStandalone && refKey(projection?.views[0]?.ref ?? {file: '', id: ''}) !== refKey(nextProjection.views[0]?.ref ?? {file: '', id: ''});
         currentSnapshot = snapshot;
         projection = nextProjection;
+        refreshPlayback();
         standalone = nextStandalone;
         container.dataset.ddnDocumentMode = standalone ? 'standalone' : 'workarea';
         svg.setAttribute('aria-label', standalone ? 'Standalone diagram view' : 'Diagram workarea');
@@ -1010,6 +1025,81 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         (group ?? toolbar).append(item);
         return item;
     };
+    // ----- Item 1.18: DDNA playback (play, pause, step, restart). The player module loads only when
+    // the workarea has an animation; a step changes the drawn scene, never the model.
+    const playGroup = toolbarGroup('Animation');
+    playGroup.hidden = true;
+    const playSelect = document.createElement('select');
+    playSelect.setAttribute('aria-label', 'Animation');
+    const playStatus = document.createElement('span');
+    playStatus.className = 'ddn-play-status';
+    playStatus.setAttribute('aria-live', 'polite');
+    const showStep = () => {
+        if (!playback) return;
+        const plan = playback.plans[playback.index];
+        const step = plan && playback.step > 0 ? plan.steps[playback.step - 1] : undefined;
+        playStatus.textContent = !plan ? '' : playback.step === 0 ? `Start (0 of ${plan.steps.length})` : `Step ${playback.step} of ${plan.steps.length}${step?.caption ? ': ' + step.caption : ''}`;
+        container.dataset.ddnAnimationStep = String(playback.step);
+        draw();
+    };
+    const advance = (): boolean => {
+        const plan = playback?.plans[playback.index];
+        if (!playback || !plan || playback.step >= plan.steps.length) return false;
+        playback.step++;
+        showStep();
+        return true;
+    };
+    const stopTimer = () => {
+        if (playback?.timer !== undefined) clearTimeout(playback.timer);
+        if (playback) playback.timer = undefined;
+        playButton.textContent = 'Play';
+        playButton.setAttribute('aria-pressed', 'false');
+    };
+    const tick = () => {
+        const plan = playback?.plans[playback.index];
+        if (!playback || !plan || !advance()) { stopTimer(); return; }
+        playback.timer = setTimeout(tick, plan.steps[playback.step - 1]!.duration);
+    };
+    playSelect.addEventListener('change', () => { if (!playback) return; stopTimer(); playback.index = playSelect.selectedIndex; playback.step = 0; showStep(); });
+    playGroup.append(playSelect);
+    button('Restart', () => { if (!playback) return; stopTimer(); playback.step = 0; showStep(); }, playGroup, 'Show the diagram as drawn, before the first step');
+    const playButton = button('Play', () => {
+        if (!playback) return;
+        if (playback.timer !== undefined) { stopTimer(); return; }
+        const plan = playback.plans[playback.index];
+        if (plan && playback.step >= plan.steps.length) playback.step = 0;
+        playButton.textContent = 'Pause';
+        playButton.setAttribute('aria-pressed', 'true');
+        tick();
+    }, playGroup, 'Play the animation, one step after another');
+    playButton.setAttribute('aria-pressed', 'false');
+    button('Step', () => { if (!playback) return; stopTimer(); if (!advance()) { playback.step = 0; showStep(); } }, playGroup, 'Show the next step (after the last step, start again)');
+    playGroup.append(playStatus);
+    function refreshPlayback() {
+        const files = (currentSnapshot?.normalized as { files?: unknown } | undefined)?.files;
+        const animated = Array.isArray(files) && files.some(f => {
+            const d = (f as { document?: { animations?: unknown; views?: unknown } }).document;
+            return Array.isArray(d?.animations) && d!.animations.length > 0 || Array.isArray(d?.views) && d!.views.some(v => Array.isArray((v as { animation?: { steps?: unknown } }).animation?.steps) && ((v as { animation: { steps: unknown[] } }).animation.steps.length > 0));
+        });
+        if (!animated || !currentSnapshot) {
+            if (playback) { stopTimer(); playback = undefined; delete container.dataset.ddnAnimationStep; }
+            playGroup.hidden = true;
+            return;
+        }
+        const snapshot = currentSnapshot;
+        void import('./animation.js').then(module => {
+            if (disposed || snapshot !== currentSnapshot) return;
+            const plans = module.plansOf(snapshot), previous = playback?.plans[playback.index]?.name;
+            const found = plans.findIndex(p => p.name === previous), index = Math.max(0, found);
+            const step = playback && found >= 0 ? Math.min(playback.step, plans[index]?.steps.length ?? 0) : 0, timer = found >= 0 ? playback?.timer : undefined;
+            if (found < 0 && playback) stopTimer();
+            playback = { module, plans, index, step, timer };
+            playSelect.replaceChildren(...plans.map(p => { const option = document.createElement('option'); option.textContent = p.name; return option; }));
+            playSelect.selectedIndex = index;
+            playGroup.hidden = !plans.length;
+            showStep();
+        });
+    }
     const currentViewRef = () => selection ? projection?.entries.find(e => refKey(e.definition.ref) === refKey(selection!))?.view.ref ?? viewport.activeView ?? projection?.views[0]?.ref : viewport.activeView ?? projection?.views[0]?.ref;
     const detailsButton = button('Item details', openInspection, navGroups.details, 'Show every property of the selected element, with where each value comes from');
     const fitAllButton = button('Fit all', () => void viewer.navigate({ kind: 'fit-workarea' }), navGroups.fit, 'Show the whole workarea — every view (0)');
@@ -1413,7 +1503,8 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             if ((!projection.coverage.complete || assetFailures.size > 0) && request.partial === 'reject')
                 return { ok: false, reason: 'incomplete', diagnostics };
             const scene = request.includePreview ? projection : projectSnapshot(snapshot, { ...(standalone && projection.views[0] ? { onlyView: projection.views[0].ref } : {}), resolve: (target, context) => styledResolve(snapshot, target, context), measure, geography, assetSizes: assetSizes(), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
-            let items = [...scene.items];
+            // Item 1.18: an export shows the current DDNA step, as the canvas does.
+            let items = [...drawnItems(scene.items)];
             if (request.scope.kind !== 'workarea') {
                 const scope = request.scope;
                 items = items.filter(item => scope.kind === 'item' ? refKey(item.target) === refKey(scope.target) : refKey(item.view) === refKey(scope.target));

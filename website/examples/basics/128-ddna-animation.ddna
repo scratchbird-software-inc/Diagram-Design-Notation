@@ -1,0 +1,22 @@
+version ddna-next-1
+
+// Step 0 is the diagram as drawn. Items that are first shown in a later
+// step are hidden until then, so the picture builds up.
+animation "Place an order"
+    view Checkout
+    duration 1200ms
+    step : The customer browses
+        show Storefront
+        highlight Storefront
+    step : The cart is filled
+        show "Cart service"
+        flow "Add to cart"
+        highlight "Cart service"
+    step : Payment
+        show "Payment gateway"
+        flow Pay
+        dim Storefront
+    step : The order is recorded
+        show Orders
+        flow Record
+        highlight Orders

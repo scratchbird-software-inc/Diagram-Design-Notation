@@ -417,7 +417,9 @@ function familyMember(version: unknown): FamilyMember {
     return version === 'ddna-next-1' ? 'ddna' : version === 'ddnn-next-1' ? 'ddnn' : 'ddn';
 }
 /** Root statements each companion admits besides `version` (DDNN and DDNA content arrives in later steps). */
-const companionStatements: Partial<Record<FamilyMember, readonly string[]>> = { ddna: ['version'], ddnn: ['version', 'text'] };
+const companionStatements: Partial<Record<FamilyMember, readonly string[]>> = { ddna: ['version', 'animation'], ddnn: ['version', 'text'] };
+/** DDNA step actions (item 1.18). */
+const ddnaEffects = ['show', 'hide', 'highlight', 'dim', 'flow'];
 /** DDNN: `text @key` in DDN takes its text from a DDNN entry. Keys have no dots, so they also work in table cells. */
 const ddnnKey = /^[A-Za-z0-9_][A-Za-z0-9_/-]*$/;
 const ddnnReference = /^text\s+@([A-Za-z0-9_][A-Za-z0-9_/-]*)\s*$/;
@@ -477,6 +479,10 @@ class Decoder {
     // DDNN entries of every selected DDNN file, and the keys DDN text used (item 1.18).
     ddnnEntries: DdnnEntry[] = [];
     ddnnUsed = new Map<string, string>();
+    // The DDN file that includes each companion; DDNA names resolve there (item 1.18).
+    includedBy = new Map<string, string>();
+    animationNames = new Set<string>();
+    animationSites: { record: RecordValue; key: 'view' | 'target'; effect?: string; source: { file: string; revision: string; start: number; end: number } }[] = [];
     current!: SourceFile;
     ls: Line[] = [];
     doc!: Document;
@@ -991,6 +997,11 @@ class Decoder {
         const member = familyMember(this.doc.version);
         if (ctx.kind === 'file' && member !== 'ddn' && keyword !== 'include' && !(companionStatements[member] ?? []).includes(keyword)) {
             this.diagnostic('family.statement', `${keyword} is not a ${member.toUpperCase()} statement; a ${member.toUpperCase()} file holds only ${member.toUpperCase()} content`, line);
+            return;
+        }
+        if (member === 'ddna' && ctx.kind === 'file' && keyword === 'animation') {
+            node.kind = 'animation';
+            this.parseAnimation(index, end, line);
             return;
         }
         if (member === 'ddnn' && ctx.kind === 'file' && keyword === 'text') {
@@ -1570,6 +1581,9 @@ class Decoder {
             this.diagnostic('family.entry', `A ${member.toUpperCase()} file is a companion: open the DDN file that includes it`);
         const includes = asArray(this.doc.includes).filter((x): x is string => typeof x === 'string');
         for (const include of includes)
+            if (!this.includedBy.has(include))
+                this.includedBy.set(include, file);
+        for (const include of includes)
             this.parseFile(include);
     }
     /**
@@ -2066,7 +2080,130 @@ class Decoder {
             if (item.kind === 'definition')
                 expand(item.file, item.record);
     }
-    /** The text of a DDNN entry, with the newline symbol applied; a missing key is an error. */
+    /** A DDNA duration: milliseconds, or a number followed by ms or s; 1 ms to 10 minutes. */
+    ddnaDuration(raw: string, line: Line): number | undefined {
+        const match = /^(\d+(?:\.\d+)?)\s*(ms|s)?$/.exec(raw.trim()), ms = match ? Number(match[1]) * (match[2] === 's' ? 1000 : 1) : NaN;
+        if (!(ms >= 1 && ms <= 600000)) {
+            this.diagnostic('ddna.duration', 'A duration is a number of milliseconds (800 or 800ms) or seconds (1.5s), from 1 ms to 10 minutes', line);
+            return undefined;
+        }
+        return ms;
+    }
+    /** A DDN name used in a DDNA file; unqualified names resolve in the DDN file that includes it. */
+    ddnaReference(raw: string, line: Line, offset: number): RecordValue | undefined {
+        try {
+            const ref = this.reference(raw.trim(), line.contentStart + offset);
+            if (splitDelimited(raw, '::').length === 1)
+                ref.file = this.includedBy.get(this.current.id) ?? this.current.id;
+            return ref;
+        }
+        catch (error) {
+            this.diagnostic('ddna.reference', error instanceof Error ? error.message : String(error), line);
+            return undefined;
+        }
+    }
+    /**
+     * Item 1.18: `animation NAME` with `view NAME`, an optional default `duration`, and `step [: caption]`
+     * blocks of `show|hide|highlight|dim|flow NAME` actions and an optional step `duration`.
+     */
+    parseAnimation(index: number, end: number, line: Line): void {
+        const name = decodeText(line.text.trim().slice('animation'.length).trim()).normalize('NFC');
+        if (!name) {
+            this.diagnostic('ddna.name', 'An animation needs a name: animation NAME', line);
+            return;
+        }
+        if (this.animationNames.has(name))
+            this.diagnostic('ddna.duplicate', 'Another animation is already named ' + name, line);
+        this.animationNames.add(name);
+        const record: RecordValue = { name, steps: [] };
+        const site = (l: Line) => ({ file: this.current.id, revision: this.current.revision, start: l.contentStart, end: l.end - l.eol.length });
+        let step: RecordValue | undefined, stepIndent = -1;
+        for (let i = index + 1; i < end; i++) {
+            const l = this.ls[i]!, text = l.text.trim();
+            if (!text || text.startsWith('//'))
+                continue;
+            const w = words(l.text), head = w[0]!.raw, rest = w[1] ? l.text.slice(w[1].start).trim() : '', offset = w[1]?.start ?? l.text.length;
+            if (step && l.indent > stepIndent) {
+                if (head === 'duration') {
+                    const ms = this.ddnaDuration(rest, l);
+                    if (ms !== undefined) step.duration = ms;
+                }
+                else if (ddnaEffects.includes(head)) {
+                    const target = rest ? this.ddnaReference(rest, l, offset) : undefined;
+                    if (!rest) this.diagnostic('ddna.action', `${head} needs the name of an element or connector`, l);
+                    if (target) {
+                        const action: RecordValue = { effect: head, target };
+                        array(step, 'actions').push(action);
+                        this.animationSites.push({ record: action, key: 'target', effect: head, source: site(l) });
+                    }
+                }
+                else
+                    this.diagnostic('ddna.statement', `${head} is not a step action: use show, hide, highlight, dim, flow or duration`, l);
+                continue;
+            }
+            step = undefined;
+            if (head === 'view') {
+                const view = rest ? this.ddnaReference(rest, l, offset) : undefined;
+                if (view) {
+                    record.view = view;
+                    this.animationSites.push({ record, key: 'view', source: site(l) });
+                }
+            }
+            else if (head === 'duration') {
+                const ms = this.ddnaDuration(rest, l);
+                if (ms !== undefined) record.duration = ms;
+            }
+            else if (head === 'step') {
+                step = { actions: [] };
+                if (rest.startsWith(':') && rest.slice(1).trim()) step.caption = rest.slice(1).trim();
+                stepIndent = l.indent;
+                array(record, 'steps').push(step);
+            }
+            else
+                this.diagnostic('ddna.statement', `${head} is not part of an animation: use view, duration or step`, l);
+        }
+        if (!record.view)
+            this.diagnostic('ddna.view', 'An animation names the view it plays in: view NAME', line);
+        array(this.doc, 'animations').push(record);
+    }
+    /** After names resolve: the view is a view, flow targets are connectors, and targets are shown in the view. */
+    checkAnimations(): void {
+        const views = new Map<string, RecordValue>();
+        for (const file of this.bundle.files)
+            for (const view of asArray(asRecord(file.document).views))
+                if (isRecord(view) && typeof view.id === 'string') views.set(file.location + '\0' + view.id, view);
+        const key = (ref: Json | undefined) => { const r = asRecord(ref); return asString(r.file) + '\0' + asString(r.id); };
+        const appearances = new Map<string, Set<string>>();
+        for (const file of this.bundle.files)
+            for (const appearance of asArray(asRecord(file.document).appearances).filter(isRecord)) {
+                const parent = key(appearance.parent);
+                if (!appearances.has(parent)) appearances.set(parent, new Set());
+                appearances.get(parent)!.add(key(appearance.target));
+            }
+        let currentView = '';
+        for (const site of this.animationSites) {
+            if (site.key === 'view') {
+                const ref = asRecord(site.record.view);
+                currentView = key(ref);
+                if (ref.id !== undefined && !views.has(currentView))
+                    this.diagnostics.push({ code: 'ddna.view', severity: 'error', message: asString(ref.name, asString(ref.id)) + ' is not a view', source: site.source });
+                continue;
+            }
+            const ref = asRecord(site.record.target);
+            if (ref.id === undefined) continue;
+            const target = findRecord(this.bundle, { file: asString(ref.file), id: asString(ref.id) }), view = views.get(currentView);
+            if (site.effect === 'flow' && !(target && (target.category === 'relation' || Array.isArray(target.endpoints)))) {
+                this.diagnostics.push({ code: 'ddna.flow', severity: 'error', message: 'flow needs a connector; ' + asString(ref.name, asString(ref.id)) + ' is not one', source: site.source });
+                continue;
+            }
+            if (!view || !target) continue;
+            const shown = new Set([...asArray(asRecord(view.selection).include).map(key), ...(appearances.get(currentView) ?? [])]);
+            const ends = asArray(target.endpoints).map(end => { const e = asRecord(end); return key(e.definition ?? e.target ?? e); });
+            const visible = shown.has(key(ref)) || ends.length >= 2 && ends.every(end => shown.has(end));
+            if (!visible)
+                this.diagnostics.push({ code: 'ddna.not-shown', severity: 'warning', message: asString(ref.name, asString(ref.id)) + ' is not shown in the animation’s view, so this action has no effect', source: site.source });
+        }
+    }
     ddnnText(key: string, line: Line, markdown: boolean): string {
         const entry = this.ddnnEntries.find(e => e.key === key);
         if (!entry) {
@@ -2097,7 +2234,7 @@ class Decoder {
             if (!this.parsed.has(file))
                 this.diagnostics.push({ code: 'ddnn.not-included', severity: 'error', message: `The DDNN key ${key} is in ${file}, which no DDN file includes` });
     }
-    run(): DecodeResult { this.scanCompanions(); this.parseFile(this.bundle.entry); this.checkCompanions(); withRecordIndex(this.bundle, () => this.resolve()); this.resolveFieldBindings(); this.expandTemplates(); this.resolveFieldBindings(); withRecordIndex(this.bundle, () => this.resolveChildren()); const checked = listRecords(this.bundle).filter(r => typeof r.record.id === 'string' && r.record.id.length > 0).map(r => r.ref); const unavailable = this.diagnostics.filter(d => ['include.missing', 'reference.unresolved', 'version.unsupported'].includes(d.code)).map(d => d.message); return { syntaxValid: !this.diagnostics.some(d => d.severity === 'error' && /^(syntax|property|table)\./.test(d.code)), normalized: this.bundle, documents: this.documents, diagnostics: this.diagnostics, coverage: { scope: { kind: 'workarea' }, complete: !this.diagnostics.some(d => d.severity === 'error'), checked, unavailable }, references: this.references }; }
+    run(): DecodeResult { this.scanCompanions(); this.parseFile(this.bundle.entry); this.checkCompanions(); withRecordIndex(this.bundle, () => this.resolve()); this.checkAnimations(); this.resolveFieldBindings(); this.expandTemplates(); this.resolveFieldBindings(); withRecordIndex(this.bundle, () => this.resolveChildren()); const checked = listRecords(this.bundle).filter(r => typeof r.record.id === 'string' && r.record.id.length > 0).map(r => r.ref); const unavailable = this.diagnostics.filter(d => ['include.missing', 'reference.unresolved', 'version.unsupported'].includes(d.code)).map(d => d.message); return { syntaxValid: !this.diagnostics.some(d => d.severity === 'error' && /^(syntax|property|table)\./.test(d.code)), normalized: this.bundle, documents: this.documents, diagnostics: this.diagnostics, coverage: { scope: { kind: 'workarea' }, complete: !this.diagnostics.some(d => d.severity === 'error'), checked, unavailable }, references: this.references }; }
 }
 /** The exact source text each completed fresh decode read. Strings are
  *  immutable, so a later comparison proves the same sources were decoded. */

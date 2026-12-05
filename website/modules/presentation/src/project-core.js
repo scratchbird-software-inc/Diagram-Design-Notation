@@ -1,5 +1,6 @@
 import { cardTextLayout } from './card-text.js';
 import { fixedViewSurface, fitSurfaceContent } from './view-surface.js';
+import { withMotion } from './motion.js';
 import { array, object, pathValue, num, str, records, resolveRecord, refKey, titleOf, tableData } from './model.js';
 import { layoutTable, wrapCell } from './table.js';
 import { standaloneNode, notePrimitives } from './symbol-presentation.js';
@@ -684,7 +685,10 @@ export function projectSnapshot(snapshot, options) {
         });
         return { ...entry, item: { ...entry.item, primitives } };
     });
-    return { items: painted.map(e => e.item), entries: painted, views, bounds: unionBounds(painted.map(e => e.item.bounds)), coverage: { ...snapshot.coverage, complete: snapshot.coverage.complete && !unavailable.length, unavailable: [...snapshot.coverage.unavailable, ...unavailable] }, diagnostics };
+    // Item 1.18: connector motion (flow/pulse) rides on the finished route.
+    const moving = painted.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined
+        ? { ...entry, item: { ...entry.item, primitives: withMotion(entry.item.primitives, entry.definition.record.properties) } } : entry);
+    return { items: moving.map(e => e.item), entries: moving, views, bounds: unionBounds(moving.map(e => e.item.bounds)), coverage: { ...snapshot.coverage, complete: snapshot.coverage.complete && !unavailable.length, unavailable: [...snapshot.coverage.unavailable, ...unavailable] }, diagnostics };
 }
 /**
  * selection.continuations show (item 1.14): a connector with exactly one end in
