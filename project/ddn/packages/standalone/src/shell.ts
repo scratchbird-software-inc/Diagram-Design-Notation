@@ -1,3 +1,4 @@
+import type {ConversionResult} from '../../convert/src/index.js';
 import {drawerFor, type DrawerMode} from '../../viewer/src/drawer.js';
 import type { Diagnostic, Json, Runtime, RuntimeOptions, SourceFile, SourceSet, VerificationReport, Verifier } from '@ddn/types';
 import type { Designer, Viewer, AssetProvider } from '@ddn/types/browser';
@@ -33,6 +34,8 @@ export interface ShellFactories {
     getRuntime?: (viewer: Viewer) => Runtime;
     initial?: { sources: SourceSet; view?: string | undefined; assets?: Readonly<Record<string, { text: string; mime: string }>> };
     ready?: (state: { viewer?: Viewer; designer?: Designer; verifier?: Verifier }) => void;
+    /** Converters into DDN; given by editions that offer File > Import from Mermaid… (kept out of the viewers). */
+    fromMermaid?: (text: string) => ConversionResult;
 }
 const BLANK_DOCUMENT = '';
 const examples: Record<string, string> = {
@@ -456,6 +459,35 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         script.onerror = () => { script.remove(); reject(Error('Unable to load the sample ' + sampleEntry)); };
         doc.body.append(script);
     });
+    // File > Import > From Mermaid…: convert, open the DDN as a new document, then show what was not carried exactly.
+    const importMermaid = async () => {
+        const convert = factories.fromMermaid;
+        if (!convert || !await confirmReplace()) return;
+        let wanted = true;
+        const dialog = createStandardDialog(doc.body, {title: 'Import from Mermaid', applyLabel: 'Convert and open', onClose() {wanted = false;}, async onApply() {
+            const result = convert(text.value);
+            if (!result.ddn) throw Error(result.report.map(note => note.message).join(' · ') || 'Nothing to convert.');
+            if (!await loadSources({entry: 'main.ddn', files: [{id: 'main.ddn', text: result.ddn, revision: '0', encoding: 'utf-8', writable: true}]}, undefined, () => wanted)) return;
+            await open(true);
+            toast(`Converted a Mermaid ${result.diagram} to DDN (${result.profile})`);
+            if (result.report.length) {
+                const report = createStandardDialog(doc.body, {title: 'Mermaid import report', modal: false});
+                const intro = doc.createElement('p'); intro.textContent = 'Meaning was carried over; DDN does its own layout. These were approximated or left out:'; report.body.append(intro);
+                const list = doc.createElement('ul');
+                for (const note of result.report) { const item = doc.createElement('li'); item.textContent = (note.line ? 'Line ' + note.line + ': ' : '') + note.message + ' (' + note.kind + ')'; list.append(item); }
+                report.body.append(list);
+            }
+        }});
+        const label = doc.createElement('label'); label.textContent = 'Mermaid text';
+        const text = doc.createElement('textarea'); text.rows = 12; text.spellcheck = false; text.placeholder = 'flowchart LR\n    A[Start] --> B[Finish]'; label.append(text);
+        const pick = doc.createElement('input'); pick.type = 'file'; pick.accept = '.mmd,.mermaid,.md,.txt,text/plain'; pick.hidden = true;
+        const openFile = doc.createElement('button'); openFile.type = 'button'; openFile.textContent = 'Open a .mmd file…';
+        openFile.addEventListener('click', () => pick.click());
+        pick.addEventListener('change', () => { const file = pick.files?.[0]; if (file) void file.text().then(value => { text.value = value.replace(/^[\s\S]*?```mermaid\n([\s\S]*?)```[\s\S]*$/, '$1'); }); });
+        const note = doc.createElement('p'); note.textContent = 'Flowcharts, sequence, class, state and ER diagrams are supported.';
+        dialog.body.append(label, openFile, pick, note);
+        text.focus();
+    };
     const openSampleDialog = async () => {
         if (!await confirmReplace())
             return;
@@ -1216,6 +1248,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             {label: 'Download assets', run: downloadAssets},
             ...(isDesigner ? [{label: 'Revert to last opened', enabled: () => !!lastOpened, hint: 'Nothing has been opened yet', run: revert}] : []),
             separator, heading('Import'),
+            ...(factories.fromMermaid ? [{label: 'From Mermaid…', run: importMermaid}] : []),
             needsDesigner(bus('CSV as dataset…', 'workarea.import-csv')), needsDesigner({label: 'CSS stylesheet…', run: importStylesheet, enabled: () => !!viewer}),
             separator, heading('Export'),
             {label: 'Export SVG', run: exportAs('svg')}, {label: 'Export PNG', run: exportAs('png')}, {label: 'Export JSON', run: exportAs('json')}, {label: 'Export Markdown', run: exportAs('markdown')}, {label: 'Export CSV', run: exportAs('csv')},

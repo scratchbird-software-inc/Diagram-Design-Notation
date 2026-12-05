@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add the first converter into DDN: Mermaid (converters, step 1; owner decisions 2026-12-05).
+  - **What converts:** `fromMermaid(text)`, in the new `convert` package, reads Mermaid flowcharts, sequence, class, state and ER diagrams. It writes DDN for `flow.documented@2`, `uml.sequence@2`, `uml.structure@2`, `state.flat@1`/`state.composite@1` and `erd.crowfoot@1`.
+  - **The report:** the converter returns a report, with source lines, of anything approximated or left out (styling, click links, line styles, notes kept as comments). It also says where a Mermaid flowchart falls short of DDN's review rules.
+  - **Where it is available:** the designer adds *File › Import › From Mermaid…*. `DDN.fromMermaid` is available in the designer editions and the package entry; the viewer-only and verifier-only builds do not carry it.
+  - **Guide page:** the guide gains a *Coming from Mermaid?* page. Its examples are the converter's own output, checked by a test.
+  - The parsers are DDN's own; Mermaid's code is not used.
+
 - Display aids in the tools and the website (vision aids and internationalisation, part A; owner decision 2026-12-05).
   - **Following the computer:** the tools and the website now follow the computer: light or dark, more contrast or forced colours (high contrast), and reduced motion. They switch live when the setting changes. This replaces the fixed dark default.
   - **New themes:** two high-contrast interface themes, `contrast-light` and `contrast-dark`. Text, borders, accents and warnings are at least 7:1 against their surfaces (WCAG AAA), and a test measures every theme.

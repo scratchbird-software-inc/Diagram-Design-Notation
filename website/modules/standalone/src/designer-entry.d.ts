@@ -1,3 +1,4 @@
+import { fromMermaid } from '../../convert/src/index.js';
 import { createSourceSet } from '../../runtime/src/native.js';
 import { createRuntime } from '../../runtime/src/native.js';
 import { createCommandService } from '../../runtime/src/commands.js';
@@ -7,6 +8,7 @@ import { createVerifier } from '../../verifier/src/index.js';
 export declare const api: {
     createSourceSet: typeof createSourceSet;
     verifyText: (input: import("../../verifier/src/text.js").TextInput, options?: import("../../verifier/src/text.js").VerifyTextOptions) => Promise<import("@ddn/types").VerificationReport>;
+    fromMermaid: typeof fromMermaid;
     createRuntime: typeof createRuntime;
     createNativeRuntimeOptions: () => {
         packs: import("@ddn/types").Pack[];
