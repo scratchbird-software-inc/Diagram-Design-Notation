@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Add three website pages, linked from every page's footer (owner request 2026-12-05).
+  - **Associated projects:** DDN on the web and the ScratchBird suite, with links to each project's site and source.
+  - **FAQ:** 12 short answers, including how DDN relates to Mermaid, its inspiration.
+  - **Contact us:**
+    - development, bugs and suggestions go through GitHub issues;
+    - everything else goes to info@scratchbird.ca;
+    - the location is Kitchener, Ontario, with no street address or phone number;
+    - a note that we are a small, self-funded team, so replies can take a while.
+  - **Fix:** the website now describes ScratchBird CDE as a Convergent Data Engine and ScratchRobin as a workbench for many database engines; they were called "the database system" and "the database client".
+
 - Add the first converter into DDN: Mermaid (converters, step 1; owner decisions 2026-12-05).
   - **What converts:** `fromMermaid(text)`, in the new `convert` package, reads Mermaid flowcharts, sequence, class, state and ER diagrams. It writes DDN for `flow.documented@2`, `uml.sequence@2`, `uml.structure@2`, `state.flat@1`/`state.composite@1` and `erd.crowfoot@1`.
   - **The report:** the converter returns a report, with source lines, of anything approximated or left out (styling, click links, line styles, notes kept as comments). It also says where a Mermaid flowchart falls short of DDN's review rules.

@@ -15,7 +15,7 @@ test('DDN website preserves original profiles, variation sheets and every invent
 });
 test('all static links and script/style assets are contained and present',()=>{
  const failures=[];for(const file of all(site).filter(f=>f.endsWith('.html'))){const html=readFileSync(file,'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,m=>m.replace(/>[\s\S]*<\/script>/,'></script>'));
- for(const m of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)){const link=m[1].replaceAll('&amp;','&');if(/^(?:https?:|data:|#)/.test(link))continue;const path=decodeURIComponent(link.split(/[?#]/)[0]);if(!path)continue;const target=resolve(dirname(file),path);if(!target.startsWith(site+'/'))failures.push([file,link,'escape']);else if(!existsSync(target))failures.push([file,link,'missing']);}}
+ for(const m of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)){const link=m[1].replaceAll('&amp;','&');if(/^(?:https?:|mailto:|data:|#)/.test(link))continue;const path=decodeURIComponent(link.split(/[?#]/)[0]);if(!path)continue;const target=resolve(dirname(file),path);if(!target.startsWith(site+'/'))failures.push([file,link,'escape']);else if(!existsSync(target))failures.push([file,link,'missing']);}}
  assert.deepEqual(failures,[]);
 });
 test('all converted examples decode and match exact semantic verification expectations',async()=>{
