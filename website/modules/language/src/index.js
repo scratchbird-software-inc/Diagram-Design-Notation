@@ -326,6 +326,13 @@ function resolveSourceReference(bundle, site, scoped = []) {
     site.spelling = 'id';
     return candidates[0];
 }
+/** Item 1.18: the DDN file-format family, identified by the version line. */
+const familyVersions = new Set(['ddn-next-1', 'ddna-next-1', 'ddnn-next-1']);
+function familyMember(version) {
+    return version === 'ddna-next-1' ? 'ddna' : version === 'ddnn-next-1' ? 'ddnn' : 'ddn';
+}
+/** Root statements each companion admits besides `version` (DDNN and DDNA content arrives in later steps). */
+const companionStatements = { ddna: ['version'], ddnn: ['version'] };
 class Decoder {
     diagnostics = [];
     documents = [];
@@ -854,6 +861,12 @@ class Decoder {
     statement(index, end, ctx, node) {
         const line = this.ls[index], w = words(line.text), keyword = w[0].raw;
         node.kind = keyword;
+        // Item 1.18: a DDNA or DDNN companion admits only its own root statements.
+        const member = familyMember(this.doc.version);
+        if (ctx.kind === 'file' && member !== 'ddn' && keyword !== 'include' && !(companionStatements[member] ?? []).includes(keyword)) {
+            this.diagnostic('family.statement', `${keyword} is not a ${member.toUpperCase()} statement; a ${member.toUpperCase()} file holds only ${member.toUpperCase()} content`, line);
+            return;
+        }
         const columnHeader = keyword === 'erd' && w.some(x => x.raw === 'as');
         const parts = titleParts(line.text, columnHeader), head = parts.head, ws = words(head);
         if (parts.at !== undefined) {
@@ -876,13 +889,17 @@ class Decoder {
             if (this.doc.version)
                 this.diagnostic('version.duplicate', 'Only one version declaration is permitted', line);
             this.doc.version = decodeText(tail(1));
-            if (this.doc.version !== 'ddn-next-1')
+            if (!familyVersions.has(this.doc.version))
                 this.diagnostic('version.unsupported', 'Unsupported language/default contract: ' + this.doc.version, line);
             return;
         }
         if (keyword === 'include') {
             if (ctx.kind !== 'file')
                 throw Error('include is a file declaration');
+            if (familyMember(this.doc.version) !== 'ddn') {
+                this.diagnostic('family.include', 'A DDNA or DDNN file cannot include other files', line);
+                return;
+            }
             array(this.doc, 'includes').push(normalizeLocation(decodeText(tail(1)), this.current.id));
             return;
         }
@@ -1413,6 +1430,9 @@ class Decoder {
         this.documents.push(this.syntax);
         this.bundle.files.push({ location: file, document: this.doc });
         this.sequence(0, this.ls.length, -1, { kind: 'file', record: this.doc, owner: 'file' }, this.syntax.nodes);
+        const member = familyMember(this.doc.version);
+        if (member !== 'ddn' && file === this.bundle.entry)
+            this.diagnostic('family.entry', `A ${member.toUpperCase()} file is a companion: open the DDN file that includes it`);
         const includes = asArray(this.doc.includes).filter((x) => typeof x === 'string');
         for (const include of includes)
             this.parseFile(include);

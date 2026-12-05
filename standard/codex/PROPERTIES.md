@@ -63,7 +63,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | definition | `values` | {"kind":"literal","value":{}} | false | authored | Named supplied values with known/unknown/not-applicable state and optional units. |
 | definition | `domain` | {"kind":"literal","value":null} | false | authored | Declared reusable domain; a missing domain remains undecided. |
 | definition | `constraints` | {"kind":"literal","value":[]} | false | authored | Explicit assertions/rules; never inferred from display columns. |
-| definition | `document` | {"kind":"literal","value":null} | false | authored | Shared inert text document identity; roles, bytes and digest follow DDNN contract. |
+| definition | `document` | {"kind":"literal","value":null} | false | authored | Shared inert text document identity; roles, bytes and digest follow the document content contract. |
 | definition | `draft.text` | {"kind":"literal","value":""} | false | authored | Exact free-form field draft, independent of parsed members and typography. |
 | definition | `draft.source_revision` | {"kind":"literal","value":null} | false | authored | Revision whose field draft conversion reconciliation will compare. |
 | definition | `defaults.body` | {"kind":"context","rule":"title for native ERD; columns for other table-capable roles with supplied structured rows; notes for text/sticky roles; title otherwise. Explicit override wins."} | false | authored | title for native ERD; columns for other table-capable roles with supplied structured rows; notes for text/sticky roles; title otherwise. Explicit override wins. |
@@ -461,7 +461,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | viewer | `participation` | {"kind":"absent"} | false | session | Optional commercial presence/follow subscription; passive display is not contribution authority. |
 | publication | `targets` | {"kind":"absent"} | false | authored | Explicit ordered selected sources; required to produce output, optional in an empty draft publication. |
 | publication | `format` | {"kind":"literal","value":"svg"} | false | authored | Named output adapter with capability checks; no full foreign interchange promise. |
-| publication | `layout.mode` | {"kind":"literal","value":"figures"} | false | authored | Independent ordered figures, one spatial workarea capture, or structured DDNN document. |
+| publication | `layout.mode` | {"kind":"literal","value":"figures"} | false | authored | Independent ordered figures, one spatial workarea capture, or structured output document. |
 | publication | `capture.scope` | {"kind":"literal","value":"content"} | false | authored | All selected content, explicit region or captured current viewport; never implicitly choose screen contents. |
 | publication | `capture.bounds` | {"kind":"literal","value":null} | false | authored | Required rectangle for bounds mode in target coordinate space. |
 | publication | `capture.camera` | {"kind":"absent"} | false | authored | Required frozen camera for viewport capture; reading it does not mutate session. |
@@ -937,7 +937,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | document | `style.roughness` | {"kind":"literal","value":1} | true | authored | Bounded handdrawn variation, 0..3; must not destroy connector meaning. |
 | document | `targets` | {"kind":"absent"} | false | authored | Explicit ordered selected sources; required to produce output, optional in an empty draft publication. |
 | document | `format` | {"kind":"absent"} | false | authored | Explicit target output format from document as Format. |
-| document | `layout.mode` | {"kind":"literal","value":"document"} | false | authored | Independent ordered figures, one spatial workarea capture, or structured DDNN document. |
+| document | `layout.mode` | {"kind":"literal","value":"document"} | false | authored | Independent ordered figures, one spatial workarea capture, or structured output document. |
 | document | `capture.scope` | {"kind":"literal","value":"content"} | false | authored | All selected content, explicit region or captured current viewport; never implicitly choose screen contents. |
 | document | `capture.bounds` | {"kind":"literal","value":null} | false | authored | Required rectangle for bounds mode in target coordinate space. |
 | document | `capture.camera` | {"kind":"absent"} | false | authored | Required frozen camera for viewport capture; reading it does not mutate session. |

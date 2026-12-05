@@ -13,6 +13,9 @@ root_statement = version | include | stylesheet | workarea | defaults
                | binding ;
 
 version = "version" , CONTRACT , NL ;
+(* CONTRACT names the family member: ddn-next-1, ddna-next-1 or ddnn-next-1.
+   A DDNA or DDNN companion admits only version and its own root statements;
+   it is reached through a DDN file's include and cannot include files. *)
 include = "include" , LOCATION , NL ;
 stylesheet = "style" , LOCATION , NL ;
 

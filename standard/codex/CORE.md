@@ -236,7 +236,7 @@ Linking a source does not establish its truth; evidence must identify the suppor
 
 ## EL30 — Text
 
-An inert textual fragment, draft body, comment or DDNN topic
+An inert textual fragment, draft body, comment or DDNN text entry
 
 Schema: `content_EL30`. Properties: `content.text`, `content.format`, `content.language`, `content.external`.
 
@@ -276,7 +276,7 @@ Results record scenario and base revision; scenarios cannot silently replace acc
 
 ## EL35 — Automation
 
-A DDNA computation, check, transform or orchestration definition
+A DDN automation: a computation, check, transform or orchestration definition
 
 Schema: `content_EL35`. Properties: `content.engine`, `content.version`, `content.inputs`, `content.steps`, `content.rules`, `content.limits`, `content.output_schema`.
 
