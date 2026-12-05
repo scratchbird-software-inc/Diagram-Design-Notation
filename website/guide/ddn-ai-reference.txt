@@ -344,199 +344,199 @@ ROLE LABELS
 object=Unspecified object; entity=Business entity / concept; rel=Relationship concept; domain=Semantic domain; term=Glossary term; enumeration=Enumeration / code set; rule=Business rule; unit=Unit / quantity definition; aggregate=Aggregate definition; context=Bounded context; binding=Representation binding; identity=Business identity definition; table=Table; view=View; materialized_view=Materialized view; foreign_table=Foreign / external table; function=Function; procedure=Procedure; trigger=Trigger; sequence=Sequence / identity generator; sql_domain=SQL domain; sql_type=SQL user-defined type; constraint=Constraint; index=Index; synonym=Synonym / database alias; opr=Operator; pkg=Package / module; ext=Database extension; qry=Query definition; pol=Database policy object; pub=Replication publication; sub=Replication subscription; dataset=Logical dataset; record=Record / payload shape; field=Field / attribute / property; collection=Document collection; document=Embedded document / object; array=Array / ordered collection; map=Map / dictionary; set=Set / unordered collection; variant=Union / structural variant; graph=Property graph / graph dataset; graph_node=Graph node type; graph_edge=Graph edge type; key_value=Key-value collection; wide_column=Wide-column family; time_series=Time-series dataset; file=File / file object; file_set=File set / table-format dataset; bucket=Object-storage bucket; manifest=Manifest / data-file metadata; search_index=Search index / collection; vector=Vector collection / index; blob=Blob / binary asset; tensor=Tensor / multidimensional array; rdf=RDF dataset / named graph; fact=Fact representation; dimension=Dimension representation; bridge=Bridge representation; cube=Cube / analytic model; semantic_model=Semantic model; metric=Metric definition; report=Report; dashboard=Dashboard; data_product=Data product; feature=Feature definition / feature view; model_artifact=Model artifact; export=Extract / export definition; api=Data API / interface; endpoint=Endpoint / port definition; topic=Topic / retained event channel; queue=Queue; message=Message / event schema; command=Command schema; consumer_group=Consumer group; subscription=Subscription; schema_registry=Schema registry; connector=Connector definition; webhook=Webhook definition; federation=Federation / query interface; activity=Activity / transformation; pipeline=Pipeline / workflow; job=Job definition; run=Run / execution instance; schedule=Schedule / timer; application=Application / data service; query_operation=Query / read operation; write_operation=Write / mutation operation; checkpoint=Checkpoint / progress marker; test=Validation / test execution; manual_activity=Manual data-handling activity; gateway=Decision / routing activity; catalog=Catalog / metastore; database=Database; schema=SQL schema; keyspace=Keyspace; namespace=Generic namespace; workspace=Project / workspace; folder=Folder / prefix; registry=Metadata registry; cloud=Cloud provider / cloud scope; cloud_account=Cloud account / subscription; region=Region / geography; zone=Availability / fault zone; site=Local site / data centre; network=Network / connectivity zone; cluster=Cluster; service=Database / storage service instance; host=Host / machine / VM; container=Container / process instance; volume=Volume / tablespace / filegroup; device=Edge device / sensor; environment=Environment; security_zone=Security / trust zone; partition_rule=Partitioning rule; partition=Logical partition; shard=Shard; placement=Placement binding; replica=Replica / deployed copy; replica_set=Replica set / replication group; colocation=Co-location group; cache=Cache representation; log=Durable log / journal; router=Router / placement directory; snapshot=Data snapshot; backup=Backup artifact; archive=Archive dataset; timeline=Timeline / version branch; recovery=Recovery plan / recovery point; window=Time window / watermark definition; history=History representation; retention=Retention / expiry definition; organization=Organization / party; team=Team / owner group; role=Role / principal; dct=Data contract; gpo=Governance policy; qlr=Quality assertion; slo=Service-level objective / agreement; entl=Entitlement / grant; cls=Classification definition; prv=Provenance record; dcl=Deletion / legal-hold instruction; note=Note / explanation; sample=Sample-data grid; fixture=Test fixture / expected output; decision=Decision record; issue=Open question / issue; observation=Observation / evidence; change=Change / migration proposal; saved_view=Diagram / saved view; extension=Extension / unknown-kind fallback; flow.end=End; flow.io=Input / output; uml.node=Node; req.test=Verification case; analysis.role=Responsible role; analysis.task=Activity / task; rule.row=Decision rule; cmmn.task=Task; tree.gate=Logic gate; network.bus=Network bus; network.rack=Equipment rack; ui.list=Wireframe list; dmn.bkm=Business knowledge model; uaf.post=Post; flow.card=Card; flow.sort=Sort; epk.role=Role; sdl.task=Task; sdl.save=Save; sdl.set=Timer set; ladder.coil=Coil; ladder.jump=Jump; ui.grid=Wireframe grid; ui.tabs=Wireframe tabs; agent.end=End; agent.tool=Tool; em.view=Read model; rr.rule=Grammar rule
 RELATION ROLES
 Each line: exact role = meaning; permitted source>target role selectors; self/member 1=yes 0=no; qualifier, metadata and properties types. * permits any role in that profile; prefix.* matches that role namespace. S labels expand in ENDPOINT SETS. Endpoints must also satisfy the profile rules. Use "as ROLE"; these names are not commands.
-assoc = Concept or structure to related concept or structure; no enforcement implied. *>*;self=1;member=1;qualifiers_RL17;relmeta_assoc;relprops_ack
-ref = Referencing structure or field to referenced structure or field. S1>S1;self=1;member=1;qualifiers_RL03;relmeta_ref;relprops_ack
-emb = Container to embedded structure; diamond sits at the containing end. S1>S1;self=1;member=1;qualifiers_RL15;relmeta_ack;relprops_ack
-mem = Collection or group to explicit member; not generic physical containment. *>*;self=1;member=1;qualifiers_RL02;relmeta_ack;relprops_ack
-subtype = Specific type to general type; hollow triangle is at the general end. S1>S1;self=1;member=1;qualifiers_RL13;relmeta_ack;relprops_ack
-part = Logical dataset to its logical fragment; not to a replica. S2>partition,shard;self=1;member=1;qualifiers_RL15;relmeta_ack;relprops_ack
-edge = Node-type endpoints through an explicit edge-type definition. S1>S1;self=1;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
-ident = Identity definition or fields to the identified concept or structure. S1>S1;self=1;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
-same = Related representations share an explicitly scoped business identity. *>*;self=1;member=1;qualifiers_RL14;relmeta_ack;relprops_ack
-flow = Source to destination; any transport is specified separately. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-read = Data source to reading activity; data arrow follows payload, not request. S4>S5;self=1;member=1;qualifiers_RL26;relmeta_ack;relprops_ack
-write = Writing activity to target dataset or interface. S5>S4;self=1;member=1;qualifiers_RL27;relmeta_ack;relprops_ack
-replicate = Upstream copy to receiving copy; copy identity remains explicit. S2>S2;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-capture = Source to capture activity or captured-change representation. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-publish = Producer or activity to channel or published interface. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-deliver = Channel to subscription, group or consumer input. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-extract = Source to extracted representation or extraction activity. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-load = Transfer or activity to loaded destination. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-sync = One directed synchronization leg; use two legs for bidirectional designs. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-snapshot = Captured state to receiving artifact or load step. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-export = Data or activity to a consumer-oriented output artifact. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-import = External representation to importing activity or managed destination. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-invalidate = Invalidation payload to a cache-handling activity or channel. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-delete = Deletion or tombstone information to a downstream system. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-replay = Retained messages or log entries to a processing activity. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-restore = Recovery artifact or restoring activity to restored state. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-reject = Rejected records to explicit quarantine or dead-letter storage. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
-depends = Dependent definition to the definition it requires. *>*;self=1;member=1;qualifiers_RL23;relmeta_ack;relprops_ack
-calls = Calling definition to callable definition; not a runtime data-flow assertion. *>*;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
-queries = Consumer definition to queried interface or dataset. *>*;self=1;member=1;qualifiers_RL26;relmeta_ack;relprops_ack
-refresh = Persisted query result to a required source or refresh definition. *>*;self=1;member=1;qualifiers_RL23;relmeta_ack;relprops_ack
-lookup = Definition to lookup/reference representation it uses. *>*;self=1;member=1;qualifiers_RL26;relmeta_ack;relprops_ack
-uses = Software or activity definition to required resource. *>*;self=1;member=1;qualifiers_RL23;relmeta_ack;relprops_ack
-aliases = Alias to its named referent. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-enforces = Enforcement object to the structure whose constraint it implements. *>*;self=1;member=1;qualifiers_RL88;relmeta_ack;relprops_ack
-represents = Data representation to business concept. *>*;self=1;member=1;qualifiers_RL14;relmeta_ack;relprops_ack
-instance = Deployed instance to its definition. S6>S6;self=0;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-domain = Field or property to semantic domain. S7>domain;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-candidate = Field to suggested domain; never approved merely by a matching name. S7>domain;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-binds = Semantic domain to binding; binding identifies platform, type and constraints. binding,domain>S8;self=1;member=1;qualifiers_RL75;relmeta_ack;relprops_ack
-placed = Deployed copy or resource to its physical/service placement. S6>S9;self=1;member=0;qualifiers_RL01;relmeta_ack;relprops_ack
-namespace = Named object to its name-resolution scope. *>S10;self=1;member=0;qualifiers_RL01;relmeta_ack;relprops_ack
-realizes = Deployed fragment copy to logical fragment. S11>S12;self=1;member=1;qualifiers_RL14;relmeta_ack;relprops_ack
-copyof = Receiving copy to represented/source copy; distinct from a forward replication flow. S2>S2;self=0;member=1;qualifiers_RL20;relmeta_ack;relprops_ack
-coloc = Peers governed by a named co-location requirement; direction has no meaning. *>*;self=1;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
-implements = Implementation element to a logical contract or definition. *>*;self=1;member=1;qualifiers_RL14;relmeta_ack;relprops_ack
-exposes = Resource to its published interface definition. *>*;self=1;member=1;qualifiers_RL84;relmeta_ack;relprops_ack
-version = Specific version to stable definition identity. *>*;self=1;member=1;qualifiers_RL21;relmeta_ack;relprops_ack
-supersedes = New version or replacement to the predecessor. *>*;self=1;member=1;qualifiers_RL22;relmeta_ack;relprops_ack
-compat = Schema version to the referenced compatibility baseline, under a named rule. *>*;self=1;member=1;qualifiers_RL87;relmeta_ack;relprops_ack
-bindfield = Sample-grid column to structural field identity. fixture,sample>S7;self=1;member=1;qualifiers_RL19;relmeta_ack;relprops_ack
-trigger = Source event, activity or condition to activated activity. S13>S5;self=1;member=1;qualifiers_RL36;relmeta_ack;relprops_ack
-schedule = Schedule definition to activity or job. S13>S5;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-invoke = Calling activity to invoked activity; request payload may be a separate flow. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
-precede = Earlier activity to later activity in an ordering constraint. S13>S5;self=1;member=1;qualifiers_RL24;relmeta_ack;relprops_ack
-gate = Condition or approval to the controlled activity. S13>S5;self=1;member=1;qualifiers_RL36;relmeta_ack;relprops_ack
-retry = Failure handling or schedule to the retried activity. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
-ack = Receiving activity to the sender or coordinator acknowledged. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
-cancel = Cancellation source to controlled execution. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
-failover = Controller or failure condition to the replacement execution/service activation. S14>S15;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
-derives = Upstream data to derived data; opposite to the spelling of prov:wasDerivedFrom. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-generates = Activity or execution to produced entity/data artifact. S5>S3;self=1;member=1;qualifiers_RL29;relmeta_ack;relprops_ack
-consumed = Data entity to activity or execution that used it. S3>S5;self=1;member=1;qualifiers_RL28;relmeta_ack;relprops_ack
-aggregates = Fine-grained inputs to an explicitly defined aggregate output. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-joins = Each upstream source to the join result or join activity. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-filters = Input to a restricted output with predicate metadata. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-masks = Unmasked input to a transformed output under a named policy. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-train = Training data or training activity to the resulting model artifact. S3>S16;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-feature = Source representation to derived feature representation. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-report = Source dataset or metric to a reporting output. S3>S17;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
-owns = Resource to accountable owner; do not reverse this without changing the verb. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
-steward = Resource to party responsible for semantic stewardship. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
-operate = Service or pipeline to operationally responsible party. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
-policy = Resource or flow to applicable policy definition. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
-contract = Producer, interface or dataset to its governing contract. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
-grant = Entitlement definition to the protected resource; principal is separately bound. *>*;self=1;member=1;qualifiers_RL78;relmeta_ack;relprops_ack
-class = Resource or field to a classification definition. *>*;self=1;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
-resides = Resource to an allowed-location scope; not observed placement. *>S9;self=1;member=1;qualifiers_RL19;relmeta_ack;relprops_ack
-retain = Resource to retention definition. *>S19;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
-hold = Resource to legal-hold or preservation instruction. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
-quality = Resource to quality assertion. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
-slo = Service or flow to SLO definition. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
-consent = Processing or dataset to permission/consent basis where explicitly modeled. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
-note = Note to the element it explains. S20>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-example = Sample set to the structure or behaviour it illustrates. fixture,sample>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-evidence = Evidence record to the assertion or object it supports. *>*;self=1;member=1;qualifiers_RL41;relmeta_ack;relprops_ack
-decision = Decision record to affected model elements. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-issue = Issue to affected element or unresolved property. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-test = Fixture or assertion to the behaviour under test. *>*;self=1;member=1;qualifiers_RL40;relmeta_ack;relprops_ack
-appear = View occurrence to model identity; no second physical object is created. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
-reports_to = Manager/lead to direct report in an organisational tree; direction is parent to child (like emb), so tree roots are nodes with no incoming reports_to edge. S21>S21;self=0;member=0;qualifiers_RL01;relmeta_ack;relprops_ack
-flow.next = Source event, activity or condition to activated activity. S22>S22;self=0;member=0;qualifiers_RL25;relmeta_flow.next;relprops_ack
-dfd.data = Source to destination; any transport is specified separately. dfd.external,dfd.process,dfd.store>dfd.external,dfd.process,dfd.store;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-uml.association = Concept or structure to related concept or structure; no enforcement implied. uml.class,uml.enumeration,uml.interface>uml.class,uml.enumeration,uml.interface;self=1;member=0;qualifiers_RL17;relmeta_uml.merge;relprops_ack
-uml.generalization = Concept or structure to related concept or structure; no enforcement implied. S23>S23;self=0;member=0;qualifiers_RL13;relmeta_uml.generalization;relprops_ack
-uml.realization = Dependent definition to the definition it requires. S24>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL14;relmeta_uml.provided;relprops_ack
-uml.provided = Concept or structure to related concept or structure; no enforcement implied. S25>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL84;relmeta_uml.provided;relprops_ack
-uml.required = Concept or structure to related concept or structure; no enforcement implied. S25>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL23;relmeta_uml.provided;relprops_ack
-uml.deploy = Dependent definition to the definition it requires. S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;relmeta_uml.link;relprops_ack
-uml.manifest = Dependent definition to the definition it requires. uml.artifact>uml.artifact,uml.component;self=0;member=0;qualifiers_RL14;relmeta_uml.link;relprops_ack
-uml.commpath = Concept or structure to related concept or structure; no enforcement implied. uml.device,uml.executionenv,uml.node>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL34;relmeta_uml.link;relprops_ack
-uml.assembly = Concept or structure to related concept or structure; no enforcement implied. S27>S27;self=0;member=1;qualifiers_RL34;relmeta_uml.assembly;relprops_ack
-uml.delegation = Dependent definition to the definition it requires. S27>S27;self=1;member=1;qualifiers_RL19;relmeta_uml.assembly;relprops_ack
-uml.connector = Concept or structure to related concept or structure; no enforcement implied. S28>S28;self=0;member=1;qualifiers_RL34;relmeta_uml.assembly;relprops_ack
-uml.link = Concept or structure to related concept or structure; no enforcement implied. S29>S29;self=0;member=0;qualifiers_RL17;relmeta_uml.link;relprops_ack
-uml.import = Dependent definition to the definition it requires. uml.package>S30;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
-uml.access = Dependent definition to the definition it requires. uml.package>S30;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
-uml.merge = Dependent definition to the definition it requires. uml.package>uml.package;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
-uml.extension = Concept or structure to related concept or structure; no enforcement implied. uml.stereotype>uml.metaclass;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-uml.application = Dependent definition to the definition it requires. uml.package>uml.package;self=0;member=0;qualifiers_RL78;relmeta_ack;relprops_ack
-uml.dependency = Dependent definition to the definition it requires. S31>S31;self=0;member=0;qualifiers_RL23;relmeta_uml.provided;relprops_ack
-uml.uses = Concept or structure to related concept or structure; no enforcement implied. uml.actor>uml.usecase;self=0;member=0;qualifiers_RL61;relmeta_uml.uses;relprops_ack
-uml.include = Dependent definition to the definition it requires. uml.usecase>uml.usecase;self=0;member=0;qualifiers_RL03;relmeta_uml.uses;relprops_ack
-uml.extend = Dependent definition to the definition it requires. uml.usecase>uml.usecase;self=0;member=0;qualifiers_RL03;relmeta_uml.uses;relprops_ack
-req.satisfies = Dependent definition to the definition it requires. req.implementation>req.requirement;self=0;member=0;qualifiers_RL14;relmeta_req.derives;relprops_ack
-req.verifies = Dependent definition to the definition it requires. req.test>req.requirement;self=0;member=0;qualifiers_RL40;relmeta_req.derives;relprops_ack
-req.derives = Dependent definition to the definition it requires. req.requirement>req.requirement;self=0;member=0;qualifiers_RL30;relmeta_req.derives;relprops_ack
-analysis.assignment = Concept or structure to related concept or structure; no enforcement implied. S32>analysis.role,team;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
-analysis.access = Concept or structure to related concept or structure; no enforcement implied. S33>entity,record,table;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-analysis.precedes = Source event, activity or condition to activated activity. S34>S34;self=0;member=0;qualifiers_RL24;relmeta_ack;relprops_ack
-cmmn.dependency = Dependent definition to the definition it requires. S35>S35;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
-cmmn.sentryref = Source event, activity or condition to activated activity. cmmn.casefile,cmmn.timerevent,cmmn.userevent>cmmn.sentry;self=0;member=0;qualifiers_RL36;relmeta_ack;relprops_ack
-quality.cause = Concept or structure to related concept or structure; no enforcement implied. quality.category,quality.cause>quality.category,quality.cause,quality.effect;self=0;member=0;qualifiers_RL48;relmeta_ack;relprops_ack
-state.transition = Source event, activity or condition to activated activity. S36>S37;self=1;member=0;qualifiers_RL35;relmeta_state.transition;relprops_ack
-flow.annotation = Note to the element it explains. flow.annotation>S38;self=0;member=0;qualifiers_RL03;relmeta_flow.next;relprops_ack
-flow.continues = Source event, activity or condition to activated activity. S39>S39;self=0;member=0;qualifiers_RL03;relmeta_flow.next;relprops_ack
-c4.rel = Dependent definition to the definition it requires. S40>S40;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
-analysis.decomposes = Concept or structure to related concept or structure; no enforcement implied. analysis.task>analysis.task;self=0;member=0;qualifiers_RL94;relmeta_ack;relprops_ack
-epk.next = Source event, activity or condition to activated activity. S41>S41;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-uml.message = Source event, activity or condition to activated activity. S42>S42;self=1;member=0;qualifiers_RL25;relmeta_uml.message;relprops_ack
-uml.flow = Source event, activity or condition to activated activity. S43>S43;self=0;member=1;qualifiers_RL25;relmeta_uml.flow;relprops_ack
-bpmn.messageflow = Source event, activity or condition to activated activity. S44>S44;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-bpmn.association = Dependent definition to the definition it requires. S45>S45;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
-bpmn.conversationlink = Concept or structure to related concept or structure; no enforcement implied. flow.process,flow.subprocess,uml.actor>flow.callconversation,flow.conversation,flow.subconversation;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-sysml.flow = Source to destination; any transport is specified separately. *>*;self=0;member=1;qualifiers_RL25;relmeta_sysml.copy;relprops_ack
-archi.rel = Concept or structure to related concept or structure; no enforcement implied. S46>S46;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
-tree.input = Source event, activity or condition to activated activity. tree.gate>tree.event,tree.gate;self=0;member=0;qualifiers_RL68;relmeta_ack;relprops_ack
-network.attaches = Concept or structure to related concept or structure; no enforcement implied. *>*;self=0;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
-family.partner_of = Concept or structure to related concept or structure; no enforcement implied. family.person>family.person,family.union;self=0;member=0;qualifiers_RL90;relmeta_ack;relprops_ack
-family.parent_of = Upstream data to derived data; opposite to the spelling of prov:wasDerivedFrom. family.person,family.union>family.person;self=0;member=0;qualifiers_RL89;relmeta_ack;relprops_ack
-sysml.derive = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL30;relmeta_sysml.copy;relprops_ack
-sysml.satisfy = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL14;relmeta_sysml.copy;relprops_ack
-sysml.verify = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL40;relmeta_sysml.copy;relprops_ack
-sysml.refine = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL94;relmeta_sysml.copy;relprops_ack
-sysml.trace = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL03;relmeta_sysml.copy;relprops_ack
-sysml.copy = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL20;relmeta_sysml.copy;relprops_ack
-sysml.master = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL21;relmeta_sysml.copy;relprops_ack
-sysml.allocate = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL58;relmeta_sysml.copy;relprops_ack
-sysml.composition = Concept or structure to related concept or structure; no enforcement implied. S47>S47;self=0;member=0;qualifiers_RL15;relmeta_sysml.copy;relprops_ack
-dmn.inforeq = Source event, activity or condition to activated activity. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
-dmn.knowledgereq = Source event, activity or condition to activated activity. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
-dmn.authorityreq = Source event, activity or condition to activated activity. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
-uaf.capabilitydependency = Dependent definition to the definition it requires. uaf.capability>uaf.capability;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
-uaf.exhibits = Data representation to business concept. S48>uaf.capability;self=0;member=0;qualifiers_RL19;relmeta_ack;relprops_ack
-uaf.mapsto = Data representation to business concept. *>*;self=0;member=0;qualifiers_RL19;relmeta_ack;relprops_ack
-uaf.satisfiescapability = Dependent definition to the definition it requires. *>uaf.capability;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
-uaf.performs = Data representation to business concept. S49>S50;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
-uaf.assignedto = Concept or structure to related concept or structure; no enforcement implied. S51>*;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
-uaf.complieswith = Dependent definition to the definition it requires. *>uaf.servicepolicy,uaf.standard,uaf.standardcollection;self=0;member=0;qualifiers_RL37;relmeta_ack;relprops_ack
-uaf.mitigates = Dependent definition to the definition it requires. uaf.securitycontrol>uaf.threat;self=0;member=0;qualifiers_RL49;relmeta_ack;relprops_ack
-uaf.milestonedependency = Dependent definition to the definition it requires. uaf.projectmilestone>uaf.project,uaf.projectmilestone;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
-uaf.forecast = Data representation to business concept. *>*;self=0;member=0;qualifiers_RL48;relmeta_ack;relprops_ack
-uaf.supports = Dependent definition to the definition it requires. *>*;self=0;member=0;qualifiers_RL47;relmeta_ack;relprops_ack
-uaf.owns = Concept or structure to related concept or structure; no enforcement implied. S51>*;self=0;member=0;qualifiers_RL55;relmeta_ack;relprops_ack
-epk.infoflow = Source to destination; any transport is specified separately. epk.function,epk.infoobject>epk.function,epk.infoobject;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-epk.assigned = Concept or structure to related concept or structure; no enforcement implied. epk.orgunit,epk.role>epk.function,epk.orgunit,epk.role;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
-epk.links = Source event, activity or condition to activated activity. epk.processlink>epk.event,epk.function;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
-idef0.flow = Source to destination; any transport is specified separately. idef0.activity>idef0.activity;self=0;member=1;qualifiers_RL25;relmeta_idef0.call;relprops_ack
-idef0.call = Source to destination; any transport is specified separately. idef0.activity>idef0.activity;self=0;member=1;qualifiers_RL31;relmeta_idef0.call;relprops_ack
-petri.arc = Source to destination; any transport is specified separately. petri.place,petri.transition>petri.place,petri.transition;self=0;member=0;qualifiers_RL25;relmeta_petri.arc;relprops_ack
-petri.inhibitor = Source to destination; any transport is specified separately. petri.place>petri.transition;self=0;member=0;qualifiers_RL91;relmeta_petri.arc;relprops_ack
-petri.testarc = Source to destination; any transport is specified separately. petri.place,petri.transition>petri.place,petri.transition;self=0;member=0;qualifiers_RL25;relmeta_petri.arc;relprops_ack
-orm.plays = Concept or structure to related concept or structure; no enforcement implied. orm.facttype>orm.entitytype,orm.valuetype;self=0;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
-orm.subset = Concept or structure to related concept or structure; no enforcement implied. orm.entitytype,orm.facttype>orm.entitytype,orm.facttype;self=0;member=0;qualifiers_RL92;relmeta_ack;relprops_ack
-orm.equality = Concept or structure to related concept or structure; no enforcement implied. orm.facttype>orm.facttype;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
-orm.exclusion = Concept or structure to related concept or structure; no enforcement implied. orm.facttype>orm.facttype;self=0;member=0;qualifiers_RL93;relmeta_ack;relprops_ack
-vsm.material = Source to destination; any transport is specified separately. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-vsm.push = Source to destination; any transport is specified separately. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-vsm.pull = Source to destination; any transport is specified separately. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-vsm.einfo = Source to destination; any transport is specified separately. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-vsm.minfo = Source to destination; any transport is specified separately. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
-sdl.channel = Source event, activity or condition to activated activity. S53>S53;self=0;member=1;qualifiers_RL25;relmeta_sdl.links;relprops_ack
-sdl.links = Source to destination; any transport is specified separately. sdl.signal,sdl.signalset>sdl.agent,sdl.block;self=0;member=0;qualifiers_RL03;relmeta_sdl.links;relprops_ack
-fbd.wire = Source to destination; any transport is specified separately. fbd.block,fbd.variable>fbd.block,fbd.variable;self=0;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
-ladder.series = Source to destination; any transport is specified separately. S54>S54;self=0;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+assoc = Two things are linked by a named business relationship, such as a customer and their orders; the plain line sets no rule and points nowhere. *>*;self=1;member=1;qualifiers_RL17;relmeta_assoc;relprops_ack
+ref = The source points to the target by name or key, like a field that holds another record's ID, without owning or calling it. S1>S1;self=1;member=1;qualifiers_RL03;relmeta_ref;relprops_ack
+emb = The source holds the target inside itself as a nested part, like an address stored within a customer record; the diamond marks the container. S1>S1;self=1;member=1;qualifiers_RL15;relmeta_ack;relprops_ack
+mem = The target is listed as a member of the source group or collection, without the group owning it. *>*;self=1;member=1;qualifiers_RL02;relmeta_ack;relprops_ack
+subtype = In a data model, the source type is a narrower kind of the target, adding rules but never loosening them; the triangle marks the general type. S1>S1;self=1;member=1;qualifiers_RL13;relmeta_ack;relprops_ack
+part = The source dataset is split into pieces, and the target is one of those pieces, not a backup copy of the whole. S2>partition,shard;self=1;member=1;qualifiers_RL15;relmeta_ack;relprops_ack
+edge = In a graph data model, the line says two kinds of node are linked by a named kind of edge, such as 'follows' between people. S1>S1;self=1;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
+ident = The source, often a key or set of fields, is what tells one target item apart from every other. S1>S1;self=1;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
+same = Both ends describe the same real-world thing, such as one customer held in two systems, within a stated scope; neither record is merged. *>*;self=1;member=1;qualifiers_RL14;relmeta_ack;relprops_ack
+flow = A general claim that the source sends data to the target, without saying how it travels or what kind of transfer it is. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+read = The source is data that a reading step takes in; the arrow follows the data toward the reader, not the request. S4>S5;self=1;member=1;qualifiers_RL26;relmeta_ack;relprops_ack
+write = The source step or program puts its results into the target dataset or interface. S5>S4;self=1;member=1;qualifiers_RL27;relmeta_ack;relprops_ack
+replicate = The source keeps a copy of its data in the target, and the target copy stays a separate, named copy. S2>S2;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+capture = Changes made in the source, such as new or updated rows, are picked up and fed into the target. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+publish = The source sends messages or data out onto the target channel or public interface for others to pick up. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+deliver = The source channel hands messages on to the target subscriber, group or consumer. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+extract = Data is pulled out of the source and into the target, as the first step of moving it elsewhere. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+load = Prepared data from the source is written into the target storage. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+sync = Changes go one way, from the source toward the target, to keep them matching; draw two arrows for both ways. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+snapshot = A copy of the source frozen at one moment is sent to the target. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+export = Data leaves the source and is written out to the target as a file or output meant for someone else to use. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+import = Data from an outside file or system at the source is brought into the target, which manages it from then on. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+invalidate = The source sends a notice that stored cache copies are out of date to the target that clears or refreshes them. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+delete = When something is deleted at the source, the source tells the target downstream system to delete its copy too. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+replay = Saved messages or log entries from the source are sent again, in order, to the target to be processed again. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+restore = A backup or recovery step at the source puts data back into the target, rebuilding an earlier state. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+reject = Records that fail checks are sent from the source to the target holding area for later review, instead of being dropped. S3>S3;self=1;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
+depends = The source needs the target to exist or work first; if the target changes or breaks, the source may be affected. *>*;self=1;member=1;qualifiers_RL23;relmeta_ack;relprops_ack
+calls = In code or definitions, the source calls the target function or routine; it says nothing about data moving at run time. *>*;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
+queries = The source asks the target interface or dataset for data and gets answers back, without changing it. *>*;self=1;member=1;qualifiers_RL26;relmeta_ack;relprops_ack
+refresh = The source, a saved query result, must be recalculated from the target whenever the target changes or its refresh rule runs. *>*;self=1;member=1;qualifiers_RL23;relmeta_ack;relprops_ack
+lookup = The source checks the target reference list or table to find or translate a value, such as a country name from a code. *>*;self=1;member=1;qualifiers_RL26;relmeta_ack;relprops_ack
+uses = The source program or step needs the target resource, such as a server, file or service, to do its work. *>*;self=1;member=1;qualifiers_RL23;relmeta_ack;relprops_ack
+aliases = The source is another name for the target; both names lead to the same single thing. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+enforces = The source mechanism, such as a check, trigger or index, is what makes the target's rule actually hold. *>*;self=1;member=1;qualifiers_RL88;relmeta_ack;relprops_ack
+represents = The source data structure stands for the target business idea, such as a CUSTOMER table standing for 'customer'. *>*;self=1;member=1;qualifiers_RL14;relmeta_ack;relprops_ack
+instance = The source is one real, running copy made from the target definition, such as a live database made from a design. S6>S6;self=0;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+domain = The source field takes its meaning and allowed values from the target domain, a named kind of value such as 'email address'. S7>domain;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+candidate = The target domain is only a suggested match for the source field, still waiting for a person to approve it. S7>domain;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+binds = The source domain is tied to the target binding, which says how it is stored on one platform: type, size and limits. binding,domain>S8;self=1;member=1;qualifiers_RL75;relmeta_ack;relprops_ack
+placed = The source copy or resource actually sits on the target machine, region or service. S6>S9;self=1;member=0;qualifiers_RL01;relmeta_ack;relprops_ack
+namespace = The source's name belongs to the target scope, such as a database folder of tables, where that name is looked up. *>S10;self=1;member=0;qualifiers_RL01;relmeta_ack;relprops_ack
+realizes = The source, a deployed copy of a data piece, is the real storage for the target, a planned partition. S11>S12;self=1;member=1;qualifiers_RL14;relmeta_ack;relprops_ack
+copyof = The source is a copy of the target; this records where the copy came from, not the ongoing copying. S2>S2;self=0;member=1;qualifiers_RL20;relmeta_ack;relprops_ack
+coloc = Both ends must be kept in the same place, such as one server or region, under a named rule; direction does not matter. *>*;self=1;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
+implements = The source is the working build of the target contract or design, such as code that fulfils an interface. *>*;self=1;member=1;qualifiers_RL14;relmeta_ack;relprops_ack
+exposes = The source resource offers the target interface so that others can reach it. *>*;self=1;member=1;qualifiers_RL84;relmeta_ack;relprops_ack
+version = The source is one specific version of the target, which is the lasting identity all its versions share. *>*;self=1;member=1;qualifiers_RL21;relmeta_ack;relprops_ack
+supersedes = The source replaces the target, an older item that is kept for history but no longer current. *>*;self=1;member=1;qualifiers_RL22;relmeta_ack;relprops_ack
+compat = The source version works with the target version under a named compatibility rule, though they are not the same. *>*;self=1;member=1;qualifiers_RL87;relmeta_ack;relprops_ack
+bindfield = The source column in a sample data grid holds values for the target field in the data structure. fixture,sample>S7;self=1;member=1;qualifiers_RL19;relmeta_ack;relprops_ack
+trigger = The source event, step or condition starts the target activity when it happens. S13>S5;self=1;member=1;qualifiers_RL36;relmeta_ack;relprops_ack
+schedule = The source timetable decides when the target job or activity runs, such as every night at two o'clock. S13>S5;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+invoke = The source step starts the target step running; any data sent with the request is drawn as a separate flow. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
+precede = The source activity must finish, or reach its stated point, before the target activity may happen. S13>S5;self=1;member=1;qualifiers_RL24;relmeta_ack;relprops_ack
+gate = The target activity may run only once the source condition or approval is met. S13>S5;self=1;member=1;qualifiers_RL36;relmeta_ack;relprops_ack
+retry = The source, an error handler or schedule, runs the target activity again after it fails. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
+ack = The source receiver tells the target sender or coordinator that its message arrived. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
+cancel = The source stops the target activity or run before it finishes. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
+failover = When something fails, the source switches work over to the target backup service or activity. S14>S15;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
+derives = The target is data computed or reshaped from the source data; the arrow runs from the original to the result. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+generates = The source activity or run creates the target data or item as its output. S5>S3;self=1;member=1;qualifiers_RL29;relmeta_ack;relprops_ack
+consumed = The source data is taken in and used by the target activity or run. S3>S5;self=1;member=1;qualifiers_RL28;relmeta_ack;relprops_ack
+aggregates = The target is a summary, such as a total or average, built from many detailed source items. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+joins = The source is one of several inputs matched up and combined into the target join result. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+filters = The target is the source's data with only some rows or items kept. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+masks = The target is the source's data with sensitive values hidden or scrambled under a named privacy rule. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+train = The source data or training step is used to teach the target, a machine-learning model, from examples. S3>S16;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+feature = The target is an input value for machine learning, called a feature, worked out from the source data. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+report = The source data or measure feeds the target report or dashboard. S3>S17;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+owns = The source resource is owned by the target person or team, who is answerable for it. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
+steward = The target person or team looks after what the source resource means and keeps its definitions correct. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
+operate = The target person or team keeps the source service or pipeline running day to day. *>S18;self=1;member=1;qualifiers_RL55;relmeta_ack;relprops_ack
+policy = The source resource or flow must follow the rules in the target policy. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
+contract = The source producer, interface or dataset promises to match the target agreement on shape, content and quality. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
+grant = The source permission gives access to the target protected resource; who receives it is linked separately. *>*;self=1;member=1;qualifiers_RL78;relmeta_ack;relprops_ack
+class = The source resource or field carries the target label, such as 'confidential' or 'personal data', that sets how it is handled. *>*;self=1;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
+resides = The source resource is allowed to be stored only inside the target area, such as a country; this is a rule, not where it is now. *>S9;self=1;member=1;qualifiers_RL19;relmeta_ack;relprops_ack
+retain = The source must be kept, and later removed, according to the target retention rule's time limits. *>S19;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
+hold = The source must be preserved unchanged under the target legal hold, even if normal rules would delete it. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
+quality = The source data is checked against the target quality rule, such as 'no missing dates'. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
+slo = The source service or flow must meet the target service-level objective, a measurable target such as 99.9% uptime. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
+consent = The source processing or dataset is allowed only because of the target permission or consent record. *>*;self=1;member=1;qualifiers_RL38;relmeta_ack;relprops_ack
+note = A note at the source explains or comments on the target element; it changes nothing about the target. S20>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+example = The source sample data shows what the target structure or behaviour looks like in practice. fixture,sample>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+evidence = The source record, such as a log or document, backs up a claim made about the target; it is not proof. *>*;self=1;member=1;qualifiers_RL41;relmeta_ack;relprops_ack
+decision = The source decision record notes a choice that affects the target element, with its reasons kept on the record. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+issue = The source issue raises an open question or problem about the target element. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+test = The source test, or its prepared test data, checks that the target behaves as expected. *>*;self=1;member=1;qualifiers_RL40;relmeta_ack;relprops_ack
+appear = The source is one more place the target is drawn in a view; it is the same item, not a second copy. *>*;self=1;member=1;qualifiers_RL03;relmeta_ack;relprops_ack
+reports_to = In an org chart, the source manager has the target person as a direct report; the top of the tree has no manager above it. S21>S21;self=0;member=0;qualifiers_RL01;relmeta_ack;relprops_ack
+flow.next = Control passes from the source step to the target step once the source is done; the filled arrowhead points at the next step. S22>S22;self=0;member=0;qualifiers_RL25;relmeta_flow.next;relprops_ack
+dfd.data = Data moves from the source to the target; the label says what data it is. dfd.external,dfd.process,dfd.store>dfd.external,dfd.process,dfd.store;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+uml.association = In UML, instances of the two classes are linked to each other; end labels can name roles and say how many. uml.class,uml.enumeration,uml.interface>uml.class,uml.enumeration,uml.interface;self=1;member=0;qualifiers_RL17;relmeta_uml.merge;relprops_ack
+uml.generalization = The source is a more specific kind of the target and inherits everything the target has; the hollow triangle points at the general one. S23>S23;self=0;member=0;qualifiers_RL13;relmeta_uml.generalization;relprops_ack
+uml.realization = In UML, the source carries out what the target interface or specification promises; the dashed line's hollow triangle points at the promise. S24>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL14;relmeta_uml.provided;relprops_ack
+uml.provided = In UML, the source offers the target interface to others, drawn as a lollipop: a line ending in a small circle. S25>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL84;relmeta_uml.provided;relprops_ack
+uml.required = In UML, the source needs the target interface to work, drawn as a socket: a half-circle cup at the source end. S25>soaml.capability,soaml.serviceinterface,uml.interface;self=0;member=0;qualifiers_RL23;relmeta_uml.provided;relprops_ack
+uml.deploy = In a UML deployment diagram, the source software is installed on, and runs on, the target node or device. S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;relmeta_uml.link;relprops_ack
+uml.manifest = In a UML deployment diagram, the source file is the physical form of the target component or artifact. uml.artifact>uml.artifact,uml.component;self=0;member=0;qualifiers_RL14;relmeta_uml.link;relprops_ack
+uml.commpath = In a UML deployment diagram, the two nodes or devices can talk to each other, for example over a network. uml.device,uml.executionenv,uml.node>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL34;relmeta_uml.link;relprops_ack
+uml.assembly = In UML, the source's need (socket) is plugged into the target's offer (lollipop), so the target serves the source. S27>S27;self=0;member=1;qualifiers_RL34;relmeta_uml.assembly;relprops_ack
+uml.delegation = In UML, requests reaching the source, usually an outer component's port, are passed on to the target part that does the work. S27>S27;self=1;member=1;qualifiers_RL19;relmeta_uml.assembly;relprops_ack
+uml.connector = In a UML composite structure diagram, two parts inside a larger thing are wired together so they can communicate. S28>S28;self=0;member=1;qualifiers_RL34;relmeta_uml.assembly;relprops_ack
+uml.link = In a UML object diagram, two specific objects are connected, an actual instance of an association between their classes. S29>S29;self=0;member=0;qualifiers_RL17;relmeta_uml.link;relprops_ack
+uml.import = In UML, the source package brings in the target's public names so it can use them without full paths, and passes them on. uml.package>S30;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
+uml.access = In UML, the source package uses the target's names privately, without passing them on to packages that import the source. uml.package>S30;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
+uml.merge = In UML, the source package absorbs the contents of the target package, combining same-named elements into one. uml.package>uml.package;self=0;member=0;qualifiers_RL03;relmeta_uml.merge;relprops_ack
+uml.extension = In a UML profile diagram, the source stereotype adds to the target metaclass; the filled triangle points at the metaclass. uml.stereotype>uml.metaclass;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
+uml.application = In UML, the source package uses the target profile, so the profile's stereotypes can be applied inside it. uml.package>uml.package;self=0;member=0;qualifiers_RL78;relmeta_ack;relprops_ack
+uml.dependency = In UML, the source relies on the target, so a change to the target may force a change to the source. S31>S31;self=0;member=0;qualifiers_RL23;relmeta_uml.provided;relprops_ack
+uml.uses = In a use-case diagram, the source actor takes part in the target use case. uml.actor>uml.usecase;self=0;member=0;qualifiers_RL61;relmeta_uml.uses;relprops_ack
+uml.include = In a use-case diagram, the source use case always runs the target use case as one of its steps. uml.usecase>uml.usecase;self=0;member=0;qualifiers_RL03;relmeta_uml.uses;relprops_ack
+uml.extend = In a use-case diagram, the source use case adds optional behaviour to the target use case, only when a stated condition holds. uml.usecase>uml.usecase;self=0;member=0;qualifiers_RL03;relmeta_uml.uses;relprops_ack
+req.satisfies = The source part of the design or build meets the target requirement; the open arrowhead points at the requirement. req.implementation>req.requirement;self=0;member=0;qualifiers_RL14;relmeta_req.derives;relprops_ack
+req.verifies = The source test or check shows whether the target requirement is met; the open arrowhead points at the requirement. req.test>req.requirement;self=0;member=0;qualifiers_RL40;relmeta_req.derives;relprops_ack
+req.derives = The source requirement was worked out from the target, a broader requirement, and adds detail to it; the arrowhead points at the broader one. req.requirement>req.requirement;self=0;member=0;qualifiers_RL30;relmeta_req.derives;relprops_ack
+analysis.assignment = The source task is given to the target role or team; in a RACI chart a letter shows the kind of responsibility. S32>analysis.role,team;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
+analysis.access = The source task or application uses the target data, as in a CRUD chart of create, read, update and delete. S33>entity,record,table;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
+analysis.precedes = The source work must finish before the target work can start. S34>S34;self=0;member=0;qualifiers_RL24;relmeta_ack;relprops_ack
+cmmn.dependency = In a CMMN case diagram, the source needs the target to happen or be done first; the arrow points at what it waits for. S35>S35;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
+cmmn.sentryref = In a CMMN case diagram, the source event or case-file change is what the target sentry is waiting for before it lets work start or finish. cmmn.casefile,cmmn.timerevent,cmmn.userevent>cmmn.sentry;self=0;member=0;qualifiers_RL36;relmeta_ack;relprops_ack
+quality.cause = In a fishbone diagram, the source cause or category may help bring about the target, its parent bone or the problem. quality.category,quality.cause>quality.category,quality.cause,quality.effect;self=0;member=0;qualifiers_RL48;relmeta_ack;relprops_ack
+state.transition = In a state machine, the source state changes to the target when the labelled event happens and any guard condition holds. S36>S37;self=1;member=0;qualifiers_RL35;relmeta_state.transition;relprops_ack
+flow.annotation = Attaches the source note to the target symbol it explains; drawn as a plain line with no arrowheads. flow.annotation>S38;self=0;member=0;qualifiers_RL03;relmeta_flow.next;relprops_ack
+flow.continues = The flow leaving at the source off-page marker picks up again at the matching target marker on another page. S39>S39;self=0;member=0;qualifiers_RL03;relmeta_flow.next;relprops_ack
+c4.rel = In a C4 diagram, the source uses or talks to the target; the label says how, for example reading orders over the web. S40>S40;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
+analysis.decomposes = The source task breaks down into the target, a smaller step that is part of it. analysis.task>analysis.task;self=0;member=0;qualifiers_RL94;relmeta_ack;relprops_ack
+epk.next = In an EPC, the process moves from the source to the target, alternating between events and functions through connectors. S41>S41;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+uml.message = In a UML sequence or communication diagram, the source sends a message or call to the target. S42>S42;self=1;member=0;qualifiers_RL25;relmeta_uml.message;relprops_ack
+uml.flow = In a UML activity or BPMN process, control passes from the source step to the target step once the source finishes. S43>S43;self=0;member=1;qualifiers_RL25;relmeta_uml.flow;relprops_ack
+bpmn.messageflow = In BPMN, a message is sent from the source in one participant to the target in another, drawn as a dashed arrow. S44>S44;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+bpmn.association = In BPMN, data moves between a data object or store and an activity or event: the dotted arrow shows the way. S45>S45;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
+bpmn.conversationlink = In a BPMN conversation diagram, the source participant takes part in the target conversation, drawn as a double line. flow.process,flow.subprocess,uml.actor>flow.callconversation,flow.conversation,flow.subconversation;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+sysml.flow = In SysML, a named item, such as fuel, data or a signal, moves from the source to the target. *>*;self=0;member=1;qualifiers_RL25;relmeta_sysml.copy;relprops_ack
+archi.rel = In ArchiMate, the source serves the target or is otherwise related to it; the open arrowhead points at the element being served. S46>S46;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
+tree.input = In a fault tree, the target event or gate is one of the inputs that the source gate combines. tree.gate>tree.event,tree.gate;self=0;member=0;qualifiers_RL68;relmeta_ack;relprops_ack
+network.attaches = In a network diagram, the source device is physically or logically plugged into the target, such as a bus or switch. *>*;self=0;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
+family.partner_of = In a family tree, the two people are partners, such as a married couple, or the person belongs to that partnership's join point. family.person>family.person,family.union;self=0;member=0;qualifiers_RL90;relmeta_ack;relprops_ack
+family.parent_of = In a family tree, the source is a parent, or a couple's join point, and the target is their child; the arrow points at the child. family.person,family.union>family.person;self=0;member=0;qualifiers_RL89;relmeta_ack;relprops_ack
+sysml.derive = In SysML, the source requirement is worked out from the target requirement, usually as a more detailed consequence. *>*;self=0;member=0;qualifiers_RL30;relmeta_sysml.copy;relprops_ack
+sysml.satisfy = In SysML, the source design element is claimed to meet the target requirement. *>*;self=0;member=0;qualifiers_RL14;relmeta_sysml.copy;relprops_ack
+sysml.verify = In SysML, the source test case checks whether the target requirement is met. *>*;self=0;member=0;qualifiers_RL40;relmeta_sysml.copy;relprops_ack
+sysml.refine = In SysML, the source explains the target requirement in more detail, for example with a use case or model. *>*;self=0;member=0;qualifiers_RL94;relmeta_sysml.copy;relprops_ack
+sysml.trace = In SysML, a loose link saying the source is connected to the target, without claiming any stronger relation. *>*;self=0;member=0;qualifiers_RL03;relmeta_sysml.copy;relprops_ack
+sysml.copy = In SysML, the source requirement is a read-only copy of the target requirement, often reused in another place. *>*;self=0;member=0;qualifiers_RL20;relmeta_sysml.copy;relprops_ack
+sysml.master = The source is a version or variant of the target, which is the master it was taken from. *>*;self=0;member=0;qualifiers_RL21;relmeta_sysml.copy;relprops_ack
+sysml.allocate = In SysML, the source, such as a function or software, is assigned to be carried out by the target, such as hardware. *>*;self=0;member=0;qualifiers_RL58;relmeta_sysml.copy;relprops_ack
+sysml.composition = In SysML, the target is a part of the source and cannot exist without it; the diamond sits on the whole. S47>S47;self=0;member=0;qualifiers_RL15;relmeta_sysml.copy;relprops_ack
+dmn.inforeq = In DMN, the source's result or data is needed by the target decision; the solid arrowhead points at the decision. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
+dmn.knowledgereq = In DMN, the target uses the logic of the source business knowledge model; the dashed open arrow points at the one using it. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
+dmn.authorityreq = In DMN, the source knowledge source is the authority behind the target, such as a policy, regulation or expert that governs a decision. *>*;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
+uaf.capabilitydependency = In UAF, the source capability needs the target capability to be in place; the arrow points at the one depended on. uaf.capability>uaf.capability;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
+uaf.exhibits = In UAF, the source performer, system or resource actually has the target capability and can deliver it. S48>uaf.capability;self=0;member=0;qualifiers_RL19;relmeta_ack;relprops_ack
+uaf.mapsto = In UAF, the source is linked to the target through a stated mapping, such as an activity to the capability it helps achieve. *>*;self=0;member=0;qualifiers_RL19;relmeta_ack;relprops_ack
+uaf.satisfiescapability = In UAF, the source meets, at least in part, what the target capability calls for. *>uaf.capability;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
+uaf.performs = In UAF, the source performer, person, organisation or system carries out the target activity or function. S49>S50;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
+uaf.assignedto = In UAF, the source person, post or organisation is assigned to the target, such as a responsibility, role or task. S51>*;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
+uaf.complieswith = In UAF, the source follows the target standard, standards collection or service policy. *>uaf.servicepolicy,uaf.standard,uaf.standardcollection;self=0;member=0;qualifiers_RL37;relmeta_ack;relprops_ack
+uaf.mitigates = In UAF, the source security control lowers the chance or harm of the target threat. uaf.securitycontrol>uaf.threat;self=0;member=0;qualifiers_RL49;relmeta_ack;relprops_ack
+uaf.milestonedependency = In UAF, the source milestone can't be reached until the target milestone or project is done. uaf.projectmilestone>uaf.project,uaf.projectmilestone;self=0;member=0;qualifiers_RL23;relmeta_ack;relprops_ack
+uaf.forecast = In UAF, the source standard or technology is expected to change into, or be replaced by, the target at a future date. *>*;self=0;member=0;qualifiers_RL48;relmeta_ack;relprops_ack
+uaf.supports = In UAF, the source helps achieve the target, such as an activity supporting a goal or a capability. *>*;self=0;member=0;qualifiers_RL47;relmeta_ack;relprops_ack
+uaf.owns = In UAF, the source person, post or organisation owns the target and is answerable for it. S51>*;self=0;member=0;qualifiers_RL55;relmeta_ack;relprops_ack
+epk.infoflow = In an EPC, information moves between a function and an information object: read from it or written into it. epk.function,epk.infoobject>epk.function,epk.infoobject;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+epk.assigned = In an EPC, the source org unit or role is responsible for carrying out the target function. epk.orgunit,epk.role>epk.function,epk.orgunit,epk.role;self=0;member=0;qualifiers_RL58;relmeta_ack;relprops_ack
+epk.links = In an EPC, the source process link hands control to, or receives it from, the target event or function in another chain. epk.processlink>epk.event,epk.function;self=0;member=0;qualifiers_RL03;relmeta_ack;relprops_ack
+idef0.flow = In an IDEF0 model, a labelled arrow carrying something from one box's output to another box's input, control or mechanism side. idef0.activity>idef0.activity;self=0;member=1;qualifiers_RL25;relmeta_idef0.call;relprops_ack
+idef0.call = In an IDEF0 model, the source box's work is carried out by the target function, which is described in detail elsewhere. idef0.activity>idef0.activity;self=0;member=1;qualifiers_RL31;relmeta_idef0.call;relprops_ack
+petri.arc = In a Petri net, links a place to a transition or back; when the transition fires, tokens move along it, as many as its weight says. petri.place,petri.transition>petri.place,petri.transition;self=0;member=0;qualifiers_RL25;relmeta_petri.arc;relprops_ack
+petri.inhibitor = In a Petri net, the target transition may fire only while the source place is empty; the small circle sits at the transition end. petri.place>petri.transition;self=0;member=0;qualifiers_RL91;relmeta_petri.arc;relprops_ack
+petri.testarc = In a Petri net, the transition checks that the place holds tokens but leaves them there when it fires; drawn dashed. petri.place,petri.transition>petri.place,petri.transition;self=0;member=0;qualifiers_RL25;relmeta_petri.arc;relprops_ack
+orm.plays = In ORM, the target entity or value type fills one of the source fact type's roles. orm.facttype>orm.entitytype,orm.valuetype;self=0;member=1;qualifiers_RL17;relmeta_ack;relprops_ack
+orm.subset = In ORM, everything found in the source must also be found in the target; the arrow points at the larger set. orm.entitytype,orm.facttype>orm.entitytype,orm.facttype;self=0;member=0;qualifiers_RL92;relmeta_ack;relprops_ack
+orm.equality = In ORM, the two fact types must always cover exactly the same things: if one holds for something, so must the other. orm.facttype>orm.facttype;self=0;member=0;qualifiers_RL14;relmeta_ack;relprops_ack
+orm.exclusion = In ORM, nothing may appear in both fact types at once; the circled X marks the rule. orm.facttype>orm.facttype;self=0;member=0;qualifiers_RL93;relmeta_ack;relprops_ack
+vsm.material = In a value stream map, physical goods move from the source to the target. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+vsm.push = In a value stream map, the source makes goods and sends them on to the target whether or not the target needs them yet. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+vsm.pull = In a value stream map, the target takes goods from the source only when it needs them, and the source then replaces them. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+vsm.einfo = In a value stream map, information such as orders or schedules is sent electronically from the source to the target. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+vsm.minfo = In a value stream map, information is passed by hand, such as on paper or by phone, from the source to the target. S52>S52;self=0;member=0;qualifiers_RL25;relmeta_ack;relprops_ack
+sdl.channel = In SDL, a path that carries the listed signals from the source block or agent to the target; the open arrowhead shows which way. S53>S53;self=0;member=1;qualifiers_RL25;relmeta_sdl.links;relprops_ack
+sdl.links = In SDL, ties the source signal or signal set to the target block or agent that uses it; drawn as a plain line without arrowheads. sdl.signal,sdl.signalset>sdl.agent,sdl.block;self=0;member=0;qualifiers_RL03;relmeta_sdl.links;relprops_ack
+fbd.wire = In a function block diagram, carries a value from the source's output to the target's input; the arrowhead points at the input. fbd.block,fbd.variable>fbd.block,fbd.variable;self=0;member=1;qualifiers_RL34;relmeta_ack;relprops_ack
+ladder.series = In a ladder diagram, power passes along the rung from the source to the target, so both must let it through, like an AND. S54>S54;self=0;member=1;qualifiers_RL25;relmeta_ack;relprops_ack
 refines = A more detailed item elaborates a less detailed one, for example a logical entity refines a conceptual entity. *>*;self=0;member=0;qualifiers_RL94;endpoint;relprops_ack
 traces = The source traces to a related item, for example at another modelling level, without claiming refinement or implementation. *>*;self=0;member=0;qualifiers_RL03;endpoint;relprops_ack
-deployed_on = A deployed item (database, schema, table, replica, application ...) is hosted on infrastructure (host, cluster, environment, region ...). S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;endpoint;relprops_ack
-navigation = A control, image region or screen leads to another screen. Trigger and action are drawn as the label; nothing is executed. S55>ui.frame;self=0;member=0;qualifiers_RL25;relmeta_navigation;relprops_ack
-agent.flow = Control passes to the next step. S56>S57;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
+deployed_on = In UML deployment diagrams, the source software or artifact runs on the target node, device or runtime environment. S26>uml.device,uml.executionenv,uml.node;self=0;member=0;qualifiers_RL60;endpoint;relprops_ack
+navigation = In a wireframe flow, using a button, image area or screen at the source takes the user to the target screen. S55>ui.frame;self=0;member=0;qualifiers_RL25;relmeta_navigation;relprops_ack
+agent.flow = In an AI agent workflow, the work moves on from the source step to the target step. S56>S57;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
 agent.call = An agent calls a tool, model or memory and gets a result back. agent.agent>agent.memory,agent.model,agent.tool;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
 agent.handoff = One agent hands the task to another. agent.agent>agent.agent;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
-em.flow = Information or intent moves along the timeline. S58>S58;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
+em.flow = In Event Modeling, the source leads to the target next on the timeline, such as a command recording an event. S58>S58;self=0;member=0;qualifiers_RL17;relmeta_ack;relprops_ack
 ENDPOINT SETS
 + adds names; - removes names. These are reference set expressions, never DDN.
 S12=dataset,partition,shard,table

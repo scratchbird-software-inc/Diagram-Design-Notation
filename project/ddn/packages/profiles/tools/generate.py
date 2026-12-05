@@ -334,6 +334,30 @@ for name in families:
  if name!='native':full+='installCatalogueFamily('+name+');\n'
 full+="export { compiledCodex, installCatalogueFamily, installedCatalogueFamilies } from './generated-native.js';\n"
 emit(TARGET,full)
+# Phase 2: the glossary of every role, generated from role-contracts.json (the one source of meanings).
+FAMILY_NAMES={'native':'Native DDN','uml':'UML','sysml':'SysML','bpmn':'BPMN','cmmn':'CMMN','dmn':'DMN','c4':'C4','archi':'ArchiMate','uaf':'UAF','soaml':'SoaML','chen':'Chen ER','orm':'ORM','dfd':'Data-flow diagram','flow':'Flowchart','state':'State machine','epk':'EPC','idef0':'IDEF0','sdl':'SDL','msc':'Message sequence chart','petri':'Petri net','vsm':'Value stream map','fbd':'Function block diagram','ladder':'Ladder logic','ui':'Wireframe','rr':'Railroad diagram','req':'Requirements','quality':'Fishbone (cause and effect)','tree':'Fault tree','family':'Family tree','agent':'Agent flow','analysis':'Analysis','network':'Network','em':'Event model','note':'Notes','rule':'Decision rules'}
+def glossary_text():
+ roles=read('role-contracts.json');cores={**read('core-contracts.json'),**read('relation-contracts.json')}
+ groups={}
+ for key,spec in roles.items():
+  role=spec['role'];family=role.split('.')[0] if '.' in role else 'native'
+  groups.setdefault(family,{'element':[],'relation':[]})[spec['category']].append(spec)
+ order=['native']+sorted((f for f in groups if f!='native'),key=lambda f:FAMILY_NAMES.get(f,f).lower())
+ out=['# Glossary of element and relation roles','','Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packages/profiles/tools/generate.py`; do not edit by hand. Each role has one meaning. For a relation, the meaning says what one drawn connector claims, from its source to its target. The core pattern is the shared contract the role is built on ([CORE.md](CORE.md), [RELATIONS.md](RELATIONS.md)); roles on the same pattern can still mean different things.','',f'{len(roles)} roles: {sum(1 for r in roles.values() if r["category"]=="element")} element roles and {sum(1 for r in roles.values() if r["category"]=="relation")} relation roles.','']
+ out+=['## Families','']+[f'- [{FAMILY_NAMES.get(f,f)}](#{FAMILY_NAMES.get(f,f).lower().replace(" ","-").replace("(","").replace(")","")})' for f in order]+['']
+ for f in order:
+  out+=[f'## {FAMILY_NAMES.get(f,f)}','']
+  for category,title in (('element','Elements'),('relation','Relations')):
+   items=sorted(groups[f][category],key=lambda r:r['role'])
+   if not items:continue
+   out+=[f'### {title}','','| Role | Name | Meaning | Core pattern | Profiles |','|---|---|---|---|---|']
+   for r in items:
+    c=r['contract'];core=cores.get(r.get('core',''),{})
+    cell=lambda t:str(t).replace('|','\\|')
+    out.append(f"| `{r['role']}` | {cell(c.get('name',''))} | {cell(c.get('meaning',''))} | {r.get('core','')} {cell(core.get('name',''))} | {len(r.get('profiles',[]))} |")
+   out.append('')
+ return '\n'.join(out)
+emit(SOURCE/'GLOSSARY.md',glossary_text())
 import gzip
 sizes={path.name:{'bytes':len(path.read_bytes()),'gzip_bytes':len(gzip.compress(path.read_bytes()))} for path in [TARGET.with_name('generated-native.ts'),TARGET.with_name('generated-families.ts'),*[TARGET.with_name('generated-family-'+name+'.ts') for name in families if name!='native']]}
 print(json.dumps({'schema_nodes':len(compact),'schema_roots':len(selected_roots),'properties':len(props),'families':{k:len(v) for k,v in families.items()},'files':sizes}))
