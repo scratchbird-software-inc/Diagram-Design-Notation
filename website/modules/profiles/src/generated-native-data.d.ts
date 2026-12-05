@@ -1,2 +1,2 @@
-export declare const nativeSchemaHash = "bbfc846c1ab2c40db5b6c37cc882043238d0e692b15b67b660143a9790c39ff3";
+export declare const nativeSchemaHash = "078a91e31c8ec183219b5500df92054f5bb3032054af785f8d75d130804d8518";
 export declare const nativeCatalogue: Record<string, unknown>;

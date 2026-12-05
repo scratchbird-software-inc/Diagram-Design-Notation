@@ -588,7 +588,7 @@ DDNA and DDNN files are companions. A DDN file attaches them with the ordinary `
 - cannot include other files (`family.include`);
 - holds only its own member's statements (`family.statement`). DDN statements such as views and elements are not admitted in a companion.
 
-DDNN is defined in [chapter 13](13-ddnn-text.md): `text KEY` entries, used from DDN with `text @KEY`, with the `\n` newline symbol. DDNA is defined in its own chapter when it is added. A DDN file and every companion it includes are together the point-in-time record of the work.
+DDNN is defined in [chapter 13](13-ddnn-text.md): `text KEY` entries, used from DDN with `text @KEY`, with the `\n` newline symbol. DDNA is defined in [chapter 14](14-ddna-animation.md): `animation` statements with ordered steps of `show`, `hide`, `highlight`, `dim` and `flow` actions. Chapter 14 also describes DDN's own connector `motion`. A DDN file and every companion it includes are together the point-in-time record of the work.
 
 > 2026-12-04: the names DDNA and DDNN previously described other content: DDNA "registered analysis/automation definitions, bindings, run/result/trace data and schedules" and DDNN "output document views and narrative content". By owner decision (D-B, 2026-12-02) the names now mean animation and keyed text. That content is unchanged and remains ordinary DDN content: automation and run records are DDN elements, and output documents are DDN `document` declarations.
 

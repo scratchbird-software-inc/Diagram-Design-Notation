@@ -302,7 +302,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | BF099 | iso on multi-series quality charts (B1-036): series:/arrangement: bar/area views (chart.quality@1) extrude through the quality renderer — one column per series point / one ribbon per series, each series on its own depth plane (no z-fighting), total painter's order via DDNIso.paintOrder; unsupported layer marks and quality transforms (histogram/pareto/waterfall/boxplot) warn DDN-ISOW01 and render flat, never silent | PRESERVE-SCOPE |  | 4 / 3 |
 | BF100 | Native structural, platform and infrastructure vocabulary | PRESERVE-SCOPE | ddn@1 | 12 / 11 |
 | BF101 | Composable name/type/table/notes sections and DDNN external content | PRESERVE-SCOPE |  | 5 / 4 |
-| BF102 | Supplied trace replay and distinct presentation-only flow animation (DDNA) | PRESERVE-SCOPE |  | 4 / 4 |
+| BF102 | Supplied trace replay (DDN run records) and distinct presentation-only animation (DDNA) | PRESERVE-SCOPE |  | 4 / 4 |
 | BF103 | Bounded declarative EM2 DAG and decision-table evaluations | PRESERVE-SCOPE |  | 6 / 4 |
 | BF104 | EM1/EM3/EM4/EM9 demonstrator fixtures | PRESERVE-SCOPE |  | 5 / 3 |
 | BF105 | EM5 delegated evaluation envelope/schema contract only | PRESERVE-SCOPE |  | 4 / 3 |

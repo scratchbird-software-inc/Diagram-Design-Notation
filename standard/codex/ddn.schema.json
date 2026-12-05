@@ -217470,6 +217470,81 @@
           "minItems": 0,
           "maxItems": 10000
         },
+        "animations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/id"
+              },
+              "view": {
+                "$ref": "#/$defs/reference"
+              },
+              "duration": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 600000
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "caption": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "duration": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 600000
+                    },
+                    "actions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "effect": {
+                            "enum": [
+                              "show",
+                              "hide",
+                              "highlight",
+                              "dim",
+                              "flow"
+                            ]
+                          },
+                          "target": {
+                            "$ref": "#/$defs/reference"
+                          }
+                        },
+                        "required": [
+                          "effect",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "maxItems": 10000
+                    }
+                  },
+                  "required": [
+                    "actions"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 10000
+              }
+            },
+            "required": [
+              "name",
+              "steps"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
         "texts": {
           "type": "array",
           "items": {

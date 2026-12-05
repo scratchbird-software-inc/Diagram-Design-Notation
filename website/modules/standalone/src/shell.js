@@ -70,6 +70,8 @@ button>svg,.app-source-heading>svg{width:16px;height:16px;flex:none}select,input
 .app-source-heading .app-source-collapse{margin-left:4px;min-height:24px;padding:2px 6px;font-size:11px;border-color:transparent;background:transparent}.app-source-heading .app-source-collapse svg{width:13px;height:13px}
 .app-zoom{display:flex;align-items:center;gap:2px;flex:none}.app-zoom[hidden]{display:none}.app-zoom button{min-height:22px;padding:1px 7px;font-size:11px;border-color:transparent;background:transparent}.app-zoom .app-zoom-value{min-width:62px;font-variant-numeric:tabular-nums;border-color:var(--ddn-ui-border)}
 .app-bar{position:relative}.app-bar:has(.app-menubar[data-open]){z-index:55}.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar),.app-surface[data-ddn-quick=hidden] .ddn-designer-toolbar{height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden;visibility:hidden}
+/* Item 1.18: with menus, the viewer toolbar row comes back only for DDNA playback, showing just that group. */
+.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar):has(>.ddn-toolbar-group[aria-label=Animation]:not([hidden])){height:auto;min-height:0;padding:6px 10px;border-bottom:1px solid var(--ddn-ui-border);overflow:visible;visibility:visible}.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar)>:not(.ddn-toolbar-group[aria-label=Animation]){display:none}
 .app-surface[data-ddn-outline=hidden] .ddn-viewer-outline{display:none}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left]){grid-template-columns:minmax(0,1fr)}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left]) .ddn-viewer-stage{grid-column:1}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left])[data-ddn-dock-right]{grid-template-columns:minmax(0,1fr) 320px}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left])[data-ddn-dock-right] .ddn-designer-dock-right{grid-column:2}
 body[data-ddn-status=hidden] .app-status{display:none}
 body[data-ddn-motion=reduced] *,body[data-ddn-motion=reduced] *::before,body[data-ddn-motion=reduced] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -1381,6 +1383,15 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
             doc.body.dataset.ddnMotion = 'reduced';
         else
             delete doc.body.dataset.ddnMotion;
+        // Connector motion and DDNA playback (SMIL) are paused, not only CSS transitions.
+        for (const stage of doc.querySelectorAll('.ddn-viewer-stage>svg')) {
+            if (viewPrefs.motion) {
+                stage.pauseAnimations();
+                stage.setCurrentTime(0);
+            }
+            else
+                stage.unpauseAnimations();
+        }
         if (viewPrefs.contrast)
             doc.body.dataset.ddnContrast = 'high';
         else

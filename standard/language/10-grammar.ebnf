@@ -21,6 +21,15 @@ version = "version" , CONTRACT , NL ;
 ddnn_file = version , { ddnn_entry } , EOF ;
 ddnn_entry = "text" , DDNN_KEY , ( ":" , TEXT , NL | NL , [ RAW_TEXT ] ) ;
 DDNN_KEY = ( letter | digit | "_" ) , { letter | digit | "_" | "-" | "/" } ;
+(* DDNA (chapter 14). A DDNA file is version followed by animations. *)
+ddna_file = version , { ddna_animation } , EOF ;
+ddna_animation = "animation" , NAME , NL , INDENT ,
+                 { "view" , REFERENCE , NL | "duration" , DURATION , NL | ddna_step } , DEDENT ;
+ddna_step = "step" , [ ":" , TEXT ] , NL ,
+            [ INDENT , { ( "show" | "hide" | "highlight" | "dim" | "flow" ) , REFERENCE , NL
+                       | "duration" , DURATION , NL } , DEDENT ] ;
+DURATION = number , [ "ms" | "s" ] ;
+
 (* In DDN, "text @" DDNN_KEY replaces a whole text value: a declaration title,
    a text property, a text table cell, or a notes body
    (notes [ NAME ] "text" "@" DDNN_KEY [ ":" TEXT ]). In DDNN text, \n is a

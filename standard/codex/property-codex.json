@@ -145430,7 +145430,7 @@
       },
       "css": false,
       "storage": "authored",
-      "meaning": "Declarative SMIL animation of the relation route: flow travels markers along the route; pulse animates edge stroke colour/opacity; none renders a static edge. Renderer-emitted, deterministic, file://-safe.",
+      "meaning": "Declarative SMIL animation of the relation route: flow travels markers along the route (one trip takes route length / speed); pulse animates the edge stroke colour over 1.6 s; none renders a static edge. Renderer-emitted, deterministic, file://-safe; paused at its first frame for reduced motion.",
       "provenance": [
         "baseline:data-properties/motion"
       ],
@@ -145526,7 +145526,7 @@
       },
       "css": false,
       "storage": "authored",
-      "meaning": "Markers in flight on the route; >1 is a staggered particle stream (traffic-style). Values beyond the 32 DOM-honest cap warn (DDN-W016) and clamp at render time.",
+      "meaning": "Markers in flight on the route; >1 is a staggered particle stream (traffic-style), spread evenly along the route from the first frame. The schema caps it at 32.",
       "provenance": [
         "baseline:data-properties/rate"
       ],
