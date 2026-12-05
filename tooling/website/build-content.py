@@ -93,10 +93,16 @@ GALLERY_PROFILE_COVERAGE = ('all ' + PROFILE_COUNT) if _gallery_profiles == len(
 roles = read('role-contracts')
 properties = read('property-codex')
 lessons = json.loads((CONTENT / 'lessons.json').read_text())
+# A role is drawn by a profile when it is in a guided palette. Carrier profiles (charts, panels) take their
+# palette roles only as data sources, and context roles are only linked in; those are listed separately.
 role_usage = defaultdict(list)
+role_context = defaultdict(list)
 for profile, spec in profiles.items():
-    for role in sorted(set(spec.get('primary_palette', []) + spec.get('context_roles', []))):
-        role_usage[role].append(profile)
+    carrier = spec.get('palette_interpretation','').startswith('Source/input carrier')
+    for role in sorted(set(spec.get('primary_palette', []))):
+        (role_context if carrier else role_usage)[role].append(profile)
+    for role in sorted(set(spec.get('context_roles', [])) - set(spec.get('primary_palette', []))):
+        role_context[role].append(profile)
     for role in spec.get('relation_roles', []):
         role_usage['relation::' + role].append(profile)
 
@@ -259,7 +265,9 @@ for identifier, spec in sorted(roles.items()):
     body += '<figure class="role-preview"><img src="../../' + compact['preview'] + '" alt="' + esc(spec['role']) + ' base contour"><figcaption>Base contour or default endpoint marks from the new renderer. Instance metadata, compartments and optional artwork add context in the full profile.</figcaption></figure>'
     if spec['category']=='element': body += '<section><h2>Declare this role</h2>' + code('element Example as ' + spec['role']) + '<p>Place the definition in a view whose profile permits this role. Reuse a shared definition with <code>use Example</code>.</p></section>'
     else: body += '<section><h2>Connect with this role</h2>' + code('connect Source to Target as ' + spec['role']) + '<p>Source and Target must already exist and satisfy the selected profile’s endpoint contract. Use the relation’s qualifiers for explicit semantic details.</p></section>'
-    body += '<section><h2>Available in these profiles</h2>' + code_links(compact['profiles'],'../profiles/') + '</section>'
+    context_profiles = sorted(role_context.get(identifier, []))
+    body += '<section><h2>Drawn in these profiles</h2>' + (code_links(compact['profiles'],'../profiles/') if compact['profiles'] else '<p>No profile draws this role as its own symbol.</p>') + '</section>'
+    if context_profiles: body += '<section><h2>Also accepted as context or data in</h2><p>These profiles can link to this role or read it as a data source, but do not draw it as one of their own symbols.</p>' + code_links(context_profiles,'../profiles/') + '</section>'
     if standard: body += '<details><summary>Standard presentation values</summary>' + code(json.dumps(standard,indent=2,ensure_ascii=False)) + '</details>'
     if spec.get('metadata'): body += '<details><summary>Registered metadata fields</summary><p><code>' + esc(', '.join(sorted(spec['metadata']))) + '</code></p></details>'
     body += '<p><a href="../properties.html?q=' + esc(identifier) + '">Search properties for this role</a></p>'

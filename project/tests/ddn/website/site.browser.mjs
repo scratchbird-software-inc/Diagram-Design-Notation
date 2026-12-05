@@ -18,6 +18,12 @@ test('viewer is read-only and deep links select the requested actual example vie
  await open(tool('view'));assert.equal(await page.getByRole('textbox',{name:'DDN source',exact:true}).getAttribute('readonly'),'');const selected=await page.getByLabel('Current view',{exact:true}).inputValue();assert.equal(JSON.parse(selected).id,'histogram');assert.equal(await page.evaluate(()=>!!DDN_SITE_STATE.designer),false);assert.ok(await page.locator('svg').count());await page.screenshot({path:join(reports,'viewer-histogram.png')});
  await page.getByLabel('Current view',{exact:true}).selectOption({label:'Response times by service / box plot'});assert.equal(JSON.parse(await page.getByLabel('Current view',{exact:true}).inputValue()).id,'boxplot');
 });
+test('deep links open a view that is not the first in its file, in the viewer and the designer',async()=>{
+ // Regression: the gallery's Choreography link opened Process, the file's first view.
+ const current=async()=>JSON.parse(await page.getByLabel('Current view',{exact:true}).inputValue()).id;
+ for(const [mode,view] of [['view','choreography'],['view','conversation'],['design','collaboration']]){await open(tool(mode,'examples/basics/82-bpmn-complete.ddn',view));assert.equal(await current(),view,mode+' '+view);}
+ await page.getByLabel('Current view',{exact:true}).selectOption({label:'Process'});assert.equal(await current(),'process','the reader can still change view');
+});
 test('designer applies source changes through the new command service and exports the selected view',async()=>{
  await open(tool('design'));const source=page.getByRole('textbox',{name:'DDN source',exact:true});assert.equal(await source.getAttribute('readonly'),null);assert.equal(await page.evaluate(()=>!!DDN_SITE_STATE.designer),true);await source.fill((await source.inputValue()).replaceAll('Response times / histogram','Reviewed response times'));await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');await page.waitForFunction(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime.snapshot().normalized.files[0].document.views.some(v=>v.id==='histogram'&&v.title==='Reviewed response times'));const download=page.waitForEvent('download');await page.getByRole('menubar').getByRole('menuitem',{name:'File',exact:true}).click();await page.getByRole('menuitem',{name:'Export SVG',exact:true}).click();assert.equal((await download).suggestedFilename(),'diagram.svg');await page.screenshot({path:join(reports,'designer.png')});
 });

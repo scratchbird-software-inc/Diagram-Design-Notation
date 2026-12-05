@@ -203,6 +203,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     let draftAssets: DraftAsset[] = [], recoveryBanner: HTMLElement | undefined;
     /** What File › Revert returns to: the sources and assets as last opened. */
     let lastOpened: {sources: SourceSet; assets: Map<string, File>} | undefined;
+    let requestedView = factories.initial?.view;
     let pendingRecovery = isDesigner && !factories.initial ? readDocumentDraft(localStorageValue(DRAFT_KEY)) : undefined;
     function localStorageValue(key: string) {try {return localStorage.getItem(key);} catch {return null;}}
     function workingSources(): SourceSet {return {entry: documentEntry, files: [...files.values()].map(file => file.id === entry && file.text !== editor.value ? {...file, text: editor.value, originalBytes: new TextEncoder().encode(editor.value)} : file)};}
@@ -938,8 +939,11 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                 pendingDocument = false;
                 const views = refreshViews(false);
                 const previousView = views?.previousView;
-                const requested = factories.initial?.view;
-                const chosen = [...viewSelect.options].find(o => o.value === previousView) ?? [...viewSelect.options].find(o => JSON.parse(o.value).id === requested) ?? viewSelect.options[0];
+                // A deep link's view (?view=) wins on the first open; after that the reader's own choice is kept.
+                // The previous value alone is not a choice: rebuilding the list selects its first view.
+                const requested = requestedView;
+                const chosen = (requested ? [...viewSelect.options].find(o => JSON.parse(o.value).id === requested) : undefined) ?? [...viewSelect.options].find(o => o.value === previousView) ?? viewSelect.options[0];
+                requestedView = undefined;
                 if (chosen) { viewSelect.value = chosen.value; await currentViewer.navigate({ kind: 'fit-view', target: JSON.parse(chosen.value) }); }
                 if (operation !== openGeneration) return;
                 replacing = false;
