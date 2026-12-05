@@ -365,7 +365,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     input.type = 'file';
     input.multiple = true;
     input.hidden = true;
-    input.accept = '.ddn,.txt,.css,.svg,.png,.jpg,.jpeg,.webp,.json,.geojson';
+    input.accept = '.ddn,.ddna,.ddnn,.txt,.css,.svg,.png,.jpg,.jpeg,.webp,.json,.geojson';
     tools.append(input);
     async function loadSources(sources, incomingAssets, stillWanted = () => true, approvedContent = contentState()) {
         const operation = ++openGeneration;
@@ -418,7 +418,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                 if (selectedAssets.has(id))
                     throw Error('Duplicate selected file: ' + id);
                 selectedAssets.set(id, file);
-                if (!/\.(ddn|txt|css)$/i.test(id))
+                if (!/\.(ddn|ddna|ddnn|txt|css)$/i.test(id))
                     continue;
                 if (file.size > 16 * 1024 * 1024)
                     throw Error('Source exceeds the 16 MiB per-file budget');
@@ -428,7 +428,9 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
                 const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
                 loaded.push({ id, text, revision: '0', encoding: 'utf-8', writable: true, originalBytes: bytes });
             }
-            const root = loaded.find(file => !/\.css$/i.test(file.id));
+            // The entry is a DDN file; DDNA and DDNN companions (by their version line) are only included.
+            const companion = (text) => /^\uFEFF?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?ddn[an]-next-1/.test(text);
+            const sources = loaded.filter(file => !/\.css$/i.test(file.id)), root = sources.find(file => !companion(file.text)) ?? sources[0];
             if (!root)
                 throw Error('Select at least one DDN source file (.ddn)');
             if (operation !== openGeneration)

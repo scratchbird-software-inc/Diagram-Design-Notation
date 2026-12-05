@@ -9,4 +9,4 @@ The current contract is `ddn-next-1`, utility API 1.0. These documents describe 
 - [Adopted language, schemas and API](../standard/README.md), [profile coverage](DDN/PROFILE-COVERAGE.md), [qualification limits](DDN/IMPLEMENTATION.md).
 - [Website rebuild](../website/README.md), [contributing](../CONTRIBUTING.md).
 
-The website and wiki are generated from these same maintained contracts and content. The old notation CLI, DDNA service runner and `@ddn/notation`/designer API are retired; use Git history for historical research. DDN itself needs no commercial server, account or subscription.
+The website and wiki are generated from these same maintained contracts and content. The old notation CLI, DDNA service runner (an earlier use of the name DDNA; DDNA now means animation of DDN elements) and `@ddn/notation`/designer API are retired; use Git history for historical research. DDN itself needs no commercial server, account or subscription.

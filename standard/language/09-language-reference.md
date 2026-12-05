@@ -571,9 +571,28 @@ The inferred editing policy is: design status belongs to the shared definition, 
 
 A change of live data can invalidate review evidence; readers report that condition without changing the stored user-set status. Entering In-review checks the current applicable revision. Reopening Accepted retains the old acceptance as history and removes it from the current acceptance slot; reacceptance records a new event. Prior entries can be stored in an ordered acceptance history. Normal forward progression is Draft to In-progress to In-review to Accepted; direct shortcut transitions do not bypass review. These editing/history choices are inferred policies, distinct from the owner's confirmed status meanings.
 
-## Automation and the DDN family
+## The DDN file family
 
-DDN, DDNA and DDNN use this same lexical/property/reference notation. DDN describes the active workarea and its views. DDNA supplies registered analysis/automation definitions, bindings, run/result/trace data and schedules. DDNN supplies output document views and narrative content. These are content purposes, not competing brace or serialization grammars. A companion file opened first still supplies at most one implicit/explicit active workarea; when included, its content joins the main workarea under the same rules.
+DDN is a family of three file formats that share this lexical, property and reference notation:
+
+| Member | Version line | Extension | Proposed media type | Holds |
+|---|---|---|---|---|
+| DDN | `version ddn-next-1` | `.ddn` | `text/vnd.ddn` | Diagrams and graphs: the workarea, its views and their content, with minimal animation (connector `motion`, mostly SVG effects) |
+| DDNA | `version ddna-next-1` | `.ddna` | `text/vnd.ddn.animation` | Optional animation of DDN elements |
+| DDNN | `version ddnn-next-1` | `.ddnn` | `text/vnd.ddn.notes` | Bulky notes and text kept out of the core file, with embedded formatting, so the text can change while the DDN file's formatting stays the same |
+
+The version line identifies the member; the file name does not. A file without a version line is read as DDN. The media types are proposals; none is registered.
+
+DDNA and DDNN files are companions. A DDN file attaches them with the ordinary `include` statement. A companion:
+- cannot be opened on its own (`family.entry`): open the DDN file that includes it;
+- cannot include other files (`family.include`);
+- holds only its own member's statements (`family.statement`). DDN statements such as views and elements are not admitted in a companion.
+
+The statements of DDNN and DDNA are defined in their own chapters as they are added. A DDN file and every companion it includes are together the point-in-time record of the work.
+
+> 2026-12-04: the names DDNA and DDNN previously described other content: DDNA "registered analysis/automation definitions, bindings, run/result/trace data and schedules" and DDNN "output document views and narrative content". By owner decision (D-B, 2026-12-02) the names now mean animation and keyed text. That content is unchanged and remains ordinary DDN content: automation and run records are DDN elements, and output documents are DDN `document` declarations.
+
+## Automation
 
 Registered automation/analysis types use the generic element form and typed property blocks. For example, a calculation names its registered algorithm, version, inputs and units; a delivery names its output document and destination binding; a recorded run contains observed facts. The declaration does not execute a job or fabricate a result. Closed collaboration/server functions remain closed capabilities even though their information can be represented. AI output remains a proposal until a user applies the permitted change; it cannot set acceptance automatically.
 

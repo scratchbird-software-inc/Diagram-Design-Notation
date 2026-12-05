@@ -217452,7 +217452,11 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "ddn-next-1",
+          "enum": [
+            "ddn-next-1",
+            "ddna-next-1",
+            "ddnn-next-1"
+          ],
           "default": "ddn-next-1"
         },
         "workarea": {

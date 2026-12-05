@@ -32,7 +32,7 @@ The owner authorized the remaining notation to be inferred. The choices below cl
 | Templates | using plus typed arguments and parameter bindings | Optional reuse without an executable expression language |
 | Status encoding | status alias for design.state; acceptance at/by record | Keeps one user-set value driving its icon and records required acceptance facts |
 | Protected editing | Explicit user reopening for protected semantic content; retain prior acceptance history | No silent status changes or accidental replacement of the accepted record |
-| Family formats | DDN/DDNA/DDNN share grammar; content roles differ | Consistent references, properties and text rules across the family |
+| Family formats | DDN/DDNA/DDNN share grammar; content roles differ. The version line names the member (`ddn-next-1`, `ddna-next-1`, `ddnn-next-1`); DDNA (animation) and DDNN (keyed text) are companions attached with `include` (2026-12-04) | Consistent references, properties and text rules across the family |
 | Advanced catalogue coverage | Generic element/role, relation/endpoint and typed property forms | Retains bounded existing capabilities without adding a bespoke syntax for each |
 
 The editing/history policy and source-update defaults above are inferred design choices, not quotations of owner policy. The normal review remains the opportunity to change them as a whole; no individual clarification is needed to continue specification work.

@@ -4358,7 +4358,7 @@
   "EL30": {
     "id": "EL30",
     "name": "Text",
-    "purpose": "An inert textual fragment, draft body, comment or DDNN topic",
+    "purpose": "An inert textual fragment, draft body, comment or DDNN text entry",
     "creation_and_use": "Type text or load a named fragment; display or compose it in documents",
     "stored_content": "content; format plain/markdown/code; optional language; external reference",
     "completion_rule": "Code/text remains inert; markup rendering follows the content profile",
@@ -4843,7 +4843,7 @@
   "EL35": {
     "id": "EL35",
     "name": "Automation",
-    "purpose": "A DDNA computation, check, transform or orchestration definition",
+    "purpose": "A DDN automation: a computation, check, transform or orchestration definition",
     "creation_and_use": "Choose a supported engine/profile; declare inputs, rules and outputs",
     "stored_content": "engine profile; inputs; steps/rules; limits; output schema",
     "completion_rule": "No implicit arbitrary code; unsupported engines remain descriptive contracts",

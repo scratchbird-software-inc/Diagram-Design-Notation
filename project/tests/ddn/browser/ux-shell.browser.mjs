@@ -229,3 +229,18 @@ test('mobile palette and inspector remain usable together without clipping the c
         await page.screenshot({path: join(reports, 'integrated-mobile-inspector.png'), fullPage: true});
     } finally {await s.close();}
 });
+
+test('opening a DDN file with a DDNN companion picks the DDN file as the entry', async () => {
+    const s = await session(); const {page} = s;
+    try {
+        // The companion is listed first; its version line, not the order, keeps it out of the entry.
+        await page.locator('input[type=file]').setInputFiles([
+            {name: 'notes.ddnn', mimeType: 'text/plain', buffer: Buffer.from('version ddnn-next-1\n')},
+            {name: 'work.ddn', mimeType: 'text/plain', buffer: Buffer.from('version ddn-next-1\ninclude "notes.ddnn"\n\nerd Work\n    Customer\n')},
+        ]);
+        await page.locator('.app-toasts').getByText('Opened work.ddn', {exact: true}).waitFor();
+        const opened = await page.evaluate(() => DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime.sources());
+        assert.equal(opened.entry, 'work.ddn');
+        assert.deepEqual(opened.files.map(f => f.id).sort(), ['notes.ddnn', 'work.ddn']);
+    } finally {await s.close();}
+});
