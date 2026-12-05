@@ -31,7 +31,17 @@ export declare function guardText(value: unknown): string;
 export declare function edgeLabel(entry: ProjectedRecord, all?: readonly LocatedRecord[]): string;
 export declare function orthogonalRoute(a: Point, b: Point, obstacles: readonly Bounds[]): Point[];
 export declare function graphLabelBounds(value: string, x: number, y: number, size: number, anchor?: string): Bounds;
-export declare function placeGraphLabel(value: string, points: readonly Point[], obstacles: readonly Bounds[], reserved: Bounds[], size: number, avoidRoute?: boolean): {
+/**
+ * Parts of a route a label should not sit beside. When a connector shares its first (or last) segment with sibling
+ * connectors from the same box, that segment is a trunk: a label there reads as belonging to any of them. Stretches
+ * lying on other connectors' routes are avoided for the same reason.
+ */
+export interface LabelAvoidance {
+    readonly start?: boolean;
+    readonly end?: boolean;
+    readonly routes?: readonly (readonly Point[])[];
+}
+export declare function placeGraphLabel(value: string, points: readonly Point[], obstacles: readonly Bounds[], reserved: Bounds[], size: number, avoidRoute?: boolean, avoid?: LabelAvoidance): {
     bounds: Bounds;
     point: Point;
     leader?: Primitive;

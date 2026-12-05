@@ -189,7 +189,11 @@ export function graphLabelBounds(value, x, y, size, anchor = 'start') {
     const width = [...value].reduce((sum, char) => sum + (/[^\u0000-\u024f]/u.test(char) ? 1 : /[MW@#%]/.test(char) ? .9 : /[il.,' :;]/.test(char) ? .4 : .65) * size, 0) + 8;
     return { x: x - (anchor === 'middle' ? width / 2 : anchor === 'end' ? width : 0) - 4, y: y - size - 3, width, height: size + 8 };
 }
-export function placeGraphLabel(value, points, obstacles, reserved, size, avoidRoute = false) {
+const segmentDistance = (p, a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], length = dx * dx + dy * dy, t = length ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / length)) : 0;
+    return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+};
+export function placeGraphLabel(value, points, obstacles, reserved, size, avoidRoute = false, avoid = {}) {
     const lines = value.split('\n'), measurements = lines.map(line => graphLabelBounds(line, 0, 0, size)), width = Math.max(...measurements.map(m => m.width)), height = measurements[0].height + (lines.length - 1) * size * 1.25;
     const intersects = (a, b) => a.x < b.x + b.width + 4 && a.x + a.width + 4 > b.x && a.y < b.y + b.height + 4 && a.y + a.height + 4 > b.y;
     const occupied = [...obstacles, ...reserved], routeSegments = points.slice(1).map((b, i) => ({ a: points[i], b, length: Math.hypot(b[0] - points[i][0], b[1] - points[i][1]) })), segments = [...routeSegments].sort((a, b) => b.length - a.length).slice(0, 16);
@@ -212,6 +216,15 @@ export function placeGraphLabel(value, points, obstacles, reserved, size, avoidR
     for (const [rank, segment] of segments.entries())
         for (const fraction of [.5, .25, .75])
             anchors.push({ point: [segment.a[0] + (segment.b[0] - segment.a[0]) * fraction, segment.a[1] + (segment.b[1] - segment.a[1]) * fraction], horizontal: Math.abs(segment.b[0] - segment.a[0]) >= Math.abs(segment.b[1] - segment.a[1]), cost: 3 + rank * 3 + Math.abs(fraction - .5) * segment.length * .1 });
+    const first = routeSegments[0], last = routeSegments.at(-1);
+    for (const anchor of anchors) {
+        if (avoid.start && first && routeSegments.length > 1 && segmentDistance(anchor.point, first.a, first.b) < 1)
+            anchor.cost += 60;
+        if (avoid.end && last && routeSegments.length > 1 && segmentDistance(anchor.point, last.a, last.b) < 1)
+            anchor.cost += 60;
+        if (avoid.routes?.some(route => route.slice(1).some((b, i) => segmentDistance(anchor.point, route[i], b) < 3)))
+            anchor.cost += 40;
+    }
     const candidates = [];
     for (const { point, horizontal, cost } of anchors)
         // Prefer the route normal, but also try the other axis: a steep cubic
@@ -400,6 +413,27 @@ function portRoute(a, b, from, to, source, target, obstacles, clearance, objectC
     scored.sort((x, y) => x.collisions - y.collisions || x.backwards - y.backwards || x.marginHits - y.marginHits || x.shared - y.shared || x.length - y.length);
     return scored[0].path;
 }
+/** How many projected connectors leave and arrive at each definition; computed once per set of projected nodes. */
+const fanCache = new WeakMap();
+function fanCounts(all, nodes) {
+    const cached = fanCache.get(nodes);
+    if (cached)
+        return cached;
+    const shown = new Set(nodes.map(node => refKey(node.definition.ref))), out = new Map(), into = new Map();
+    for (const record of all) {
+        if (record.record.category !== 'relation')
+            continue;
+        const ends = array(record.record.endpoints).map(end => resolveRecord(all, object(end).definition ?? object(end).target ?? object(end).ref, record.file));
+        const [a, b] = [ends[0] && refKey(ends[0].ref), ends[1] && refKey(ends[1].ref)];
+        if (!a || !b || !shown.has(a) || !shown.has(b))
+            continue;
+        out.set(a, (out.get(a) ?? 0) + 1);
+        into.set(b, (into.get(b) ?? 0) + 1);
+    }
+    const counts = { out, in: into };
+    fanCache.set(nodes, counts);
+    return counts;
+}
 export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, reservedLabels, priorRoutes, crossings, viewProperties, attachments) {
     const from = endEntry(edge, 0, nodes, all), to = endEntry(edge, 1, nodes, all);
     if (!from || !to)
@@ -543,7 +577,9 @@ export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, r
             else
                 lines.push(word);
         }
-        const placement = placeGraphLabel(lines.join('\n'), at, labelObstacles, reservedLabels, font * textScale, endpointRouting);
+        const fan = fanCounts(all, nodes), others = priorRoutes.filter(route => route !== labelPoints && route !== at);
+        const avoid = { start: (fan.out.get(refKey(from.definition.ref)) ?? 0) > 1, end: (fan.in.get(refKey(to.definition.ref)) ?? 0) > 1, routes: others };
+        const placement = placeGraphLabel(lines.join('\n'), at, labelObstacles, reservedLabels, font * textScale, endpointRouting, avoid);
         labelBounds.push(placement.bounds);
         if (placement.leader)
             ps.push(placement.leader);
