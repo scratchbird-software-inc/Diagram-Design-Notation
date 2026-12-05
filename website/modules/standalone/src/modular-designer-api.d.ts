@@ -11,3 +11,4 @@ export { verifySourcesWithModel } from '../../verifier/src/index.js';
 export { createSourceSet } from '../../verifier/src/text.js';
 import type { TextInput, VerifyTextOptions } from '../../verifier/src/text.js';
 export declare const verifyText: (input: TextInput, options?: VerifyTextOptions) => Promise<import("@ddn/types").VerificationReport>;
+export { fromMermaid } from '../../convert/src/index.js';

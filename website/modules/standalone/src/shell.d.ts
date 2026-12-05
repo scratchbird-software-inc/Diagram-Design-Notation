@@ -1,3 +1,4 @@
+import type { ConversionResult } from '../../convert/src/index.js';
 import type { Runtime, RuntimeOptions, SourceSet, Verifier } from '@ddn/types';
 import type { Designer, Viewer, AssetProvider } from '@ddn/types/browser';
 export interface ShellFactories {
@@ -25,5 +26,7 @@ export interface ShellFactories {
         designer?: Designer;
         verifier?: Verifier;
     }) => void;
+    /** Converters into DDN; given by editions that offer File > Import from Mermaid… (kept out of the viewers). */
+    fromMermaid?: (text: string) => ConversionResult;
 }
 export declare function mountShell(factories: ShellFactories): void;

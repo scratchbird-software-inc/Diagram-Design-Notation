@@ -1,3 +1,4 @@
+import { fromMermaid } from '../../convert/src/index.js';
 import { createSourceSet, verifyText } from '../../runtime/src/native.js';
 import { createRuntime, createNativeRuntimeOptions as readOnlyOptions } from '../../runtime/src/native.js';
 import { createCommandService, createNativeCommandPack } from '../../runtime/src/commands.js';
@@ -9,12 +10,12 @@ import { createVerifier } from '../../verifier/src/index.js';
 import { mountShell } from './shell.js';
 import { withBrowserExecutor } from './browser-options.js';
 const createBrowserRuntimeOptions = () => withBrowserExecutor(createNativeRuntimeOptions());
-export const api = { createSourceSet, verifyText, createRuntime, createNativeRuntimeOptions, createBrowserRuntimeOptions, createCommandService, createViewer, createDesigner, createVerifier, getViewerHandle };
+export const api = { createSourceSet, verifyText, fromMermaid, createRuntime, createNativeRuntimeOptions, createBrowserRuntimeOptions, createCommandService, createViewer, createDesigner, createVerifier, getViewerHandle };
 Object.defineProperty(globalThis, 'DDN', { value: Object.freeze(api), configurable: true });
 mountShell({
     mode: 'designer', options: () => withBrowserExecutor(createNativeRuntimeOptions()), verifier: createVerifier,
     viewer: createViewer, getRuntime: viewer => getViewerHandle(viewer).runtime,
-    newDiagram: newDiagramDialog,
+    newDiagram: newDiagramDialog, fromMermaid,
     designer: viewer => createDesigner(viewer, {
         sourcePanel: false, // the shell has its own source panel on the shared live-source core
         authority: { async authorize(action) {

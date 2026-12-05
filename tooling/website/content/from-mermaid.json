@@ -1,0 +1,17 @@
+[
+  {
+    "title": "A flowchart",
+    "mermaid": "flowchart LR\n    A([Start]) --> B[Take order]\n    B --> C{In stock?}\n    C -->|yes| D[Ship it]\n    C -->|no| E[Order more]\n    E --> D\n    D --> F([Done])\n",
+    "ddn": "view \"Flowchart\" as flow.documented@2\n    with\n        layout\n            direction \"right\"\n    element \"A\" as flow.start : \"Start\"\n    element \"B\" as flow.process : \"Take order\"\n    element \"C\" as flow.decision : \"In stock?\"\n    element \"D\" as flow.process : \"Ship it\"\n    element \"E\" as flow.process : \"Order more\"\n    element \"F\" as flow.end : \"Done\"\n    connect \"A\" to \"B\" as flow.next\n    connect \"B\" to \"C\" as flow.next\n    connect \"C\" to \"D\" as flow.next : \"yes\"\n    connect \"C\" to \"E\" as flow.next : \"no\"\n    connect \"E\" to \"D\" as flow.next\n    connect \"D\" to \"F\" as flow.next\n"
+  },
+  {
+    "title": "A sequence diagram",
+    "mermaid": "sequenceDiagram\n    actor C as Customer\n    participant S as Shop\n    C->>S: Place order\n    S-->>C: Receipt\n",
+    "ddn": "view \"Sequence\" as uml.sequence@2\n    element \"C\" as uml.actor : \"Customer\"\n    element \"S\" as object : \"Shop\"\n    connect \"C\" to \"S\" as uml.message named \"message 1\" : \"Place order\"\n        with\n            id \"message 1\"\n            metadata\n                x_message\n                    sort \"synch\"\n    connect \"S\" to \"C\" as uml.message named \"message 2\" : \"Receipt\"\n        with\n            id \"message 2\"\n            metadata\n                x_message\n                    sort \"reply\"\n"
+  },
+  {
+    "title": "An ER diagram",
+    "mermaid": "erDiagram\n    CUSTOMER ||--o{ ORDER : places\n    CUSTOMER {\n        string name PK\n        string email\n    }\n",
+    "ddn": "view \"Entities\" as erd.crowfoot@1\n    element \"CUSTOMER\" as entity\n        data\n            field.type.key\n            \"name\".\"string\".primary\n            \"email\".\"string\"\n    element \"ORDER\" as entity\n    connect \"CUSTOMER\" to \"ORDER\" as ref : \"places\"\n        with\n            properties\n                source_mark \"one\"\n                target_mark \"zeromany\"\n"
+  }
+]

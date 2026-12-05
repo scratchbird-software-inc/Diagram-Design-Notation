@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming under GPLv2 or later, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>Coming from Mermaid? · DDN</title><link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script>try{let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(['light','dark','midnight','warm'].includes(q))n=q;if(['light','dark','midnight','warm'].includes(n))document.documentElement.dataset.theme=n;}catch{}</script></head>
+<body data-site-root="../"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="bar"><a class="wordmark" href="../index.html"><img class="logo" data-brand="ddn" src="../assets/brand/ddn-dark.svg" alt="DDN"><span class="name">Diagram Design Notation<small>Design · describe · connect</small></span></a><nav class="site-nav" id="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../features/index.html">Features</a><a href="../gallery/index.html">Gallery</a><a href="../icons/index.html">Icons</a><a href="../guide/index.html" class="active" aria-current="page">Guide</a><a href="../reference/index.html">Reference</a><a href="../docs/index.html">Docs</a><a href="../standard/index.html">Standard</a><a href="../tools/index.html">Tools</a><a href="../download/index.html">Download</a></nav><div class="header-controls"><label class="site-theme"><span class="sr-only">Website theme</span><select data-site-theme aria-label="Website theme"><option value="system">Follow this computer</option><option value="dark">Dark</option><option value="light">Light</option><option value="midnight">Midnight</option><option value="warm">Warm</option><option value="contrast-light">High contrast light</option><option value="contrast-dark">High contrast dark</option></select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button></div></div><div class="project-bar">Free and open source · <a href="../license/index.html" rel="license">GPLv2 or later</a> · Sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a></div></header>
+<main id="main"><p class="eyebrow">Guide</p><h1 class="page-title">Coming from Mermaid? Welcome.</h1><p class="lede">Mermaid showed how pleasant it is to write a diagram as a few lines of text, and it inspired DDN. DDN goes further for system, data and business analysis. You can bring your Mermaid diagrams with you.</p><section><h2>Convert a diagram</h2><ol><li>Open the <a href="../tools/index.html?mode=design">designer</a>.</li><li>Choose <strong>File › Import from Mermaid…</strong>, then paste your Mermaid text or open a <code>.mmd</code> file.</li><li>The DDN appears in the source area, with a short report of anything that was approximated or left out.</li></ol><p>Flowcharts, sequence diagrams, class diagrams, state diagrams and ER diagrams convert today. More Mermaid diagram types are on the way. Developers can call <code>DDN.fromMermaid(text)</code>.</p></section><section><h2>What carries over, and what changes</h2><ul><li><strong>Meaning carries over:</strong> every box, line, label, message, member and cardinality.</li><li><strong>Positions do not:</strong> DDN lays the diagram out itself, the same way every time.</li><li><strong>Styling is reported:</strong> Mermaid colours, classes and click links are listed in the report rather than copied, because DDN styles by diagram type and by your own settings.</li><li><strong>DDN may ask for more:</strong> a finished DDN flowchart, for example, needs every step to lead to an end. The report points out where a Mermaid diagram falls short.</li></ul></section><section><h2>A flowchart</h2><div class="grid"><div><p class="eyebrow">Mermaid</p><pre><code>flowchart LR
+    A([Start]) --&gt; B[Take order]
+    B --&gt; C{In stock?}
+    C --&gt;|yes| D[Ship it]
+    C --&gt;|no| E[Order more]
+    E --&gt; D
+    D --&gt; F([Done])</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Flowchart&quot; as flow.documented@2
+    with
+        layout
+            direction &quot;right&quot;
+    element &quot;A&quot; as flow.start : &quot;Start&quot;
+    element &quot;B&quot; as flow.process : &quot;Take order&quot;
+    element &quot;C&quot; as flow.decision : &quot;In stock?&quot;
+    element &quot;D&quot; as flow.process : &quot;Ship it&quot;
+    element &quot;E&quot; as flow.process : &quot;Order more&quot;
+    element &quot;F&quot; as flow.end : &quot;Done&quot;
+    connect &quot;A&quot; to &quot;B&quot; as flow.next
+    connect &quot;B&quot; to &quot;C&quot; as flow.next
+    connect &quot;C&quot; to &quot;D&quot; as flow.next : &quot;yes&quot;
+    connect &quot;C&quot; to &quot;E&quot; as flow.next : &quot;no&quot;
+    connect &quot;E&quot; to &quot;D&quot; as flow.next
+    connect &quot;D&quot; to &quot;F&quot; as flow.next</code></pre></div></div></section><section><h2>A sequence diagram</h2><div class="grid"><div><p class="eyebrow">Mermaid</p><pre><code>sequenceDiagram
+    actor C as Customer
+    participant S as Shop
+    C-&gt;&gt;S: Place order
+    S--&gt;&gt;C: Receipt</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Sequence&quot; as uml.sequence@2
+    element &quot;C&quot; as uml.actor : &quot;Customer&quot;
+    element &quot;S&quot; as object : &quot;Shop&quot;
+    connect &quot;C&quot; to &quot;S&quot; as uml.message named &quot;message 1&quot; : &quot;Place order&quot;
+        with
+            id &quot;message 1&quot;
+            metadata
+                x_message
+                    sort &quot;synch&quot;
+    connect &quot;S&quot; to &quot;C&quot; as uml.message named &quot;message 2&quot; : &quot;Receipt&quot;
+        with
+            id &quot;message 2&quot;
+            metadata
+                x_message
+                    sort &quot;reply&quot;</code></pre></div></div></section><section><h2>An ER diagram</h2><div class="grid"><div><p class="eyebrow">Mermaid</p><pre><code>erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    CUSTOMER {
+        string name PK
+        string email
+    }</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Entities&quot; as erd.crowfoot@1
+    element &quot;CUSTOMER&quot; as entity
+        data
+            field.type.key
+            &quot;name&quot;.&quot;string&quot;.primary
+            &quot;email&quot;.&quot;string&quot;
+    element &quot;ORDER&quot; as entity
+    connect &quot;CUSTOMER&quot; to &quot;ORDER&quot; as ref : &quot;places&quot;
+        with
+            properties
+                source_mark &quot;one&quot;
+                target_mark &quot;zeromany&quot;</code></pre></div></div></section></main>
+<footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="https://scratchbird.ca" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="../assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p>© ScratchBird Software Inc. and DDN contributors.<br><a href="../license/index.html" rel="license">Free and open source — GPLv2 or later</a></p></div><span class="spacer"></span><p><a href="../guide/quick-start.html">Start with a few lines</a> · <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation">DDN project</a> · <a href="../license/index.html">Licence &amp; sponsorship</a></p><nav class="suite-links" aria-label="ScratchBird suite"><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver">Weaver · commercial</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note">DDN is free software for general public use, sponsored by ScratchBird Software Inc. Weaver is a separate commercial platform in the ScratchBird suite of systems software.</p></div></footer>
+<script src="../assets/site.js"></script>
+</body></html>

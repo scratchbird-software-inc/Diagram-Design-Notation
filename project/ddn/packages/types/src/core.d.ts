@@ -157,6 +157,12 @@ export declare function createSourceSet(input: string | Readonly<Record<string, 
 export interface VerifyTextOptions extends Partial<VerifyOptions> { readonly verifier?: Verifier }
 /** Verifies DDN text in one call: workarea scope, review level and design purpose unless given; the edition's profile packs unless a verifier is given. */
 export declare function verifyText(input: string | Readonly<Record<string, string>>, options?: VerifyTextOptions): Promise<VerificationReport>;
+/** One thing a converter approximated or left out, with its 1-based source line. */
+export interface ConversionNote { readonly line: number; readonly kind: 'approximated' | 'dropped' | 'unsupported'; readonly message: string }
+/** DDN text converted from another notation, the chosen DDN diagram type, and a report of what was not carried exactly. */
+export interface ConversionResult { readonly ddn: string; readonly diagram: string; readonly profile?: string; readonly report: readonly ConversionNote[] }
+/** Converts one Mermaid diagram (flowchart, sequence, class, state or ER) to DDN. Meaning is carried; DDN does the layout. */
+export declare function fromMermaid(text: string): ConversionResult;
 /** Profile and command packs shipped by the native and complete editions. */
 export declare function createNativePack(registrations?: PackRegistrations): Pack;
 export declare function createCompletePack(registrations?: PackRegistrations): Pack;
