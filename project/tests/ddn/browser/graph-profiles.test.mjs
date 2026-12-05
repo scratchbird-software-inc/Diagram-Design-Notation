@@ -51,6 +51,21 @@ test('UML class compartments retain member visibility and static/abstract adornm
     const result = render(fixture), member = result.entries.flatMap(e => e.item.primitives).filter(p => p.kind === 'text').flatMap(p => p.runs).find(r => r.text.includes('+identifier()'));
     assert.ok(member); assert.equal(member.style['text-decoration'], 'underline'); assert.equal(member.style['font-style'], 'italic');
 });
+test('a class compartment separator sits below the last row of the compartment above, not through its text', () => {
+    // Fix item 1 (2026-12-05): the separator was drawn on the previous row's baseline, through its descenders.
+    const fixture = createGraphFixture('uml.structure@2'), classifier = fixture.definitions.find(d => d.members?.length);
+    const op = { id: 'member-op', name: 'query', category: 'element', role: 'field', content: { parent: { id: classifier.id }, ordinal: 1 }, metadata: { x_member: { kind: 'operation', visibility: 'public' } } };
+    classifier.members.push({ id: op.id }); fixture.definitions.push(op);
+    const entry = render(fixture).entries.find(e => e.definition.ref.id === classifier.id), prims = entry.item.primitives;
+    const attribute = prims.filter(p => p.kind === 'text').flatMap(p => p.runs).find(r => r.text.includes('identifier'));
+    const heading = prims.filter(p => p.kind === 'text').flatMap(p => p.runs).find(r => r.text === 'OPERATIONS');
+    assert.ok(attribute && heading);
+    const separators = prims.filter(p => p.kind === 'path' && /^M[\d.]+,([\d.]+)L[\d.]+,\1$/.test(p.d)).map(p => Number(/^M[\d.]+,([\d.]+)/.exec(p.d)[1]));
+    const between = separators.filter(y => y > attribute.y - 20 && y < heading.y);
+    assert.equal(between.length, 1, String(separators));
+    assert.ok(between[0] >= attribute.y + 5, `separator ${between[0]} must clear the attribute baseline ${attribute.y} plus descenders`);
+    assert.ok(Math.max(...prims.filter(p => p.kind === 'text').flatMap(p => p.runs).map(r => r.y)) <= entry.item.bounds.y + entry.item.bounds.height, 'all rows fit inside the box');
+});
 test('Chen ovals and n-ary spokes keep semantic field and relationship identities', () => {
     const fixture = createGraphFixture('chen.nary@3'), entities = fixture.definitions.filter(d => d.role === 'entity');
     const third = { id: 'third', name: 'Third', category: 'element', role: 'entity' }; fixture.definitions.push(third); fixture.view.selection.include.push({ id: third.id });

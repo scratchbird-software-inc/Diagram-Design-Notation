@@ -223,6 +223,8 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
         for (const row of rows) {
             if (group !== row.group) {
                 if (levels) y += 6;
+                // The previous row's text sits on its baseline at y; leave room for its descenders before the next separator.
+                if (group) y += 7 * Math.max(1, textScale);
                 primitives.push(line([bounds.x, y], [bounds.x + bounds.width, y], stroke, .8));
                 if (profile.startsWith('sysml.') || profile.startsWith('soaml.') || profile.startsWith('uml.') || profile==='orm.basic@1' || levels) {
                     y += 14 * Math.max(1, textScale);
