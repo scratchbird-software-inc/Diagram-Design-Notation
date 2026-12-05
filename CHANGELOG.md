@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix class boxes (drawing fix item, part 1): in a box with several compartments, each separator line now sits below the last row of the compartment above. Before, it ran through that row's lower letters. This affects UML, SysML, SoaML and ORM boxes and the dimensional levels.
+
 - Add three website pages, linked from every page's footer (owner request 2026-12-05).
   - **Associated projects:** DDN on the web and the ScratchBird suite, with links to each project's site and source.
   - **FAQ:** 12 short answers, including how DDN relates to Mermaid, its inspiration.
