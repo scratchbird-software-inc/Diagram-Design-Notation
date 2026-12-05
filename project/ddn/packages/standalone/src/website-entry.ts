@@ -1,3 +1,4 @@
+import { createSourceSet, verifyText } from '../../runtime/src/index.js';
 import type { SourceSet } from '@ddn/types';
 import { analyzeProfile } from '../../profiles/src/index.js';
 import { createCompletePresentationPack } from '../../presentation/src/pack.js';
@@ -20,7 +21,7 @@ const options = () => {
     const core = createCompleteRuntimeOptions();
     return withBrowserExecutor({ ...core, packs: [...core.packs, createCompletePresentationPack()] });
 };
-Object.defineProperty(globalThis, 'DDN', { configurable: true, value: Object.freeze({ createRuntime, createCompleteRuntimeOptions, createBrowserRuntimeOptions: options, createViewer, getViewerHandle, createDesigner, createVerifier, analyzeProfile }) });
+Object.defineProperty(globalThis, 'DDN', { configurable: true, value: Object.freeze({ createSourceSet, verifyText, createRuntime, createCompleteRuntimeOptions, createBrowserRuntimeOptions: options, createViewer, getViewerHandle, createDesigner, createVerifier, analyzeProfile }) });
 mountShell({
     edition: 'complete', mode, options, verifier: createVerifier,
     ...(mode === 'verifier' ? {} : { viewer: createViewer, getRuntime: (viewer: Parameters<typeof getViewerHandle>[0]) => getViewerHandle(viewer).runtime }),

@@ -18,6 +18,34 @@ export interface RecordEntry {
     record: RecordValue;
     ref: Ref;
 }
+/**
+ * Item 1.10, "did you mean": the nearest known spellings of a word. The optimal string alignment distance
+ * (case-insensitive; a swap of two neighbouring letters counts as one edit) must be at most 2 and at most a
+ * third of the word's length. Nearest first, then alphabetical; at most 3; never the word itself.
+ */
+export function suggest(word: string, candidates: Iterable<string>): string[] {
+    const w = word.toLowerCase(), scored: [number, string][] = [];
+    for (const candidate of new Set(candidates)) {
+        if (!candidate || candidate === word) continue;
+        const c = candidate.toLowerCase();
+        if (Math.abs(c.length - w.length) > 2) continue;
+        const d: number[][] = Array.from({ length: w.length + 1 }, (_, i) => [i, ...Array<number>(c.length).fill(0)]);
+        for (let j = 1; j <= c.length; j++) d[0]![j] = j;
+        for (let i = 1; i <= w.length; i++)
+            for (let j = 1; j <= c.length; j++) {
+                const cost = w[i - 1] === c[j - 1] ? 0 : 1;
+                d[i]![j] = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + cost);
+                if (i > 1 && j > 1 && w[i - 1] === c[j - 2] && w[i - 2] === c[j - 1]) d[i]![j] = Math.min(d[i]![j]!, d[i - 2]![j - 2]! + 1);
+            }
+        const distance = d[w.length]![c.length]!;
+        if (distance <= 2 && distance * 3 <= w.length) scored.push([distance, candidate]);
+    }
+    return scored.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)).slice(0, 3).map(s => s[1]);
+}
+/** The message with its suggestions: `… Did you mean "color"?` */
+export function withSuggestions(message: string, suggestions: readonly string[]): string {
+    return suggestions.length ? `${message}. Did you mean ${suggestions.map(s => `"${s}"`).join(' or ')}?` : message;
+}
 export const isRecord = (value: unknown): value is RecordValue => value !== null && typeof value === 'object' && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
 export const asRecord = (value: unknown): RecordValue => isRecord(value) ? value : {};
 export const asArray = (value: unknown): Json[] => Array.isArray(value) ? value as Json[] : [];

@@ -44,7 +44,7 @@ Load `ddn-loader.js` without a `data-entry` attribute, select an API entry:
 </script>
 ```
 
-`api:designer` additionally exports `createDesigner` and `createCommandService`; supply the established authority provider when adding editing. `api:verifier` exports `createVerifier` and options factories without viewer/designer dependencies. `viewer`, `designer` and `verifier` entry names mount the application shell. Source/model preflight identifies required profiles; the loader chooses only filenames from its trusted distribution manifest. DDN source cannot name executable modules or URLs.
+`api:designer` additionally exports `createDesigner` and `createCommandService`; supply the established authority provider when adding editing. `api:verifier` exports `createVerifier` and options factories without viewer/designer dependencies. All three `api:*` modules also export `createSourceSet` and `verifyText`; in the modular editions `verifyText` uses the profiles loaded so far, loading the ones the text needs. `viewer`, `designer` and `verifier` entry names mount the application shell. Source/model preflight identifies required profiles; the loader chooses only filenames from its trusted distribution manifest. DDN source cannot name executable modules or URLs.
 
 For manually composed ESM applications, use `@ddn/runtime/native`, `@ddn/profiles/native`, `@ddn/viewer/native` and `@ddn/presentation/native`. Load a trusted `@ddn/profiles/families/<family>` entry for catalogue/rules, install its pack from `@ddn/profiles/families` into the runtime, then invoke the matching `@ddn/presentation/families/<family>` installer if rendering is required. These low-level imports do not perform IO. Complete convenience entry points retain eager complete capability.
 

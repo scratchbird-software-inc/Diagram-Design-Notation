@@ -93,6 +93,20 @@ runtime.destroy(); // The host owns a supplied runtime.
 
 `createDesigner(viewer, { authority })` requires an authority provider. `model.edit`, `lifecycle.review`, `lifecycle.accept` and `lifecycle.reopen` are separate grants. Prepared edits check authority, revisions and installed rules again before commit. Dynamic data enters `runtime.ingest()` with a matching base revision and identified provider; it is not a viewer participation action.
 
+To check DDN text in one call, every edition's `DDN` global (and the `api:*` modules) has `verifyText` and `createSourceSet`:
+
+```js
+const report = await DDN.verifyText('erd Sales\n    Customer\n');
+report.outcome; // 'valid', 'invalid', …
+report.diagnostics; // each with code, message and, when a name is misspelt, suggestions
+
+// Several files: the entry is the first DDN file that is not a DDNA or DDNN companion.
+await DDN.verifyText({ 'main.ddn': mainText, 'notes.ddnn': notesText });
+const sources = DDN.createSourceSet(text); // { entry: 'main.ddn', files: [...] } for viewer.open(sources)
+```
+
+`verifyText` checks the whole workarea at review level for design purposes unless `{ scope, level, purpose }` say otherwise, with the edition's profile packs unless `{ verifier }` supplies one.
+
 `ddn-verifier.js` exports `createVerifier`, `createCompletePack` and `createCompleteRuntimeOptions`. `analyzeProfile(snapshot.normalized, viewRef, optionalDecisionInputs)` returns read-only bounded decision, flat-state trace or CPM results. These results are also available through the viewer inspector. `createCompletePresentationPack()` exposes the portable measurement/projection ABI; see [representation details](../../docs/DDN/IMPLEMENTATION-DECISIONS.md). Core model, language and rule modules need neither DOM nor Node APIs. Worker adapters are separate execution subpaths; hosts explicitly supply a worker factory and fallback. HTML editions use a lazy local Blob worker and the same computation handlers for fallback.
 
 ## Source and tests
