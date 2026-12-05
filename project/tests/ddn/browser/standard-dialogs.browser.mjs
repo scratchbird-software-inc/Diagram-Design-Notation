@@ -106,7 +106,7 @@ test('light, dark, midnight and warm themes inherit without changing diagram pai
         const rejected = invalid.map(overrides => { try { ui.setUITheme(host, 'light', overrides); return false; } catch { return host.outerHTML === initial; } });
         return { original, after: document.getElementById('diagram').outerHTML, rejected, tokens: ui.UI_THEME_TOKEN_NAMES.length };
     });
-    assert.equal(result.original, result.after); assert.deepEqual(result.rejected, [true, true, true]); assert.equal(result.tokens, 14);
+    assert.equal(result.original, result.after); assert.deepEqual(result.rejected, [true, true, true]); assert.equal(result.tokens, 15);
     assert.equal(await dialog.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(255, 250, 242)');
     await page.evaluate(() => ui.setUITheme(host, 'light'));
     assert.equal(await dialog.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(255, 255, 255)');

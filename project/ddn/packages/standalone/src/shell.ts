@@ -4,8 +4,8 @@ import type { Designer, Viewer, AssetProvider } from '@ddn/types/browser';
 import {ddnLogoDataURL,ddnLogoDarkDataURL} from './brand.js';
 import {uiIcon} from '../../viewer/src/ui-icons.js';
 import { normalizeLocation, listRecords } from '../../model/src/index.js';
-import {installUITheme,setUITheme,UI_THEME_NAMES,type UIThemeName} from '../../viewer/src/ui-theme.js';
-import {createStandardDialog,numberField} from '../../viewer/src/dialogs.js';
+import {applyUIPreferences,installUITheme,UI_PRESENTATION_NAMES,UI_THEME_NAMES,watchUIPreferences,type AppliedUIPreferences,type UIPreferences,type UIPresentationName,type UIThemeName} from '../../viewer/src/ui-theme.js';
+import {createStandardDialog,numberField,syncNumberField} from '../../viewer/src/dialogs.js';
 import {choiceField} from '../../viewer/src/choice-field.js';
 import {DRAFT_KEY, encodeDraftAsset, readDocumentDraft, restoreDraftAssets, type DocumentDraft, type DraftAsset} from './document-draft.js';
 import {decodeSources} from '../../language/src/index.js';
@@ -46,11 +46,22 @@ export function mountShell(factories: ShellFactories): void {
     const doc = document;
     const host = doc.defaultView as (Window & SiteHost) | null;
     installUITheme(doc.body);
-    // The tools' look is fixed; a host page may choose it with the theme URL parameter (no user setting).
-    setUITheme(doc.body, 'dark');
+    // Display aids: the tools follow the computer (light or dark, more contrast, forced colours, reduced motion)
+    // unless the reader chooses otherwise in View > Display. A host page may pass a theme with ?theme=.
     const query = new URLSearchParams(doc.defaultView?.location.search);
     const requestedTheme = query.get('theme');
-    if (UI_THEME_NAMES.includes(requestedTheme as UIThemeName)) setUITheme(doc.body, requestedTheme as UIThemeName);
+    const urlTheme = requestedTheme === 'system' || UI_THEME_NAMES.includes(requestedTheme as UIThemeName) ? requestedTheme as UIThemeName | 'system' : undefined;
+    const DISPLAY_KEY = 'ddn.display.v1';
+    const display: {theme?: UIThemeName | 'system'; presentation?: UIPresentationName; textScale?: number; focusWidth?: number} = (() => { try { return JSON.parse(localStorage.getItem(DISPLAY_KEY) ?? '{}') ?? {}; } catch { return {}; } })();
+    // The earlier "High contrast" switch becomes the high-contrast profile, so a saved choice is kept.
+    try { if (!display.presentation && JSON.parse(localStorage.getItem('ddn.view.v1') ?? '{}')?.contrast) display.presentation = host?.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'contrast-dark' : 'contrast-light'; } catch { /* Preferences are optional. */ }
+    const displayPreferences = (): UIPreferences => ({...display, theme: display.theme ?? urlTheme ?? 'system'});
+    const saveDisplay = () => { try { localStorage.setItem(DISPLAY_KEY, JSON.stringify(display)); } catch { /* Preferences are optional. */ } };
+    let displayApplied: AppliedUIPreferences;
+    const applyDisplay = () => { try { displayApplied = applyUIPreferences(doc.body, displayPreferences()); } catch { for (const key of Object.keys(display)) delete display[key as keyof typeof display]; displayApplied = applyUIPreferences(doc.body, displayPreferences()); } return displayApplied; };
+    applyDisplay();
+    let displayChanged = () => undefined as void;
+    watchUIPreferences(doc.body, displayPreferences, applied => { displayApplied = applied; displayChanged(); });
     const isDesigner = factories.mode === 'designer', isVerifier = factories.mode === 'verifier';
     doc.title = 'DDN ' + (isDesigner ? 'Designer' : isVerifier ? 'Verifier' : 'Viewer');
     const style = doc.createElement('style');
@@ -58,7 +69,7 @@ export function mountShell(factories: ShellFactories): void {
 :root{font-family:Inter,system-ui,sans-serif;color:var(--ddn-ui-text);background:var(--ddn-ui-bg)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--ddn-ui-bg);color:var(--ddn-ui-text);font-size:var(--ddn-ui-font-size)}
 button,select,input,textarea{font:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:1px solid var(--ddn-ui-border);background:var(--ddn-ui-surface);border-radius:9px;padding:6px 10px;color:var(--ddn-ui-text);transition:background .15s,border-color .15s,box-shadow .15s}
-button:hover{background:color-mix(in srgb,var(--ddn-ui-accent) 9%,var(--ddn-ui-surface));border-color:color-mix(in srgb,var(--ddn-ui-accent) 55%,var(--ddn-ui-border))}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ddn-ui-accent);outline-offset:3px}
+button:hover{background:color-mix(in srgb,var(--ddn-ui-accent) 9%,var(--ddn-ui-surface));border-color:color-mix(in srgb,var(--ddn-ui-accent) 55%,var(--ddn-ui-border))}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:var(--ddn-ui-focus-width,2px) solid var(--ddn-ui-accent);outline-offset:3px}
 button>svg,.app-source-heading>svg{width:16px;height:16px;flex:none}select,input{color:var(--ddn-ui-text);background:var(--ddn-ui-input);border:1px solid var(--ddn-ui-border);border-radius:8px;padding:5px 8px;min-height:30px}select{max-width:100%;text-overflow:ellipsis}button:disabled{cursor:default;opacity:.55}
 .app-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 14px;min-height:48px;background:color-mix(in srgb,var(--ddn-ui-surface) 88%,transparent);border-bottom:1px solid var(--ddn-ui-border);backdrop-filter:blur(16px);flex:none}
 .app-brand{display:flex;align-items:center;gap:10px;min-width:0}.app-brand-mark{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid color-mix(in srgb,var(--ddn-ui-accent) 25%,var(--ddn-ui-border));border-radius:9px;background:color-mix(in srgb,var(--ddn-ui-accent) 7%,var(--ddn-ui-bg))}.app-brand-mark img{width:22px;height:22px;object-fit:contain}.app-brand-mark .app-logo-dark{display:none}[data-ddn-ui-theme=dark] .app-brand-mark .app-logo-light,[data-ddn-ui-theme=midnight] .app-brand-mark .app-logo-light{display:none}[data-ddn-ui-theme=dark] .app-brand-mark .app-logo-dark,[data-ddn-ui-theme=midnight] .app-brand-mark .app-logo-dark{display:block}
@@ -98,7 +109,8 @@ button>svg,.app-source-heading>svg{width:16px;height:16px;flex:none}select,input
 .app-surface[data-ddn-outline=hidden] .ddn-viewer-outline{display:none}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left]){grid-template-columns:minmax(0,1fr)}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left]) .ddn-viewer-stage{grid-column:1}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left])[data-ddn-dock-right]{grid-template-columns:minmax(0,1fr) 320px}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left])[data-ddn-dock-right] .ddn-designer-dock-right{grid-column:2}
 body[data-ddn-status=hidden] .app-status{display:none}
 body[data-ddn-motion=reduced] *,body[data-ddn-motion=reduced] *::before,body[data-ddn-motion=reduced] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:var(--ddn-ui-text)}body[data-ddn-contrast=high] :focus-visible{outline-width:3px!important}
+body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-height:var(--ddn-ui-line-height)}body:is([data-ddn-ui-theme=contrast-light],[data-ddn-ui-theme=contrast-dark]) :is(button,select,input,textarea){border-width:2px}
+@media(forced-colors:active){button,select,input,textarea{border:1px solid ButtonText}:focus-visible{outline-color:Highlight!important}}
 .app-command-list{display:grid;gap:2px;max-height:360px;overflow:auto;margin-top:8px}.app-command-list button{justify-content:flex-start;text-align:left;border:0;background:transparent;padding:6px 8px;gap:8px;width:100%}.app-command-list button[aria-selected=true]{background:color-mix(in srgb,var(--ddn-ui-accent) 15%,var(--ddn-ui-surface))}.app-command-list small{color:var(--ddn-ui-muted)}.app-command-list kbd{margin-left:auto;font:11px ui-monospace,monospace;color:var(--ddn-ui-muted)}
 .app-tools[data-empty=true]{display:none}
 @media(max-width:1050px){.app-bar .app-mode-links a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -1120,13 +1132,13 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
         if(navigator){if(viewPrefs.outline===false&&navigator.mode!=='hidden')navigator.setMode('hidden');else if(viewPrefs.outline!==false&&navigator.mode==='hidden')navigator.setMode('docked');}
         if (viewPrefs.outline === false && !detachedPanels.has('navigator')) surface.dataset.ddnOutline = 'hidden'; else if (!detachedPanels.has('navigator')) delete surface.dataset.ddnOutline;
         doc.body.dataset.ddnStatus = viewPrefs.status === false ? 'hidden' : 'shown';
-        if (viewPrefs.motion) doc.body.dataset.ddnMotion = 'reduced'; else delete doc.body.dataset.ddnMotion;
+        const still = !!viewPrefs.motion || displayApplied.reduceMotion;
+        if (still) doc.body.dataset.ddnMotion = 'reduced'; else delete doc.body.dataset.ddnMotion;
         // Connector motion and DDNA playback (SMIL) are paused, not only CSS transitions.
-        for (const stage of doc.querySelectorAll<SVGSVGElement>('.ddn-viewer-stage>svg')) { if (viewPrefs.motion) { stage.pauseAnimations(); stage.setCurrentTime(0); } else stage.unpauseAnimations(); }
-        if (viewPrefs.contrast) doc.body.dataset.ddnContrast = 'high'; else delete doc.body.dataset.ddnContrast;
+        for (const stage of doc.querySelectorAll<SVGSVGElement>('.ddn-viewer-stage>svg')) { if (still) { stage.pauseAnimations(); stage.setCurrentTime(0); } else stage.unpauseAnimations(); }
         if (redraw) runCommand('view.redraw');
     };
-    const toggleSetting = (key: 'grid' | 'snap' | 'motion' | 'contrast') => { viewPrefs[key] = !viewPrefs[key]; saveViewPrefs(); applyViewSettings(); };
+    const toggleSetting = (key: 'grid' | 'snap' | 'motion') => { viewPrefs[key] = !viewPrefs[key]; saveViewPrefs(); applyViewSettings(); };
     const showSetting = (key: 'quick' | 'status') => { viewPrefs[key] = viewPrefs[key] === false; saveViewPrefs(); applyViewSettings(false); };
     const setting = (label: string, checked: () => boolean, change: () => void, shortcut?: string): MenuItem => ({label, checked, run: change, ...(shortcut ? {shortcut} : {})});
     const choice = (label: string, current: () => string, value: string, change: (value: string) => void): MenuItem => ({label, radio: true, checked: () => current() === value, run: () => change(value)});
@@ -1243,7 +1255,7 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
             later('Show documents at print size'), separator,
             ...(isDesigner ? [setting('Quick-access toolbar', () => viewPrefs.quick !== false, () => showSetting('quick'))] : []),
             setting('Status bar', () => viewPrefs.status !== false, () => showSetting('status')),
-            setting('Reduced motion', () => !!viewPrefs.motion, () => toggleSetting('motion')), setting('High contrast', () => !!viewPrefs.contrast, () => toggleSetting('contrast')),
+            setting('Reduced motion', () => !!viewPrefs.motion, () => toggleSetting('motion')), {label: 'Display…', run: displayDialog},
             {label: 'Full screen', shortcut: 'F11', run: toggleFullScreen, checked: () => !!doc.fullscreenElement},
         ])},
         {label: 'Document', items: () => documentItems([
@@ -1281,6 +1293,31 @@ body[data-ddn-contrast=high]{--ddn-ui-border:var(--ddn-ui-text);--ddn-ui-muted:v
     ]), 'Zoom level', showError));
     zoomValue.className = 'app-zoom-value'; zoomValue.setAttribute('aria-haspopup', 'menu'); zoomValue.setAttribute('aria-expanded', 'false');
     const zoomInButton = zoomButton('+', 'Zoom in', 'Zoom in (Ctrl+=)', () => { runCommand('view.zoom-in'); });
+    // View > Display: theme, display profile, text size and focus ring, applied live and kept on this device.
+    displayChanged = () => applyViewSettings();
+    function displayDialog() {
+        const dialog = createStandardDialog(doc.body, {title: 'Display', modal: false});
+        const themeLabels: Record<string, string> = {system: 'Follow this computer', light: 'Light', dark: 'Dark', midnight: 'Midnight', warm: 'Warm', 'contrast-light': 'High contrast light', 'contrast-dark': 'High contrast dark'};
+        const profileLabels: Record<string, string> = {system: 'Follow this computer', standard: 'Standard', comfortable: 'Comfortable', 'contrast-light': 'High contrast light', 'contrast-dark': 'High contrast dark', 'low-vision': 'Low vision (large text, no motion)', 'large-targets': 'Large targets', 'reduced-motion': 'Reduced motion', compact: 'Compact'};
+        const select = (label: string, options: Record<string, string>, value: string, change: (value: string) => void) => {
+            const wrapper = doc.createElement('label'); wrapper.textContent = label;
+            const control = doc.createElement('select');
+            for (const [key, text] of Object.entries(options)) { const option = doc.createElement('option'); option.value = key; option.textContent = text; control.append(option); }
+            control.value = value; control.addEventListener('change', () => change(control.value)); wrapper.append(control); dialog.body.append(wrapper); return control;
+        };
+        const apply = () => { saveDisplay(); applyDisplay(); applyViewSettings(); };
+        const theme = select('Colours', themeLabels, display.theme ?? 'system', value => { display.theme = value as UIThemeName | 'system'; apply(); });
+        const profile = select('Display profile', Object.fromEntries(UI_PRESENTATION_NAMES.map(name => [name, profileLabels[name]!])), display.presentation ?? 'system', value => { display.presentation = value as UIPresentationName; theme.disabled = value.startsWith('contrast-'); apply(); });
+        theme.disabled = profile.value.startsWith('contrast-');
+        const note = doc.createElement('p'); note.textContent = 'High-contrast profiles choose their own colours. Changes apply at once and are kept in this browser.'; dialog.body.append(note);
+        const size = numberField(dialog.body, 'Text size (%)', display.textScale ?? 100, {min: 75, max: 300, step: 5});
+        size.addEventListener('input', () => { if (!size.checkValidity()) {dialog.showError('Enter a text size from 75 % to 300 %.'); return;} dialog.showError(''); display.textScale = size.valueAsNumber; apply(); });
+        const focus = numberField(dialog.body, 'Focus ring (px)', display.focusWidth ?? 2, {min: 2, max: 8});
+        focus.addEventListener('input', () => { if (!focus.checkValidity()) {dialog.showError('Enter a focus ring from 2 to 8 pixels.'); return;} dialog.showError(''); display.focusWidth = focus.valueAsNumber; apply(); });
+        const reset = doc.createElement('button'); reset.type = 'button'; reset.textContent = 'Use the computer\'s settings';
+        reset.addEventListener('click', () => { for (const key of Object.keys(display)) delete display[key as keyof typeof display]; theme.value = profile.value = 'system'; theme.disabled = false; size.value = '100'; focus.value = '2'; syncNumberField(size); syncNumberField(focus); apply(); });
+        dialog.footer.prepend(reset);
+    }
     function customZoom() {
         const original = parseInt(command('view.zoom')?.value?.() ?? '100', 10);
         const dialog = createStandardDialog(doc.body, {title: 'Zoom level', modal: false});

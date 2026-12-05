@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Display aids in the tools and the website (vision aids and internationalisation, part A; owner decision 2026-12-05).
+  - **Following the computer:** the tools and the website now follow the computer: light or dark, more contrast or forced colours (high contrast), and reduced motion. They switch live when the setting changes. This replaces the fixed dark default.
+  - **New themes:** two high-contrast interface themes, `contrast-light` and `contrast-dark`. Text, borders, accents and warnings are at least 7:1 against their surfaces (WCAG AAA), and a test measures every theme.
+  - **View > Display** in the tools sets four things, applied at once and kept in the browser:
+    - the colours;
+    - a display profile: standard, comfortable, high contrast light or dark, low vision (large text, no motion), large targets, reduced motion or compact;
+    - the text size, 75–300 %;
+    - the focus-ring width, 2–8 px.
+  - **Earlier setting kept:** the old *High contrast* switch is replaced by the high-contrast profile, and a saved switch carries over.
+  - **Website:** its theme menu gains *Follow this computer* (the default) and the two high-contrast themes.
+  - **Interface tokens:** `--ddn-ui-focus-width` is a new interface token. The ranges of `--ddn-ui-font-size` (now 10–40) and `--ddn-ui-control-height` (now 24–72) are widened for large text.
+  - This partly reverses designer plan D2, which removed the interface theme choice.
+
 - Designer plan D4: **Create WorkArea** now sets up the workarea: its views (each with a name and a diagram type from the type picker), dashboards (a `panels.composed@1` view showing chosen views in a grid), and optional data sources, then opens the chosen view. Generated views get explicit ids. A new data-source grid editor (first row = column names, other rows = data; numeric columns detected; tab-separated paste) is used here and from **Datasets** ("Enter data in a grid…") to create or edit data. The separate **Choose view layout** step is removed from New document and Add view; a view's surface is an ordinary view property (`surface.preset`), dynamic by default. `view-layout-picker.ts` is removed with it.
 - Designer plan D3b: the live source text area is one implementation, `designer/src/live-source.ts` (decode check, one undoable edit-source apply with queueing, caret-preserving sync, conflict detection), used by the standalone shell and by a new **DDN source** drawer in the designer. A designer embedded in a web page without the shell gets that drawer from its **Source** button (it replaces the former modal Source dialog): live both ways, a file picker for multi-file documents, Copy, Ctrl+Enter, and diagnostics; it floats or docks along the bottom. New designer option `sourcePanel` (default true); the shell passes false because it has its own panel on the same core.
 - Designer plan D3a: the designer's DDN text area is live both ways. Valid text applies to the diagram about 600 ms after typing stops, as one undoable source edit; invalid text shows its diagnostics and leaves the diagram unchanged; diagram edits rewrite the text, keeping the caret when the text is unchanged. The designer no longer shows **Apply source** (Ctrl+Enter still applies at once); typing during an apply queues the next one instead of reporting a conflict. **Copy source** copies the text in every mode (with a selection-copy fallback where the asynchronous clipboard is unavailable). The viewer's Open and the verifier's Verify are unchanged. D3b moves this behaviour into the designer package for embedded designers.

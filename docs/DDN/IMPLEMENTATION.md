@@ -22,7 +22,7 @@ diagram source. Company packs can be imported and copied into user presets;
 central administration and distribution remain Weaver service work. See the
 [appearance guide](APPEARANCE.md) and [font resource guide](FONTS.md).
 
-*Superseded 2026-12-04 (owner, designer plan D2):* the tools no longer offer an interface theme choice, UI colours, pop-out windows, command search or What's new. A host page may still choose the tools' look with the `theme` URL parameter.
+*Partly reversed 2026-12-05 (owner, vision aids part A):* View > Display sets colours (including two high-contrast themes), a display profile, text size and focus ring; the default follows the computer. *Superseded 2026-12-04 (owner, designer plan D2):* the tools no longer offer an interface theme choice, UI colours, pop-out windows, command search or What's new. A host page may still choose the tools' look with the `theme` URL parameter.
 
 The current gallery contains **182 example files and 494 views**, preserving all 164 converted original files and 466 views. The maintained suites cover all 164 bounded profiles, source decoding, semantic verification, editing, workers, capture and offline browser delivery. Reproduce qualification with the commands below; current public migration evidence is recorded in [the migration notes](../MIGRATION.md).
 

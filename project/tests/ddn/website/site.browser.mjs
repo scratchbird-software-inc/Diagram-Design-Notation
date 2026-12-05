@@ -6,7 +6,7 @@ import{fileURLToPath,pathToFileURL}from'node:url';
 const root=fileURLToPath(new URL('../../../../',import.meta.url)),site=join(root,'website'),reports=join(root,'.work/reports/ddn-website/browser');
 const{chromium}=await import(pathToFileURL(join(root,'.work/tools/browser/node_modules/playwright/index.mjs')));
 let browser,context,page;const network=[],errors=[];
-before(async()=>{mkdirSync(reports,{recursive:true});browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1600,height:1000}});await context.route(/^https?:\/\//,r=>{network.push(r.request().url());return r.abort();});page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());});
+before(async()=>{mkdirSync(reports,{recursive:true});browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1600,height:1000},colorScheme:'dark'});await context.route(/^https?:\/\//,r=>{network.push(r.request().url());return r.abort();});page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());});
 after(async()=>{await context?.close();await browser?.close();});
 const tool=(mode,entry='examples/basics/62-distribution-charts.ddn',view='histogram')=>pathToFileURL(join(site,'tools/index.html')).href+'?'+new URLSearchParams({mode,example:entry,view});
 async function open(url){await page.goto(url);await page.waitForFunction(()=>document.documentElement.dataset.ready==='true');}

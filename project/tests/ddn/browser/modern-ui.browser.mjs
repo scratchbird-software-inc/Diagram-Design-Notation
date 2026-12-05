@@ -17,7 +17,7 @@ before(async () => { await mkdir(reports, { recursive: true }); browser = await 
 after(async () => { await browser?.close(); });
 
 async function open(t, mode = 'designer', viewport = { width: 1440, height: 1000 }, theme) {
-    const context = await browser.newContext({ viewport }), network = [], errors = [];
+    const context = await browser.newContext({ viewport, colorScheme: 'dark' }), network = [], errors = [];
     t.after(() => context.close());
     await context.route(/^https?:\/\//, route => { network.push(route.request().url()); return route.abort(); });
     const page = await context.newPage(); page.on('pageerror', error => errors.push(error.message));
@@ -38,7 +38,7 @@ test('all standalone utilities carry the maintained local DDN marks across four 
     for (const mode of Object.keys(names)) await t.test(mode, async t => {
         const { page, network, errors } = await open(t, mode);
         assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'), 'dark');
-        // No user setting since designer plan D2; a host page chooses the look with the theme URL parameter.
+        // Colours are chosen in View > Display (or follow the computer); there is no separate theme control.
         assert.equal(await page.getByLabel('Interface theme', { exact: true }).count(), 0);
         const light = page.locator('.app-logo-light'), dark = page.locator('.app-logo-dark');
         assert.equal(await light.getAttribute('src'), expected.light); assert.equal(await dark.getAttribute('src'), expected.dark);
