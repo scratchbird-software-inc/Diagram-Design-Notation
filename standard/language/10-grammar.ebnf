@@ -16,6 +16,15 @@ version = "version" , CONTRACT , NL ;
 (* CONTRACT names the family member: ddn-next-1, ddna-next-1 or ddnn-next-1.
    A DDNA or DDNN companion admits only version and its own root statements;
    it is reached through a DDN file's include and cannot include files. *)
+
+(* DDNN (chapter 13). A DDNN file is version followed by text entries. *)
+ddnn_file = version , { ddnn_entry } , EOF ;
+ddnn_entry = "text" , DDNN_KEY , ( ":" , TEXT , NL | NL , [ RAW_TEXT ] ) ;
+DDNN_KEY = ( letter | digit | "_" ) , { letter | digit | "_" | "-" | "/" } ;
+(* In DDN, "text @" DDNN_KEY replaces a whole text value: a declaration title,
+   a text property, a text table cell, or a notes body
+   (notes [ NAME ] "text" "@" DDNN_KEY [ ":" TEXT ]). In DDNN text, \n is a
+   line break and \\ a backslash. *)
 include = "include" , LOCATION , NL ;
 stylesheet = "style" , LOCATION , NL ;
 
@@ -69,7 +78,8 @@ data = "data" , [ NAME ] , NL , ROWS
        [ INDENT , { with_block } , DEDENT ] ;
 fields = "fields" , NL , FIELDS ;
 draft = "draft" , [ "fields" | "table" ] , NL , [ RAW_TEXT ] ;
-notes = "notes" , [ NAME ] , ":" , TEXT , NL , [ RAW_TEXT ] ;
+notes = "notes" , [ NAME ] , ( ":" , TEXT , NL , [ RAW_TEXT ]
+                           | "text" , "@" , DDNN_KEY , [ ":" , TEXT ] , NL ) ;
 (* At file level data requires NAME. At an element, unnamed data is a body.
    ROWS begins with HEADER and has zero or more physical data rows.
    FIELDS contains one whole field-name value per nonblank physical line.

@@ -1,0 +1,27 @@
+version ddn-next-1
+
+// The titles, comments and notes below come from 127-ddnn-text.ddnn.
+include "127-ddnn-text.ddnn"
+
+erd Orders
+    with
+        id orders
+        title Orders
+    Customer : text @customer/title
+        with
+            column_visibility
+                comment shown
+        data
+            field.type.comment
+            id.int.text @customer/id
+            name.varchar(80).text @customer/name
+        notes design text @design/notes : ##Design notes
+    Order : text @order/title
+        with
+            column_visibility
+                comment shown
+        data
+            field.type.comment
+            id.int.text @order/id
+            placed_at.timestamp.text @order/placed
+    connect Customer to Order : text @places

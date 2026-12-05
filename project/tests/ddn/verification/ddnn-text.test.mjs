@@ -1,0 +1,100 @@
+// Item 1.18 step 2: DDNN keyed text. A DDNN file holds `text KEY` entries; DDN uses them with `text @KEY`.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
+const mod = name => import(pathToFileURL(path.join(build, 'ddn/packages', name, 'src/index.js')));
+const {decodeSources} = await mod('language');
+const {createNativePack} = await mod('profiles');
+const {createVerifier} = await mod('verifier');
+const versions = {api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {'ddn-native': '1.0.0'}};
+const file = (id, text) => ({id, text, revision: 'r1', encoding: 'utf-8', writable: true});
+const decode = (main, notes) => decodeSources({entry: 'main.ddn', files: [file('main.ddn', main), ...(notes === undefined ? [] : [file('notes.ddnn', notes)])]});
+const codes = result => result.diagnostics.map(d => d.code);
+const definition = (result, name) => result.normalized.files[0].document.definitions.find(d => d.name === name);
+const head = 'version ddn-next-1\ninclude "notes.ddnn"\n\n';
+const notes = `version ddnn-next-1
+
+// Short entries sit after the colon; long ones are an indented body.
+text customer-title : Customer\\naccount
+text customer-description : Who buys
+text key-comment : The primary key
+text customer/notes
+    The **name** is required.\\nThe next line.
+
+    A second paragraph.
+`;
+const main = head + `erd Sales
+    Customer : text @customer-title
+        with
+            description text @customer-description
+        data
+            field.comment
+            Key.text @key-comment
+        notes about text @customer/notes : ##About
+`;
+
+test('DDN titles, properties, table cells and notes take their text from DDNN', () => {
+    const result = decode(main, notes), customer = definition(result, 'Customer');
+    assert.deepEqual(codes(result), []);
+    assert.equal(customer.title, 'Customer\u2028account', 'the newline symbol is an explicit line break (U+2028) in a single-line slot');
+    assert.equal(customer.description, 'Who buys');
+    assert.deepEqual(customer.data.rows, [['Key', 'The primary key']]);
+    assert.equal(customer.notes[0].text, 'The **name** is required.\\\nThe next line.\n\nA second paragraph.', 'in Markdown text it is a hard break');
+    assert.deepEqual(result.normalized.files[1].document.texts.map(t => t.key), ['customer-title', 'customer-description', 'key-comment', 'customer/notes']);
+});
+
+test('the DDNN text is the record; editing it changes the decoded DDN without touching the DDN file', () => {
+    const edited = decode(main, notes.replace('Who buys', 'The buyer'));
+    assert.equal(definition(edited, 'Customer').description, 'The buyer');
+});
+
+test('missing, duplicate and unused keys are reported', () => {
+    const missing = decode(head + 'erd Sales\n    Customer : text @nobody\n', notes);
+    assert.ok(codes(missing).includes('ddnn.missing'));
+    assert.equal(definition(missing, 'Customer').title, '');
+    const duplicate = decode(main, notes + 'text key-comment : again\n');
+    assert.ok(codes(duplicate).includes('ddnn.duplicate'));
+    const unused = decode(main, notes + 'text spare : not used\n');
+    assert.deepEqual(unused.diagnostics.filter(d => d.code === 'ddnn.unused').map(d => [d.severity, d.message]), [['warning', 'No DDN text uses the DDNN key spare']]);
+});
+
+test('a DDNN file must be included to be used', () => {
+    const result = decode('version ddn-next-1\n\nerd Sales\n    Customer : text @customer-title\n', notes);
+    assert.ok(codes(result).includes('ddnn.not-included'));
+});
+
+test('an entry has inline text or a body, not both; notes have a key or a body, not both', () => {
+    assert.ok(codes(decode(main, notes + 'text both : inline\n    and a body\n')).includes('ddnn.both'));
+    assert.ok(codes(decode(head + 'erd Sales\n    Customer\n        notes about text @customer/notes : ##About\n            Inline body\n', notes)).includes('ddnn.both'));
+    assert.ok(codes(decode(main, notes + 'text bad.key : dotted\n')).includes('ddnn.key'));
+});
+
+test('the newline symbol stays as written in ordinary DDN text, with a warning', () => {
+    const result = decode('version ddn-next-1\n\nerd Sales\n    Customer\n        with\n            description "one\\ntwo"\n');
+    assert.equal(definition(result, 'Customer').description, 'one\\ntwo');
+    assert.deepEqual(result.diagnostics.map(d => [d.code, d.severity]), [['ddnn.newline-literal', 'warning']]);
+});
+
+test('a backslash before n is written as two backslashes in DDNN', () => {
+    const result = decode(head + 'erd Sales\n    Customer : text @path\n', 'version ddnn-next-1\ntext path : C:\\\\new\n');
+    assert.equal(definition(result, 'Customer').title, 'C:\\new');
+});
+
+test('a DDN file using DDNN text verifies clean', async () => {
+    const verifier = createVerifier({versions, packs: [createNativePack()]});
+    const report = await verifier.verifySources({entry: 'main.ddn', files: [file('main.ddn', main), file('notes.ddnn', notes)]}, {scope: {kind: 'workarea'}, level: 'review', purpose: 'design'});
+    assert.deepEqual(report.diagnostics.filter(d => d.severity === 'error'), []);
+});
+
+test('text layout keeps a DDNN line break (U+2028) and still shows a data newline as a space', async () => {
+    const {wrapCell} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/table.js')));
+    const measure = text => text.length * 7;
+    assert.deepEqual(wrapCell('Customer account', 400, measure).lines, ['Customer', 'account']);
+    assert.deepEqual(wrapCell('Customer\naccount', 400, measure).lines, ['Customer account']);
+    const capped = wrapCell('a b c', 400, measure, 2);
+    assert.deepEqual([capped.lines, capped.truncated], [['a', 'b…'], true]);
+    // A trailing space that overflows does not produce an empty line.
+    assert.deepEqual(wrapCell('Time the customer confirmed', 60, measure).lines, ['Time', 'the', 'customer', 'confirme', 'd']);
+});

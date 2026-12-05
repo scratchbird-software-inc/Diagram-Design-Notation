@@ -417,7 +417,39 @@ function familyMember(version: unknown): FamilyMember {
     return version === 'ddna-next-1' ? 'ddna' : version === 'ddnn-next-1' ? 'ddnn' : 'ddn';
 }
 /** Root statements each companion admits besides `version` (DDNN and DDNA content arrives in later steps). */
-const companionStatements: Partial<Record<FamilyMember, readonly string[]>> = { ddna: ['version'], ddnn: ['version'] };
+const companionStatements: Partial<Record<FamilyMember, readonly string[]>> = { ddna: ['version'], ddnn: ['version', 'text'] };
+/** DDNN: `text @key` in DDN takes its text from a DDNN entry. Keys have no dots, so they also work in table cells. */
+const ddnnKey = /^[A-Za-z0-9_][A-Za-z0-9_/-]*$/;
+const ddnnReference = /^text\s+@([A-Za-z0-9_][A-Za-z0-9_/-]*)\s*$/;
+interface DdnnEntry { readonly key: string; readonly text: string; readonly file: string; readonly start: number; readonly end: number }
+/** Reads the `text` entries of one DDNN file (the decoder reports its structural errors separately). */
+function scanDdnn(file: string, source: string): DdnnEntry[] {
+    const entries: DdnnEntry[] = [], all = source.split('\n');
+    let offset = 0;
+    const starts = all.map(line => { const at = offset; offset += line.length + 1; return at; });
+    for (let i = 0; i < all.length; i++) {
+        const line = all[i]!.replace(/\r$/, '').replace(/^﻿/, ''), match = /^text\s+(\S+)\s*(?::(.*))?$/.exec(line);
+        if (!match || !ddnnKey.test(match[1]!)) continue;
+        let j = i + 1;
+        while (j < all.length && (!all[j]!.trim() || /^\s/.test(all[j]!))) j++;
+        let last = j;
+        while (last > i + 1 && !all[last - 1]!.trim()) last--;
+        const body = all.slice(i + 1, last).map(l => l.replace(/\r$/, '')), filled = body.filter(l => l.trim());
+        const indent = filled.length ? Math.min(...filled.map(l => /^ */.exec(l)![0].length)) : 0;
+        const text = match[2] !== undefined ? match[2].trim() : body.map(l => l.slice(Math.min(indent, /^ */.exec(l)![0].length))).join('\n');
+        entries.push({ key: match[1]!, text, file, start: starts[i]!, end: starts[i]! + line.length });
+        i = j - 1;
+    }
+    return entries;
+}
+/**
+ * The DDNN newline symbol. In Markdown text `\n` is a hard break. In a single-line slot it becomes U+2028
+ * LINE SEPARATOR, an explicit break that text layout keeps; an ordinary newline in data is still shown as a
+ * space. `\\` is a backslash.
+ */
+function ddnnSymbols(text: string, markdown: boolean): string {
+    return markdown ? text.replace(/(^|[^\\])\\n/g, '$1\\\n') : text.replace(/\\(\\|n)/g, (_, c: string) => c === 'n' ? '\u2028' : '\\');
+}
 class Decoder {
     diagnostics: Diagnostic[] = [];
     documents: SourceDocument[] = [];
@@ -442,6 +474,9 @@ class Decoder {
     bundle: Bundle;
     sourceMap = new Map<string, SourceFile>();
     parsed = new Set<string>();
+    // DDNN entries of every selected DDNN file, and the keys DDN text used (item 1.18).
+    ddnnEntries: DdnnEntry[] = [];
+    ddnnUsed = new Map<string, string>();
     current!: SourceFile;
     ls: Line[] = [];
     doc!: Document;
@@ -698,8 +733,13 @@ class Decoder {
                     const valueWords = words(raw);
                     if (valueWords[0]?.raw === 'parameter' && owner === 'template_record')
                         value = { parameter: decodeText(raw.slice(valueWords[1]?.start ?? raw.length)) };
-                    else
+                    else if (ddnnReference.test(raw.trim()) && variants(shape).some(v => v.type === 'string' || Array.isArray(v.type) && v.type.includes('string')))
+                        value = this.ddnnText(ddnnReference.exec(raw.trim())![1]!, line, false);
+                    else {
                         value = owner === 'data_record' && path === 'key' ? [decodeText(raw)] : this.value(raw, shape, n.valueStart!);
+                        if (typeof value === 'string' && value.includes('\\n'))
+                            this.diagnostic('ddnn.newline-literal', 'The newline symbol \\n works only in DDNN text; here it is shown as written', line, node.ref, 'warning');
+                    }
                 }
                 else {
                     const variants_ = variants(shape);
@@ -897,6 +937,11 @@ class Decoder {
         for (const line of body) {
             try {
                 const row = fields ? [decodeText(line.text)] : parseTableRow(line.text, selected);
+                (fields ? [line.text] : splitDelimited(line.text, '.')).forEach((cell, c) => {
+                    const reference = ddnnReference.exec(cell.trim()), type = asRecord(selected![c]).type;
+                    if (reference && (type === undefined || type === 'text'))
+                        row[c] = this.ddnnText(reference[1]!, line, false);
+                });
                 rows.push(row);
                 let offset = line.contentStart;
                 const sites = (fields ? [line.text] : splitDelimited(line.text, '.')).map(raw => { const site = { start: offset, end: offset + raw.length }; offset += raw.length + 1; return site; });
@@ -948,8 +993,23 @@ class Decoder {
             this.diagnostic('family.statement', `${keyword} is not a ${member.toUpperCase()} statement; a ${member.toUpperCase()} file holds only ${member.toUpperCase()} content`, line);
             return;
         }
+        if (member === 'ddnn' && ctx.kind === 'file' && keyword === 'text') {
+            const match = /^text\s+(\S+)\s*(?::(.*))?$/.exec(line.text.trim()), body = this.rawBody(index + 1, end);
+            if (!match || !ddnnKey.test(match[1]!)) {
+                this.diagnostic('ddnn.key', 'A DDNN entry is `text KEY` with a key of letters, digits, _, - and /', line);
+                return;
+            }
+            if (match[2] !== undefined && body.trim())
+                this.diagnostic('ddnn.both', 'A DDNN entry has either text after the colon or an indented body, not both', line);
+            node.kind = 'text';
+            array(this.doc, 'texts').push({ key: match[1]!, text: match[2] !== undefined ? match[2].trim() : body });
+            return;
+        }
         const columnHeader = keyword === 'erd' && w.some(x => x.raw === 'as');
         const parts = titleParts(line.text, columnHeader), head = parts.head, ws = words(head);
+        const titleReference = parts.title !== undefined ? ddnnReference.exec(parts.title.trim()) : null;
+        if (titleReference)
+            parts.title = this.ddnnText(titleReference[1]!, line, false);
         if (parts.at !== undefined) {
             node.titleStart = line.contentStart + parts.at;
             node.titleEnd = line.end - line.eol.length;
@@ -1393,11 +1453,15 @@ class Decoder {
             return;
         }
         if (keyword === 'notes') {
-            if (parts.at === undefined)
+            const bodyReference = /^(.*?)\s*\btext\s+@([A-Za-z0-9_][A-Za-z0-9_/-]*)$/.exec(tail(1));
+            if (parts.at === undefined && !bodyReference)
                 throw Error('notes requires a title colon');
-            const name = decodeText(tail(1)).normalize('NFC');
+            const name = decodeText(bodyReference ? bodyReference[1]! : tail(1)).normalize('NFC');
             node.kind = 'notes';
-            const note: RecordValue = { text: this.rawBody(index + 1, end), format: 'markdown' };
+            const inline = this.rawBody(index + 1, end);
+            if (bodyReference && inline.trim())
+                this.diagnostic('ddnn.both', 'These notes take their text from DDNN; remove the indented body or the text reference', line);
+            const note: RecordValue = { text: bodyReference ? this.ddnnText(bodyReference[2]!, line, true) : inline, format: 'markdown' };
             if (parts.title !== undefined)
                 note.title = parts.title;
             if (ctx.kind === 'element') {
@@ -2002,7 +2066,38 @@ class Decoder {
             if (item.kind === 'definition')
                 expand(item.file, item.record);
     }
-    run(): DecodeResult { this.parseFile(this.bundle.entry); withRecordIndex(this.bundle, () => this.resolve()); this.resolveFieldBindings(); this.expandTemplates(); this.resolveFieldBindings(); withRecordIndex(this.bundle, () => this.resolveChildren()); const checked = listRecords(this.bundle).filter(r => typeof r.record.id === 'string' && r.record.id.length > 0).map(r => r.ref); const unavailable = this.diagnostics.filter(d => ['include.missing', 'reference.unresolved', 'version.unsupported'].includes(d.code)).map(d => d.message); return { syntaxValid: !this.diagnostics.some(d => d.severity === 'error' && /^(syntax|property|table)\./.test(d.code)), normalized: this.bundle, documents: this.documents, diagnostics: this.diagnostics, coverage: { scope: { kind: 'workarea' }, complete: !this.diagnostics.some(d => d.severity === 'error'), checked, unavailable }, references: this.references }; }
+    /** The text of a DDNN entry, with the newline symbol applied; a missing key is an error. */
+    ddnnText(key: string, line: Line, markdown: boolean): string {
+        const entry = this.ddnnEntries.find(e => e.key === key);
+        if (!entry) {
+            this.diagnostic('ddnn.missing', 'No DDNN entry has the key ' + key, line);
+            return '';
+        }
+        this.ddnnUsed.set(key, entry.file);
+        return ddnnSymbols(entry.text, markdown);
+    }
+    /** Item 1.18: reads every DDNN file first, so DDN text can use its entries while it is decoded. */
+    scanCompanions(): void {
+        for (const [file, source] of this.sourceMap)
+            if (/^﻿?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?ddnn-next-1/.test(source.text))
+                this.ddnnEntries.push(...scanDdnn(file, source.text));
+    }
+    checkCompanions(): void {
+        const at = (entry: DdnnEntry) => ({ file: entry.file, revision: this.sourceMap.get(entry.file)!.revision, start: entry.start, end: entry.end });
+        const seen = new Map<string, DdnnEntry>();
+        for (const entry of this.ddnnEntries.filter(e => this.parsed.has(e.file))) {
+            if (seen.has(entry.key))
+                this.diagnostics.push({ code: 'ddnn.duplicate', severity: 'error', message: `The DDNN key ${entry.key} is defined more than once (also in ${seen.get(entry.key)!.file})`, source: at(entry) });
+            else
+                seen.set(entry.key, entry);
+            if (!this.ddnnUsed.has(entry.key))
+                this.diagnostics.push({ code: 'ddnn.unused', severity: 'warning', message: 'No DDN text uses the DDNN key ' + entry.key, source: at(entry) });
+        }
+        for (const [key, file] of this.ddnnUsed)
+            if (!this.parsed.has(file))
+                this.diagnostics.push({ code: 'ddnn.not-included', severity: 'error', message: `The DDNN key ${key} is in ${file}, which no DDN file includes` });
+    }
+    run(): DecodeResult { this.scanCompanions(); this.parseFile(this.bundle.entry); this.checkCompanions(); withRecordIndex(this.bundle, () => this.resolve()); this.resolveFieldBindings(); this.expandTemplates(); this.resolveFieldBindings(); withRecordIndex(this.bundle, () => this.resolveChildren()); const checked = listRecords(this.bundle).filter(r => typeof r.record.id === 'string' && r.record.id.length > 0).map(r => r.ref); const unavailable = this.diagnostics.filter(d => ['include.missing', 'reference.unresolved', 'version.unsupported'].includes(d.code)).map(d => d.message); return { syntaxValid: !this.diagnostics.some(d => d.severity === 'error' && /^(syntax|property|table)\./.test(d.code)), normalized: this.bundle, documents: this.documents, diagnostics: this.diagnostics, coverage: { scope: { kind: 'workarea' }, complete: !this.diagnostics.some(d => d.severity === 'error'), checked, unavailable }, references: this.references }; }
 }
 /** The exact source text each completed fresh decode read. Strings are
  *  immutable, so a later comparison proves the same sources were decoded. */

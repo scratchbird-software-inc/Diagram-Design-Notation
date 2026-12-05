@@ -58,6 +58,16 @@ export function columnPercentages(columns: readonly TableColumn[]): number[] {
 }
 export function wrapCell(value: unknown, width: number, measure: (text: string) => number, maxLines = 6): CellLayout {
     const text = value === null || value === undefined ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+    // U+2028 (a DDNN line break) starts a new line; other newlines are shown as spaces.
+    if (text.includes('\u2028')) {
+        const lines = text.split('\u2028').flatMap(part => wrapCell(part, width, measure, Infinity).lines), cap = Math.max(1, Math.floor(maxLines));
+        if (lines.length <= cap) return { value: text, lines, truncated: false };
+        const kept = lines.slice(0, cap);
+        let last = kept[cap - 1] ?? '';
+        while (last && measure(last + '…') > width) last = last.slice(0, -1);
+        kept[cap - 1] = last + '…';
+        return { value: text, lines: kept, truncated: true };
+    }
     const normalized = text.replace(/\r\n?|\n/g, ' ');
     const output: string[] = [];
     let line = '';
@@ -68,6 +78,8 @@ export function wrapCell(value: unknown, width: number, measure: (text: string) 
         }
         for (const char of word) {
             if (line && measure(line + char) > width) {
+                // A space that does not fit ends the line; it never starts the next one as an empty line.
+                if (!char.trim()) continue;
                 output.push(line.trimEnd());
                 line = '';
             }
