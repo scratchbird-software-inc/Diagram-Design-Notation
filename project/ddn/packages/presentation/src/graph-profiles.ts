@@ -790,20 +790,50 @@ function blockGrid(entries: readonly ProjectedRecord[], all: readonly LocatedRec
         const lane = kind === 'across' ? undefined : kind === 'under' ? Math.max(a.y + a.height, b.y + b.height) : kind === 'down' ? a.y + a.height : b.y + b.height;
         return { edge, ends, from, to, sides, lane };
     });
-    const slots = new Map<string, number>(), seen = new Map<string, number>(), lanes = new Map<number, number>();
-    for (const p of plans) if (p.sides) for (const [i, k] of [p.ends[0]!, p.ends[1]!].entries()) slots.set(k + p.sides[i], (slots.get(k + p.sides[i]) ?? 0) + 1);
     const point = (b: Bounds, side: Side, t: number): Point => side === 'north' ? [b.x + b.width * t, b.y] : side === 'south' ? [b.x + b.width * t, b.y + b.height] : side === 'east' ? [b.x + b.width, b.y + b.height * t] : [b.x, b.y + b.height * t];
     const header = { x: left, y: frame.y, width, height: top - frame.y - 10 }, reserved: Bounds[] = [], routes: Point[][] = [];
-    const routed = plans.map(({ edge, ends, from, to, sides, lane }) => {
-        if (!from || !to || !sides) return decorateEdge(withArrowhead(edge), blocks, all, 'block.grid@1', frame, [header, ...blocks.map(p => p.item.bounds)], reserved, routes, 'gap', viewProperties);
-        const at = (k: string, side: Side, box: Bounds) => { const id = k + side, i = (seen.get(id) ?? 0) + 1; seen.set(id, i); return point(box, side, i / ((slots.get(id) ?? 1) + 1)); };
-        const source = at(ends[0]!, sides[0], from.item.bounds), target = at(ends[1]!, sides[1], to.item.bounds);
+    // Drawing fix item 4a: the order of the slots along each side, and of the lanes in each gap, is chosen to give the
+    // fewest crossings (declaration order wins ties). Slot entries are plan index * 2 + end.
+    const sideGroups = new Map<string, number[]>(), laneGroups = new Map<number, number[]>();
+    plans.forEach((p, i) => {
+        if (!p.sides) return;
+        for (const e of [0, 1]) { const id = p.ends[e]! + p.sides[e]; sideGroups.set(id, [...sideGroups.get(id) ?? [], i * 2 + e]); }
+        if (p.lane !== undefined) { const key = Math.round(p.lane); laneGroups.set(key, [...laneGroups.get(key) ?? [], i]); }
+    });
+    const slotOf = new Map<number, [string, number]>(), laneOf = new Map<number, number>();
+    const assign = () => { for (const [id, order] of sideGroups) order.forEach((slot, k) => slotOf.set(slot, [id, k])); for (const [, order] of laneGroups) order.forEach((plan, k) => laneOf.set(plan, k)); };
+    const geometry = (i: number) => {
+        const p = plans[i]!;
+        if (!p.from || !p.to || !p.sides) return undefined;
+        const end = (e: number, box: Bounds) => { const [id, k] = slotOf.get(i * 2 + e)!; return point(box, p.sides![e]!, (k + 1) / (sideGroups.get(id)!.length + 1)); };
+        const source = end(0, p.from.item.bounds), target = end(1, p.to.item.bounds);
         let via: Point[] = [];
-        if (lane !== undefined) {
-            const key = Math.round(lane), k = lanes.get(key) ?? 0; lanes.set(key, k + 1);
-            const y = lane + 8 + 7 * k;
-            via = [[source[0], y], [target[0], y]];
-        } else if (source[1] !== target[1]) { const x = (source[0] + target[0]) / 2; via = [[x, source[1]], [x, target[1]]]; }
+        if (p.lane !== undefined) { const y = p.lane + 8 + 7 * (laneOf.get(i) ?? 0); via = [[source[0], y], [target[0], y]]; }
+        else if (source[1] !== target[1]) { const x = (source[0] + target[0]) / 2; via = [[x, source[1]], [x, target[1]]]; }
+        return { source, target, via };
+    };
+    const crossings = () => {
+        const lines = plans.map((_, i) => geometry(i)).filter(Boolean).map(g => [g!.source, ...g!.via, g!.target]);
+        let count = 0;
+        for (let a = 0; a < lines.length; a++) for (let b = a + 1; b < lines.length; b++)
+            for (let i = 1; i < lines[a]!.length; i++) for (let k = 1; k < lines[b]!.length; k++) if (segmentsCross(lines[a]![i - 1]!, lines[a]![i]!, lines[b]![k - 1]!, lines[b]![k]!)) count++;
+        return count;
+    };
+    assign();
+    const groups = [...sideGroups.values(), ...laneGroups.values()].filter(order => order.length > 1);
+    let best = groups.length ? crossings() : 0;
+    for (let pass = 0; pass < 2 && best > 0; pass++) for (const order of groups) {
+        const original = [...order];
+        for (const candidate of order.length <= 4 ? permutations(original) : neighbourSwaps(original)) {
+            order.splice(0, order.length, ...candidate); assign();
+            const count = crossings();
+            if (count < best) { best = count; original.splice(0, original.length, ...candidate); }
+        }
+        order.splice(0, order.length, ...original); assign();
+    }
+    const routed = plans.map(({ edge, from, to, sides }, i) => {
+        if (!from || !to || !sides) return decorateEdge(withArrowhead(edge), blocks, all, 'block.grid@1', frame, [header, ...blocks.map(p => p.item.bounds)], reserved, routes, 'gap', viewProperties);
+        const { source, target, via } = geometry(i)!;
         const arrow = withArrowhead(edge), record = object(arrow.appearance?.record), routedEdge = { ...arrow, appearance: { ...(arrow.appearance ?? {}), record: { ...record, route: { ...object(record.route), via: via.map(([x, y]) => ({ x: x - frame.x, y: y - frame.y })) } } } } as ProjectedRecord;
         return decorateEdge(routedEdge, blocks, all, 'block.grid@1', frame, [header, ...blocks.map(p => p.item.bounds)], reserved, routes, 'gap', viewProperties, { source, target });
     });
@@ -1258,6 +1288,18 @@ function screenFrames(view: LocatedRecord, nodes: readonly ProjectedRecord[], al
         const screen: ProjectedRecord = { ...base, definition: scope, effective: scope.record, item: { ...base.item, occurrence: 'screen:' + str(region.id), target: scope.ref, bounds: regionBox(region), hitTargets: [], primitives: [] } };
         return [screen];
     });
+}
+/** Drawing fix item 4a: do two segments cross at a point inside both (touching ends do not count)? */
+function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
+    const turn = (p: Point, q: Point, r: Point) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+    return turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;
+}
+function permutations<T>(items: readonly T[]): T[][] {
+    if (items.length <= 1) return [[...items]];
+    return items.flatMap((item, i) => permutations([...items.slice(0, i), ...items.slice(i + 1)]).map(rest => [item, ...rest]));
+}
+function neighbourSwaps<T>(items: readonly T[]): T[][] {
+    return items.slice(1).map((_, i) => { const next = [...items]; [next[i], next[i + 1]] = [next[i + 1]!, next[i]!]; return next; });
 }
 function layoutGraph(nodes: readonly ProjectedRecord[], edges: readonly ProjectedRecord[], all: readonly LocatedRecord[], profile: string, frame: Bounds, view: LocatedRecord, effective?:DataRecord): ProjectedRecord[] {
     // Measure compartments before placement: a large class cannot grow through
