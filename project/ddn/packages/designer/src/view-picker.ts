@@ -20,7 +20,7 @@ const pickerStyle = `
 .ddn-view-picker-grid[aria-label="Diagram types"]{max-height:min(320px,34dvh);overflow:auto;padding:3px;scrollbar-gutter:stable}
 .ddn-ui-dialog .ddn-view-picker-card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;min-width:0;min-height:118px;padding:8px;border:1px solid var(--ddn-ui-border);border-radius:10px;background:var(--ddn-picker-card);color:var(--ddn-ui-text);text-align:center;line-height:1.3;overflow-wrap:anywhere}
 .ddn-ui-dialog .ddn-view-picker-card:hover{border-color:var(--ddn-ui-accent);background:color-mix(in srgb,var(--ddn-ui-accent) 9%,var(--ddn-picker-card));color:var(--ddn-ui-text)}
-.ddn-ui-dialog .ddn-view-picker-card:focus-visible{outline:2px solid var(--ddn-ui-accent);outline-offset:2px}
+.ddn-ui-dialog .ddn-view-picker-card:focus-visible{outline:var(--ddn-ui-focus-width,2px) solid var(--ddn-ui-accent);outline-offset:2px}
 .ddn-ui-dialog .ddn-view-picker-card[aria-pressed=true]{border-color:var(--ddn-ui-accent);box-shadow:inset 0 0 0 1px var(--ddn-ui-accent);background:color-mix(in srgb,var(--ddn-ui-accent) 12%,var(--ddn-picker-card))}
 .ddn-view-picker-preview{display:block;aspect-ratio:5/3;height:76px;width:100%;color:var(--ddn-ui-accent);pointer-events:none}
 .ddn-view-picker-preview svg{display:block;width:100%;height:100%}

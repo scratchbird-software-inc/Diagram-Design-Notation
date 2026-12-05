@@ -7,7 +7,7 @@ const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const site=join(root,'website'),reports=join(root,'.work/reports/ddn-modern-ui/site');
 const {chromium}=await import(pathToFileURL(join(root,'.work/tools/browser/node_modules/playwright/index.mjs')));
 let browser,context,page;const errors=[],network=[];
-before(async()=>{await mkdir(reports,{recursive:true});browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});await context.route(/^https?:\/\//,route=>{network.push(route.request().url());return route.abort();});page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));});
+before(async()=>{await mkdir(reports,{recursive:true});browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce',colorScheme:'dark'});await context.route(/^https?:\/\//,route=>{network.push(route.request().url());return route.abort();});page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));});
 after(async()=>{await context?.close();await browser?.close();});
 const url=path=>pathToFileURL(join(site,path)).href;
 

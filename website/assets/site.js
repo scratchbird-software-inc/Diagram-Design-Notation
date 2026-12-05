@@ -1,10 +1,14 @@
 /* Local navigation, interface preferences and static content filtering. */
 (() => {
     'use strict';
-    const themes = ['light', 'dark', 'midnight', 'warm'];
+    const themes = ['system', 'light', 'dark', 'midnight', 'warm', 'contrast-light', 'contrast-dark'];
+    const darkThemes = ['dark', 'midnight', 'contrast-dark'];
     const preferenceKey = 'ddn.interface.v1';
     const select = document.querySelector('[data-site-theme]');
-    let theme = 'dark';
+    // "system" follows the computer: light or dark, and high contrast when more contrast or forced colours are on.
+    const media = query => !!window.matchMedia?.(query).matches;
+    const resolve = name => name !== 'system' ? name : (media('(prefers-contrast: more)') || media('(forced-colors: active)')) ? (media('(prefers-color-scheme: dark)') ? 'contrast-dark' : 'contrast-light') : media('(prefers-color-scheme: dark)') ? 'dark' : 'light';
+    let theme = 'system';
     try { const saved = JSON.parse(localStorage.getItem(preferenceKey) || 'null'); if (themes.includes(saved?.name)) theme = saved.name; } catch { /* Local pages also work without storage. */ }
     const requested = new URLSearchParams(location.search).get('theme');
     if (themes.includes(requested)) theme = requested;
@@ -16,11 +20,12 @@
     };
     function applyTheme(name, save = false) {
         theme = name;
-        document.documentElement.dataset.theme = name;
+        const shown = resolve(name);
+        document.documentElement.dataset.theme = shown;
         if (select) select.value = name;
-        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', name === 'light' || name === 'warm' ? 'light' : 'dark');
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', darkThemes.includes(shown) ? 'dark' : 'light');
         for (const image of document.querySelectorAll('img[data-brand]')) {
-            image.src = (document.body.dataset.siteRoot || '') + 'assets/brand/' + image.dataset.brand + (name === 'dark' || name === 'midnight' ? '-dark' : '') + '.svg';
+            image.src = (document.body.dataset.siteRoot || '') + 'assets/brand/' + image.dataset.brand + (darkThemes.includes(shown) ? '-dark' : '') + '.svg';
         }
         for (const frame of document.querySelectorAll('iframe.live-embed')) {
             const url = themeURL(frame.getAttribute('src'), true);
@@ -29,6 +34,8 @@
         if (save) { try { localStorage.setItem(preferenceKey, JSON.stringify({name, overrides:{}})); } catch { /* A theme remains usable for this page session. */ } }
     }
     applyTheme(theme);
+    for (const query of ['(prefers-color-scheme: dark)', '(prefers-contrast: more)', '(forced-colors: active)'])
+        window.matchMedia?.(query).addEventListener?.('change', () => { if (theme === 'system') applyTheme('system'); });
     select?.addEventListener('change', () => { if (themes.includes(select.value)) applyTheme(select.value, true); });
     // Covers dynamically generated gallery links without rewriting their DOM or
     // replacing explicitly themed preview links such as “Dark designer”.
