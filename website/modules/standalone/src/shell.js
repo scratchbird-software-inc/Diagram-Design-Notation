@@ -58,6 +58,11 @@ export function mountShell(factories) {
     let displayChanged = () => undefined;
     watchUIPreferences(doc.body, displayPreferences, applied => { displayApplied = applied; displayChanged(); });
     const isDesigner = factories.mode === 'designer', isVerifier = factories.mode === 'verifier';
+    // ?display=diagram in the viewer shows only the finished diagram: no menus, toolbars, panels or status line.
+    // The diagram keeps keyboard focus and its screen-reader text.
+    const diagramOnly = factories.mode === 'viewer' && query.get('display') === 'diagram';
+    if (diagramOnly)
+        doc.body.dataset.ddnDisplay = 'diagram';
     doc.title = 'DDN ' + (isDesigner ? 'Designer' : isVerifier ? 'Verifier' : 'Viewer');
     const style = doc.createElement('style');
     style.textContent = `
@@ -103,6 +108,7 @@ button>svg,.app-source-heading>svg{width:16px;height:16px;flex:none}select,input
 .app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar):has(>.ddn-toolbar-group[aria-label=Animation]:not([hidden])){height:auto;min-height:0;padding:6px 10px;border-bottom:1px solid var(--ddn-ui-border);overflow:visible;visibility:visible}.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar)>:not(.ddn-toolbar-group[aria-label=Animation]){display:none}
 .app-surface[data-ddn-outline=hidden] .ddn-viewer-outline{display:none}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left]){grid-template-columns:minmax(0,1fr)}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left]) .ddn-viewer-stage{grid-column:1}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left])[data-ddn-dock-right]{grid-template-columns:minmax(0,1fr) 320px}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left])[data-ddn-dock-right] .ddn-designer-dock-right{grid-column:2}
 body[data-ddn-status=hidden] .app-status{display:none}
+body[data-ddn-display=diagram] :is(.app-source,.app-tools,.app-bar,.app-status,.app-toasts,.app-site-slot){display:none!important}body[data-ddn-display=diagram] .app-main{display:block;flex:none;height:100dvh;min-height:200px;padding:0}body[data-ddn-display=diagram] .app-surface{height:100%;border:0;border-radius:0;box-shadow:none}
 body[data-ddn-motion=reduced] *,body[data-ddn-motion=reduced] *::before,body[data-ddn-motion=reduced] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-height:var(--ddn-ui-line-height)}body:is([data-ddn-ui-theme=contrast-light],[data-ddn-ui-theme=contrast-dark]) :is(button,select,input,textarea){border-width:2px}
 @media(forced-colors:active){button,select,input,textarea{border:1px solid ButtonText}:focus-visible{outline-color:Highlight!important}}
@@ -983,7 +989,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     function attachViewer() {
         if (!factories.viewer)
             return;
-        const attached = factories.viewer(surface, { runtimeOptions: factories.options(), assets: assetProvider });
+        const attached = factories.viewer(surface, { runtimeOptions: factories.options(), assets: assetProvider, ...(diagramOnly ? { controls: 'host' } : {}) });
         viewer = attached;
         if (factories.designer)
             designer = factories.designer(attached);

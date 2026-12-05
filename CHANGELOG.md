@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Show only the finished diagram (owner request 2026-12-05).
+  - **In the viewer:** `display=diagram` in the address shows just the diagram, with no menus, toolbars, panels, source text or status line. The diagram keeps keyboard focus, keyboard zoom (`+`, `-`, `0`) and its screen-reader text.
+  - **In code:** developers get the same with `createViewer(element, { runtime, controls: 'host' })`.
+  - **Documentation:** a new guide page, *Show only the finished diagram*, shows a link, an `iframe` and code; *Embedding* gains a section.
+  - **Fix:** the Animation controls showed, empty, in every viewer, because a toolbar style overrode `hidden`. They now appear only when the file has an animation.
+
 - Fix connector labels on shared trunks (drawing fix item, part 2). When several connectors leave or arrive at the same box along a shared first or last segment, each label now avoids that trunk, and any stretch lying on another connector, so a decision's "yes" and "no" sit beside their own branches. No extra layout pass is added.
 
 - Fix class boxes (drawing fix item, part 1): in a box with several compartments, each separator line now sits below the last row of the compartment above. Before, it ran through that row's lower letters. This affects UML, SysML, SoaML and ORM boxes and the dimensional levels.
