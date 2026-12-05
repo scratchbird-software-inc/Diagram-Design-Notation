@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix crossing connectors in block diagrams (drawing fix item, part 4a; owner report 2026-12-05). The order of the attachment points along each side of a block, and of the lanes in each gap, is now chosen to give the fewest crossings; before, it followed the order in the file. In the gallery example, Orders → Message bus and Orders → Orders DB no longer cross.
+
 - Show only the finished diagram (owner request 2026-12-05).
   - **In the viewer:** `display=diagram` in the address shows just the diagram, with no menus, toolbars, panels, source text or status line. The diagram keeps keyboard focus, keyboard zoom (`+`, `-`, `0`) and its screen-reader text.
   - **In code:** developers get the same with `createViewer(element, { runtime, controls: 'host' })`.
