@@ -217470,6 +217470,29 @@
           "minItems": 0,
           "maxItems": 10000
         },
+        "texts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_/-]*$",
+                "maxLength": 1000
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": [
+              "key",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
         "style": {
           "type": "object",
           "properties": {

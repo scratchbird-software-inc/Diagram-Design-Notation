@@ -46,7 +46,8 @@ function realize(document, primitive, assets, effect) {
     }
     else if (primitive.kind === 'text') {
         result = svgElement(document, 'text');
-        for (const run of primitive.runs) {
+        // A run with DDNN line breaks (U+2028) that no layout split is drawn one line per tspan.
+        for (const run of primitive.runs.flatMap(run => run.text.includes('\u2028') ? run.text.split('\u2028').map((text, i) => ({ ...run, text, y: run.y + i * Number(run.style['font-size'] ?? 16) * 1.25 })) : [run])) {
             const span = svgElement(document, 'tspan', { x: run.x, y: run.y, 'font-family': fontFamily(run.fontKey) });
             span.textContent = run.text;
             for (const [key, value] of Object.entries(run.style))

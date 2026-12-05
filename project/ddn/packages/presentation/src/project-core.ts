@@ -85,6 +85,8 @@ function intersectBounds(a: Bounds, b: Bounds): Bounds {
     return { x, y, width: Math.max(0, Math.min(a.x + a.width, b.x + b.width) - x), height: Math.max(0, Math.min(a.y + a.height, b.y + b.height) - y) };
 }
 const rect = (bounds: Bounds, fill: string, stroke: string, width = 1): Primitive => ({ kind: 'rect', bounds, paint: { fill, stroke, 'stroke-width': width } });
+/** Width of the longest line; a DDNN line break (U+2028) starts a new line. */
+const widestLine = (value: string, measure: (text: string) => number): number => Math.max(...value.split('\u2028').map(measure));
 const text = (value: string, x: number, y: number, size: number, color: string, extra: Record<string, Json> = {}, font = 'sans'): Primitive => ({ kind: 'text', runs: [{ text: value, x, y, fontKey: font, style: { 'font-size': size, fill: color, ...extra } }] });
 function sketch(bounds: Bounds, fill: string, stroke: string, seed: number, roughness: number): Primitive { let state = seed >>> 0; const random = () => { state = (Math.imul(1664525, state) + 1013904223) >>> 0; return (state / 4294967296 - .5) * Math.max(0, roughness) * 2; }; const { x, y, width: w, height: h } = bounds; const points = [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]].map(([px, py]) => `${px! + random()},${py! + random()}`); return { kind: 'path', d: 'M' + points.join('L') + 'Z', paint: { fill, stroke, 'stroke-width': 1.2, 'stroke-linejoin': 'round' } }; }
 function merge(a: DataRecord, b: DataRecord): DataRecord {
@@ -349,7 +351,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                 }
                 const role = str(definition.record.role), native = ['ddn@1','mindmap.basic@1','concept.map@1'].includes(profile);
                 const showKind = pathValue(effectiveView,'display.kind') !== 'none', roleWidth = native ? (showKind ? Math.min(96, Math.max(30, measure(nativeCode(role),10.5,font)))+12 : 0) : Math.min(130, Math.max(38, measure(role, 9, 'monospace') + 12));
-                let width = num(sz.width, Math.max(248, Math.min(360, measure(titleOf(definition.record), fontSize, font) + roleWidth + 48)));
+                let width = num(sz.width, Math.max(248, Math.min(360, widestLine(titleOf(definition.record), value => measure(value, fontSize, font)) + roleWidth + 48)));
                 const titleText = str(appearance?.record.title) || titleOf(definition.record);
                 const primitives: Primitive[] = [];
                 const explicitBody = propertyOrigins.body ? !propertyOrigins.body.startsWith('standard:') : appearance?.record.body !== undefined || definition.record.body !== undefined;
@@ -358,7 +360,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                 const body = explicitBody ? str(effective.body,defaultBody) : defaultBody;
                 const fit=str(pathValue(effective,'text.fit'),'auto'),maxWidth=Math.min(num(pathValue(effective,'text.max_width'),4000),num(pathValue(effective,'max_size.width'),4000)),maxHeight=Math.min(num(pathValue(effective,'text.max_height'),4000),num(pathValue(effective,'max_size.height'),4000));
                 width=Math.min(maxWidth,Math.max(width,num(pathValue(effective,'min_size.width'),0)));
-                if(fit==='grow' && sz.width===undefined)width=Math.min(maxWidth,Math.max(width,measure(titleText,fontSize,font)+roleWidth+48));
+                if(fit==='grow' && sz.width===undefined)width=Math.min(maxWidth,Math.max(width,widestLine(titleText,value=>measure(value,fontSize,font))+roleWidth+48));
                 const actor=['external_actor','uml.actor'].includes(role),centred=actor || role.startsWith('flow.') || role.startsWith('state.') || ['uml.usecase','dfd.process','dfd.store'].includes(role);
                 const kindLayout=native && showKind && !centred ? cardTextLayout(nativeCode(role),titleText,width,(value,size)=>measure(value,size,font),10.5,fontSize,14) : undefined;
                 const titleWidth=()=>kindLayout?.titleWidth??Math.max(20,width-roleWidth-44);

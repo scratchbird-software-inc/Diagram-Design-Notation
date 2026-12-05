@@ -1,0 +1,18 @@
+version ddnn-next-1
+
+// DDNN keeps the wording out of the DDN file. Change the text here and the
+// diagram follows; the DDN file's layout and formatting stay as they are.
+
+text customer/title : Customer\n(account holder)
+text customer/id : Assigned at sign-up
+text customer/name : Legal or trading name
+text order/title : Order
+text order/id : Unique per order
+text order/placed : Time the customer confirmed
+text places : places
+
+text design/notes
+    One **customer** places many orders.\nEvery order has exactly one customer.
+
+    Wording lives in the DDNN file, so reviewers can edit it
+    without touching the diagram.
