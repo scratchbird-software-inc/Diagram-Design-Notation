@@ -44,6 +44,8 @@ export interface Diagnostic {
   readonly code: string; readonly severity: 'info' | 'warning' | 'error'; readonly message: string;
   readonly source?: Span; readonly target?: Ref; readonly occurrences?: readonly string[];
   readonly rule?: string; readonly related?: readonly Span[];
+  /** Nearest known spellings when a name, property, profile, role, keyword or key is not recognised ("did you mean"), nearest first. */
+  readonly suggestions?: readonly string[];
 }
 export type Outcome = 'valid' | 'invalid' | 'incomplete' | 'unsupported' | 'budget-exceeded' | 'cancelled' | 'stale';
 export type CheckLevel = 'decode' | 'structural' | 'semantic' | 'review' | 'publication';
@@ -150,6 +152,11 @@ export declare function verifySourcesWithModel(verifier: Verifier, input: Source
 export declare function verifyDecodedSources(verifier: Verifier, input: SourceSet, decoded: VerifiedModel, options: VerifyOptions): Promise<VerificationReport>;
 /** verifyModel for a snapshot whose decode diagnostics the caller already holds. */
 export declare function verifyDecoded(verifier: Verifier, input: ModelSnapshot, options: VerifyOptions, diagnostics: readonly Diagnostic[]): Promise<VerificationReport>;
+/** Item 1.10: a source set from one DDN text (named main.ddn) or from file names mapped to texts; the entry defaults to the first DDN file that is not a DDNA or DDNN companion. */
+export declare function createSourceSet(input: string | Readonly<Record<string, string>>, entry?: FileId): SourceSet;
+export interface VerifyTextOptions extends Partial<VerifyOptions> { readonly verifier?: Verifier }
+/** Verifies DDN text in one call: workarea scope, review level and design purpose unless given; the edition's profile packs unless a verifier is given. */
+export declare function verifyText(input: string | Readonly<Record<string, string>>, options?: VerifyTextOptions): Promise<VerificationReport>;
 /** Profile and command packs shipped by the native and complete editions. */
 export declare function createNativePack(registrations?: PackRegistrations): Pack;
 export declare function createCompletePack(registrations?: PackRegistrations): Pack;

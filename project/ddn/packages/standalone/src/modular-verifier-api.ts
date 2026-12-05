@@ -3,3 +3,10 @@ export { createModularVerifier as createVerifier } from './modular-verifier.js';
 export { verifySourcesWithModel } from '../../verifier/src/index.js';
 import { installModularWorkerFactory } from './modular-loading.js';
 installModularWorkerFactory();
+// Item 1.10: the one-call check, with the profiles this edition loads as needed.
+export { createSourceSet } from '../../verifier/src/text.js';
+import { verifyTextWith } from '../../verifier/src/text.js';
+import { createModularVerifier as createTextVerifier } from './modular-verifier.js';
+import type { TextInput, VerifyTextOptions } from '../../verifier/src/text.js';
+// A fresh modular verifier each call, so profiles loaded since the last call are used.
+export const verifyText = (input: TextInput, options?: VerifyTextOptions) => verifyTextWith(() => createTextVerifier())(input, options);

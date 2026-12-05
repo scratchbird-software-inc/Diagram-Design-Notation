@@ -8,6 +8,7 @@ import { codex, getPath, isRecord, stableStringify, stableStringifyLength, valid
 import { resolveProperties, themeNames } from '../../defaults/src/index.js';
 const levelOrder = ['decode', 'structural', 'semantic', 'review', 'publication'];
 const decodedVerifiers = new WeakMap();
+export { createSourceSet } from './text.js';
 /** Verify sources and return the decoded model that was verified, so a host does
  *  not decode the same sources again. `model` is absent when decoding did not
  *  complete (an interrupted, cancelled or failed verification). */

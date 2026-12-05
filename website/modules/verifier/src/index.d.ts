@@ -1,6 +1,7 @@
 import type { Diagnostic, ModelSnapshot, RuntimeOptions, SourceSet, VerificationReport, VerifiedSources, Verifier, VerifyOptions } from '../../types/src/core.js';
 import { type DecodeResult } from '../../language/src/index.js';
 export type { VerifiedModel, VerifiedSources } from '../../types/src/core.js';
+export { createSourceSet } from './text.js';
 export declare function verifySourcesWithModel(verifier: Verifier, input: SourceSet, options: VerifyOptions): Promise<VerifiedSources>;
 /** verifySources for a caller that has already decoded the same sources.
  *  `decoded` is reused only when it is the unmodified result of a completed

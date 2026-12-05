@@ -1,3 +1,4 @@
+import { suggest, withSuggestions } from '../../model/src/index.js';
 import { codex, getPath, isRecord, validateSchema } from './schema-core.js';
 import { isMindmapTopic, mindmapKey, mindmapRelationKind } from './mindmap.js';
 import { ruleItems, connectorsBetween, showsNoConnectors, selectionKey, continuationConnectors } from './selection.js';
@@ -200,7 +201,7 @@ export function nativeProfileDiagnostics(normalized, view, records, review = fal
     const profile = getProfile(profileId);
     if (!profile)
         return result;
-    const issue = (code, message, target = view.ref) => result.push({ code, severity: 'error', message, target, rule: (nativeProfileIds.includes(profileId) ? 'ddn.native.' : 'ddn.profile.') + profileId });
+    const issue = (code, message, target = view.ref, suggestions = []) => result.push({ code, severity: 'error', message: withSuggestions(message, suggestions), ...(suggestions.length ? { suggestions: [...suggestions] } : {}), target, rule: (nativeProfileIds.includes(profileId) ? 'ddn.native.' : 'ddn.profile.') + profileId });
     const selected = new Map();
     const viewSelection = selectedItems(view, records, profile.relation_roles ?? []);
     for (const [k, item] of viewSelection.selected)
@@ -240,7 +241,7 @@ export function nativeProfileDiagnostics(normalized, view, records, review = fal
         const role = typeof node.record.role === 'string' ? node.record.role : 'object';
         const linkedContext = mindmap && contextKeys.has(mindmapKey(node)) && contextRoles.has(role);
         if (mindmap ? !topicKeys.has(mindmapKey(node)) && !linkedContext : !allowed.has(role))
-            issue('DDN-PROFILE-ROLE', `${role} is not allowed in ${profileId}`, node.ref);
+            issue('DDN-PROFILE-ROLE', `${role} is not allowed in ${profileId}`, node.ref, suggest(role, allowed));
     }
     for (const edge of edges) {
         const role = typeof edge.record.role === 'string' ? edge.record.role : 'assoc';

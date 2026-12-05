@@ -13,6 +13,7 @@ type DecodedVerifier = (input: ModelSnapshot, options: VerifyOptions, diagnostic
 const decodedVerifiers = new WeakMap<Verifier, DecodedVerifier>();
 type SourceSetVerifier = (input: SourceSet, options: VerifyOptions, decoded?: DecodeResult, sink?: { decoded?: DecodeResult }) => Promise<VerificationReport>;
 export type { VerifiedModel, VerifiedSources } from '../../types/src/core.js';
+export { createSourceSet } from './text.js';
 /** Verify sources and return the decoded model that was verified, so a host does
  *  not decode the same sources again. `model` is absent when decoding did not
  *  complete (an interrupted, cancelled or failed verification). */

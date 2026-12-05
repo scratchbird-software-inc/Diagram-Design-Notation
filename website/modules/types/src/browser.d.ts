@@ -69,8 +69,8 @@ export interface Designer {
 export declare function createViewer(element: HTMLElement, options: ViewerOptions): Viewer;
 export declare function createDesigner(viewer: Viewer, options: DesignerOptions): Designer;
 /** Browser editions also export these headless functions and their types from the core contract. */
-export { createRuntime, createVerifier, verifySourcesWithModel, verifyDecodedSources, verifyDecoded, createNativePack, createCompletePack, createCompletePresentationPack, createNativeCommandPack, createNativeRuntimeOptions, createCompleteRuntimeOptions, createCommandService, analyzeProfile, parsePresetPack, serializePresetPack } from './core.js';
-export type { VerifiedModel, VerifiedSources, PresetTarget, AppearancePreset, PresetPack } from './core.js';
+export { createRuntime, createVerifier, createSourceSet, verifyText, verifySourcesWithModel, verifyDecodedSources, verifyDecoded, createNativePack, createCompletePack, createCompletePresentationPack, createNativeCommandPack, createNativeRuntimeOptions, createCompleteRuntimeOptions, createCommandService, analyzeProfile, parsePresetPack, serializePresetPack } from './core.js';
+export type { VerifiedModel, VerifiedSources, VerifyTextOptions, PresetTarget, AppearancePreset, PresetPack } from './core.js';
 /** The edition's profile packs with its worker-backed browser executor. */
 export declare function createBrowserRuntimeOptions(): RuntimeOptions;
 /** Modular editions: the profile packs loaded so far, without a browser executor. */

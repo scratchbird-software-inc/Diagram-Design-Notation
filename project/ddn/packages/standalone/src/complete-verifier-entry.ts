@@ -1,3 +1,4 @@
+import { createSourceSet, verifyText } from '../../runtime/src/index.js';
 import { analyzeProfile } from '../../profiles/src/index.js';
 import { createVerifier } from '../../verifier/src/index.js';
 import { createCompletePack } from '../../profiles/src/index.js';
@@ -9,6 +10,6 @@ const createCompleteRuntimeOptions = (): RuntimeOptions => ({
     versions: { api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {} },
     packs: [createCompletePack()],
 });
-export const api = { analyzeProfile, createVerifier, createCompleteRuntimeOptions };
+export const api = { createSourceSet, verifyText, analyzeProfile, createVerifier, createCompleteRuntimeOptions };
 Object.defineProperty(globalThis, 'DDN', { value: Object.freeze(api), configurable: true });
 mountShell({ edition: 'complete', mode: 'verifier', options: () => withBrowserExecutor(createCompleteRuntimeOptions()), verifier: createBrowserVerifier });

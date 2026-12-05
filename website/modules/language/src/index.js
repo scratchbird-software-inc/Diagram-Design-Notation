@@ -1,4 +1,4 @@
-import { asArray, asRecord, asString, findRecord, getPath, isRecord, listRecords, normalizeLocation, recordRef, resolveReference, safePath, setPath, withRecordIndex } from '../../model/src/index.js';
+import { asArray, asRecord, asString, findRecord, getPath, isRecord, listRecords, normalizeLocation, recordRef, resolveReference, safePath, setPath, suggest, withRecordIndex, withSuggestions } from '../../model/src/index.js';
 import { coreTypes, knownProfiles, profiles, roleTypes, shapes } from './schema.js';
 const aliases = { look: 'style.look', font: 'style.font', 'font-size': 'style.font_size', status: 'design.state', paper: 'style.paper' };
 const recipeProfiles = { erd: 'ddn@1', mindmap: 'mindmap.basic@1', bar: 'chart.basic@1' };
@@ -197,6 +197,15 @@ function ownerShape(owner, record, path) {
         shape = childShape(shape, segment);
     return shape;
 }
+/** Item 1.10: the property paths an owner admits next to `path` (its siblings), for "did you mean". */
+function propertyCandidates(owner, record, path) {
+    const at = path.lastIndexOf('.'), parent = at < 0 ? '' : path.slice(0, at);
+    const shape = parent ? ownerShape(owner, record, parent) : shapes[owner];
+    const keys = variants(shape).flatMap(v => Object.keys(unfold(v)?.properties ?? {}));
+    return [...keys.map(k => parent ? parent + '.' + k : k), ...(parent ? [] : Object.keys(aliases))];
+}
+/** Statement words at file level (short view words such as erd come from the recipes). */
+const fileKeywords = ['version', 'include', 'style', 'workarea', 'defaults', 'view', 'document', 'element', 'data', 'source', 'notes', 'asset', 'template', 'connect', 'relation', 'bind'];
 function isReferenceShape(shape) { return variants(shape).some(v => v.properties?.name && v.properties?.file && v.properties?.id); }
 function typedValue(raw, shape, file) {
     const text = decodeText(raw), quoted = /^["']/.test(raw.trim());
@@ -422,7 +431,7 @@ class Decoder {
                 this.sourceMap.set(id, { ...f, id });
         }
     }
-    diagnostic(code, message, line, target, severity = 'error') { this.diagnostics.push({ code, message, severity, ...(this.current && line ? { source: { file: this.current.id, revision: this.current.revision, start: line.contentStart, end: line.end } } : {}), ...(target ? { target } : {}) }); }
+    diagnostic(code, message, line, target, severity = 'error', suggestions = []) { this.diagnostics.push({ code, message: withSuggestions(message, suggestions), severity, ...(suggestions.length ? { suggestions: [...suggestions] } : {}), ...(this.current && line ? { source: { file: this.current.id, revision: this.current.revision, start: line.contentStart, end: line.end } } : {}), ...(target ? { target } : {}) }); }
     structuralLine(line, literal = false) {
         if (this.current.text.slice(line.start, line.contentStart).includes('\t'))
             this.diagnostic('syntax.tab', 'Tabs are not allowed in structural indentation', line);
@@ -586,7 +595,7 @@ class Decoder {
                 this.statement(i, stop, ctx, node);
             }
             catch (error) {
-                this.diagnostic('syntax.statement', error instanceof Error ? error.message : String(error), line, node.ref);
+                this.diagnostic('syntax.statement', error instanceof Error ? error.message : String(error), line, node.ref, 'error', error.suggestions ?? []);
             }
             i = stop;
         }
@@ -638,7 +647,7 @@ class Decoder {
             if (owner === 'template_record' && !['id', 'name', 'role', 'settings', 'parameters', 'defaults', 'fragment', 'version', 'method', 'profile', 'view'].includes(path.split('.')[0]))
                 shape = ownerShape('definition', { role: record.role }, path);
             if (!shape) {
-                this.diagnostic('property.unknown', 'Unknown or inapplicable property: ' + path, line, node.ref);
+                this.diagnostic('property.unknown', 'Unknown or inapplicable property: ' + path, line, node.ref, 'error', suggest(path, propertyCandidates(propertyOwner, propertyRecord, path)));
                 i = stop;
                 continue;
             }
@@ -716,7 +725,7 @@ class Decoder {
                 throw Error('Unsafe property name');
             const child = childShape(shape, key);
             if (!child) {
-                this.diagnostic('property.unknown', 'Unknown record property: ' + key, l);
+                this.diagnostic('property.unknown', 'Unknown record property: ' + key, l, undefined, 'error', suggest(key, variants(shape).flatMap(v => Object.keys(unfold(v)?.properties ?? {}))));
                 i = stop;
                 continue;
             }
@@ -1063,7 +1072,7 @@ class Decoder {
                 record.table_schema = inputColumns;
             }
             if (keyword !== 'document' && !profiles.includes(profile))
-                this.diagnostic('profile.unknown', 'Unknown profile: ' + profile, line, node.ref);
+                this.diagnostic('profile.unknown', 'Unknown profile: ' + profile, line, node.ref, 'error', suggest(profile, profiles));
             const next = { kind: keyword === 'document' ? 'document' : 'view', record, owner: keyword === 'document' ? 'document' : 'view_definition' };
             if (recipe)
                 next.recipe = recipe;
@@ -1172,7 +1181,7 @@ class Decoder {
                 throw Error('Structural core types require dedicated declarations');
             const info = coreTypes[role] || roleTypes[role];
             if (!info || info.category !== 'element')
-                this.diagnostic('role.unknown', 'Unknown element role: ' + role, line);
+                this.diagnostic('role.unknown', 'Unknown element role: ' + role, line, undefined, 'error', suggest(role, [...Object.keys(coreTypes).filter(k => coreTypes[k].category === 'element'), ...Object.keys(roleTypes).filter(k => roleTypes[k].category === 'element')]));
             node.kind = 'element';
             const record = this.add('definition', { role }, node, name || undefined);
             if (ctx.view)
@@ -1484,7 +1493,7 @@ class Decoder {
                 this.sequence(index + 1, end, line.indent, { kind: 'element', record, owner: keyword + '_record' }, node.children);
             return;
         }
-        throw Error('Unexpected declaration: ' + keyword);
+        throw Object.assign(Error('Unexpected declaration: ' + keyword), { suggestions: ctx.kind === 'file' ? suggest(keyword, [...fileKeywords, ...Object.keys(recipeProfiles)]) : [] });
     }
     parseFile(file) {
         if (this.parsed.has(file))
@@ -1636,8 +1645,10 @@ class Decoder {
                 site.reference.id = match.ref.id;
                 site.target = match.ref;
             }
-            else
-                this.diagnostics.push({ code: 'reference.unresolved', severity: 'error', message: 'Unresolved or ambiguous reference: ' + asString(site.reference.name), source: { file: site.file, revision: this.sourceMap.get(site.file)?.revision || '', start: site.start, end: site.end } });
+            else {
+                const suggestions = site.reference.name === undefined ? [] : suggest(asString(site.reference.name), listRecords(this.bundle).filter(r => r.file === asString(site.reference.file, site.file)).map(r => asString(r.record.name)).filter(Boolean));
+                this.diagnostics.push({ code: 'reference.unresolved', severity: 'error', ...(suggestions.length ? { suggestions } : {}), message: withSuggestions('Unresolved or ambiguous reference: ' + asString(site.reference.name), suggestions), source: { file: site.file, revision: this.sourceMap.get(site.file)?.revision || '', start: site.start, end: site.end } });
+            }
         }
     }
     resolveFieldBindings() {
@@ -2151,7 +2162,7 @@ class Decoder {
     ddnnText(key, line, markdown) {
         const entry = this.ddnnEntries.find(e => e.key === key);
         if (!entry) {
-            this.diagnostic('ddnn.missing', 'No DDNN entry has the key ' + key, line);
+            this.diagnostic('ddnn.missing', 'No DDNN entry has the key ' + key, line, undefined, 'error', suggest(key, this.ddnnEntries.map(e => e.key)));
             return '';
         }
         this.ddnnUsed.set(key, entry.file);

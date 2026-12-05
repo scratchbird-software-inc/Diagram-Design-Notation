@@ -11,3 +11,8 @@ export function createNativeRuntimeOptions(): RuntimeOptions {
 export function createCompleteRuntimeOptions(): RuntimeOptions {
     return { versions: STANDARD_VERSIONS, packs: [createCompletePack(), createCompleteCommandPack()] };
 }
+// Item 1.10: the one-call check, with the complete profile pack by default.
+export { createSourceSet } from '../../verifier/src/text.js';
+import { verifyTextWith } from '../../verifier/src/text.js';
+import { createVerifier } from '../../verifier/src/index.js';
+export const verifyText = verifyTextWith(() => createVerifier({ versions: STANDARD_VERSIONS, packs: [createCompletePack()] }));
