@@ -43,6 +43,7 @@ export function installWebsiteNavigation(mode: 'viewer' | 'designer' | 'verifier
         slot.append(links);
     else
         document.body.prepend(links);
+    if (parameters.get('display') === 'diagram' && mode === 'viewer') links.style.display = 'none';
     if (parameters.get('embed') === '1') {
         links.style.display = 'none';
         const style = document.createElement('style');
