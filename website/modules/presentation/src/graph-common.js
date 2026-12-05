@@ -50,7 +50,79 @@ function sidePoint(entry, side, fraction, shaped, automatic = false) {
     const extent = ellipse ? Math.sqrt(Math.max(0, 1 - transverse * transverse)) : 1;
     return horizontal ? [c[0] + sign * b.width / 2 * extent, b.y + b.height * f] : [b.x + b.width * f, c[1] + sign * b.height / 2 * extent];
 }
-export function endpoint(edge, at, entry, other, all, shaped = false) {
+/** The side a connector leaves a box by when nothing chooses it: the one facing the other end. */
+function automaticSide(entry, other) {
+    const bounds = portBounds(entry), a = center(bounds), b = center(other.standalone ? portBounds(other) : other.item.bounds), dx = b[0] - a[0], dy = b[1] - a[1];
+    return Math.abs(dx) / bounds.width >= Math.abs(dy) / bounds.height ? (dx >= 0 ? 'east' : 'west') : (dy >= 0 ? 'south' : 'north');
+}
+/** A plain box: its outline is a rectangle covering its whole bounds, so any point on a side is on the outline. */
+function plainBox(entry) {
+    const b = portBounds(entry), m = entry.item.transform;
+    return entry.item.primitives.some(p => p.kind === 'rect' && Math.abs(p.bounds.width - b.width) < .5 && Math.abs(p.bounds.height - b.height) < .5 && Math.abs(p.bounds.x + m[4] - b.x) < .5 && Math.abs(p.bounds.y + m[5] - b.y) < .5);
+}
+/**
+ * Drawing fix item 4b: for each plain box side used by several automatic connectors, each connector's position along
+ * the side (0–1). Connectors are ordered by where their other end lies along that side, so neighbours do not cross;
+ * declaration order breaks ties. Positions run from .2 to .8 so ends stay clear of the corners. Computed once per
+ * set of projected nodes, like the fan counts.
+ */
+const spreadCache = new WeakMap();
+function spreadPositions(all, nodes) {
+    const cached = spreadCache.get(nodes);
+    if (cached)
+        return cached;
+    const byKey = new Map();
+    for (const node of nodes)
+        if (!byKey.has(refKey(node.definition.ref)))
+            byKey.set(refKey(node.definition.ref), node);
+    const sides = new Map();
+    // A connector whose route the author drew keeps its ends where the author's route needs them.
+    const authored = new Set(all.filter(r => r.owner === 'appearance' && pathValue(r.record, 'route.via') !== undefined).map(r => refKey(resolveRecord(all, r.record.target, r.file)?.ref ?? { file: '', id: '' })));
+    const endsOf = (record) => array(record.record.endpoints).map(end => { const e = object(end), found = resolveRecord(all, e.definition ?? e.target ?? e.ref, record.file); return found ? byKey.get(refKey(found.ref)) : undefined; });
+    const pairKey = (a, b) => [refKey(a.definition.ref), refKey(b.definition.ref)].sort().join('|'), pairs = new Map();
+    for (const record of all) {
+        if (record.record.category !== 'relation')
+            continue;
+        const [a, b] = endsOf(record);
+        if (a && b && a !== b)
+            pairs.set(pairKey(a, b), (pairs.get(pairKey(a, b)) ?? 0) + 1);
+    }
+    let order = 0;
+    for (const record of all) {
+        if (record.record.category !== 'relation' || authored.has(refKey(record.ref)))
+            continue;
+        const ends = array(record.record.endpoints).map(end => object(end));
+        // A named member only fixes the attachment when it is a port (handled in endpoint); otherwise the end is automatic.
+        if (ends.length !== 2 || ends.some(end => end.port !== undefined))
+            continue;
+        const nodesAt = ends.map(end => { const found = resolveRecord(all, end.definition ?? end.target ?? end.ref, record.file); return found ? byKey.get(refKey(found.ref)) : undefined; });
+        if (!nodesAt[0] || !nodesAt[1] || nodesAt[0] === nodesAt[1])
+            continue;
+        // Parallel connectors between the same two boxes keep the established parallel handling when either box is
+        // not a plain rectangle: spreading only one end would make them share a track at the other.
+        if ((pairs.get(pairKey(nodesAt[0], nodesAt[1])) ?? 0) > 1 && !(plainBox(nodesAt[0]) && plainBox(nodesAt[1])))
+            continue;
+        order++;
+        for (const at of [0, 1]) {
+            const entry = nodesAt[at], other = nodesAt[1 - at];
+            if (!plainBox(entry))
+                continue;
+            const side = automaticSide(entry, other), far = center(other.standalone ? portBounds(other) : other.item.bounds);
+            const id = refKey(entry.definition.ref) + '|' + side, list = sides.get(id) ?? [];
+            list.push({ key: refKey(record.ref) + '|' + at, along: side === 'north' || side === 'south' ? far[0] : far[1], order });
+            sides.set(id, list);
+        }
+    }
+    const positions = new Map();
+    for (const list of sides.values()) {
+        if (list.length < 2)
+            continue;
+        list.sort((a, b) => a.along - b.along || a.order - b.order).forEach((item, k) => positions.set(item.key, .2 + .6 * (k + 1) / (list.length + 1)));
+    }
+    spreadCache.set(nodes, positions);
+    return positions;
+}
+export function endpoint(edge, at, entry, other, all, shaped = false, spread) {
     const end = object(array(edge.definition.record.endpoints)[at]);
     const member = resolveRecord(all, end.member ?? end.port, edge.definition.file), bounds = shaped || entry.standalone ? portBounds(entry) : entry.item.bounds;
     const routeSide = str(pathValue(edge.appearance?.record, at === 0 ? 'route.source_side' : 'route.target_side')), routeFraction = num(pathValue(edge.appearance?.record, at === 0 ? 'route.source_fraction' : 'route.target_fraction'), .5);
@@ -78,10 +150,14 @@ export function endpoint(edge, at, entry, other, all, shaped = false) {
         if (side === 'east' || side === 'right' || side === 'output')
             return [bounds.x + bounds.width, bounds.y + bounds.height * fraction];
     }
+    const side = automaticSide(entry, other);
+    // Drawing fix item 4b: on a plain rectangular box, connectors sharing a side are spread along it.
+    if (spread !== undefined && plainBox(entry))
+        return sidePoint(entry, side, spread, shaped);
     const a = center(bounds), b = center(other.standalone ? portBounds(other) : other.item.bounds), dx = b[0] - a[0], dy = b[1] - a[1];
-    if (Math.abs(dx) / bounds.width >= Math.abs(dy) / bounds.height)
-        return sidePoint(entry, dx >= 0 ? 'east' : 'west', shaped ? Math.max(.25, Math.min(.75, .5 + dy / (bounds.height * 2))) : .5, shaped, true);
-    return sidePoint(entry, dy >= 0 ? 'south' : 'north', shaped ? Math.max(.25, Math.min(.75, .5 + dx / (bounds.width * 2))) : .5, shaped, true);
+    if (side === 'east' || side === 'west')
+        return sidePoint(entry, side, shaped ? Math.max(.25, Math.min(.75, .5 + dy / (bounds.height * 2))) : .5, shaped, true);
+    return sidePoint(entry, side, shaped ? Math.max(.25, Math.min(.75, .5 + dx / (bounds.width * 2))) : .5, shaped, true);
 }
 /** Styling reaches every generated graph label once, before any inline composition. */
 export function resolvedText(entries, profile) {
@@ -438,7 +514,9 @@ export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, r
     const from = endEntry(edge, 0, nodes, all), to = endEntry(edge, 1, nodes, all);
     if (!from || !to)
         return edge;
-    const a = [...(attachments?.source ?? endpoint(edge, 0, from, to, all, profile !== 'mindmap.basic@1'))], b = [...(attachments?.target ?? endpoint(edge, 1, to, from, all, profile !== 'mindmap.basic@1'))], role = str(edge.definition.record.role), record = edge.definition.record;
+    // Trees (org charts, WBS, family, fault and event trees) keep their shared bar from the parent: that is their notation.
+    const spread = profile === 'mindmap.basic@1' || /^(org|wbs|family|fault|event)\./.test(profile) ? new Map() : spreadPositions(all, nodes);
+    const a = [...(attachments?.source ?? endpoint(edge, 0, from, to, all, profile !== 'mindmap.basic@1', spread.get(refKey(edge.definition.ref) + '|0')))], b = [...(attachments?.target ?? endpoint(edge, 1, to, from, all, profile !== 'mindmap.basic@1', spread.get(refKey(edge.definition.ref) + '|1')))], role = str(edge.definition.record.role), record = edge.definition.record;
     if (refKey(from.definition.ref) === refKey(to.definition.ref)) {
         if (!pathValue(edge.appearance?.record, 'route.source_side')) {
             const p = sidePoint(from, 'east', .35, profile !== 'mindmap.basic@1');
@@ -578,7 +656,7 @@ export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, r
                 lines.push(word);
         }
         const fan = fanCounts(all, nodes), others = priorRoutes.filter(route => route !== labelPoints && route !== at);
-        const avoid = { start: (fan.out.get(refKey(from.definition.ref)) ?? 0) > 1, end: (fan.in.get(refKey(to.definition.ref)) ?? 0) > 1, routes: others };
+        const avoid = { start: (fan.out.get(refKey(from.definition.ref)) ?? 0) > 1 && !spread.has(refKey(edge.definition.ref) + '|0'), end: (fan.in.get(refKey(to.definition.ref)) ?? 0) > 1 && !spread.has(refKey(edge.definition.ref) + '|1'), routes: others };
         const placement = placeGraphLabel(lines.join('\n'), at, labelObstacles, reservedLabels, font * textScale, endpointRouting, avoid);
         labelBounds.push(placement.bounds);
         if (placement.leader)

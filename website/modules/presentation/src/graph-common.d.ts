@@ -22,7 +22,7 @@ export declare const changed: (entry: ProjectedRecord, bounds: Bounds, primitive
 export declare function mark(owner: ProjectedRecord, target: LocatedRecord, suffix: string, bounds: Bounds, primitives: readonly Primitive[], description: string): ProjectedRecord;
 export declare function memberRecords(entry: ProjectedRecord, all: readonly LocatedRecord[]): LocatedRecord[];
 export declare function endEntry(edge: ProjectedRecord, at: number, nodes: readonly ProjectedRecord[], all: readonly LocatedRecord[]): ProjectedRecord | undefined;
-export declare function endpoint(edge: ProjectedRecord, at: number, entry: ProjectedRecord, other: ProjectedRecord, all: readonly LocatedRecord[], shaped?: boolean): Point;
+export declare function endpoint(edge: ProjectedRecord, at: number, entry: ProjectedRecord, other: ProjectedRecord, all: readonly LocatedRecord[], shaped?: boolean, spread?: number): Point;
 /** Styling reaches every generated graph label once, before any inline composition. */
 export declare function resolvedText(entries: readonly ProjectedRecord[], profile: string): ProjectedRecord[];
 /** Role defaults are subordinate to authored properties, including CSS. */

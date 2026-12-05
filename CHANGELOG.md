@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Spread connectors along a box's side (drawing fix item, part 4b). When several connectors use the same side of a plain rectangular box, each now has its own point on that side, ordered by where it is heading; before, all left from the side's centre and shared a trunk. Gallery: crossings 170 → 167, lines through boxes 52 → 50, none worse. Tree diagrams (org, WBS, family, fault and event trees) keep their shared bar, and diamonds, ellipses and other shaped symbols keep their centre point.
+
 - Fix crossing connectors in block diagrams (drawing fix item, part 4a; owner report 2026-12-05). The order of the attachment points along each side of a block, and of the lanes in each gap, is now chosen to give the fewest crossings; before, it followed the order in the file. In the gallery example, Orders → Message bus and Orders → Orders DB no longer cross.
 
 - Show only the finished diagram (owner request 2026-12-05).
