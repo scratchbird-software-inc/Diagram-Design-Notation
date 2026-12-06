@@ -1,6 +1,6 @@
 import { graphNodeDimensions } from './node-dimensions.js';
 import { prepareRelationPresentation, relationCaption } from './relation-presentation.js';
-import { center, identity, finiteBounds, changed, mark, memberRecords, endEntry, resolvedText, provisionalNodes, styled, edgeLabel, graphLabelBounds, decorateEdge, boundaryPoint, layoutNative, regionFrames, graphAdornments, inlineInteractions, type GraphProjectionResult, type GraphProjectionOptions } from './graph-common.js';
+import { center, identity, finiteBounds, changed, mark, memberRecords, endEntry, resolvedText, provisionalNodes, styled, edgeLabel, graphLabelBounds, decorateEdge, planRoutes, routingScore, boundaryPoint, layoutNative, regionFrames, graphAdornments, inlineInteractions, type GraphProjectionResult, type GraphProjectionOptions } from './graph-common.js';
 import { projectNativeGraph } from './graph-native.js';
 export type { GraphProjectionResult, GraphProjectionOptions } from './graph-common.js';
 import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive, Ref } from '@ddn/types';
@@ -283,7 +283,7 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
         const x = side === 'north' || side === 'control' || side === 'south' || side === 'mechanism' ? bounds.x + bounds.width * fraction : side === 'east' || side === 'output' ? bounds.x + bounds.width : bounds.x;
         const y = side === 'north' || side === 'control' ? bounds.y : side === 'south' || side === 'mechanism' ? bounds.y + bounds.height : bounds.y + bounds.height * fraction;
         const pb = { x: x - 6, y: y - 6, width: 12, height: 12 };
-        primitives.push(box(pb, p.type === 'full' ? '#cbd5e1' : '#fff', stroke), label(`${p.type ? '«'+str(p.type)+'» ':''}${p.conjugated ? '~' : ''}${titleOf(port.record)}${p.multiplicity ? ' [' + str(p.multiplicity) + ']' : ''}${fbd.type ? ': ' + str(fbd.type) : ''}`, x + 10, y - 6, 10, stroke));
+        primitives.push(box(pb, p.type === 'full' ? '#cbd5e1' : '#fff', stroke), label(`${p.type ? '«'+str(p.type)+'» ':''}${p.conjugated ? '~' : ''}${titleOf(port.record)}${p.multiplicity ? ' [' + str(p.multiplicity) + ']' : ''}${fbd.type ? ': ' + str(fbd.type) : ''}`, ...portLabelAt(side, x, y), 10, stroke, portLabelAnchor(side)));
         if (fbd.negated)
             primitives.push(oval({ x: x - 4, y: y - 4, width: 8, height: 8 }, '#fff', stroke));
         const service = object(metadata(port.record, 'x_service'));
@@ -1301,6 +1301,17 @@ function permutations<T>(items: readonly T[]): T[][] {
 function neighbourSwaps<T>(items: readonly T[]): T[][] {
     return items.slice(1).map((_, i) => { const next = [...items]; [next[i], next[i + 1]] = [next[i + 1]!, next[i]!]; return next; });
 }
+/**
+ * A port's name sits outside its box, beside the port, so it never covers compartment headings or rows inside the
+ * box (UML convention): left of a port on the left side, right of one on the right, above a top port, below a bottom one.
+ */
+function portLabelAt(side: string, x: number, y: number): [number, number] {
+    if (side === 'west' || side === 'input') return [x - 10, y - 6];
+    if (side === 'north' || side === 'control') return [x + 8, y - 10];
+    if (side === 'south' || side === 'mechanism') return [x + 8, y + 18];
+    return [x + 10, y - 6];
+}
+const portLabelAnchor = (side: string): Record<string, string> => side === 'west' || side === 'input' ? { 'text-anchor': 'end' } : {};
 function layoutGraph(nodes: readonly ProjectedRecord[], edges: readonly ProjectedRecord[], all: readonly LocatedRecord[], profile: string, frame: Bounds, view: LocatedRecord, effective?:DataRecord): ProjectedRecord[] {
     // Measure compartments before placement: a large class cannot grow through
     // the next rank after the layout has reserved only its title rectangle.
@@ -1494,7 +1505,12 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
     const priorRoutes: Point[][] = [];
     // A screen flow's arrows end on screens, which are drawn as scoped region frames rather than nodes.
     const ends = profile === 'wireframe.flow@1' && nodes.length ? [...nodes, ...screenFrames(view, nodes, all)] : nodes;
-    let output = [...originalEdges.map(edge => decorateEdge(edge, ends, all, profile, frame, labelObstacles, reservedLabels,priorRoutes,str(pathValue(options.viewProperties??view.record,'layout.crossings'),'gap'),options.viewProperties)), ...nodes];
+    // Connector router, with its safety net: keep its drawing only when it scores no worse than before.
+    const plan = planRoutes(originalEdges, ends, all, profile, options.viewProperties ?? view.record), crossingStyle = str(pathValue(options.viewProperties??view.record,'layout.crossings'),'gap');
+    const draw = (use: boolean) => { const labels = [...reservedLabels], routes: Point[][] = []; return { edges: originalEdges.map(edge => decorateEdge(edge, ends, all, profile, frame, labelObstacles, labels, routes, crossingStyle, options.viewProperties, undefined, use ? plan.get(edge) : undefined, use ? [...plan.entries()].filter(([other]) => other !== edge).map(([, route]) => route) : undefined)), labels, routes }; };
+    const before = draw(false), after = plan.size ? draw(true) : undefined, chosen = after && routingScore(after.edges, ends) <= routingScore(before.edges, ends) ? after : before;
+    reservedLabels.push(...chosen.labels.slice(reservedLabels.length)); priorRoutes.push(...chosen.routes);
+    let output = [...chosen.edges, ...nodes];
     if (profile === 'pert.cpm@1')
         output = cpm(output, nodes, originalEdges, all, diagnostics, unavailable);
     if (profile === 'ladder.basic@1' && nodes.length) {

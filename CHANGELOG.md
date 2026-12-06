@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Add a connector router (owner decision 2026-12-05). It replaces the drawing fix item's parts 4b, 5 and 6.
+  - **How it works:** all orthogonal connectors in a view are routed together on a grid of corridors. Paths cost length, turns, crossings, touching other connectors and running along box margins. Connectors sharing a corridor are spread 16 px apart in the order with the fewest crossings, and free ends are spaced along box sides among ports.
+  - **Frames:** frames (screens, pools, regions, composites) do not block lines.
+  - **Safety net:** each view keeps the new drawing only when it measures no worse than before.
+  - **Captions:** captions are placed after routing, clear of every line.
+  - **Port names:** these now sit outside their box.
+  - **Gallery:** crossings fall from 358 to 213, lines through boxes or captions from 51 to 6, lines under 10 px apart from 769 to 587, and long detours from 45 to 28.
+  - **Specification:** the procedure is written up in `standard/layout/connector-routing.md`.
+
 - Fix crossing connectors in block diagrams (drawing fix item, part 4a; owner report 2026-12-05). The order of the attachment points along each side of a block, and of the lanes in each gap, is now chosen to give the fewest crossings; before, it followed the order in the file. In the gallery example, Orders → Message bus and Orders → Orders DB no longer cross.
 
 - Show only the finished diagram (owner request 2026-12-05).
