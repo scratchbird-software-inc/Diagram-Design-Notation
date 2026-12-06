@@ -162705,7 +162705,8 @@
           "flow.process",
           "flow.subprocess",
           "flow.gateway",
-          "analysis.task"
+          "analysis.task",
+          "flow.intermediate"
         ],
         "target": [
           "flow.start",
@@ -162713,7 +162714,8 @@
           "flow.process",
           "flow.subprocess",
           "flow.gateway",
-          "analysis.task"
+          "analysis.task",
+          "flow.intermediate"
         ],
         "allow_self": false,
         "member_endpoints": false
@@ -162982,7 +162984,8 @@
           "flow.process",
           "flow.subprocess",
           "flow.gateway",
-          "flow.choreotask"
+          "flow.choreotask",
+          "flow.annotation"
         ],
         "target": [
           "flow.start",
@@ -162995,7 +162998,8 @@
           "flow.dataobject",
           "flow.datainput",
           "flow.dataoutput",
-          "flow.datastore"
+          "flow.datastore",
+          "flow.annotation"
         ],
         "allow_self": false,
         "member_endpoints": false

@@ -710,8 +710,9 @@ export function completeProfileDiagnostics(view, records, review = false) {
             }
             const event = object(meta(n, 'x_event'));
             if (Object.keys(event).length) {
-                const position = text(event.position) || (/start/.test(role(n)) ? 'start' : /end/.test(role(n)) ? 'end' : /boundary/.test(role(n)) ? 'boundary' : 'intermediate');
-                if (position === 'start' && ['terminate', 'cancel', 'error', 'compensation'].includes(text(event.type)) || position === 'end' && ['timer', 'conditional', 'link', 'parallel_multiple'].includes(text(event.type)))
+                const position = text(event.position) || (/start/.test(role(n)) ? 'start' : /end/.test(role(n)) ? 'end' : /boundary/.test(role(n)) ? 'boundary' : 'intermediate'); // BPMN allows error and compensation start events inside an event subprocess (the start sits in a region scoped to that subprocess).
+                const owner = regionOwner(n), inEventSubprocess = !!owner && object(meta(owner, 'x_activity')).event_subprocess === true;
+                if (position === 'start' && ['terminate', 'cancel', 'error', 'compensation'].includes(text(event.type)) && !(inEventSubprocess && ['error', 'compensation'].includes(text(event.type))) || position === 'end' && ['timer', 'conditional', 'link', 'parallel_multiple'].includes(text(event.type)))
                     issue('DDN-BPMN-TRIGGER', 'Event trigger is not legal at its position', n.ref);
                 if (position === 'boundary') {
                     const target = selectedRef(event.on, n);

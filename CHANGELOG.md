@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- BPMN profiles accept the BPMN that real tools write (owner: "we need bpmn compatibility").
+  - **Message flows** may start or end at **intermediate events** (message catch, throw and boundary events), as BPMN allows. Before, only start, end, task, subprocess and gateway ends were accepted.
+  - **Associations** may reach **text annotations**. A group still cannot be associated, as in BPMN.
+  - **Error and compensation start events** are legal **inside an event subprocess** (a region scoped to a subprocess marked `event_subprocess`), as BPMN allows. Outside one they still fail with `DDN-BPMN-TRIGGER`; terminate and cancel starts still fail everywhere.
+  - Message flow must still cross pools and sequence flow must not. The change is in the endpoint contracts of `bpmn.basic@1`, `bpmn.process@1`, `bpmn.choreography@1` (and the same lists carried by other profiles), the role contracts, and the trigger rule in the verifier; profile data is regenerated.
 - Convert BPMN 2.0 XML to DDN (converters, sixth part).
   - **What becomes what:** a process or collaboration becomes a `bpmn.process@1` diagram (pools and lanes, tasks, subprocesses with markers, events with triggers and boundary events, the gateway types, data objects, message flows, annotations and groups); a choreography and a conversation become their own DDN diagrams. One diagram of a file converts at a time (`--diagram N|id`).
   - **Positions are kept as pinned:** where the file records shape bounds, the view uses manual layout and each element carries its position and size. Connection waypoints are not carried (DDN routes them).
