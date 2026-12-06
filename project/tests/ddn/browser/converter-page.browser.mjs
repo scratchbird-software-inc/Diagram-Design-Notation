@@ -105,6 +105,13 @@ test('the notation selector switches to Graphviz DOT: its own hint, its own supp
     await page.getByRole('button', {name: 'Convert', exact: true}).click();
     assert.match(await page.getByLabel('DDN text').inputValue(), /c4\.context@1/);
     assert.match(await page.locator('#status').textContent(), /^Converted a Structurizr DSL systemContext to DDN \(c4\.context@1\)\.$/);
+    await page.locator('#notation').selectOption('bpmn');
+    assert.equal(await page.getByLabel('Diagram text').getAttribute('placeholder'), 'Paste BPMN 2.0 XML here (<definitions …>)');
+    assert.match(await page.locator('#supported').textContent(), /Reads BPMN 2\.0 XML files/);
+    await page.getByLabel('Diagram text').fill('<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process id="p"><startEvent id="s"/><task id="t" name="Do it"/><endEvent id="e"/><sequenceFlow id="a" sourceRef="s" targetRef="t"/><sequenceFlow id="b" sourceRef="t" targetRef="e"/></process></definitions>');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /bpmn\.process@1/);
+    assert.match(await page.locator('#status').textContent(), /^Converted a BPMN 2\.0 XML process to DDN \(bpmn\.process@1\)\.$/);
     await page.locator('#notation').selectOption('mermaid');
     assert.match(await page.locator('#supported').textContent(), /Supported Mermaid diagrams/);
     assert.equal(await page.getByLabel('DDN text').inputValue() !== '', true, 'the result stays until the next conversion');

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Convert BPMN 2.0 XML to DDN (converters, sixth part).
+  - **What becomes what:** a process or collaboration becomes a `bpmn.process@1` diagram (pools and lanes, tasks, subprocesses with markers, events with triggers and boundary events, the gateway types, data objects, message flows, annotations and groups); a choreography and a conversation become their own DDN diagrams. One diagram of a file converts at a time (`--diagram N|id`).
+  - **Positions are kept as pinned:** where the file records shape bounds, the view uses manual layout and each element carries its position and size. Connection waypoints are not carried (DDN routes them).
+  - **Reported:** colours, fonts, label bounds, scripts and vendor extensions (once for each kind); task kinds go into the description; where a file breaks a rule of DDN's BPMN profile (message flow to an intermediate event, an error start event, a gateway that neither splits nor joins) the item is repaired truthfully or left out, with its line.
+  - **Safe:** the XML reader never loads a DOCTYPE or an external entity, and caps depth, size and element count; broken XML never throws.
+  - **Where:** the converter page has a BPMN 2.0 XML option (its new texts are translated into the 14 languages), the command line is `node ddn-convert.mjs bpmn process.bpmn`, and a "Coming from BPMN tools?" page shows examples the converter wrote.
+
 - Convert Structurizr DSL to DDN (converters, fifth part).
   - **What becomes what:** the system context, container, component, dynamic and deployment views of a workspace become C4 diagrams (`c4.context@1` … `c4.deployment@1`), written by the same writer as the Mermaid and PlantUML C4 converters. One view converts at a time; `--view N|key` picks it.
   - **Carried:** people, software systems, containers, components, deployment nodes and instances, relationships (with technology), descriptions, `include`/`exclude`, the `External`, `Existing System`, `Database` and `Queue` tags, `!constant` and `!identifiers hierarchical`. Relationships between inner elements are lifted to the nearest drawn elements.

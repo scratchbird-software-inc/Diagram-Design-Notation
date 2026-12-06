@@ -73,4 +73,5 @@ export function fromMermaid(text) {
     }
 }
 export { fromStructurizr } from './structurizr/structurizr.js';
+export { fromBpmn } from './bpmn/bpmn.js';
 //# sourceMappingURL=index.js.map

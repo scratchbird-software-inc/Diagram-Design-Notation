@@ -64,3 +64,4 @@ export function fromMermaid(text: string): ConversionResult {
     }
 }
 export { fromStructurizr, type StructurizrOptions } from './structurizr/structurizr.js';
+export { fromBpmn, type BpmnOptions } from './bpmn/bpmn.js';
