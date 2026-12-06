@@ -1,3 +1,4 @@
+import { routeConnectors } from './connector-router.js';
 import { roleDescriptor, knownSelectionKey } from '../../profiles/src/core.js';
 import { ruleItems } from '../../profiles/src/selection.js';
 import { isMindmapTopic } from '../../profiles/src/mindmap.js';
@@ -434,7 +435,131 @@ function fanCounts(all, nodes) {
     fanCache.set(nodes, counts);
     return counts;
 }
-export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, reservedLabels, priorRoutes, crossings, viewProperties, attachments) {
+/** A plain box: its outline is a rectangle covering its whole bounds, so any point on a side is on the outline. */
+function plainBox(entry) {
+    const b = portBounds(entry), m = entry.item.transform;
+    return entry.item.primitives.some(p => p.kind === 'rect' && Math.abs(p.bounds.width - b.width) < .5 && Math.abs(p.bounds.height - b.height) < .5 && Math.abs(p.bounds.x + m[4] - b.x) < .5 && Math.abs(p.bounds.y + m[5] - b.y) < .5);
+}
+/**
+ * Does the shape's outline run straight along this side for at least 60 % of its length? True for rectangles and
+ * for shapes with cut corners (such as a loop-limit box); false for a diamond's or hexagon's point, an ellipse or a
+ * curved side. Read from the shape's own outline path (straight segments only).
+ */
+function straightSide(entry, side) {
+    if (plainBox(entry))
+        return true;
+    const b = portBounds(entry), m = entry.item.transform, vertical = side === 'east' || side === 'west';
+    const line = side === 'north' ? b.y : side === 'south' ? b.y + b.height : side === 'west' ? b.x : b.x + b.width, length = vertical ? b.height : b.width;
+    for (const p of entry.item.primitives) {
+        if (p.kind !== 'path' || !/Z\s*$/i.test(p.d) || /[QCASTqcast]/.test(p.d))
+            continue;
+        const pts = [];
+        for (const c of p.d.matchAll(/([MLHV])\s*([-\d.]+)(?:[ ,]([-\d.]+))?/g)) {
+            const last = pts.at(-1);
+            if (c[1] === 'H' && last)
+                pts.push([Number(c[2]) + m[4], last[1]]);
+            else if (c[1] === 'V' && last)
+                pts.push([last[0], Number(c[2]) + m[5]]);
+            else if (c[3] !== undefined)
+                pts.push([Number(c[2]) + m[4], Number(c[3]) + m[5]]);
+        }
+        if (pts.length < 3)
+            continue;
+        let covered = 0;
+        pts.forEach((q, i) => { const r = pts[(i + 1) % pts.length]; if (vertical ? Math.abs(q[0] - line) < .75 && Math.abs(r[0] - line) < .75 : Math.abs(q[1] - line) < .75 && Math.abs(r[1] - line) < .75)
+            covered += vertical ? Math.abs(r[1] - q[1]) : Math.abs(r[0] - q[0]); });
+        if (covered >= length * .6)
+            return true;
+    }
+    return false;
+}
+/**
+ * Connector router plan for one view (owner decision 2026-12-05): every connector drawn with the orthogonal routing
+ * is routed together, so connectors avoid crossing each other and keep apart. Left out: connectors with an
+ * author-drawn route, self-loops, mind maps and trees (which keep their shared bar), and frames such as UML subjects
+ * and racks. An end is free (the router picks the side and spreads it) only on a plain box with nothing chosen for
+ * it; ports, author-chosen sides and shaped symbols keep the point the endpoint rules give. Returns no plan when the
+ * view is over the router's grid budget, so the per-connector routing is used.
+ */
+export function planRoutes(edges, nodes, all, profile, viewProperties) {
+    const plan = new Map();
+    if (profile === 'mindmap.basic@1' || /^(org|wbs|family|fault|event)\./.test(profile))
+        return plan;
+    const frame = (node) => ['uml.subject', 'network.rack'].includes(str(node.definition.record.role));
+    const boxes = nodes.filter(node => !frame(node)), index = new Map(boxes.map((node, i) => [node, i]));
+    const planned = [], connectors = [];
+    const sideOf = (d) => Math.abs(d[0]) >= Math.abs(d[1]) ? (d[0] > 0 ? 'east' : 'west') : (d[1] > 0 ? 'south' : 'north');
+    for (const edge of edges) {
+        if (array(pathValue(edge.appearance?.record, 'route.via')).length)
+            continue;
+        const routing = str(pathValue(edge.appearance?.record, 'route.routing'), str(pathValue(viewProperties, 'layout.routing'), 'orthogonal'));
+        if (routing !== 'orthogonal')
+            continue;
+        const from = endEntry(edge, 0, nodes, all), to = endEntry(edge, 1, nodes, all);
+        if (!from || !to || !index.has(from) || !index.has(to))
+            continue;
+        const end = (at, entry, other) => {
+            const record = object(array(edge.definition.record.endpoints)[at]), chosen = pathValue(edge.appearance?.record, at === 0 ? 'route.source_side' : 'route.target_side') ?? pathValue(edge.appearance?.record, at === 0 ? 'route.source_fraction' : 'route.target_fraction');
+            const point = endpoint(edge, at, entry, other, all, true);
+            // Free only when the endpoint rules gave the automatic point: the centre of the side facing the other box.
+            // A named field that is not a port lands there too; ports, symbol terminals and authored ends do not.
+            const box = portBounds(entry), o = center(portBounds(other)), c = center(box), dx = o[0] - c[0], dy = o[1] - c[1];
+            const mid = Math.abs(dx) / Math.max(1, box.width) >= Math.abs(dy) / Math.max(1, box.height) ? [dx >= 0 ? box.x + box.width : box.x, c[1]] : [c[0], dy >= 0 ? box.y + box.height : box.y];
+            const facing = Math.abs(dx) / Math.max(1, box.width) >= Math.abs(dy) / Math.max(1, box.height) ? (dx >= 0 ? 'east' : 'west') : (dy >= 0 ? 'south' : 'north');
+            if (chosen === undefined && record.port === undefined && straightSide(entry, facing) && Math.hypot(point[0] - mid[0], point[1] - mid[1]) < .5)
+                return entry === other ? { box: index.get(entry) } : { box: index.get(entry), side: facing };
+            return { box: index.get(entry), point, side: sideOf(portDirection(edge, at, entry, point)) };
+        };
+        const source = end(0, from, to), target = end(1, to, from);
+        // A connector from a box to itself is routed when at least one end is a fixed point (a box and its own port,
+        // as in a UML delegation); a true self-loop, with both ends free or at one point, keeps its loop shape.
+        if (from === to && (!source.point && !target.point || source.point && target.point && Math.hypot(source.point[0] - target.point[0], source.point[1] - target.point[1]) < .5))
+            continue;
+        connectors.push({ source, target });
+        planned.push(edge);
+    }
+    if (!connectors.length)
+        return plan;
+    const objectClearance = Math.max(0, num(pathValue(viewProperties, 'layout.object_clearance'), 16));
+    const routes = routeConnectors(boxes.map(portBounds), connectors, { margin: objectClearance });
+    if (!routes)
+        return plan;
+    // A connector the router could not route keeps the per-connector routing.
+    routes.forEach((route, k) => { if (route.routed)
+        plan.set(planned[k], route.points.map(p => [p[0], p[1]])); });
+    return plan;
+}
+/**
+ * Safety net for the connector router: a score for drawn connectors (crossings and lines through boxes they do not
+ * join; lower is better). The view keeps the router's drawing only when it scores no worse than the per-connector
+ * routing, so no view gets worse than before.
+ */
+export function routingScore(edges, nodes) {
+    const lines = edges.map(edge => { const d = edge.item.primitives.find(p => p.kind === 'path')?.d ?? ''; return [...d.matchAll(/[MLQC]\s*([-\d.]+)[ ,]([-\d.]+)/g)].map(m => [Number(m[1]), Number(m[2])]); }).filter(l => l.length > 1);
+    const t = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+    let crossings = 0, through = 0;
+    for (let a = 0; a < lines.length; a++)
+        for (let b = a + 1; b < lines.length; b++)
+            for (let i = 1; i < lines[a].length; i++)
+                for (let k = 1; k < lines[b].length; k++) {
+                    const p = lines[a][i - 1], q = lines[a][i], r = lines[b][k - 1], u = lines[b][k];
+                    if (t(p, q, r) * t(p, q, u) < 0 && t(r, u, p) * t(r, u, q) < 0)
+                        crossings++;
+                }
+    const boxes = nodes.map(portBounds), inside = (p, r, m) => p[0] > r.x - m && p[0] < r.x + r.width + m && p[1] > r.y - m && p[1] < r.y + r.height + m;
+    const container = boxes.map(o => boxes.some(i => i !== o && i.x >= o.x && i.y >= o.y && i.x + i.width <= o.x + o.width && i.y + i.height <= o.y + o.height));
+    for (const line of lines)
+        boxes.forEach((r, n) => {
+            if (container[n] || inside(line[0], r, 14) || inside(line.at(-1), r, 14))
+                return;
+            if (line.slice(1).some((q, i) => { const p = line[i]; for (let s = .1; s < 1; s += .1)
+                if (inside([p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s], r, -1))
+                    return true; return false; }))
+                through++;
+        });
+    return crossings * 3 + through * 5;
+}
+export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, reservedLabels, priorRoutes, crossings, viewProperties, attachments, planned, otherPlanned) {
     const from = endEntry(edge, 0, nodes, all), to = endEntry(edge, 1, nodes, all);
     if (!from || !to)
         return edge;
@@ -485,8 +610,18 @@ export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, r
                     if (transverse && distance >= 0)
                         cornerRadius = Math.min(cornerRadius, Math.max(0, (distance - clearance) / 2));
                 }
-        const routed = portRoute(a, b, from, to, source, target, nodes.filter(node => node !== from && node !== to && !['uml.subject', 'network.rack'].includes(str(node.definition.record.role))).map(portBounds), clearance, objectClearance, routing === 'curved' ? cornerRadius : 0, parallel, priorRoutes);
-        points.splice(0, points.length, ...routed);
+        // Connector router: a view-wide plan, when there is one, replaces the per-connector route.
+        if (planned && planned.length >= 2) {
+            a[0] = planned[0][0];
+            a[1] = planned[0][1];
+            b[0] = planned.at(-1)[0];
+            b[1] = planned.at(-1)[1];
+            points.splice(0, points.length, ...planned.map(p => [p[0], p[1]]));
+        }
+        else {
+            const routed = portRoute(a, b, from, to, source, target, nodes.filter(node => node !== from && node !== to && !['uml.subject', 'network.rack'].includes(str(node.definition.record.role))).map(portBounds), clearance, objectClearance, routing === 'curved' ? cornerRadius : 0, parallel, priorRoutes);
+            points.splice(0, points.length, ...routed);
+        }
     }
     const cleaned = cleanRoute(points), obstacles = nodes.filter(node => node !== from && node !== to && !['uml.subject', 'network.rack'].includes(str(node.definition.record.role))).map(node => ({ ...node.item.bounds, x: node.item.bounds.x - 8, y: node.item.bounds.y - 8, width: node.item.bounds.width + 16, height: node.item.bounds.height + 16 }));
     const curved = routing === 'curved' || routing === 'string', direct = curved && !same && !route.length && points.length === 2, horizontal = attachments?.horizontal ?? Math.abs(b[0] - a[0]) >= Math.abs(b[1] - a[1]);
@@ -579,7 +714,9 @@ export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, r
         }
         const fan = fanCounts(all, nodes), others = priorRoutes.filter(route => route !== labelPoints && route !== at);
         const avoid = { start: (fan.out.get(refKey(from.definition.ref)) ?? 0) > 1, end: (fan.in.get(refKey(to.definition.ref)) ?? 0) > 1, routes: others };
-        const placement = placeGraphLabel(lines.join('\n'), at, labelObstacles, reservedLabels, font * textScale, endpointRouting, avoid);
+        // With a router plan every route is known: a caption also keeps off the other connectors' lines.
+        const routeBounds = (otherPlanned ?? []).flatMap(route => route.slice(1).map((q, i) => { const p = route[i]; return { x: Math.min(p[0], q[0]) - 3, y: Math.min(p[1], q[1]) - 3, width: Math.abs(q[0] - p[0]) + 6, height: Math.abs(q[1] - p[1]) + 6 }; }));
+        const placement = placeGraphLabel(lines.join('\n'), at, routeBounds.length ? [...labelObstacles, ...routeBounds] : labelObstacles, reservedLabels, font * textScale, endpointRouting, avoid);
         labelBounds.push(placement.bounds);
         if (placement.leader)
             ps.push(placement.leader);

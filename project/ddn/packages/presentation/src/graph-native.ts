@@ -1,7 +1,7 @@
 import type { Bounds, Diagnostic, ModelSnapshot } from '@ddn/types';
 import type { ProjectedRecord } from './project-core.js';
 import { str, pathValue, records, type LocatedRecord } from './model.js';
-import { layoutNative, decorateEdge, graphAdornments, inlineInteractions, resolvedText, provisionalNodes, type GraphProjectionResult, type GraphProjectionOptions } from './graph-common.js';
+import { layoutNative, decorateEdge, planRoutes, routingScore, graphAdornments, inlineInteractions, resolvedText, provisionalNodes, type GraphProjectionResult, type GraphProjectionOptions } from './graph-common.js';
 import type { Point } from './graph-glyphs.js';
 import { mindmapEdges } from './mindmap.js';
 import { prepareRelationPresentation } from './relation-presentation.js';
@@ -19,7 +19,16 @@ export function projectNativeGraph(snapshot: ModelSnapshot, view: LocatedRecord,
     const nodes = layoutNative(originalNodes,originalEdges,all,view,frame,options.viewProperties);
     const reservedLabels: Bounds[] = [], labelObstacles: Bounds[] = [{ x: frame.x, y: frame.y, width: frame.width, height: 45 }, ...nodes.flatMap(node => node.definition.record.role==='uml.subject'?[]:[node.item.bounds])];
     const priorRoutes: Point[][] = [];
-    const projectedEdges = profile === 'mindmap.basic@1' ? mindmapEdges(originalEdges, nodes, all, frame, options.viewProperties ?? view.record, diagnostics, unavailable) : originalEdges.map(edge => decorateEdge(edge, nodes, all, profile, frame, labelObstacles, reservedLabels,priorRoutes,str(pathValue(options.viewProperties??view.record,'layout.crossings'),'gap'),options.viewProperties));
+    const projectedEdges = profile === 'mindmap.basic@1' ? mindmapEdges(originalEdges, nodes, all, frame, options.viewProperties ?? view.record, diagnostics, unavailable) : (() => {
+        // Connector router, with its safety net: keep its drawing only when it scores no worse than before.
+        const plan = planRoutes(originalEdges, nodes, all, profile, options.viewProperties ?? view.record), crossings = str(pathValue(options.viewProperties??view.record,'layout.crossings'),'gap');
+        const draw = (use: boolean) => { const labels = [...reservedLabels], routes: Point[][] = []; return { edges: originalEdges.map(edge => decorateEdge(edge, nodes, all, profile, frame, labelObstacles, labels, routes, crossings, options.viewProperties, undefined, use ? plan.get(edge) : undefined, use ? [...plan.entries()].filter(([other]) => other !== edge).map(([, route]) => route) : undefined)), labels, routes }; };
+        const before = draw(false);
+        if (!plan.size) { reservedLabels.push(...before.labels.slice(reservedLabels.length)); return before.edges; }
+        const after = draw(true), chosen = routingScore(after.edges, nodes) <= routingScore(before.edges, nodes) ? after : before;
+        reservedLabels.push(...chosen.labels.slice(reservedLabels.length)); priorRoutes.push(...chosen.routes);
+        return chosen.edges;
+    })();
     const output = [...projectedEdges, ...nodes];
 
     return { entries: inlineInteractions(snapshot, view, resolvedText(graphAdornments(output, view, all, profile), profile), all, options, diagnostics, unavailable, fallback, supportsFallback), diagnostics, unavailable };
