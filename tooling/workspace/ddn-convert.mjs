@@ -33,7 +33,7 @@ function converterLoader(file) {
 /** The command-line tool: the same pack run by Node. */
 const cliSource = pack => `#!/usr/bin/env node
 ${ddnScriptNotice}// ddn-convert: convert another diagram notation to DDN text. Nothing is uploaded; there are no dependencies.
-//   node ddn-convert.mjs mermaid|dot|plantuml|structurizr <file | ->  [--out file.ddn] [--quiet] [--diagram N | --view N|key]
+//   node ddn-convert.mjs mermaid|dot|plantuml|structurizr|bpmn <file | ->  [--out file.ddn] [--quiet] [--diagram N|id | --view N|key]
 //   node ddn-convert.mjs --list
 // DDN goes to standard output (or --out); the report of what was approximated or left out goes to standard error.
 // Exit status: 0 converted, 1 nothing converted, 2 bad use.
@@ -44,11 +44,11 @@ globalThis.DDN_REGISTER_CONVERTER = converters => { pack = converters; };
 vm.runInThisContext(${JSON.stringify(pack)});
 const args = process.argv.slice(2), flag = name => args.includes(name), option = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const fail = message => { process.stderr.write(message + '\\n'); process.exit(2); };
-if (flag('--list')) { process.stdout.write('Notations: mermaid, dot (Graphviz DOT), plantuml, structurizr (Structurizr DSL)\\nPlantUML diagram kinds:\\n  ' + pack.PLANTUML_KINDS.join('\\n  ') + '\\nPlantUML types not supported yet:\\n  ' + pack.PLANTUML_UNSUPPORTED.join('\\n  ') + '\\nMermaid diagram types:\\n  ' + pack.MERMAID_TYPES.join('\\n  ') + '\\nMermaid types not supported yet:\\n  ' + pack.MERMAID_UNSUPPORTED.join('\\n  ') + '\\n'); process.exit(0); }
+if (flag('--list')) { process.stdout.write('Notations: mermaid, dot (Graphviz DOT), plantuml, structurizr (Structurizr DSL), bpmn (BPMN 2.0 XML)\\nPlantUML diagram kinds:\\n  ' + pack.PLANTUML_KINDS.join('\\n  ') + '\\nPlantUML types not supported yet:\\n  ' + pack.PLANTUML_UNSUPPORTED.join('\\n  ') + '\\nMermaid diagram types:\\n  ' + pack.MERMAID_TYPES.join('\\n  ') + '\\nMermaid types not supported yet:\\n  ' + pack.MERMAID_UNSUPPORTED.join('\\n  ') + '\\n'); process.exit(0); }
 const positional = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--out' && args[i - 1] !== '--diagram' && args[i - 1] !== '--view');
-if (!['mermaid', 'dot', 'plantuml', 'structurizr'].includes(positional[0]) || positional.length !== 2 || flag('--help')) fail('Usage: node ddn-convert.mjs mermaid|dot|plantuml|structurizr <file | -> [--out file.ddn] [--quiet] [--diagram N | --view N|key]\\n       node ddn-convert.mjs --list');
+if (!['mermaid', 'dot', 'plantuml', 'structurizr', 'bpmn'].includes(positional[0]) || positional.length !== 2 || flag('--help')) fail('Usage: node ddn-convert.mjs mermaid|dot|plantuml|structurizr|bpmn <file | -> [--out file.ddn] [--quiet] [--diagram N|id | --view N|key]\\n       node ddn-convert.mjs --list');
 const text = positional[1] === '-' ? readFileSync(0, 'utf8') : readFileSync(positional[1], 'utf8');
-const result = positional[0] === 'dot' ? pack.fromDot(text) : positional[0] === 'plantuml' ? pack.fromPlantUml(text, { diagram: Number(option('--diagram') ?? 1) }) : positional[0] === 'structurizr' ? pack.fromStructurizr(text, { view: option('--view') ?? 1 }) : pack.fromMermaid(text);
+const result = positional[0] === 'dot' ? pack.fromDot(text) : positional[0] === 'plantuml' ? pack.fromPlantUml(text, { diagram: Number(option('--diagram') ?? 1) }) : positional[0] === 'structurizr' ? pack.fromStructurizr(text, { view: option('--view') ?? 1 }) : positional[0] === 'bpmn' ? pack.fromBpmn(text, { diagram: option('--diagram') ?? 1 }) : pack.fromMermaid(text);
 if (!flag('--quiet')) for (const note of result.report) process.stderr.write(\`[\${note.kind}]\${note.line ? ' line ' + note.line : ''}: \${note.message}\\n\`);
 if (!result.ddn) { process.stderr.write('Nothing was converted.\\n'); process.exit(1); }
 if (option('--out')) writeFileSync(option('--out'), result.ddn); else process.stdout.write(result.ddn);

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming under GPLv2 or later, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>Coming from BPMN tools? · DDN</title><link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script>try{let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(['light','dark','midnight','warm'].includes(q))n=q;if(['light','dark','midnight','warm'].includes(n))document.documentElement.dataset.theme=n;}catch{}</script></head>
+<body data-site-root="../"><a class="skip-link" href="#main" data-ddn-i18n="web.skip">Skip to content</a><header class="site-header"><div class="bar"><a class="wordmark" href="../index.html"><img class="logo" data-brand="ddn" src="../assets/brand/ddn-dark.svg" alt="DDN"><span class="name">Diagram Design Notation<small data-ddn-i18n="web.tagline">Design · describe · connect</small></span></a><nav class="site-nav" id="site-nav" aria-label="Main" data-ddn-i18n-aria-label="web.nav.label"><a href="../index.html" data-ddn-i18n="web.nav.home">Home</a><a href="../features/index.html" data-ddn-i18n="web.nav.features">Features</a><a href="../gallery/index.html" data-ddn-i18n="web.nav.gallery">Gallery</a><a href="../icons/index.html" data-ddn-i18n="web.nav.icons">Icons</a><a href="../guide/index.html" class="active" aria-current="page" data-ddn-i18n="web.nav.guide">Guide</a><a href="../reference/index.html" data-ddn-i18n="web.nav.reference">Reference</a><a href="../docs/index.html" data-ddn-i18n="web.nav.docs">Docs</a><a href="../standard/index.html" data-ddn-i18n="web.nav.standard">Standard</a><a href="../tools/index.html" data-ddn-i18n="web.nav.tools">Tools</a><a href="../download/index.html" data-ddn-i18n="web.nav.download">Download</a></nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" data-ddn-i18n="web.language.label">Language</span><select data-site-language aria-label="Language" data-ddn-i18n-aria-label="web.language.label"></select></label><label class="site-theme"><span class="sr-only" data-ddn-i18n="web.theme.label">Website theme</span><select data-site-theme aria-label="Website theme" data-ddn-i18n-aria-label="web.theme.label"><option value="system" data-ddn-i18n="web.theme.system">Follow this computer</option><option value="dark" data-ddn-i18n="web.theme.dark">Dark</option><option value="light" data-ddn-i18n="web.theme.light">Light</option><option value="midnight" data-ddn-i18n="web.theme.midnight">Midnight</option><option value="warm" data-ddn-i18n="web.theme.warm">Warm</option><option value="contrast-light" data-ddn-i18n="web.theme.contrast-light">High contrast light</option><option value="contrast-dark" data-ddn-i18n="web.theme.contrast-dark">High contrast dark</option></select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-ddn-i18n="web.menu">Menu</button></div></div><div class="project-bar" data-ddn-i18n-slots="web.project.bar">Free and open source · <a href="../license/index.html" rel="license" data-slot="licence" data-ddn-i18n="web.project.licence">GPLv2 or later</a> · Sponsored by <a href="https://scratchbird.ca" data-slot="sponsor">ScratchBird Software Inc.</a></div></header>
+<main id="main"><p class="eyebrow">Guide</p><h1 class="page-title">Coming from a BPMN tool? Welcome.</h1><p class="lede">BPMN is the standard notation for business processes, and tools such as Camunda, Bizagi, Signavio and bpmn.io all save the same XML. DDN reads that file, keeps the layout you drew, and checks the result.</p><section><h2>Convert a process</h2><p>The converters are a tool of their own: use the <a href="../download/ddn-converter.html">DDN converter</a> page (choose <strong>BPMN 2.0 XML</strong>), or the command line: <code>node ddn-convert.mjs bpmn process.bpmn &gt; process.ddn</code> (the file is on the <a href="../download/index.html">download page</a>; the report goes to standard error; <code>--diagram 2</code> or <code>--diagram Process_2</code> picks another process or collaboration of the file). The report lists everything that was approximated or left out, with its line.</p></section><section><h2>What a BPMN file becomes</h2><ul><li><strong>A process or collaboration</strong> becomes a full DDN BPMN process diagram: pools and lanes, tasks and subprocesses (with loop, multi-instance and compensation markers), start, intermediate, boundary and end events with their triggers, the gateway types, data objects and stores, message flows, annotations and groups.</li><li><strong>A choreography</strong> and a <strong>conversation</strong> become the DDN choreography and conversation diagrams.</li><li><strong>Your layout is kept.</strong> Where the file records where each shape sits, DDN draws the shape there (pinned). A file with no layout is laid out by DDN.</li></ul></section><section><h2>What carries over, and what changes</h2><ul><li><strong>Meaning carries over:</strong> every flow node, flow, pool, lane, name, trigger and gateway type.</li><li><strong>Not carried:</strong> colours and fonts, label positions, the bends of each connection (DDN routes them itself), scripts, and vendor extensions such as <code>camunda:</code> and <code>zeebe:</code>. The report says so, once for each kind of thing.</li><li><strong>Task kinds</strong> (user task, service task, and so on) are written into the task&#39;s description, because DDN does not draw them differently.</li><li><strong>Repaired and reported:</strong> where a file does something DDN&#39;s BPMN rules do not allow (a message flow to an intermediate event, an error start event, a gateway that neither splits nor joins), the item is repaired truthfully or left out, and the report names it.</li><li><strong>Never fetched:</strong> a DOCTYPE or an external entity in the XML is ignored, never loaded.</li></ul></section><section><h2>A simple process</h2><div class="grid"><div><p class="eyebrow">BPMN 2.0 XML</p><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; xmlns:camunda=&quot;http://camunda.org/schema/1.0/bpmn&quot; xmlns:bioc=&quot;http://bpmn.io/schema/bpmn/biocolor/1.0&quot; id=&quot;Definitions_1&quot; targetNamespace=&quot;http://bpmn.io/schema/bpmn&quot;&gt;
+  &lt;bpmn:process id=&quot;Process_1&quot; name=&quot;Order&quot; isExecutable=&quot;true&quot; camunda:historyTimeToLive=&quot;P1D&quot;&gt;
+    &lt;bpmn:startEvent id=&quot;Start_1&quot; name=&quot;Order received&quot;&gt;
+      &lt;bpmn:outgoing&gt;Flow_1&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:userTask id=&quot;Task_1&quot; name=&quot;Check stock&quot; camunda:assignee=&quot;demo&quot;&gt;
+      &lt;bpmn:extensionElements&gt;&lt;camunda:formData/&gt;&lt;/bpmn:extensionElements&gt;
+      &lt;bpmn:documentation&gt;Look at the shelf&lt;/bpmn:documentation&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;GW_1&quot; name=&quot;In stock?&quot; default=&quot;Flow_4&quot;/&gt;
+    &lt;bpmn:serviceTask id=&quot;Task_2&quot; name=&quot;Ship&quot;/&gt;
+    &lt;bpmn:endEvent id=&quot;End_1&quot; name=&quot;Done&quot;/&gt;
+    &lt;bpmn:endEvent id=&quot;End_2&quot; name=&quot;Backorder&quot;&gt;&lt;bpmn:messageEventDefinition/&gt;&lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_1&quot; sourceRef=&quot;Start_1&quot; targetRef=&quot;Task_1&quot;/&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_2&quot; sourceRef=&quot;Task_1&quot; targetRef=&quot;GW_1&quot;/&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_3&quot; name=&quot;yes&quot; sourceRef=&quot;GW_1&quot; targetRef=&quot;Task_2&quot;&gt;&lt;bpmn:conditionExpression xsi:type=&quot;bpmn:tFormalExpression&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt;${stock&amp;gt;0}&lt;/bpmn:conditionExpression&gt;&lt;/bpmn:sequenceFlow&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_4&quot; name=&quot;no&quot; sourceRef=&quot;GW_1&quot; targetRef=&quot;End_2&quot;/&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_5&quot; sourceRef=&quot;Task_2&quot; targetRef=&quot;End_1&quot;/&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;D1&quot;&gt;
+    &lt;bpmndi:BPMNPlane id=&quot;P1&quot; bpmnElement=&quot;Process_1&quot;&gt;
+      &lt;bpmndi:BPMNShape id=&quot;S1&quot; bpmnElement=&quot;Start_1&quot;&gt;&lt;dc:Bounds x=&quot;152&quot; y=&quot;102&quot; width=&quot;36&quot; height=&quot;36&quot;/&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;130&quot; y=&quot;145&quot; width=&quot;80&quot; height=&quot;14&quot;/&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;S2&quot; bpmnElement=&quot;Task_1&quot; bioc:stroke=&quot;#000&quot; bioc:fill=&quot;#fff&quot;&gt;&lt;dc:Bounds x=&quot;240&quot; y=&quot;80&quot; width=&quot;100&quot; height=&quot;80&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;S3&quot; bpmnElement=&quot;GW_1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;395&quot; y=&quot;95&quot; width=&quot;50&quot; height=&quot;50&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;S4&quot; bpmnElement=&quot;Task_2&quot;&gt;&lt;dc:Bounds x=&quot;500&quot; y=&quot;80&quot; width=&quot;100&quot; height=&quot;80&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;S5&quot; bpmnElement=&quot;End_1&quot;&gt;&lt;dc:Bounds x=&quot;662&quot; y=&quot;102&quot; width=&quot;36&quot; height=&quot;36&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;S6&quot; bpmnElement=&quot;End_2&quot;&gt;&lt;dc:Bounds x=&quot;402&quot; y=&quot;222&quot; width=&quot;36&quot; height=&quot;36&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNEdge id=&quot;E1&quot; bpmnElement=&quot;Flow_1&quot;&gt;&lt;di:waypoint x=&quot;188&quot; y=&quot;120&quot;/&gt;&lt;di:waypoint x=&quot;240&quot; y=&quot;120&quot;/&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;/bpmndi:BPMNPlane&gt;
+  &lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Order&quot; as bpmn.process@1
+    with
+        layout
+            algorithm &quot;manual&quot;
+            routing &quot;orthogonal&quot;
+    element &quot;Order received&quot; as flow.start
+        with
+            id &quot;Order received&quot;
+            position
+                x 143
+                y 93
+            pinned true
+    element &quot;Check stock&quot; as flow.process
+        with
+            id &quot;Check stock&quot;
+            description &quot;User task. Look at the shelf&quot;
+            position
+                x 240
+                y 80
+            size
+                width 100
+                height 80
+            pinned true
+    element &quot;In stock?&quot; as flow.gateway
+        with
+            id &quot;In stock?&quot;
+            metadata
+                x_gateway
+                    type &quot;exclusive&quot;
+            position
+                x 376
+                y 80
+            pinned true
+    element &quot;Ship&quot; as flow.process
+        with
+            id &quot;Ship&quot;
+            description &quot;Service task&quot;
+            position
+                x 500
+                y 80
+            size
+                width 100
+                height 80
+            pinned true
+    element &quot;Done&quot; as flow.end
+        with
+            id &quot;Done&quot;
+            position
+                x 653
+                y 93
+            pinned true
+    element &quot;Backorder&quot; as flow.end
+        with
+            id &quot;Backorder&quot;
+            metadata
+                x_event
+                    type &quot;message&quot;
+            position
+                x 393
+                y 213
+            pinned true
+    connect &quot;Order received&quot; to &quot;Check stock&quot; as uml.flow
+    connect &quot;Check stock&quot; to &quot;In stock?&quot; as uml.flow
+    connect &quot;In stock?&quot; to &quot;Ship&quot; as uml.flow : &quot;yes&quot;
+        with
+            description &quot;Condition: ${stock&gt;0}&quot;
+    connect &quot;In stock?&quot; to &quot;Backorder&quot; as uml.flow : &quot;no&quot;
+        with
+            qualifiers
+                source
+                    mark &quot;slash&quot;
+    connect &quot;Ship&quot; to &quot;Done&quot; as uml.flow</code></pre></div></div></section><section><h2>Gateways</h2><div class="grid"><div><p class="eyebrow">BPMN 2.0 XML</p><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;definitions xmlns=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; id=&quot;d&quot; targetNamespace=&quot;t&quot;&gt;
+  &lt;process id=&quot;P&quot; name=&quot;Gateways&quot;&gt;
+    &lt;startEvent id=&quot;s&quot;/&gt;
+    &lt;exclusiveGateway id=&quot;x1&quot; name=&quot;Approved?&quot; default=&quot;fx_no&quot;/&gt;
+    &lt;task id=&quot;a&quot; name=&quot;Pay&quot;/&gt;
+    &lt;task id=&quot;b&quot; name=&quot;Reject&quot;/&gt;
+    &lt;exclusiveGateway id=&quot;x2&quot; name=&quot;Merge&quot;/&gt;
+    &lt;parallelGateway id=&quot;p1&quot; name=&quot;Split&quot;/&gt;
+    &lt;task id=&quot;c&quot; name=&quot;Left&quot;/&gt;
+    &lt;task id=&quot;d&quot; name=&quot;Right&quot;/&gt;
+    &lt;parallelGateway id=&quot;p2&quot; name=&quot;Join&quot;/&gt;
+    &lt;inclusiveGateway id=&quot;i1&quot; name=&quot;Some&quot;/&gt;
+    &lt;task id=&quot;e&quot; name=&quot;E1&quot;/&gt;
+    &lt;task id=&quot;f&quot; name=&quot;E2&quot;/&gt;
+    &lt;inclusiveGateway id=&quot;i2&quot;/&gt;
+    &lt;complexGateway id=&quot;cx&quot; name=&quot;Complex&quot;&gt;&lt;activationCondition&gt;x&lt;/activationCondition&gt;&lt;/complexGateway&gt;
+    &lt;eventBasedGateway id=&quot;eb&quot; name=&quot;Race&quot;/&gt;
+    &lt;intermediateCatchEvent id=&quot;ec1&quot; name=&quot;Reply&quot;&gt;&lt;messageEventDefinition/&gt;&lt;/intermediateCatchEvent&gt;
+    &lt;intermediateCatchEvent id=&quot;ec2&quot; name=&quot;Timeout&quot;&gt;&lt;timerEventDefinition/&gt;&lt;/intermediateCatchEvent&gt;
+    &lt;exclusiveGateway id=&quot;pass&quot; name=&quot;Useless&quot;/&gt;
+    &lt;exclusiveGateway id=&quot;lonely&quot; name=&quot;Lonely&quot;/&gt;
+    &lt;endEvent id=&quot;end&quot;/&gt;
+    &lt;task id=&quot;g&quot; name=&quot;G&quot;/&gt;
+    &lt;sequenceFlow id=&quot;fx_yes&quot; name=&quot;yes&quot; sourceRef=&quot;x1&quot; targetRef=&quot;a&quot;&gt;&lt;conditionExpression&gt;${ok}&lt;/conditionExpression&gt;&lt;/sequenceFlow&gt;
+    &lt;sequenceFlow id=&quot;fx_no&quot; name=&quot;no&quot; sourceRef=&quot;x1&quot; targetRef=&quot;b&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f0&quot; sourceRef=&quot;s&quot; targetRef=&quot;x1&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f1&quot; sourceRef=&quot;a&quot; targetRef=&quot;x2&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f2&quot; sourceRef=&quot;b&quot; targetRef=&quot;x2&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f3&quot; sourceRef=&quot;x2&quot; targetRef=&quot;p1&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f4&quot; sourceRef=&quot;p1&quot; targetRef=&quot;c&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f5&quot; sourceRef=&quot;p1&quot; targetRef=&quot;d&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f6&quot; sourceRef=&quot;c&quot; targetRef=&quot;p2&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f7&quot; sourceRef=&quot;d&quot; targetRef=&quot;p2&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f8&quot; sourceRef=&quot;p2&quot; targetRef=&quot;i1&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f9&quot; sourceRef=&quot;i1&quot; targetRef=&quot;e&quot;&gt;&lt;conditionExpression&gt;a&lt;/conditionExpression&gt;&lt;/sequenceFlow&gt;
+    &lt;sequenceFlow id=&quot;f10&quot; sourceRef=&quot;i1&quot; targetRef=&quot;f&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f11&quot; sourceRef=&quot;e&quot; targetRef=&quot;i2&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f12&quot; sourceRef=&quot;f&quot; targetRef=&quot;i2&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f13&quot; sourceRef=&quot;i2&quot; targetRef=&quot;eb&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f14&quot; sourceRef=&quot;eb&quot; targetRef=&quot;ec1&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f15&quot; sourceRef=&quot;eb&quot; targetRef=&quot;ec2&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f16&quot; sourceRef=&quot;ec1&quot; targetRef=&quot;pass&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f17&quot; sourceRef=&quot;pass&quot; targetRef=&quot;end&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f18&quot; sourceRef=&quot;ec2&quot; targetRef=&quot;end&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f19&quot; sourceRef=&quot;g&quot; targetRef=&quot;lonely&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f20&quot; sourceRef=&quot;a&quot; targetRef=&quot;ghost&quot;/&gt;
+    &lt;sequenceFlow id=&quot;f21&quot; sourceRef=&quot;a&quot; targetRef=&quot;a&quot;/&gt;
+  &lt;/process&gt;
+&lt;/definitions&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Gateways&quot; as bpmn.process@1
+    element &quot;s&quot; as flow.start : &quot; &quot;
+        with
+            id &quot;s&quot;
+    element &quot;Approved?&quot; as flow.gateway
+        with
+            id &quot;Approved?&quot;
+            metadata
+                x_gateway
+                    type &quot;exclusive&quot;
+    element &quot;Pay&quot; as flow.process
+        with
+            id &quot;Pay&quot;
+    element &quot;Reject&quot; as flow.process
+        with
+            id &quot;Reject&quot;
+    element &quot;Merge&quot; as flow.gateway
+        with
+            id &quot;Merge&quot;
+            metadata
+                x_gateway
+                    type &quot;exclusive&quot;
+    element &quot;Split&quot; as flow.gateway
+        with
+            id &quot;Split&quot;
+            metadata
+                x_gateway
+                    type &quot;parallel&quot;
+    element &quot;Left&quot; as flow.process
+        with
+            id &quot;Left&quot;
+    element &quot;Right&quot; as flow.process
+        with
+            id &quot;Right&quot;
+    element &quot;Join&quot; as flow.gateway
+        with
+            id &quot;Join&quot;
+            metadata
+                x_gateway
+                    type &quot;parallel&quot;
+    element &quot;Some&quot; as flow.gateway
+        with
+            id &quot;Some&quot;
+            metadata
+                x_gateway
+                    type &quot;inclusive&quot;
+    element &quot;E1&quot; as flow.process
+        with
+            id &quot;E1&quot;
+    element &quot;E2&quot; as flow.process
+        with
+            id &quot;E2&quot;
+    element &quot;i2&quot; as flow.gateway : &quot; &quot;
+        with
+            id &quot;i2&quot;
+            metadata
+                x_gateway
+                    type &quot;inclusive&quot;
+    element &quot;Race&quot; as flow.gateway
+        with
+            id &quot;Race&quot;
+            metadata
+                x_gateway
+                    type &quot;event_exclusive&quot;
+    element &quot;Reply&quot; as flow.intermediate
+        with
+            id &quot;Reply&quot;
+            metadata
+                x_event
+                    type &quot;message&quot;
+    element &quot;Timeout&quot; as flow.intermediate
+        with
+            id &quot;Timeout&quot;
+            metadata
+                x_event
+                    type &quot;timer&quot;
+    element &quot;end&quot; as flow.end : &quot; &quot;
+        with
+            id &quot;end&quot;
+    element &quot;G&quot; as flow.process
+        with
+            id &quot;G&quot;
+    connect &quot;Approved?&quot; to &quot;Pay&quot; as uml.flow : &quot;yes&quot;
+        with
+            description &quot;Condition: ${ok}&quot;
+    connect &quot;Approved?&quot; to &quot;Reject&quot; as uml.flow : &quot;no&quot;
+        with
+            qualifiers
+                source
+                    mark &quot;slash&quot;
+    connect &quot;s&quot; to &quot;Approved?&quot; as uml.flow
+    connect &quot;Pay&quot; to &quot;Merge&quot; as uml.flow
+    connect &quot;Reject&quot; to &quot;Merge&quot; as uml.flow
+    connect &quot;Merge&quot; to &quot;Split&quot; as uml.flow
+    connect &quot;Split&quot; to &quot;Left&quot; as uml.flow
+    connect &quot;Split&quot; to &quot;Right&quot; as uml.flow
+    connect &quot;Left&quot; to &quot;Join&quot; as uml.flow
+    connect &quot;Right&quot; to &quot;Join&quot; as uml.flow
+    connect &quot;Join&quot; to &quot;Some&quot; as uml.flow
+    connect &quot;Some&quot; to &quot;E1&quot; as uml.flow : &quot;a&quot;
+        with
+            description &quot;Condition: a&quot;
+    connect &quot;Some&quot; to &quot;E2&quot; as uml.flow
+    connect &quot;E1&quot; to &quot;i2&quot; as uml.flow
+    connect &quot;E2&quot; to &quot;i2&quot; as uml.flow
+    connect &quot;i2&quot; to &quot;Race&quot; as uml.flow
+    connect &quot;Race&quot; to &quot;Reply&quot; as uml.flow
+    connect &quot;Race&quot; to &quot;Timeout&quot; as uml.flow
+    connect &quot;Reply&quot; to &quot;end&quot; as uml.flow
+    connect &quot;Timeout&quot; to &quot;end&quot; as uml.flow</code></pre></div></div></section><section><h2>A collaboration with two pools</h2><div class="grid"><div><p class="eyebrow">BPMN 2.0 XML</p><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;semantic:definitions xmlns:semantic=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; xmlns:signavio=&quot;http://www.signavio.com&quot; id=&quot;sid-1&quot; targetNamespace=&quot;http://www.signavio.com&quot;&gt;
+  &lt;semantic:message id=&quot;msg_order&quot; name=&quot;Purchase order&quot;/&gt;
+  &lt;semantic:collaboration id=&quot;Collab_1&quot; name=&quot;Procurement&quot;&gt;
+    &lt;semantic:participant id=&quot;P_buyer&quot; name=&quot;Buyer&quot; processRef=&quot;Proc_buyer&quot;/&gt;
+    &lt;semantic:participant id=&quot;P_supplier&quot; name=&quot;Supplier&quot; processRef=&quot;Proc_supplier&quot;/&gt;
+    &lt;semantic:participant id=&quot;P_bank&quot; name=&quot;Bank (black box)&quot;/&gt;
+    &lt;semantic:messageFlow id=&quot;MF1&quot; name=&quot;Order&quot; sourceRef=&quot;Task_send&quot; targetRef=&quot;Start_s&quot; messageRef=&quot;msg_order&quot;/&gt;
+    &lt;semantic:messageFlow id=&quot;MF2&quot; sourceRef=&quot;Task_ship&quot; targetRef=&quot;Task_recv&quot;/&gt;
+    &lt;semantic:messageFlow id=&quot;MF3&quot; name=&quot;Pay&quot; sourceRef=&quot;Task_pay&quot; targetRef=&quot;P_bank&quot;/&gt;
+    &lt;semantic:messageFlow id=&quot;MF4&quot; sourceRef=&quot;Task_pay&quot; targetRef=&quot;Task_pay2&quot;/&gt;
+    &lt;semantic:textAnnotation id=&quot;Ann_1&quot;&gt;&lt;semantic:text&gt;Within 5 days&lt;/semantic:text&gt;&lt;/semantic:textAnnotation&gt;
+    &lt;semantic:association id=&quot;As_1&quot; sourceRef=&quot;Ann_1&quot; targetRef=&quot;Task_send&quot;/&gt;
+  &lt;/semantic:collaboration&gt;
+  &lt;semantic:process id=&quot;Proc_buyer&quot; name=&quot;Buyer process&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;semantic:laneSet id=&quot;LS1&quot;&gt;
+      &lt;semantic:lane id=&quot;Lane_req&quot; name=&quot;Requester&quot;&gt;&lt;semantic:flowNodeRef&gt;Start_b&lt;/semantic:flowNodeRef&gt;&lt;semantic:flowNodeRef&gt;Task_send&lt;/semantic:flowNodeRef&gt;&lt;/semantic:lane&gt;
+      &lt;semantic:lane id=&quot;Lane_fin&quot; name=&quot;Finance&quot;&gt;&lt;semantic:flowNodeRef&gt;Task_recv&lt;/semantic:flowNodeRef&gt;&lt;semantic:flowNodeRef&gt;Task_pay&lt;/semantic:flowNodeRef&gt;&lt;semantic:flowNodeRef&gt;End_b&lt;/semantic:flowNodeRef&gt;&lt;/semantic:lane&gt;
+    &lt;/semantic:laneSet&gt;
+    &lt;semantic:startEvent id=&quot;Start_b&quot; name=&quot;Need&quot;/&gt;
+    &lt;semantic:task id=&quot;Task_send&quot; name=&quot;Send order&quot;/&gt;
+    &lt;semantic:receiveTask id=&quot;Task_recv&quot; name=&quot;Receive goods&quot;/&gt;
+    &lt;semantic:task id=&quot;Task_pay&quot; name=&quot;Pay invoice&quot;/&gt;
+    &lt;semantic:endEvent id=&quot;End_b&quot; name=&quot;Paid&quot;/&gt;
+    &lt;semantic:sequenceFlow id=&quot;SF1&quot; sourceRef=&quot;Start_b&quot; targetRef=&quot;Task_send&quot;/&gt;
+    &lt;semantic:sequenceFlow id=&quot;SF2&quot; sourceRef=&quot;Task_send&quot; targetRef=&quot;Task_recv&quot;/&gt;
+    &lt;semantic:sequenceFlow id=&quot;SF3&quot; sourceRef=&quot;Task_recv&quot; targetRef=&quot;Task_pay&quot;/&gt;
+    &lt;semantic:sequenceFlow id=&quot;SF4&quot; sourceRef=&quot;Task_pay&quot; targetRef=&quot;End_b&quot;/&gt;
+  &lt;/semantic:process&gt;
+  &lt;semantic:process id=&quot;Proc_supplier&quot; name=&quot;Supplier process&quot;&gt;
+    &lt;semantic:startEvent id=&quot;Start_s&quot; name=&quot;Order arrives&quot;&gt;&lt;semantic:messageEventDefinition messageRef=&quot;msg_order&quot;/&gt;&lt;/semantic:startEvent&gt;
+    &lt;semantic:task id=&quot;Task_ship&quot; name=&quot;Ship goods&quot;/&gt;
+    &lt;semantic:task id=&quot;Task_pay2&quot; name=&quot;Book payment&quot;/&gt;
+    &lt;semantic:endEvent id=&quot;End_s&quot;/&gt;
+    &lt;semantic:sequenceFlow id=&quot;SF5&quot; sourceRef=&quot;Start_s&quot; targetRef=&quot;Task_ship&quot;/&gt;
+    &lt;semantic:sequenceFlow id=&quot;SF6&quot; sourceRef=&quot;Task_ship&quot; targetRef=&quot;Task_pay2&quot;/&gt;
+    &lt;semantic:sequenceFlow id=&quot;SF7&quot; sourceRef=&quot;Task_pay2&quot; targetRef=&quot;End_s&quot;/&gt;
+  &lt;/semantic:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;d1&quot;&gt;
+    &lt;bpmndi:BPMNPlane id=&quot;pl1&quot; bpmnElement=&quot;Collab_1&quot;&gt;
+      &lt;bpmndi:BPMNShape id=&quot;sh_buyer&quot; bpmnElement=&quot;P_buyer&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;100&quot; y=&quot;40&quot; width=&quot;760&quot; height=&quot;300&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;sh_lreq&quot; bpmnElement=&quot;Lane_req&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;130&quot; y=&quot;40&quot; width=&quot;730&quot; height=&quot;150&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;sh_lfin&quot; bpmnElement=&quot;Lane_fin&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;130&quot; y=&quot;190&quot; width=&quot;730&quot; height=&quot;150&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;sh_sup&quot; bpmnElement=&quot;P_supplier&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;100&quot; y=&quot;400&quot; width=&quot;760&quot; height=&quot;160&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;sh_bank&quot; bpmnElement=&quot;P_bank&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;100&quot; y=&quot;620&quot; width=&quot;760&quot; height=&quot;60&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s1&quot; bpmnElement=&quot;Start_b&quot;&gt;&lt;dc:Bounds x=&quot;182&quot; y=&quot;92&quot; width=&quot;36&quot; height=&quot;36&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s2&quot; bpmnElement=&quot;Task_send&quot;&gt;&lt;dc:Bounds x=&quot;270&quot; y=&quot;70&quot; width=&quot;100&quot; height=&quot;80&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s3&quot; bpmnElement=&quot;Task_recv&quot;&gt;&lt;dc:Bounds x=&quot;430&quot; y=&quot;210&quot; width=&quot;100&quot; height=&quot;80&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s4&quot; bpmnElement=&quot;Task_pay&quot;&gt;&lt;dc:Bounds x=&quot;590&quot; y=&quot;210&quot; width=&quot;100&quot; height=&quot;80&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s5&quot; bpmnElement=&quot;End_b&quot;&gt;&lt;dc:Bounds x=&quot;752&quot; y=&quot;232&quot; width=&quot;36&quot; height=&quot;36&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s6&quot; bpmnElement=&quot;Start_s&quot;&gt;&lt;dc:Bounds x=&quot;182&quot; y=&quot;452&quot; width=&quot;36&quot; height=&quot;36&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s7&quot; bpmnElement=&quot;Task_ship&quot;&gt;&lt;dc:Bounds x=&quot;270&quot; y=&quot;430&quot; width=&quot;100&quot; height=&quot;80&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s8&quot; bpmnElement=&quot;Task_pay2&quot;&gt;&lt;dc:Bounds x=&quot;430&quot; y=&quot;430&quot; width=&quot;100&quot; height=&quot;80&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s9&quot; bpmnElement=&quot;End_s&quot;&gt;&lt;dc:Bounds x=&quot;592&quot; y=&quot;452&quot; width=&quot;36&quot; height=&quot;36&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+      &lt;bpmndi:BPMNShape id=&quot;s10&quot; bpmnElement=&quot;Ann_1&quot;&gt;&lt;dc:Bounds x=&quot;400&quot; y=&quot;10&quot; width=&quot;100&quot; height=&quot;30&quot;/&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;/bpmndi:BPMNPlane&gt;
+  &lt;/bpmndi:BPMNDiagram&gt;
+&lt;/semantic:definitions&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Procurement&quot; as bpmn.process@1
+    with
+        layout
+            algorithm &quot;manual&quot;
+            routing &quot;orthogonal&quot;
+        regions
+            item
+                id &quot;Buyer pool&quot;
+                name &quot;Buyer&quot;
+                bounds
+                    x 100
+                    y 40
+                    width 760
+                    height 300
+            item
+                id &quot;Requester lane&quot;
+                name &quot;Requester&quot;
+                parent &quot;Buyer pool&quot;
+                bounds
+                    x 130
+                    y 40
+                    width 730
+                    height 150
+                members
+                    item
+                        id &quot;Need&quot;
+                    item
+                        id &quot;Send order&quot;
+            item
+                id &quot;Finance lane&quot;
+                name &quot;Finance&quot;
+                parent &quot;Buyer pool&quot;
+                bounds
+                    x 130
+                    y 190
+                    width 730
+                    height 150
+                members
+                    item
+                        id &quot;Receive goods&quot;
+                    item
+                        id &quot;Pay invoice&quot;
+                    item
+                        id &quot;Paid&quot;
+            item
+                id &quot;Supplier pool&quot;
+                name &quot;Supplier&quot;
+                bounds
+                    x 100
+                    y 400
+                    width 760
+                    height 160
+                members
+                    item
+                        id &quot;Order arrives&quot;
+                    item
+                        id &quot;Ship goods&quot;
+                    item
+                        id &quot;Book payment&quot;
+                    item
+                        id &quot;End_s&quot;
+            item
+                id &quot;Bank (black box) pool&quot;
+                name &quot;Bank (black box)&quot;
+                bounds
+                    x 100
+                    y 620
+                    width 760
+                    height 60
+                members
+                    item
+                        id &quot;Bank (black box)&quot;
+    element &quot;Need&quot; as flow.start
+        with
+            id &quot;Need&quot;
+            position
+                x 173
+                y 83
+            pinned true
+    element &quot;Send order&quot; as flow.process
+        with
+            id &quot;Send order&quot;
+            position
+                x 270
+                y 70
+            size
+                width 100
+                height 80
+            pinned true
+    element &quot;Receive goods&quot; as flow.process
+        with
+            id &quot;Receive goods&quot;
+            description &quot;Receive task&quot;
+            position
+                x 430
+                y 210
+            size
+                width 100
+                height 80
+            pinned true
+    element &quot;Pay invoice&quot; as flow.process
+        with
+            id &quot;Pay invoice&quot;
+            position
+                x 590
+                y 210
+            size
+                width 100
+                height 80
+            pinned true
+    element &quot;Paid&quot; as flow.end
+        with
+            id &quot;Paid&quot;
+            position
+                x 743
+                y 223
+            pinned true
+    element &quot;Order arrives&quot; as flow.start
+        with
+            id &quot;Order arrives&quot;
+            description &quot;Message: Purchase order&quot;
+            metadata
+                x_event
+                    type &quot;message&quot;
+            position
+                x 173
+                y 443
+            pinned true
+    element &quot;Ship goods&quot; as flow.process
+        with
+            id &quot;Ship goods&quot;
+            position
+                x 270
+                y 430
+            size
+                width 100
+                height 80
+            pinned true
+    element &quot;Book payment&quot; as flow.process
+        with
+            id &quot;Book payment&quot;
+            position
+                x 430
+                y 430
+            size
+                width 100
+                height 80
+            pinned true
+    element &quot;End_s&quot; as flow.end : &quot; &quot;
+        with
+            id &quot;End_s&quot;
+            position
+                x 583
+                y 443
+            pinned true
+    element &quot;Within 5 days&quot; as flow.annotation
+        with
+            id &quot;Within 5 days&quot;
+            position
+                x 400
+                y 10
+            size
+                width 100
+                height 30
+            pinned true
+    element &quot;Bank (black box)&quot; as flow.process
+        with
+            id &quot;Bank (black box)&quot;
+            position
+                x 100
+                y 620
+            size
+                width 760
+                height 60
+            pinned true
+    connect &quot;Need&quot; to &quot;Send order&quot; as uml.flow
+    connect &quot;Send order&quot; to &quot;Receive goods&quot; as uml.flow
+    connect &quot;Receive goods&quot; to &quot;Pay invoice&quot; as uml.flow
+    connect &quot;Pay invoice&quot; to &quot;Paid&quot; as uml.flow
+    connect &quot;Order arrives&quot; to &quot;Ship goods&quot; as uml.flow
+    connect &quot;Ship goods&quot; to &quot;Book payment&quot; as uml.flow
+    connect &quot;Book payment&quot; to &quot;End_s&quot; as uml.flow
+    connect &quot;Send order&quot; to &quot;Order arrives&quot; as bpmn.messageflow : &quot;Order&quot;
+    connect &quot;Ship goods&quot; to &quot;Receive goods&quot; as bpmn.messageflow
+    connect &quot;Pay invoice&quot; to &quot;Bank (black box)&quot; as bpmn.messageflow : &quot;Pay&quot;
+    connect &quot;Pay invoice&quot; to &quot;Book payment&quot; as bpmn.messageflow</code></pre></div></div></section><section><h2>Lanes</h2><div class="grid"><div><p class="eyebrow">BPMN 2.0 XML</p><pre><code>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; id=&quot;d&quot;&gt;
+ &lt;bpmn:process id=&quot;P&quot; name=&quot;Lanes only&quot;&gt;
+  &lt;bpmn:laneSet id=&quot;ls&quot;&gt;&lt;bpmn:lane id=&quot;L1&quot; name=&quot;Sales&quot;&gt;&lt;bpmn:flowNodeRef&gt;s&lt;/bpmn:flowNodeRef&gt;&lt;bpmn:childLaneSet id=&quot;cl&quot;&gt;&lt;bpmn:lane id=&quot;L1a&quot; name=&quot;Inside&quot;&gt;&lt;bpmn:flowNodeRef&gt;t1&lt;/bpmn:flowNodeRef&gt;&lt;/bpmn:lane&gt;&lt;bpmn:lane id=&quot;L1b&quot; name=&quot;Outside&quot;&gt;&lt;bpmn:flowNodeRef&gt;t2&lt;/bpmn:flowNodeRef&gt;&lt;/bpmn:lane&gt;&lt;/bpmn:childLaneSet&gt;&lt;/bpmn:lane&gt;
+   &lt;bpmn:lane id=&quot;L2&quot; name=&quot;Ops&quot;&gt;&lt;bpmn:flowNodeRef&gt;t3&lt;/bpmn:flowNodeRef&gt;&lt;bpmn:flowNodeRef&gt;e&lt;/bpmn:flowNodeRef&gt;&lt;/bpmn:lane&gt;&lt;bpmn:lane id=&quot;L3&quot; name=&quot;Empty&quot;/&gt;&lt;/bpmn:laneSet&gt;
+  &lt;bpmn:startEvent id=&quot;s&quot;/&gt;&lt;bpmn:task id=&quot;t1&quot; name=&quot;One&quot;/&gt;&lt;bpmn:task id=&quot;t2&quot; name=&quot;Two&quot;/&gt;&lt;bpmn:task id=&quot;t3&quot; name=&quot;Three&quot;/&gt;&lt;bpmn:endEvent id=&quot;e&quot;/&gt;
+  &lt;bpmn:sequenceFlow id=&quot;f1&quot; sourceRef=&quot;s&quot; targetRef=&quot;t1&quot;/&gt;&lt;bpmn:sequenceFlow id=&quot;f2&quot; sourceRef=&quot;t1&quot; targetRef=&quot;t2&quot;/&gt;&lt;bpmn:sequenceFlow id=&quot;f3&quot; sourceRef=&quot;t2&quot; targetRef=&quot;t3&quot;/&gt;&lt;bpmn:sequenceFlow id=&quot;f4&quot; sourceRef=&quot;t3&quot; targetRef=&quot;e&quot;/&gt;
+ &lt;/bpmn:process&gt;
+&lt;/bpmn:definitions&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Lanes only&quot; as bpmn.process@1
+    with
+        regions
+            item
+                id &quot;Lanes only pool&quot;
+                name &quot;Lanes only&quot;
+            item
+                id &quot;Sales lane&quot;
+                name &quot;Sales&quot;
+                parent &quot;Lanes only pool&quot;
+                members
+                    item
+                        id &quot;s&quot;
+            item
+                id &quot;Inside lane&quot;
+                name &quot;Inside&quot;
+                parent &quot;Sales lane&quot;
+                members
+                    item
+                        id &quot;One&quot;
+            item
+                id &quot;Outside lane&quot;
+                name &quot;Outside&quot;
+                parent &quot;Sales lane&quot;
+                members
+                    item
+                        id &quot;Two&quot;
+            item
+                id &quot;Ops lane&quot;
+                name &quot;Ops&quot;
+                parent &quot;Lanes only pool&quot;
+                members
+                    item
+                        id &quot;Three&quot;
+                    item
+                        id &quot;e&quot;
+    element &quot;s&quot; as flow.start : &quot; &quot;
+        with
+            id &quot;s&quot;
+    element &quot;One&quot; as flow.process
+        with
+            id &quot;One&quot;
+    element &quot;Two&quot; as flow.process
+        with
+            id &quot;Two&quot;
+    element &quot;Three&quot; as flow.process
+        with
+            id &quot;Three&quot;
+    element &quot;e&quot; as flow.end : &quot; &quot;
+        with
+            id &quot;e&quot;
+    connect &quot;s&quot; to &quot;One&quot; as uml.flow
+    connect &quot;One&quot; to &quot;Two&quot; as uml.flow
+    connect &quot;Two&quot; to &quot;Three&quot; as uml.flow
+    connect &quot;Three&quot; to &quot;e&quot; as uml.flow</code></pre></div></div></section></main>
+<footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="https://scratchbird.ca" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="../assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p><span data-ddn-i18n="web.footer.copyright">© ScratchBird Software Inc. and DDN contributors.</span><br><a href="../license/index.html" rel="license" data-ddn-i18n="web.footer.licence">Free and open source — GPLv2 or later</a></p></div><span class="spacer"></span><p><a href="../guide/quick-start.html" data-ddn-i18n="web.footer.start">Start with a few lines</a> · <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation" data-ddn-i18n="web.footer.project">DDN project</a> · <a href="../projects/index.html" data-ddn-i18n="web.footer.projects">Associated projects</a> · <a href="../faq/index.html" data-ddn-i18n="web.footer.faq">FAQ</a> · <a href="../contact/index.html" data-ddn-i18n="web.footer.contact">Contact us</a> · <a href="../license/index.html" data-ddn-i18n="web.footer.sponsorship">Licence &amp; sponsorship</a></p><nav class="suite-links" aria-label="ScratchBird suite" data-ddn-i18n-aria-label="web.suite.label"><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver" data-ddn-i18n="web.suite.weaver">Weaver · commercial</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note" data-ddn-i18n="web.footer.note">DDN is free software for general public use, sponsored by ScratchBird Software Inc. Weaver is a separate commercial platform in the ScratchBird suite of systems software.</p></div></footer>
+<script src="../assets/ddn-languages.js"></script><script src="../assets/site.js"></script>
+</body></html>

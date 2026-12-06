@@ -108,3 +108,15 @@ Reported as unsupported, not guessed: ArchiMate, ditaa, and the other PlantUML t
 | `deployment` | `c4.deployment@1` | Nested deployment nodes with the container instances they hold. |
 
 People, software systems, containers, components, deployment environments and nodes, container and system instances, infrastructure nodes, relationships (including `this ->`), `include`/`exclude` of named elements and `*`, tags (`External`, `Existing System`, `Database`, `Queue`), `!constant` and `!identifiers hierarchical` are read. Relationships between inner elements are lifted to the nearest drawn elements, as Structurizr's implied relationships do. `styles`, themes, branding, `autoLayout`, groups and enterprises are reported as dropped; `filtered`, `custom` and `image` views, include expressions such as `->element->`, and `!include`, `!script`, `!plugin` and `!docs` are reported as unsupported.
+
+## BPMN 2.0 XML
+
+`fromBpmn(text, {diagram})` converts one process or collaboration of a BPMN 2.0 XML file (`.bpmn`, as Camunda, Bizagi, Signavio, bpmn.io and draw.io save it): the first, or the one named by number or id. The XML is read by a small tolerant reader with no dependencies; a DOCTYPE or entity is never loaded.
+
+| BPMN | DDN diagram type |
+|---|---|
+| process, collaboration | `bpmn.process@1` |
+| choreography | `bpmn.choreography@1` |
+| conversation (collaboration with conversation nodes and no process) | `bpmn.conversation@1` |
+
+Tasks (the kind is written in the description), call activities, subprocesses (transaction, ad hoc, event, collapsed) with loop, multi-instance and compensation markers, all event kinds and triggers (boundary events with interrupting or not), the six gateway types, sequence flows (default and conditional), message flows, associations, data objects and stores, annotations, groups, pools and lanes are read. **Positions are kept as pinned:** where the file records bounds, the view uses manual layout and each element carries its position and size (events and gateways keep their centre at DDN's own size); a file with no diagram interchange gets DDN's layout. Connection waypoints are not carried. Colours, fonts, label bounds, scripts and vendor extensions are reported as dropped, once for each kind. Where a file breaks a rule DDN's BPMN profile enforces, the item is repaired truthfully or left out, and the report says which.

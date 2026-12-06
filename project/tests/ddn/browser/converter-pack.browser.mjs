@@ -84,6 +84,20 @@ test('the command line converts Structurizr DSL, picks a view with --view (numbe
     assert.equal(none.status, 1); assert.match(none.stderr, /no views[\s\S]*Nothing was converted/);
 });
 
+test('the command line converts BPMN 2.0 XML, picks a diagram with --diagram, and refuses non-BPMN', async () => {
+    const {fromBpmn} = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+    const BPMN = '<?xml version="1.0"?>\n<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="d">\n <process id="p1" isExecutable="false">\n  <startEvent id="s"/>\n  <task id="t" name="Do it"/>\n  <endEvent id="e"/>\n  <sequenceFlow id="f1" sourceRef="s" targetRef="t"/>\n  <sequenceFlow id="f2" sourceRef="t" targetRef="e"/>\n </process>\n <process id="p2"><startEvent id="s2"/><endEvent id="e2"/><sequenceFlow id="g" sourceRef="s2" targetRef="e2"/></process>\n</definitions>\n';
+    const first = run(['bpmn', '-'], BPMN);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromBpmn(BPMN).ddn); assert.match(first.stdout, /bpmn\.process@1/);
+    assert.match(first.stderr, /not converted/);
+    const second = run(['bpmn', '-', '--diagram', 'p2'], BPMN);
+    assert.equal(second.status, 0); assert.equal(second.stdout, fromBpmn(BPMN, {diagram: 'p2'}).ddn);
+    assert.equal(run(['bpmn', '-', '--diagram', '2'], BPMN).stdout, second.stdout);
+    const none = run(['bpmn', '-'], '<html><body>not bpmn</body></html>');
+    assert.equal(none.status, 1); assert.match(none.stderr, /Nothing was converted/);
+    assert.match(run(['--list']).stdout, /bpmn \(BPMN 2\.0 XML\)/);
+});
+
 test('the command-line tool exits 1 when nothing converts, 2 when misused, and lists the diagram types', () => {
     const unsupported = run(['mermaid', '-'], 'architecture-beta\n');
     assert.equal(unsupported.status, 1); assert.equal(unsupported.stdout, ''); assert.match(unsupported.stderr, /"architecture-beta" diagram is not supported yet[\s\S]*Nothing was converted/);
