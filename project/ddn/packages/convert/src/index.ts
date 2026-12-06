@@ -63,3 +63,4 @@ export function fromMermaid(text: string): ConversionResult {
         default: return { ddn: '', diagram: word, report: [...notes.list, { line: header.n, kind: 'unsupported', message: `The Mermaid "${word}" diagram is not supported yet` }] };
     }
 }
+export { fromStructurizr, type StructurizrOptions } from './structurizr/structurizr.js';

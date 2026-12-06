@@ -98,6 +98,13 @@ test('the notation selector switches to Graphviz DOT: its own hint, its own supp
     await page.getByRole('button', {name: 'Convert', exact: true}).click();
     assert.match(await page.getByLabel('DDN text').inputValue(), /uml\.sequence@2/);
     assert.match(await page.locator('#status').textContent(), /^Converted a PlantUML sequence to DDN \(uml\.sequence@2\)\.$/);
+    await page.locator('#notation').selectOption('structurizr');
+    assert.equal(await page.getByLabel('Diagram text').getAttribute('placeholder'), 'Paste a Structurizr workspace here (workspace { … })');
+    assert.match(await page.locator('#supported').textContent(), /Reads Structurizr DSL workspaces/);
+    await page.getByLabel('Diagram text').fill('workspace { model { u = person "User"\n s = softwareSystem "Shop"\n u -> s "uses" } views { systemContext s "ctx" { include * } } }');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /c4\.context@1/);
+    assert.match(await page.locator('#status').textContent(), /^Converted a Structurizr DSL systemContext to DDN \(c4\.context@1\)\.$/);
     await page.locator('#notation').selectOption('mermaid');
     assert.match(await page.locator('#supported').textContent(), /Supported Mermaid diagrams/);
     assert.equal(await page.getByLabel('DDN text').inputValue() !== '', true, 'the result stays until the next conversion');

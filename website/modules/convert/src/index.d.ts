@@ -8,3 +8,4 @@ export declare const MERMAID_TYPES: readonly ["flowchart", "graph", "sequenceDia
 export declare const MERMAID_UNSUPPORTED: readonly ["architecture-beta", "kanban", "zenuml", "info", "ishikawa", "venn", "treeView", "wardley-beta", "eventmodeling"];
 /** Convert one Mermaid diagram to DDN. Unsupported diagram types return empty DDN with an explanation. */
 export declare function fromMermaid(text: string): ConversionResult;
+export { fromStructurizr, type StructurizrOptions } from './structurizr/structurizr.js';

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Convert Structurizr DSL to DDN (converters, fifth part).
+  - **What becomes what:** the system context, container, component, dynamic and deployment views of a workspace become C4 diagrams (`c4.context@1` … `c4.deployment@1`), written by the same writer as the Mermaid and PlantUML C4 converters. One view converts at a time; `--view N|key` picks it.
+  - **Carried:** people, software systems, containers, components, deployment nodes and instances, relationships (with technology), descriptions, `include`/`exclude`, the `External`, `Existing System`, `Database` and `Queue` tags, `!constant` and `!identifiers hierarchical`. Relationships between inner elements are lifted to the nearest drawn elements.
+  - **Reported:** styles, themes, `autoLayout`, groups, and what is not run (`!include`, `!script`, `!plugin`, `!docs`, include expressions, filtered/custom/image views).
+  - **Where:** the converter page has a Structurizr DSL option (its new texts are translated into the 14 languages), the command line is `node ddn-convert.mjs structurizr workspace.dsl`, and a "Coming from Structurizr?" page shows examples the converter wrote.
+
 - Convert PlantUML to DDN (converters, fourth part).
   - **Twenty kinds:** sequence, class, object, entity, activity (new and old syntax), state, use case, component, deployment, C4, timing, mind map, WBS, Gantt, JSON, YAML, nwdiag, Chen ER, Salt wireframes and EBNF. Each becomes the DDN diagram type that fits it (listed in `standard/utilities/converters.md`); every conversion passes the verifier.
   - **Shared writers:** the Mermaid sequence, class, ER, state, C4 and Gantt converters now expose their DDN writer, and the PlantUML converters call it, so both notations write the same DDN.

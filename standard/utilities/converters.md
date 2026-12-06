@@ -20,7 +20,7 @@ other metadata is the job of the program that uses DDN.
 | Way | Notes |
 |---|---|
 | **The converter page** `ddn-converter.html` | One self-contained page with the converters inside, and its own size budget. Nothing is uploaded. Its text is translated like the other tools. |
-| **The command line** `ddn-convert.mjs` | Needs only Node. `node ddn-convert.mjs mermaid|dot|plantuml <file> > out.ddn`; `-` reads standard input; `--out file` writes a file; `--quiet` silences the report; `--list` lists the diagram types. The report goes to standard error. Exit status 0: converted; 1: nothing converted; 2: bad use. |
+| **The command line** `ddn-convert.mjs` | Needs only Node. `node ddn-convert.mjs mermaid|dot|plantuml|structurizr <file> > out.ddn`; `-` reads standard input; `--out file` writes a file; `--quiet` silences the report; `--list` lists the diagram types. The report goes to standard error. Exit status 0: converted; 1: nothing converted; 2: bad use. |
 | **An optional pack** `ddn-convert.js` + `convert/pack.js` | A tiny loader and one script with the converters, beside a tool page, like the optional fonts and languages. A page loads it on first use. |
 | **The designer** | *File › Import from Mermaid…* converts through the pack and opens the result as a new document, with the report beside it. Without the pack beside the page it says the pack was not found and converts nothing. |
 | **The browser API** | `DDN.fromMermaid(text)` in the designer pages returns a promise of the result, because it loads the pack. |
@@ -81,3 +81,17 @@ The PlantUML converter reads the diagram kinds below. Meaning is carried; positi
 | EBNF | `railroad.syntax@1` | One rule per production. |
 
 Reported as unsupported, not guessed: ArchiMate, ditaa, and the other PlantUML types that have no DDN counterpart. One diagram of a file converts at a time (`--diagram N` on the command line). The preprocessor is not run: `!include`, `!if`, functions and procedures are reported; simple `!define` names are expanded; `skinparam`, themes, `hide`/`show` and sprites are reported as dropped.
+
+## Structurizr DSL
+
+`fromStructurizr(text, {view})` converts one view of a Structurizr DSL workspace (the first, or the one named by number or key) and reports the rest. A workspace holds a model and several views of it; each view becomes a C4 diagram, written by the same writer as the Mermaid and PlantUML C4 converters.
+
+| Structurizr view | DDN diagram type | Notes |
+|---|---|---|
+| `systemContext`, `systemLandscape` | `c4.context@1` | A landscape view draws every person and system (reported as approximated). |
+| `container` | `c4.container@1` | The system is the frame. |
+| `component` | `c4.component@1` | The container is the frame. |
+| `dynamic` | `c4.dynamic@1` | The steps listed in the view, numbered. |
+| `deployment` | `c4.deployment@1` | Nested deployment nodes with the container instances they hold. |
+
+People, software systems, containers, components, deployment environments and nodes, container and system instances, infrastructure nodes, relationships (including `this ->`), `include`/`exclude` of named elements and `*`, tags (`External`, `Existing System`, `Database`, `Queue`), `!constant` and `!identifiers hierarchical` are read. Relationships between inner elements are lifted to the nearest drawn elements, as Structurizr's implied relationships do. `styles`, themes, branding, `autoLayout`, groups and enterprises are reported as dropped; `filtered`, `custom` and `image` views, include expressions such as `->element->`, and `!include`, `!script`, `!plugin` and `!docs` are reported as unsupported.
