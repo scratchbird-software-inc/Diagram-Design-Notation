@@ -1,4 +1,5 @@
 // Converters live outside the viewer and designer: an optional pack, a command-line tool and a standalone page.
+// (Runs with the browser suites, after the distribution is built: it reads the built pack and tool.)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
