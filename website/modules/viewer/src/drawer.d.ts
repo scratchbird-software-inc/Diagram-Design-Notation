@@ -1,4 +1,5 @@
 import { type Detached } from './popout.js';
+import './messages-ui-en.js';
 export type DrawerMode = 'docked' | 'floating' | 'hidden';
 export interface Drawer {
     readonly element: HTMLElement;

@@ -2,6 +2,8 @@
  * Every catalogue profile has an explicit label and representative drawing.
  * This module deliberately does not load a renderer or a catalogue family. */
 import { profileLabel } from './view-labels.js';
+import { t } from '../../viewer/src/i18n.js';
+import './messages-parts-en.js';
 import { methodLabels } from '../../defaults/src/method-names.js';
 export { profileLabel } from './view-labels.js';
 const profiles = {
@@ -218,7 +220,7 @@ function preview(document, example) {
     const dash = (d, colour = muted) => { const p = path(d, colour, 1.2); p.setAttribute('stroke-dasharray', '4 4'); };
     const nodes = (points, edges, r = 5) => { for (const [a, b] of edges)
         line(...points[a], ...points[b]); points.forEach(([x, y], i) => circle(x, y, r, colours[i % 4], true)); };
-    const [name, kind, variant = 0] = example ?? ['Unavailable preview', 'unknown'];
+    const [name, kind, variant = 0] = example ?? [t('viewPreviews.unavailable'), 'unknown'];
     svg.dataset.preview = kind;
     // All coordinates are authored examples, so previews do not disclose data.
     switch (kind) {

@@ -1,3 +1,5 @@
+import { label } from './i18n.js';
+import './messages-ui-en.js';
 export interface ResizeSize { readonly width: number; readonly height: number }
 interface ResizeGripOptions {
     readonly label: string;
@@ -15,8 +17,8 @@ export function resizeGrip(container: HTMLElement, options: ResizeGripOptions) {
         const style = document.createElement('style'); style.dataset.ddnResizeGrip = ''; style.textContent = CSS; document.head.append(style);
     }
     const button = document.createElement('button'); button.type = 'button'; button.className = 'ddn-resize-grip';
-    button.setAttribute('aria-label', 'Resize ' + options.label);
-    button.title = 'Drag to resize, or use arrow keys while focused. Shift resizes farther.';
+    label(button, 'ui.resize', 'aria-label', {label: options.label});
+    label(button, 'ui.resize.hint', 'title');
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 16 16'); svg.setAttribute('aria-hidden', 'true');
     const lines = document.createElementNS(svg.namespaceURI, 'path'); lines.setAttribute('d', 'M3 13L13 3M7 13L13 7M11 13L13 11'); lines.setAttribute('fill', 'none'); lines.setAttribute('stroke', 'currentColor'); lines.setAttribute('stroke-width', '1.5'); lines.setAttribute('stroke-linecap', 'round'); svg.append(lines); button.append(svg);
     let drag: { id: number; x: number; y: number; size: ResizeSize } | undefined;

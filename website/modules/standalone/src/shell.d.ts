@@ -1,6 +1,7 @@
 import type { ConversionResult } from '../../convert/src/index.js';
 import type { Runtime, RuntimeOptions, SourceSet, Verifier } from '@ddn/types';
 import type { Designer, Viewer, AssetProvider } from '@ddn/types/browser';
+import './messages-diagnostics-en.js';
 export interface ShellFactories {
     mode: 'viewer' | 'designer' | 'verifier';
     edition?: 'native' | 'complete';

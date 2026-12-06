@@ -225,7 +225,8 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
     const report = { ...manifest, optimizer:{name:'esbuild',version:optimized.version,treeShaking:true,minified:true}, sourceModules:Object.fromEntries(optimized.provenance),bootstrap,loader: { file: 'ddn-loader.js', sha256: hash(loader), ...loaderSizes }, startup };
     if(existsSync(shardFile)) {
         // Regression ceilings for the new delivery layout, separate from the unchanged native gates.
-        const limits={bootstrap:{viewer:[920000,300000],designer:[1100000,370000],verifier:[660000,210000]},startup:{viewer:[1500000,365199],designer:[1800000,472266],verifier:[1250000,260000]}};
+        // Raised on 2026-12-05 (owner decision, interface languages: the English message catalogues): designer bootstrap 1,100,000/370,000 to 1,200,000/390,000, viewer startup gzip 365,199 to 380,000, verifier startup gzip 260,000 to 270,000.
+        const limits={bootstrap:{viewer:[920000,300000],designer:[1200000,390000],verifier:[660000,210000]},startup:{viewer:[1500000,380000],designer:[1800000,472266],verifier:[1250000,270000]}};
         report.sizeBudgets=Object.fromEntries(Object.entries(limits).map(([phase,modes])=>[phase,Object.fromEntries(Object.entries(modes).map(([mode,[rawLimit,gzipLimit]])=>[mode,{rawLimit,gzipLimit,pass:report[phase][mode].rawBytes<=rawLimit&&report[phase][mode].gzipBytes<=gzipLimit}]))]));
     }
     writeFileSync(join(destination, 'manifest.json'), JSON.stringify(report, null, 2) + '\n');

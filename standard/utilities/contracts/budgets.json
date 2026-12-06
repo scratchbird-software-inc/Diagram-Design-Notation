@@ -8,7 +8,7 @@
   ],
   "gzip_bytes": {
     "verifier": 196608,
-    "viewer": 294912,
+    "viewer": 307200,
     "designer_increment": 153600,
     "designer_total": 409600
   },
@@ -59,6 +59,13 @@
       "from": 102400,
       "to": 196608,
       "reason": "Owner decision (item V2): the native verifier page measured 180,196 bytes. The parts every verifier needs (schema and profile data, parser, verifier, model) come to about 115-120 KB, so 100 KiB was never attainable. Raised to 192 KiB; the page is unchanged and its gate is now enforced."
+    },
+    {
+      "date": "2026-12-05",
+      "target": "gzip_bytes.viewer",
+      "from": 294912,
+      "to": 307200,
+      "reason": "Owner decision (interface languages, part C): the English message catalogues for the viewer, designer, verifier and website controls (about 1,100 strings) cost about 12 KB gzipped and take the native viewer from 283,134 to 295,803 bytes. Raised to 300 KiB. The 15 translations are external resources loaded only when chosen, so they do not count. The modular-build startup and bootstrap limits in tooling/workspace/ddn-modular.mjs were raised by the same decision: designer bootstrap 1,100,000/370,000 to 1,200,000/390,000 (raw/gzip), viewer startup gzip 365,199 to 380,000, verifier startup gzip 260,000 to 270,000."
     }
   ]
 }

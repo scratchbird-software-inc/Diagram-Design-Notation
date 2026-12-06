@@ -1,5 +1,7 @@
 import {floatPanel, type Detached} from './popout.js';
 import {uiIcon} from './ui-icons.js';
+import {label as labelled} from './i18n.js';
+import './messages-ui-en.js';
 
 export type DrawerMode = 'docked' | 'floating' | 'hidden';
 export interface Drawer {
@@ -38,14 +40,16 @@ export function createDrawer(element: HTMLElement, options: DrawerOptions): Draw
     let mode: DrawerMode = 'docked', detached: Detached | undefined, disposed = false, moving = false;
     element.dataset.ddnDrawer = id;
     const rail = document.createElement('div'); rail.className = 'ddn-drawer-rail'; rail.dataset.side = options.side ?? 'left'; rail.dataset.drawer = id; rail.hidden = true;
-    const reopen = document.createElement('button'); reopen.type = 'button'; reopen.setAttribute('aria-label', 'Show ' + title); reopen.title = 'Open the ' + title.toLowerCase() + ' drawer'; reopen.setAttribute('aria-expanded', 'false'); reopen.append(uiIcon(document, options.side === 'right' ? 'arrow-left' : 'arrow-right'), document.createTextNode(title)); rail.append(reopen); container.append(rail);
-    const controls = document.createElement('div'); controls.className = 'ddn-drawer-controls'; controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', title + ' panel controls');
+    const reopen = document.createElement('button'); reopen.type = 'button';
+    // `label` keeps one parameter set per element, so both attributes share it.
+    const reopenParams = {title, name: title.toLowerCase()}; labelled(reopen, 'ui.drawer.show', 'aria-label', reopenParams); labelled(reopen, 'ui.drawer.open.hint', 'title', reopenParams); reopen.setAttribute('aria-expanded', 'false'); reopen.append(uiIcon(document, options.side === 'right' ? 'arrow-left' : 'arrow-right'), document.createTextNode(title)); rail.append(reopen); container.append(rail);
+    const controls = document.createElement('div'); controls.className = 'ddn-drawer-controls'; controls.setAttribute('role', 'group'); labelled(controls, 'ui.drawer.controls', 'aria-label', {title});
     const buttons = new Map<DrawerMode, HTMLButtonElement>();
-    for (const [value, label, icon, hint] of [
-        ['floating', 'Float ' + title, 'layers', 'Float this panel over the page. Drag its title to move it.'],
-        ['docked', 'Dock ' + title, 'fit', 'Return this panel to its drawer.'],
-        ['hidden', options.closeLabel ?? 'Close ' + title, 'minus', 'Close this drawer. Its edge tab opens it again.'],
-    ] as const) { const button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-label', label); button.title = hint; button.append(uiIcon(document, icon)); button.addEventListener('click', () => setMode(value)); controls.append(button); buttons.set(value, button); }
+    for (const [value, key, icon, hint] of [
+        ['floating', 'ui.drawer.float', 'layers', 'ui.drawer.float.hint'],
+        ['docked', 'ui.drawer.dock', 'fit', 'ui.drawer.dock.hint'],
+        ['hidden', 'ui.drawer.close', 'minus', 'ui.drawer.close.hint'],
+    ] as const) { const button = document.createElement('button'); button.type = 'button'; if (value === 'hidden' && options.closeLabel !== undefined) button.setAttribute('aria-label', options.closeLabel); else labelled(button, key, 'aria-label', {title}); labelled(button, hint, 'title'); button.append(uiIcon(document, icon)); button.addEventListener('click', () => setMode(value)); controls.append(button); buttons.set(value, button); }
     function announce(notify=true) {
         element.dataset.ddnDrawerMode = mode; rail.hidden = mode !== 'hidden'; reopen.setAttribute('aria-expanded', String(mode !== 'hidden'));
         for (const [value, button] of buttons) button.hidden = value === mode;

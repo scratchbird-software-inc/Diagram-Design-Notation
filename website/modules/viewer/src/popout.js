@@ -1,6 +1,8 @@
 import { getFontResources, installFontResources } from './fonts.js';
 import { UI_THEME_TOKEN_NAMES } from './ui-theme.js';
 import { resizeGrip } from './resize-grip.js';
+import { label } from './i18n.js';
+import './messages-ui-en.js';
 const open = new Map();
 const FLOAT_CSS = `.ddn-float{box-sizing:border-box;padding-bottom:24px;position:fixed;z-index:70;display:flex;flex-direction:column;min-width:min(240px,calc(100vw - 16px));min-height:min(160px,calc(100vh - 16px));max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:hidden;background:var(--ddn-ui-surface);color:var(--ddn-ui-text);border:1px solid var(--ddn-ui-border);border-radius:12px;box-shadow:0 18px 50px color-mix(in srgb,var(--ddn-ui-shadow) 80%,transparent);font:var(--ddn-ui-font-size,13px)/1.4 Inter,system-ui,sans-serif}
 .ddn-float-head{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-bottom:1px solid var(--ddn-ui-border);background:var(--ddn-ui-bg);flex:none}
@@ -76,8 +78,8 @@ export function floatPanel(element, options) {
     move.type = 'button';
     move.className = 'ddn-float-move';
     move.textContent = options.title;
-    move.title = 'Drag to move, or focus and use the arrow keys (Shift moves farther)';
-    move.setAttribute('aria-label', 'Move ' + options.title);
+    label(move, 'ui.float.move.hint', 'title');
+    label(move, 'ui.dialog.move', 'aria-label', { title: options.title });
     head.append(move);
     for (const action of options.actions ?? []) {
         const button = document.createElement('button');

@@ -2,6 +2,8 @@
  * Every catalogue profile has an explicit label and representative drawing.
  * This module deliberately does not load a renderer or a catalogue family. */
 import {profileLabel} from './view-labels.js';
+import {t} from '../../viewer/src/i18n.js';
+import './messages-parts-en.js';
 import { methodLabels } from '../../defaults/src/method-names.js';
 export {profileLabel} from './view-labels.js';
 type Example = readonly [label: string, drawing: string, variant?: number];
@@ -215,7 +217,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
     const axes = () => {path('M20,13V79H145',muted,1.2);};
     const dash = (d: string, colour = muted) => {const p=path(d,colour,1.2);p.setAttribute('stroke-dasharray','4 4');};
     const nodes = (points: readonly (readonly [number,number])[], edges: readonly (readonly [number,number])[], r = 5) => {for(const [a,b] of edges) line(...points[a]!,...points[b]!);points.forEach(([x,y],i)=>circle(x,y,r,colours[i%4],true));};
-    const [name, kind, variant = 0] = example ?? ['Unavailable preview', 'unknown'];
+    const [name, kind, variant = 0] = example ?? [t('viewPreviews.unavailable'), 'unknown'];
     svg.dataset.preview = kind;
     // All coordinates are authored examples, so previews do not disclose data.
     switch(kind) {

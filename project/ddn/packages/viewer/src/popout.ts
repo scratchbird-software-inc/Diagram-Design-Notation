@@ -1,6 +1,8 @@
 import {getFontResources, installFontResources} from './fonts.js';
 import { UI_THEME_TOKEN_NAMES } from './ui-theme.js';
 import { resizeGrip } from './resize-grip.js';
+import { label } from './i18n.js';
+import './messages-ui-en.js';
 
 /**
  * Moves an existing panel into an in-page floating frame. The panel keeps its
@@ -85,8 +87,8 @@ export function floatPanel(element: HTMLElement, options: DetachOptions & { read
     frame.setAttribute('aria-label', options.title);
     const head = document.createElement('div'); head.className = 'ddn-float-head';
     const move = document.createElement('button'); move.type = 'button'; move.className = 'ddn-float-move'; move.textContent = options.title;
-    move.title = 'Drag to move, or focus and use the arrow keys (Shift moves farther)';
-    move.setAttribute('aria-label', 'Move ' + options.title);
+    label(move, 'ui.float.move.hint', 'title');
+    label(move, 'ui.dialog.move', 'aria-label', {title: options.title});
     head.append(move);
     for (const action of options.actions ?? []) {
         const button = document.createElement('button'); button.type = 'button'; button.textContent = action.label; button.title = action.title;

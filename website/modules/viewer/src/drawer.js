@@ -1,5 +1,7 @@
 import { floatPanel } from './popout.js';
 import { uiIcon } from './ui-icons.js';
+import { label as labelled } from './i18n.js';
+import './messages-ui-en.js';
 let serial = 0;
 const drawers = new WeakMap();
 export function drawerFor(container, id) { return container ? drawers.get(container)?.get(id) : undefined; }
@@ -29,8 +31,10 @@ export function createDrawer(element, options) {
     rail.hidden = true;
     const reopen = document.createElement('button');
     reopen.type = 'button';
-    reopen.setAttribute('aria-label', 'Show ' + title);
-    reopen.title = 'Open the ' + title.toLowerCase() + ' drawer';
+    // `label` keeps one parameter set per element, so both attributes share it.
+    const reopenParams = { title, name: title.toLowerCase() };
+    labelled(reopen, 'ui.drawer.show', 'aria-label', reopenParams);
+    labelled(reopen, 'ui.drawer.open.hint', 'title', reopenParams);
     reopen.setAttribute('aria-expanded', 'false');
     reopen.append(uiIcon(document, options.side === 'right' ? 'arrow-left' : 'arrow-right'), document.createTextNode(title));
     rail.append(reopen);
@@ -38,17 +42,20 @@ export function createDrawer(element, options) {
     const controls = document.createElement('div');
     controls.className = 'ddn-drawer-controls';
     controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', title + ' panel controls');
+    labelled(controls, 'ui.drawer.controls', 'aria-label', { title });
     const buttons = new Map();
-    for (const [value, label, icon, hint] of [
-        ['floating', 'Float ' + title, 'layers', 'Float this panel over the page. Drag its title to move it.'],
-        ['docked', 'Dock ' + title, 'fit', 'Return this panel to its drawer.'],
-        ['hidden', options.closeLabel ?? 'Close ' + title, 'minus', 'Close this drawer. Its edge tab opens it again.'],
+    for (const [value, key, icon, hint] of [
+        ['floating', 'ui.drawer.float', 'layers', 'ui.drawer.float.hint'],
+        ['docked', 'ui.drawer.dock', 'fit', 'ui.drawer.dock.hint'],
+        ['hidden', 'ui.drawer.close', 'minus', 'ui.drawer.close.hint'],
     ]) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.setAttribute('aria-label', label);
-        button.title = hint;
+        if (value === 'hidden' && options.closeLabel !== undefined)
+            button.setAttribute('aria-label', options.closeLabel);
+        else
+            labelled(button, key, 'aria-label', { title });
+        labelled(button, hint, 'title');
         button.append(uiIcon(document, icon));
         button.addEventListener('click', () => setMode(value));
         controls.append(button);

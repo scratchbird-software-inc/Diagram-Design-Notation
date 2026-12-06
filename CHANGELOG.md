@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Add interface languages, first part (vision aids part C).
+  - **Catalogues:** every string in the viewer, designer, verifier and website controls now comes from a message catalogue, with English as the source. English is unchanged, and no test was edited.
+  - **Choosing:** the saved choice wins, then `?lang=`, then the computer's languages, then English. View → Language lists each language in its own name. Switching is live, with no reload.
+  - **Right to left:** the interface mirrors for right-to-left languages. The diagram and the DDN source stay left to right.
+  - **Testing languages:** `?lang=en-XA` (accented, longer text, marked) and `?lang=ar-XB` (right to left). A test shows that every interface string is marked, so every one can be translated.
+  - **Diagnostics:** on-screen diagnostics use a template by code when there is one, and the English message otherwise. Codes and reports are unchanged.
+  - **Still to come:** the 15 translations, as drafts clearly marked until a person reviews them. The diagram and the exports are not translated.
+  - **Specification:** `standard/presentation/interface-languages.md`.
+  - **Size ceilings (owner decision 2026-12-05):** the English catalogues cost about 12 KB gzipped. The native viewer's ceiling is raised from 288 KiB to 300 KiB, and the modular build's designer-bootstrap, viewer-startup and verifier-startup ceilings by the same decision. The translations will be external resources, loaded only when chosen.
+
 - Add vision aids to diagrams (vision aids part B).
   - **New themes:** `high-contrast-light` and `high-contrast-dark`.
     - Text reaches 7:1 contrast, and lines are twice as thick.
