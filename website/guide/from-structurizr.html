@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming under GPLv2 or later, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>Coming from Structurizr? · DDN</title><link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script>try{let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(['light','dark','midnight','warm'].includes(q))n=q;if(['light','dark','midnight','warm'].includes(n))document.documentElement.dataset.theme=n;}catch{}</script></head>
+<body data-site-root="../"><a class="skip-link" href="#main" data-ddn-i18n="web.skip">Skip to content</a><header class="site-header"><div class="bar"><a class="wordmark" href="../index.html"><img class="logo" data-brand="ddn" src="../assets/brand/ddn-dark.svg" alt="DDN"><span class="name">Diagram Design Notation<small data-ddn-i18n="web.tagline">Design · describe · connect</small></span></a><nav class="site-nav" id="site-nav" aria-label="Main" data-ddn-i18n-aria-label="web.nav.label"><a href="../index.html" data-ddn-i18n="web.nav.home">Home</a><a href="../features/index.html" data-ddn-i18n="web.nav.features">Features</a><a href="../gallery/index.html" data-ddn-i18n="web.nav.gallery">Gallery</a><a href="../icons/index.html" data-ddn-i18n="web.nav.icons">Icons</a><a href="../guide/index.html" class="active" aria-current="page" data-ddn-i18n="web.nav.guide">Guide</a><a href="../reference/index.html" data-ddn-i18n="web.nav.reference">Reference</a><a href="../docs/index.html" data-ddn-i18n="web.nav.docs">Docs</a><a href="../standard/index.html" data-ddn-i18n="web.nav.standard">Standard</a><a href="../tools/index.html" data-ddn-i18n="web.nav.tools">Tools</a><a href="../download/index.html" data-ddn-i18n="web.nav.download">Download</a></nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" data-ddn-i18n="web.language.label">Language</span><select data-site-language aria-label="Language" data-ddn-i18n-aria-label="web.language.label"></select></label><label class="site-theme"><span class="sr-only" data-ddn-i18n="web.theme.label">Website theme</span><select data-site-theme aria-label="Website theme" data-ddn-i18n-aria-label="web.theme.label"><option value="system" data-ddn-i18n="web.theme.system">Follow this computer</option><option value="dark" data-ddn-i18n="web.theme.dark">Dark</option><option value="light" data-ddn-i18n="web.theme.light">Light</option><option value="midnight" data-ddn-i18n="web.theme.midnight">Midnight</option><option value="warm" data-ddn-i18n="web.theme.warm">Warm</option><option value="contrast-light" data-ddn-i18n="web.theme.contrast-light">High contrast light</option><option value="contrast-dark" data-ddn-i18n="web.theme.contrast-dark">High contrast dark</option></select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-ddn-i18n="web.menu">Menu</button></div></div><div class="project-bar" data-ddn-i18n-slots="web.project.bar">Free and open source · <a href="../license/index.html" rel="license" data-slot="licence" data-ddn-i18n="web.project.licence">GPLv2 or later</a> · Sponsored by <a href="https://scratchbird.ca" data-slot="sponsor">ScratchBird Software Inc.</a></div></header>
+<main id="main"><p class="eyebrow">Guide</p><h1 class="page-title">Coming from Structurizr? Welcome.</h1><p class="lede">Structurizr is a popular way to describe a software architecture as text, once, and draw it at several levels. DDN reads its DSL too, and turns each view into a C4 diagram that DDN lays out and checks.</p><section><h2>Convert a view</h2><p>The converters are a tool of their own: use the <a href="../download/ddn-converter.html">DDN converter</a> page (choose <strong>Structurizr DSL</strong>), or the command line: <code>node ddn-convert.mjs structurizr workspace.dsl &gt; view.ddn</code> (the file is on the <a href="../download/index.html">download page</a>; the report goes to standard error; <code>--view 2</code> or <code>--view Containers</code> picks another view). A workspace holds several views of one model, and DDN converts one at a time. The report lists everything that was approximated or left out, with its line.</p></section><section><h2>What becomes what</h2><ul><li><strong>A system context view</strong> becomes a DDN system context diagram, a <strong>container view</strong> a container diagram (the system is the frame), a <strong>component view</strong> a component diagram (the container is the frame), a <strong>dynamic view</strong> a dynamic diagram with numbered steps, and a <strong>deployment view</strong> a deployment diagram with its nested nodes.</li><li><strong>Relationships between inner elements</strong> are drawn between the nearest drawn elements, as Structurizr does with its implied relationships.</li><li><strong>Tags</strong> named <code>External</code> or <code>Existing System</code> mark an external element; <code>Database</code> and <code>Queue</code> pick the matching shape.</li></ul></section><section><h2>What carries over, and what changes</h2><ul><li><strong>Meaning carries over:</strong> every person, system, container, component, deployment node, relationship, description and technology.</li><li><strong>Positions do not:</strong> DDN lays the diagram out itself, the same way every time.</li><li><strong>Styling is reported:</strong> <code>styles</code>, themes, branding and <code>autoLayout</code> are listed in the report rather than copied.</li><li><strong>Not run:</strong> <code>!include</code>, <code>!script</code>, <code>!plugin</code> and <code>!docs</code> are reported. <code>!constant</code> and <code>!identifiers hierarchical</code> are understood.</li></ul></section><section><h2>The workspace used below</h2><pre><code>workspace &quot;Big Bank plc&quot; &quot;Internet banking.&quot; {
+    model {
+        customer = person &quot;Personal Banking Customer&quot; &quot;A customer of the bank.&quot;
+        mainframe = softwareSystem &quot;Mainframe Banking System&quot; &quot;Core banking data.&quot; &quot;Existing System&quot;
+        email = softwareSystem &quot;E-mail System&quot; &quot;Microsoft Exchange.&quot; &quot;External&quot;
+        ibs = softwareSystem &quot;Internet Banking System&quot; &quot;Lets customers view accounts.&quot; {
+            web = container &quot;Web Application&quot; &quot;Delivers the static content.&quot; &quot;Java and Spring MVC&quot;
+            spa = container &quot;Single-Page Application&quot; &quot;The banking UI.&quot; &quot;JavaScript and Angular&quot; &quot;Browser&quot;
+            api = container &quot;API Application&quot; &quot;JSON/HTTPS API.&quot; &quot;Java and Spring MVC&quot; {
+                signin = component &quot;Sign In Controller&quot; &quot;Lets users sign in.&quot; &quot;Spring MVC Rest Controller&quot;
+                security = component &quot;Security Component&quot; &quot;Sign-in logic.&quot; &quot;Spring Bean&quot;
+                signin -&gt; security &quot;Uses&quot;
+            }
+            db = container &quot;Database&quot; &quot;Stores user data.&quot; &quot;Oracle&quot; &quot;Database&quot;
+        }
+        customer -&gt; ibs &quot;Views account balances, and makes payments using&quot;
+        customer -&gt; web &quot;Visits bigbank.com using&quot; &quot;HTTPS&quot;
+        web -&gt; spa &quot;Delivers to the customer&#x27;s web browser&quot;
+        spa -&gt; signin &quot;Makes API calls to&quot; &quot;JSON/HTTPS&quot;
+        api -&gt; mainframe &quot;Makes API calls to&quot; &quot;XML/HTTPS&quot;
+        security -&gt; db &quot;Reads from and writes to&quot; &quot;JDBC&quot;
+        ibs -&gt; email &quot;Sends e-mail using&quot;
+        email -&gt; customer &quot;Sends e-mails to&quot;
+
+        live = deploymentEnvironment &quot;Live&quot; {
+            dn = deploymentNode &quot;Big Bank server&quot; &quot;&quot; &quot;Ubuntu 16.04&quot; {
+                tomcat = deploymentNode &quot;Apache Tomcat&quot; &quot;&quot; &quot;Tomcat 8&quot; {
+                    wi = containerInstance web
+                    ai = containerInstance api
+                }
+                dbs = deploymentNode &quot;Oracle&quot; &quot;&quot; &quot;Oracle 12c&quot; {
+                    di = containerInstance db
+                }
+            }
+        }
+    }
+    views {
+        systemContext ibs &quot;SystemContext&quot; &quot;The system context.&quot; {
+            include *
+            autoLayout
+        }
+        container ibs &quot;Containers&quot; {
+            include *
+            autoLayout lr
+        }
+        component api &quot;Components&quot; {
+            include *
+        }
+        dynamic api &quot;SignIn&quot; &quot;Sign in.&quot; {
+            spa -&gt; signin &quot;Submits credentials to&quot;
+            signin -&gt; security &quot;Calls isAuthenticated() on&quot;
+            security -&gt; db &quot;select * from users&quot;
+        }
+        deployment ibs &quot;Live&quot; &quot;LiveDeployment&quot; {
+            include *
+        }
+        styles {
+            element &quot;Person&quot; { shape person }
+        }
+        theme default
+    }
+}</code></pre></section><section><h2>A system context view</h2><div class="grid"><div><p class="eyebrow">Structurizr view 1</p><p>Context</p></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;SystemContext&quot; as c4.context@1
+    element &quot;Internet Banking System&quot; as c4.system
+        with
+            description &quot;Lets customers view accounts.&quot;
+    element &quot;Personal Banking Customer&quot; as c4.person
+        with
+            description &quot;A customer of the bank.&quot;
+    element &quot;Mainframe Banking System&quot; as c4.system
+        with
+            description &quot;Core banking data.&quot;
+            metadata
+                x_c4tag
+                    tags
+                        item &quot;external&quot;
+    element &quot;E-mail System&quot; as c4.system
+        with
+            description &quot;Microsoft Exchange.&quot;
+            metadata
+                x_c4tag
+                    tags
+                        item &quot;external&quot;
+    connect &quot;Personal Banking Customer&quot; to &quot;Internet Banking System&quot; as c4.rel : &quot;Views account balances, and makes payments using&quot;
+    connect &quot;Personal Banking Customer&quot; to &quot;Internet Banking System&quot; as c4.rel : &quot;Visits bigbank.com using&quot;
+        with
+            description &quot;[HTTPS]&quot;
+    connect &quot;Internet Banking System&quot; to &quot;Mainframe Banking System&quot; as c4.rel : &quot;Makes API calls to&quot;
+        with
+            description &quot;[XML/HTTPS]&quot;
+    connect &quot;Internet Banking System&quot; to &quot;E-mail System&quot; as c4.rel : &quot;Sends e-mail using&quot;
+    connect &quot;E-mail System&quot; to &quot;Personal Banking Customer&quot; as c4.rel : &quot;Sends e-mails to&quot;</code></pre></div></div></section><section><h2>A container view</h2><div class="grid"><div><p class="eyebrow">Structurizr view 2</p><p>Containers</p></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Containers&quot; as c4.container@1
+    with
+        regions
+            item
+                id &quot;Internet Banking System frame&quot;
+                name &quot;Internet Banking System&quot;
+                scope
+                    id &quot;Internet Banking System&quot;
+                members
+                    item
+                        id &quot;Web Application&quot;
+                    item
+                        id &quot;Single-Page Application&quot;
+                    item
+                        id &quot;API Application&quot;
+                    item
+                        id &quot;Database&quot;
+    element &quot;Web Application&quot; as c4.container
+        with
+            id &quot;Web Application&quot;
+            description &quot;[Java and Spring MVC] Delivers the static content.&quot;
+    element &quot;Single-Page Application&quot; as c4.container
+        with
+            id &quot;Single-Page Application&quot;
+            description &quot;[JavaScript and Angular] The banking UI.&quot;
+    element &quot;API Application&quot; as c4.container
+        with
+            id &quot;API Application&quot;
+            description &quot;[Java and Spring MVC] JSON/HTTPS API.&quot;
+    element &quot;Database&quot; as c4.store
+        with
+            id &quot;Database&quot;
+            description &quot;[Oracle] Stores user data.&quot;
+    element &quot;Personal Banking Customer&quot; as c4.person
+        with
+            description &quot;A customer of the bank.&quot;
+    element &quot;Mainframe Banking System&quot; as c4.system
+        with
+            description &quot;Core banking data.&quot;
+            metadata
+                x_c4tag
+                    tags
+                        item &quot;external&quot;
+    element &quot;Internet Banking System&quot; as c4.system
+        with
+            id &quot;Internet Banking System&quot;
+            description &quot;Lets customers view accounts.&quot;
+    connect &quot;Personal Banking Customer&quot; to &quot;Web Application&quot; as c4.rel : &quot;Visits bigbank.com using&quot;
+        with
+            description &quot;[HTTPS]&quot;
+    connect &quot;Web Application&quot; to &quot;Single-Page Application&quot; as c4.rel : &quot;Delivers to the customer&#x27;s web browser&quot;
+    connect &quot;Single-Page Application&quot; to &quot;API Application&quot; as c4.rel : &quot;Makes API calls to&quot;
+        with
+            description &quot;[JSON/HTTPS]&quot;
+    connect &quot;API Application&quot; to &quot;Mainframe Banking System&quot; as c4.rel : &quot;Makes API calls to&quot;
+        with
+            description &quot;[XML/HTTPS]&quot;
+    connect &quot;API Application&quot; to &quot;Database&quot; as c4.rel : &quot;Reads from and writes to&quot;
+        with
+            description &quot;[JDBC]&quot;</code></pre></div></div></section><section><h2>A component view</h2><div class="grid"><div><p class="eyebrow">Structurizr view 3</p><p>Components</p></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Components&quot; as c4.component@1
+    with
+        regions
+            item
+                id &quot;API Application frame&quot;
+                name &quot;API Application&quot;
+                scope
+                    id &quot;API Application&quot;
+                members
+                    item
+                        id &quot;Sign In Controller&quot;
+                    item
+                        id &quot;Security Component&quot;
+    element &quot;Sign In Controller&quot; as c4.component
+        with
+            id &quot;Sign In Controller&quot;
+            description &quot;[Spring MVC Rest Controller] Lets users sign in.&quot;
+    element &quot;Security Component&quot; as c4.component
+        with
+            id &quot;Security Component&quot;
+            description &quot;[Spring Bean] Sign-in logic.&quot;
+    element &quot;Single-Page Application&quot; as c4.container
+        with
+            description &quot;[JavaScript and Angular] The banking UI.&quot;
+    element &quot;Database&quot; as c4.store
+        with
+            description &quot;[Oracle] Stores user data.&quot;
+    element &quot;API Application&quot; as c4.container
+        with
+            id &quot;API Application&quot;
+            description &quot;JSON/HTTPS API.&quot;
+    connect &quot;Sign In Controller&quot; to &quot;Security Component&quot; as c4.rel : &quot;Uses&quot;
+    connect &quot;Single-Page Application&quot; to &quot;Sign In Controller&quot; as c4.rel : &quot;Makes API calls to&quot;
+        with
+            description &quot;[JSON/HTTPS]&quot;
+    connect &quot;Security Component&quot; to &quot;Database&quot; as c4.rel : &quot;Reads from and writes to&quot;
+        with
+            description &quot;[JDBC]&quot;</code></pre></div></div></section><section><h2>A dynamic view</h2><div class="grid"><div><p class="eyebrow">Structurizr view 4</p><p>SignIn</p></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;SignIn&quot; as c4.dynamic@1
+    element &quot;Single-Page Application&quot; as c4.container
+        with
+            description &quot;[JavaScript and Angular] The banking UI.&quot;
+    element &quot;Sign In Controller&quot; as uml.component
+        with
+            description &quot;[Spring MVC Rest Controller] Lets users sign in.&quot;
+    element &quot;Security Component&quot; as uml.component
+        with
+            description &quot;[Spring Bean] Sign-in logic.&quot;
+    element &quot;Database&quot; as database
+        with
+            description &quot;[Oracle] Stores user data.&quot;
+    connect &quot;Single-Page Application&quot; to &quot;Sign In Controller&quot; as uml.message : &quot;Submits credentials to&quot;
+        with
+            metadata
+                x_message
+                    seq &quot;1&quot;
+    connect &quot;Sign In Controller&quot; to &quot;Security Component&quot; as uml.message : &quot;Calls isAuthenticated() on&quot;
+        with
+            metadata
+                x_message
+                    seq &quot;2&quot;
+    connect &quot;Security Component&quot; to &quot;Database&quot; as uml.message : &quot;select * from users&quot;
+        with
+            metadata
+                x_message
+                    seq &quot;3&quot;</code></pre></div></div></section><section><h2>A deployment view</h2><div class="grid"><div><p class="eyebrow">Structurizr view 5</p><p>LiveDeployment</p></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;LiveDeployment&quot; as c4.deployment@1
+    with
+        regions
+            item
+                id &quot;Big Bank server frame&quot;
+                name &quot;Big Bank server&quot;
+                scope
+                    id &quot;Big Bank server&quot;
+                members
+                    item
+                        id &quot;Apache Tomcat&quot;
+                    item
+                        id &quot;Oracle&quot;
+            item
+                id &quot;Apache Tomcat frame&quot;
+                name &quot;Apache Tomcat&quot;
+                scope
+                    id &quot;Apache Tomcat&quot;
+                members
+                    item
+                        id &quot;Web Application&quot;
+                    item
+                        id &quot;API Application&quot;
+            item
+                id &quot;Oracle frame&quot;
+                name &quot;Oracle&quot;
+                scope
+                    id &quot;Oracle&quot;
+                members
+                    item
+                        id &quot;Database&quot;
+    element &quot;Web Application&quot; as uml.component
+        with
+            id &quot;Web Application&quot;
+            description &quot;[Java and Spring MVC] Delivers the static content.&quot;
+    element &quot;API Application&quot; as uml.component
+        with
+            id &quot;API Application&quot;
+            description &quot;[Java and Spring MVC] JSON/HTTPS API.&quot;
+    element &quot;Database&quot; as uml.component
+        with
+            id &quot;Database&quot;
+            description &quot;[Oracle] Stores user data.&quot;
+    element &quot;Big Bank server&quot; as uml.node
+        with
+            id &quot;Big Bank server&quot;
+            description &quot;[Ubuntu 16.04]&quot;
+    element &quot;Apache Tomcat&quot; as uml.node
+        with
+            id &quot;Apache Tomcat&quot;
+            description &quot;[Tomcat 8]&quot;
+    element &quot;Oracle&quot; as uml.node
+        with
+            id &quot;Oracle&quot;
+            description &quot;[Oracle 12c]&quot;</code></pre></div></div></section></main>
+<footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="https://scratchbird.ca" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="../assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p><span data-ddn-i18n="web.footer.copyright">© ScratchBird Software Inc. and DDN contributors.</span><br><a href="../license/index.html" rel="license" data-ddn-i18n="web.footer.licence">Free and open source — GPLv2 or later</a></p></div><span class="spacer"></span><p><a href="../guide/quick-start.html" data-ddn-i18n="web.footer.start">Start with a few lines</a> · <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation" data-ddn-i18n="web.footer.project">DDN project</a> · <a href="../projects/index.html" data-ddn-i18n="web.footer.projects">Associated projects</a> · <a href="../faq/index.html" data-ddn-i18n="web.footer.faq">FAQ</a> · <a href="../contact/index.html" data-ddn-i18n="web.footer.contact">Contact us</a> · <a href="../license/index.html" data-ddn-i18n="web.footer.sponsorship">Licence &amp; sponsorship</a></p><nav class="suite-links" aria-label="ScratchBird suite" data-ddn-i18n-aria-label="web.suite.label"><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver" data-ddn-i18n="web.suite.weaver">Weaver · commercial</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note" data-ddn-i18n="web.footer.note">DDN is free software for general public use, sponsored by ScratchBird Software Inc. Weaver is a separate commercial platform in the ScratchBird suite of systems software.</p></div></footer>
+<script src="../assets/ddn-languages.js"></script><script src="../assets/site.js"></script>
+</body></html>

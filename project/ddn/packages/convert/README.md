@@ -94,3 +94,17 @@ This package is the code behind all three: `fromMermaid(text)` is a plain synchr
 | EBNF | `railroad.syntax@1` | One rule per production. |
 
 Reported as unsupported, not guessed: ArchiMate, ditaa, and the other PlantUML types that have no DDN counterpart. One diagram of a file converts at a time (`--diagram N` on the command line). The preprocessor is not run: `!include`, `!if`, functions and procedures are reported; simple `!define` names are expanded; `skinparam`, themes, `hide`/`show` and sprites are reported as dropped.
+
+## Structurizr DSL
+
+`fromStructurizr(text, {view})` converts one view of a Structurizr DSL workspace (the first, or the one named by number or key) and reports the rest. A workspace holds a model and several views of it; each view becomes a C4 diagram, written by the same writer as the Mermaid and PlantUML C4 converters.
+
+| Structurizr view | DDN diagram type | Notes |
+|---|---|---|
+| `systemContext`, `systemLandscape` | `c4.context@1` | A landscape view draws every person and system (reported as approximated). |
+| `container` | `c4.container@1` | The system is the frame. |
+| `component` | `c4.component@1` | The container is the frame. |
+| `dynamic` | `c4.dynamic@1` | The steps listed in the view, numbered. |
+| `deployment` | `c4.deployment@1` | Nested deployment nodes with the container instances they hold. |
+
+People, software systems, containers, components, deployment environments and nodes, container and system instances, infrastructure nodes, relationships (including `this ->`), `include`/`exclude` of named elements and `*`, tags (`External`, `Existing System`, `Database`, `Queue`), `!constant` and `!identifiers hierarchical` are read. Relationships between inner elements are lifted to the nearest drawn elements, as Structurizr's implied relationships do. `styles`, themes, branding, `autoLayout`, groups and enterprises are reported as dropped; `filtered`, `custom` and `image` views, include expressions such as `->element->`, and `!include`, `!script`, `!plugin` and `!docs` are reported as unsupported.

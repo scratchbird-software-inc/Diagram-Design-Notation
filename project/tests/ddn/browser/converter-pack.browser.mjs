@@ -68,7 +68,20 @@ test('the command line converts PlantUML, picks a diagram with --diagram, and li
     const none = run(['plantuml', '-'], '@startarchimate\n@endarchimate\n');
     assert.equal(none.status, 1); assert.match(none.stderr, /Nothing was converted/);
     const list = run(['--list']).stdout;
-    assert.match(list, /Notations: mermaid, dot \(Graphviz DOT\), plantuml/); assert.match(list, /PlantUML diagram kinds:[\s\S]*sequence[\s\S]*ebnf/);
+    assert.match(list, /Notations: mermaid, dot \(Graphviz DOT\), plantuml, structurizr/); assert.match(list, /PlantUML diagram kinds:[\s\S]*sequence[\s\S]*ebnf/);
+});
+
+test('the command line converts Structurizr DSL, picks a view with --view (number or key), and reports the rest', async () => {
+    const {fromStructurizr} = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+    const DSL = 'workspace {\n model { u = person "User"\n s = softwareSystem "Shop" { w = container "Web" }\n u -> w "browses" }\n views { systemContext s "ctx" { include * }\n container s "cont" { include * } }\n}\n';
+    const first = run(['structurizr', '-'], DSL);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromStructurizr(DSL).ddn);
+    assert.match(first.stderr, /View 2 \("cont", container\) is not converted/);
+    const second = run(['structurizr', '-', '--view', 'cont'], DSL);
+    assert.equal(second.status, 0); assert.equal(second.stdout, fromStructurizr(DSL, {view: 'cont'}).ddn); assert.match(second.stdout, /c4\.container@1/);
+    assert.equal(run(['structurizr', '-', '--view', '2'], DSL).stdout, second.stdout);
+    const none = run(['structurizr', '-'], 'workspace { model { } }');
+    assert.equal(none.status, 1); assert.match(none.stderr, /no views[\s\S]*Nothing was converted/);
 });
 
 test('the command-line tool exits 1 when nothing converts, 2 when misused, and lists the diagram types', () => {
