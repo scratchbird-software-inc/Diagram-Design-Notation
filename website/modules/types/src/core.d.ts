@@ -162,7 +162,8 @@ export interface ConversionNote { readonly line: number; readonly kind: 'approxi
 /** DDN text converted from another notation, the chosen DDN diagram type, and a report of what was not carried exactly. */
 export interface ConversionResult { readonly ddn: string; readonly diagram: string; readonly profile?: string; readonly report: readonly ConversionNote[] }
 /** Converts one Mermaid diagram (flowchart, sequence, class, state or ER) to DDN. Meaning is carried; DDN does the layout. */
-export declare function fromMermaid(text: string): ConversionResult;
+/** Converters are an optional pack beside the tool page (ddn-convert.js), loaded on first use; without it the result says nothing was converted. */
+export declare function fromMermaid(text: string): Promise<ConversionResult>;
 /** Profile and command packs shipped by the native and complete editions. */
 export declare function createNativePack(registrations?: PackRegistrations): Pack;
 export declare function createCompletePack(registrations?: PackRegistrations): Pack;

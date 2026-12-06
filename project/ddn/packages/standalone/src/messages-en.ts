@@ -79,7 +79,7 @@ export const shellMessages = {
     'shell.mermaid.apply': 'Convert and open',
     'shell.mermaid.label': 'Mermaid text',
     'shell.mermaid.openFile': 'Open a .mmd file…',
-    'shell.mermaid.note': 'Flowcharts, sequence, class, state and ER diagrams are supported.',
+    'shell.mermaid.note': 'Supported: flowchart, sequence, class, state, ER, mind map, timeline, journey, Gantt, git graph, pie, XY, Sankey, quadrant, radar, treemap, block, packet, requirement and C4 diagrams.',
     'shell.mermaid.converted': 'Converted a Mermaid {diagram} to DDN ({profile})',
     'shell.mermaid.report.title': 'Mermaid import report',
     'shell.mermaid.report.intro': 'Meaning was carried over; DDN does its own layout. These were approximated or left out:',

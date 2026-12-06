@@ -24,4 +24,4 @@ import type { TextInput, VerifyTextOptions } from '../../verifier/src/text.js';
 // A fresh modular verifier each call, so profiles loaded since the last call are used.
 export const verifyText = (input: TextInput, options?: VerifyTextOptions) => verifyTextWith(() => createTextVerifier())(input, options);
 // Converters: Mermaid into DDN.
-export { fromMermaid } from '../../convert/src/index.js';
+export { fromMermaid } from './converter-pack.js';

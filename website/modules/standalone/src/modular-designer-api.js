@@ -23,5 +23,5 @@ import { createModularVerifier as createTextVerifier } from './modular-verifier.
 // A fresh modular verifier each call, so profiles loaded since the last call are used.
 export const verifyText = (input, options) => verifyTextWith(() => createTextVerifier())(input, options);
 // Converters: Mermaid into DDN.
-export { fromMermaid } from '../../convert/src/index.js';
+export { fromMermaid } from './converter-pack.js';
 //# sourceMappingURL=modular-designer-api.js.map

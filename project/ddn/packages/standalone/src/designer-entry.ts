@@ -1,4 +1,4 @@
-import { fromMermaid } from '../../convert/src/index.js';
+import { fromMermaid } from './converter-pack.js';
 import { createSourceSet, verifyText } from '../../runtime/src/native.js';
 import { createRuntime, createNativeRuntimeOptions as readOnlyOptions } from '../../runtime/src/native.js';
 import { createCommandService, createNativeCommandPack } from '../../runtime/src/commands.js';

@@ -157,12 +157,15 @@ test('ER: entities, attributes with keys and comments, crow\'s-foot cardinality 
 });
 
 test('unsupported types and empty input explain themselves', () => {
-    const r = fromMermaid('gantt\n    title Plan\n');
-    assert.equal(r.ddn, '');
-    assert.equal(r.report[0].kind, 'unsupported');
-    assert.match(r.report[0].message, /"gantt" diagram is not supported yet/);
+    // Step 2 added the other Mermaid types; the ones DDN has no counterpart for yet are still reported, never guessed.
+    for (const word of ['architecture-beta', 'kanban', 'zenuml']) {
+        const r = fromMermaid(word + '\n    title Plan\n');
+        assert.equal(r.ddn, '');
+        assert.equal(r.report[0].kind, 'unsupported');
+        assert.match(r.report[0].message, new RegExp(`"${word}" diagram is not supported yet`));
+    }
     assert.equal(fromMermaid('').report[0].message, 'No Mermaid diagram found');
-    assert.deepEqual([...MERMAID_TYPES].sort(), ['classDiagram', 'erDiagram', 'flowchart', 'graph', 'sequenceDiagram', 'stateDiagram', 'stateDiagram-v2']);
+    for (const word of ['flowchart', 'graph', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'stateDiagram-v2', 'erDiagram']) assert.ok(MERMAID_TYPES.includes(word), word);
 });
 
 test('the "Coming from Mermaid?" page shows exactly what the converter writes, and it verifies', async () => {

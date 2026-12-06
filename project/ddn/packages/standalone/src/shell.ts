@@ -38,7 +38,7 @@ export interface ShellFactories {
     initial?: { sources: SourceSet; view?: string | undefined; assets?: Readonly<Record<string, { text: string; mime: string }>> };
     ready?: (state: { viewer?: Viewer; designer?: Designer; verifier?: Verifier }) => void;
     /** Converters into DDN; given by editions that offer File > Import from Mermaid… (kept out of the viewers). */
-    fromMermaid?: (text: string) => ConversionResult;
+    fromMermaid?: (text: string) => ConversionResult | Promise<ConversionResult>;
 }
 const BLANK_DOCUMENT = '';
 const examples: Record<string, string> = {
@@ -514,7 +514,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         if (!convert || !await confirmReplace()) return;
         let wanted = true;
         const dialog = createStandardDialog(doc.body, {title: t('shell.mermaid.title'), applyLabel: t('shell.mermaid.apply'), onClose() {wanted = false;}, async onApply() {
-            const result = convert(text.value);
+            const result = await convert(text.value);
             if (!result.ddn) throw Error(result.report.map(note => note.message).join(' · ') || 'Nothing to convert.');
             if (!await loadSources({entry: 'main.ddn', files: [{id: 'main.ddn', text: result.ddn, revision: '0', encoding: 'utf-8', writable: true}]}, undefined, () => wanted)) return;
             await open(true);

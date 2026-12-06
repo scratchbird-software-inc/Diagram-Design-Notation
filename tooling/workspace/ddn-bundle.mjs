@@ -215,6 +215,17 @@ export function entryScript(entry, { namespace, workerEntry, workerPreloads = []
 }
 
 /** Preserve the portable single-file build; worker code is its own dependency closure. */
+/** A self-contained classic script for a library entry with no workers, no tools and no UI: the module registry plus a
+ * call to the entry. Used for optional packs that other pages load (the converters). */
+export function bundleLibrary(entry, label, { built, ts }) {
+    const inputs = { main: entry };
+    collectModules(inputs, { built, ts });
+    const optimized = optimizeEntries(inputs, { built, label });
+    const graph = collectModules(optimized.entries, { built: optimized.built, ts });
+    const loader = 'const require=(' + moduleLoader.toString() + ')(modules);';
+    return optimized.minifyStandalone('(()=>{"use strict";const modules=' + factories(graph, graph.modules.keys()) + ';' + loader + 'require(' + JSON.stringify(graph.entries.main) + ');})();');
+}
+
 export function bundle(entry, edition, { built, ts }) {
     const inputs={main:entry,worker:join(built,'standalone/src/'+(edition==='complete'?'complete-':'')+'worker-bootstrap.js')};
     collectModules(inputs,{built,ts});

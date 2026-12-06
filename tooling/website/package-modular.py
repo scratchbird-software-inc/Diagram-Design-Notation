@@ -9,6 +9,9 @@ manifest = json.loads((source / 'manifest.json').read_text())
 files = ['manifest.json', 'ddn-loader.js', 'viewer.html', 'designer.html', 'verifier.html',
          'LICENSE', 'NOTICE.md', 'ddn-fonts.js', 'ddn-fonts-manifest.json', 'ddn-fonts-LICENSES.txt']
 files += [chunk['file'] for chunk in manifest['chunks']]
+convert_index=source/'ddn-convert-index.json'
+if convert_index.exists():
+    files += ['ddn-convert.js', 'ddn-convert-index.json', json.loads(convert_index.read_text())['file']]
 language_index=source/'ddn-languages-index.json'
 if language_index.exists():
     files += ['ddn-languages.js', 'ddn-languages-index.json', *[language['file'] for language in json.loads(language_index.read_text())['languages']]]

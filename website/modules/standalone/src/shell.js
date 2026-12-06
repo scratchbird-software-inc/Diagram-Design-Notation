@@ -635,7 +635,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             return;
         let wanted = true;
         const dialog = createStandardDialog(doc.body, { title: t('shell.mermaid.title'), applyLabel: t('shell.mermaid.apply'), onClose() { wanted = false; }, async onApply() {
-                const result = convert(text.value);
+                const result = await convert(text.value);
                 if (!result.ddn)
                     throw Error(result.report.map(note => note.message).join(' · ') || 'Nothing to convert.');
                 if (!await loadSources({ entry: 'main.ddn', files: [{ id: 'main.ddn', text: result.ddn, revision: '0', encoding: 'utf-8', writable: true }] }, undefined, () => wanted))
