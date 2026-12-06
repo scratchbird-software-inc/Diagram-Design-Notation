@@ -89,6 +89,48 @@ export function graphLayout(nodes, links, settings = {}) {
     }
     else if (algorithm === 'layered') {
         intrinsic = true;
+        if (settings.compound && new Set(nodes.map(node => node.group ?? '')).size > 1) {
+            // Compound layout: a loop that passes through several groups would otherwise be held at one rank. Break
+            // loops instead (greedy ordering, Eades et al.): repeatedly take sinks to the end and sources to the front;
+            // inside a loop, take next the node with the most outgoing over incoming links still open, then the one
+            // the already-placed flow reaches most, then declaration order. Links that point backwards in that order
+            // are set aside for ranking, so the flow keeps its direction through every group.
+            const open = new Set(nodes.map((_, i) => i)), front = [], end = [];
+            const ins = (i) => incoming[i].filter(p => open.has(p)).length, outs = (i) => outgoing[i].filter(c => open.has(c)).length;
+            while (open.size) {
+                let moved = true;
+                while (moved) {
+                    moved = false;
+                    for (const i of [...open]) {
+                        if (!outs(i)) {
+                            end.unshift(i);
+                            open.delete(i);
+                            moved = true;
+                        }
+                        else if (!ins(i)) {
+                            front.push(i);
+                            open.delete(i);
+                            moved = true;
+                        }
+                    }
+                }
+                if (!open.size)
+                    break;
+                const reached = (i) => incoming[i].filter(p => !open.has(p) && front.includes(p)).length;
+                const next = [...open].sort((a, b) => (outs(b) - ins(b)) - (outs(a) - ins(a)) || reached(b) - reached(a) || a - b)[0];
+                front.push(next);
+                open.delete(next);
+            }
+            const position = new Map([...front, ...end].map((i, k) => [i, k])), back = new Set();
+            for (let i = 0; i < n; i++)
+                for (const child of outgoing[i])
+                    if (position.get(child) < position.get(i))
+                        back.add(i + '>' + child);
+            for (let i = 0; i < n; i++) {
+                outgoing[i] = outgoing[i].filter(child => !back.has(i + '>' + child));
+                incoming[i] = incoming[i].filter(parent => !back.has(parent + '>' + i));
+            }
+        }
         // Condense feedback loops into strongly connected components. Ranking
         // the acyclic component graph keeps a feedback stage together instead
         // of flattening a cyclic workflow or placing its leaves at rank zero.
@@ -166,10 +208,27 @@ export function graphLayout(nodes, links, settings = {}) {
             }
         const vertical = ['down', 'up'].includes(direction), spacing = vertical ? gap : rowGap, dimension = (i) => vertical ? nodes[i].bounds.width : nodes[i].bounds.height;
         const members = ranks.map(rank => rank.flatMap(id => groups[id])), spans = members.map(rank => rank.reduce((sum, i) => sum + dimension(i), 0) + Math.max(0, rank.length - 1) * spacing), maxSpan = Math.max(...spans);
-        members.forEach((rank, level) => { let cursor = (maxSpan - spans[level]) / 2; for (const i of rank) {
-            xy[i] = vertical ? { x: cursor, y: level * stepY + (height - nodes[i].bounds.height) / 2 } : { x: level * stepX + (width - nodes[i].bounds.width) / 2, y: cursor };
-            cursor += dimension(i) + spacing;
-        } });
+        if (settings.compound && new Set(nodes.map(node => node.group ?? '')).size > 1) {
+            // Compound layered layout: ranks come from the whole graph, so the flow keeps its direction through every
+            // group. Each group gets its own band across the flow, in the order groups first appear; within a band,
+            // each rank keeps the crossing-reduced order. Bands are separated by `group_gap`.
+            const bands = [...new Set(nodes.map(node => node.group ?? ''))], bandGap = Math.max(spacing, settings.group_gap ?? 100);
+            const inBand = (rank, band) => rank.filter(i => (nodes[i].group ?? '') === band);
+            let start = 0;
+            for (const band of bands) {
+                const rows = members.map(rank => inBand(rank, band)), span = Math.max(0, ...rows.map(row => row.reduce((sum, i) => sum + dimension(i), 0) + Math.max(0, row.length - 1) * spacing));
+                rows.forEach((row, level) => { let cursor = start + (span - (row.reduce((sum, i) => sum + dimension(i), 0) + Math.max(0, row.length - 1) * spacing)) / 2; for (const i of row) {
+                    xy[i] = vertical ? { x: cursor, y: level * stepY + (height - nodes[i].bounds.height) / 2 } : { x: level * stepX + (width - nodes[i].bounds.width) / 2, y: cursor };
+                    cursor += dimension(i) + spacing;
+                } });
+                start += span + bandGap;
+            }
+        }
+        else
+            members.forEach((rank, level) => { let cursor = (maxSpan - spans[level]) / 2; for (const i of rank) {
+                xy[i] = vertical ? { x: cursor, y: level * stepY + (height - nodes[i].bounds.height) / 2 } : { x: level * stepX + (width - nodes[i].bounds.width) / 2, y: cursor };
+                cursor += dimension(i) + spacing;
+            } });
     }
     else if (['tree', 'spanning_tree', 'mindmap', 'radial'].includes(algorithm)) {
         const children = nodes.map(() => []);

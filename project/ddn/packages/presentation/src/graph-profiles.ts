@@ -1334,7 +1334,14 @@ function layoutGraph(nodes: readonly ProjectedRecord[], edges: readonly Projecte
     const root=resolveRecord(all,declared.root,view.file),settings={algorithm,direction,gap:num(declared.gap,88),row_gap:num(declared.row_gap,76),columns:num(declared.columns,3),width:frame.width,height:frame.height,...(root?{root:positioned.find(n=>key(n)===refKey(root.ref))?.item.occurrence??''}:{}),hubs:positioned.filter(n=>n.definition.record.role==='fact').map(n=>n.item.occurrence)};
     let offset=0;const locations=new Map<string,Bounds>();
     const ancestry=(id:string,trail=new Set<string>()):string=>{const region=regions.find(r=>r.id===id);if(!region||trail.has(id))return '0000/'+id;const next=new Set(trail);next.add(id);const rank=String(regions.indexOf(region)+1).padStart(4,'0');return region.parent?ancestry(str(region.parent),next)+'/'+rank:rank;};
-    for(const [,group] of [...groups].sort(([a],[b])=>ancestry(a).localeCompare(ancestry(b)))){
+    const groupOrder=[...groups].sort(([a],[b])=>ancestry(a).localeCompare(ancestry(b)));
+    if(algorithm==='layered'&&groups.size>1){
+        // One layout over the whole graph (compound layered): a flow keeps its direction through the groups, and each
+        // group takes its own band across the flow (layout specification, compound layout).
+        const positions=graphLayout(groupOrder.flatMap(([id,group])=>group.map(node=>({id:node.item.occurrence,group:id,bounds:{...node.item.bounds,x:node.item.bounds.x-frame.x,y:node.item.bounds.y-frame.y},pinned:typeof node.appearance?.record.position==='object' && node.appearance.record.pinned!==false}))),links,{...settings,compound:true});
+        for(const [occurrence,pos] of positions)locations.set(occurrence,{...pos,x:frame.x+pos.x,y:frame.y+pos.y});
+    }
+    else for(const [,group] of groupOrder){
         const positions=graphLayout(group.map(node=>({id:node.item.occurrence,bounds:{...node.item.bounds,x:node.item.bounds.x-frame.x,y:node.item.bounds.y-frame.y},pinned:typeof node.appearance?.record.position==='object' && node.appearance.record.pinned!==false})),links,settings);
         let extent=0;
         for(const node of group){const pos=positions.get(node.item.occurrence)!;const vertical=['down','up'].includes(direction);const pin=typeof node.appearance?.record.position==='object' && node.appearance.record.pinned!==false;locations.set(node.item.occurrence,{...pos,x:frame.x+pos.x+(!pin&&vertical?offset:0),y:frame.y+pos.y+(!pin&&!vertical?offset:0)});extent=Math.max(extent,vertical?pos.x+pos.width:pos.y+pos.height);}

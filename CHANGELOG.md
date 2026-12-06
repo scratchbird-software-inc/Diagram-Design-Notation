@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Lay out grouped flows as one graph (drawing fix part 3, compound layered layout). Before this change, a view with regions, swimlanes or partitions placed each group on its own, so a flow passing through the groups lost its direction.
+  - **How it works:** elements are now ranked over the whole view, and each group takes its own band across the flow. Loops are broken by a greedy ordering, so a loop through several groups no longer holds them all at one rank.
+  - **Gallery:** crossings fall from 213 to 196.
+  - **Specification:** the procedure is written up in `standard/layout/compound-layout.md`.
+
 - Add a connector router (owner decision 2026-12-05). It replaces the drawing fix item's parts 4b, 5 and 6.
   - **How it works:** all orthogonal connectors in a view are routed together on a grid of corridors. Paths cost length, turns, crossings, touching other connectors and running along box margins. Connectors sharing a corridor are spread 16 px apart in the order with the fewest crossings, and free ends are spaced along box sides among ports.
   - **Frames:** frames (screens, pools, regions, composites) do not block lines.
