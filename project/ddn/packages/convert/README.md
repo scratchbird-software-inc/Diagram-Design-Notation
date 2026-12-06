@@ -5,8 +5,8 @@ Converters from other diagram notations into DDN.
 **Converters are standalone.** They are not part of the viewer or the designer. They are used in three ways:
 - **The converter page,** `ddn-converter.html`: a tool of its own. Paste or open a diagram, press Convert, copy or
   download the DDN, and read the report.
-- **The command line,** `ddn-convert.mjs`, which needs only Node: `node ddn-convert.mjs mermaid diagram.mmd > diagram.ddn`.
-  The report goes to standard error. Exit status: 0 converted, 1 nothing converted, 2 bad use. `--list` shows the types.
+- **The command line,** `ddn-convert.mjs`, which needs only Node: `node ddn-convert.mjs mermaid diagram.mmd > diagram.ddn`, or `node ddn-convert.mjs dot graph.gv > graph.ddn`.
+  The report goes to standard error. Exit status: 0 converted, 1 nothing converted, 2 bad use. `--list` shows the notations and Mermaid types.
 - **As an optional pack** (`ddn-convert.js` and `convert/pack.js`) that a page can load. The designer's *File › Import
   from Mermaid…* and `DDN.fromMermaid(text)` use it when it sits beside the designer page, and say so when it does not.
   `DDN.fromMermaid` is asynchronous because it loads the pack on first use.
@@ -43,6 +43,22 @@ This package is the code behind all three: `fromMermaid(text)` is a plain synchr
 | `packet-beta` | `packet.layout@1` |
 | `requirementDiagram` | `sysml.requirements@1` |
 | `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment` | `c4.context@1`, `c4.container@1`, `c4.component@1`, `c4.dynamic@1`, `c4.deployment@1` |
+
+## Graphviz DOT
+
+`fromDot(text)` reads one DOT graph or digraph (the first in the file):
+
+| DOT | DDN diagram type |
+|---|---|
+| a plain `graph` or `digraph` | `ddn@1`: boxes and connections (a directed edge is a dependency arrow, an undirected one a plain *associated* line) |
+| a `digraph` using flowchart shapes (`diamond`, `cylinder`, `parallelogram`, …) | `flow.documented@2`, written by the same code as the Mermaid flowchart converter |
+
+- **Carried:** node names and labels (`\n`, `\N`, quoted strings joined with `+`, HTML-like labels as plain text), edge
+  labels, `a -> b -> c` chains, `a -> {b c}` subgraph ends, clusters as groups, `rankdir` as the layout direction,
+  `strict` merging, `dir`/`arrowhead` for arrows.
+- **Reported, not carried:** colours, fonts, `rank=same`, ports, edge and node styles, and every other layout or styling
+  attribute; a second graph in the same file.
+- Broken input never throws: what was read before the error is kept, and the report says where it stopped.
 
 - Other Mermaid diagram types (`architecture-beta`, `kanban`, `zenuml`, …) return empty DDN and a "not supported yet" note; nothing is guessed.
 - Boundaries, styling, layout hints and other things DDN has no equivalent for are listed in the report, with their source line.

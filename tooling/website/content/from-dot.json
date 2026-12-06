@@ -1,0 +1,17 @@
+[
+  {
+    "title": "A dependency graph",
+    "dot": "digraph build {\n    rankdir=LR;\n    app -> lib [label=\"links\"];\n    app -> util;\n    lib -> util;\n    subgraph cluster_tests { label=\"Tests\"; unit; }\n    unit -> lib;\n}\n",
+    "ddn": "view \"build\" as ddn@1\n    with\n        layout\n            direction \"right\"\n        regions\n            item\n                id \"cluster_tests group\"\n                name \"Tests\"\n                members\n                    item\n                        id \"unit\"\n    element \"app\" as object\n    element \"lib\" as object\n    element \"util\" as object\n    element \"unit\" as object\n        with\n            id \"unit\"\n    connect \"app\" to \"lib\" as depends : \"links\"\n    connect \"app\" to \"util\" as depends\n    connect \"lib\" to \"util\" as depends\n    connect \"unit\" to \"lib\" as depends\n"
+  },
+  {
+    "title": "An undirected graph",
+    "dot": "graph friends {\n    Alice -- Bob -- Carol;\n    Alice -- Carol [label=\"sisters\"];\n}\n",
+    "ddn": "view \"friends\" as ddn@1\n    element \"Alice\" as object\n    element \"Bob\" as object\n    element \"Carol\" as object\n    connect \"Alice\" to \"Bob\" as assoc\n    connect \"Bob\" to \"Carol\" as assoc\n    connect \"Alice\" to \"Carol\" as assoc : \"sisters\"\n"
+  },
+  {
+    "title": "A flowchart",
+    "dot": "digraph checkout {\n    start [shape=oval, label=\"Start\"];\n    stock [shape=diamond, label=\"In stock?\"];\n    ship [label=\"Ship it\"];\n    done [shape=oval, label=\"Done\"];\n    start -> stock;\n    stock -> ship [label=\"yes\"];\n    stock -> done [label=\"no\"];\n    ship -> done;\n}\n",
+    "ddn": "view \"checkout\" as flow.documented@2\n    element \"start\" as flow.start : \"Start\"\n    element \"stock\" as flow.decision : \"In stock?\"\n    element \"ship\" as flow.process : \"Ship it\"\n    element \"done\" as flow.end : \"Done\"\n    connect \"start\" to \"stock\" as flow.next\n    connect \"stock\" to \"ship\" as flow.next : \"yes\"\n    connect \"stock\" to \"done\" as flow.next : \"no\"\n    connect \"ship\" to \"done\" as flow.next\n"
+  }
+]

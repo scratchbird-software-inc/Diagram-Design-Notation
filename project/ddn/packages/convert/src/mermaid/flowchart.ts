@@ -2,10 +2,10 @@
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'flow.documented@2';
-type Shape = 'rect' | 'round' | 'stadium' | 'subroutine' | 'cylinder' | 'circle' | 'double' | 'asymmetric' | 'rhombus' | 'hexagon' | 'lean-r' | 'lean-l' | 'trapezoid' | 'trapezoid-alt' | 'document' | 'other';
-interface Node { id: string; text?: string; shape?: Shape; line: number; group?: string }
-interface Edge { from: string; to: string; text?: string; kind: string; line: number }
-interface Group { id: string; title: string; members: string[]; line: number }
+export type Shape = 'rect' | 'round' | 'stadium' | 'subroutine' | 'cylinder' | 'circle' | 'double' | 'asymmetric' | 'rhombus' | 'hexagon' | 'lean-r' | 'lean-l' | 'trapezoid' | 'trapezoid-alt' | 'document' | 'other';
+export interface Node { id: string; text?: string; shape?: Shape; line: number; group?: string }
+export interface Edge { from: string; to: string; text?: string; kind: string; line: number }
+export interface Group { id: string; title: string; members: string[]; line: number }
 
 // Opening → [closing, shape]; longest openings first.
 const SHAPES: [string, string, Shape][] = [
@@ -136,6 +136,12 @@ export function flowchart(lines: Line[], title: string | undefined, notes: Notes
         }
     }
     for (const group of stack) notes.dropped(group.line, `Subgraph "${group.title}" is not closed with "end"`);
+    return writeFlowchart(nodes, edges, groups, direction, title, notes, 'flowchart');
+}
+
+/** The flowchart a parsed graph becomes: roles from shapes, groups as regions, everything approximated reported. Shared by the
+ * Mermaid and Graphviz DOT converters. `diagram` names the source diagram type in the result. */
+export function writeFlowchart(nodes: Map<string, Node>, edges: Edge[], groups: Group[], direction: string | undefined, title: string | undefined, notes: Notes, diagram: string): ConversionResult {
     // A subgraph used as a link end: link to its members instead is not possible without guessing, so report it.
     const groupIds = new Set(groups.map(g => g.id));
     const kept = edges.filter(edge => {
@@ -193,5 +199,5 @@ export function flowchart(lines: Line[], title: string | undefined, notes: Notes
         else if (edge.kind === 'dotted' || edge.kind === 'thick') notes.dropped(edge.line, `${edge.from} → ${edge.to}: ${edge.kind} line style not carried`);
         out.line(1, `connect ${q(ids.get(edge.from)!)} to ${q(ids.get(edge.to)!)} as flow.next` + (edge.text ? ' : ' + q(edge.text) : ''));
     }
-    return { ddn: out.toString(), diagram: 'flowchart', profile: PROFILE, report: notes.list };
+    return { ddn: out.toString(), diagram, profile: PROFILE, report: notes.list };
 }

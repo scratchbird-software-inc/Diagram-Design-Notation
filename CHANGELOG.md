@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Convert Graphviz DOT to DDN (converters, third part).
+  - **What becomes what:** a plain graph or digraph becomes a generic DDN diagram (`ddn@1`), with a directed edge as a dependency arrow (source depends on target) and an undirected edge as a plain *associated* line. A two-way edge becomes two arrows. A digraph that uses flowchart shapes (`diamond`, `cylinder`, `parallelogram`) becomes a documented flowchart, written by the same code as the Mermaid flowchart converter (now shared).
+  - **Carried:** names, labels (line breaks, `\N`, joined strings, HTML-like labels as text), edge labels, chains, `a -> {b c}`, clusters as groups, `rankdir`, `strict`, arrow directions. Colours, fonts, ports, `rank=same` and other styling and layout are reported as dropped, with their lines.
+  - **Where:** the converter page has a notation selector (its new texts are translated into the 14 languages), the command line is `node ddn-convert.mjs dot graph.gv`, and a "Coming from Graphviz?" page explains it with examples the converter wrote.
+  - **Robust:** broken input never throws. What was read before the error is kept, and the report says where it stopped.
+
 - Convert more Mermaid diagrams (converters, second part). 15 more diagram types now convert to DDN, so 20 do in all.
   - **Charts:** `pie`, `xychart-beta` (bar and line), `sankey-beta`, `quadrantChart`, `radar-beta` and `treemap-beta`.
   - **Time and structure:** `mindmap`, `timeline`, `journey`, `gantt` and `gitGraph`.

@@ -199,6 +199,11 @@ export function flowchart(lines, title, notes) {
     }
     for (const group of stack)
         notes.dropped(group.line, `Subgraph "${group.title}" is not closed with "end"`);
+    return writeFlowchart(nodes, edges, groups, direction, title, notes, 'flowchart');
+}
+/** The flowchart a parsed graph becomes: roles from shapes, groups as regions, everything approximated reported. Shared by the
+ * Mermaid and Graphviz DOT converters. `diagram` names the source diagram type in the result. */
+export function writeFlowchart(nodes, edges, groups, direction, title, notes, diagram) {
     // A subgraph used as a link end: link to its members instead is not possible without guessing, so report it.
     const groupIds = new Set(groups.map(g => g.id));
     const kept = edges.filter(edge => {
@@ -294,6 +299,6 @@ export function flowchart(lines, title, notes) {
             notes.dropped(edge.line, `${edge.from} → ${edge.to}: ${edge.kind} line style not carried`);
         out.line(1, `connect ${q(ids.get(edge.from))} to ${q(ids.get(edge.to))} as flow.next` + (edge.text ? ' : ' + q(edge.text) : ''));
     }
-    return { ddn: out.toString(), diagram: 'flowchart', profile: PROFILE, report: notes.list };
+    return { ddn: out.toString(), diagram, profile: PROFILE, report: notes.list };
 }
 //# sourceMappingURL=flowchart.js.map
