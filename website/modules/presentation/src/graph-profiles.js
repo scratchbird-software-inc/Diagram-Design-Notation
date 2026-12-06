@@ -1624,18 +1624,27 @@ function layoutGraph(nodes, edges, all, profile, frame, view, effective) {
     const locations = new Map();
     const ancestry = (id, trail = new Set()) => { const region = regions.find(r => r.id === id); if (!region || trail.has(id))
         return '0000/' + id; const next = new Set(trail); next.add(id); const rank = String(regions.indexOf(region) + 1).padStart(4, '0'); return region.parent ? ancestry(str(region.parent), next) + '/' + rank : rank; };
-    for (const [, group] of [...groups].sort(([a], [b]) => ancestry(a).localeCompare(ancestry(b)))) {
-        const positions = graphLayout(group.map(node => ({ id: node.item.occurrence, bounds: { ...node.item.bounds, x: node.item.bounds.x - frame.x, y: node.item.bounds.y - frame.y }, pinned: typeof node.appearance?.record.position === 'object' && node.appearance.record.pinned !== false })), links, settings);
-        let extent = 0;
-        for (const node of group) {
-            const pos = positions.get(node.item.occurrence);
-            const vertical = ['down', 'up'].includes(direction);
-            const pin = typeof node.appearance?.record.position === 'object' && node.appearance.record.pinned !== false;
-            locations.set(node.item.occurrence, { ...pos, x: frame.x + pos.x + (!pin && vertical ? offset : 0), y: frame.y + pos.y + (!pin && !vertical ? offset : 0) });
-            extent = Math.max(extent, vertical ? pos.x + pos.width : pos.y + pos.height);
-        }
-        offset += extent + 100;
+    const groupOrder = [...groups].sort(([a], [b]) => ancestry(a).localeCompare(ancestry(b)));
+    if (algorithm === 'layered' && groups.size > 1) {
+        // One layout over the whole graph (compound layered): a flow keeps its direction through the groups, and each
+        // group takes its own band across the flow (layout specification, compound layout).
+        const positions = graphLayout(groupOrder.flatMap(([id, group]) => group.map(node => ({ id: node.item.occurrence, group: id, bounds: { ...node.item.bounds, x: node.item.bounds.x - frame.x, y: node.item.bounds.y - frame.y }, pinned: typeof node.appearance?.record.position === 'object' && node.appearance.record.pinned !== false }))), links, { ...settings, compound: true });
+        for (const [occurrence, pos] of positions)
+            locations.set(occurrence, { ...pos, x: frame.x + pos.x, y: frame.y + pos.y });
     }
+    else
+        for (const [, group] of groupOrder) {
+            const positions = graphLayout(group.map(node => ({ id: node.item.occurrence, bounds: { ...node.item.bounds, x: node.item.bounds.x - frame.x, y: node.item.bounds.y - frame.y }, pinned: typeof node.appearance?.record.position === 'object' && node.appearance.record.pinned !== false })), links, settings);
+            let extent = 0;
+            for (const node of group) {
+                const pos = positions.get(node.item.occurrence);
+                const vertical = ['down', 'up'].includes(direction);
+                const pin = typeof node.appearance?.record.position === 'object' && node.appearance.record.pinned !== false;
+                locations.set(node.item.occurrence, { ...pos, x: frame.x + pos.x + (!pin && vertical ? offset : 0), y: frame.y + pos.y + (!pin && !vertical ? offset : 0) });
+                extent = Math.max(extent, vertical ? pos.x + pos.width : pos.y + pos.height);
+            }
+            offset += extent + 100;
+        }
     positioned = positioned.map(node => { const bounds = locations.get(node.item.occurrence) ?? node.item.bounds, m = node.item.transform, dx = bounds.x - node.item.bounds.x, dy = bounds.y - node.item.bounds.y; return { ...node, item: { ...node.item, bounds, transform: [m[0], m[1], m[2], m[3], m[4] + dx, m[5] + dy], hitTargets: node.item.hitTargets.map(hit => ({ ...hit, bounds: { ...hit.bounds, x: hit.bounds.x + dx, y: hit.bounds.y + dy } })) } }; });
     if (profile === 'ladder.basic@1') {
         const incoming = new Set(edges.map(edge => endEntry(edge, 1, positioned, all)).filter(Boolean).map(node => refKey(node.definition.ref))), roots = positioned.filter(node => !incoming.has(refKey(node.definition.ref)));

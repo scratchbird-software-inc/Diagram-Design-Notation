@@ -21,6 +21,8 @@ export interface LayoutSettings {
     readonly height?: number;
     readonly mindmapProfile?: boolean;
     readonly hubs?: readonly string[];
+    readonly compound?: boolean;
+    readonly group_gap?: number;
 }
 /** Deterministic client-side layouts. Every loop is bounded by model size or an
  * explicit relaxation count; authored pins always win over automatic placement. */
