@@ -91,6 +91,13 @@ test('the notation selector switches to Graphviz DOT: its own hint, its own supp
     await page.getByRole('button', {name: 'Convert', exact: true}).click();
     assert.match(await page.getByLabel('DDN text').inputValue(), /connect "app" to "lib" as depends : "links"/);
     assert.equal(await page.locator('#status').textContent(), 'Converted a Graphviz DOT digraph to DDN (ddn@1).');
+    await page.locator('#notation').selectOption('plantuml');
+    assert.equal(await page.getByLabel('Diagram text').getAttribute('placeholder'), 'Paste PlantUML text here (@startuml … @enduml)');
+    assert.match(await page.locator('#supported').textContent(), /Reads PlantUML: sequence, class/);
+    await page.getByLabel('Diagram text').fill('@startuml\nAlice -> Bob : hello\n@enduml\n');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /uml\.sequence@2/);
+    assert.match(await page.locator('#status').textContent(), /^Converted a PlantUML sequence to DDN \(uml\.sequence@2\)\.$/);
     await page.locator('#notation').selectOption('mermaid');
     assert.match(await page.locator('#supported').textContent(), /Supported Mermaid diagrams/);
     assert.equal(await page.getByLabel('DDN text').inputValue() !== '', true, 'the result stays until the next conversion');

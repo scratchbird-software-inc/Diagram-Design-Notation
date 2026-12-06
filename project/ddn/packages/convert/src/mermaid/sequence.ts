@@ -2,10 +2,14 @@
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'uml.sequence@2';
-interface Participant { id: string; title: string; actor: boolean; line: number }
-interface Message { from: string; to: string; text: string; sort: string; line: number; name?: string }
-interface Operand { guard?: string; messages: Message[]; fragments: Fragment[] }
-interface Fragment { operator: string; operands: Operand[]; line: number }
+/** A lifeline: `role` is the DDN element role ("object", "uml.actor", …); `activations` run between two messages. */
+export interface Participant { id: string; title: string; role: string; line: number; activations?: { from: Message; to?: Message }[] }
+/** `gate` marks a message from/to outside the diagram, `seq` its automatic number, `reply` a `return`; `before` is comment text written just before it. */
+export interface Message { from: string; to: string; text: string; sort: string; line: number; name?: string; gate?: 'source' | 'target'; seq?: string; reply?: boolean; before?: string[] }
+export interface Operand { guard?: string; messages: Message[]; fragments: Fragment[] }
+export interface Fragment { operator: string; operands: Operand[]; line: number }
+/** What a sequence diagram says, whatever notation it came from; `writeSequence` turns it into DDN. */
+export interface SequenceModel { participants: Map<string, Participant>; messages: Message[]; comments: string[]; root: Operand; trailing?: string[] }
 
 // Mermaid arrows, longest first → DDN message sort.
 const ARROWS: [string, string, string?][] = [
@@ -24,8 +28,8 @@ export function sequence(lines: Line[], title: string | undefined, notes: Notes)
     let boxes = 0;
     const participant = (id: string, line: number, actor = false, text?: string) => {
         const known = participants.get(id);
-        if (!known) participants.set(id, { id, title: text ?? id, actor, line });
-        else { if (text) known.title = text; if (actor) known.actor = true; }
+        if (!known) participants.set(id, { id, title: text ?? id, role: actor ? 'uml.actor' : 'object', line });
+        else { if (text) known.title = text; if (actor) known.role = 'uml.actor'; }
     };
     for (const { n, text } of lines.slice(1)) {
         const t = text.trim();
@@ -76,6 +80,12 @@ export function sequence(lines: Line[], title: string | undefined, notes: Notes)
         notes.unsupported(n, 'Statement not understood: ' + t);
     }
     if (stack.length > 1) notes.unsupported(stack[stack.length - 1]!.fragment?.line ?? 0, 'A block is not closed with "end"');
+    return writeSequence({ participants, messages, comments, root }, title, notes, PROFILE, 'sequenceDiagram');
+}
+
+/** Write a sequence model as DDN (uml.sequence@2): lifelines, messages in order, combined fragments on their first message. */
+export function writeSequence(model: SequenceModel, title: string | undefined, notes: Notes, profile: string, diagram: string): ConversionResult {
+    const { participants, messages, comments, root } = model;
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(title ?? 'Sequence');
     const ids = new Map([...participants.keys()].map(id => [id, names.name(id)]));
@@ -98,14 +108,20 @@ export function sequence(lines: Line[], title: string | undefined, notes: Notes)
         if (!anchor) { notes.dropped(fragment.line, `Empty "${fragment.operator}" block not carried`); continue; }
         holder.set(anchor, [...(holder.get(anchor) ?? []), fragment]);
     }
-    out.line(0, `view ${q(viewName)} as ${PROFILE}`);
-    for (const p of participants.values()) out.line(1, `element ${q(ids.get(p.id)!)} as ${p.actor ? 'uml.actor' : 'object'}` + (p.title !== ids.get(p.id) ? ' : ' + q(p.title) : ''));
+    out.line(0, `view ${q(viewName)} as ${profile}`);
+    for (const p of participants.values()) {
+        out.line(1, `element ${q(ids.get(p.id)!)} as ${p.role}` + (p.title !== ids.get(p.id) ? ' : ' + q(p.title) : ''));
+        const bars = (p.activations ?? []).map(a => ({ from: { id: a.from.name! }, ...(a.to ? { to: { id: a.to.name! } } : {}) }));
+        if (bars.length) out.line(2, 'with').block(3, { id: ids.get(p.id)!, metadata: { x_activation: bars } });
+    }
     for (const comment of comments) out.comment(1, comment);
     for (const message of messages) {
+        for (const comment of message.before ?? []) out.comment(1, comment);
         out.line(1, `connect ${q(ids.get(message.from)!)} to ${q(ids.get(message.to)!)} as uml.message named ${q(message.name!)}` + (message.text ? ' : ' + q(message.text) : ''));
         const fragments = (holder.get(message) ?? []).map(toRecord).filter(Boolean) as Record<string, unknown>[];
         if (fragments.length > 1) notes.approximated(message.line, `Several blocks start at the same message; only the first is kept`);
-        out.line(2, 'with').block(3, { id: message.name!, metadata: { x_message: { sort: message.sort }, ...(fragments[0] ? { x_fragment: fragments[0] } : {}) } });
+        out.line(2, 'with').block(3, { id: message.name!, metadata: { x_message: { sort: message.sort, ...(message.gate ? { gate: message.gate } : {}), ...(message.seq ? { seq: message.seq } : {}) }, ...(message.reply ? { x_return: true } : {}), ...(fragments[0] ? { x_fragment: fragments[0] } : {}) } });
     }
-    return { ddn: out.toString(), diagram: 'sequenceDiagram', profile: PROFILE, report: notes.list };
+    for (const comment of model.trailing ?? []) out.comment(1, comment);
+    return { ddn: out.toString(), diagram, profile, report: notes.list };
 }

@@ -1,8 +1,27 @@
 // Mermaid stateDiagram / stateDiagram-v2 → DDN state machine (state.flat@1, or state.composite@1 when states nest).
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
-interface State { id: string; title?: string; kind: 'state' | 'initial' | 'final'; parent?: string; line: number }
-interface Transition { from: string; to: string; text?: string; line: number }
+export type StateKind = 'state' | 'initial' | 'final' | 'choice' | 'forkjoin' | 'history' | 'deephistory' | 'entrypoint' | 'exitpoint';
+/** A state (or pseudostate) of a parsed state machine. The fields after `line` are used by the PlantUML converter only. */
+export interface State {
+    id: string; title?: string; kind: StateKind; parent?: string; line: number;
+    /** Display name for a pseudostate (history, choice, …) whose id is not something to show. */
+    label?: string;
+    /** Which concurrent region of its parent composite state the state is in (0 when the parent has just one). */
+    section?: number;
+    entry?: string; exit?: string; doing?: string; internal?: string[]; description?: string;
+}
+export interface Transition { from: string; to: string; text?: string; line: number; event?: string; guard?: string; effect?: string }
+export interface StateWrite {
+    /** The DDN profile; by default state.composite@1 when states nest, else state.flat@1. */
+    profile?: string;
+    /** The source diagram type named in the result. */
+    diagram?: string;
+    /** A layout direction already in DDN words (down, up, left, right). */
+    layout?: string;
+    /** Regions nest (each holds only its own states and names its parent) instead of holding every descendant. */
+    tree?: boolean;
+}
 
 export function stateDiagram(lines: Line[], title: string | undefined, notes: Notes): ConversionResult {
     const states = new Map<string, State>(), transitions: Transition[] = [], comments: string[] = [], scopes: string[] = [];
@@ -44,36 +63,64 @@ export function stateDiagram(lines: Line[], title: string | undefined, notes: No
         notes.unsupported(n, 'Statement not understood: ' + t);
     }
     if (scopes.length) notes.unsupported(0, 'A composite state is not closed with "}"');
+    return writeState(states, transitions, comments, direction ? { TB: 'down', TD: 'down', BT: 'up', LR: 'right', RL: 'left' }[direction] : undefined, title, notes);
+}
+
+const ROLES: Record<StateKind, string> = {
+    state: 'state.state', initial: 'state.initial', final: 'state.final', choice: 'state.choice', forkjoin: 'state.forkjoin',
+    history: 'state.history_shallow', deephistory: 'state.history_deep', entrypoint: 'state.entrypoint', exitpoint: 'state.exitpoint',
+};
+
+/** The state machine a parsed diagram becomes: states and pseudostates as elements, composite states as regions, transitions
+ * with their event, guard and effect. Shared by the Mermaid and PlantUML converters. */
+export function writeState(states: Map<string, State>, transitions: Transition[], comments: string[], layout: string | undefined, title: string | undefined, notes: Notes, options: StateWrite = {}): ConversionResult {
     const composite = [...states.values()].some(s => s.parent);
-    const profile = composite ? 'state.composite@1' : 'state.flat@1';
+    const profile = options.profile ?? (composite ? 'state.composite@1' : 'state.flat@1');
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(title ?? 'States');
     const ids = new Map<string, string>();
-    for (const s of states.values()) ids.set(s.id, names.name(s.kind === 'state' ? s.id : `${s.parent ? s.parent + ' ' : ''}${s.kind === 'initial' ? 'start' : 'end'}`));
+    for (const s of states.values()) ids.set(s.id, (s.kind === 'state' || !options.tree ? names : { name: (source: string) => names.fresh(source) }).name(s.label ?? (s.kind === 'state' ? s.id : s.kind === 'initial' || s.kind === 'final' ? `${s.parent ? s.parent + ' ' : ''}${s.kind === 'initial' ? 'start' : 'end'}` : s.id)));
     out.line(0, `view ${q(viewName)} as ${profile}`);
-    const layout = direction ? { TB: 'down', TD: 'down', BT: 'up', LR: 'right', RL: 'left' }[direction] : undefined;
-    const descendants = (id: string): string[] => [...states.values()].filter(s => s.parent === id).flatMap(s => [s.id, ...descendants(s.id)]);
+    const children = (id: string): State[] => [...states.values()].filter(s => s.parent === id);
+    const descendants = (id: string): string[] => children(id).flatMap(s => [s.id, ...descendants(s.id)]);
     const owners = [...new Set([...states.values()].map(s => s.parent).filter(Boolean) as string[])];
     const regionMembers = new Set<string>();
+    type Region = { id: string; name: string; scope?: { id: string }; members?: { id: string }[]; parent?: string };
+    const regionList: Region[] = [];
+    if (options.tree) {
+        const regionOf = new Map(owners.map(owner => [owner, names.fresh(owner + ' region')]));
+        for (const owner of owners) {
+            const own = children(owner), sections = [...new Set(own.map(s => s.section ?? 0))].sort((a, b) => a - b);
+            const parentOwner = states.get(owner)?.parent, id = regionOf.get(owner)!;
+            const region: Region = { id, name: states.get(owner)?.title ?? owner, scope: { id: ids.get(owner)! }, members: own.map(s => ({ id: ids.get(s.id)! })), ...(parentOwner && regionOf.has(parentOwner) ? { parent: regionOf.get(parentOwner)! } : {}) };
+            if (sections.length > 1) delete (region as { members?: unknown }).members;
+            regionList.push(region); own.forEach(s => regionMembers.add(s.id)); regionMembers.add(owner);
+            if (sections.length > 1) sections.forEach((section, k) => regionList.push({ id: names.fresh(`${owner} region ${k + 1}`), name: `${states.get(owner)?.title ?? owner} (region ${k + 1})`, scope: { id: ids.get(owner)! }, members: own.filter(s => (s.section ?? 0) === section).map(s => ({ id: ids.get(s.id)! })), parent: id }));
+        }
+    } else for (const owner of owners) {
+        const members = [owner, ...descendants(owner)]; members.forEach(m => regionMembers.add(m));
+        regionList.push({ id: names.fresh(owner + ' region'), name: states.get(owner)?.title ?? owner, scope: { id: ids.get(owner)! }, members: members.map(m => ({ id: ids.get(m)! })) });
+    }
     if (layout || owners.length) {
         out.line(1, 'with');
         if (layout) out.block(2, { layout: { direction: layout } });
-        if (owners.length) out.block(2, { regions: owners.map(owner => {
-            const members = [owner, ...descendants(owner)]; members.forEach(m => regionMembers.add(m));
-            return { id: names.fresh(owner + ' region'), name: states.get(owner)?.title ?? owner, scope: { id: ids.get(owner)! }, members: members.map(m => ({ id: ids.get(m)! })) };
-        }) });
+        if (owners.length) out.block(2, { regions: regionList });
     }
     for (const s of states.values()) {
-        const name = ids.get(s.id)!, role = s.kind === 'initial' ? 'state.initial' : s.kind === 'final' ? 'state.final' : 'state.state';
+        const name = ids.get(s.id)!, role = ROLES[s.kind];
         const shown = s.kind === 'state' ? s.title ?? s.id : undefined;
         out.line(1, `element ${q(name)} as ${role}` + (shown && shown !== name ? ' : ' + q(shown) : ''));
-        if (regionMembers.has(s.id)) out.line(2, 'with').block(3, { id: name });
+        const behaviour = { ...(s.entry ? { entry: s.entry } : {}), ...(s.exit ? { exit: s.exit } : {}), ...(s.doing ? { do: s.doing } : {}), ...(s.internal?.length ? { internal: s.internal } : {}) };
+        const props = { ...(regionMembers.has(s.id) ? { id: name } : {}), ...(s.description ? { description: s.description } : {}), ...(Object.keys(behaviour).length ? { metadata: { x_state: behaviour } } : {}) };
+        if (Object.keys(props).length) out.line(2, 'with').block(3, props);
     }
     for (const c of comments) out.comment(1, c);
     for (const tr of transitions) {
         const from = states.get(tr.from)!, to = states.get(tr.to)!;
         if (from.kind === 'final' || to.kind === 'initial') { notes.unsupported(tr.line, 'A transition into a start or out of an end cannot be drawn'); continue; }
         out.line(1, `connect ${q(ids.get(tr.from)!)} to ${q(ids.get(tr.to)!)} as state.transition` + (tr.text ? ' : ' + q(tr.text) : ''));
+        const detail = { ...(tr.event ? { event: tr.event } : {}), ...(tr.guard ? { guard: tr.guard } : {}), ...(tr.effect ? { effect: tr.effect } : {}) };
+        if (Object.keys(detail).length) out.line(2, 'with').block(3, { metadata: { x_transition: detail } });
     }
-    return { ddn: out.toString(), diagram: 'stateDiagram', profile, report: notes.list };
+    return { ddn: out.toString(), diagram: options.diagram ?? 'stateDiagram', profile, report: notes.list };
 }

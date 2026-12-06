@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming under GPLv2 or later, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>Coming from PlantUML? · DDN</title><link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script>try{let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(['light','dark','midnight','warm'].includes(q))n=q;if(['light','dark','midnight','warm'].includes(n))document.documentElement.dataset.theme=n;}catch{}</script></head>
+<body data-site-root="../"><a class="skip-link" href="#main" data-ddn-i18n="web.skip">Skip to content</a><header class="site-header"><div class="bar"><a class="wordmark" href="../index.html"><img class="logo" data-brand="ddn" src="../assets/brand/ddn-dark.svg" alt="DDN"><span class="name">Diagram Design Notation<small data-ddn-i18n="web.tagline">Design · describe · connect</small></span></a><nav class="site-nav" id="site-nav" aria-label="Main" data-ddn-i18n-aria-label="web.nav.label"><a href="../index.html" data-ddn-i18n="web.nav.home">Home</a><a href="../features/index.html" data-ddn-i18n="web.nav.features">Features</a><a href="../gallery/index.html" data-ddn-i18n="web.nav.gallery">Gallery</a><a href="../icons/index.html" data-ddn-i18n="web.nav.icons">Icons</a><a href="../guide/index.html" class="active" aria-current="page" data-ddn-i18n="web.nav.guide">Guide</a><a href="../reference/index.html" data-ddn-i18n="web.nav.reference">Reference</a><a href="../docs/index.html" data-ddn-i18n="web.nav.docs">Docs</a><a href="../standard/index.html" data-ddn-i18n="web.nav.standard">Standard</a><a href="../tools/index.html" data-ddn-i18n="web.nav.tools">Tools</a><a href="../download/index.html" data-ddn-i18n="web.nav.download">Download</a></nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" data-ddn-i18n="web.language.label">Language</span><select data-site-language aria-label="Language" data-ddn-i18n-aria-label="web.language.label"></select></label><label class="site-theme"><span class="sr-only" data-ddn-i18n="web.theme.label">Website theme</span><select data-site-theme aria-label="Website theme" data-ddn-i18n-aria-label="web.theme.label"><option value="system" data-ddn-i18n="web.theme.system">Follow this computer</option><option value="dark" data-ddn-i18n="web.theme.dark">Dark</option><option value="light" data-ddn-i18n="web.theme.light">Light</option><option value="midnight" data-ddn-i18n="web.theme.midnight">Midnight</option><option value="warm" data-ddn-i18n="web.theme.warm">Warm</option><option value="contrast-light" data-ddn-i18n="web.theme.contrast-light">High contrast light</option><option value="contrast-dark" data-ddn-i18n="web.theme.contrast-dark">High contrast dark</option></select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-ddn-i18n="web.menu">Menu</button></div></div><div class="project-bar" data-ddn-i18n-slots="web.project.bar">Free and open source · <a href="../license/index.html" rel="license" data-slot="licence" data-ddn-i18n="web.project.licence">GPLv2 or later</a> · Sponsored by <a href="https://scratchbird.ca" data-slot="sponsor">ScratchBird Software Inc.</a></div></header>
+<main id="main"><p class="eyebrow">Guide</p><h1 class="page-title">Coming from PlantUML? Welcome.</h1><p class="lede">PlantUML is one of the most widely used ways to write a diagram as text. DDN reads it too, and turns it into a diagram that DDN lays out and checks.</p><section><h2>Convert a diagram</h2><p>The converters are a tool of their own: use the <a href="../download/ddn-converter.html">DDN converter</a> page (choose <strong>PlantUML</strong>), or the command line: <code>node ddn-convert.mjs plantuml diagram.puml &gt; diagram.ddn</code> (the file is on the <a href="../download/index.html">download page</a>; the report goes to standard error; <code>--diagram 2</code> converts the second diagram of a file). The report lists everything that was approximated or left out, with its line.</p></section><section><h2>Which diagrams are read</h2><ul><li><strong>Behaviour:</strong> sequence, activity (new and old syntax), state, timing.</li><li><strong>Structure:</strong> class, object, entity (crow's foot), use case, component, deployment, network (nwdiag), C4.</li><li><strong>Outlines and data:</strong> mind map, WBS, Gantt, JSON, YAML, Chen ER, Salt wireframes, EBNF.</li></ul><p>A diagram kind DDN has no counterpart for (ArchiMate, ditaa, and a few others) is reported, never guessed.</p></section><section><h2>What carries over, and what changes</h2><ul><li><strong>Meaning carries over:</strong> every participant, message, class, member, state, transition, task and link.</li><li><strong>Positions do not:</strong> DDN lays the diagram out itself, the same way every time.</li><li><strong>Styling is reported:</strong> colours, <code>skinparam</code>, themes, sprites and links are listed in the report rather than copied, because DDN styles by diagram type and by your own settings.</li><li><strong>The preprocessor is not run:</strong> <code>!include</code>, <code>!if</code> and functions are reported. Simple <code>!define</code> names are expanded.</li></ul></section><section><h2>A sequence diagram</h2><div class="grid"><div><p class="eyebrow">PlantUML</p><pre><code>@startuml
+title Sign in
+actor User
+participant Web
+database Store
+User -&gt; Web : open page
+Web -&gt; Store : find user
+Store --&gt; Web : user
+alt password ok
+  Web --&gt; User : welcome
+else password wrong
+  Web --&gt; User : try again
+end
+@enduml</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Sign in&quot; as uml.sequence@2
+    element &quot;User&quot; as uml.actor
+    element &quot;Web&quot; as object
+    element &quot;Store&quot; as database
+    connect &quot;User&quot; to &quot;Web&quot; as uml.message named &quot;message 1&quot; : &quot;open page&quot;
+        with
+            id &quot;message 1&quot;
+            metadata
+                x_message
+                    sort &quot;synch&quot;
+    connect &quot;Web&quot; to &quot;Store&quot; as uml.message named &quot;message 2&quot; : &quot;find user&quot;
+        with
+            id &quot;message 2&quot;
+            metadata
+                x_message
+                    sort &quot;synch&quot;
+    connect &quot;Store&quot; to &quot;Web&quot; as uml.message named &quot;message 3&quot; : &quot;user&quot;
+        with
+            id &quot;message 3&quot;
+            metadata
+                x_message
+                    sort &quot;reply&quot;
+    connect &quot;Web&quot; to &quot;User&quot; as uml.message named &quot;message 4&quot; : &quot;welcome&quot;
+        with
+            id &quot;message 4&quot;
+            metadata
+                x_message
+                    sort &quot;reply&quot;
+                x_fragment
+                    operator &quot;alt&quot;
+                    operands
+                        item
+                            guard &quot;password ok&quot;
+                            messages
+                                item
+                                    id &quot;message 4&quot;
+                        item
+                            guard &quot;password wrong&quot;
+                            messages
+                                item
+                                    id &quot;message 5&quot;
+    connect &quot;Web&quot; to &quot;User&quot; as uml.message named &quot;message 5&quot; : &quot;try again&quot;
+        with
+            id &quot;message 5&quot;
+            metadata
+                x_message
+                    sort &quot;reply&quot;</code></pre></div></div></section><section><h2>A class diagram</h2><div class="grid"><div><p class="eyebrow">PlantUML</p><pre><code>@startuml
+interface Shape {
+  +area() : double
+}
+abstract class Base {
+  #name : String
+}
+class Circle {
+  -radius : double
+  +area() : double
+}
+Base &lt;|-- Circle
+Shape &lt;|.. Circle
+Circle &quot;1&quot; *-- &quot;many&quot; Point : points
+@enduml</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>element &quot;Shape area&quot; as field : &quot;area()&quot;
+    with
+        content
+            parent
+                id &quot;Shape&quot;
+            ordinal 0
+            datatype &quot;double&quot;
+        metadata
+            x_member
+                kind &quot;operation&quot;
+                visibility &quot;public&quot;
+element &quot;Base name&quot; as field : &quot;name&quot;
+    with
+        content
+            parent
+                id &quot;Base&quot;
+            ordinal 0
+            datatype &quot;String&quot;
+        metadata
+            x_member
+                kind &quot;attribute&quot;
+                visibility &quot;protected&quot;
+element &quot;Circle radius&quot; as field : &quot;radius&quot;
+    with
+        content
+            parent
+                id &quot;Circle&quot;
+            ordinal 0
+            datatype &quot;double&quot;
+        metadata
+            x_member
+                kind &quot;attribute&quot;
+                visibility &quot;private&quot;
+element &quot;Circle area&quot; as field : &quot;area()&quot;
+    with
+        content
+            parent
+                id &quot;Circle&quot;
+            ordinal 1
+            datatype &quot;double&quot;
+        metadata
+            x_member
+                kind &quot;operation&quot;
+                visibility &quot;public&quot;
+
+view &quot;Classes&quot; as uml.structure@2
+    element &quot;Shape&quot; as uml.interface
+        with
+            id &quot;Shape&quot;
+    element &quot;Base&quot; as uml.class : &quot;«abstract» Base&quot;
+        with
+            id &quot;Base&quot;
+    element &quot;Circle&quot; as uml.class
+        with
+            id &quot;Circle&quot;
+    connect &quot;Circle&quot; to &quot;Base&quot; as uml.generalization
+    connect &quot;Circle&quot; to &quot;Shape&quot; as uml.realization</code></pre></div></div></section><section><h2>An activity diagram</h2><div class="grid"><div><p class="eyebrow">PlantUML</p><pre><code>@startuml
+start
+:Read the order;
+if (In stock?) then (yes)
+  :Pack it;
+else (no)
+  :Back-order it;
+endif
+fork
+  :Print the label;
+fork again
+  :Send the email;
+end fork
+stop
+@enduml</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Activity&quot; as uml.activity@2
+    element &quot;Start&quot; as flow.start
+    element &quot;Read the order&quot; as flow.process
+    element &quot;In stock?&quot; as flow.decision
+    element &quot;Pack it&quot; as flow.process
+    element &quot;Back-order it&quot; as flow.process
+    element &quot;Merge&quot; as flow.merge
+    element &quot;Fork&quot; as flow.forkjoin
+    element &quot;Print the label&quot; as flow.process
+    element &quot;Send the email&quot; as flow.process
+    element &quot;Join&quot; as flow.forkjoin
+    element &quot;End&quot; as flow.end
+    connect &quot;Start&quot; to &quot;Read the order&quot; as uml.flow
+    connect &quot;Read the order&quot; to &quot;In stock?&quot; as uml.flow
+    connect &quot;In stock?&quot; to &quot;Pack it&quot; as uml.flow : &quot;yes&quot;
+    connect &quot;In stock?&quot; to &quot;Back-order it&quot; as uml.flow : &quot;no&quot;
+    connect &quot;Pack it&quot; to &quot;Merge&quot; as uml.flow
+    connect &quot;Back-order it&quot; to &quot;Merge&quot; as uml.flow
+    connect &quot;Merge&quot; to &quot;Fork&quot; as uml.flow
+    connect &quot;Fork&quot; to &quot;Print the label&quot; as uml.flow
+    connect &quot;Fork&quot; to &quot;Send the email&quot; as uml.flow
+    connect &quot;Print the label&quot; to &quot;Join&quot; as uml.flow
+    connect &quot;Send the email&quot; to &quot;Join&quot; as uml.flow
+    connect &quot;Join&quot; to &quot;End&quot; as uml.flow</code></pre></div></div></section><section><h2>A state diagram</h2><div class="grid"><div><p class="eyebrow">PlantUML</p><pre><code>@startuml
+[*] --&gt; Idle
+Idle --&gt; Running : start
+Running --&gt; Idle : stop
+Running --&gt; [*] : fail
+@enduml</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;States&quot; as uml.statemachine@1
+    element &quot;start&quot; as state.initial
+    element &quot;Idle&quot; as state.state
+    element &quot;Running&quot; as state.state
+    element &quot;end&quot; as state.final
+    connect &quot;start&quot; to &quot;Idle&quot; as state.transition
+    connect &quot;Idle&quot; to &quot;Running&quot; as state.transition : &quot;start&quot;
+        with
+            metadata
+                x_transition
+                    event &quot;start&quot;
+    connect &quot;Running&quot; to &quot;Idle&quot; as state.transition : &quot;stop&quot;
+        with
+            metadata
+                x_transition
+                    event &quot;stop&quot;
+    connect &quot;Running&quot; to &quot;end&quot; as state.transition : &quot;fail&quot;
+        with
+            metadata
+                x_transition
+                    event &quot;fail&quot;</code></pre></div></div></section><section><h2>A use case diagram</h2><div class="grid"><div><p class="eyebrow">PlantUML</p><pre><code>@startuml
+left to right direction
+actor Customer
+rectangle Shop {
+  usecase &quot;Browse&quot; as UC1
+  usecase &quot;Pay&quot; as UC2
+  usecase &quot;Check card&quot; as UC3
+}
+Customer --&gt; UC1
+Customer --&gt; UC2
+UC2 ..&gt; UC3 : &lt;&lt;include&gt;&gt;
+@enduml</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Use case diagram&quot; as uml.usecase@1
+    with
+        layout
+            direction &quot;right&quot;
+        regions
+            item
+                id &quot;Shop frame&quot;
+                name &quot;Shop&quot;
+                members
+                    item
+                        id &quot;Browse&quot;
+                    item
+                        id &quot;Pay&quot;
+                    item
+                        id &quot;Check card&quot;
+    element &quot;Customer&quot; as uml.actor
+    element &quot;Browse&quot; as uml.usecase
+        with
+            id &quot;Browse&quot;
+    element &quot;Pay&quot; as uml.usecase
+        with
+            id &quot;Pay&quot;
+    element &quot;Check card&quot; as uml.usecase
+        with
+            id &quot;Check card&quot;
+    connect &quot;Customer&quot; to &quot;Browse&quot; as uml.uses
+    connect &quot;Customer&quot; to &quot;Pay&quot; as uml.uses
+    connect &quot;Pay&quot; to &quot;Check card&quot; as uml.include</code></pre></div></div></section><section><h2>A mind map</h2><div class="grid"><div><p class="eyebrow">PlantUML</p><pre><code>@startmindmap
+* Plan the trip
+** Travel
+*** Flights
+*** Hotel
+-- Budget
+-- Packing
+@endmindmap</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Mind map&quot; as mindmap.basic@1
+    element &quot;Plan the trip&quot; as object
+    element &quot;Travel&quot; as object
+    element &quot;Flights&quot; as object
+    element &quot;Hotel&quot; as object
+    element &quot;Budget&quot; as object
+    element &quot;Packing&quot; as object
+    connect &quot;Plan the trip&quot; to &quot;Travel&quot; as assoc
+        with
+            id &quot;branch Travel&quot;
+    connect &quot;Travel&quot; to &quot;Flights&quot; as assoc
+    connect &quot;Travel&quot; to &quot;Hotel&quot; as assoc
+    connect &quot;Plan the trip&quot; to &quot;Budget&quot; as assoc
+        with
+            id &quot;branch Budget&quot;
+    connect &quot;Plan the trip&quot; to &quot;Packing&quot; as assoc
+        with
+            id &quot;branch Packing&quot;
+    use &quot;branch Travel&quot; named &quot;appearance:branch Travel&quot;
+        with
+            id &quot;appearance:branch Travel&quot;
+            route.source_side &quot;east&quot;
+    use &quot;branch Budget&quot; named &quot;appearance:branch Budget&quot;
+        with
+            id &quot;appearance:branch Budget&quot;
+            route.source_side &quot;west&quot;
+    use &quot;branch Packing&quot; named &quot;appearance:branch Packing&quot;
+        with
+            id &quot;appearance:branch Packing&quot;
+            route.source_side &quot;west&quot;</code></pre></div></div></section><section><h2>A Gantt chart</h2><div class="grid"><div><p class="eyebrow">PlantUML</p><pre><code>@startgantt
+Project starts 2026-03-02
+[Design] lasts 5 days
+[Build] lasts 10 days
+[Build] starts at [Design]&#x27;s end
+[Launch] happens at [Build]&#x27;s end
+@endgantt</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Schedule&quot; as timeline.basic@1
+    with
+        projection
+            options
+                records
+                    item
+                        id &quot;Design&quot;
+                    item
+                        id &quot;Build&quot;
+                    item
+                        id &quot;Launch&quot;
+                start &quot;metadata.x_record.start&quot;
+                end &quot;metadata.x_record.end&quot;
+                label &quot;title&quot;
+                dependencies
+                    item
+                        id &quot;Design before Build&quot;
+                    item
+                        id &quot;Build before Launch&quot;
+    element &quot;Design&quot; as activity
+        with
+            id &quot;Design&quot;
+            metadata
+                x_record
+                    start &quot;2026-03-02&quot;
+                    end &quot;2026-03-07&quot;
+                    duration &quot;5d&quot;
+    element &quot;Build&quot; as activity
+        with
+            id &quot;Build&quot;
+            metadata
+                x_record
+                    start &quot;2026-03-07&quot;
+                    end &quot;2026-03-17&quot;
+                    duration &quot;10d&quot;
+    element &quot;Launch&quot; as activity
+        with
+            id &quot;Launch&quot;
+            metadata
+                x_record
+                    start &quot;2026-03-17&quot;
+                    end &quot;2026-03-17&quot;
+                    milestone true
+    connect &quot;Design&quot; to &quot;Build&quot; as analysis.precedes
+        with
+            id &quot;Design before Build&quot;
+    connect &quot;Build&quot; to &quot;Launch&quot; as analysis.precedes
+        with
+            id &quot;Build before Launch&quot;</code></pre></div></div></section><section><h2>A C4 system context</h2><div class="grid"><div><p class="eyebrow">PlantUML</p><pre><code>@startuml
+!include &lt;C4/C4_Context&gt;
+Person(customer, &quot;Customer&quot;)
+System(shop, &quot;Online shop&quot;, &quot;Sells things&quot;)
+System_Ext(bank, &quot;Bank&quot;)
+Rel(customer, shop, &quot;Buys from&quot;)
+Rel(shop, bank, &quot;Takes payment from&quot;)
+@enduml</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;C4 view&quot; as c4.context@1
+    element &quot;Customer&quot; as c4.person
+    element &quot;Online shop&quot; as c4.system
+        with
+            description &quot;Sells things&quot;
+    element &quot;Bank&quot; as c4.system
+        with
+            metadata
+                x_c4tag
+                    tags
+                        item &quot;external&quot;
+    connect &quot;Customer&quot; to &quot;Online shop&quot; as c4.rel : &quot;Buys from&quot;
+    connect &quot;Online shop&quot; to &quot;Bank&quot; as c4.rel : &quot;Takes payment from&quot;</code></pre></div></div></section></main>
+<footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="https://scratchbird.ca" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="../assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p><span data-ddn-i18n="web.footer.copyright">© ScratchBird Software Inc. and DDN contributors.</span><br><a href="../license/index.html" rel="license" data-ddn-i18n="web.footer.licence">Free and open source — GPLv2 or later</a></p></div><span class="spacer"></span><p><a href="../guide/quick-start.html" data-ddn-i18n="web.footer.start">Start with a few lines</a> · <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation" data-ddn-i18n="web.footer.project">DDN project</a> · <a href="../projects/index.html" data-ddn-i18n="web.footer.projects">Associated projects</a> · <a href="../faq/index.html" data-ddn-i18n="web.footer.faq">FAQ</a> · <a href="../contact/index.html" data-ddn-i18n="web.footer.contact">Contact us</a> · <a href="../license/index.html" data-ddn-i18n="web.footer.sponsorship">Licence &amp; sponsorship</a></p><nav class="suite-links" aria-label="ScratchBird suite" data-ddn-i18n-aria-label="web.suite.label"><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver" data-ddn-i18n="web.suite.weaver">Weaver · commercial</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note" data-ddn-i18n="web.footer.note">DDN is free software for general public use, sponsored by ScratchBird Software Inc. Weaver is a separate commercial platform in the ScratchBird suite of systems software.</p></div></footer>
+<script src="../assets/ddn-languages.js"></script><script src="../assets/site.js"></script>
+</body></html>
