@@ -2,6 +2,8 @@ import type {Bounds} from '@ddn/types';
 import type {Viewer} from '@ddn/types/browser';
 import type {ViewerHandle} from '../../viewer/src/native.js';
 import {titleOf, type ProjectedRecord} from '../../presentation/src/native.js';
+import {t} from '../../viewer/src/i18n.js';
+import './messages-parts-en.js';
 
 /** Screen-sized editing affordances; capture uses the scene, never these DOM controls. */
 export function mountResizeHandles(viewer: Viewer, handle: ViewerHandle, options: {
@@ -39,7 +41,7 @@ export function mountResizeHandles(viewer: Viewer, handle: ViewerHandle, options
                 grip = document.createElementNS(NS, 'g'); grip.classList.add('ddn-element-resize');
                 grip.setAttribute('role', 'button'); grip.setAttribute('tabindex', '0');
                 const title = document.createElementNS(NS, 'title');
-                title.textContent = 'Drag to resize. Arrow keys resize; Shift uses smaller steps. Escape cancels a drag.';
+                title.textContent = t('resizeHandles.hint');
                 const pad = document.createElementNS(NS, 'rect'); pad.setAttribute('class', 'ddn-resize-pad');
                 for (const [key, value] of Object.entries({width: 20, height: 20, rx: 3})) pad.setAttribute(key, String(value));
                 const lines = document.createElementNS(NS, 'path'); lines.setAttribute('d', 'M6 16L16 6M11 16L16 11M16 16L16 16');
@@ -58,7 +60,7 @@ export function mountResizeHandles(viewer: Viewer, handle: ViewerHandle, options
                 grip.addEventListener('click', stopClick); grip.addEventListener('dblclick', stopClick);
                 group.append(grip);
             }
-            grip.setAttribute('aria-label', 'Resize ' + titleOf(entry.definition.record));
+            grip.setAttribute('aria-label', t('resizeHandles.resize', {title: titleOf(entry.definition.record)}));
             const b = options.bounds(entry);
             grip.setAttribute('transform', `translate(${b.x + b.width - 20 / scale} ${b.y + b.height - 20 / scale}) scale(${1 / scale})`);
             // The viewer rebuilds SVG children on zoom, font loads and redraws.

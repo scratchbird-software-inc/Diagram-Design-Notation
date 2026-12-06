@@ -1,3 +1,4 @@
+import './messages-parts-en.js';
 export interface GridData {
     readonly name: string;
     readonly columns: readonly {

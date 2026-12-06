@@ -35,7 +35,8 @@ const manifest = { contract: 'ddn-next-1', edition, optimization:{esbuild:optimi
 const modulePrefix = edition === 'native' ? './modules' : '../modules';
 for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     // Viewer gzip ceiling raised from 250 KiB to 256 KiB, then to 288 KiB, on 2026-12-03 (owner decisions); see standard/utilities/contracts/budgets.json.
-    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 288 * 1024],
+    // Raised from 288 KiB to 300 KiB on 2026-12-05 (owner decision, interface languages: the English message catalogues).
+    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 300 * 1024],
     ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 400 * 1024],
     // Verifier gzip ceiling raised from 100 KiB to 192 KiB on 2026-12-03 (owner decision, item V2); now enforced.
     ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 192 * 1024],

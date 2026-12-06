@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+import './messages-ui-en.js';
 import { fontFamily } from './fonts.js';
 import { textureBackground } from './texture.js';
 const synchronizers = new WeakMap();
@@ -61,7 +63,7 @@ export function choicePreview(document, value, kind) {
             if (v !== 'text')
                 add('path', { d: 'M31 23V12H56V23ZM37 27H50M44 23V27', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.3 });
             if (v === 'text')
-                add('text', { x: 44, y: 25, 'text-anchor': 'middle', 'font-size': 16, fill: 'currentColor' }, 'Name');
+                add('text', { x: 44, y: 25, 'text-anchor': 'middle', 'font-size': 16, fill: 'currentColor' }, t('ui.choice.sampleName'));
         });
     if (key.includes('shadow') || key.includes('paper') || key.includes('look') || key === 'drawing style')
         return svg(document, add => {

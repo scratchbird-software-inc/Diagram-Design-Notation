@@ -1,6 +1,7 @@
 import type { Diagnostic, Runtime, SourceSet, TaskOptions } from '@ddn/types';
 import type { Designer } from '@ddn/types/browser';
 export { replaceKeepingCaret } from '../../viewer/src/text-area.js';
+import './messages-parts-en.js';
 /** The working source set: the runtime's files with one file's text replaced. */
 export declare function withFileText(sources: SourceSet, file: string, text: string): SourceSet;
 /** Decode-only check: the diagnostics, and whether the text is free of errors. */

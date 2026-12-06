@@ -14,6 +14,9 @@ import {replaceKeepingCaret} from '../../viewer/src/text-area.js';
 import {findUICommand, commandEnabled, UI_COMMANDS_CHANGED} from '../../viewer/src/ui-commands.js';
 import {floatPanel, type Detached} from '../../viewer/src/popout.js';
 import {createMenuBar, openPopupMenu, type MenuItem, type MenuSpec} from './menus.js';
+import {diagnosticText, availableLocales, chooseLocale, currentLocale, directionOf, label as setLabel, onLocaleChange, relabel, setLocale, t, PSEUDO_LOCALES} from '../../viewer/src/i18n.js';
+import {shellMessages} from './messages-en.js';
+import './messages-diagnostics-en.js';
 
 interface Sample {entry: string; title?: string; views?: readonly {profile: string}[]}
 interface SiteHost {DDN_WEBSITE_CATALOGUE?: {corpus: readonly Sample[]}; DDN_SITE_INITIAL?: {sources: SourceSet; assets?: Record<string, {text: string; mime: string}>}}
@@ -45,6 +48,10 @@ const examples: Record<string, string> = {
     'Table': 'data Tasks\n    task:lt:60.owner:lt.status:ct\n    Design.Alex.Draft\n    Build.Sam.In-progress\nview Records as table.records@1\n    with\n        projection.options\n            records Tasks\n            columns 3\n            missing gap\n',
 };
 
+/** Catalogue keys for the starters' display names; the English names stay the identity of each example. */
+const STARTER_KEYS: Record<string, string> = {'ERD whiteboard': 'shell.starter.erd', 'Mind map': 'shell.starter.mindmap', 'Concept map': 'shell.starter.concept', 'Table': 'shell.starter.table'};
+const starterName = (name: string): string => t(STARTER_KEYS[name] ?? name);
+
 export function mountShell(factories: ShellFactories): void {
     const doc = document;
     const host = doc.defaultView as (Window & SiteHost) | null;
@@ -55,6 +62,15 @@ export function mountShell(factories: ShellFactories): void {
     const requestedTheme = query.get('theme');
     const urlTheme = requestedTheme === 'system' || UI_THEME_NAMES.includes(requestedTheme as UIThemeName) ? requestedTheme as UIThemeName | 'system' : undefined;
     const DISPLAY_KEY = 'ddn.display.v1';
+    // Interface language (part C): a saved choice wins, then ?lang=, then the computer's languages, then English.
+    // The page direction follows the language; the diagram itself stays left to right.
+    const LANGUAGE_KEY = 'ddn.language.v1';
+    const applyLanguage = (locale: string) => { setLocale(locale); doc.documentElement.lang = locale; doc.documentElement.dir = directionOf(locale); };
+    applyLanguage(chooseLocale({saved: (() => { try { return localStorage.getItem(LANGUAGE_KEY); } catch { return null; } })(), requested: query.get('lang'), preferred: doc.defaultView?.navigator.languages ?? []}));
+    const languageName = (locale: string): string => locale === 'en-XA' ? t('shell.language.pseudoAccented') : locale === 'ar-XB' ? t('shell.language.pseudoRtl') : (() => { try { return new Intl.DisplayNames([locale], {type: 'language'}).of(locale) ?? locale; } catch { return locale; } })();
+    /** Empty a labelled element and forget its key, so a later language change does not bring the old text back. */
+    const clearLabel = (element: Element) => { element.textContent = ''; element.removeAttribute('data-ddn-i18n'); element.removeAttribute('data-ddn-i18n-params'); };
+    const chooseLanguage = (locale: string) => { applyLanguage(locale); try { localStorage.setItem(LANGUAGE_KEY, locale); } catch { /* Preferences are optional. */ } };
     const display: {theme?: UIThemeName | 'system'; presentation?: UIPresentationName; textScale?: number; focusWidth?: number} = (() => { try { return JSON.parse(localStorage.getItem(DISPLAY_KEY) ?? '{}') ?? {}; } catch { return {}; } })();
     // The earlier "High contrast" switch becomes the high-contrast profile, so a saved choice is kept.
     try { if (!display.presentation && JSON.parse(localStorage.getItem('ddn.view.v1') ?? '{}')?.contrast) display.presentation = host?.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'contrast-dark' : 'contrast-light'; } catch { /* Preferences are optional. */ }
@@ -73,7 +89,9 @@ export function mountShell(factories: ShellFactories): void {
     // The diagram keeps keyboard focus and its screen-reader text.
     const diagramOnly = factories.mode === 'viewer' && query.get('display') === 'diagram';
     if (diagramOnly) doc.body.dataset.ddnDisplay = 'diagram';
-    doc.title = 'DDN ' + (isDesigner ? 'Designer' : isVerifier ? 'Verifier' : 'Viewer');
+    const titleKey = isDesigner ? 'shell.title.designer' : isVerifier ? 'shell.title.verifier' : 'shell.title.viewer';
+    doc.title = t(titleKey);
+    onLocaleChange(() => { doc.title = t(titleKey); });
     const style = doc.createElement('style');
     style.textContent = `
 :root{font-family:Inter,system-ui,sans-serif;color:var(--ddn-ui-text);background:var(--ddn-ui-bg)}
@@ -115,7 +133,7 @@ button>svg,.app-source-heading>svg{width:16px;height:16px;flex:none}select,input
 .app-zoom{display:flex;align-items:center;gap:2px;flex:none}.app-zoom[hidden]{display:none}.app-zoom button{min-height:22px;padding:1px 7px;font-size:11px;border-color:transparent;background:transparent}.app-zoom .app-zoom-value{min-width:62px;font-variant-numeric:tabular-nums;border-color:var(--ddn-ui-border)}
 .app-bar{position:relative}.app-bar:has(.app-menubar[data-open]){z-index:55}.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar),.app-surface[data-ddn-quick=hidden] .ddn-designer-toolbar{height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden;visibility:hidden}
 /* Item 1.18: with menus, the viewer toolbar row comes back only for DDNA playback, showing just that group. */
-.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar):has(>.ddn-toolbar-group[aria-label=Animation]:not([hidden])){height:auto;min-height:0;padding:6px 10px;border-bottom:1px solid var(--ddn-ui-border);overflow:visible;visibility:visible}.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar)>:not(.ddn-toolbar-group[aria-label=Animation]){display:none}
+.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar):has(>.ddn-toolbar-group[data-ddn-i18n-aria-label="viewer.group.animation"]:not([hidden])){height:auto;min-height:0;padding:6px 10px;border-bottom:1px solid var(--ddn-ui-border);overflow:visible;visibility:visible}.app-surface[data-ddn-menus] .ddn-viewer>.ddn-viewer-toolbar:not(.ddn-designer-toolbar)>:not(.ddn-toolbar-group[data-ddn-i18n-aria-label="viewer.group.animation"]){display:none}
 .app-surface[data-ddn-outline=hidden] .ddn-viewer-outline{display:none}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left]){grid-template-columns:minmax(0,1fr)}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left]) .ddn-viewer-stage{grid-column:1}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left])[data-ddn-dock-right]{grid-template-columns:minmax(0,1fr) 320px}.app-surface[data-ddn-outline=hidden] .ddn-viewer:not([data-ddn-dock-left])[data-ddn-dock-right] .ddn-designer-dock-right{grid-column:2}
 body[data-ddn-status=hidden] .app-status{display:none}
 body[data-ddn-display=diagram] :is(.app-source,.app-tools,.app-bar,.app-status,.app-toasts,.app-site-slot){display:none!important}body[data-ddn-display=diagram] .app-main{display:block;flex:none;height:100dvh;min-height:200px;padding:0}body[data-ddn-display=diagram] .app-surface{height:100%;border:0;border-radius:0;box-shadow:none}
@@ -145,10 +163,11 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     const brandCopy = doc.createElement('div');
     brandCopy.className = 'app-brand-copy';
     const brand = doc.createElement('strong');
-    brand.textContent = doc.title;
+    setLabel(brand, titleKey);
     const sub = doc.createElement('small');
-    sub.textContent = (factories.edition === 'complete' ? 'Complete profile edition' : 'Native edition') + ' · ddn-next-1 · everything runs locally';
-    brandGroup.title = sub.textContent;
+    const brandParams = {edition: factories.edition === 'complete' ? '@shell.edition.complete' : '@shell.edition.native'};
+    setLabel(sub, 'shell.brand.subtitle', 'text', brandParams);
+    setLabel(brandGroup, 'shell.brand.subtitle', 'title', brandParams);
     brandCopy.append(brand, sub);
     brandGroup.append(mark, brandCopy);
     bar.append(brandGroup);
@@ -161,27 +180,28 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     bar.append(interfaceControls);
     const tools = doc.createElement('nav');
     tools.className = 'app-tools';
-    tools.setAttribute('aria-label', 'Document controls');
+    setLabel(tools, 'shell.tools.label', 'aria-label');
     const main = doc.createElement('main');
     main.className = 'app-main';
     const panel = doc.createElement('section');
     panel.className = 'app-source';
-    panel.setAttribute('aria-label', 'DDN source');
+    setLabel(panel, 'shell.source.label', 'aria-label');
     const sourceLabel = doc.createElement('label');
-    sourceLabel.textContent = 'DDN source';
+    setLabel(sourceLabel, 'shell.source.label');
     const sourceHeading = doc.createElement('div');
     sourceHeading.className = 'app-source-heading';
     const sourceKind = doc.createElement('small');
     sourceKind.className = 'app-source-kind';
-    sourceKind.textContent = factories.mode === 'viewer' ? 'Read only' : 'Source';
+    setLabel(sourceKind, factories.mode === 'viewer' ? 'shell.source.readOnly' : 'shell.source.kind');
     sourceHeading.append(uiIcon(doc, 'code'), sourceLabel, sourceKind);
     const sourceToolbar = doc.createElement('div');
     sourceToolbar.className = 'app-source-toolbar';
     sourceToolbar.setAttribute('role', 'toolbar');
-    sourceToolbar.setAttribute('aria-label', 'Source actions');
+    setLabel(sourceToolbar, 'shell.source.actions', 'aria-label');
     const editor = doc.createElement('textarea');
+    editor.dir = 'ltr'; // DDN source is code: it stays left to right in a right-to-left interface.
     editor.id = 'ddn-source';
-    editor.setAttribute('aria-label', 'DDN source');
+    setLabel(editor, 'shell.source.label', 'aria-label');
     editor.spellcheck = false;
     editor.readOnly = factories.mode === 'viewer';
     editor.wrap = 'off';
@@ -189,22 +209,23 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     const diagnosticsList = doc.createElement('div');
     diagnosticsList.className = 'app-diagnostics';
     diagnosticsList.setAttribute('role', 'list');
-    diagnosticsList.setAttribute('aria-label', 'Source problems');
+    setLabel(diagnosticsList, 'shell.source.problems', 'aria-label');
     const sourceNote = doc.createElement('div');
     sourceNote.className = 'app-note';
-    sourceNote.append(doc.createTextNode(isDesigner ? 'Indent with spaces · ' : 'Indent with spaces. '));
-    if (isDesigner) {
-        const k1 = doc.createElement('kbd'); k1.textContent = 'Ctrl+Enter';
-        const k2 = doc.createElement('kbd'); k2.textContent = 'Esc';
-        const k3 = doc.createElement('kbd'); k3.textContent = 'Tab';
-        sourceNote.append(k1, doc.createTextNode(' applies · '), k2, doc.createTextNode(' then '), k3, doc.createTextNode(' leaves the editor. Nothing is uploaded; work is kept in this browser.'));
-    }
-    else
-        sourceNote.append(doc.createTextNode('Nothing is uploaded; processing is local to this page.'));
+    // One translatable sentence; the key names inside it are <kbd> elements, so the note is rebuilt on a language change.
+    const renderSourceNote = () => {
+        sourceNote.replaceChildren();
+        for (const [index, part] of t(isDesigner ? 'shell.source.note.designer' : 'shell.source.note.reader').split(/\{(apply|escape|tab)\}/).entries()) {
+            if (index % 2 === 0) { if (part) sourceNote.append(doc.createTextNode(part)); continue; }
+            const kbd = doc.createElement('kbd'); kbd.textContent = part === 'apply' ? 'Ctrl+Enter' : part === 'escape' ? 'Esc' : 'Tab'; sourceNote.append(kbd);
+        }
+    };
+    renderSourceNote();
+    onLocaleChange(renderSourceNote);
     panel.append(sourceHeading, sourceToolbar, editor, diagnosticsList, sourceNote);
     const surface = doc.createElement('section');
     surface.className = 'app-surface';
-    surface.setAttribute('aria-label', isVerifier ? 'Verification results' : 'Diagram workspace');
+    setLabel(surface, isVerifier ? 'shell.surface.results' : 'shell.surface.workspace', 'aria-label');
     main.append(panel, surface);
     const status = doc.createElement('footer');
     status.className = 'app-status';
@@ -232,8 +253,8 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     function workingSources(): SourceSet {return {entry: documentEntry, files: [...files.values()].map(file => file.id === entry && file.text !== editor.value ? {...file, text: editor.value, originalBytes: new TextEncoder().encode(editor.value)} : file)};}
     function contentState() {const source = workingSources(); return JSON.stringify([source.entry, source.files.map(file => [file.id, file.text]).sort((a,b) => String(a[0]).localeCompare(String(b[0])))]);}
     function markClean() {cleanState = contentState(); setDirty(false);}
-    function clearRecovery() {pendingRecovery = undefined; recoveryBanner?.remove(); recoveryBanner = undefined; clearTimeout(draftTimer); try {localStorage.removeItem(DRAFT_KEY);} catch {} savedIndicator.textContent = '';}
-    const setDirty = (value: boolean) => { dirty = isDesigner && value; doc.documentElement.dataset.ddnDirty = String(value); dirtyLabel.dataset.state = value ? 'dirty' : 'clean'; dirtyLabel.textContent = value ? 'Unsaved changes' : ''; };
+    function clearRecovery() {pendingRecovery = undefined; recoveryBanner?.remove(); recoveryBanner = undefined; clearTimeout(draftTimer); try {localStorage.removeItem(DRAFT_KEY);} catch {} clearLabel(savedIndicator);}
+    const setDirty = (value: boolean) => { dirty = isDesigner && value; doc.documentElement.dataset.ddnDirty = String(value); dirtyLabel.dataset.state = value ? 'dirty' : 'clean'; if (value) setLabel(dirtyLabel, 'shell.dirty.unsaved'); else clearLabel(dirtyLabel); };
     let cancellation: {aborted: boolean; listeners: Set<() => void>} | undefined;
     const verifier = isVerifier ? factories.verifier(factories.options()) : undefined;
     const toast = (text: string, kind = 'info') => {
@@ -247,12 +268,19 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         setTimeout(() => { item.remove(); }, kind === 'error' ? 7000 : 3800);
     };
     const showError = (error: unknown) => { status.classList.add('app-error'); statusText.textContent = error instanceof Error ? error.message : String(error); toast(statusText.textContent, 'error'); };
-    const notify = (text: string) => { status.classList.remove('app-error'); statusText.textContent = text; };
+    // A status message can name its catalogue key, so it is re-rendered when the language changes.
+    let statusKey: string | undefined;
+    const notify = (text: string, key?: string) => { status.classList.remove('app-error'); statusText.textContent = text; statusKey = key; };
     const iconFor: Record<string, string> = { 'Open files…': 'folder', 'Open a sample…': 'layers', 'New diagram…': 'plus', 'Verify': 'check', 'Open': 'eye', 'Apply source': 'pen', 'Reload source': 'code', 'Download report': 'download', 'Download .ddn': 'download', 'Export SVG': 'download', 'Export PNG': 'download', 'Export JSON': 'download', 'Export Markdown': 'download', 'Export CSV': 'download', 'Download assets': 'download', 'Keyboard shortcuts': 'info' };
-    const makeButton = (text: string, action: () => void | Promise<void>, host: HTMLElement = tools) => {
+    // `key` is the catalogue key; its English text names the icon and the primary style, and the caption sits in its own
+    // span so a language change re-labels it without removing the icon.
+    const makeButton = (key: keyof typeof shellMessages, action: () => void | Promise<void>, host: HTMLElement = tools) => {
+        const text: string = shellMessages[key];
         const result = doc.createElement('button');
         result.type = 'button';
-        result.textContent = text;
+        const caption = doc.createElement('span');
+        setLabel(caption, key);
+        result.append(caption);
         if (iconFor[text])
             result.prepend(uiIcon(doc, iconFor[text]));
         if (['Verify', 'Open', 'Apply source'].includes(text))
@@ -261,14 +289,14 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         host.append(result);
         return result;
     };
-    const labelled = (label: string, control: HTMLElement, host: HTMLElement = tools) => { const tag = doc.createElement('label'); tag.append(doc.createTextNode(label), control); host.append(tag); return tag; };
+    const labelled = (key: string, control: HTMLElement, host: HTMLElement = tools) => { const tag = doc.createElement('label'), caption = doc.createElement('span'); setLabel(caption, key); tag.append(caption, control); host.append(tag); return tag; };
     // ----- Source drawer: docked at the left, collapses to a rail, resizes, floats or pops out -----
     panel.id = 'ddn-source-panel';
     const collapseSource = doc.createElement('button');
     collapseSource.type = 'button';
     collapseSource.className = 'app-source-collapse';
-    collapseSource.setAttribute('aria-label', 'Hide source');
-    collapseSource.title = 'Collapse the source drawer to a rail, widening the diagram (Ctrl+\\)';
+    setLabel(collapseSource, 'shell.source.hide', 'aria-label');
+    setLabel(collapseSource, 'shell.source.hide.title', 'title', {shortcut: 'Ctrl+\\'});
     collapseSource.append(uiIcon(doc, 'arrow-left'));
     collapseSource.setAttribute('aria-expanded', 'true');
     collapseSource.setAttribute('aria-controls', panel.id);
@@ -277,9 +305,9 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     rail.className = 'app-rail';
     const expandSource = doc.createElement('button');
     expandSource.type = 'button';
-    expandSource.append(uiIcon(doc, 'code'), doc.createTextNode('Source'));
-    expandSource.setAttribute('aria-label', 'Show source');
-    expandSource.title = 'Open the source drawer (Ctrl+\\)';
+    expandSource.append(uiIcon(doc, 'code'), setLabel(doc.createElement('span'), 'shell.source.kind'));
+    setLabel(expandSource, 'shell.source.show', 'aria-label');
+    setLabel(expandSource, 'shell.source.show.title', 'title', {shortcut: 'Ctrl+\\'});
     expandSource.setAttribute('aria-expanded', 'false');
     expandSource.setAttribute('aria-controls', panel.id);
     rail.append(expandSource);
@@ -288,9 +316,9 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     splitter.tabIndex = 0;
     splitter.setAttribute('role', 'separator');
     splitter.setAttribute('aria-orientation', 'vertical');
-    splitter.setAttribute('aria-label', 'Source drawer width');
+    setLabel(splitter, 'shell.splitter.label', 'aria-label');
     splitter.setAttribute('aria-controls', panel.id);
-    splitter.title = 'Drag to resize the source drawer, or focus and use the arrow keys';
+    setLabel(splitter, 'shell.splitter.title', 'title');
     main.prepend(rail);
     panel.after(splitter);
     const VIEW_KEY = 'ddn.view.v1';
@@ -334,14 +362,14 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     const documentToggle = doc.createElement('button');
     documentToggle.className = 'app-document-toggle';
     documentToggle.type = 'button';
-    documentToggle.append(uiIcon(doc, 'folder'), doc.createTextNode('Document tools'));
+    documentToggle.append(uiIcon(doc, 'folder'), setLabel(doc.createElement('span'), 'shell.tools.toggle'));
     documentToggle.setAttribute('aria-controls', tools.id);
     documentToggle.setAttribute('aria-expanded', 'false');
     interfaceControls.append(documentToggle);
     documentToggle.addEventListener('click', () => { const expanded = tools.dataset.expanded !== 'true'; tools.dataset.expanded = String(expanded); documentToggle.setAttribute('aria-expanded', String(expanded)); });
     const fileSelect = doc.createElement('select');
-    fileSelect.setAttribute('aria-label', 'Source file');
-    fileSelect.title = 'Which file of the document the source panel shows';
+    setLabel(fileSelect, 'shell.file.select', 'aria-label');
+    setLabel(fileSelect, 'shell.file.select.title', 'title');
     function refreshFiles() {
         fileSelect.replaceChildren();
         for (const name of files.keys()) {
@@ -356,7 +384,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     }
     function refreshSourceState() {
         editor.readOnly = factories.mode === 'viewer' || files.get(entry)?.writable === false;
-        sourceKind.textContent = editor.readOnly ? 'Read only' : 'Source';
+        setLabel(sourceKind, editor.readOnly ? 'shell.source.readOnly' : 'shell.source.kind');
         applyButton.disabled = isDesigner && editor.readOnly;
     }
     const input = doc.createElement('input');
@@ -413,7 +441,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             if (opening !== openGeneration) return;
             if (contentState() === loadedContent) markClean();
             rememberRecent(entry.split('/').at(-1) ?? entry, workingSources());
-            toast('Opened ' + entry);
+            toast(t('shell.opened', {name: entry}));
         } catch (error) {if (operation === openGeneration) throw error;}
     }
     // Confirm before replacing unsaved work (Load sample, Open files, New). Returns true when the caller may proceed.
@@ -423,13 +451,13 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             return;
         }
         let decided = false;
-        const dialog = createStandardDialog(doc.body, { title: 'Replace your unsaved changes?', applyLabel: 'Replace', cancelLabel: 'Keep editing', onApply() { decided = true; }, onClose() { setTimeout(() => resolve(decided), 0); } });
+        const dialog = createStandardDialog(doc.body, { title: t('shell.replace.title'), applyLabel: t('shell.replace.apply'), cancelLabel: t('shell.replace.cancel'), onApply() { decided = true; }, onClose() { setTimeout(() => resolve(decided), 0); } });
         const text = doc.createElement('p');
-        text.textContent = 'Replacing this document also replaces its recovery draft in this browser. Download any changes you want to keep first.';
+        text.textContent = t('shell.replace.text');
         dialog.body.append(text);
         const downloadFirst = doc.createElement('button');
         downloadFirst.type = 'button';
-        downloadFirst.textContent = 'Download .ddn first';
+        downloadFirst.textContent = t('shell.replace.download');
         downloadFirst.addEventListener('click', () => { Promise.resolve().then(downloadSource).catch(showError); });
         dialog.footer.prepend(downloadFirst);
     });
@@ -455,7 +483,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             if (viewer !== currentViewer || creating !== openGeneration) throw Error('This document is no longer open.');
             setDirty(true); scheduleDraft();
         });
-        notify('Create a workarea or a standalone view.');
+        notify(t('shell.newdoc.prompt'));
     };
     const catalogue = (): readonly Sample[] => { const site = host?.DDN_WEBSITE_CATALOGUE; return site && Array.isArray(site.corpus) ? site.corpus : []; };
     const loadSampleScript = (sampleEntry: string) => new Promise<NonNullable<SiteHost['DDN_SITE_INITIAL']>>((resolve, reject) => {
@@ -472,27 +500,27 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         const convert = factories.fromMermaid;
         if (!convert || !await confirmReplace()) return;
         let wanted = true;
-        const dialog = createStandardDialog(doc.body, {title: 'Import from Mermaid', applyLabel: 'Convert and open', onClose() {wanted = false;}, async onApply() {
+        const dialog = createStandardDialog(doc.body, {title: t('shell.mermaid.title'), applyLabel: t('shell.mermaid.apply'), onClose() {wanted = false;}, async onApply() {
             const result = convert(text.value);
             if (!result.ddn) throw Error(result.report.map(note => note.message).join(' · ') || 'Nothing to convert.');
             if (!await loadSources({entry: 'main.ddn', files: [{id: 'main.ddn', text: result.ddn, revision: '0', encoding: 'utf-8', writable: true}]}, undefined, () => wanted)) return;
             await open(true);
-            toast(`Converted a Mermaid ${result.diagram} to DDN (${result.profile})`);
+            toast(t('shell.mermaid.converted', {diagram: result.diagram, profile: String(result.profile)}));
             if (result.report.length) {
-                const report = createStandardDialog(doc.body, {title: 'Mermaid import report', modal: false});
-                const intro = doc.createElement('p'); intro.textContent = 'Meaning was carried over; DDN does its own layout. These were approximated or left out:'; report.body.append(intro);
+                const report = createStandardDialog(doc.body, {title: t('shell.mermaid.report.title'), modal: false});
+                const intro = doc.createElement('p'); intro.textContent = t('shell.mermaid.report.intro'); report.body.append(intro);
                 const list = doc.createElement('ul');
-                for (const note of result.report) { const item = doc.createElement('li'); item.textContent = (note.line ? 'Line ' + note.line + ': ' : '') + note.message + ' (' + note.kind + ')'; list.append(item); }
+                for (const note of result.report) { const item = doc.createElement('li'); item.textContent = note.line ? t('shell.mermaid.report.line', {line: String(note.line), message: note.message, kind: note.kind}) : t('shell.mermaid.report.item', {message: note.message, kind: note.kind}); list.append(item); }
                 report.body.append(list);
             }
         }});
-        const label = doc.createElement('label'); label.textContent = 'Mermaid text';
-        const text = doc.createElement('textarea'); text.rows = 12; text.spellcheck = false; text.placeholder = 'flowchart LR\n    A[Start] --> B[Finish]'; label.append(text);
+        const label = doc.createElement('label'); label.textContent = t('shell.mermaid.label');
+        const text = doc.createElement('textarea'); text.rows = 12; text.dir = 'ltr'; text.spellcheck = false; text.placeholder = 'flowchart LR\n    A[Start] --> B[Finish]'; label.append(text);
         const pick = doc.createElement('input'); pick.type = 'file'; pick.accept = '.mmd,.mermaid,.md,.txt,text/plain'; pick.hidden = true;
-        const openFile = doc.createElement('button'); openFile.type = 'button'; openFile.textContent = 'Open a .mmd file…';
+        const openFile = doc.createElement('button'); openFile.type = 'button'; openFile.textContent = t('shell.mermaid.openFile');
         openFile.addEventListener('click', () => pick.click());
         pick.addEventListener('change', () => { const file = pick.files?.[0]; if (file) void file.text().then(value => { text.value = value.replace(/^[\s\S]*?```mermaid\n([\s\S]*?)```[\s\S]*$/, '$1'); }); });
-        const note = doc.createElement('p'); note.textContent = 'Flowcharts, sequence, class, state and ER diagrams are supported.';
+        const note = doc.createElement('p'); note.textContent = t('shell.mermaid.note');
         dialog.body.append(label, openFile, pick, note);
         text.focus();
     };
@@ -501,7 +529,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             return;
         let chosen: SampleChoice = {kind: 'starter', name: 'ERD whiteboard'};
         let sampleOpen = true;
-        const dialog = createStandardDialog(doc.body, { title: 'Open a sample', applyLabel: 'Open', onClose() {sampleOpen = false;}, async onApply() {
+        const dialog = createStandardDialog(doc.body, { title: t('shell.sample.title'), applyLabel: t('shell.button.open'), onClose() {sampleOpen = false;}, async onApply() {
                 const approvedContent = contentState();
                 if (chosen.kind === 'starter') {
                     if (!await loadSources({ entry: 'main.ddn', files: [{ id: 'main.ddn', text: examples[chosen.name]!, revision: '0', encoding: 'utf-8', writable: true }] }, undefined, () => sampleOpen)) return;
@@ -517,20 +545,20 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
                 await open(true);
                 if (operation !== openGeneration || !sampleOpen) return;
                 if (contentState() === loadedContent) markClean();
-                rememberRecent(chosen.kind === 'starter' ? chosen.name : chosen.title, workingSources());
-                toast('Opened sample: ' + (chosen.kind === 'starter' ? chosen.name : chosen.title));
+                rememberRecent(chosen.kind === 'starter' ? starterName(chosen.name) : chosen.title, workingSources());
+                toast(t('shell.opened.sample', {name: chosen.kind === 'starter' ? starterName(chosen.name) : chosen.title}));
             } });
         const search = doc.createElement('input');
         search.type = 'search';
-        search.placeholder = 'Filter samples';
-        search.setAttribute('aria-label', 'Filter samples');
+        search.placeholder = t('shell.sample.filter');
+        search.setAttribute('aria-label', t('shell.sample.filter'));
         dialog.body.append(search);
         const list = doc.createElement('div');
         list.className = 'app-samples';
         list.setAttribute('role', 'listbox');
         dialog.body.append(list);
         const hint = doc.createElement('p');
-        hint.textContent = 'Starters are small documents to edit; field-guide samples show finished diagrams of each type. Opening a sample replaces the current document.';
+        hint.textContent = t('shell.sample.hint');
         dialog.body.append(hint);
         const render = () => {
             const q = search.value.trim().toLowerCase();
@@ -552,21 +580,21 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
                 item.addEventListener('dblclick', () => { chosen = value; dialog.applyButton?.click(); });
                 list.append(item);
             };
-            const starters = Object.keys(examples).filter(name => !q || name.toLowerCase().includes(q));
+            const starters = Object.keys(examples).filter(name => !q || starterName(name).toLowerCase().includes(q));
             if (starters.length) {
-                section('Starters');
+                section(t('shell.sample.starters'));
                 for (const name of starters)
-                    option(name, 'starter', { kind: 'starter', name }, chosen.kind === 'starter' && chosen.name === name);
+                    option(starterName(name), t('shell.sample.starter'), { kind: 'starter', name }, chosen.kind === 'starter' && chosen.name === name);
             }
             const corpus = catalogue().filter(item => !q || `${item.title} ${item.entry} ${(item.views ?? []).map(v => v.profile).join(' ')}`.toLowerCase().includes(q));
             if (corpus.length) {
-                section('Field guide samples');
+                section(t('shell.sample.fieldGuide'));
                 for (const item of corpus.slice(0, 200))
-                    option(item.title ?? item.entry, `${(item.views ?? []).length} view${(item.views ?? []).length === 1 ? '' : 's'} · ${(item.views ?? [])[0]?.profile ?? ''}`, { kind: 'catalogue', entry: item.entry, title: item.title ?? item.entry }, chosen.kind === 'catalogue' && chosen.entry === item.entry);
+                    option(item.title ?? item.entry, t('shell.sample.views', {count: (item.views ?? []).length, profile: (item.views ?? [])[0]?.profile ?? ''}), { kind: 'catalogue', entry: item.entry, title: item.title ?? item.entry }, chosen.kind === 'catalogue' && chosen.entry === item.entry);
             }
             if (!starters.length && !corpus.length) {
                 const empty = doc.createElement('p');
-                empty.textContent = 'No sample matches.';
+                empty.textContent = t('shell.sample.none');
                 list.append(empty);
             }
         };
@@ -576,12 +604,12 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     doc.addEventListener('ddn:open-sample', () => { void openSampleDialog().catch(showError); });
     doc.addEventListener('ddn:open-files', () => { void openFiles().catch(showError); });
     doc.addEventListener('ddn:new-document', () => { void newDocument().catch(showError); });
-    labelled('File', fileSelect);
+    labelled('shell.field.file', fileSelect);
     const viewSelect = doc.createElement('select');
-    viewSelect.setAttribute('aria-label', 'Current view');
-    viewSelect.title = 'Which view of the document the diagram shows';
+    setLabel(viewSelect, 'shell.view.select', 'aria-label');
+    setLabel(viewSelect, 'shell.view.select.title', 'title');
     if (!isVerifier)
-        labelled('View', viewSelect);
+        labelled('shell.field.view', viewSelect);
     viewSelect.addEventListener('change', () => {
         if (viewer && viewSelect.value)
             void viewer.navigate({ kind: 'fit-view', target: JSON.parse(viewSelect.value) }).catch(showError);
@@ -589,7 +617,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     fileSelect.addEventListener('change', () => {
         if (editorDirty) {
             fileSelect.value = entry;
-            showError('Apply the source edit before switching files.');
+            showError(t('shell.file.switchBlocked'));
             return;
         }
         entry = fileSelect.value;
@@ -598,7 +626,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         validateSoon();
     });
     const level = doc.createElement('select');
-    level.setAttribute('aria-label', 'Verification level');
+    setLabel(level, 'shell.level.label', 'aria-label');
     for (const value of ['decode', 'structural', 'semantic', 'review', 'publication']) {
         const option = doc.createElement('option');
         option.value = value;
@@ -608,11 +636,11 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     level.value = 'semantic';
     const purpose = doc.createElement('input');
     purpose.value = 'design';
-    purpose.setAttribute('aria-label', 'Verification purpose');
+    setLabel(purpose, 'shell.purpose.label', 'aria-label');
     purpose.size = 12;
     if (isVerifier) {
-        labelled('Level', level);
-        labelled('Purpose', purpose);
+        labelled('shell.field.level', level);
+        labelled('shell.field.purpose', purpose);
     }
     const spacer = doc.createElement('span');
     spacer.className = 'app-spacer';
@@ -623,11 +651,11 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     // Primary action: in the designer it lives beside the source it applies to; viewer/verifier keep it in the tools row.
     const applyHost = isDesigner ? sourceToolbar : tools;
     // Designer plan D3a: in the designer the text is live both ways, so there is no Apply button (Ctrl+Enter still applies at once).
-    const applyButton = makeButton(isVerifier ? 'Verify' : factories.mode === 'viewer' ? 'Open' : 'Apply source', () => open(), applyHost);
-    applyButton.title = isVerifier ? 'Verify the source text' : 'Open the source text in the viewer';
+    const applyButton = makeButton(isVerifier ? 'shell.button.verify' : factories.mode === 'viewer' ? 'shell.button.open' : 'shell.button.apply', () => open(), applyHost);
+    setLabel(applyButton, isVerifier ? 'shell.button.verify.title' : 'shell.button.open.title', 'title');
     if (isDesigner) applyButton.hidden = true;
-    const copyButton = makeButton('Copy source', () => copySource(), isDesigner ? sourceToolbar : tools);
-    copyButton.title = 'Copy the DDN source text to the clipboard';
+    const copyButton = makeButton('shell.button.copy', () => copySource(), isDesigner ? sourceToolbar : tools);
+    setLabel(copyButton, 'shell.button.copy.title', 'title');
     async function copySource() {
         const text = editor.value;
         try { await navigator.clipboard.writeText(text); }
@@ -635,32 +663,32 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             // file:// pages may not expose the asynchronous clipboard: fall back to a selection copy.
             const start = editor.selectionStart, end = editor.selectionEnd; editor.focus(); editor.select();
             const copied = doc.execCommand?.('copy'); editor.setSelectionRange(start, end);
-            if (!copied) { notify('Copy is not available here: select the text and copy it with the keyboard.'); return; }
+            if (!copied) { notify(t('shell.copy.unavailable')); return; }
         }
-        notify('Source copied to the clipboard.');
+        notify(t('shell.copy.done'));
     }
     if (isDesigner) {
-        const reload = makeButton('Reload source', () => {
+        const reload = makeButton('shell.button.reload', () => {
             const current = viewer && factories.getRuntime?.(viewer).sources();
             if (current) {
                 syncSources(current);
-                notify('Source reloaded from the current diagram.');
+                notify(t('shell.reload.done'));
             }
         }, sourceToolbar);
-        reload.title = 'Rewrite the source text from the current diagram (keeps your diagram, discards unapplied text edits)';
+        setLabel(reload, 'shell.button.reload.title', 'title');
         sourceToolbar.append(dirtyLabel);
     }
-    const cancelButton = makeButton('Cancel', () => {
+    const cancelButton = makeButton('shell.button.cancel', () => {
         if (cancellation) {
             cancellation.aborted = true;
             for (const listener of cancellation.listeners)
                 listener();
-            notify('Cancellation requested');
+            notify(t('shell.cancel.requested'));
         }
     }, isDesigner ? sourceToolbar : tools);
-    cancelButton.title = 'Stop a long-running open or verification';
+    setLabel(cancelButton, 'shell.button.cancel.title', 'title');
     cancelButton.hidden = true;
-    const download = (name: string, blob: Blob) => { const url = URL.createObjectURL(blob), a = doc.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast('Download requested: ' + name); notify('Download requested: ' + name + '.'); };
+    const download = (name: string, blob: Blob) => { const url = URL.createObjectURL(blob), a = doc.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast(t('shell.download.toast', {name})); notify(t('shell.download.status', {name})); };
     const downloadSource = async () => {
         if (isVerifier) {
             if (!lastReport)
@@ -703,7 +731,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     const downloadAssets = () => {
         const supplied = [...assets].filter(([id]) => !files.has(id));
         if (!supplied.length) {
-            toast('This document has no separately supplied assets (images, CSS, GeoJSON).');
+            toast(t('shell.assets.none'));
             return;
         }
         for (const [id, file] of supplied)
@@ -726,10 +754,10 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         persistDraft();
     };
     function showShortcuts() {
-        const dialog = createStandardDialog(doc.body, { title: 'Keyboard shortcuts' });
+        const dialog = createStandardDialog(doc.body, { title: t('shell.menu.shortcuts') });
         const dl = doc.createElement('dl');
         dl.className = 'app-shortcuts';
-        const rows = [['Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y', 'Undo / redo'], ['Ctrl+X / Ctrl+C / Ctrl+V', 'Cut / copy / paste the selected element'], ['Ctrl+Shift+V / Ctrl+Alt+V', 'Paste in place / paste as reference'], ['Ctrl+D', 'Duplicate the selected element'], ['Delete', 'Delete the selected element'], ['Arrow keys', 'Move the selected element 16 px (Shift: 1 px; snaps to the grid when snapping is on)'], ['Enter', 'Select the focused element'], ['Escape', 'Cancel a drag, close a menu or dialog, clear the selection'], ['Ctrl+= / Ctrl+− / Ctrl+0', 'Zoom in / out / actual size'], ['Shift+1 / Shift+2 / Shift+3', 'Fit workarea / fit selection / fit current view'], ['Alt+← / Alt+→', 'Previous / next position'], ['+ / − / 0', 'Zoom in / out / fit the workarea (diagram focused)'], ['Mouse wheel', 'Designer: scroll the workarea (Ctrl+wheel or pinch zooms) · Viewer: zoom at the pointer'], ['A', 'Add element (opens the palette)'], ['C', 'Connect: click the first element, then the second'], ['P', 'Properties of the selected element (inspector)'], ['F2', 'Rename the selected element'], ['Double-click', 'Rename an element'], ['Right-click / long-press', 'Context menu for the element'], ['Ctrl+Enter', 'Apply the source text'], ['Ctrl+S / Ctrl+Shift+S', 'Download the .ddn source / the whole document as a .zip'], ['Ctrl+O', 'Open files'], ['Ctrl+Alt+N', 'New diagram'], ['Ctrl+F', 'Find a view or element'], ['Ctrl+\\', 'Collapse or open the source drawer'], ['Ctrl+I', 'Show or hide the inspector'], ['Ctrl+Shift+E', 'Show or hide the navigator'], ['Ctrl+E / Ctrl+P', 'Export / print the current document view'], ['F1', 'Open the guide'], ['Esc then Tab', 'Leave the source editor'], ['?', 'This list']];
+        const rows = [['Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y', t('shell.shortcuts.undo')], ['Ctrl+X / Ctrl+C / Ctrl+V', t('shell.shortcuts.clipboard')], ['Ctrl+Shift+V / Ctrl+Alt+V', t('shell.shortcuts.pasteVariants')], ['Ctrl+D', t('shell.shortcuts.duplicate')], ['Delete', t('shell.shortcuts.delete')], [t('shell.shortcuts.k.arrowKeys'), t('shell.shortcuts.arrows')], ['Enter', t('shell.shortcuts.enter')], ['Escape', t('shell.shortcuts.escape')], ['Ctrl+= / Ctrl+− / Ctrl+0', t('shell.shortcuts.zoomKeys')], ['Shift+1 / Shift+2 / Shift+3', t('shell.shortcuts.fit')], ['Alt+← / Alt+→', t('shell.shortcuts.position')], ['+ / − / 0', t('shell.shortcuts.plusMinus')], [t('shell.shortcuts.k.mouseWheel'), t('shell.shortcuts.wheel')], ['A', t('shell.shortcuts.add')], ['C', t('shell.shortcuts.connect')], ['P', t('shell.shortcuts.properties')], ['F2', t('shell.shortcuts.rename')], [t('shell.shortcuts.k.doubleClick'), t('shell.shortcuts.doubleClick')], [t('shell.shortcuts.k.rightClick'), t('shell.shortcuts.context')], ['Ctrl+Enter', t('shell.shortcuts.apply')], ['Ctrl+S / Ctrl+Shift+S', t('shell.shortcuts.save')], ['Ctrl+O', t('shell.shortcuts.open')], ['Ctrl+Alt+N', t('shell.shortcuts.new')], ['Ctrl+F', t('shell.shortcuts.find')], ['Ctrl+\\', t('shell.shortcuts.drawer')], ['Ctrl+I', t('shell.shortcuts.inspector')], ['Ctrl+Shift+E', t('shell.shortcuts.navigator')], ['Ctrl+E / Ctrl+P', t('shell.shortcuts.export')], ['F1', t('shell.shortcuts.guide')], [t('shell.shortcuts.k.escThenTab'), t('shell.shortcuts.leave')], ['?', t('shell.shortcuts.list')]];
         for (const [keys = '', text = ''] of rows) {
             const dt = doc.createElement('dt'), dd = doc.createElement('dd');
             dt.textContent = keys;
@@ -753,9 +781,9 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             const offset = d.source && (d.source.file === entry || !d.source.file) ? Number(d.source.start) : undefined;
             const line = offset !== undefined && Number.isFinite(offset) ? lineOf(editor.value, offset) : undefined;
             const where = doc.createElement('b');
-            where.textContent = line ? `Line ${line}` : d.severity === 'error' ? 'Error' : 'Warning';
-            row.append(where, doc.createTextNode(d.message));
-            row.title = offset !== undefined && Number.isFinite(offset) ? 'Go to this line in the source' : d.code ?? '';
+            if (line) setLabel(where, 'shell.diag.line', 'text', {line: String(line)}); else setLabel(where, d.severity === 'error' ? 'shell.diag.error' : 'shell.diag.warning');
+            row.append(where, doc.createTextNode(diagnosticText(d)));
+            if (offset !== undefined && Number.isFinite(offset)) setLabel(row, 'shell.diag.goto', 'title'); else row.title = d.code ?? '';
             row.addEventListener('click', () => { if (offset !== undefined && Number.isFinite(offset)) { editor.focus(); editor.setSelectionRange(offset, offset); const before = editor.value.slice(0, offset).split('\n').length; editor.scrollTop = Math.max(0, (before - 4) * 19.2); } });
             diagnosticsList.append(row);
         }
@@ -792,8 +820,8 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             const source = workingSources();
             const snapshot: DocumentDraft = {...source, files: source.files.map(({id, text, writable}) => ({id, text, writable, revision: 'recovered', encoding: 'utf-8'})), version: 1, savedAt: new Date().toISOString(), assets: draftAssets};
             localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshot));
-            savedIndicator.textContent = 'Kept in this browser · ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
-        } catch {savedIndicator.textContent = 'Browser storage unavailable — download to keep your work';}
+            setLabel(savedIndicator, 'shell.draft.kept', 'text', {time: new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})});
+        } catch {setLabel(savedIndicator, 'shell.draft.unavailable');}
     }
     function scheduleDraft() {
         if (!isDesigner || pendingRecovery || replacing) return;
@@ -826,14 +854,14 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         attached.setReaderTheme(readerTheme());
         if (factories.designer) designer = factories.designer(attached);
         attached.subscribe(event => {
-            if (attached === viewer && event.kind === 'diagnostics' && event.diagnostics?.length) notify(event.diagnostics.map(d => d.message).join(' · '));
+            if (attached === viewer && event.kind === 'diagnostics' && event.diagnostics?.length) notify(event.diagnostics.map(diagnosticText).join(' · '));
         });
         const runtime = factories.getRuntime?.(attached);
         unsubscribe = runtime?.subscribe(event => {
             if (attached !== viewer || event.kind !== 'revision') return;
             const source = runtime.sources(); if (!source) return;
             if (editorDirty && liveApplying) validateSoon();
-            else if (editorDirty) {sourceConflict = true; notify('The diagram changed while you were editing the source text. Reload source to see the change, then reapply your edit.');}
+            else if (editorDirty) {sourceConflict = true; notify(t('shell.status.conflict'));}
             else syncSources(source);
             const views = refreshViews(true);
             if (views?.newView) {viewSelect.value = views.newView; void attached.navigate({kind: 'fit-view', target: JSON.parse(views.newView)}).catch(showError);}
@@ -896,14 +924,14 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         const body = doc.createElement('div');
         body.className = 'app-report';
         const heading = doc.createElement('h2');
-        heading.textContent = report.outcome + ' — ' + (report.reviewEligible ? 'review eligible' : 'review not established');
+        heading.textContent = t(report.reviewEligible ? 'shell.report.eligible' : 'shell.report.notEstablished', {outcome: report.outcome});
         body.append(heading);
         const detail = doc.createElement('p');
-        detail.textContent = `${report.level} · ${report.coverage.checked.length} checked records · ${Math.round(report.stats.elapsedMs)} ms`;
+        detail.textContent = t('shell.report.detail', {level: report.level, checked: String(report.coverage.checked.length), ms: String(Math.round(report.stats.elapsedMs))});
         body.append(detail);
         const search = doc.createElement('input');
-        search.placeholder = 'Filter diagnostics';
-        search.setAttribute('aria-label', 'Filter diagnostics');
+        search.placeholder = t('shell.report.filter');
+        search.setAttribute('aria-label', t('shell.report.filter'));
         body.append(search);
         const table = doc.createElement('table');
         body.append(table);
@@ -911,7 +939,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             table.replaceChildren();
             for (const diagnostic of report.diagnostics.filter(d => (d.code + ' ' + d.message).toLowerCase().includes(search.value.toLowerCase()))) {
                 const row = doc.createElement('tr');
-                for (const text of [diagnostic.severity, diagnostic.code, diagnostic.message, diagnostic.source ? diagnostic.source.file + ':' + diagnostic.source.start : '']) {
+                for (const text of [diagnostic.severity, diagnostic.code, diagnosticText(diagnostic), diagnostic.source ? diagnostic.source.file + ':' + diagnostic.source.start : '']) {
                     const cell = doc.createElement('td');
                     cell.textContent = text;
                     row.append(cell);
@@ -942,7 +970,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             cancellation = { aborted: false, listeners: new Set() };
             const current = cancellation;
             const cancel = { get aborted() { return current.aborted; }, onAbort(handler: () => void) { current.listeners.add(handler); return () => { current.listeners.delete(handler); }; } };
-            notify('Working…'); cancelButton.hidden = false;
+            notify(t('shell.status.working')); cancelButton.hidden = false;
             await new Promise<void>(resolve => setTimeout(resolve, 0));
             if (operation !== openGeneration) return;
             if (factories.mode === 'verifier') {
@@ -951,7 +979,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
                     return;
                 lastReport = report; renderDiagnostics(report.diagnostics.filter(d => d.source));
                 renderReport(lastReport);
-                notify('Verification ' + lastReport.outcome + (bufferGeneration !== editGeneration ? ' for the previous source buffer; verify the current edit again.' : ''));
+                notify(t(bufferGeneration !== editGeneration ? 'shell.status.verificationStale' : 'shell.status.verification', {outcome: lastReport.outcome}));
             }
             else if (currentViewer) {
                 const runtime = factories.getRuntime?.(currentViewer), currentSources = runtime?.sources();
@@ -965,7 +993,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
                     if (result.kind === 'superseded') {
                         editorDirty = true;
                         if (live) { validateSoon(); return; }
-                        notify('Your newer source text is retained. Apply again to use the current edit.');
+                        notify(t('shell.status.superseded'));
                         return;
                     }
                     if (result.kind === 'rejected') { editorDirty = true; renderDiagnostics(result.diagnostics); throw Error(result.diagnostics.map(d => d.message).join('; ')); }
@@ -983,7 +1011,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
                 if (bufferGeneration !== editGeneration) {
                     if (live) { editorDirty = true; validateSoon(); return; }
                     sourceConflict = true;
-                    notify('Your newer source text is retained. The completed operation used an earlier buffer; reconcile before applying.');
+                    notify(t('shell.status.retained'));
                     return;
                 }
                 const openedSources = runtime?.sources();
@@ -1001,7 +1029,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
                 if (operation !== openGeneration) return;
                 replacing = false;
                 if (replace) factories.ready?.({viewer: currentViewer, ...(currentDesigner ? {designer: currentDesigner} : {})});
-                notify((factories.edition === 'complete' ? 'Complete' : 'Native') + ' DDN ' + factories.mode + ' ready');
+                { const key = `shell.status.ready.${factories.edition === 'complete' ? 'complete' : 'native'}.${factories.mode}`; notify(t(key), key); }
             }
         } catch (error) {
             // A New/open action invalidates results and errors from the old session.
@@ -1013,7 +1041,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     editor.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
             escapeArmed = Date.now();
-            notify('Press Tab to leave the source editor.');
+            notify(t('shell.status.escape'));
             return;
         }
         if (event.key === 'Tab' && !editor.readOnly) {
@@ -1038,7 +1066,6 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     // ===== Menu bar, panels, view settings and shortcuts =====
     // Every edition shows the same menus in the same places; what this edition or mode
     // cannot do stays visible but disabled, with the reason, so nothing needs relearning.
-    const LATER = 'Planned for a later iteration of the designer';
     const command = (id: string) => findUICommand(surface, id);
     const runCommand = (id: string, argument?: unknown) => {
         const found = command(id);
@@ -1047,20 +1074,21 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         return true;
     };
     const bus = (label: string, id: string, extra: {shortcut?: string; hint?: string; argument?: unknown; checked?: () => boolean | undefined; radio?: boolean} = {}): MenuItem => ({
-        label, ...(extra.shortcut ? {shortcut: extra.shortcut} : {}), hint: extra.hint ?? command(id)?.hint ?? (viewer ? 'Not available for the current selection or view' : 'Open a document first'),
+        label, ...(extra.shortcut ? {shortcut: extra.shortcut} : {}), hint: extra.hint ?? command(id)?.hint ?? t(viewer ? 'shell.hint.unavailable' : 'shell.hint.openFirst'),
         enabled: () => commandEnabled(command(id)), run: () => { runCommand(id, extra.argument); },
         ...(extra.checked ? {checked: extra.checked, radio: !!extra.radio} : {}),
     });
-    const later = (label: string, shortcut?: string): MenuItem => ({label, hint: LATER, enabled: () => false, ...(shortcut ? {shortcut} : {})});
+    const later = (label: string, shortcut?: string): MenuItem => ({label, hint: t('shell.hint.later'), enabled: () => false, ...(shortcut ? {shortcut} : {})});
     const separator: MenuItem = {kind: 'separator'};
     const heading = (label: string): MenuItem => ({kind: 'heading', label});
-    const needsDesigner = (item: MenuItem): MenuItem => isDesigner || item.kind === 'separator' || item.kind === 'heading' ? item : {...item, enabled: () => false, hint: 'Editing happens in the designer'} as MenuItem;
+    const needsDesigner = (item: MenuItem): MenuItem => isDesigner || item.kind === 'separator' || item.kind === 'heading' ? item : {...item, enabled: () => false, hint: t('shell.hint.designerOnly')} as MenuItem;
     function standaloneDocument(): boolean {
         const snapshot = viewer && factories.getRuntime?.(viewer)?.snapshot();
         return !!snapshot && listRecords(snapshot.normalized).some(record => record.kind === 'workarea' && record.file === snapshot.rootFile && record.record.mode === 'standalone');
     }
-    const workareaOnly = new Set(['Workarea settings…', 'Add view…', 'Add document view…', 'New document view…', 'Place an existing view', 'Layers', 'Regions', 'Bookmarks', 'Workarea defaults…', 'Fit workarea', 'Expand view', 'Mini-views when small']);
-    const documentItems = (items: MenuItem[]): MenuItem[] => standaloneDocument() ? items.filter(item => item.kind === 'separator' || !workareaOnly.has(item.label)) : items;
+    // Items that make no sense for a standalone document; matched by their current-language label.
+    const WORKAREA_ONLY = ['shell.menu.workareaSettings', 'shell.menu.addView', 'shell.menu.addDocumentView', 'shell.menu.newDocumentView', 'shell.menu.placeExisting', 'shell.menu.layers', 'shell.menu.regions', 'shell.menu.bookmarks', 'shell.menu.workareaDefaults', 'shell.menu.fitWorkarea', 'shell.menu.expandView', 'shell.menu.miniViews'];
+    const documentItems = (items: MenuItem[]): MenuItem[] => { if (!standaloneDocument()) return items; const workareaOnly = new Set(WORKAREA_ONLY.map(key => t(key))); return items.filter(item => item.kind === 'separator' || !workareaOnly.has(item.label)); };
 
     // ----- Recent documents (kept only in this browser) -----
     const RECENT_KEY = 'ddn.recent.v1';
@@ -1080,7 +1108,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         const operation = openGeneration + 1, loaded = contentState();
         await open(true);
         if (operation === openGeneration && contentState() === loaded) markClean();
-        toast('Opened ' + item.title);
+        toast(t('shell.opened', {name: item.title}));
     };
     const revert = async () => {
         const previous = lastOpened;
@@ -1090,7 +1118,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         const operation = openGeneration + 1, loaded = contentState();
         await open(true);
         if (operation === openGeneration && contentState() === loaded) markClean();
-        toast('Reverted to the version you opened');
+        toast(t('shell.reverted'));
     };
     // ----- Import a stylesheet: adds the CSS file and a file-level style declaration -----
     const importStylesheet = () => {
@@ -1111,7 +1139,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             }
             editGeneration++; editorDirty = false; pendingDocument = true; refreshFiles();
             await open(true); setDirty(true); scheduleDraft();
-            toast('Stylesheet imported: ' + name);
+            toast(t('shell.stylesheet.imported', {name}));
         })().catch(showError));
         picker.click();
     };
@@ -1138,26 +1166,26 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     // ----- Capture scope: what File › Export and Print include -----
     const chooseCaptureScope = () => {
         const chosen = standaloneDocument() && captureScope === 'workarea' ? 'view' as const : captureScope;
-        const dialog = createStandardDialog(doc.body, {title: 'Capture scope', modal: false});
-        const note = doc.createElement('p'); note.textContent = 'Exports and prints use an explicit scope, never "whatever is on screen". The choice lasts for this session.';
+        const dialog = createStandardDialog(doc.body, {title: t('shell.capture.title'), modal: false});
+        const note = doc.createElement('p'); note.textContent = t('shell.capture.note');
         dialog.body.append(note);
-        const choice = choiceField(dialog.body, 'Capture scope', [
-            {value: 'view', label: 'Current view', preview: () => uiIcon(doc, 'fit-view')},
-            ...(!standaloneDocument() ? [{value: 'workarea', label: 'Whole workarea', description: 'Every view', preview: () => uiIcon(doc, 'fit')}] : []),
-            {value: 'selection', label: 'Selected element', description: 'Falls back to the current view', preview: () => uiIcon(doc, 'select')},
+        const choice = choiceField(dialog.body, t('shell.capture.title'), [
+            {value: 'view', label: t('shell.capture.view'), preview: () => uiIcon(doc, 'fit-view')},
+            ...(!standaloneDocument() ? [{value: 'workarea', label: t('shell.capture.workarea'), description: t('shell.capture.workarea.description'), preview: () => uiIcon(doc, 'fit')}] : []),
+            {value: 'selection', label: t('shell.capture.selection'), description: t('shell.capture.selection.description'), preview: () => uiIcon(doc, 'select')},
         ], chosen);
-        choice.addEventListener('change', () => {captureScope = choice.value as typeof captureScope; toast('Export scope updated.');});
+        choice.addEventListener('change', () => {captureScope = choice.value as typeof captureScope; toast(t('shell.capture.updated'));});
     };
     // ----- Help -----
     const siteLink = (path: string) => doc.querySelector('.app-site-nav') ? new URL('../' + path, doc.defaultView!.location.href).href : undefined;
-    const help = (label: string, path: string, shortcut?: string): MenuItem => ({label, ...(shortcut ? {shortcut} : {}), hint: 'Part of the DDN website; open the designer from the website to use this link', enabled: () => !!siteLink(path), run: () => { const url = siteLink(path); if (url) doc.defaultView!.open(url, '_blank', 'noopener'); }});
+    const help = (label: string, path: string, shortcut?: string): MenuItem => ({label, ...(shortcut ? {shortcut} : {}), hint: t('shell.hint.website'), enabled: () => !!siteLink(path), run: () => { const url = siteLink(path); if (url) doc.defaultView!.open(url, '_blank', 'noopener'); }});
     const openHelp = () => { const url = siteLink('guide/index.html'); if (url) doc.defaultView!.open(url, '_blank', 'noopener'); else showShortcuts(); };
     const showAbout = () => {
-        const dialog = createStandardDialog(doc.body, {title: 'About DDN'});
+        const dialog = createStandardDialog(doc.body, {title: t('shell.about.title')});
         const lines = [
-            `DDN ${isDesigner ? 'Designer' : isVerifier ? 'Verifier' : 'Viewer'} · dialect ddn-next-1 · ${factories.edition === 'complete' ? 'complete profile edition' : 'native edition'}.`,
-            'Everything runs in this browser. Nothing is uploaded; documents are kept only when you download them (a recovery copy stays in this browser).',
-            'DDN is free and open-source software under GPL-2.0-or-later, sponsored by ScratchBird Software Inc. ScratchWeaver, the commercial edition, adds collaboration, live layout sharing, managed connectors, templates and more output formats with the same menus.',
+            t('shell.about.tool', {tool: '@' + titleKey, edition: factories.edition === 'complete' ? '@shell.about.edition.complete' : '@shell.about.edition.native'}),
+            t('shell.about.local'),
+            t('shell.about.licence'),
         ];
         for (const text of lines) { const p = doc.createElement('p'); p.textContent = text; dialog.body.append(p); }
         const link = doc.createElement('a'); link.href = 'https://scratchbird.ca'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'scratchbird.ca'; dialog.body.append(link);
@@ -1184,7 +1212,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     const showSetting = (key: 'quick' | 'status') => { viewPrefs[key] = viewPrefs[key] === false; saveViewPrefs(); applyViewSettings(false); };
     const setting = (label: string, checked: () => boolean, change: () => void, shortcut?: string): MenuItem => ({label, checked, run: change, ...(shortcut ? {shortcut} : {})});
     const choice = (label: string, current: () => string, value: string, change: (value: string) => void): MenuItem => ({label, radio: true, checked: () => current() === value, run: () => change(value)});
-    const toggleFullScreen = () => { if (doc.fullscreenElement) void doc.exitFullscreen(); else void doc.documentElement.requestFullscreen?.().catch(() => toast('Full screen is not available here.', 'error')); };
+    const toggleFullScreen = () => { if (doc.fullscreenElement) void doc.exitFullscreen(); else void doc.documentElement.requestFullscreen?.().catch(() => toast(t('shell.fullscreen.unavailable'), 'error')); };
     // ----- Window: panels can be docked, floating in the page, or hidden -----
     type PanelMode = DrawerMode;
     interface PanelDefinition { id: string; title: string; hostClass?: string; element(): HTMLElement | null; shown(): boolean; show(): void; hide(): void; detaching?(): void; returned?(): void; available?(): boolean; hint?: string }
@@ -1195,11 +1223,11 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         returned: () => { const container = viewerContainer(); if (container?.querySelector(selector)) container.setAttribute(attribute, ''); },
     });
     const windowPanels: PanelDefinition[] = [
-        {id: 'source', title: 'DDN source', element: () => panel, shown: () => main.dataset.sourceHidden !== 'true', show: () => showSource(false, true), hide: () => showSource(true, true),
+        {id: 'source', get title() { return t('shell.source.label'); }, element: () => panel, shown: () => main.dataset.sourceHidden !== 'true', show: () => showSource(false, true), hide: () => showSource(true, true),
             detaching: () => { main.dataset.sourceHidden = 'false'; main.dataset.sourceDetached = 'true'; }, returned: () => { delete main.dataset.sourceDetached; }},
-        {id: 'inspector', title: 'Inspector', hostClass: 'ddn-viewer', ...dockedIn('.ddn-designer-dock-right', 'data-ddn-dock-right'), shown: () => !!surface.querySelector('.ddn-designer-dock-right'), show: () => { const found = command('window.inspector'); if (commandEnabled(found)) void found!.run(true); }, hide: () => { command('window.inspector')?.run(false); }, available: () => commandEnabled(command('window.inspector')), hint: 'Select an element first'},
-        {id: 'palette', title: 'Element palette', hostClass: 'ddn-viewer', ...dockedIn('.ddn-designer-dock-left', 'data-ddn-dock-left'), shown: () => !!surface.querySelector('.ddn-designer-dock-left'), show: () => { const found = command('window.palette'); if (commandEnabled(found)) void found!.run(true); }, hide: () => { command('window.palette')?.run(false); }, available: () => commandEnabled(command('window.palette')), hint: 'This view type has no element palette'},
-        {id: 'navigator', title: 'Navigator', hostClass: 'ddn-viewer', element: () => surface.querySelector<HTMLElement>('.ddn-viewer-outline'), shown: () => surface.dataset.ddnOutline !== 'hidden',
+        {id: 'inspector', get title() { return t('shell.panel.inspector'); }, hostClass: 'ddn-viewer', ...dockedIn('.ddn-designer-dock-right', 'data-ddn-dock-right'), shown: () => !!surface.querySelector('.ddn-designer-dock-right'), show: () => { const found = command('window.inspector'); if (commandEnabled(found)) void found!.run(true); }, hide: () => { command('window.inspector')?.run(false); }, available: () => commandEnabled(command('window.inspector')), get hint() { return t('shell.hint.select'); }},
+        {id: 'palette', get title() { return t('shell.panel.palette'); }, hostClass: 'ddn-viewer', ...dockedIn('.ddn-designer-dock-left', 'data-ddn-dock-left'), shown: () => !!surface.querySelector('.ddn-designer-dock-left'), show: () => { const found = command('window.palette'); if (commandEnabled(found)) void found!.run(true); }, hide: () => { command('window.palette')?.run(false); }, available: () => commandEnabled(command('window.palette')), get hint() { return t('shell.hint.noPalette'); }},
+        {id: 'navigator', get title() { return t('shell.panel.navigator'); }, hostClass: 'ddn-viewer', element: () => surface.querySelector<HTMLElement>('.ddn-viewer-outline'), shown: () => surface.dataset.ddnOutline !== 'hidden',
             show: () => { viewPrefs.outline = true; saveViewPrefs(); delete surface.dataset.ddnOutline; }, hide: () => { viewPrefs.outline = false; saveViewPrefs(); surface.dataset.ddnOutline = 'hidden'; },
             detaching: () => { surface.dataset.ddnOutline = 'hidden'; }, returned: () => { if (viewPrefs.outline !== false) delete surface.dataset.ddnOutline; }, available: () => !!viewer},
     ];
@@ -1217,13 +1245,13 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         if (mode === 'docked' || !element) { refreshMenus(); return; }
         definition.detaching?.();
         const options = {title: definition.title, name: definition.id, hostClass: definition.hostClass ?? '', onKeydown: globalKeydown, onReturn: () => { detachedPanels.delete(definition.id); definition.returned?.(); refreshSourcePanelControls(); refreshMenus(); }};
-        const result = floatPanel(element, {...options, actions: [{label: 'Dock', title: 'Return the panel to its place', run: () => setPanelMode(definition, 'docked')}]});
+        const result = floatPanel(element, {...options, actions: [{label: t('shell.panel.dock'), title: t('shell.panel.dock.title'), run: () => setPanelMode(definition, 'docked')}]});
         detachedPanels.set(definition.id, result);
         refreshSourcePanelControls();refreshMenus();
     }
-    const sourceModes=doc.createElement('div');sourceModes.className='ddn-drawer-controls';sourceModes.setAttribute('role','group');sourceModes.setAttribute('aria-label','Source panel controls');sourceHeading.insertBefore(sourceModes,collapseSource);
+    const sourceModes=doc.createElement('div');sourceModes.className='ddn-drawer-controls';sourceModes.setAttribute('role','group');setLabel(sourceModes,'shell.source.controls','aria-label');sourceHeading.insertBefore(sourceModes,collapseSource);
     const sourceModeButtons=new Map<PanelMode,HTMLButtonElement>();
-    for(const [mode,label,icon,hint] of [['floating','Float source','layers','Float the source panel over the page.'],['docked','Dock source','fit','Return the source to its drawer.']] as const){const button=doc.createElement('button');button.type='button';button.setAttribute('aria-label',label);button.title=hint;button.append(uiIcon(doc,icon));button.addEventListener('click',()=>setPanelMode(panelOf('source'),mode));sourceModes.append(button);sourceModeButtons.set(mode,button);}
+    for(const [mode,key,icon] of [['floating','shell.source.float','layers'],['docked','shell.source.dock','fit']] as const){const button=doc.createElement('button');button.type='button';setLabel(button,key,'aria-label');setLabel(button,key+'.title','title');button.append(uiIcon(doc,icon));button.addEventListener('click',()=>setPanelMode(panelOf('source'),mode));sourceModes.append(button);sourceModeButtons.set(mode,button);}
     function refreshSourcePanelControls(){for(const [mode,button] of sourceModeButtons)button.hidden=mode===panelMode(panelOf('source'));}
     refreshSourcePanelControls();
     surface.addEventListener('ddn:drawer-change',event=>{
@@ -1237,111 +1265,116 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     const panelMenu = (id: string, shortcut?: string): MenuItem => {
         const definition = panelOf(id), usable = () => panelMode(definition) !== 'hidden' || !definition.available || definition.available();
         const mode = (label: string, value: PanelMode): MenuItem => ({label, radio: true, checked: () => panelMode(definition) === value, enabled: usable, ...(definition.hint ? {hint: definition.hint} : {}), run: () => setPanelMode(definition, value)});
-        return {kind: 'submenu', label: definition.title, items: () => [mode('Docked', 'docked'), mode('Floating', 'floating'), {...mode('Hidden', 'hidden'), ...(shortcut ? {shortcut} : {})}]};
+        return {kind: 'submenu', label: definition.title, items: () => [mode(t('shell.panel.docked'), 'docked'), mode(t('shell.panel.floating'), 'floating'), {...mode(t('shell.panel.hidden'), 'hidden'), ...(shortcut ? {shortcut} : {})}]};
     };
     const toggleSource = () => { const definition = panelOf('source'), current = panelMode(definition); setPanelMode(definition, current === 'hidden' ? 'docked' : current === 'docked' ? 'hidden' : 'docked'); };
     const runFind = () => { if (panelMode(panelOf('navigator')) === 'hidden') setPanelMode(panelOf('navigator'),'docked'); return runCommand('edit.find'); };
     // ----- The menus -----
     const zoomPresets = [25, 50, 75, 100, 150, 200, 400];
-    const recentItems = (): MenuItem[] => { const list = readRecent(); return list.length ? list.map(item => ({label: item.title, run: () => openRecent(item)})) : [{label: 'No recent documents in this browser', enabled: () => false}]; };
+    const recentItems = (): MenuItem[] => { const list = readRecent(); return list.length ? list.map(item => ({label: item.title, run: () => openRecent(item)})) : [{label: t('shell.menu.noRecent'), enabled: () => false}]; };
+    // Top-level names are getters so the bar can relabel them when the language changes (see `refresh` in menus.ts).
     const menuSpecs: MenuSpec[] = [
-        {label: 'File', items: () => isVerifier ? [
-            {label: 'Open files…', shortcut: 'Ctrl+O', run: openFiles}, {label: 'Open a sample…', run: openSampleDialog}, separator,
-            heading('Report'), {label: 'Download report', run: downloadSource}, separator, {label: 'Keyboard shortcuts', shortcut: '?', run: showShortcuts},
+        {get label() { return t('shell.menu.file'); }, items: () => isVerifier ? [
+            {label: t('shell.menu.openFiles'), shortcut: 'Ctrl+O', run: openFiles}, {label: t('shell.menu.openSample'), run: openSampleDialog}, separator,
+            heading(t('shell.menu.report')), {label: t('shell.menu.downloadReport'), run: downloadSource}, separator, {label: t('shell.menu.shortcuts'), shortcut: '?', run: showShortcuts},
         ] : [
-            ...(isDesigner ? [{label: 'New diagram…', shortcut: 'Ctrl+Alt+N', run: newDocument}] : []),
-            {label: 'Open files…', shortcut: 'Ctrl+O', run: openFiles}, {label: 'Open a sample…', run: openSampleDialog},
-            ...(isDesigner ? [{kind: 'submenu' as const, label: 'Open recent', items: recentItems}] : []),
-            separator, heading('Save'),
-            {label: 'Download .ddn', shortcut: 'Ctrl+S', run: downloadSource},
-            {label: 'Save as bundle (.zip)', shortcut: 'Ctrl+Shift+S', run: saveBundle},
-            {label: 'Download assets', run: downloadAssets},
-            ...(isDesigner ? [{label: 'Revert to last opened', enabled: () => !!lastOpened, hint: 'Nothing has been opened yet', run: revert}] : []),
-            separator, heading('Import'),
-            ...(factories.fromMermaid ? [{label: 'From Mermaid…', run: importMermaid}] : []),
-            needsDesigner(bus('CSV as dataset…', 'workarea.import-csv')), needsDesigner({label: 'CSS stylesheet…', run: importStylesheet, enabled: () => !!viewer}),
-            separator, heading('Export'),
-            {label: 'Export SVG', run: exportAs('svg')}, {label: 'Export PNG', run: exportAs('png')}, {label: 'Export JSON', run: exportAs('json')}, {label: 'Export Markdown', run: exportAs('markdown')}, {label: 'Export CSV', run: exportAs('csv')},
-            {label: 'Print…', shortcut: 'Ctrl+P', run: printCurrent, enabled: () => !!viewer},
+            ...(isDesigner ? [{label: t('shell.menu.newDiagram'), shortcut: 'Ctrl+Alt+N', run: newDocument}] : []),
+            {label: t('shell.menu.openFiles'), shortcut: 'Ctrl+O', run: openFiles}, {label: t('shell.menu.openSample'), run: openSampleDialog},
+            ...(isDesigner ? [{kind: 'submenu' as const, label: t('shell.menu.openRecent'), items: recentItems}] : []),
+            separator, heading(t('shell.menu.save')),
+            {label: t('shell.menu.downloadDdn'), shortcut: 'Ctrl+S', run: downloadSource},
+            {label: t('shell.menu.saveBundle'), shortcut: 'Ctrl+Shift+S', run: saveBundle},
+            {label: t('shell.menu.downloadAssets'), run: downloadAssets},
+            ...(isDesigner ? [{label: t('shell.menu.revert'), enabled: () => !!lastOpened, hint: t('shell.hint.nothingOpened'), run: revert}] : []),
+            separator, heading(t('shell.menu.import')),
+            ...(factories.fromMermaid ? [{label: t('shell.menu.fromMermaid'), run: importMermaid}] : []),
+            needsDesigner(bus(t('shell.menu.csvDataset'), 'workarea.import-csv')), needsDesigner({label: t('shell.menu.cssStylesheet'), run: importStylesheet, enabled: () => !!viewer}),
+            separator, heading(t('shell.menu.export')),
+            {label: t('shell.menu.exportSvg'), run: exportAs('svg')}, {label: t('shell.menu.exportPng'), run: exportAs('png')}, {label: t('shell.menu.exportJson'), run: exportAs('json')}, {label: t('shell.menu.exportMarkdown'), run: exportAs('markdown')}, {label: t('shell.menu.exportCsv'), run: exportAs('csv')},
+            {label: t('shell.menu.print'), shortcut: 'Ctrl+P', run: printCurrent, enabled: () => !!viewer},
         ]},
-        {label: 'Edit', items: () => [
-            bus('Undo', 'edit.undo', {shortcut: 'Ctrl+Z'}), bus('Redo', 'edit.redo', {shortcut: 'Ctrl+Shift+Z'}), separator,
-            bus('Cut', 'edit.cut', {shortcut: 'Ctrl+X', hint: 'Select an element first'}), bus('Copy', 'edit.copy', {shortcut: 'Ctrl+C', hint: 'Select an element first'}),
-            bus('Paste', 'edit.paste', {shortcut: 'Ctrl+V'}), bus('Paste in place', 'edit.paste-in-place', {shortcut: 'Ctrl+Shift+V'}), bus('Paste as reference', 'edit.paste-reference', {shortcut: 'Ctrl+Alt+V'}),
-            bus('Duplicate', 'edit.duplicate', {shortcut: 'Ctrl+D', hint: 'Select an element first'}), bus('Delete', 'edit.delete', {shortcut: 'Delete', hint: 'Select an element first'}), separator,
-            later('Select all in view', 'Ctrl+A'), later('Select connected'), bus('Deselect', 'edit.deselect', {shortcut: 'Esc'}), separator,
-            {label: 'Find…', shortcut: 'Ctrl+F', enabled: () => commandEnabled(command('edit.find')), run: () => { runFind(); }},
-            bus('Rename', 'edit.rename', {shortcut: 'F2', hint: 'Select an element first'}), bus('Properties', 'edit.properties', {shortcut: 'P', hint: 'Select an element first'}),
-            bus('Appearance & presets…', 'edit.appearance', {hint: 'Select an element first'}), bus('Review status…', 'edit.status', {hint: 'Select an element first'}),
+        {get label() { return t('shell.menu.edit'); }, items: () => [
+            bus(t('shell.menu.undo'), 'edit.undo', {shortcut: 'Ctrl+Z'}), bus(t('shell.menu.redo'), 'edit.redo', {shortcut: 'Ctrl+Shift+Z'}), separator,
+            bus(t('shell.menu.cut'), 'edit.cut', {shortcut: 'Ctrl+X', hint: t('shell.hint.select')}), bus(t('shell.menu.copy'), 'edit.copy', {shortcut: 'Ctrl+C', hint: t('shell.hint.select')}),
+            bus(t('shell.menu.paste'), 'edit.paste', {shortcut: 'Ctrl+V'}), bus(t('shell.menu.pasteInPlace'), 'edit.paste-in-place', {shortcut: 'Ctrl+Shift+V'}), bus(t('shell.menu.pasteReference'), 'edit.paste-reference', {shortcut: 'Ctrl+Alt+V'}),
+            bus(t('shell.menu.duplicate'), 'edit.duplicate', {shortcut: 'Ctrl+D', hint: t('shell.hint.select')}), bus(t('shell.menu.delete'), 'edit.delete', {shortcut: 'Delete', hint: t('shell.hint.select')}), separator,
+            later(t('shell.menu.selectAll'), 'Ctrl+A'), later(t('shell.menu.selectConnected')), bus(t('shell.menu.deselect'), 'edit.deselect', {shortcut: 'Esc'}), separator,
+            {label: t('shell.menu.find'), shortcut: 'Ctrl+F', enabled: () => commandEnabled(command('edit.find')), run: () => { runFind(); }},
+            bus(t('shell.menu.rename'), 'edit.rename', {shortcut: 'F2', hint: t('shell.hint.select')}), bus(t('shell.menu.properties'), 'edit.properties', {shortcut: 'P', hint: t('shell.hint.select')}),
+            bus(t('shell.menu.appearance'), 'edit.appearance', {hint: t('shell.hint.select')}), bus(t('shell.menu.reviewStatus'), 'edit.status', {hint: t('shell.hint.select')}),
         ]},
-        {label: 'WorkArea', items: () => documentItems([
-            bus('Workarea settings…', 'workarea.settings', {hint: 'Open a document in the designer first'}), separator, heading('Views and elements'),
-            bus('Add view…', 'workarea.add-view'), {label: 'Add document view…', enabled: () => commandEnabled(command('document.new')), hint: 'Open a document in the designer first', run: () => { runCommand('document.new'); }},
-            later('Place an existing view'), bus('Add element…', 'workarea.add-element', {shortcut: 'A'}), bus('Add existing element…', 'workarea.add-existing'), bus('Connect', 'workarea.connect', {shortcut: 'C'}), bus('Add entity', 'workarea.add-entity', {hint: 'ERD views only'}),
-            bus('Reflow view', 'workarea.reflow', {hint: 'Release fixed positions and arrange the active diagram'}),
-            {label: 'Navigator', shortcut: 'Ctrl+Shift+E', checked: () => panelMode(panelOf('navigator')) !== 'hidden', run: () => togglePanel('navigator')},
-            later('Layers'), later('Regions'), later('Bookmarks'), separator, heading('Data'),
-            bus('Data sources and datasets…', 'workarea.datasets'), bus('Import CSV as dataset…', 'workarea.import-csv'), bus('Projection settings…', 'workarea.projection', {hint: 'Data-bound views only'}),
-            separator, heading('Styles'), later('Workarea defaults…'), needsDesigner({label: 'Import stylesheet…', run: importStylesheet, enabled: () => !!viewer}),
+        {get label() { return t('shell.menu.workarea'); }, items: () => documentItems([
+            bus(t('shell.menu.workareaSettings'), 'workarea.settings', {hint: t('shell.hint.openDesigner')}), separator, heading(t('shell.menu.viewsAndElements')),
+            bus(t('shell.menu.addView'), 'workarea.add-view'), {label: t('shell.menu.addDocumentView'), enabled: () => commandEnabled(command('document.new')), hint: t('shell.hint.openDesigner'), run: () => { runCommand('document.new'); }},
+            later(t('shell.menu.placeExisting')), bus(t('shell.menu.addElement'), 'workarea.add-element', {shortcut: 'A'}), bus(t('shell.menu.addExisting'), 'workarea.add-existing'), bus(t('shell.menu.connect'), 'workarea.connect', {shortcut: 'C'}), bus(t('shell.menu.addEntity'), 'workarea.add-entity', {hint: t('shell.hint.erd')}),
+            bus(t('shell.menu.reflow'), 'workarea.reflow', {hint: t('shell.hint.reflow')}),
+            {label: t('shell.panel.navigator'), shortcut: 'Ctrl+Shift+E', checked: () => panelMode(panelOf('navigator')) !== 'hidden', run: () => togglePanel('navigator')},
+            later(t('shell.menu.layers')), later(t('shell.menu.regions')), later(t('shell.menu.bookmarks')), separator, heading(t('shell.menu.data')),
+            bus(t('shell.menu.datasets'), 'workarea.datasets'), bus(t('shell.menu.importCsv'), 'workarea.import-csv'), bus(t('shell.menu.projection'), 'workarea.projection', {hint: t('shell.hint.dataBound')}),
+            separator, heading(t('shell.menu.styles')), later(t('shell.menu.workareaDefaults')), needsDesigner({label: t('shell.menu.importStylesheet'), run: importStylesheet, enabled: () => !!viewer}),
         ]).map(needsDesigner)},
-        {label: 'View', items: () => documentItems([
-            bus('Zoom in', 'view.zoom-in', {shortcut: 'Ctrl+='}), bus('Zoom out', 'view.zoom-out', {shortcut: 'Ctrl+−'}),
-            {kind: 'submenu', label: 'Zoom to', enabled: () => commandEnabled(command('view.zoom')), items: () => zoomPresets.map(percent => bus(percent + ' %', 'view.zoom', {argument: percent, checked: () => command('view.zoom')?.value?.() === percent + '%', radio: true}))},
-            bus('Actual size (100 %)', 'view.actual-size', {shortcut: 'Ctrl+0'}), separator,
-            bus('Fit workarea', 'view.fit-workarea', {shortcut: 'Shift+1'}), bus('Fit selection', 'view.fit-selection', {shortcut: 'Shift+2'}), bus('Fit current view', 'view.fit-view', {shortcut: 'Shift+3'}),
-            bus('Expand view', 'view.expand', {checked: () => !!command('view.expand')?.checked?.()}), bus('Back', 'view.back', {shortcut: 'Alt+←'}), bus('Forward', 'view.forward', {shortcut: 'Alt+→'}),
-            bus('Item details…', 'view.details'), separator,
-            setting('Show grid', () => !!viewPrefs.grid, () => toggleSetting('grid')), setting('Snap to grid', () => !!viewPrefs.snap, () => toggleSetting('snap')),
-            later('Rulers'), later('Guides'),
-            {kind: 'submenu', label: 'Mini-views when small', items: () => [choice('Automatic', () => viewPrefs.lod ?? 'auto', 'auto', value => { viewPrefs.lod = value; saveViewPrefs(); applyViewSettings(); }), choice('Always frames', () => viewPrefs.lod ?? 'auto', 'frames', value => { viewPrefs.lod = value; saveViewPrefs(); applyViewSettings(); }), choice('Never', () => viewPrefs.lod ?? 'auto', 'full', value => { viewPrefs.lod = value; saveViewPrefs(); applyViewSettings(); })]},
-            {kind: 'submenu', label: 'Mouse wheel', items: () => [choice('Scrolls (Ctrl+wheel zooms)', () => surface.dataset.ddnWheel ?? 'zoom', 'pan', value => { viewPrefs.wheel = value; saveViewPrefs(); applyViewSettings(false); }), choice('Zooms', () => surface.dataset.ddnWheel ?? 'zoom', 'zoom', value => { viewPrefs.wheel = value; saveViewPrefs(); applyViewSettings(false); })]},
-            later('Show documents at print size'), separator,
-            ...(isDesigner ? [setting('Quick-access toolbar', () => viewPrefs.quick !== false, () => showSetting('quick'))] : []),
-            setting('Status bar', () => viewPrefs.status !== false, () => showSetting('status')),
-            setting('Reduced motion', () => !!viewPrefs.motion, () => toggleSetting('motion')), {label: 'Display…', run: displayDialog},
-            {label: 'Full screen', shortcut: 'F11', run: toggleFullScreen, checked: () => !!doc.fullscreenElement},
+        {get label() { return t('shell.menu.view'); }, items: () => documentItems([
+            bus(t('shell.menu.zoomIn'), 'view.zoom-in', {shortcut: 'Ctrl+='}), bus(t('shell.menu.zoomOut'), 'view.zoom-out', {shortcut: 'Ctrl+−'}),
+            {kind: 'submenu', label: t('shell.menu.zoomTo'), enabled: () => commandEnabled(command('view.zoom')), items: () => zoomPresets.map(percent => bus(t('shell.zoom.percent', {percent}), 'view.zoom', {argument: percent, checked: () => command('view.zoom')?.value?.() === percent + '%', radio: true}))},
+            bus(t('shell.menu.actualSize'), 'view.actual-size', {shortcut: 'Ctrl+0'}), separator,
+            bus(t('shell.menu.fitWorkarea'), 'view.fit-workarea', {shortcut: 'Shift+1'}), bus(t('shell.menu.fitSelection'), 'view.fit-selection', {shortcut: 'Shift+2'}), bus(t('shell.menu.fitView'), 'view.fit-view', {shortcut: 'Shift+3'}),
+            bus(t('shell.menu.expandView'), 'view.expand', {checked: () => !!command('view.expand')?.checked?.()}), bus(t('shell.menu.back'), 'view.back', {shortcut: 'Alt+←'}), bus(t('shell.menu.forward'), 'view.forward', {shortcut: 'Alt+→'}),
+            bus(t('shell.menu.itemDetails'), 'view.details'), separator,
+            setting(t('shell.menu.showGrid'), () => !!viewPrefs.grid, () => toggleSetting('grid')), setting(t('shell.menu.snapToGrid'), () => !!viewPrefs.snap, () => toggleSetting('snap')),
+            later(t('shell.menu.rulers')), later(t('shell.menu.guides')),
+            {kind: 'submenu', label: t('shell.menu.miniViews'), items: () => [choice(t('shell.menu.miniViews.auto'), () => viewPrefs.lod ?? 'auto', 'auto', value => { viewPrefs.lod = value; saveViewPrefs(); applyViewSettings(); }), choice(t('shell.menu.miniViews.frames'), () => viewPrefs.lod ?? 'auto', 'frames', value => { viewPrefs.lod = value; saveViewPrefs(); applyViewSettings(); }), choice(t('shell.menu.miniViews.never'), () => viewPrefs.lod ?? 'auto', 'full', value => { viewPrefs.lod = value; saveViewPrefs(); applyViewSettings(); })]},
+            {kind: 'submenu', label: t('shell.menu.mouseWheel'), items: () => [choice(t('shell.menu.wheel.scrolls'), () => surface.dataset.ddnWheel ?? 'zoom', 'pan', value => { viewPrefs.wheel = value; saveViewPrefs(); applyViewSettings(false); }), choice(t('shell.menu.wheel.zooms'), () => surface.dataset.ddnWheel ?? 'zoom', 'zoom', value => { viewPrefs.wheel = value; saveViewPrefs(); applyViewSettings(false); })]},
+            later(t('shell.menu.printSize')), separator,
+            ...(isDesigner ? [setting(t('shell.menu.quickToolbar'), () => viewPrefs.quick !== false, () => showSetting('quick'))] : []),
+            setting(t('shell.menu.statusBar'), () => viewPrefs.status !== false, () => showSetting('status')),
+            setting(t('shell.menu.reducedMotion'), () => !!viewPrefs.motion, () => toggleSetting('motion')), {label: t('shell.menu.display'), run: displayDialog},
+            // Each language is listed in its own name. The pseudo-locales (for testing) show only while one is in use.
+            {kind: 'submenu', label: t('shell.menu.language'), items: () => availableLocales().filter(locale => !PSEUDO_LOCALES.includes(locale) || PSEUDO_LOCALES.includes(currentLocale())).map(locale => choice(languageName(locale), currentLocale, locale, chooseLanguage))},
+            {label: t('shell.menu.fullScreen'), shortcut: 'F11', run: toggleFullScreen, checked: () => !!doc.fullscreenElement},
         ])},
-        {label: 'Document', items: () => documentItems([
-            bus('New document view…', 'document.new', {hint: 'Open a document in the designer first'}), separator,
-            bus('Page setup…', 'document.page-setup'), bus('Header…', 'document.header'), bus('Footer…', 'document.footer'),
-            {label: 'Capture scope…', run: chooseCaptureScope, enabled: () => !!viewer}, later('Page preview'), later('Document defaults and stylesheet…'), separator,
-            bus('Export document…', 'document.export', {shortcut: 'Ctrl+E'}), {label: 'Print…', shortcut: 'Ctrl+P', run: printCurrent, enabled: () => !!viewer},
+        {get label() { return t('shell.menu.document'); }, items: () => documentItems([
+            bus(t('shell.menu.newDocumentView'), 'document.new', {hint: t('shell.hint.openDesigner')}), separator,
+            bus(t('shell.menu.pageSetup'), 'document.page-setup'), bus(t('shell.menu.header'), 'document.header'), bus(t('shell.menu.footer'), 'document.footer'),
+            {label: t('shell.menu.captureScope'), run: chooseCaptureScope, enabled: () => !!viewer}, later(t('shell.menu.pagePreview')), later(t('shell.menu.documentDefaults')), separator,
+            bus(t('shell.menu.exportDocument'), 'document.export', {shortcut: 'Ctrl+E'}), {label: t('shell.menu.print'), shortcut: 'Ctrl+P', run: printCurrent, enabled: () => !!viewer},
         ]).map(needsDesigner)},
-        {label: 'Window', items: () => [
+        {get label() { return t('shell.menu.window'); }, items: () => [
             panelMenu('source', 'Ctrl+\\'), panelMenu('inspector', 'Ctrl+I'), panelMenu('palette'), panelMenu('navigator', 'Ctrl+Shift+E'), separator,
-            heading('Open windows'),
-            ...(detachedPanels.size ? [...detachedPanels].map(([id, detached]) => ({label: panelOf(id).title + ' (floating)', run: () => detached.focus()})) : [{label: 'No detached panels', enabled: () => false}]),
-            separator, {label: 'Dock all', enabled: () => detachedPanels.size > 0, run: () => { for (const detached of [...detachedPanels.values()]) detached.dock(); }},
-            {label: 'Reset layout', run: () => { for (const detached of [...detachedPanels.values()]) detached.dock(); try { for (const key of Object.keys(localStorage)) if (key.startsWith('ddn.detached.')) localStorage.removeItem(key); } catch { /* optional */ } delete viewPrefs.sourceWidth; viewPrefs.sourceHidden = false; viewPrefs.outline = true; saveViewPrefs(); setSourceWidth(340, false); showSource(false); applyViewSettings(); toast('Layout reset'); }},
+            heading(t('shell.menu.openWindows')),
+            ...(detachedPanels.size ? [...detachedPanels].map(([id, detached]) => ({label: t('shell.window.floating', {name: panelOf(id).title}), run: () => detached.focus()})) : [{label: t('shell.menu.noDetached'), enabled: () => false}]),
+            separator, {label: t('shell.menu.dockAll'), enabled: () => detachedPanels.size > 0, run: () => { for (const detached of [...detachedPanels.values()]) detached.dock(); }},
+            {label: t('shell.menu.resetLayout'), run: () => { for (const detached of [...detachedPanels.values()]) detached.dock(); try { for (const key of Object.keys(localStorage)) if (key.startsWith('ddn.detached.')) localStorage.removeItem(key); } catch { /* optional */ } delete viewPrefs.sourceWidth; viewPrefs.sourceHidden = false; viewPrefs.outline = true; saveViewPrefs(); setSourceWidth(340, false); showSource(false); applyViewSettings(); toast(t('shell.layout.reset')); }},
         ]},
-        {label: 'Help', items: () => [
-            {label: 'Keyboard shortcuts', shortcut: '?', run: showShortcuts}, separator,
-            help('Guide', 'guide/index.html', 'F1'), help('Language reference', 'reference/index.html'), help('Field guide', 'field-guide/index.html'), help('Gallery', 'gallery/index.html'), separator,
-            {label: 'About DDN', run: showAbout},
+        {get label() { return t('shell.menu.help'); }, items: () => [
+            {label: t('shell.menu.shortcuts'), shortcut: '?', run: showShortcuts}, separator,
+            help(t('shell.menu.guide'), 'guide/index.html', 'F1'), help(t('shell.menu.languageReference'), 'reference/index.html'), help(t('shell.menu.fieldGuide'), 'field-guide/index.html'), help(t('shell.menu.gallery'), 'gallery/index.html'), separator,
+            {label: t('shell.menu.about'), run: showAbout},
         ]},
     ];
-    const menuBar = createMenuBar(doc, menuSpecs, {label: isDesigner ? 'Designer menu' : isVerifier ? 'Verifier menu' : 'Viewer menu', onError: showError});
+    // The bar's own name is read again by `refresh`, so it follows the language.
+    const menuBar = createMenuBar(doc, menuSpecs, {get label() { return t(isDesigner ? 'shell.menubar.designer' : isVerifier ? 'shell.menubar.verifier' : 'shell.menubar.viewer'); }, onError: showError});
     bar.insertBefore(menuBar.element, siteSlot);
     let menuFrame = 0;
+    onLocaleChange(() => { relabel(doc.body); menuBar.refresh(); if (statusKey && !status.classList.contains('app-error')) statusText.textContent = t(statusKey); });
     refreshMenus = () => { if (menuFrame || !menuBar.isOpen()) return; menuFrame = requestAnimationFrame(() => { menuFrame = 0; menuBar.refresh(); }); };
     // ----- Status bar zoom control -----
     const zoomGroup = doc.createElement('div');
-    zoomGroup.className = 'app-zoom'; zoomGroup.setAttribute('role', 'group'); zoomGroup.setAttribute('aria-label', 'Zoom'); zoomGroup.hidden = true;
-    const zoomButton = (text: string, label: string, title: string, run: () => void) => { const button = doc.createElement('button'); button.type = 'button'; button.textContent = text; button.setAttribute('aria-label', label); button.title = title; button.addEventListener('click', run); zoomGroup.append(button); return button; };
-    const zoomOutButton = zoomButton('−', 'Zoom out', 'Zoom out (Ctrl+−)', () => { runCommand('view.zoom-out'); });
-    const zoomValue = zoomButton('100%', 'Zoom level', 'Choose a zoom level', () => openPopupMenu(zoomValue, documentItems([
-        ...zoomPresets.map(percent => ({label: percent + ' %', radio: true, checked: () => command('view.zoom')?.value?.() === percent + '%', run: () => { runCommand('view.zoom', percent); }})),
-        separator, {label: 'Fit workarea', shortcut: 'Shift+1', run: () => { runCommand('view.fit-workarea'); }}, {label: 'Fit selection', shortcut: 'Shift+2', enabled: () => commandEnabled(command('view.fit-selection')), run: () => { runCommand('view.fit-selection'); }}, {label: 'Fit current view', shortcut: 'Shift+3', enabled: () => commandEnabled(command('view.fit-view')), run: () => { runCommand('view.fit-view'); }},
-        separator, {label: 'Custom…', run: customZoom},
-    ]), 'Zoom level', showError));
+    zoomGroup.className = 'app-zoom'; zoomGroup.setAttribute('role', 'group'); setLabel(zoomGroup, 'shell.zoom.group', 'aria-label'); zoomGroup.hidden = true;
+    const zoomButton = (text: string, labelKey: string, titleKey: string, run: () => void, titleParams?: Record<string, string>) => { const button = doc.createElement('button'); button.type = 'button'; button.textContent = text; setLabel(button, labelKey, 'aria-label'); setLabel(button, titleKey, 'title', titleParams); button.addEventListener('click', run); zoomGroup.append(button); return button; };
+    const zoomOutButton = zoomButton('−', 'shell.menu.zoomOut', 'shell.zoom.out.title', () => { runCommand('view.zoom-out'); }, {shortcut: 'Ctrl+−'});
+    const zoomValue = zoomButton('100%', 'shell.zoom.level', 'shell.zoom.level.title', () => openPopupMenu(zoomValue, documentItems([
+        ...zoomPresets.map(percent => ({label: t('shell.zoom.percent', {percent}), radio: true, checked: () => command('view.zoom')?.value?.() === percent + '%', run: () => { runCommand('view.zoom', percent); }})),
+        separator, {label: t('shell.menu.fitWorkarea'), shortcut: 'Shift+1', run: () => { runCommand('view.fit-workarea'); }}, {label: t('shell.menu.fitSelection'), shortcut: 'Shift+2', enabled: () => commandEnabled(command('view.fit-selection')), run: () => { runCommand('view.fit-selection'); }}, {label: t('shell.menu.fitView'), shortcut: 'Shift+3', enabled: () => commandEnabled(command('view.fit-view')), run: () => { runCommand('view.fit-view'); }},
+        separator, {label: t('shell.zoom.custom'), run: customZoom},
+    ]), t('shell.zoom.level'), showError));
     zoomValue.className = 'app-zoom-value'; zoomValue.setAttribute('aria-haspopup', 'menu'); zoomValue.setAttribute('aria-expanded', 'false');
-    const zoomInButton = zoomButton('+', 'Zoom in', 'Zoom in (Ctrl+=)', () => { runCommand('view.zoom-in'); });
+    const zoomInButton = zoomButton('+', 'shell.menu.zoomIn', 'shell.zoom.in.title', () => { runCommand('view.zoom-in'); }, {shortcut: 'Ctrl+='});
     // View > Display: theme, display profile, text size and focus ring, applied live and kept on this device.
     displayChanged = () => applyViewSettings();
     function displayDialog() {
-        const dialog = createStandardDialog(doc.body, {title: 'Display', modal: false});
-        const themeLabels: Record<string, string> = {system: 'Follow this computer', light: 'Light', dark: 'Dark', midnight: 'Midnight', warm: 'Warm', 'contrast-light': 'High contrast light', 'contrast-dark': 'High contrast dark'};
-        const profileLabels: Record<string, string> = {system: 'Follow this computer', standard: 'Standard', comfortable: 'Comfortable', 'contrast-light': 'High contrast light', 'contrast-dark': 'High contrast dark', 'low-vision': 'Low vision (large text, no motion)', 'large-targets': 'Large targets', 'reduced-motion': 'Reduced motion', compact: 'Compact'};
+        const dialog = createStandardDialog(doc.body, {title: t('shell.display.title'), modal: false});
+        const themeLabels: Record<string, string> = {system: t('shell.display.system'), light: t('shell.display.light'), dark: t('shell.display.dark'), midnight: t('shell.display.midnight'), warm: t('shell.display.warm'), 'contrast-light': t('shell.display.contrastLight'), 'contrast-dark': t('shell.display.contrastDark')};
+        const profileLabels: Record<string, string> = {system: t('shell.display.system'), standard: t('shell.display.standard'), comfortable: t('shell.display.comfortable'), 'contrast-light': t('shell.display.contrastLight'), 'contrast-dark': t('shell.display.contrastDark'), 'low-vision': t('shell.display.lowVision'), 'large-targets': t('shell.display.largeTargets'), 'reduced-motion': t('shell.display.reducedMotion'), compact: t('shell.display.compact')};
         const select = (label: string, options: Record<string, string>, value: string, change: (value: string) => void) => {
             const wrapper = doc.createElement('label'); wrapper.textContent = label;
             const control = doc.createElement('select');
@@ -1349,23 +1382,23 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             control.value = value; control.addEventListener('change', () => change(control.value)); wrapper.append(control); dialog.body.append(wrapper); return control;
         };
         const apply = () => { saveDisplay(); applyDisplay(); applyViewSettings(); };
-        const theme = select('Colours', themeLabels, display.theme ?? 'system', value => { display.theme = value as UIThemeName | 'system'; apply(); });
-        const profile = select('Display profile', Object.fromEntries(UI_PRESENTATION_NAMES.map(name => [name, profileLabels[name]!])), display.presentation ?? 'system', value => { display.presentation = value as UIPresentationName; theme.disabled = value.startsWith('contrast-'); apply(); });
+        const theme = select(t('shell.display.colours'), themeLabels, display.theme ?? 'system', value => { display.theme = value as UIThemeName | 'system'; apply(); });
+        const profile = select(t('shell.display.profile'), Object.fromEntries(UI_PRESENTATION_NAMES.map(name => [name, profileLabels[name]!])), display.presentation ?? 'system', value => { display.presentation = value as UIPresentationName; theme.disabled = value.startsWith('contrast-'); apply(); });
         theme.disabled = profile.value.startsWith('contrast-');
-        const note = doc.createElement('p'); note.textContent = 'High-contrast profiles choose their own colours. Changes apply at once and are kept in this browser.'; dialog.body.append(note);
-        const size = numberField(dialog.body, 'Text size (%)', display.textScale ?? 100, {min: 75, max: 300, step: 5});
-        size.addEventListener('input', () => { if (!size.checkValidity()) {dialog.showError('Enter a text size from 75 % to 300 %.'); return;} dialog.showError(''); display.textScale = size.valueAsNumber; apply(); });
-        const focus = numberField(dialog.body, 'Focus ring (px)', display.focusWidth ?? 2, {min: 2, max: 8});
-        focus.addEventListener('input', () => { if (!focus.checkValidity()) {dialog.showError('Enter a focus ring from 2 to 8 pixels.'); return;} dialog.showError(''); display.focusWidth = focus.valueAsNumber; apply(); });
-        const reset = doc.createElement('button'); reset.type = 'button'; reset.textContent = 'Use the computer\'s settings';
+        const note = doc.createElement('p'); note.textContent = t('shell.display.note'); dialog.body.append(note);
+        const size = numberField(dialog.body, t('shell.display.textSize'), display.textScale ?? 100, {min: 75, max: 300, step: 5});
+        size.addEventListener('input', () => { if (!size.checkValidity()) {dialog.showError(t('shell.display.textSize.error')); return;} dialog.showError(''); display.textScale = size.valueAsNumber; apply(); });
+        const focus = numberField(dialog.body, t('shell.display.focusRing'), display.focusWidth ?? 2, {min: 2, max: 8});
+        focus.addEventListener('input', () => { if (!focus.checkValidity()) {dialog.showError(t('shell.display.focusRing.error')); return;} dialog.showError(''); display.focusWidth = focus.valueAsNumber; apply(); });
+        const reset = doc.createElement('button'); reset.type = 'button'; reset.textContent = t('shell.display.reset');
         reset.addEventListener('click', () => { for (const key of Object.keys(display)) delete display[key as keyof typeof display]; theme.value = profile.value = 'system'; theme.disabled = false; size.value = '100'; focus.value = '2'; syncNumberField(size); syncNumberField(focus); apply(); });
         dialog.footer.prepend(reset);
     }
     function customZoom() {
         const original = parseInt(command('view.zoom')?.value?.() ?? '100', 10);
-        const dialog = createStandardDialog(doc.body, {title: 'Zoom level', modal: false});
-        const field = numberField(dialog.body, 'Zoom (%)', original, {min: 5, max: 3200});
-        field.addEventListener('input', () => { if (!field.checkValidity() || !Number.isFinite(field.valueAsNumber)) {dialog.showError('Enter a zoom from 5 % to 3200 %.'); return;} dialog.showError(''); runCommand('view.zoom', field.valueAsNumber); });
+        const dialog = createStandardDialog(doc.body, {title: t('shell.zoom.level'), modal: false});
+        const field = numberField(dialog.body, t('shell.zoom.field'), original, {min: 5, max: 3200});
+        field.addEventListener('input', () => { if (!field.checkValidity() || !Number.isFinite(field.valueAsNumber)) {dialog.showError(t('shell.zoom.error')); return;} dialog.showError(''); runCommand('view.zoom', field.valueAsNumber); });
     }
     status.append(zoomGroup);
     const updateStatusZoom = () => {
@@ -1450,19 +1483,19 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             const banner = doc.createElement('div'); recoveryBanner = banner;
             banner.className = 'app-banner';
             banner.setAttribute('role', 'region');
-            banner.setAttribute('aria-label', 'Unsaved work found');
+            setLabel(banner, 'shell.recovery.region', 'aria-label');
             const when = new Date(draft.savedAt);
             const text = doc.createElement('span');
-            text.textContent = `You have unsaved work from ${Number.isNaN(when.getTime()) ? 'an earlier visit' : when.toLocaleString()} (${draft.files.length} file${draft.files.length === 1 ? '' : 's'}).`;
+            setLabel(text, 'shell.recovery.message', 'text', {when: Number.isNaN(when.getTime()) ? '@shell.recovery.earlier' : when.toLocaleString(), count: draft.files.length});
             const sp = doc.createElement('span');
             sp.className = 'app-spacer';
             const restore = doc.createElement('button');
             restore.type = 'button';
-            restore.textContent = 'Restore';
+            setLabel(restore, 'shell.recovery.restore');
             restore.classList.add('app-primary');
             const discard = doc.createElement('button');
             discard.type = 'button';
-            discard.textContent = 'Discard';
+            setLabel(discard, 'shell.recovery.discard');
             banner.append(text, sp, restore, discard);
             main.prepend(banner);
             restore.addEventListener('click', () => {
@@ -1472,7 +1505,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
                     const operation = openGeneration + 1;
                     try {await open(true);} finally {if (operation === openGeneration) {setDirty(true); persistDraft();}}
                     if (operation !== openGeneration) return;
-                    toast('Restored your unsaved work');
+                    toast(t('shell.recovery.restored'));
                 })().catch(showError);
             });
             discard.addEventListener('click', () => clearRecovery());

@@ -4,7 +4,7 @@ import { createDrawer, drawerFor } from '../../viewer/src/drawer.js';
 import { createLiveSource } from './live-source.js';
 import { openDataGrid } from './data-grid.js';
 import { sideTabs } from '../../viewer/src/side-tabs.js';
-import { paletteGroup, paletteGroupOrder } from './palette-groups.js';
+import { paletteGroup, paletteGroupKey, paletteGroupOrder } from './palette-groups.js';
 import { createStandardDialog, colourField, syncColourField, numberField, syncNumberField } from './dialogs.js';
 import { choiceField, syncChoiceField } from '../../viewer/src/choice-field.js';
 import { flushLiveSettings, notifyLiveSettings, waitForSettingsSave } from './live-settings.js';
@@ -30,6 +30,8 @@ import { allNodes, findNode, patchProperty, applySourcePatches, decodeSources, e
 import { registerUICommands, notifyUICommands } from '../../viewer/src/ui-commands.js';
 import { gridStep, viewSetting } from '../../viewer/src/grid.js';
 import { parseCsv, clipboardText, clipRecord, parseClipboardText, pasteRecords } from './clipboard.js';
+import { t, label as i18nLabel, relabel, onLocaleChange } from '../../viewer/src/i18n.js';
+import { designerMessages } from './messages-en.js';
 /** Shared by every designer on the page, so a copy survives New/Open and pop-out windows. */
 let clipboard = [];
 let clipboardWritten = '';
@@ -40,6 +42,8 @@ import { getViewerHandle } from '../../viewer/src/native.js';
 import { records, object, array, str, num, pathValue, tableData, titleOf, refKey, resolveRecord } from '../../presentation/src/native.js';
 const active = new WeakSet();
 function jsonValue(value) { return value; }
+/** Panels that apply as you type (live settings). Compared by their current text and by their English text, since other modules pass their own titles. */
+const liveTitleKeys = ['designer.panel.editTitle', 'designer.panel.draft', 'designer.panel.detailsAppearance', 'designer.panel.detailsEntity', 'designer.panel.editRows', 'designer.panel.comments', 'designer.panel.constraints', 'designer.panel.properties', 'designer.panel.paper', 'designer.panel.appearance', 'designer.panel.symbol', 'designer.panel.projection', 'designer.panel.details', 'designer.panel.datasets', 'designer.panel.workarea', 'designer.panel.editTopic', 'designer.panel.topicNotes', 'designer.panel.pageSetup', 'designer.panel.header', 'designer.panel.footer'];
 export function createDesigner(viewer, options) {
     if (active.has(viewer))
         throw new Error('This viewer already has a designer');
@@ -58,7 +62,7 @@ export function createDesigner(viewer, options) {
         const ticket = documentOpenGeneration, request = ++uiRequest;
         void pending.then(module => { if (!disposed && ticket === documentOpenGeneration && request === uiRequest)
             open(module); }).catch(error => { if (!disposed)
-            handle.announce('Unable to open the controls: ' + String(error.message ?? error)); });
+            handle.announce(t('designer.status.controlsFailed', { error: String(error.message ?? error) })); });
     }
     const openAppearance = (...args) => deferred(import('./appearance.js'), module => { module.openAppearance(...args); });
     const openSymbol = (...args) => deferred(import('./symbol.js'), module => { module.openSymbol(...args); });
@@ -73,7 +77,7 @@ export function createDesigner(viewer, options) {
     const toolbar = document.createElement('div');
     toolbar.className = 'ddn-viewer-toolbar ddn-designer-toolbar';
     toolbar.setAttribute('role', 'toolbar');
-    toolbar.setAttribute('aria-label', 'Diagram editing');
+    i18nLabel(toolbar, 'designer.toolbar', 'aria-label');
     toolbar.dataset.ddnDesigner = '';
     handle.container.setAttribute('data-ddn-editing', '');
     const css = document.createElement('style');
@@ -145,10 +149,16 @@ export function createDesigner(viewer, options) {
     function set(target, path, value) { return apply({ kind: 'set-property', target, path, value: jsonValue(value) }); }
     function nativeCommand(command, target, args, profile) { const entry = selected(); return apply({ kind: 'profile-command', profile: profile ?? str(entry?.view.record.profile, 'ddn@1'), command, target, arguments: jsonValue(args) }); }
     const toolbarGroups = new Map();
+    // The English names are internal ids for buttons[...] and has(...); the visible text and tooltips come from the catalogue.
+    const toolKeys = { 'Add view': 'designer.tool.addView', 'Add entity': 'designer.tool.addEntity', 'Add element': 'designer.tool.addElement', 'Add existing element': 'designer.tool.addExisting', 'Connect': 'designer.tool.connect', 'Reflow': 'designer.tool.reflow', 'Appearance & presets': 'designer.tool.appearance', 'Properties': 'designer.tool.properties', 'Rename': 'designer.tool.rename', 'Undo': 'designer.tool.undo', 'Redo': 'designer.tool.redo', 'Delete': 'designer.tool.delete', 'Workarea': 'designer.tool.workarea', 'Draft': 'designer.tool.draft', 'Columns': 'designer.tool.columns', 'Table': 'designer.tool.table', 'Details': 'designer.tool.details', 'Paper & attachments': 'designer.tool.paper', 'Symbol & label': 'designer.tool.symbol', 'Profile details': 'designer.tool.profileDetails', 'Projection': 'designer.tool.projection', 'Status': 'designer.tool.status', 'Remove from view': 'designer.tool.removeFromView', 'Datasets': 'designer.tool.datasets', 'Source': 'designer.tool.source' };
+    const tipKeys = Object.fromEntries(Object.entries(toolKeys).map(([name, key]) => [name, key.replace('designer.tool.', 'designer.tip.')]));
+    const groupKeys = { Create: 'designer.group.create', History: 'designer.group.history', Document: 'designer.group.document', Selection: 'designer.group.selection' };
     function button(label, action) {
         const element = document.createElement('button');
         element.type = 'button';
-        element.textContent = label;
+        const text = document.createElement('span');
+        i18nLabel(text, toolKeys[label] ?? label);
+        element.append(text);
         const icon = { 'Add view': 'plus', 'Add entity': 'plus', 'Add element': 'grid', 'Connect': 'link', 'Reflow': 'reflow', 'Appearance & presets': 'palette', 'Properties': 'settings', 'Rename': 'type', 'Undo': 'undo', 'Redo': 'redo', 'Delete': 'minus' }[label];
         if (icon)
             element.prepend(uiIcon(document, icon));
@@ -158,7 +168,7 @@ export function createDesigner(viewer, options) {
             group = document.createElement('div');
             group.className = 'ddn-toolbar-group';
             group.setAttribute('role', 'group');
-            group.setAttribute('aria-label', groupName);
+            i18nLabel(group, groupKeys[groupName], 'aria-label');
             toolbarGroups.set(groupName, group);
             toolbar.append(group);
         }
@@ -173,10 +183,10 @@ export function createDesigner(viewer, options) {
         const existing = [...panels][0];
         if (existing) {
             existing.focus();
-            handle.announce('Close the open editor before opening another settings form.');
+            handle.announce(t('designer.status.closeEditor'));
             return existing;
         }
-        const live = ['Edit title', 'Draft body', 'Details shown (this appearance)', 'Details shown (entity default)', 'Edit table data', 'Comments', 'Constraints', 'Properties', 'Paper & attachments', 'Appearance & presets', 'Symbol & label', 'Projection settings', 'Element and relationship details', 'Datasets', 'Workarea settings', 'Edit topic name', 'Topic notes', 'Page setup', 'Header', 'Footer'].includes(title);
+        const live = liveTitleKeys.some(key => title === t(key) || title === designerMessages[key]);
         let session;
         const dialog = createStandardDialog(handle.overlays, { title, modal: !live, ...(applyLabel ? { applyLabel } : {}),
             ...(!live ? { async onApply() {
@@ -206,12 +216,12 @@ export function createDesigner(viewer, options) {
                 status.style.cssText = 'font-size:11px;margin-right:auto;color:var(--ddn-ui-muted)';
                 const revert = document.createElement('button');
                 revert.type = 'button';
-                revert.textContent = 'Revert changes';
-                revert.title = 'Undo changes made in this editor and close it';
+                revert.textContent = t('designer.live.revert');
+                revert.title = t('designer.live.revert.title');
                 dialog.footer.prepend(status);
                 dialog.footer.append(revert);
                 session = createLiveSettings({ body: dialog.body, commands, submit, showError: dialog.showError,
-                    onState(state) { status.textContent = state.busy ? 'Updating diagram…' : state.error ? 'Last valid settings retained.' : 'Changes update the diagram immediately.'; revert.disabled = !state.changed || !state.current; },
+                    onState(state) { status.textContent = state.busy ? t('designer.live.updating') : state.error ? t('designer.live.retained') : t('designer.live.immediate'); revert.disabled = !state.changed || !state.current; },
                     afterRevert: () => handle.refresh(),
                 });
                 revert.addEventListener('click', () => { void session.revert().then(() => dialog.close()).catch(dialog.showError); });
@@ -254,9 +264,9 @@ export function createDesigner(viewer, options) {
             editTopicName(entry);
             return;
         }
-        panel('Edit title', body => { const input = field(body, 'Display title', str(entry.definition.record.title) || str(entry.definition.record.name)); return async () => { await set(entry.definition.ref, 'title', input.value); }; });
+        panel(t('designer.panel.editTitle'), body => { const input = field(body, t('designer.field.displayTitle'), str(entry.definition.record.title) || str(entry.definition.record.name)); return async () => { await set(entry.definition.ref, 'title', input.value); }; });
     }
-    function editDraft(entry = requireSelection()) { panel('Draft body', body => { const input = field(body, 'Free-form text', draftFromFields(entry) ?? str(pathValue(entry.definition.record, 'draft.text')), true); const note = document.createElement('p'); note.textContent = 'Free-form text shown inside the element. Use Columns to turn each line into a field later.'; body.append(note); return async () => { await nativeCommand('ddn.set-draft', entry.definition.ref, { text: input.value, format: str(pathValue(entry.definition.record, 'draft.format'), 'text') }); }; }); }
+    function editDraft(entry = requireSelection()) { panel(t('designer.panel.draft'), body => { const input = field(body, t('designer.field.freeText'), draftFromFields(entry) ?? str(pathValue(entry.definition.record, 'draft.text')), true); const note = document.createElement('p'); note.textContent = t('designer.draft.note'); body.append(note); return async () => { await nativeCommand('ddn.set-draft', entry.definition.ref, { text: input.value, format: str(pathValue(entry.definition.record, 'draft.format'), 'text') }); }; }); }
     /** Switching back to Draft starts from the current fields, one per line, so the two never disagree (item 1.16). */
     function draftFromFields(entry) {
         const data = object(entry.definition.record.data), columns = array(data.columns), at = columns.findIndex(c => object(c).id === 'field');
@@ -265,11 +275,11 @@ export function createDesigner(viewer, options) {
         return array(data.rows).map(row => array(row)[at]).filter((name) => typeof name === 'string' && !!name).join('\n');
     }
     function convert(entry = requireSelection()) {
-        panel('Convert draft to columns', body => {
+        panel(t('designer.panel.convert'), body => {
             const label = document.createElement('label');
-            label.textContent = 'Interpretation';
+            label.textContent = t('designer.convert.interpretation');
             const select = document.createElement('select');
-            for (const [value, text] of [['field-list', 'Every line is a field (no header)'], ['header-table', 'First row defines table columns']]) {
+            for (const [value, text] of [['field-list', t('designer.convert.fieldList')], ['header-table', t('designer.convert.headerTable')]]) {
                 const option = document.createElement('option');
                 option.value = value;
                 option.textContent = text;
@@ -292,14 +302,14 @@ export function createDesigner(viewer, options) {
         const decoded = runtimeState(handle.runtime).decoded;
         const explicit = entry.appearance && decoded && !findNode(decoded, entry.appearance.ref)?.implicit;
         const target = explicit ? entry.appearance.ref : entry.definition.ref;
-        panel(explicit ? 'Details shown (this appearance)' : 'Details shown (entity default)', body => { const visibility = { ...object(entry.definition.record.column_visibility), ...object(entry.appearance?.record.column_visibility) }; const choices = data.columns.map(column => { const label = document.createElement('label'), checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = visibility[str(column.id)] === 'shown' || visibility[str(column.id)] !== 'hidden' && str(column.id) === 'field'; checkbox.dataset.column = str(column.id); label.append(checkbox, document.createTextNode(str(column.label, str(column.id)))); body.append(label); return { id: str(column.id), checkbox }; }); return async () => { await set(target, 'column_visibility', Object.fromEntries(choices.map(({ id, checkbox }) => [id, checkbox.checked ? 'shown' : 'hidden']))); }; });
+        panel(t(explicit ? 'designer.panel.detailsAppearance' : 'designer.panel.detailsEntity'), body => { const visibility = { ...object(entry.definition.record.column_visibility), ...object(entry.appearance?.record.column_visibility) }; const choices = data.columns.map(column => { const label = document.createElement('label'), checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = visibility[str(column.id)] === 'shown' || visibility[str(column.id)] !== 'hidden' && str(column.id) === 'field'; checkbox.dataset.column = str(column.id); label.append(checkbox, document.createTextNode(str(column.label, str(column.id)))); body.append(label); return { id: str(column.id), checkbox }; }); return async () => { await set(target, 'column_visibility', Object.fromEntries(choices.map(({ id, checkbox }) => [id, checkbox.checked ? 'shown' : 'hidden']))); }; });
     }
     function editRows(entry = requireSelection()) {
         const snapshot = handle.runtime.snapshot();
         if (!snapshot)
             return;
         const data = tableData(snapshot, entry.definition);
-        panel('Edit table data', body => {
+        panel(t('designer.panel.editRows'), body => {
             const table = document.createElement('table'), head = document.createElement('tr');
             for (const column of data.columns) {
                 const th = document.createElement('th');
@@ -310,31 +320,31 @@ export function createDesigner(viewer, options) {
             const inputs = [];
             for (const row of data.rows) {
                 const tr = document.createElement('tr');
-                inputs.push(data.columns.map((column, i) => { const td = document.createElement('td'), input = document.createElement('input'); input.value = String(row[i] ?? ''); input.setAttribute('aria-label', `${str(column.id)} row ${inputs.length + 1}`); td.append(input); tr.append(td); return input; }));
+                inputs.push(data.columns.map((column, i) => { const td = document.createElement('td'), input = document.createElement('input'); input.value = String(row[i] ?? ''); input.setAttribute('aria-label', t('designer.rows.cell', { column: str(column.id), row: String(inputs.length + 1) })); td.append(input); tr.append(td); return input; }));
                 table.append(tr);
             }
             body.append(table);
             const add = document.createElement('button');
-            add.textContent = 'Add row';
+            add.textContent = t('designer.rows.add');
             add.addEventListener('click', () => { const tr = document.createElement('tr'); inputs.push(data.columns.map(column => { const td = document.createElement('td'), input = document.createElement('input'); input.setAttribute('aria-label', str(column.id)); td.append(input); tr.append(td); return input; })); table.append(tr); notifyLiveSettings(body); });
             body.append(add);
             return async () => { const columns = data.columns; const rows = inputs.map((row, ri) => row.map((input, ci) => { const previous = data.rows[ri]?.[ci]; return input.value === '' ? previous === null || previous === undefined ? null : '' : typeof previous === 'number' && Number.isFinite(Number(input.value)) ? Number(input.value) : input.value; })); await nativeCommand('ddn.set-table', entry.definition.ref, { columns, rows }); };
         });
     }
     function notes(entry = requireSelection(), topic = false) {
-        panel(topic ? 'Topic notes' : 'Comments', body => {
+        panel(t(topic ? 'designer.panel.topicNotes' : 'designer.panel.comments'), body => {
             const choice = document.createElement('select');
-            choice.setAttribute('aria-label', topic ? 'Topic note' : 'Note');
+            choice.setAttribute('aria-label', t(topic ? 'designer.notes.topicNote' : 'designer.notes.note'));
             choice.dataset.ddnLiveIgnore = '';
             body.append(choice);
-            const input = field(body, topic ? 'Markdown note' : 'Markdown notes', '', true);
+            const input = field(body, t(topic ? 'designer.notes.topicMarkdown' : 'designer.notes.markdown'), '', true);
             let selectedId = '', known = [];
             const currentNotes = () => array(records(handle.runtime.snapshot()).find(record => refKey(record.ref) === refKey(entry.definition.ref))?.record.notes).map(asRecord);
             const refreshChoices = (pick, updateText) => {
                 known = currentNotes();
                 choice.replaceChildren();
-                known.forEach((note, index) => choice.add(new Option(str(note.title, str(note.name, 'Note ' + (index + 1))), str(note.id))));
-                choice.add(new Option('New note', 'new'));
+                known.forEach((note, index) => choice.add(new Option(str(note.title, str(note.name, t('designer.notes.untitled', { number: String(index + 1) }))), str(note.id))));
+                choice.add(new Option(t('designer.notes.new'), 'new'));
                 selectedId = known.some(note => note.id === pick) ? pick : pick === '' && known[0] ? str(known[0].id) : 'new';
                 choice.value = selectedId;
                 if (updateText)
@@ -344,7 +354,7 @@ export function createDesigner(viewer, options) {
             choice.addEventListener('change', event => { event.stopPropagation(); const next = choice.value; choice.value = selectedId; run(async () => { await flushLiveSettings(body); refreshChoices(next, true); }); });
             const remove = document.createElement('button');
             remove.type = 'button';
-            remove.textContent = 'Delete selected note';
+            remove.textContent = t('designer.notes.delete');
             if (topic)
                 body.append(remove);
             remove.addEventListener('click', () => { input.value = ''; deleting = true; notifyLiveSettings(body); });
@@ -399,11 +409,11 @@ export function createDesigner(viewer, options) {
         const snapshot = handle.runtime.snapshot();
         if (!snapshot)
             return;
-        panel('Constraints', body => {
+        panel(t('designer.panel.constraints'), body => {
             const available = records(snapshot).filter(record => record.owner === 'definition' && record.record.role === 'constraint');
             const selected = new Set(array(entry.definition.record.constraints).map(value => { const reference = object(value); return JSON.stringify([str(reference.file, entry.definition.file), str(reference.id)]); }));
             const note = document.createElement('p');
-            note.textContent = 'Choose reusable constraints. Create a constraint from the element palette when a new one is needed.';
+            note.textContent = t('designer.constraints.note');
             body.append(note);
             const choices = available.map(record => { const label = document.createElement('label'), input = document.createElement('input'); input.type = 'checkbox'; input.checked = selected.has(refKey(record.ref)); label.append(input, document.createTextNode(titleOf(record.record) + ' (' + record.file + ')')); body.append(label); return { record, input }; });
             return async () => { await set(entry.definition.ref, 'constraints', choices.filter(choice => choice.input.checked).map(choice => choice.record.ref)); };
@@ -418,20 +428,20 @@ export function createDesigner(viewer, options) {
             throw Error('Editable sources must be open.');
         const explicit = (record) => record && findNode(state.decoded, record.ref) && !findNode(state.decoded, record.ref).implicit;
         const scopes = entry.definition.owner === 'view'
-            ? [...(explicit(entry.placement) ? [{ record: entry.placement, label: 'This view placement' }] : []), { record: entry.view, label: 'View definition' }]
-            : [...(explicit(entry.appearance) ? [{ record: entry.appearance, label: 'This appearance' }] : []), { record: entry.definition, label: 'Shared definition' }];
+            ? [...(explicit(entry.placement) ? [{ record: entry.placement, label: t('designer.paper.scope.placement') }] : []), { record: entry.view, label: t('designer.paper.scope.view') }]
+            : [...(explicit(entry.appearance) ? [{ record: entry.appearance, label: t('designer.paper.scope.appearance') }] : []), { record: entry.definition, label: t('designer.paper.scope.shared') }];
         const defaults = { 'style.paper': 'plain', 'shadow.kind': 'none', 'shadow.color': '#000000', 'shadow.opacity': .24, 'shadow.blur': 4, 'shadow.lift': 10, 'shadow.spread': 0 };
         const attachmentColors = { 'push-pin': '#df4545', 'round-pin': '#45a3da', 'paper-clip': '#5b83b4', 'binder-clip': '#3b414b', tape: '#e4c788' };
-        panel('Paper & attachments', body => {
+        panel(t('designer.panel.paper'), body => {
             const scope = document.createElement('select');
-            scope.setAttribute('aria-label', 'Apply appearance settings to');
+            scope.setAttribute('aria-label', t('designer.paper.applyTo'));
             scope.dataset.ddnLiveIgnore = '';
             scopes.forEach(({ label }, index) => { const option = document.createElement('option'); option.value = String(index); option.textContent = label; scope.append(option); });
             const targetLabel = document.createElement('p');
-            targetLabel.textContent = 'Editing: ' + titleOf(entry.definition.record);
+            targetLabel.textContent = t('designer.paper.editing', { name: titleOf(entry.definition.record) });
             body.append(targetLabel);
             const instructions = document.createElement('p');
-            instructions.textContent = 'Only changed settings are saved. Inherit removes the setting here so file defaults and CSS can supply it. Attachments are visual decorations; they do not change meaning or review status.';
+            instructions.textContent = t('designer.paper.instructions');
             const controls = document.createElement('div');
             body.append(scope, instructions, controls);
             let chosen = 0, generation = 0, loading = true;
@@ -459,7 +469,7 @@ export function createDesigner(viewer, options) {
                 loading = true;
                 changes.clear();
                 readers.clear();
-                controls.textContent = 'Loading appearance settings…';
+                controls.textContent = t('designer.paper.loading');
                 const inspection = await viewer.inspect(target.ref);
                 if (ticket !== generation || disposed || !body.isConnected)
                     return;
@@ -491,7 +501,7 @@ export function createDesigner(viewer, options) {
                     const inherit = document.createElement('input'), wrapper = document.createElement('label');
                     inherit.type = 'checkbox';
                     inherit.checked = sourceValue(path) === undefined;
-                    wrapper.append(inherit, document.createTextNode('Inherit ' + label.toLowerCase()));
+                    wrapper.append(inherit, document.createTextNode(t('designer.paper.inherit', { setting: label.toLowerCase() })));
                     controls.append(wrapper);
                     const edited = () => {
                         inherit.checked = false;
@@ -510,17 +520,17 @@ export function createDesigner(viewer, options) {
                     inherit.addEventListener('change', () => { changes.set(path, undefined); readers.delete(path); if (!inherit.checked)
                         readers.set(path, read); });
                 };
-                const paper = selectField(controls, 'Paper surface', [['plain', 'Plain'], ['note', 'Sticky note'], ['pad', 'Note pad']], String(value('style.paper')));
-                bind('style.paper', 'Paper surface', paper, () => paper.value);
+                const paper = selectField(controls, t('designer.paper.surface'), [['plain', t('designer.paper.surface.plain')], ['note', t('designer.paper.surface.note')], ['pad', t('designer.paper.surface.pad')]], String(value('style.paper')));
+                bind('style.paper', t('designer.paper.surface'), paper, () => paper.value);
                 const fillPath = 'background.color';
-                const color = colorField(controls, 'Paper colour', String(value(fillPath, '#ffffff')));
-                bind(fillPath, 'Paper colour', color, () => color.value);
-                const shadow = selectField(controls, 'Shadow shape', [['none', 'None'], ['offset', 'Uniform offset'], ['centre', 'Centre raised'], ['corners', 'Lower corners raised'], ['corner', 'One corner raised']], String(value('shadow.kind')));
-                bind('shadow.kind', 'Shadow shape', shadow, () => shadow.value);
+                const color = colorField(controls, t('designer.paper.colour'), String(value(fillPath, '#ffffff')));
+                bind(fillPath, t('designer.paper.colour'), color, () => color.value);
+                const shadow = selectField(controls, t('designer.paper.shadow'), [['none', t('designer.paper.shadow.none')], ['offset', t('designer.paper.shadow.offset')], ['centre', t('designer.paper.shadow.centre')], ['corners', t('designer.paper.shadow.corners')], ['corner', t('designer.paper.shadow.corner')]], String(value('shadow.kind')));
+                bind('shadow.kind', t('designer.paper.shadow'), shadow, () => shadow.value);
                 shadow.addEventListener('change', updateShadowOffsets);
-                const shadowColor = colorField(controls, 'Shadow colour', String(value('shadow.color')));
-                bind('shadow.color', 'Shadow colour', shadowColor, () => shadowColor.value);
-                for (const [path, label, min, max] of [['shadow.opacity', 'Shadow opacity', 0, 1], ['shadow.blur', 'Shadow softness', 0, 128], ['shadow.lift', 'Paper lift', 0, 64], ['shadow.x', 'Shadow horizontal offset', -1e9, 1e9], ['shadow.y', 'Shadow vertical offset', -1e9, 1e9], ['shadow.spread', 'Shadow spread', 0, 128]]) {
+                const shadowColor = colorField(controls, t('designer.paper.shadowColour'), String(value('shadow.color')));
+                bind('shadow.color', t('designer.paper.shadowColour'), shadowColor, () => shadowColor.value);
+                for (const [path, label, min, max] of [['shadow.opacity', t('designer.paper.shadowOpacity'), 0, 1], ['shadow.blur', t('designer.paper.shadowBlur'), 0, 128], ['shadow.lift', t('designer.paper.lift'), 0, 64], ['shadow.x', t('designer.paper.shadowX'), -1e9, 1e9], ['shadow.y', t('designer.paper.shadowY'), -1e9, 1e9], ['shadow.spread', t('designer.paper.shadowSpread'), 0, 128]]) {
                     const fallback = shadow.value === 'offset' ? path === 'shadow.x' ? 6 : path === 'shadow.y' ? 8 : undefined : 0;
                     const input = numericField(controls, label, Number(value(path, fallback)), min, max);
                     if (path === 'shadow.x' || path === 'shadow.y')
@@ -528,15 +538,15 @@ export function createDesigner(viewer, options) {
                     bind(path, label, input, () => readNumber(input, label));
                 }
                 const heading = document.createElement('h4');
-                heading.textContent = 'Attachments';
+                heading.textContent = t('designer.paper.attachments');
                 controls.append(heading);
                 const attachments = JSON.parse(JSON.stringify(effective.get('decorations') ?? sourceValue('decorations') ?? []));
                 const inheritAttachments = document.createElement('input'), inheritLabel = document.createElement('label'), list = document.createElement('div'), add = document.createElement('button');
                 inheritAttachments.type = 'checkbox';
                 inheritAttachments.checked = sourceValue('decorations') === undefined;
-                inheritLabel.append(inheritAttachments, document.createTextNode('Inherit attachments'));
+                inheritLabel.append(inheritAttachments, document.createTextNode(t('designer.paper.inheritAttachments')));
                 add.type = 'button';
-                add.textContent = 'Add attachment';
+                add.textContent = t('designer.paper.addAttachment');
                 controls.append(inheritLabel, list, add);
                 let attachmentReaders = [];
                 const changedAttachments = () => {
@@ -552,19 +562,19 @@ export function createDesigner(viewer, options) {
                     add.disabled = attachments.length >= 32;
                     attachments.forEach((item, index) => {
                         const group = document.createElement('fieldset'), legend = document.createElement('legend');
-                        legend.textContent = 'Attachment ' + (index + 1);
+                        legend.textContent = t('designer.paper.attachmentN', { number: String(index + 1) });
                         group.append(legend);
                         list.append(group);
-                        const kind = selectField(group, 'Attachment kind', [['push-pin', 'Push-pin'], ['round-pin', 'Round pin'], ['paper-clip', 'Paper-clip'], ['binder-clip', 'Binder clip'], ['tape', 'Tape']], str(item.kind, 'push-pin'));
-                        const color = colorField(group, 'Attachment colour', str(item.color, attachmentColors[kind.value]));
+                        const kind = selectField(group, t('designer.paper.kind'), [['push-pin', t('designer.paper.kind.pushPin')], ['round-pin', t('designer.paper.kind.roundPin')], ['paper-clip', t('designer.paper.kind.paperClip')], ['binder-clip', t('designer.paper.kind.binderClip')], ['tape', t('designer.paper.kind.tape')]], str(item.kind, 'push-pin'));
+                        const color = colorField(group, t('designer.paper.attachmentColour'), str(item.color, attachmentColors[kind.value]));
                         kind.addEventListener('change', () => { item.kind = kind.value; if (item.color === undefined) {
                             color.value = attachmentColors[kind.value];
                             syncColourField(color);
                         } changedAttachments(); });
                         color.addEventListener('input', () => { item.color = color.value; changedAttachments(); });
-                        const position = selectField(group, 'Attachment position', [['lt', 'Left top'], ['ct', 'Centre top'], ['rt', 'Right top'], ['lm', 'Left middle'], ['cm', 'Centre middle'], ['rm', 'Right middle'], ['lb', 'Left bottom'], ['cb', 'Centre bottom'], ['rb', 'Right bottom']], str(item.position, 'ct'));
+                        const position = selectField(group, t('designer.paper.position'), [['lt', t('designer.paper.position.lt')], ['ct', t('designer.paper.position.ct')], ['rt', t('designer.paper.position.rt')], ['lm', t('designer.paper.position.lm')], ['cm', t('designer.paper.position.cm')], ['rm', t('designer.paper.position.rm')], ['lb', t('designer.paper.position.lb')], ['cb', t('designer.paper.position.cb')], ['rb', t('designer.paper.position.rb')]], str(item.position, 'ct'));
                         position.addEventListener('change', () => { item.position = position.value; changedAttachments(); });
-                        for (const [path, label, fallback, min, max] of [['size', 'Attachment size', 32, 8, 128], ['rotation', 'Attachment rotation', 0, -180, 180], ['opacity', 'Attachment opacity', 1, 0, 1], ['offset.x', 'Attachment horizontal offset', 0, -256, 256], ['offset.y', 'Attachment vertical offset', 0, -256, 256]]) {
+                        for (const [path, label, fallback, min, max] of [['size', t('designer.paper.size'), 32, 8, 128], ['rotation', t('designer.paper.rotation'), 0, -180, 180], ['opacity', t('designer.paper.opacity'), 1, 0, 1], ['offset.x', t('designer.paper.offsetX'), 0, -256, 256], ['offset.y', t('designer.paper.offsetY'), 0, -256, 256]]) {
                             const input = numericField(group, label, num(pathValue(item, path), fallback), min, max);
                             let touched = false;
                             input.addEventListener('input', () => { touched = true; changedAttachments(); });
@@ -580,7 +590,7 @@ export function createDesigner(viewer, options) {
                         }
                         const remove = document.createElement('button');
                         remove.type = 'button';
-                        remove.textContent = 'Remove attachment';
+                        remove.textContent = t('designer.paper.remove');
                         remove.addEventListener('click', guarded(() => { for (const read of attachmentReaders)
                             read(); attachments.splice(index, 1); renderAttachments(); changedAttachments(); }));
                         group.append(remove);
@@ -636,21 +646,21 @@ export function createDesigner(viewer, options) {
             return;
         const references = records(snapshot).filter(r => !['appearance', 'placement'].includes(r.owner)).map(r => ({ ref: r.ref, label: `${titleOf(r.record)} (${r.owner}, ${r.file})` }));
         const profile = getProfile(str(entry.view.record.profile));
-        panel(projection ? 'Projection settings' : 'Element and relationship details', body => {
+        panel(t(projection ? 'designer.panel.projection' : 'designer.panel.details'), body => {
             if (projection) {
                 if (!profile)
                     throw Error('Profile is unavailable');
                 const note = document.createElement('p');
-                note.textContent = profile.scope + ' Omitted settings use the versioned defaults.';
+                note.textContent = t('designer.projection.note', { scope: profile.scope });
                 body.append(note);
-                const editor = createFieldEditor(body, codex.roots[profile.projection_schema], jsonValue(pathValue(entry.view.record, 'projection.options')), references, 'Projection');
+                const editor = createFieldEditor(body, codex.roots[profile.projection_schema], jsonValue(pathValue(entry.view.record, 'projection.options')), references, t('designer.projection.label'));
                 return async () => { await set(entry.view.ref, 'projection.options', editor.read()); };
             }
             const role = roleDescriptor(str(entry.definition.record.role), str(entry.definition.record.category, 'element'));
             const core = codex.coreTypes[str(entry.definition.record.role)];
             const sectionSchema = (key) => core && key === (core.category === 'relation' ? 'qualifiers' : 'content') ? core.schema : childSchema(role?.schema, key) ?? childSchema(codex.roots.definition, key);
             const choices = document.createElement('select'), controls = document.createElement('div');
-            choices.setAttribute('aria-label', 'Detail section');
+            choices.setAttribute('aria-label', t('designer.details.section'));
             choices.dataset.ddnLiveIgnore = '';
             for (const key of ['metadata', 'properties', 'content', 'qualifiers', 'endpoints', 'members']) {
                 if ((sectionSchema(key)) === undefined)
@@ -680,30 +690,30 @@ export function createDesigner(viewer, options) {
             return;
         const all = records(snapshot), data = all.filter(r => r.owner === 'data'), view = selected()?.view ?? handle.scene()?.views[0];
         const references = all.filter(r => !['appearance', 'placement'].includes(r.owner)).map(r => ({ ref: r.ref, label: `${titleOf(r.record)} (${r.owner}, ${r.file})` }));
-        panel('Datasets', body => {
+        panel(t('designer.panel.datasets'), body => {
             const choice = document.createElement('select');
-            choice.setAttribute('aria-label', 'Dataset');
+            choice.setAttribute('aria-label', t('designer.datasets.aria'));
             choice.dataset.ddnLiveIgnore = '';
             const available = () => records(handle.runtime.snapshot()).filter(record => record.owner === 'data');
-            const updateChoices = (selected) => { choice.replaceChildren(new Option('New dataset', 'new')); available().forEach(record => choice.add(new Option(titleOf(record.record), refKey(record.ref)))); choice.value = selected; };
+            const updateChoices = (selected) => { choice.replaceChildren(new Option(t('designer.datasets.new'), 'new')); available().forEach(record => choice.add(new Option(titleOf(record.record), refKey(record.ref)))); choice.value = selected; };
             let selected = 'new', creating = false;
             updateChoices(selected);
             body.append(choice);
-            const name = field(body, 'Dataset name', 'NewData'), area = document.createElement('div');
+            const name = field(body, t('designer.datasets.name'), 'NewData'), area = document.createElement('div');
             body.append(area);
             const create = document.createElement('button');
             create.type = 'button';
-            create.textContent = 'Create dataset';
+            create.textContent = t('designer.datasets.create');
             body.append(create);
             // Designer plan D4: a manual grid editor (first row = column names, the rest = data).
             const grid = document.createElement('button');
             grid.type = 'button';
-            grid.textContent = 'Enter data in a grid…';
+            grid.textContent = t('designer.datasets.grid');
             body.append(grid);
             grid.addEventListener('click', () => {
                 const record = available().find(record => refKey(record.ref) === selected);
                 const initial = record ? { columns: (Array.isArray(record.record.columns) ? record.record.columns : []).map(c => ({ id: str(c.id), type: str(c.type) === 'number' ? 'number' : 'text' })), rows: (Array.isArray(record.record.rows) ? record.record.rows : []) } : undefined;
-                openDataGrid(handle.overlays, { title: record ? 'Edit data in a grid' : 'New data source', name: record ? str(record.record.name) : name.value, ...(initial ? { initial } : {}), async done(data) {
+                openDataGrid(handle.overlays, { title: record ? t('designer.datasets.gridEdit') : t('designer.datasets.gridNew'), name: record ? str(record.record.name) : name.value, ...(initial ? { initial } : {}), async done(data) {
                         const profile = str(view?.record.profile, 'ddn@1');
                         if (record)
                             await nativeCommand('ddn.set-records', record.ref, { columns: data.columns, rows: data.rows }, profile);
@@ -721,19 +731,19 @@ export function createDesigner(viewer, options) {
                 name.value = str(record?.record.name, 'NewData');
                 create.hidden = !!record;
                 const columnLabel = document.createElement('h4');
-                columnLabel.textContent = 'Columns';
+                columnLabel.textContent = t('designer.datasets.columns');
                 area.append(columnLabel);
-                columns = createFieldEditor(area, childSchema(codex.roots.data_record, 'columns'), jsonValue(record?.record.columns ?? [{ id: 'label', type: 'text' }, { id: 'value', type: 'number' }]), references, 'Columns');
+                columns = createFieldEditor(area, childSchema(codex.roots.data_record, 'columns'), jsonValue(record?.record.columns ?? [{ id: 'label', type: 'text' }, { id: 'value', type: 'number' }]), references, t('designer.datasets.columns'));
                 const rowLabel = document.createElement('h4');
-                rowLabel.textContent = 'Rows';
+                rowLabel.textContent = t('designer.datasets.rows');
                 area.append(rowLabel);
-                rows = createFieldEditor(area, childSchema(codex.roots.data_record, 'rows'), jsonValue(record?.record.rows ?? []), references, 'Rows');
+                rows = createFieldEditor(area, childSchema(codex.roots.data_record, 'rows'), jsonValue(record?.record.rows ?? []), references, t('designer.datasets.rows'));
             };
             choice.addEventListener('change', event => { event.stopPropagation(); const next = choice.value; choice.value = selected; run(async () => { await flushLiveSettings(body); selected = next; choice.value = next; render(); }); });
             create.addEventListener('click', () => { creating = true; notifyLiveSettings(body); });
             render();
             const note = document.createElement('p');
-            note.textContent = 'Edits to existing data update its diagrams immediately. Create new data explicitly, then bind it using Projection settings. Provider-bound data remains read-only.';
+            note.textContent = t('designer.datasets.note');
             body.append(note);
             return async () => {
                 const isNew = selected === 'new';
@@ -803,7 +813,7 @@ export function createDesigner(viewer, options) {
         await apply({ kind: 'status', transition });
     }
     function statusDialog(entry = requireSelection()) {
-        panel('Design status', body => {
+        panel(t('designer.panel.status'), body => {
             const select = document.createElement('select');
             for (const state of ['in-progress', 'in-review', 'accepted']) {
                 const option = document.createElement('option');
@@ -813,7 +823,7 @@ export function createDesigner(viewer, options) {
             }
             body.append(select);
             const explanation = document.createElement('p');
-            explanation.textContent = 'In progress → in review → accepted. Moving to review runs the full verification first; accepting records who accepted it and when. A draft leaves the draft state once.';
+            explanation.textContent = t('designer.status.explanation');
             body.append(explanation);
             return async () => { await statusChange(select.value, entry); };
         });
@@ -856,12 +866,12 @@ export function createDesigner(viewer, options) {
         const created = handle.scene()?.views.find(view => view.record.name === name && view.file === snapshot.rootFile);
         if (created)
             await activateView(created);
-        handle.announce(`View "${name}" added.`);
+        handle.announce(t('designer.status.viewAdded', { name }));
     }
     function addView(chooseType = false) {
         deferred(import('./view-picker.js'), ({ viewTypePicker }) => {
             if (standalone() && handle.scene()?.views.length) {
-                handle.announce('A standalone document contains one view.');
+                handle.announce(t('designer.status.standaloneOneView'));
                 return;
             }
             const snapshot = handle.runtime.snapshot();
@@ -874,7 +884,7 @@ export function createDesigner(viewer, options) {
             const existing = [...panels][0];
             if (existing) {
                 existing.focus();
-                handle.announce('Close the open editor before adding a view.');
+                handle.announce(t('designer.status.closeEditorAddView'));
                 return;
             }
             const profiles = allowedViewProfiles();
@@ -886,16 +896,16 @@ export function createDesigner(viewer, options) {
                 const existing = [...panels][0];
                 if (existing) {
                     existing.focus();
-                    handle.announce('Close the open editor before adding a view.');
+                    handle.announce(t('designer.status.closeEditorAddView'));
                     return;
                 }
-                panel(chooseType ? 'Choose diagram type' : 'Add view', (body, applyButton) => {
-                    const type = viewTypePicker(body, profiles, chooseType ? 'Diagram type' : 'View profile');
+                panel(t(chooseType ? 'designer.panel.chooseType' : 'designer.panel.addView'), (body, applyButton) => {
+                    const type = viewTypePicker(body, profiles, t(chooseType ? 'designer.addView.diagramType' : 'designer.addView.viewProfile'));
                     const settings = viewTypeSettings(body, type, applyButton);
-                    const name = field(settings, chooseType ? 'View name' : 'Unique view name', initialName);
+                    const name = field(settings, t(chooseType ? 'designer.addView.viewName' : 'designer.addView.uniqueName'), initialName);
                     const note = document.createElement('p');
                     note.className = 'ddn-appearance-message';
-                    note.textContent = 'The chosen type supplies the view defaults, available elements and connection rules.';
+                    note.textContent = t('designer.addView.note');
                     settings.append(note);
                     return async () => {
                         if (!name.value.trim())
@@ -904,7 +914,7 @@ export function createDesigner(viewer, options) {
                             throw Error('Choose an available diagram type.');
                         await createView(name.value.trim(), type.value, layout);
                     };
-                }, chooseType ? 'Create view' : undefined);
+                }, chooseType ? t('designer.addView.create') : undefined);
             };
             // Designer plan D4: no separate layout step; the view's surface is an ordinary view property (dynamic by default).
             chooseProfile();
@@ -947,20 +957,20 @@ export function createDesigner(viewer, options) {
                 return;
             }
             if (!viewCanChooseType(view)) {
-                handle.announce('This view already contains content. Add a new view to choose another diagram type.');
+                handle.announce(t('designer.status.viewHasContent'));
                 return;
             }
             if (!writable(view.ref)) {
-                handle.announce('This view is read-only.');
+                handle.announce(t('designer.status.viewReadOnly'));
                 return;
             }
             const profiles = allowedViewProfiles();
-            panel('Choose diagram type', (body, applyButton) => {
-                const type = viewTypePicker(body, profiles, 'Diagram type', str(view.record.profile));
+            panel(t('designer.panel.chooseType'), (body, applyButton) => {
+                const type = viewTypePicker(body, profiles, t('designer.addView.diagramType'), str(view.record.profile));
                 const settings = viewTypeSettings(body, type, applyButton);
                 const note = document.createElement('p');
                 note.className = 'ddn-appearance-message';
-                note.textContent = `Set the diagram type for "${titleOf(view.record)}". Explicit appearance settings are retained; omitted values use the chosen type’s defaults.`;
+                note.textContent = t('designer.chooseType.note', { name: titleOf(view.record) });
                 settings.append(note);
                 return async () => {
                     if (!allowedViewProfiles().some(profile => profile.id === type.value))
@@ -1031,21 +1041,21 @@ export function createDesigner(viewer, options) {
         const dock = reuse ?? document.createElement('section');
         dock.replaceChildren();
         dock.className = 'ddn-designer-dock ddn-designer-dock-left';
-        dock.setAttribute('aria-label', 'Element palette');
+        dock.setAttribute('aria-label', t('designer.palette'));
         const head = document.createElement('div');
         head.className = 'ddn-dock-head';
-        head.append(uiIcon(document, 'grid'), document.createTextNode(dataBound ? 'View data' : 'Add element'));
+        head.append(uiIcon(document, 'grid'), document.createTextNode(t(dataBound ? 'designer.palette.viewData' : 'designer.tool.addElement')));
         const body = document.createElement('div');
         body.className = 'ddn-dock-body';
         const help = document.createElement('p');
         help.className = 'ddn-dock-help';
-        help.textContent = dataBound ? 'Add or choose a dataset, then use projection settings to display it in this view.' : roles.length ? 'Drag an element onto the view, or click it then click where it goes. It stays there until connected. Double-click to place it in the middle.' : 'This view type has no element palette; its content comes from its data or projection settings.';
+        help.textContent = t(dataBound ? 'designer.palette.helpData' : roles.length ? 'designer.palette.helpDrag' : 'designer.palette.helpNone');
         const searchWrap = document.createElement('div');
         searchWrap.className = 'ddn-palette-search';
         const search = document.createElement('input');
         search.type = 'search';
-        search.placeholder = 'Find an element type';
-        search.setAttribute('aria-label', 'Find an element type');
+        search.placeholder = t('designer.palette.find');
+        search.setAttribute('aria-label', t('designer.palette.find'));
         search.value = paletteSearchValue;
         searchWrap.append(uiIcon(document, 'search'), search);
         const sections = document.createElement('div');
@@ -1055,7 +1065,7 @@ export function createDesigner(viewer, options) {
         const allGroups = [...new Set(roles.map(paletteGroup))].sort((a, b) => (paletteGroupOrder.indexOf(a) < 0 ? paletteGroupOrder.length : paletteGroupOrder.indexOf(a)) - (paletteGroupOrder.indexOf(b) < 0 ? paletteGroupOrder.length : paletteGroupOrder.indexOf(b)));
         if (!['All elements', 'Recently used', ...allGroups].includes(paletteSection))
             paletteSection = 'All elements';
-        const tabs = sideTabs(sections, 'Element types', [{ id: 'All elements', label: 'All elements', icon: 'grid', count: roles.length }, ...allGroups.map(group => ({ id: group, label: group, count: roles.filter(role => paletteGroup(role) === group).length, icon: group === 'SQL objects' ? 'table' : group === 'File types' ? 'folder' : group === 'Cluster objects' ? 'layers' : 'grid' }))], paletteSection, id => { paletteSection = id; render(); tabs.label(list); });
+        const tabs = sideTabs(sections, { key: 'designer.palette.types' }, [{ id: 'All elements', key: 'designer.palette.all', icon: 'grid', count: roles.length }, ...allGroups.map(group => ({ id: group, ...(paletteGroupKey(group) ? { key: paletteGroupKey(group) } : { label: group }), count: roles.filter(role => paletteGroup(role) === group).length, icon: group === 'SQL objects' ? 'table' : group === 'File types' ? 'folder' : group === 'Cluster objects' ? 'layers' : 'grid' }))], paletteSection, id => { paletteSection = id; render(); tabs.label(list); });
         tabs.connect(list);
         sections.append(list);
         body.append(help, searchWrap, sections);
@@ -1065,7 +1075,7 @@ export function createDesigner(viewer, options) {
             searchWrap.hidden = true;
             const actions = document.createElement('div');
             actions.className = 'ddn-dock-actions';
-            for (const [label, run] of [['Data sources and datasets…', () => datasets()], ['Projection settings…', () => profileEditor(true)]]) {
+            for (const [label, run] of [[t('designer.palette.dataSources'), () => datasets()], [t('designer.palette.projection'), () => profileEditor(true)]]) {
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.textContent = label;
@@ -1087,7 +1097,7 @@ export function createDesigner(viewer, options) {
             id.className = 'ddn-palette-id';
             id.textContent = role;
             item.append(elementPreview(document, role, str(view.record.profile)), name, id);
-            item.title = `${roleLabel(role)} (${role}) — drag onto the view, or click then place; double-click to add it in the middle`;
+            item.title = t('designer.palette.tile', { name: roleLabel(role), role });
             item.draggable = !item.disabled;
             item.addEventListener('dragstart', event => {
                 if (!writable(view.ref) || !event.dataTransfer) {
@@ -1098,7 +1108,7 @@ export function createDesigner(viewer, options) {
                 paletteDrag = { role, view, revision: revision() };
                 event.dataTransfer.effectAllowed = 'copy';
                 event.dataTransfer.setData('application/x-ddn-element', role);
-                handle.announce(`Drop ${roleLabel(role)} on this view. It will join the automatic layout when connected.`);
+                handle.announce(t('designer.status.dropHere', { name: roleLabel(role) }));
             });
             item.addEventListener('dragend', () => { paletteDrag = undefined; });
             item.addEventListener('click', () => { startPlacing(role, view); for (const other of list.querySelectorAll('button'))
@@ -1113,18 +1123,18 @@ export function createDesigner(viewer, options) {
             if (dataBound)
                 return;
             const matches = roles.filter(role => (q || paletteSection === 'All elements' || paletteGroup(role) === paletteSection) && (!q || role.includes(q) || roleLabel(role).toLowerCase().includes(q)));
-            list.setAttribute('aria-label', q ? 'Search results across all element types' : paletteSection);
+            list.setAttribute('aria-label', q ? t('designer.palette.searchResults') : paletteSection === 'All elements' ? t('designer.palette.all') : paletteSection);
             if (!matches.length) {
                 const empty = document.createElement('p');
                 empty.className = 'ddn-palette-empty';
-                empty.textContent = roles.length ? 'No element type matches.' : 'No element types available.';
+                empty.textContent = t(roles.length ? 'designer.palette.noMatch' : 'designer.palette.noTypes');
                 list.append(empty);
                 return;
             }
             const groups = new Map();
             const recent = recentRoles.filter(role => matches.includes(role));
             if (recent.length && !q && paletteSection === 'All elements')
-                groups.set('Recently used', recent);
+                groups.set(t('designer.palette.recent'), recent);
             for (const role of matches) {
                 const group = paletteGroup(role);
                 if (!groups.has(group))
@@ -1134,7 +1144,7 @@ export function createDesigner(viewer, options) {
             for (const [group, members] of groups) {
                 const heading = document.createElement('div');
                 heading.className = 'ddn-palette-group';
-                heading.textContent = `${group} · ${members.length}`;
+                heading.textContent = t('designer.palette.group', { group, count: String(members.length) });
                 const grid = document.createElement('div');
                 grid.className = 'ddn-palette-grid';
                 for (const role of members)
@@ -1162,7 +1172,7 @@ export function createDesigner(viewer, options) {
         if (existingDrawer)
             existingDrawer.setHeader(head);
         else
-            createDrawer(dock, { id: 'palette', title: 'Element palette', container: handle.container, header: head, closeLabel: 'Close the palette', width: 400,
+            createDrawer(dock, { id: 'palette', title: t('designer.palette'), container: handle.container, header: head, closeLabel: t('designer.palette.close'), width: 400,
                 onMode(mode) { handle.container.toggleAttribute('data-ddn-dock-left', mode === 'docked'); buttons['Add element']?.setAttribute('aria-pressed', String(mode !== 'hidden')); },
                 onHide() { paletteDrag = undefined; cancelPlacing(); } });
         if (!reuse)
@@ -1182,12 +1192,25 @@ export function createDesigner(viewer, options) {
         const previousFocus = activeDocument.activeElement;
         const hadFocus = owner.hasFocus() && paletteDock.contains(previousFocus);
         cancelPlacing();
+        rebuildPalette(hadFocus, previousFocus);
+    }
+    function rebuildPalette(hadFocus, previousFocus) {
+        if (!paletteDock)
+            return;
         // Keep the drawer and its window; only the profile-bound contents change.
         openPaletteDock(paletteDock);
         if (hadFocus)
             paletteDock.querySelector('input')?.focus();
         else if (previousFocus?.isConnected)
             previousFocus.focus({ preventScroll: true });
+    }
+    /** After a language change: rebuild the palette's text, keeping its place and focus. */
+    function relabelPalette() {
+        if (!paletteDock)
+            return;
+        const owner = paletteDock.ownerDocument, activeDocument = owner.hasFocus() ? owner : document;
+        const previousFocus = activeDocument.activeElement;
+        rebuildPalette(owner.hasFocus() && paletteDock.contains(previousFocus), previousFocus);
     }
     function visibleCentre(view) {
         const vb = handle.viewport(), visible = { x: vb.bounds.x, y: vb.bounds.y, width: vb.bounds.width / vb.zoom, height: vb.bounds.height / vb.zoom };
@@ -1201,7 +1224,7 @@ export function createDesigner(viewer, options) {
     function startPlacing(role, view) {
         placing = { role, view };
         handle.container.classList.add('ddn-placing');
-        handle.announce(`${roleLabel(role)}: click on the view where it should go. Esc cancels.`);
+        handle.announce(t('designer.status.placeHere', { name: roleLabel(role) }));
     }
     function cancelPlacing() {
         if (!placing)
@@ -1231,7 +1254,7 @@ export function createDesigner(viewer, options) {
             inlineRename(created, true);
         }
         else
-            handle.announce(`${roleLabel(role)} added.`);
+            handle.announce(t('designer.status.elementAdded', { name: roleLabel(role) }));
         return created;
     }
     async function reflowView(view = currentView()) {
@@ -1246,7 +1269,7 @@ export function createDesigner(viewer, options) {
             await apply({ kind: 'edit-source', patches });
         else
             await handle.refresh();
-        handle.announce(`Reflowed ${titleOf(view.record)} using its diagram layout.${patches.length ? ' Fixed positions have been released. Undo restores the previous layout.' : ''}`);
+        handle.announce(t(patches.length ? 'designer.status.reflowedReleased' : 'designer.status.reflowed', { name: titleOf(view.record) }));
     }
     function reuseItem() {
         const snapshot = handle.runtime.snapshot(), view = currentView();
@@ -1257,9 +1280,9 @@ export function createDesigner(viewer, options) {
             return;
         const eligible = new Set([...profile.primary_palette, ...profile.context_roles, ...profile.relation_roles]);
         const candidates = records(snapshot).filter(record => record.owner === 'definition' && eligible.has(str(record.record.role)));
-        panel('Reuse an existing item', body => {
+        panel(t('designer.panel.reuse'), body => {
             const select = document.createElement('select');
-            select.setAttribute('aria-label', 'Shared item');
+            select.setAttribute('aria-label', t('designer.reuse.aria'));
             candidates.forEach((record, index) => { const option = document.createElement('option'); option.value = String(index); option.textContent = `${titleOf(record.record)} (${str(record.record.role)}, ${record.file})`; select.append(option); });
             body.append(select);
             return async () => {
@@ -1280,9 +1303,9 @@ export function createDesigner(viewer, options) {
         if (!workarea)
             return;
         const references = records(snapshot).map(record => ({ ref: record.ref, label: `${titleOf(record.record)} (${record.owner})` }));
-        panel('Workarea settings', body => {
+        panel(t('designer.panel.workarea'), body => {
             const choice = document.createElement('select');
-            choice.setAttribute('aria-label', 'Workarea property');
+            choice.setAttribute('aria-label', t('designer.workarea.property'));
             choice.dataset.ddnLiveIgnore = '';
             for (const key of ['background', 'grid', 'viewport', 'method', 'allowed_profiles', 'allow_foreign_views', 'style', 'size'])
                 if (childSchema(codex.roots.workarea, key) !== undefined) {
@@ -1316,7 +1339,7 @@ export function createDesigner(viewer, options) {
         const profile = str(view.record.profile);
         const role = profile === 'mindmap.basic@1' || profile === 'concept.map@1' ? 'object' : profile === 'table.records@1' ? 'dataset' : profile === 'ddn@1' ? 'entity' : getProfile(profile)?.primary_palette[0];
         if (!role) {
-            handle.announce('This view type has no element to add directly. Use its projection settings or dataset instead.');
+            handle.announce(t('designer.status.noElementToAdd'));
             return;
         }
         run(() => createElementAt(view, role, visibleCentre(view)));
@@ -1336,10 +1359,10 @@ export function createDesigner(viewer, options) {
         }
         const input = document.createElement('input');
         input.className = 'ddn-inline-rename';
-        input.setAttribute('aria-label', 'Element name');
+        input.setAttribute('aria-label', t('designer.rename.aria'));
         const current = str(entry.definition.record.title) || str(entry.definition.record.name);
         input.value = isNew && /^<.*>$/.test(current) ? '' : current;
-        input.placeholder = isNew ? roleLabel(str(entry.definition.record.role, 'element')) : 'Name';
+        input.placeholder = isNew ? roleLabel(str(entry.definition.record.role, 'element')) : t('designer.rename.placeholder');
         input.style.left = `${Math.max(4, frame.left - host.left + 8)}px`;
         input.style.top = `${Math.max(4, frame.top - host.top + 8)}px`;
         input.style.width = `${Math.max(140, Math.min(frame.width - 16, host.width - 16))}px`;
@@ -1355,7 +1378,7 @@ export function createDesigner(viewer, options) {
             if (commit && value && value !== current)
                 run(async () => { requireCurrent(openedRevision); await renameTitle(entry, value); });
             else if (!commit && isNew)
-                handle.announce('Kept the placeholder name — double-click the element to rename it later.');
+                handle.announce(t('designer.status.keptPlaceholder'));
         };
         input.addEventListener('keydown', event => {
             event.stopPropagation();
@@ -1374,7 +1397,7 @@ export function createDesigner(viewer, options) {
         handle.overlays.append(input);
         input.focus();
         input.select();
-        handle.announce(isNew ? 'Type a name for the new element, then press Enter.' : 'Type the new name, then press Enter.');
+        handle.announce(t(isNew ? 'designer.status.typeNameNew' : 'designer.status.typeNameExisting'));
     }
     /**
      * Designer plan D3b: the "DDN source" drawer, a live text area for designers embedded without the
@@ -1394,23 +1417,23 @@ export function createDesigner(viewer, options) {
         let file = (input.files.find(f => f.id === input.entry) ?? input.files[0]).id;
         const dock = document.createElement('section');
         dock.className = 'ddn-designer-source';
-        dock.setAttribute('aria-label', 'DDN source');
+        i18nLabel(dock, 'designer.source.region', 'aria-label');
         const head = document.createElement('div');
         head.className = 'ddn-designer-source-head';
         const select = document.createElement('select');
-        select.setAttribute('aria-label', 'Source file');
+        i18nLabel(select, 'designer.source.file', 'aria-label');
         for (const f of input.files)
             select.add(new Option(f.id, f.id));
         select.value = file;
         select.hidden = input.files.length < 2;
         const copy = document.createElement('button');
         copy.type = 'button';
-        copy.textContent = 'Copy source';
-        copy.title = 'Copy the DDN source text to the clipboard';
+        i18nLabel(copy, 'designer.source.copy');
+        i18nLabel(copy, 'designer.source.copy.title', 'title');
         head.append(select, copy);
         const editor = document.createElement('textarea');
         editor.className = 'ddn-designer-source-text';
-        editor.setAttribute('aria-label', 'DDN source');
+        i18nLabel(editor, 'designer.source.region', 'aria-label');
         editor.spellcheck = false;
         editor.value = input.files.find(f => f.id === file).text;
         const diagnostics = document.createElement('div');
@@ -1425,7 +1448,7 @@ export function createDesigner(viewer, options) {
         select.addEventListener('change', () => {
             if (liveSource.dirty()) {
                 select.value = file;
-                handle.announce('Finish or undo the current source edit before switching files.');
+                handle.announce(t('designer.status.sourceBusy'));
                 return;
             }
             file = select.value;
@@ -1446,15 +1469,15 @@ export function createDesigner(viewer, options) {
                 const copied = document.execCommand?.('copy');
                 editor.setSelectionRange(start, end);
                 if (!copied) {
-                    handle.announce('Copy is not available here: select the text and copy it with the keyboard.');
+                    handle.announce(t('designer.status.copyUnavailable'));
                     return;
                 }
             }
-            handle.announce('Source copied to the clipboard.');
+            handle.announce(t('designer.status.sourceCopied'));
         });
         sourceDock = dock;
         handle.container.append(dock);
-        createDrawer(dock, { id: 'source', title: 'DDN source', container: handle.container, header: head, closeLabel: 'Close the source', width: 520 }).setMode('floating');
+        createDrawer(dock, { id: 'source', title: t('designer.source.region'), container: handle.container, header: head, closeLabel: t('designer.source.close'), width: 520 }).setMode('floating');
         editor.focus();
     }
     function closeSourceDrawer() { liveSource?.destroy(); liveSource = undefined; drawerFor(handle.container, 'source')?.destroy(); sourceDock?.remove(); sourceDock = undefined; }
@@ -1462,18 +1485,18 @@ export function createDesigner(viewer, options) {
     function removeFromView(entry = requireSelection()) {
         const appearance = entry.appearance;
         if (!appearance) {
-            handle.announce('This item has no appearance of its own in this view to remove.');
+            handle.announce(t('designer.status.noAppearance'));
             return;
         }
         const name = titleOf(entry.definition.record);
-        panel('Remove from this view', body => {
-            body.closest('.ddn-ui-dialog')?.querySelector('[data-ddn-apply]')?.replaceChildren('Remove');
+        panel(t('designer.panel.removeFromView'), body => {
+            body.closest('.ddn-ui-dialog')?.querySelector('[data-ddn-apply]')?.replaceChildren(t('designer.remove.apply'));
             const text = document.createElement('p');
-            text.textContent = `Remove "${name}" from this view? It stays in the model and in every other view.`;
+            text.textContent = t('designer.remove.text', { name });
             body.append(text);
             return async () => {
                 await apply({ kind: 'remove', target: appearance.ref, references: 'retain-diagnostic' });
-                handle.announce(`Removed ${name} from this view. Ctrl+Z undoes it.`);
+                handle.announce(t('designer.status.removed', { name }));
             };
         });
     }
@@ -1490,28 +1513,28 @@ export function createDesigner(viewer, options) {
             return target && refKey(target.ref) === key;
         })).length;
         const name = titleOf(entry.definition.record);
-        return panel(isRelation ? 'Delete connection' : 'Delete element', body => {
-            body.closest('.ddn-ui-dialog')?.querySelector('[data-ddn-apply]')?.replaceChildren('Delete');
+        return panel(t(isRelation ? 'designer.panel.deleteConnection' : 'designer.panel.deleteElement'), body => {
+            body.closest('.ddn-ui-dialog')?.querySelector('[data-ddn-apply]')?.replaceChildren(t('designer.delete.apply'));
             const text = document.createElement('p');
-            text.textContent = isRelation ? `Delete the connection "${name}"?` : connections ? `Delete "${name}" and its ${connections} connection${connections === 1 ? '' : 's'}? It disappears from every view it appears in.` : `Delete "${name}"? It disappears from every view it appears in.`;
+            text.textContent = isRelation ? t('designer.delete.connection', { name }) : connections ? t('designer.delete.withConnections', { name, count: connections }) : t('designer.delete.element', { name });
             const advanced = document.createElement('details'), summary = document.createElement('summary');
-            summary.textContent = 'Advanced';
+            summary.textContent = t('designer.delete.advanced');
             const retain = document.createElement('input');
             retain.type = 'checkbox';
             const label = document.createElement('label');
-            label.append(retain, document.createTextNode('Keep the dangling references and list them as problems instead of removing them'));
+            label.append(retain, document.createTextNode(t('designer.delete.keepDangling')));
             advanced.append(summary, label);
             body.append(text, advanced);
             return async () => {
                 await apply({ kind: 'remove', target: entry.definition.ref, references: retain.checked ? 'retain-diagnostic' : 'remove-dependents' });
-                handle.announce(`Deleted ${name}. Ctrl+Z undoes it.`);
+                handle.announce(t('designer.status.deleted', { name }));
             };
         });
     }
     async function commitMindmap(draft) { await apply({ kind: 'edit-source', patches: draft.patches() }); }
     function editTopicName(entry) {
-        panel('Edit topic name', body => {
-            const input = field(body, 'Topic name', titleOf(entry.definition.record));
+        panel(t('designer.panel.editTopic'), body => {
+            const input = field(body, t('designer.topic.name'), titleOf(entry.definition.record));
             return async () => {
                 if (!input.value.trim())
                     throw Error('Enter a topic name.');
@@ -1554,15 +1577,15 @@ export function createDesigner(viewer, options) {
                     changed = true;
                 }
         }
-        panel('Delete topic', body => {
+        panel(t('designer.panel.deleteTopic'), body => {
             const message = document.createElement('p');
-            message.textContent = `Delete ${titleOf(entry.definition.record)} from every view where it is used, together with its linked relationships?`;
+            message.textContent = t('designer.topic.delete', { name: titleOf(entry.definition.record) });
             body.append(message);
             const cascade = document.createElement('input');
             cascade.type = 'checkbox';
             if (descendants.size > 1) {
                 const label = document.createElement('label');
-                label.append(cascade, `Also delete its ${descendants.size - 1} descendant topic(s)`);
+                label.append(cascade, t('designer.topic.alsoDelete', { count: descendants.size - 1 }));
                 body.append(label);
             }
             return async () => {
@@ -1618,31 +1641,31 @@ export function createDesigner(viewer, options) {
             notifyError(error);
         }
     };
-    const tooltips = { 'Add element': 'Open the element palette — click a type, then click where it goes (A)', 'Add existing element': 'Show an element that already exists in another view here', 'Connect': 'Connect two elements: click the first, then the second — or drag from a selected element\'s handle (C)', 'Add view': 'Add another view (diagram) to this document', 'Add entity': 'Add an ERD entity to this view (ERD views only)', 'Workarea': 'Workarea settings — background, grid, allowed diagram types', 'Rename': 'Rename the selected element (F2, or double-click it)', 'Properties': 'Open the inspector for the selected element — name, description, colours, lock (P)', 'Draft': 'Free-form text inside the element', 'Columns': 'Turn the draft text into fields', 'Table': 'Edit the element\'s table rows', 'Details': 'Choose which details (columns) are shown', 'Paper & attachments': 'Paper surface, shadow, pins and tape for the selected element', 'Symbol & label': 'How the element is drawn: card, image symbol or bare text, and where its name sits', 'Appearance & presets': 'Colours, fonts, textures and saved presets', 'Profile details': 'Notation-specific details for this element', 'Projection': 'How this data-bound view is projected (chart, matrix, …)', 'Datasets': 'Datasets that feed data-bound views', 'Status': 'Design status: in progress, in review, accepted', 'Source': 'Edit the DDN source of a file in a dialog', 'Remove from view': 'Take the selected element out of this view only; it stays in the model and in other views', 'Delete': 'Delete the selected element everywhere: from the model and every view (Delete key)', 'Undo': 'Undo (Ctrl+Z)', 'Redo': 'Redo (Ctrl+Shift+Z)' };
     const buttons = {};
-    tooltips['Add element'] = 'Open the element palette — drag a type onto the view, or click a type then its position (A)';
-    tooltips.Reflow = 'Release fixed and pinned element positions in this view, then arrange it using its diagram type and connections (undoable)';
-    const add = (label, action) => { const element = button(label, action); element.title = tooltips[label] ?? ''; buttons[label] = element; return element; };
+    const add = (label, action) => { const element = button(label, action); if (tipKeys[label])
+        i18nLabel(element, tipKeys[label], 'title');
+    else
+        element.title = ''; buttons[label] = element; return element; };
     add('Add element', () => openPaletteDock()).dataset.primary = '';
     add('Add existing element', reuseItem);
     const connectButton = add('Connect', () => {
         if (connectFrom || connectArmed) {
             connectFrom = undefined;
             connectArmed = false;
-            handle.announce('Connect cancelled.');
+            handle.announce(t('designer.status.connectCancelled'));
             updateToolbar();
             return;
         }
         const source = selected();
         const target = source && source.definition.owner !== 'view' && source.definition.record.category !== 'relation' ? source.definition.ref : undefined;
         if (!target) {
-            handle.announce('Connect: click the first element, then the second. Drag from a selected element\'s handle to do it in one move.');
+            handle.announce(t('designer.status.connectHint'));
             connectArmed = true;
             updateToolbar();
             return;
         }
         connectFrom = target;
-        handle.announce(`Connect from "${titleOf(selected().definition.record)}" — now click the target element. Esc cancels.`);
+        handle.announce(t('designer.status.connectFrom', { name: titleOf(selected().definition.record) }));
         updateToolbar();
     });
     add('Add view', () => addView());
@@ -1688,8 +1711,10 @@ export function createDesigner(viewer, options) {
     const moreLabels = ['Draft', 'Columns', 'Table', 'Details', 'Profile details', 'Status', 'Remove from view'];
     const moreButton = document.createElement('button');
     moreButton.type = 'button';
-    moreButton.append(document.createTextNode('More'), uiIcon(document, 'chevron'));
-    moreButton.title = 'Text, columns, table rows, details, notation specifics and design status';
+    const moreText = document.createElement('span');
+    i18nLabel(moreText, 'designer.more');
+    moreButton.append(moreText, uiIcon(document, 'chevron'));
+    i18nLabel(moreButton, 'designer.more.title', 'title');
     moreButton.setAttribute('aria-haspopup', 'menu');
     moreButton.setAttribute('aria-expanded', 'false');
     toolbarGroups.get('Selection')?.insertBefore(moreButton, buttons['Delete'] ?? null);
@@ -1708,7 +1733,7 @@ export function createDesigner(viewer, options) {
             if (!source || source.hidden)
                 continue;
             const item = document.createElement('button');
-            item.textContent = label === 'Draft' ? 'Draft text' : label === 'Details' ? 'Details shown' : label === 'Table' ? 'Edit table' : label;
+            item.textContent = t(label === 'Draft' ? 'designer.more.draft' : label === 'Details' ? 'designer.more.details' : label === 'Table' ? 'designer.more.table' : toolKeys[label]);
             item.setAttribute('role', 'menuitem');
             item.disabled = source.disabled;
             item.title = source.title;
@@ -1748,7 +1773,7 @@ export function createDesigner(viewer, options) {
         const selectionGroup = toolbarGroups.get('Selection');
         if (selectionGroup)
             selectionGroup.dataset.empty = String(!entry);
-        selectionName.textContent = entry ? (isRelation ? 'Connection: ' : isView ? 'View: ' : '') + titleOf(entry.definition.record) : 'Click an element to edit it — or right-click it';
+        selectionName.textContent = entry ? isRelation ? t('designer.selection.connection', { name: titleOf(entry.definition.record) }) : isView ? t('designer.selection.view', { name: titleOf(entry.definition.record) }) : titleOf(entry.definition.record) : t('designer.selection.empty');
         const elementOnly = ['Draft', 'Columns', 'Table', 'Details', 'Symbol & label', 'Paper & attachments', 'Profile details', 'Remove from view'];
         for (const label of elementOnly)
             has(label).hidden = !entry || isRelation || isView;
@@ -1765,7 +1790,7 @@ export function createDesigner(viewer, options) {
         for (const label of ['Draft', 'Columns', 'Table', 'Details'])
             has(label).disabled = !entry || !writable(entry.definition.ref) || !(entry.definition.record.draft || entry.definition.record.data || entry.definition.record.content || label === 'Draft');
         has('Connect').setAttribute('aria-pressed', String(!!connectFrom || connectArmed));
-        has('Connect').replaceChildren(uiIcon(document, 'link'), document.createTextNode(connectFrom ? 'Click the target…' : connectArmed ? 'Click the first element…' : 'Connect'));
+        has('Connect').replaceChildren(uiIcon(document, 'link'), document.createTextNode(t(connectFrom ? 'designer.connect.target' : connectArmed ? 'designer.connect.first' : 'designer.tool.connect')));
         // The public command service does not expose stack availability.
         has('Undo').disabled = false;
         has('Redo').disabled = false;
@@ -1801,7 +1826,7 @@ export function createDesigner(viewer, options) {
         if (!inspectorDock) {
             inspectorDock = document.createElement('section');
             inspectorDock.className = 'ddn-designer-dock ddn-designer-dock-right';
-            inspectorDock.setAttribute('aria-label', 'Inspector');
+            i18nLabel(inspectorDock, 'designer.inspector', 'aria-label');
             handle.container.append(inspectorDock);
             handle.container.setAttribute('data-ddn-dock-right', '');
         }
@@ -1830,14 +1855,14 @@ export function createDesigner(viewer, options) {
         dock.replaceChildren();
         const head = document.createElement('div');
         head.className = 'ddn-dock-head';
-        head.append(uiIcon(document, 'settings'), document.createTextNode('Inspector'));
+        head.append(uiIcon(document, 'settings'), document.createTextNode(t('designer.inspector')));
         const body = document.createElement('div');
         body.className = 'ddn-dock-body';
         const sectionLayout = document.createElement('div');
         sectionLayout.className = 'ddn-panel-sections';
         const content = document.createElement('div');
         content.className = 'ddn-panel-section';
-        const tabs = sideTabs(sectionLayout, 'Inspector sections', [{ id: 'all', label: 'All settings', icon: 'settings' }, { id: 'identity', label: 'Identity', icon: 'type' }, { id: 'appearance', label: 'Appearance', icon: 'palette' }, { id: 'actions', label: 'Actions', icon: 'layers' }], inspectorSection, id => { inspectorSection = id; filterSections(); });
+        const tabs = sideTabs(sectionLayout, { key: 'designer.inspector.sections' }, [{ id: 'all', key: 'designer.inspector.all', icon: 'settings' }, { id: 'identity', key: 'designer.inspector.identity', icon: 'type' }, { id: 'appearance', key: 'designer.inspector.appearance', icon: 'palette' }, { id: 'actions', key: 'designer.inspector.actions', icon: 'layers' }], inspectorSection, id => { inspectorSection = id; filterSections(); });
         tabs.connect(content);
         sectionLayout.append(content);
         body.append(sectionLayout);
@@ -1846,7 +1871,7 @@ export function createDesigner(viewer, options) {
         if (drawer)
             drawer.setHeader(head);
         else
-            drawer = createDrawer(dock, { id: 'inspector', title: 'Inspector', container: handle.container, header: head, side: 'right', closeLabel: 'Close the inspector', width: 420,
+            drawer = createDrawer(dock, { id: 'inspector', title: t('designer.inspector'), container: handle.container, header: head, side: 'right', closeLabel: t('designer.inspector.close'), width: 420,
                 onMode(mode) { handle.container.toggleAttribute('data-ddn-dock-right', mode === 'docked'); },
                 onHide() { void inspectorLive?.flush().catch(notifyError); } });
         function filterSections() { for (const child of content.children) {
@@ -1856,7 +1881,7 @@ export function createDesigner(viewer, options) {
         if (!entry) {
             const empty = document.createElement('p');
             empty.className = 'ddn-dock-help';
-            empty.textContent = 'Select an element, connection or view to see and change its properties here.';
+            empty.textContent = t('designer.inspector.empty');
             content.append(empty);
             return;
         }
@@ -1871,7 +1896,7 @@ export function createDesigner(viewer, options) {
         swatch.style.background = str(descriptor?.render?.fill, str(descriptor?.render?.colour, 'transparent'));
         swatch.style.borderColor = str(descriptor?.render?.colour, '');
         const kindText = document.createElement('span');
-        kindText.textContent = isView ? 'View · ' + profileDisplayName(str(entry.definition.record.profile, 'ddn@1')) : role ? roleLabel(role, isRelation ? 'relation' : 'element') : 'Element';
+        kindText.textContent = isView ? t('designer.inspector.view', { profile: profileDisplayName(str(entry.definition.record.profile, 'ddn@1')) }) : role ? roleLabel(role, isRelation ? 'relation' : 'element') : t('designer.inspector.element');
         const kindId = document.createElement('small');
         kindId.textContent = role ? ` ${role}` : '';
         kind.append(swatch, kindText, kindId);
@@ -1880,11 +1905,12 @@ export function createDesigner(viewer, options) {
             const state = str(pathValue(entry.definition.record, 'design.state'), 'draft');
             const statusLine = document.createElement('p');
             statusLine.className = 'ddn-dock-help';
-            statusLine.textContent = 'Design status: ' + ({ draft: 'draft — the amber dot on the element', 'in-progress': 'in progress — the blue dot on the element', 'in-review': 'in review — the purple dot on the element', accepted: 'accepted — the green dot on the element' }[state] ?? state) + '. Change it under Design status… below.';
+            const stateKey = { draft: 'designer.inspector.state.draft', 'in-progress': 'designer.inspector.state.inProgress', 'in-review': 'designer.inspector.state.inReview', accepted: 'designer.inspector.state.accepted' }[state];
+            statusLine.textContent = t('designer.inspector.status', { state: stateKey ? t(stateKey) : state });
             content.append(statusLine);
         }
         const fieldFor = (label, value, multiline = false) => { const wrap = document.createElement('label'); wrap.append(document.createTextNode(label)); const input = document.createElement(multiline ? 'textarea' : 'input'); input.value = value ?? ''; wrap.append(input); content.append(wrap); return input; };
-        const name = fieldFor(isRelation ? 'Label' : 'Name', str(entry.definition.record.title) || str(entry.definition.record.name));
+        const name = fieldFor(t(isRelation ? 'designer.inspector.label' : 'designer.inspector.name'), str(entry.definition.record.title) || str(entry.definition.record.name));
         name.disabled = !writable(entry.definition.ref);
         name.addEventListener('input', () => { const value = name.value.trim(); edit('title', () => renameTitle(entry, value)); });
         name.addEventListener('keydown', event => { if (event.key === 'Enter') {
@@ -1899,21 +1925,21 @@ export function createDesigner(viewer, options) {
             info.textContent = ends.length ? `${ends[0]} → ${ends.slice(1).join(', ')}` : '';
             content.append(info);
         }
-        const description = fieldFor('Description', str(entry.definition.record.description), true);
+        const description = fieldFor(t('designer.inspector.description'), str(entry.definition.record.description), true);
         description.disabled = !explicitEditable(entry.definition.ref);
         description.addEventListener('input', () => { const value = description.value; edit('description', () => set(entry.definition.ref, 'description', value)); });
         const identityChildren = [...content.children];
         // Appearance quick settings with an explained scope.
         const scopes = [];
         if (entry.appearance && explicitEditable(entry.appearance.ref))
-            scopes.push({ label: 'This appearance only', ref: entry.appearance.ref, help: 'Changes how this element looks in this view only.' });
+            scopes.push({ label: t('designer.inspector.scope.appearance'), ref: entry.appearance.ref, help: t('designer.inspector.scope.appearance.help') });
         if (!isView && explicitEditable(entry.definition.ref))
-            scopes.push({ label: isRelation ? 'This connection everywhere' : 'This element everywhere', ref: entry.definition.ref, help: 'Changes the shared element, so every view that shows it follows.' });
+            scopes.push({ label: t(isRelation ? 'designer.inspector.scope.connection' : 'designer.inspector.scope.element'), ref: entry.definition.ref, help: t('designer.inspector.scope.shared.help') });
         if (isView && explicitEditable(entry.definition.ref))
-            scopes.push({ label: 'This view', ref: entry.definition.ref, help: 'Changes the whole view.' });
+            scopes.push({ label: t('designer.inspector.scope.view'), ref: entry.definition.ref, help: t('designer.inspector.scope.view.help') });
         if (scopes.length) {
             const scopeWrap = document.createElement('label');
-            scopeWrap.append(document.createTextNode('Apply appearance to'));
+            scopeWrap.append(document.createTextNode(t('designer.inspector.applyTo')));
             const scope = document.createElement('select');
             scopes.forEach((item, index) => scope.add(new Option(item.label, String(index))));
             scopeWrap.append(scope);
@@ -1948,13 +1974,13 @@ export function createDesigner(viewer, options) {
             content.append(row);
             const colour = (label, path) => { const wrap = document.createElement('label'); wrap.append(document.createTextNode(label)); const input = document.createElement('input'); input.type = 'color'; wrap.append(input); row.append(wrap); input.addEventListener('input', () => { if (scopeLoading)
                 return; const target = scopes[chosenScope].ref, value = input.value; edit(path, () => applyProperties(target, { [path]: value })); }); return input; };
-            const background = colour('Background', 'background.color'), text = colour('Text', 'text.color');
-            const size = numberField(row, 'Font size (pt)', 12, { min: 6, max: 48, step: .5 });
+            const background = colour(t('designer.inspector.background'), 'background.color'), text = colour(t('designer.inspector.text'), 'text.color');
+            const size = numberField(row, t('designer.inspector.fontSize'), 12, { min: 6, max: 48, step: .5 });
             size.step = 'any';
             size.addEventListener('input', () => { if (scopeLoading)
                 return; const value = size.valueAsNumber * 4 / 3, target = scopes[chosenScope].ref; if (size.checkValidity() && Number.isFinite(value))
                 edit('style.font_size', () => applyProperties(target, { 'style.font_size': value })); });
-            const opacity = numberField(row, 'Opacity (0–1)', 1, { min: 0, max: 1, step: .01 });
+            const opacity = numberField(row, t('designer.inspector.opacity'), 1, { min: 0, max: 1, step: .01 });
             opacity.step = 'any';
             opacity.addEventListener('input', () => { if (scopeLoading)
                 return; const value = opacity.valueAsNumber, target = scopes[chosenScope].ref; if (opacity.checkValidity() && Number.isFinite(value))
@@ -1973,7 +1999,7 @@ export function createDesigner(viewer, options) {
                     const supported = inspected.properties.some(p => p.path === 'opacity');
                     for (const input of opacity.closest('.ddn-ui-number-field').querySelectorAll('input')) {
                         input.disabled = !supported;
-                        input.title = supported ? '' : 'Opacity is available on an explicit appearance or view.';
+                        input.title = supported ? '' : t('designer.inspector.opacityUnavailable');
                     }
                     const toHex = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : typeof value === 'string' && /^#[0-9a-f]{3}$/i.test(value) ? '#' + value.slice(1).split('').map(c => c + c).join('') : undefined;
                     background.value = toHex(get('background.color')) ?? '#ffffff';
@@ -2001,7 +2027,7 @@ export function createDesigner(viewer, options) {
         }
         const movable = entry.appearance ?? entry.placement;
         if (movable && !isView && explicitEditable(movable.ref)) {
-            for (const [kind, label] of [['move', 'Lock position (cannot be dragged)'], ['resize', 'Lock size (cannot be resized)']]) {
+            for (const [kind, label] of [['move', t('designer.inspector.lockMove')], ['resize', t('designer.inspector.lockResize')]]) {
                 const lockWrap = document.createElement('label'), lock = document.createElement('input');
                 lock.type = 'checkbox';
                 lock.checked = geometryLocked(entry, kind);
@@ -2016,18 +2042,18 @@ export function createDesigner(viewer, options) {
         const action = (label, fn, danger = false) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (danger)
             b.dataset.danger = ''; b.addEventListener('click', () => run(async () => { const live = inspectorLive; await live?.flush(); if (token === inspectorToken && dock.isConnected)
             guarded(fn)(); })); actions.append(b); };
-        action('All properties…', () => properties());
-        action('Appearance & presets…', () => openAppearance(viewer, panel, applyProperties));
+        action(t('designer.inspector.act.properties'), () => properties());
+        action(t('designer.inspector.act.appearance'), () => openAppearance(viewer, panel, applyProperties));
         if (!isRelation) {
-            action('Paper & attachments…', () => paperAttachments());
-            action('Design status…', () => statusDialog());
+            action(t('designer.inspector.act.paper'), () => paperAttachments());
+            action(t('designer.inspector.act.status'), () => statusDialog());
         }
         if (!isRelation && !isView) {
-            action('Symbol & label…', () => openSymbol(viewer, panel, applyProperties));
-            action('Comments…', () => notes());
+            action(t('designer.inspector.act.symbol'), () => openSymbol(viewer, panel, applyProperties));
+            action(t('designer.inspector.act.comments'), () => notes());
         }
         if (!isView)
-            action('Delete…', () => deleteItem(), true);
+            action(t('designer.inspector.act.delete'), () => deleteItem(), true);
         content.append(actions);
         for (const child of identityChildren)
             child.dataset.inspectorSection = 'identity';
@@ -2072,7 +2098,7 @@ export function createDesigner(viewer, options) {
             port.setAttribute('r', String(r));
             port.setAttribute('vector-effect', 'non-scaling-stroke');
             const title = document.createElementNS(NS, 'title');
-            title.textContent = 'Drag to connect to another element';
+            title.textContent = t('designer.port.title');
             port.append(title);
             port.addEventListener('pointerdown', event => {
                 if (event.button !== 0 || pinching || connectDrag)
@@ -2087,7 +2113,7 @@ export function createDesigner(viewer, options) {
                     handle.surface.setPointerCapture(event.pointerId);
                 }
                 catch { /* synthetic pointers have no capture */ }
-                handle.announce(`Drag to the element "${titleOf(entry.definition.record)}" should connect to, then release.`);
+                handle.announce(t('designer.status.dragToConnect', { name: titleOf(entry.definition.record) }));
             });
             portGroup.append(port);
         }
@@ -2117,13 +2143,13 @@ export function createDesigner(viewer, options) {
         if (!commit || !event)
             return;
         if (current.revision !== revision()) {
-            handle.announce('The diagram changed during the drag. Connect cancelled; try again.');
+            handle.announce(t('designer.status.connectDragStale'));
             return;
         }
         const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-occurrence]');
         const entry = target ? handle.scene()?.entries.find(e => e.item.occurrence === target.getAttribute('data-occurrence')) : undefined;
         if (!entry || entry.definition.owner === 'view' || entry.definition.record.category === 'relation' || entry.item.occurrence === current.from.item.occurrence || refKey(entry.view.ref) !== refKey(current.from.view.ref)) {
-            handle.announce('Release the handle on another element to connect them.');
+            handle.announce(t('designer.status.connectDragMiss'));
             return;
         }
         openVerbChooser(current.from.definition.ref, entry.definition.ref, current.from.view);
@@ -2134,7 +2160,7 @@ export function createDesigner(viewer, options) {
     function openVerbChooser(from, to, view) {
         const inView = handle.scene()?.entries.filter(entry => refKey(entry.view.ref) === refKey(view.ref)) ?? [];
         if (![from, to].every(ref => inView.some(entry => refKey(entry.definition.ref) === refKey(ref)))) {
-            handle.announce('Choose two elements in the same view.');
+            handle.announce(t('designer.status.sameView'));
             return;
         }
         const profile = getProfile(str(view.record.profile));
@@ -2147,13 +2173,13 @@ export function createDesigner(viewer, options) {
         const legal = new Set(profile?.relation_endpoint_contracts.filter(contract => (!internalMindmap || contract.role === 'assoc') && (contract.source_roles.includes('*') || contract.source_roles.includes(fromRole)) && (contract.target_roles.includes('*') || contract.target_roles.includes(toRole)) && (refKey(from) !== refKey(to) || contract.self_allowed)).map(contract => contract.role));
         const verbs = (profile?.relation_roles ?? []).filter(role => legal.has(role));
         if (!verbs.length) {
-            handle.announce(`No connection type allows ${fromName} → ${toName} in this diagram type.`);
+            handle.announce(t('designer.status.noConnectionType', { from: fromName, to: toName }));
             return;
         }
-        panel('Connect', body => {
+        panel(t('designer.panel.connect'), body => {
             const intro = document.createElement('p');
             intro.className = 'ddn-appearance-message';
-            intro.textContent = `${fromName} → ${toName}. Choose what the connection means.`;
+            intro.textContent = t('designer.verb.intro', { from: fromName, to: toName });
             body.append(intro);
             let chosen = verbs.includes('assoc') ? 'assoc' : verbs[0];
             const list = document.createElement('div');
@@ -2161,7 +2187,7 @@ export function createDesigner(viewer, options) {
             const common = commonVerbs.filter(v => verbs.includes(v)).slice(0, 8);
             const shown = (common.length ? common : verbs.slice(0, 8));
             queueMicrotask(() => { const applyButton = body.closest('.ddn-ui-dialog')?.querySelector('[data-ddn-apply]'); if (applyButton)
-                applyButton.textContent = 'Connect'; });
+                applyButton.textContent = t('designer.verb.apply'); });
             const renderList = (items) => {
                 list.replaceChildren();
                 for (const verb of items) {
@@ -2180,7 +2206,7 @@ export function createDesigner(viewer, options) {
             };
             body.append(list);
             const moreWrap = document.createElement('label');
-            moreWrap.append(document.createTextNode(`All ${verbs.length} connection types`));
+            moreWrap.append(document.createTextNode(t('designer.verb.all', { count: String(verbs.length) })));
             const more = document.createElement('select');
             for (const verb of verbs)
                 more.add(new Option(`${roleLabel(verb, 'relation')} (${verb})`, verb));
@@ -2189,10 +2215,10 @@ export function createDesigner(viewer, options) {
             body.append(moreWrap);
             more.addEventListener('change', () => { chosen = more.value; renderList(shown.includes(chosen) ? shown : [chosen, ...shown]); });
             renderList(shown);
-            const label = internalMindmap ? undefined : field(body, 'Label on the line (optional)');
+            const label = internalMindmap ? undefined : field(body, t('designer.verb.label'));
             return async () => {
                 await apply({ kind: 'connect', view: view.ref, from, to, relation: chosen, ...(label?.value ? { properties: { title: label.value } } : {}) });
-                handle.announce(`Connected ${fromName} → ${toName} (${roleLabel(chosen, 'relation')}).`);
+                handle.announce(t('designer.status.connected', { from: fromName, to: toName, relation: roleLabel(chosen, 'relation') }));
             };
         });
     }
@@ -2262,7 +2288,7 @@ export function createDesigner(viewer, options) {
         if (connectArmed && ref && connectable) {
             connectArmed = false;
             connectFrom = ref;
-            handle.announce(`Connect from "${titleOf(selected()?.definition.record ?? {})}" — now click the target element. Esc cancels.`);
+            handle.announce(t('designer.status.connectFrom', { name: titleOf(selected()?.definition.record ?? {}) }));
             updateToolbar();
             return;
         }
@@ -2306,12 +2332,12 @@ export function createDesigner(viewer, options) {
             else
                 await apply({ kind: 'create-occurrence', view: entry.view.ref, target: entry.definition.ref, properties: { [path]: value } });
         })) : [];
-        const items = !entry ? [['Add element…', () => openPaletteDock()], ['Add existing element…', () => reuseItem()], ['Add view…', () => addView()], ['Fit all', () => void viewer.navigate({ kind: 'fit-workarea' })]]
-            : isView ? [['Rename', () => inlineRename()], ['Properties', () => openInspectorDock()], ['Appearance & presets', () => openAppearance(viewer, panel, applyProperties)], ['Expand view', () => void viewer.navigate({ kind: 'expand-view', target: entry.definition.ref })]]
-                : isRelation ? [...toggles, ['Rename label', () => inlineRename()], ['Properties', () => openInspectorDock()], ['Appearance & presets', () => openAppearance(viewer, panel, applyProperties)], ['Delete', () => deleteItem()]]
-                    : [['Rename', () => inlineRename()], ['Connect from here', () => { connectFrom = entry.definition.ref; updateToolbar(); handle.announce(`Connect from "${titleOf(entry.definition.record)}" — click the target element.`); }], ['Properties', () => openInspectorDock()], ['Appearance & presets', () => openAppearance(viewer, panel, applyProperties)], ['Symbol & label', () => openSymbol(viewer, panel, applyProperties)], ['Paper & attachments', () => paperAttachments()], ['Draft text', () => editDraft()], ['Columns', () => convert()], ['Details shown', () => details()], ['Edit table', () => editRows()], ['Comments', () => notes()], ['Constraints', () => constraints()], ['Status', () => statusDialog()], ['Delete', () => deleteItem()]];
+        const items = !entry ? [[t('designer.menu.addElement'), () => openPaletteDock()], [t('designer.menu.addExisting'), () => reuseItem()], [t('designer.menu.addView'), () => addView()], [t('designer.menu.fitAll'), () => void viewer.navigate({ kind: 'fit-workarea' })]]
+            : isView ? [[t('designer.menu.rename'), () => inlineRename()], [t('designer.menu.properties'), () => openInspectorDock()], [t('designer.menu.appearance'), () => openAppearance(viewer, panel, applyProperties)], [t('designer.menu.expandView'), () => void viewer.navigate({ kind: 'expand-view', target: entry.definition.ref })]]
+                : isRelation ? [...toggles, [t('designer.menu.renameLabel'), () => inlineRename()], [t('designer.menu.properties'), () => openInspectorDock()], [t('designer.menu.appearance'), () => openAppearance(viewer, panel, applyProperties)], [t('designer.menu.delete'), () => deleteItem()]]
+                    : [[t('designer.menu.rename'), () => inlineRename()], [t('designer.menu.connectHere'), () => { connectFrom = entry.definition.ref; updateToolbar(); handle.announce(t('designer.status.connectFromMenu', { name: titleOf(entry.definition.record) })); }], [t('designer.menu.properties'), () => openInspectorDock()], [t('designer.menu.appearance'), () => openAppearance(viewer, panel, applyProperties)], [t('designer.menu.symbol'), () => openSymbol(viewer, panel, applyProperties)], [t('designer.menu.paper'), () => paperAttachments()], [t('designer.menu.draft'), () => editDraft()], [t('designer.menu.columns'), () => convert()], [t('designer.menu.details'), () => details()], [t('designer.menu.editTable'), () => editRows()], [t('designer.menu.comments'), () => notes()], [t('designer.menu.constraints'), () => constraints()], [t('designer.menu.status'), () => statusDialog()], [t('designer.menu.delete'), () => deleteItem()]];
         for (const [label, action, toggle] of items) {
-            if (standalone() && ['Add view…', 'Expand view'].includes(label))
+            if (standalone() && [t('designer.menu.addView'), t('designer.menu.expandView')].includes(label))
                 continue;
             const item = document.createElement('button');
             item.type = 'button';
@@ -2428,7 +2454,7 @@ export function createDesigner(viewer, options) {
             if (connectFrom || connectArmed) {
                 connectFrom = undefined;
                 connectArmed = false;
-                handle.announce('Connect cancelled.');
+                handle.announce(t('designer.status.connectCancelled'));
             }
             cancelPlacing();
             finishConnectDrag(undefined, false);
@@ -2496,7 +2522,7 @@ export function createDesigner(viewer, options) {
         if (!commit || !current.moved || !movable)
             return;
         if (JSON.stringify(handle.runtime.snapshot()?.revision) !== current.revision) {
-            handle.announce('The diagram changed during the drag. Move cancelled; try again on the current revision.');
+            handle.announce(t('designer.status.moveStale'));
             return;
         }
         const frame = handle.scene()?.entries.find(e => e.definition.owner === 'view' && refKey(e.definition.ref) === refKey(current.entry.view.ref));
@@ -2538,7 +2564,7 @@ export function createDesigner(viewer, options) {
         if (geometryLocked(entry, pointer.altKey ? 'resize' : 'move'))
             return;
         if (pointer.altKey && entry.definition.owner === 'view' && entry.surfaceTransform) {
-            handle.announce('This view has a fixed layout size. Change its surface settings to resize it.');
+            handle.announce(t('designer.status.fixedLayout'));
             return;
         }
         if (pointer.altKey && !canResize(entry))
@@ -2612,7 +2638,7 @@ export function createDesigner(viewer, options) {
         clipboard = [item];
         clipboardWritten = clipboardText(clipboard);
         void document.defaultView?.navigator.clipboard?.writeText(clipboardWritten).catch(() => { });
-        handle.announce(`Copied "${titleOf(entry.definition.record)}".`);
+        handle.announce(t('designer.status.copied', { name: titleOf(entry.definition.record) }));
         notifyUICommands(handle.container);
     }
     async function clipboardItems() {
@@ -2650,7 +2676,7 @@ export function createDesigner(viewer, options) {
         const created = handle.scene()?.entries.find(e => refKey(e.view.ref) === refKey(view.ref) && e.definition.owner === 'definition' && !before.has(e.item.occurrence) && (changed.has(refKey(e.definition.ref)) || !changed.size));
         if (created)
             handle.select(created.definition.ref, created.item.occurrence);
-        handle.announce(`Pasted ${content.length === 1 ? 'one element' : content.length + ' elements'}.`);
+        handle.announce(t('designer.status.pasted', { count: content.length }));
     }
     async function pasteReference() {
         const view = pasteView(), source = clipboard[0]?.source;
@@ -2659,7 +2685,7 @@ export function createDesigner(viewer, options) {
         if (!records(handle.runtime.snapshot()).some(r => refKey(r.ref) === refKey(source)))
             throw Error('The copied element no longer exists in this document.');
         await apply({ kind: 'create-occurrence', view: view.ref, target: source });
-        handle.announce('Placed the same element in this view.');
+        handle.announce(t('designer.status.pastedReference'));
     }
     // ---- Documents: output-oriented views with page settings ----
     const activeDocument = () => { const view = currentView(); return view && str(view.record.kind) === 'document' ? view : undefined; };
@@ -2670,25 +2696,25 @@ export function createDesigner(viewer, options) {
         if (!snapshot || !decoded)
             throw Error('The document is not ready.');
         const source = currentView(), names = new Set(records(snapshot).map(r => str(r.record.name)).filter(Boolean));
-        panel('New document view', body => {
-            const name = field(body, 'Document name', 'Report');
+        panel(t('designer.panel.newDocument'), body => {
+            const name = field(body, t('designer.doc.name'), 'Report');
             const output = document.createElement('select');
-            output.setAttribute('aria-label', 'Output');
+            output.setAttribute('aria-label', t('designer.doc.output'));
             for (const format of DOCUMENT_OUTPUTS)
                 output.add(new Option(format.toUpperCase(), format));
             const outputLabel = document.createElement('label');
-            outputLabel.append('Output', output);
+            outputLabel.append(t('designer.doc.output'), output);
             body.append(outputLabel);
             const include = document.createElement('input');
             include.type = 'checkbox';
             include.checked = !!source && str(source.record.kind) !== 'document';
             const includeLabel = document.createElement('label');
-            includeLabel.append(include, ` Include the current view${source ? ` (${titleOf(source.record)})` : ''} as a figure`);
+            includeLabel.append(include, source ? t('designer.doc.includeView', { name: titleOf(source.record) }) : t('designer.doc.include'));
             include.disabled = !source || str(source.record.kind) === 'document';
             body.append(includeLabel);
             const note = document.createElement('p');
             note.className = 'ddn-dock-help';
-            note.textContent = 'A document is a view with output settings: page size, header and footer. Creating it does not render or send anything.';
+            note.textContent = t('designer.doc.note');
             body.append(note);
             return async () => {
                 const label = name.value.trim();
@@ -2712,12 +2738,12 @@ export function createDesigner(viewer, options) {
         if (!writable(view.ref))
             throw Error('This document belongs to a read-only file.');
         const snapshot = handle.runtime.snapshot(), references = records(snapshot).map(record => ({ ref: record.ref, label: `${titleOf(record.record)} (${record.owner})` }));
-        panel(key === 'page' ? 'Page setup' : key === 'header' ? 'Header' : 'Footer', body => {
+        panel(t(key === 'page' ? 'designer.panel.pageSetup' : key === 'header' ? 'designer.panel.header' : 'designer.panel.footer'), body => {
             const help = document.createElement('p');
             help.className = 'ddn-dock-help';
-            help.textContent = 'Leave a setting empty to use the output default. Only what differs is written to the document.';
+            help.textContent = t('designer.doc.help');
             body.append(help);
-            const editor = createFieldEditor(body, childSchema(codex.roots.document, key), jsonValue(view.record[key]), references, key === 'page' ? 'Page' : key === 'header' ? 'Header' : 'Footer');
+            const editor = createFieldEditor(body, childSchema(codex.roots.document, key), jsonValue(view.record[key]), references, t(key === 'page' ? 'designer.doc.page' : key === 'header' ? 'designer.doc.header' : 'designer.doc.footer'));
             return async () => { const value = editor.read(); await (value === undefined || value === null ? apply({ kind: 'reset-property', target: view.ref, path: key }) : set(view.ref, key, value)); };
         });
     }
@@ -2736,7 +2762,7 @@ export function createDesigner(viewer, options) {
             link.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        handle.announce('Document export requested.');
+        handle.announce(t('designer.status.exportRequested'));
     }
     function importCsv() {
         const view = pasteView() ?? handle.scene()?.views[0], snapshot = handle.runtime.snapshot();
@@ -2757,48 +2783,60 @@ export function createDesigner(viewer, options) {
             for (let index = 2; taken.has(name); index++)
                 name = name.replace(/_\d+$/, '') + '_' + index;
             await nativeCommand('ddn.add-dataset', view?.ref ?? { file: snapshot.rootFile, id: '' }, { name, columns: table.columns.map(column => ({ id: column.id, type: column.type, ...(column.label !== column.id ? { label: column.label } : {}) })), rows: table.rows }, str(view?.record.profile, 'ddn@1'));
-            handle.announce(`Imported ${table.rows.length} rows as the dataset "${name}". Bind it to a view with Projection settings.`);
+            handle.announce(t('designer.status.imported', { rows: String(table.rows.length), name }));
         }));
         input.click();
     }
     const has = (label) => buttons[label];
     const usable = (label) => { const button = has(label); return !!button && !button.hidden && !button.disabled; };
-    const clickCommand = (id, label, title = label) => ({ id, label: title, run: () => has(label)?.click(), enabled: () => usable(label) });
+    const clickCommand = (id, label, titleKey = toolKeys[label]) => ({ id, get label() { return t(titleKey); }, run: () => has(label)?.click(), enabled: () => usable(label) });
     cleanups.push(registerUICommands(handle.container, [
-        { id: 'edit.undo', label: 'Undo', run: () => has('Undo')?.click() },
-        { id: 'edit.redo', label: 'Redo', run: () => has('Redo')?.click() },
-        { id: 'edit.cut', label: 'Cut', run: () => { copySelection(); guarded(() => deleteItem())(); }, enabled: () => copyable() && writable(selected().definition.ref) },
-        { id: 'edit.copy', label: 'Copy', run: () => copySelection(), enabled: () => copyable() },
-        { id: 'edit.paste', label: 'Paste', run: () => run(() => paste(false)), enabled: () => graphView(pasteView()) },
-        { id: 'edit.paste-in-place', label: 'Paste in place', run: () => run(() => paste(true)), enabled: () => graphView(pasteView()) },
-        { id: 'edit.paste-reference', label: 'Paste as reference', hint: 'Copy an element of this document first.', run: () => run(pasteReference), enabled: () => !!clipboard[0]?.source && graphView(pasteView()) },
-        { id: 'edit.duplicate', label: 'Duplicate', run: () => { const entry = requireSelection(); if (!copyable(entry))
+        { id: 'edit.undo', get label() { return t('designer.cmd.undo'); }, run: () => has('Undo')?.click() },
+        { id: 'edit.redo', get label() { return t('designer.cmd.redo'); }, run: () => has('Redo')?.click() },
+        { id: 'edit.cut', get label() { return t('designer.cmd.cut'); }, run: () => { copySelection(); guarded(() => deleteItem())(); }, enabled: () => copyable() && writable(selected().definition.ref) },
+        { id: 'edit.copy', get label() { return t('designer.cmd.copy'); }, run: () => copySelection(), enabled: () => copyable() },
+        { id: 'edit.paste', get label() { return t('designer.cmd.paste'); }, run: () => run(() => paste(false)), enabled: () => graphView(pasteView()) },
+        { id: 'edit.paste-in-place', get label() { return t('designer.cmd.pasteInPlace'); }, run: () => run(() => paste(true)), enabled: () => graphView(pasteView()) },
+        { id: 'edit.paste-reference', get label() { return t('designer.cmd.pasteReference'); }, get hint() { return t('designer.cmd.hint.copyFirst'); }, run: () => run(pasteReference), enabled: () => !!clipboard[0]?.source && graphView(pasteView()) },
+        { id: 'edit.duplicate', get label() { return t('designer.cmd.duplicate'); }, run: () => { const entry = requireSelection(); if (!copyable(entry))
                 throw Error('Duplicate works on elements.'); const position = object(entry.appearance?.record.position); run(() => paste(false, [{ record: clipRecord(entry.definition.record), ...(typeof position.x === 'number' && typeof position.y === 'number' ? { position: { x: position.x, y: position.y } } : {}) }])); }, enabled: () => copyable() && writable(selected().definition.ref) },
         clickCommand('edit.delete', 'Delete'),
-        { id: 'edit.deselect', label: 'Deselect', run: () => handle.clearSelection(), enabled: () => !!selected() },
+        { id: 'edit.deselect', get label() { return t('designer.cmd.deselect'); }, run: () => handle.clearSelection(), enabled: () => !!selected() },
         clickCommand('edit.rename', 'Rename'),
         clickCommand('edit.properties', 'Properties'),
-        clickCommand('edit.appearance', 'Appearance & presets', 'Appearance & presets…'),
-        { id: 'edit.status', label: 'Review status…', run: guarded(() => statusDialog()), enabled: () => usable('Status') },
-        clickCommand('workarea.add-element', 'Add element', 'Add element…'),
-        clickCommand('workarea.add-existing', 'Add existing element', 'Add existing element…'),
+        clickCommand('edit.appearance', 'Appearance & presets', 'designer.cmd.appearance'),
+        { id: 'edit.status', get label() { return t('designer.cmd.reviewStatus'); }, run: guarded(() => statusDialog()), enabled: () => usable('Status') },
+        clickCommand('workarea.add-element', 'Add element', 'designer.cmd.addElement'),
+        clickCommand('workarea.add-existing', 'Add existing element', 'designer.cmd.addExisting'),
         clickCommand('workarea.connect', 'Connect'),
-        clickCommand('workarea.reflow', 'Reflow', 'Reflow view'),
+        clickCommand('workarea.reflow', 'Reflow', 'designer.cmd.reflow'),
         clickCommand('workarea.add-entity', 'Add entity'),
-        { id: 'workarea.add-view', label: 'Add view…', run: () => addView(), enabled: () => !standalone() },
-        { id: 'workarea.settings', label: 'Workarea settings…', run: () => workareaSettings(), enabled: () => !standalone() },
-        { id: 'workarea.datasets', label: 'Data sources and datasets…', run: () => datasets() },
-        { id: 'workarea.import-csv', label: 'Import CSV as dataset…', run: guarded(importCsv) },
-        clickCommand('workarea.projection', 'Projection', 'Projection settings…'),
-        { id: 'document.new', label: 'New document view…', run: guarded(newDocument), enabled: () => !standalone() },
-        { id: 'document.page-setup', label: 'Page setup…', hint: 'Show a document view first.', run: guarded(() => documentSettings('page')), enabled: () => !!activeDocument() },
-        { id: 'document.header', label: 'Header…', hint: 'Show a document view first.', run: guarded(() => documentSettings('header')), enabled: () => !!activeDocument() },
-        { id: 'document.footer', label: 'Footer…', hint: 'Show a document view first.', run: guarded(() => documentSettings('footer')), enabled: () => !!activeDocument() },
-        { id: 'document.export', label: 'Export document…', hint: 'Show a document view first.', run: () => run(exportDocument), enabled: () => !!activeDocument() },
-        { id: 'window.inspector', label: 'Inspector', hint: 'Select an element first.', run: value => value === false ? drawerFor(handle.container, 'inspector')?.setMode('hidden') : guarded(() => openInspectorDock())(), enabled: () => !!selected() || !!inspectorDock, checked: () => !!inspectorDock && drawerFor(handle.container, 'inspector')?.mode !== 'hidden' },
-        { id: 'window.palette', label: 'Palette', run: value => value === false ? drawerFor(handle.container, 'palette')?.setMode('hidden') : openPaletteDock(), enabled: () => usable('Add element') || !!paletteDock, checked: () => !!paletteDock && drawerFor(handle.container, 'palette')?.mode !== 'hidden' },
+        { id: 'workarea.add-view', get label() { return t('designer.cmd.addView'); }, run: () => addView(), enabled: () => !standalone() },
+        { id: 'workarea.settings', get label() { return t('designer.cmd.workareaSettings'); }, run: () => workareaSettings(), enabled: () => !standalone() },
+        { id: 'workarea.datasets', get label() { return t('designer.cmd.datasets'); }, run: () => datasets() },
+        { id: 'workarea.import-csv', get label() { return t('designer.cmd.importCsv'); }, run: guarded(importCsv) },
+        clickCommand('workarea.projection', 'Projection', 'designer.cmd.projection'),
+        { id: 'document.new', get label() { return t('designer.cmd.newDocument'); }, run: guarded(newDocument), enabled: () => !standalone() },
+        { id: 'document.page-setup', get label() { return t('designer.cmd.pageSetup'); }, get hint() { return t('designer.cmd.hint.documentFirst'); }, run: guarded(() => documentSettings('page')), enabled: () => !!activeDocument() },
+        { id: 'document.header', get label() { return t('designer.cmd.header'); }, get hint() { return t('designer.cmd.hint.documentFirst'); }, run: guarded(() => documentSettings('header')), enabled: () => !!activeDocument() },
+        { id: 'document.footer', get label() { return t('designer.cmd.footer'); }, get hint() { return t('designer.cmd.hint.documentFirst'); }, run: guarded(() => documentSettings('footer')), enabled: () => !!activeDocument() },
+        { id: 'document.export', get label() { return t('designer.cmd.exportDocument'); }, get hint() { return t('designer.cmd.hint.documentFirst'); }, run: () => run(exportDocument), enabled: () => !!activeDocument() },
+        { id: 'window.inspector', get label() { return t('designer.cmd.inspector'); }, get hint() { return t('designer.cmd.hint.selectFirst'); }, run: value => value === false ? drawerFor(handle.container, 'inspector')?.setMode('hidden') : guarded(() => openInspectorDock())(), enabled: () => !!selected() || !!inspectorDock, checked: () => !!inspectorDock && drawerFor(handle.container, 'inspector')?.mode !== 'hidden' },
+        { id: 'window.palette', get label() { return t('designer.cmd.palette'); }, run: value => value === false ? drawerFor(handle.container, 'palette')?.setMode('hidden') : openPaletteDock(), enabled: () => usable('Add element') || !!paletteDock, checked: () => !!paletteDock && drawerFor(handle.container, 'palette')?.mode !== 'hidden' },
     ]));
     cleanups.push(mountMindmapActions(viewer, handle, semanticBounds, { add: addTopic, remove: deleteTopic, name: editTopicName, notes: topicNotes }));
+    // Interface language (part C): the viewer relabels its container; the designer also relabels what it may have
+    // moved to another window, then redraws the parts that are built from text.
+    cleanups.push(onLocaleChange(() => {
+        relabel(toolbar);
+        for (const dock of [paletteDock, inspectorDock, sourceDock])
+            if (dock)
+                relabel(dock);
+        updateToolbar();
+        relabelPalette();
+        if (inspectorDock)
+            void renderInspector();
+    }));
     const designer = { commands, async save(task) {
             if (disposed)
                 throw new Error('Designer is destroyed');

@@ -1,6 +1,8 @@
 // Designer plan D4: a manual data-source editor. A grid whose first row is the column names and whose
 // other rows are the data; it produces an ordinary DDN dataset (columns with types, rows of values).
 import {createStandardDialog} from './dialogs.js';
+import {t} from '../../viewer/src/i18n.js';
+import './messages-parts-en.js';
 
 export interface GridData {
     readonly name: string;
@@ -18,7 +20,7 @@ const gridStyle = `.ddn-data-grid-wrap{overflow:auto;max-height:min(50vh,420px);
 export function gridToData(name: string, cells: readonly (readonly string[])[]): GridData {
     const [header = [], ...body] = cells;
     const ids = header.map((h, i) => h.trim() || 'column' + (i + 1));
-    if (new Set(ids).size !== ids.length) throw Error('Column names must be different.');
+    if (new Set(ids).size !== ids.length) throw Error(t('dataGrid.error.duplicateColumns'));
     const rows = body.filter(row => row.some(cell => cell.trim()));
     const numeric = ids.map((_, c) => rows.some(row => (row[c] ?? '').trim()) && rows.every(row => { const v = (row[c] ?? '').trim(); return !v || Number.isFinite(Number(v)); }));
     return {
@@ -34,19 +36,19 @@ export function dataToGrid(data: Pick<GridData, 'columns' | 'rows'>): string[][]
 export function openDataGrid(host: HTMLElement, options: {readonly title?: string; readonly name?: string; readonly initial?: Pick<GridData, 'columns' | 'rows'>; readonly done: (data: GridData) => void | Promise<void>}): void {
     const document = host.ownerDocument;
     let cells: string[][] = options.initial ? dataToGrid(options.initial) : [['label', 'value'], ['', ''], ['', '']];
-    const dialog = createStandardDialog(host, {title: options.title ?? 'Data source', applyLabel: 'Apply', async onApply() {
+    const dialog = createStandardDialog(host, {title: options.title ?? t('dataGrid.title'), async onApply() {
         const name = nameInput.value.trim();
-        if (!name) { nameInput.focus(); throw Error('Enter a data source name.'); }
+        if (!name) { nameInput.focus(); throw Error(t('dataGrid.error.name')); }
         read();
         await options.done(gridToData(name, cells));
         dialog.close();
     }});
     const sheet = document.createElement('style'); sheet.textContent = gridStyle; dialog.body.append(sheet);
     const label = document.createElement('label'), nameInput = document.createElement('input');
-    nameInput.type = 'text'; nameInput.value = options.name ?? 'Data'; label.append(document.createTextNode('Data source name'), nameInput); dialog.body.append(label);
-    const note = document.createElement('p'); note.className = 'ddn-data-grid-note'; note.textContent = 'The first row holds the column names; the other rows are the data. A column whose values are all numbers becomes a number column.';
+    nameInput.type = 'text'; nameInput.value = options.name ?? 'Data'; label.append(document.createTextNode(t('dataGrid.name')), nameInput); dialog.body.append(label);
+    const note = document.createElement('p'); note.className = 'ddn-data-grid-note'; note.textContent = t('dataGrid.note');
     const wrap = document.createElement('div'); wrap.className = 'ddn-data-grid-wrap';
-    const table = document.createElement('table'); table.className = 'ddn-data-grid'; table.setAttribute('aria-label', 'Data grid'); wrap.append(table);
+    const table = document.createElement('table'); table.className = 'ddn-data-grid'; table.setAttribute('aria-label', t('dataGrid.label')); wrap.append(table);
     const actions = document.createElement('div'); actions.className = 'ddn-data-grid-actions';
     dialog.body.append(note, wrap, actions);
     const read = () => { cells = [...table.rows].map(row => [...row.cells].map(cell => cell.querySelector('input')!.value)); };
@@ -57,16 +59,16 @@ export function openDataGrid(host: HTMLElement, options: {readonly title?: strin
             const tr = table.insertRow();
             for (let c = 0; c < width; c++) {
                 const input = document.createElement('input'); input.value = row[c] ?? '';
-                input.setAttribute('aria-label', r === 0 ? `Column ${c + 1} name` : `Row ${r} column ${c + 1}`);
+                input.setAttribute('aria-label', r === 0 ? t('dataGrid.columnName', {column: c + 1}) : t('dataGrid.cell', {row: r, column: c + 1}));
                 tr.insertCell().append(input);
             }
         });
     };
     const action = (text: string, run: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { read(); run(); render(); }); actions.append(b); };
-    action('Add row', () => { cells.push(cells[0]!.map(() => '')); });
-    action('Add column', () => { cells = cells.map((row, r) => [...row, r === 0 ? 'column' + (row.length + 1) : '']); });
-    action('Remove last row', () => { if (cells.length > 1) cells.pop(); });
-    action('Remove last column', () => { if (cells[0]!.length > 1) cells = cells.map(row => row.slice(0, -1)); });
+    action(t('dataGrid.addRow'), () => { cells.push(cells[0]!.map(() => '')); });
+    action(t('dataGrid.addColumn'), () => { cells = cells.map((row, r) => [...row, r === 0 ? 'column' + (row.length + 1) : '']); });
+    action(t('dataGrid.removeRow'), () => { if (cells.length > 1) cells.pop(); });
+    action(t('dataGrid.removeColumn'), () => { if (cells[0]!.length > 1) cells = cells.map(row => row.slice(0, -1)); });
     // Pasting tab-separated text (for example from a spreadsheet) fills the grid from the first cell.
     table.addEventListener('paste', event => {
         const text = event.clipboardData?.getData('text/plain') ?? '';

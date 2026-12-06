@@ -7,6 +7,8 @@ import type { SceneItem, Primitive } from '@ddn/types/scene';
 import { analyzePresentedProfile as analyzeProfile, isDataProfile } from '../../presentation/src/adapters.js';
 import { registrations } from '../../runtime/src/registry.js';
 import { createRuntime } from '../../runtime/src/native.js';
+import { t, label, relabel, onLocaleChange } from './i18n.js';
+import './messages-en.js';
 import { resolveProperties, themeInfo, validatePreview, parseStylesheet, type StyleRule } from '../../defaults/src/index.js';
 import { publicationScene, resolveRecord, projectSnapshot, availableProjectionProfiles, recordTableData, findRecord, refKey, titleOf, records, tableData, object, str, num, pathValue, unionBounds, type Projection, type ProjectedRecord } from '../../presentation/src/native.js';
 import {installUITheme} from './ui-theme.js';
@@ -279,7 +281,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     container.className = 'ddn-viewer';
     installUITheme(container);
     container.style.height = element.clientHeight > 0 ? '100%' : '600px';
-    container.setAttribute('aria-label', 'DDN diagram viewer');
+    label(container, 'viewer.region', 'aria-label');
     container.tabIndex = -1;
     const style = document.createElement('style');
     style.textContent = `
@@ -304,24 +306,26 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     const toolbar = document.createElement('div');
     toolbar.className = 'ddn-viewer-toolbar';
     toolbar.setAttribute('role', 'toolbar');
-    toolbar.setAttribute('aria-label', 'Diagram navigation');
+    label(toolbar, 'viewer.toolbar', 'aria-label');
     const outline = document.createElement('nav');
     outline.className = 'ddn-viewer-outline';
-    outline.setAttribute('aria-label', 'Semantic outline');
+    label(outline, 'viewer.outline', 'aria-label');
     const search = document.createElement('input');
     search.type = 'search';
-    search.placeholder = 'Find a view or element';
-    search.setAttribute('aria-label', 'Search diagram');
+    label(search, 'viewer.search.placeholder', 'placeholder');
+    label(search, 'viewer.search.label', 'aria-label');
     const outlineList = document.createElement('div');
-    const outlineHeading=document.createElement('div');outlineHeading.className='ddn-outline-heading';outlineHeading.textContent='Navigator';outlineHeading.style.cssText='display:flex;align-items:center;gap:4px;letter-spacing:normal';
+    const outlineHeading=document.createElement('div');outlineHeading.className='ddn-outline-heading';label(outlineHeading,'viewer.navigator');outlineHeading.style.cssText='display:flex;align-items:center;gap:4px;letter-spacing:normal';
     const searchGroup=document.createElement('div');searchGroup.className='ddn-outline-search';searchGroup.append(uiIcon(document,'search'),search);
     const outlineSections=document.createElement('div');outlineSections.className='ddn-panel-sections';outlineList.className='ddn-panel-section';
     let outlineSection='all';
-    const outlineTabs=sideTabs(outlineSections,'Navigator sections',[{id:'all',label:'All items',icon:'layers'},{id:'views',label:'Views',icon:'grid'},{id:'elements',label:'Elements',icon:'table'},{id:'relations',label:'Connections',icon:'link'}],outlineSection,id=>{outlineSection=id;outlineTabs.label(outlineList);renderOutline();});
+    const outlineTabs=sideTabs(outlineSections,{key:'viewer.navigator.sections'},[{id:'all',key:'viewer.navigator.all',icon:'layers'},{id:'views',key:'viewer.navigator.views',icon:'grid'},{id:'elements',key:'viewer.navigator.elements',icon:'table'},{id:'relations',key:'viewer.navigator.relations',icon:'link'}],outlineSection,id=>{outlineSection=id;outlineTabs.label(outlineList);renderOutline();});
     outlineTabs.connect(outlineList);outlineSections.append(outlineList);outline.append(outlineHeading,searchGroup,outlineSections);
     const stage = document.createElement('div');
     stage.className = 'ddn-viewer-stage';
-    const svg = svgElement(document, 'svg', { role: 'graphics-document', 'aria-label': 'Diagram workarea', tabindex: 0 });
+    // The diagram keeps its own geometry and reading order in a right-to-left interface.
+    stage.dir = 'ltr';
+    const svg = svgElement(document, 'svg', { role: 'graphics-document', 'aria-label': t('viewer.workarea'), tabindex: 0 });
     stage.append(svg);
     const overlays = document.createElement('div');
     overlays.className = 'ddn-viewer-overlays';
@@ -331,7 +335,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     const inspector = document.createElement('section');
     let inspectionDialog:StandardDialog|undefined;
     inspector.className = 'ddn-viewer-inspector';
-    inspector.setAttribute('aria-label', 'Item inspection');
+    label(inspector, 'viewer.inspection', 'aria-label');
     const status = document.createElement('div');
     status.className = 'ddn-viewer-status';
     status.setAttribute('role', 'status');
@@ -339,8 +343,10 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     container.dataset.controls = options.controls ?? 'standard';
     container.append(style, toolbar, outline, stage, status);
     element.append(container);
-    const navigatorDrawer=createDrawer(outline,{id:'navigator',title:'Navigator',container,header:outlineHeading,width:380,onMode(mode){container.dataset.ddnNavigator=mode;}});
+    const navigatorDrawer=createDrawer(outline,{id:'navigator',title:t('viewer.navigator'),container,header:outlineHeading,width:380,onMode(mode){container.dataset.ddnNavigator=mode;}});
     cleanups.push(()=>navigatorDrawer.destroy());
+    // Interface language (part C): relabel keyed elements at once, then redraw the parts built from text.
+    cleanups.push(onLocaleChange(() => { relabel(container); styleGeneration++; schedule(); }));
     const emit = (event: ViewerEvent) => {
         for (const listener of [...listeners])
             listener(event);
@@ -502,7 +508,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             if (!b || !frame)
                 continue;
             const count = projection.entries.filter(e => e.definition.owner !== 'view' && refKey(e.view.ref) === refKey(view.ref)).length;
-            const card = svgElement(document, 'g', { class: 'ddn-mini-card', role: 'button', tabindex: 0, 'aria-label': `${titleOf(view.record)} — ${count} elements. Enter to expand view`, 'data-ref': JSON.stringify(view.ref), 'data-occurrence-ref': frame.item.occurrence, 'data-active': String(activeKey === refKey(view.ref)) });
+            const card = svgElement(document, 'g', { class: 'ddn-mini-card', role: 'button', tabindex: 0, 'aria-label': t('viewer.card.label', { title: titleOf(view.record), count }), 'data-ref': JSON.stringify(view.ref), 'data-occurrence-ref': frame.item.occurrence, 'data-active': String(activeKey === refKey(view.ref)) });
             card.append(svgElement(document, 'rect', { x: b.x, y: b.y, width: b.width, height: b.height, rx: Math.min(24, 12 / scale), class: 'ddn-mini-paper' }));
             const size = Math.min(b.height / 10, b.width / 16, Math.max(14, 22 / scale)), glyph = Math.min(b.width / 3, size * 1.6);
             const gx = b.x + b.width / 2 - glyph / 2, gy = b.y + b.height * 0.22;
@@ -517,7 +523,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             title.textContent = label.length > 28 ? label.slice(0, 27) + '…' : label;
             card.append(title);
             const meta = svgElement(document, 'text', { x: b.x + b.width / 2, y: gy + glyph * 1.3 + size * 2.4, 'text-anchor': 'middle', 'font-size': size * 0.7, class: 'ddn-mini-meta' });
-            meta.textContent = `${count} element${count === 1 ? '' : 's'} · double-click to open`;
+            meta.textContent = t('viewer.card.meta', { count });
             card.append(meta);
             card.addEventListener('dblclick', () => { void viewer.navigate({ kind: 'expand-view', target: view.ref }); });
             card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); void viewer.navigate({ kind: 'expand-view', target: view.ref }); } });
@@ -568,7 +574,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     }
     function openInspection() {
         if(inspectionDialog){inspectionDialog.element.focus();return;}
-        inspectionDialog=createStandardDialog(overlays,{title:'Item details',modal:false,onClose(){inspectionDialog=undefined;}});
+        inspectionDialog=createStandardDialog(overlays,{title:t('viewer.details.title'),modal:false,onClose(){inspectionDialog=undefined;}});
         inspectionDialog.body.append(inspector);
         renderInspection();
     }
@@ -576,7 +582,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         if(!inspectionDialog)return;
         inspector.replaceChildren();
         if (!selection || !currentSnapshot) {
-            inspector.textContent = 'Select an item to inspect its full values and inherited settings.';
+            inspector.textContent = t('viewer.details.empty');
             return;
         }
         const found = findRecord(currentSnapshot, selection);
@@ -592,7 +598,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         inspector.append(summary);
         renderAnalysis(found.ref);
         const details=document.createElement('details'),detailsLabel=document.createElement('summary');
-        detailsLabel.textContent='All properties and inheritance';details.append(detailsLabel,id);
+        detailsLabel.textContent=t('viewer.details.all');details.append(detailsLabel,id);
         const list = document.createElement('dl');
         const resolved = styledResolve(currentSnapshot, selection);
         for (const property of resolved.properties) {
@@ -604,7 +610,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         }
         if (found.record.data || found.record.draft || found.record.content || found.record.projection) {
             const term = document.createElement('dt');
-            term.textContent = 'Complete content';
+            term.textContent = t('viewer.details.content');
             const value = document.createElement('dd');
             value.textContent = JSON.stringify({ data: found.record.data, draft: found.record.draft, content: found.record.content, ...(found.record.profile === 'table.records@1' ? { projectedTable: recordTableData(currentSnapshot, found) } : {}) }, null, 2);
             list.append(term, value);
@@ -618,9 +624,9 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         if (analysis.kind === 'none')
             return;
         const section = document.createElement('section');
-        section.setAttribute('aria-label', 'Profile analysis');
+        section.setAttribute('aria-label', t('viewer.analysis'));
         const title = document.createElement('h4');
-        title.textContent = analysis.kind === 'decision' ? 'Decision analysis' : analysis.kind === 'flat-state' ? 'Declared trace analysis' : 'Critical path';
+        title.textContent = t(analysis.kind === 'decision' ? 'viewer.analysis.decision' : analysis.kind === 'flat-state' ? 'viewer.analysis.trace' : 'viewer.analysis.critical');
         const result = document.createElement('pre');
         result.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px';
         result.setAttribute('aria-live', 'polite');
@@ -639,7 +645,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
                 const enabled = document.createElement('input');
                 enabled.type = 'checkbox';
                 enabled.checked = domain.optional !== true;
-                enabled.setAttribute('aria-label', 'Supply ' + name);
+                enabled.setAttribute('aria-label', t('viewer.analysis.supply', { name }));
                 label.append(enabled, ' ' + name + ' ');
                 const choices = domain.type === 'boolean' ? [false, true] : Array.isArray(domain.values) ? [...domain.values] : [];
                 if (domain.nullable === true)
@@ -647,7 +653,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
                 let read: () => Json;
                 if (domain.type !== 'number') {
                     const input = document.createElement('select');
-                    input.setAttribute('aria-label', 'Decision input ' + name);
+                    input.setAttribute('aria-label', t('viewer.analysis.input', { name }));
                     for (const [index, value] of choices.entries()) {
                         const option = document.createElement('option');
                         option.value = String(index);
@@ -661,7 +667,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
                     const input = document.createElement('input');
                     input.type = 'number';
                     input.step = 'any';
-                    input.setAttribute('aria-label', 'Decision input ' + name);
+                    input.setAttribute('aria-label', t('viewer.analysis.input', { name }));
                     if (typeof domain.min === 'number') {
                         input.min = String(domain.min);
                         input.value = String(domain.min);
@@ -671,7 +677,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
                     label.append(input);
                     const nullValue = document.createElement('input');
                     nullValue.type = 'checkbox';
-                    nullValue.setAttribute('aria-label', 'Null ' + name);
+                    nullValue.setAttribute('aria-label', t('viewer.analysis.null', { name }));
                     if (domain.nullable === true)
                         label.append(nullValue, ' null');
                     read = () => nullValue.checked ? null : input.value !== '' && input.checkValidity() ? Number(input.value) : (() => { throw Error('Enter a number within the declared range for ' + name); })();
@@ -681,7 +687,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             }
             const calculate = document.createElement('button');
             calculate.type = 'button';
-            calculate.textContent = 'Match inputs';
+            calculate.textContent = t('viewer.analysis.match');
             calculate.addEventListener('click', () => {
                 try {
                     const values: Record<string, Json> = {};
@@ -979,7 +985,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         refreshPlayback();
         standalone = nextStandalone;
         container.dataset.ddnDocumentMode = standalone ? 'standalone' : 'workarea';
-        svg.setAttribute('aria-label', standalone ? 'Standalone diagram view' : 'Diagram workarea');
+        svg.setAttribute('aria-label', t(standalone ? 'viewer.standalone' : 'viewer.workarea'));
         if (modeChanged || viewChanged) {
             history.length = 0; historyIndex = -1; restored = undefined; expandedView = undefined;
         }
@@ -997,9 +1003,9 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         renderInspection();
         renderHint();
         updateToolbarState();
-        const messages = [stale ? 'Showing the last valid version; the source has an error.' : '', !projection.coverage.complete ? 'Partial display: ' + projection.coverage.unavailable.join(', ') : '', ...diagnostics.filter(d => d.severity !== 'info').slice(0, 5).map(d => d.message)].filter(Boolean);
+        const messages = [stale ? t('viewer.status.stale') : '', !projection.coverage.complete ? t('viewer.status.partial', { list: projection.coverage.unavailable.join(', ') }) : '', ...diagnostics.filter(d => d.severity !== 'info').slice(0, 5).map(d => d.message)].filter(Boolean);
         const elements = projection.entries.length - projection.views.length;
-        announce(messages.join('\n') || `${projection.views.length} view${projection.views.length === 1 ? '' : 's'} · ${elements} element${elements === 1 ? '' : 's'}`);
+        announce(messages.join('\n') || t('viewer.status.summary', { views: t('viewer.status.views', { count: projection.views.length }), elements: t('viewer.status.elements', { count: elements }) }));
         emit({ kind: 'diagnostics', revision: snapshot.revision, diagnostics });
         emit({ kind: 'ready', revision: snapshot.revision });
     }
@@ -1012,11 +1018,11 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         if (queued)
             return;
         queued = true;
-        rendering = Promise.resolve().then(async () => { queued = false; await refresh(); }).catch(error => { diagnostics.push({ code: 'render-failed', severity: 'error', message: String(error) }); announce(`Display failed: ${String(error)}`); emit({ kind: 'diagnostics', diagnostics }); });
+        rendering = Promise.resolve().then(async () => { queued = false; await refresh(); }).catch(error => { diagnostics.push({ code: 'render-failed', severity: 'error', message: String(error) }); announce(t('viewer.status.failed', { error: String(error) })); emit({ kind: 'diagnostics', diagnostics }); });
     };
     const unsubscribe = runtime.subscribe(event => {
         if (event.kind === 'disposed') {
-            announce('Runtime closed.');
+            announce(t('viewer.status.closed'));
             return;
         }
         if (event.kind === 'diagnostics') {
@@ -1028,27 +1034,28 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             schedule();
     });
     cleanups.push(unsubscribe);
-    const toolbarGroup = (name: string) => { const group = document.createElement('div'); group.className = 'ddn-toolbar-group'; group.setAttribute('role', 'group'); group.setAttribute('aria-label', name); toolbar.append(group); return group; };
-    const navGroups = { details: toolbarGroup('Details'), fit: toolbarGroup('Fit and expand'), history: toolbarGroup('Position history'), zoom: toolbarGroup('Zoom') };
-    const button = (label: string, action: () => void, group: HTMLElement, title: string) => {
+    const toolbarGroup = (key: string) => { const group = document.createElement('div'); group.className = 'ddn-toolbar-group'; group.setAttribute('role', 'group'); label(group, key, 'aria-label'); toolbar.append(group); return group; };
+    const navGroups = { details: toolbarGroup('viewer.group.details'), fit: toolbarGroup('viewer.group.fit'), history: toolbarGroup('viewer.group.history'), zoom: toolbarGroup('viewer.group.zoom') };
+    // Toolbar buttons take catalogue keys; the text sits in its own span so a live relabel keeps the icon.
+    const button = (key: string, action: () => void, group: HTMLElement, titleKey: string) => {
         const item = document.createElement('button');
-        item.textContent = label;
-        const icon = ({ 'Item details': 'info', 'Fit all': 'fit', 'Fit view': 'fit', 'Expand view': 'expand', 'Shrink to workarea': 'layers', 'Back': 'arrow-left', 'Forward': 'arrow-right' } as Record<string, string>)[label];
+        item.append(label(document.createElement('span'), key));
+        const icon = ({ 'viewer.button.details': 'info', 'viewer.button.fitAll': 'fit', 'viewer.button.fitView': 'fit', 'viewer.button.expand': 'expand', 'viewer.button.back': 'arrow-left', 'viewer.button.forward': 'arrow-right' } as Record<string, string>)[key];
         if (icon)
             item.prepend(uiIcon(document, icon));
         item.type = 'button';
-        if (title)
-            item.title = title;
+        if (titleKey)
+            label(item, titleKey, 'title');
         item.addEventListener('click', action);
         (group ?? toolbar).append(item);
         return item;
     };
     // ----- Item 1.18: DDNA playback (play, pause, step, restart). The player module loads only when
     // the workarea has an animation; a step changes the drawn scene, never the model.
-    const playGroup = toolbarGroup('Animation');
+    const playGroup = toolbarGroup('viewer.group.animation');
     playGroup.hidden = true;
     const playSelect = document.createElement('select');
-    playSelect.setAttribute('aria-label', 'Animation');
+    label(playSelect, 'viewer.animation', 'aria-label');
     const playStatus = document.createElement('span');
     playStatus.className = 'ddn-play-status';
     playStatus.setAttribute('aria-live', 'polite');
@@ -1056,7 +1063,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         if (!playback) return;
         const plan = playback.plans[playback.index];
         const step = plan && playback.step > 0 ? plan.steps[playback.step - 1] : undefined;
-        playStatus.textContent = !plan ? '' : playback.step === 0 ? `Start (0 of ${plan.steps.length})` : `Step ${playback.step} of ${plan.steps.length}${step?.caption ? ': ' + step.caption : ''}`;
+        playStatus.textContent = !plan ? '' : playback.step === 0 ? t('viewer.animation.start', { total: plan.steps.length }) : step?.caption ? t('viewer.animation.stepCaption', { step: playback.step, total: plan.steps.length, caption: step.caption }) : t('viewer.animation.step', { step: playback.step, total: plan.steps.length });
         container.dataset.ddnAnimationStep = String(playback.step);
         draw();
     };
@@ -1070,7 +1077,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     const stopTimer = () => {
         if (playback?.timer !== undefined) clearTimeout(playback.timer);
         if (playback) playback.timer = undefined;
-        playButton.textContent = 'Play';
+        label(playButton.querySelector('span')!, 'viewer.animation.play');
         playButton.setAttribute('aria-pressed', 'false');
     };
     const tick = () => {
@@ -1080,18 +1087,18 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     };
     playSelect.addEventListener('change', () => { if (!playback) return; stopTimer(); playback.index = playSelect.selectedIndex; playback.step = 0; showStep(); });
     playGroup.append(playSelect);
-    button('Restart', () => { if (!playback) return; stopTimer(); playback.step = 0; showStep(); }, playGroup, 'Show the diagram as drawn, before the first step');
-    const playButton = button('Play', () => {
+    button('viewer.animation.restart', () => { if (!playback) return; stopTimer(); playback.step = 0; showStep(); }, playGroup, 'viewer.animation.restart.title');
+    const playButton = button('viewer.animation.play', () => {
         if (!playback) return;
         if (playback.timer !== undefined) { stopTimer(); return; }
         const plan = playback.plans[playback.index];
         if (plan && playback.step >= plan.steps.length) playback.step = 0;
-        playButton.textContent = 'Pause';
+        label(playButton.querySelector('span')!, 'viewer.animation.pause');
         playButton.setAttribute('aria-pressed', 'true');
         tick();
-    }, playGroup, 'Play the animation, one step after another');
+    }, playGroup, 'viewer.animation.play.title');
     playButton.setAttribute('aria-pressed', 'false');
-    button('Step', () => { if (!playback) return; stopTimer(); if (!advance()) { playback.step = 0; showStep(); } }, playGroup, 'Show the next step (after the last step, start again)');
+    button('viewer.animation.next', () => { if (!playback) return; stopTimer(); if (!advance()) { playback.step = 0; showStep(); } }, playGroup, 'viewer.animation.next.title');
     playGroup.append(playStatus);
     function refreshPlayback() {
         const files = (currentSnapshot?.normalized as { files?: unknown } | undefined)?.files;
@@ -1119,14 +1126,14 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         });
     }
     const currentViewRef = () => selection ? projection?.entries.find(e => refKey(e.definition.ref) === refKey(selection!))?.view.ref ?? viewport.activeView ?? projection?.views[0]?.ref : viewport.activeView ?? projection?.views[0]?.ref;
-    const detailsButton = button('Item details', openInspection, navGroups.details, 'Show every property of the selected element, with where each value comes from');
-    const fitAllButton = button('Fit all', () => void viewer.navigate({ kind: 'fit-workarea' }), navGroups.fit, 'Show the whole workarea — every view (0)');
-    const fitViewButton = button('Fit view', () => {
+    const detailsButton = button('viewer.button.details', openInspection, navGroups.details, 'viewer.button.details.title');
+    const fitAllButton = button('viewer.button.fitAll', () => void viewer.navigate({ kind: 'fit-workarea' }), navGroups.fit, 'viewer.button.fitAll.title');
+    const fitViewButton = button('viewer.button.fitView', () => {
         const ref = currentViewRef();
         if (ref)
             void viewer.navigate({ kind: 'fit-view', target: ref });
-    }, navGroups.fit, 'Frame the current view inside the workarea');
-    const expandButton = button('Expand view', () => {
+    }, navGroups.fit, 'viewer.button.fitView.title');
+    const expandButton = button('viewer.button.expand', () => {
         if (expandedView) {
             void viewer.navigate({ kind: 'restore' });
             return;
@@ -1134,18 +1141,18 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         const ref = currentViewRef();
         if (ref)
             void viewer.navigate({ kind: 'expand-view', target: ref });
-    }, navGroups.fit, 'Fill the viewing area with the current view and hide the workarea; press again to shrink back');
-    const backButton = button('Back', () => void viewer.navigate({ kind: 'back' }), navGroups.history, 'Previous position and zoom');
-    const forwardButton = button('Forward', () => void viewer.navigate({ kind: 'forward' }), navGroups.history, 'Next position and zoom');
-    button('−', () => { const rect = svg.getBoundingClientRect(); zoomAt(1 / 1.2, rect.left + rect.width / 2, rect.top + rect.height / 2, true); }, navGroups.zoom, 'Zoom out (−). Mouse wheel zooms at the pointer; pinch on touch');
+    }, navGroups.fit, 'viewer.button.expand.title');
+    const backButton = button('viewer.button.back', () => void viewer.navigate({ kind: 'back' }), navGroups.history, 'viewer.button.back.title');
+    const forwardButton = button('viewer.button.forward', () => void viewer.navigate({ kind: 'forward' }), navGroups.history, 'viewer.button.forward.title');
+    button('−', () => { const rect = svg.getBoundingClientRect(); zoomAt(1 / 1.2, rect.left + rect.width / 2, rect.top + rect.height / 2, true); }, navGroups.zoom, 'viewer.button.zoomOut.title');
     const zoomReadout = document.createElement('button');
     zoomReadout.type = 'button';
     zoomReadout.className = 'ddn-zoom-readout';
-    zoomReadout.title = 'Current zoom — click to fit all';
+    label(zoomReadout, 'viewer.zoom.fitAll', 'title');
     zoomReadout.textContent = '100%';
     zoomReadout.addEventListener('click', () => void viewer.navigate({ kind: 'fit-workarea' }));
     navGroups.zoom.append(zoomReadout);
-    button('+', () => { const rect = svg.getBoundingClientRect(); zoomAt(1.2, rect.left + rect.width / 2, rect.top + rect.height / 2, true); }, navGroups.zoom, 'Zoom in (+)');
+    button('+', () => { const rect = svg.getBoundingClientRect(); zoomAt(1.2, rect.left + rect.width / 2, rect.top + rect.height / 2, true); }, navGroups.zoom, 'viewer.button.zoomIn.title');
     function updateToolbarState() {
         const views = projection?.views.length ?? 0;
         const percent = Math.round(screenScale() * 100);
@@ -1153,12 +1160,12 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         fitAllButton.hidden = standalone;
         expandButton.hidden = standalone;
         fitAllButton.disabled = !projection || standalone;
-        zoomReadout.title = standalone ? 'Current zoom — click to fit view' : 'Current zoom — click to fit all';
-        fitAllButton.title = views ? `Show the whole workarea — ${views} view${views === 1 ? '' : 's'}` : 'Show the whole workarea';
+        label(zoomReadout, standalone ? 'viewer.zoom.fitView' : 'viewer.zoom.fitAll', 'title');
+        if (views) label(fitAllButton, 'viewer.button.fitAll.titleCount', 'title', { count: views }); else label(fitAllButton, 'viewer.button.fitAll.title', 'title');
         fitViewButton.disabled = !views || !!expandedView && !standalone;
-        fitViewButton.title = standalone ? 'Frame the standalone view' : 'Frame the current view inside the workarea';
+        label(fitViewButton, standalone ? 'viewer.button.fitView.standalone' : 'viewer.button.fitView.title', 'title');
         expandButton.disabled = !views || standalone;
-        expandButton.replaceChildren(uiIcon(document, expandedView ? 'layers' : 'expand'), document.createTextNode(expandedView ? 'Shrink to workarea' : 'Expand view'));
+        expandButton.replaceChildren(uiIcon(document, expandedView ? 'layers' : 'expand'), label(document.createElement('span'), expandedView ? 'viewer.button.shrink' : 'viewer.button.expand'));
         expandButton.setAttribute('aria-pressed', String(!!expandedView));
         backButton.disabled = historyIndex < 0;
         forwardButton.disabled = !history[historyIndex + 2];
@@ -1184,21 +1191,21 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     const zoomTo = (percent: number) => { if (Number.isFinite(percent) && percent > 0) zoomBy(percent / 100 / screenScale()); };
     const views = () => projection?.views.length ?? 0;
     cleanups.push(registerUICommands(container, [
-        { id: 'view.details', label: 'Item details', run: openInspection, enabled: () => !!projection },
-        { id: 'view.fit-workarea', label: 'Fit workarea', run: () => void viewer.navigate({ kind: 'fit-workarea' }), enabled: () => !!projection && !standalone },
-        { id: 'view.fit-view', label: 'Fit current view', run: () => fitViewButton.click(), enabled: () => !!views() && (!expandedView || standalone) },
-        { id: 'view.fit-selection', label: 'Fit selection', hint: 'Select an element first.', run: () => { if (selection) void viewer.navigate({ kind: 'focus', target: selection }); }, enabled: () => !!selection && !!projection },
-        { id: 'view.expand', label: 'Expand view', run: () => expandButton.click(), enabled: () => !!views() && !standalone, checked: () => !!expandedView },
-        { id: 'view.back', label: 'Back', run: () => void viewer.navigate({ kind: 'back' }), enabled: () => historyIndex >= 0 },
-        { id: 'view.forward', label: 'Forward', run: () => void viewer.navigate({ kind: 'forward' }), enabled: () => !!history[historyIndex + 2] },
-        { id: 'view.zoom-in', label: 'Zoom in', run: () => zoomBy(1.2), enabled: () => !!projection },
-        { id: 'view.zoom-out', label: 'Zoom out', run: () => zoomBy(1 / 1.2), enabled: () => !!projection },
-        { id: 'view.zoom', label: 'Zoom', run: value => zoomTo(Number(value)), enabled: () => !!projection, value: () => Math.round(screenScale() * 100) + '%' },
-        { id: 'view.actual-size', label: 'Actual size', run: () => zoomTo(100), enabled: () => !!projection },
-        { id: 'edit.find', label: 'Find…', run: () => { search.focus(); search.select(); }, enabled: () => !!projection },
-        { id: 'view.selection', label: 'Selection', run: () => {}, enabled: () => !!selection, value: () => selection ? JSON.stringify(selection) : '' },
+        { id: 'view.details', get label() { return t('viewer.command.details'); }, run: openInspection, enabled: () => !!projection },
+        { id: 'view.fit-workarea', get label() { return t('viewer.command.fitWorkarea'); }, run: () => void viewer.navigate({ kind: 'fit-workarea' }), enabled: () => !!projection && !standalone },
+        { id: 'view.fit-view', get label() { return t('viewer.command.fitView'); }, run: () => fitViewButton.click(), enabled: () => !!views() && (!expandedView || standalone) },
+        { id: 'view.fit-selection', get label() { return t('viewer.command.fitSelection'); }, get hint() { return t('viewer.command.fitSelection.hint'); }, run: () => { if (selection) void viewer.navigate({ kind: 'focus', target: selection }); }, enabled: () => !!selection && !!projection },
+        { id: 'view.expand', get label() { return t('viewer.command.expand'); }, run: () => expandButton.click(), enabled: () => !!views() && !standalone, checked: () => !!expandedView },
+        { id: 'view.back', get label() { return t('viewer.command.back'); }, run: () => void viewer.navigate({ kind: 'back' }), enabled: () => historyIndex >= 0 },
+        { id: 'view.forward', get label() { return t('viewer.command.forward'); }, run: () => void viewer.navigate({ kind: 'forward' }), enabled: () => !!history[historyIndex + 2] },
+        { id: 'view.zoom-in', get label() { return t('viewer.command.zoomIn'); }, run: () => zoomBy(1.2), enabled: () => !!projection },
+        { id: 'view.zoom-out', get label() { return t('viewer.command.zoomOut'); }, run: () => zoomBy(1 / 1.2), enabled: () => !!projection },
+        { id: 'view.zoom', get label() { return t('viewer.command.zoom'); }, run: value => zoomTo(Number(value)), enabled: () => !!projection, value: () => Math.round(screenScale() * 100) + '%' },
+        { id: 'view.actual-size', get label() { return t('viewer.command.actualSize'); }, run: () => zoomTo(100), enabled: () => !!projection },
+        { id: 'edit.find', get label() { return t('viewer.command.find'); }, run: () => { search.focus(); search.select(); }, enabled: () => !!projection },
+        { id: 'view.selection', get label() { return t('viewer.command.selection'); }, run: () => {}, enabled: () => !!selection, value: () => selection ? JSON.stringify(selection) : '' },
         // Hosts call this after changing session display settings (grid, level of detail).
-        { id: 'view.redraw', label: 'Redraw', run: () => { draw(); updateToolbarState(); emit({ kind: 'viewport', ...(viewport.activeView ? { target: viewport.activeView } : {}) }); } },
+        { id: 'view.redraw', get label() { return t('viewer.command.redraw'); }, run: () => { draw(); updateToolbarState(); emit({ kind: 'viewport', ...(viewport.activeView ? { target: viewport.activeView } : {}) }); } },
     ]));
     let hintElement: HTMLDivElement | undefined;
     const configuredEmptyViews = new Map<string, string>();
@@ -1234,15 +1241,15 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         const action = (label: string, detail: { action: string }, primary = false) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (primary) b.dataset.primary = ''; b.addEventListener('click', () => container.dispatchEvent(new CustomEvent('ddn:action', { detail, bubbles: true }))); actions.append(b); return b; };
         if (editing) {
             const newDocument = !views && !runtime.sources()?.files.some(file => file.text.trim());
-            text.textContent = newDocument ? 'Create a workarea or a standalone view.' : 'What kind of diagram or graph do you want this view to display?';
-            action(newDocument ? 'New document…' : 'Choose diagram type…', { action: 'choose-view-type' }, true);
+            text.textContent = t(newDocument ? 'viewer.hint.newDocument' : 'viewer.hint.chooseType');
+            action(t(newDocument ? 'viewer.hint.newDocument.action' : 'viewer.hint.chooseType.action'), { action: 'choose-view-type' }, true);
         } else {
-            text.textContent = views ? 'This view has no elements.' : 'This document has no view to show.';
-            action('Open a sample…', { action: 'open-sample' });
-            action('Open files…', { action: 'open-files' });
+            text.textContent = t(views ? 'viewer.hint.emptyView' : 'viewer.hint.noView');
+            action(t('viewer.hint.openSample'), { action: 'open-sample' });
+            action(t('viewer.hint.openFiles'), { action: 'open-files' });
         }
         const small = document.createElement('small');
-        small.textContent = editing ? views ? 'Choose a diagram method and type to load its defaults and design tools.' : 'Choose how to organize your design, then pick a diagram method and type.' : 'You can also drop a .ddn file here.';
+        small.textContent = t(editing ? views ? 'viewer.hint.small.method' : 'viewer.hint.small.organize' : 'viewer.hint.small.drop');
         hintElement.append(text, actions, small);
         overlays.append(hintElement);
     }
@@ -1416,7 +1423,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             endDrag();
             const openTicket = ++openGeneration;
             emit({ kind: 'pending' });
-            announce('Opening diagram…');
+            announce(t('viewer.status.opening'));
             generation++;
             renderKey = '';
             history.length = 0;

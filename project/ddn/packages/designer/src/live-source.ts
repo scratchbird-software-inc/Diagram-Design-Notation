@@ -8,6 +8,8 @@ import { decodeSources } from '../../language/src/index.js';
 
 export { replaceKeepingCaret } from '../../viewer/src/text-area.js';
 import { replaceKeepingCaret } from '../../viewer/src/text-area.js';
+import { t } from '../../viewer/src/i18n.js';
+import './messages-parts-en.js';
 
 /** The working source set: the runtime's files with one file's text replaced. */
 export function withFileText(sources: SourceSet, file: string, text: string): SourceSet {
@@ -96,7 +98,7 @@ export function createLiveSource(options: LiveSourceOptions): LiveSource {
     const unsubscribe = runtime.subscribe(event => {
         if (event.kind !== 'revision' || destroyed) return;
         if (dirty && applying) schedule();
-        else if (dirty) { conflict = true; options.onStatus?.('The diagram changed while you were editing the source text. Reload source to see the change, then reapply your edit.'); }
+        else if (dirty) { conflict = true; options.onStatus?.(t('liveSource.conflict')); }
         else sync();
     });
     return {
