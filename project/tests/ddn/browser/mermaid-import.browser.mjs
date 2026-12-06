@@ -9,14 +9,15 @@ const tools = pathToFileURL(join(root, 'website/tools/index.html')).href;
 let browser;
 before(async () => {browser = await chromium.launch({headless: true});});
 after(async () => {await browser?.close();});
-async function session(mode) {
+async function session(mode, block) {
     const context = await browser.newContext({viewport: {width: 1440, height: 900}});
     const errors = [], network = [];
+    if (block) await context.route(block, route => route.abort());
     await context.route(/^https?:\/\//, route => {network.push(route.request().url()); return route.abort();});
     const page = await context.newPage(); page.setDefaultTimeout(8000);
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(tools + '?mode=' + mode); await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
-    return {page, async close() {await context.close(); assert.deepEqual(errors, []); assert.deepEqual(network, []);}};
+    return {page, async close(allowed = []) {await context.close(); assert.deepEqual(errors.filter(message => !allowed.some(pattern => pattern.test(message))), []); assert.deepEqual(network, []);}};
 }
 async function fileMenu(page) {
     await page.getByRole('menubar').getByRole('menuitem', {name: 'File', exact: true}).click();
@@ -44,9 +45,9 @@ test('an unsupported Mermaid diagram explains itself and opens nothing', async (
     const s = await session('design');
     await (await fileMenu(s.page)).locator('[role^=menuitem][aria-label="From Mermaid…"]').click();
     const dialog = s.page.getByRole('dialog', {name: 'Import from Mermaid'});
-    await dialog.getByLabel('Mermaid text').fill('gantt\n    title Plan\n');
+    await dialog.getByLabel('Mermaid text').fill('architecture-beta\n    title Plan\n');
     await dialog.getByRole('button', {name: 'Convert and open'}).click();
-    await dialog.getByText(/"gantt" diagram is not supported yet/).waitFor();
+    await dialog.getByText(/"architecture-beta" diagram is not supported yet/).waitFor();
     await s.close();
 });
 
@@ -57,6 +58,18 @@ test('the viewer page does not offer the import; the designer page exposes DDN.f
     assert.equal(await s.page.evaluate(() => typeof DDN.fromMermaid), 'undefined', 'the viewer page keeps the converter out');
     await s.close();
     const d = await session('design');
-    assert.equal(await d.page.evaluate(() => DDN.fromMermaid('erDiagram\n    A ||--o{ B : has\n').profile), 'erd.crowfoot@1');
+    // Converters are an optional pack, so DDN.fromMermaid is asynchronous (it loads the pack on first use).
+    assert.equal(await d.page.evaluate(async () => (await DDN.fromMermaid('erDiagram\n    A ||--o{ B : has\n')).profile), 'erd.crowfoot@1');
     await d.close();
+});
+
+test('without the converter pack beside the page, the designer says so and converts nothing', async () => {
+    const s = await session('design', /ddn-convert\.js|convert\/pack\.js/);
+    await (await fileMenu(s.page)).locator('[role^=menuitem][aria-label="From Mermaid…"]').click();
+    const dialog = s.page.getByRole('dialog', {name: 'Import from Mermaid'});
+    await dialog.getByLabel('Mermaid text').fill('flowchart LR\n    A --> B\n');
+    await dialog.getByRole('button', {name: 'Convert and open'}).click();
+    await dialog.getByText(/converter pack \(ddn-convert\.js\) was not found beside this page/).waitFor();
+    assert.equal(await s.page.getByRole('dialog', {name: 'Mermaid import report'}).count(), 0, 'nothing was opened');
+    await s.close();
 });

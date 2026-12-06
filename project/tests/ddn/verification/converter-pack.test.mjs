@@ -1,0 +1,53 @@
+// Converters live outside the viewer and designer: an optional pack, a command-line tool and a standalone page.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+const root = fileURLToPath(new URL('../../../../', import.meta.url));
+const distribution = process.env.DDN_DDN_DISTRIBUTION ?? join(root, '.work/builds/ddn-distribution');
+const cli = join(distribution, 'ddn-convert.mjs');
+const run = (args, input) => spawnSync(process.execPath, [cli, ...args], {input, encoding: 'utf8'});
+const build = process.env.DDN_BUILD_ROOT || join(root, '.work/builds/ddn');
+const {fromMermaid} = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+const PIE = 'pie title Pets\n    "Dogs" : 5\n    "Cats" : 3\n';
+
+test('the loader is tiny and carries no converter; the converters are in the pack beside it', () => {
+    const loader = readFileSync(join(distribution, 'ddn-convert.js'), 'utf8'), pack = readFileSync(join(distribution, 'convert/pack.js'), 'utf8');
+    assert.ok(loader.length < 2000, 'loader size ' + loader.length);
+    assert.ok(!loader.includes('flowchart') && !loader.includes('sequenceDiagram'));
+    assert.ok(pack.includes('sequenceDiagram') && pack.includes('requirementDiagram') && pack.includes('DDN_REGISTER_CONVERTER'));
+    const index = JSON.parse(readFileSync(join(distribution, 'ddn-convert-index.json'), 'utf8'));
+    assert.equal(index.format, 'ddn-convert-pack-1'); assert.equal(index.file, 'convert/pack.js'); assert.equal(index.rawBytes, Buffer.byteLength(pack));
+});
+
+test('neither the viewer nor the designer carries the converters', () => {
+    for (const name of ['ddn-viewer.html', 'ddn-visual-designer.html', 'ddn-verifier.html']) {
+        const html = readFileSync(join(distribution, name), 'utf8');
+        assert.ok(!html.includes('requirementDiagram') && !html.includes('sankey-beta'), name + ' must not contain the converters');
+    }
+    assert.ok(readFileSync(join(distribution, 'ddn-visual-designer.html'), 'utf8').includes('<script src="ddn-convert.js"></script>'), 'the designer page loads the pack on demand');
+    assert.ok(!readFileSync(join(distribution, 'ddn-viewer.html'), 'utf8').includes('ddn-convert.js'));
+});
+
+test('the command-line tool converts exactly what the package converts, and says what it approximated', () => {
+    const dir = mkdtempSync(join(root, '.work/tests', 'ddn-convert-cli-')), file = join(dir, 'pets.mmd');
+    mkdirSync(dir, {recursive: true}); writeFileSync(file, PIE);
+    try {
+        const r = run(['mermaid', file]), expected = fromMermaid(PIE);
+        assert.equal(r.status, 0); assert.equal(r.stdout, expected.ddn);
+        assert.match(r.stderr, /^\[approximated\] line 1: /);
+        assert.equal(run(['mermaid', '-'], PIE).stdout, expected.ddn, 'standard input works');
+        assert.equal(run(['mermaid', file, '--quiet']).stderr, '', '--quiet silences the report');
+        const out = join(dir, 'pets.ddn'); assert.equal(run(['mermaid', file, '--out', out]).status, 0); assert.equal(readFileSync(out, 'utf8'), expected.ddn);
+    } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('the command-line tool exits 1 when nothing converts, 2 when misused, and lists the diagram types', () => {
+    const unsupported = run(['mermaid', '-'], 'architecture-beta\n');
+    assert.equal(unsupported.status, 1); assert.equal(unsupported.stdout, ''); assert.match(unsupported.stderr, /"architecture-beta" diagram is not supported yet[\s\S]*Nothing was converted/);
+    assert.equal(run([]).status, 2); assert.equal(run(['dot', 'x']).status, 2);
+    const list = run(['--list']);
+    assert.equal(list.status, 0); for (const word of ['flowchart', 'gantt', 'C4Deployment', 'architecture-beta']) assert.ok(list.stdout.includes(word), word);
+});

@@ -2,6 +2,17 @@
 
 Converters from other diagram notations into DDN.
 
+**Converters are standalone.** They are not part of the viewer or the designer. They are used in three ways:
+- **The converter page,** `ddn-converter.html`: a tool of its own. Paste or open a diagram, press Convert, copy or
+  download the DDN, and read the report.
+- **The command line,** `ddn-convert.mjs`, which needs only Node: `node ddn-convert.mjs mermaid diagram.mmd > diagram.ddn`.
+  The report goes to standard error. Exit status: 0 converted, 1 nothing converted, 2 bad use. `--list` shows the types.
+- **As an optional pack** (`ddn-convert.js` and `convert/pack.js`) that a page can load. The designer's *File › Import
+  from Mermaid…* and `DDN.fromMermaid(text)` use it when it sits beside the designer page, and say so when it does not.
+  `DDN.fromMermaid` is asynchronous because it loads the pack on first use.
+
+This package is the code behind all three: `fromMermaid(text)` is a plain synchronous function.
+
 - **What carries over:** meaning (boxes, lines, labels, messages, members, cardinalities).
 - **What doesn't:** positions, because DDN does its own layout.
 - **The report:** each conversion returns DDN text plus a report of anything that was approximated or left out,
@@ -18,8 +29,23 @@ Converters from other diagram notations into DDN.
 | `classDiagram` | `uml.structure@2` |
 | `stateDiagram`, `stateDiagram-v2` | `state.flat@1`, or `state.composite@1` when states nest |
 | `erDiagram` | `erd.crowfoot@1` |
+| `mindmap` | `mindmap.basic@1` |
+| `timeline` | `timeline.basic@1`, or `panels.basic@1` when the periods are free text |
+| `journey` | `panels.journey@1` |
+| `gantt` | `timeline.basic@1` (dates worked out from durations and `after`) |
+| `gitGraph` | `git.history@1` |
+| `pie`, `xychart-beta` | `chart.basic@1` |
+| `sankey-beta` | `chart.sankey@1` |
+| `quadrantChart` | `quadrant.chart@1` |
+| `radar-beta` | `chart.radar@1` |
+| `treemap-beta` | `chart.treemap@1` |
+| `block-beta` | `block.grid@1` |
+| `packet-beta` | `packet.layout@1` |
+| `requirementDiagram` | `sysml.requirements@1` |
+| `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment` | `c4.context@1`, `c4.container@1`, `c4.component@1`, `c4.dynamic@1`, `c4.deployment@1` |
 
-- Other Mermaid diagram types return empty DDN and a "not supported yet" note.
+- Other Mermaid diagram types (`architecture-beta`, `kanban`, `zenuml`, …) return empty DDN and a "not supported yet" note; nothing is guessed.
+- Boundaries, styling, layout hints and other things DDN has no equivalent for are listed in the report, with their source line.
 - The parsers are DDN's own; Mermaid's code is not used.
 - **Where it is available:**
   - in the designer, as *File › Import › From Mermaid…*;

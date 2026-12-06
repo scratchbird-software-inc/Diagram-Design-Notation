@@ -28,6 +28,6 @@ export interface ShellFactories {
         verifier?: Verifier;
     }) => void;
     /** Converters into DDN; given by editions that offer File > Import from Mermaid… (kept out of the viewers). */
-    fromMermaid?: (text: string) => ConversionResult;
+    fromMermaid?: (text: string) => ConversionResult | Promise<ConversionResult>;
 }
 export declare function mountShell(factories: ShellFactories): void;

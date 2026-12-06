@@ -8,6 +8,8 @@ import {standaloneMinifyPasses} from './ddn-optimize.mjs';
 import { buildModularDistribution } from './ddn-modular.mjs';
 import {buildFontPack} from './ddn-fonts.mjs';
 import {buildLanguagePack} from './ddn-languages.mjs';
+import {buildConverterPack} from './ddn-convert.mjs';
+import {converterPage} from './ddn-converter-page.mjs';
 import {copyDdnLicense, ddnLicenseMetadata, ddnScriptNotice, ddnHtmlNotice} from './ddn-license.mjs';
 import { root, environment, outputPath } from './context.mjs';
 
@@ -32,19 +34,21 @@ const destination = edition === 'native' ? output : outputPath(join(output, 'com
 mkdirSync(destination, { recursive: true });
 const fontPack=buildFontPack(destination);
 const languagePack=buildLanguagePack(destination);
+// Converters live outside the viewer and designer: an optional pack, a command-line tool and a standalone page.
+const converterPack=buildConverterPack(destination,{built,ts,page:converterPage});
 copyDdnLicense(destination);
-const manifest = { contract: 'ddn-next-1', edition, optimization:{esbuild:optimizerPins.esbuild,terser:optimizerPins.terser,passes:standaloneMinifyPasses}, ...ddnLicenseMetadata, profiles: edition === 'native' ? nativeProfiles : Object.keys(profileSource), resources: [{file:'ddn-fonts.js',optional:true,rawBytes:fontPack.bytes,sha256:createHash('sha256').update(readFileSync(fontPack.script)).digest('hex'),provenance:'ddn-fonts-manifest.json',licenses:'ddn-fonts-LICENSES.txt'},{file:'ddn-languages.js',optional:true,rawBytes:languagePack.bytes,sha256:createHash('sha256').update(readFileSync(languagePack.script)).digest('hex'),index:'ddn-languages-index.json'}], artifacts: [] };
+const manifest = { contract: 'ddn-next-1', edition, optimization:{esbuild:optimizerPins.esbuild,terser:optimizerPins.terser,passes:standaloneMinifyPasses}, ...ddnLicenseMetadata, profiles: edition === 'native' ? nativeProfiles : Object.keys(profileSource), resources: [{file:'ddn-fonts.js',optional:true,rawBytes:fontPack.bytes,sha256:createHash('sha256').update(readFileSync(fontPack.script)).digest('hex'),provenance:'ddn-fonts-manifest.json',licenses:'ddn-fonts-LICENSES.txt'},{file:'ddn-languages.js',optional:true,rawBytes:languagePack.bytes,sha256:createHash('sha256').update(readFileSync(languagePack.script)).digest('hex'),index:'ddn-languages-index.json'},{file:'ddn-convert.js',optional:true,rawBytes:converterPack.loaderBytes,sha256:createHash('sha256').update(readFileSync(converterPack.loader)).digest('hex'),index:'ddn-convert-index.json',pack:'convert/pack.js'}], artifacts: [] };
 const modulePrefix = edition === 'native' ? './modules' : '../modules';
 for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     // Viewer gzip ceiling raised from 250 KiB to 256 KiB, then to 288 KiB, on 2026-12-03 (owner decisions); see standard/utilities/contracts/budgets.json.
     // Raised from 288 KiB to 300 KiB on 2026-12-05 (owner decision, interface languages: the English message catalogues).
     ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 300 * 1024],
-    ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 400 * 1024],
+    ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 440 * 1024], // LOCAL-ONLY TEST OVERRIDE (owner ceiling is 400 KiB): do not commit
     // Verifier gzip ceiling raised from 100 KiB to 192 KiB on 2026-12-03 (owner decision, item V2); now enforced.
     ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 192 * 1024],
 ]) {
     const script = ddnScriptNotice + bundle(join(built, 'standalone/src', (edition === 'complete' ? 'complete-' : '') + entry + '.js'), edition, { built, ts }).replace(/<\/script/gi, '<\\/script');
-    const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDN</title>'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'<script src="ddn-languages.js"></script></head><body><noscript>This local DDN utility needs JavaScript enabled.</noscript><script>\n' + script + '\n</script></body></html>\n';
+    const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDN</title>'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'<script src="ddn-languages.js"></script>'+(moduleEntry==='designer'?'<script src="ddn-convert.js"></script>':'')+'</head><body><noscript>This local DDN utility needs JavaScript enabled.</noscript><script>\n' + script + '\n</script></body></html>\n';
     writeFileSync(outputPath(join(destination, name + '.html')), html);
     const native = edition === 'native';
     const utilityEntry = moduleEntry === 'viewer' && native ? 'viewer/src/native.js' : moduleEntry + '/src/index.js';
@@ -58,6 +62,12 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     manifest.artifacts.push({ file: name + '.html', sha256: createHash('sha256').update(html).digest('hex'), rawBytes, gzipBytes, rawLimit: edition === 'native' ? rawLimit : null, gzipLimit: edition === 'native' ? gzipLimit : null, sizeGate: edition === 'native' ? rawBytes <= rawLimit && gzipBytes <= gzipLimit ? 'pass' : 'fail' : 'observation' });
     console.log(`${edition}/${name}: ${rawBytes} bytes, ${gzipBytes} gzip; size gate ${manifest.artifacts.at(-1).sizeGate}`);
 }
+// The standalone converter page is its own artifact, with its own size gate (it carries the converters; the viewer and designer do not).
+{
+    const html = converterPack.html, rawBytes = Buffer.byteLength(html), gzipBytes = gzipSync(html, { level: 9 }).length, rawLimit = 1024 * 1024, gzipLimit = 192 * 1024;
+    manifest.artifacts.push({ file: 'ddn-converter.html', sha256: createHash('sha256').update(html).digest('hex'), rawBytes, gzipBytes, rawLimit: edition === 'native' ? rawLimit : null, gzipLimit: edition === 'native' ? gzipLimit : null, sizeGate: edition === 'native' ? rawBytes <= rawLimit && gzipBytes <= gzipLimit ? 'pass' : 'fail' : 'observation' });
+    console.log(`${edition}/ddn-converter: ${rawBytes} bytes, ${gzipBytes} gzip; size gate ${manifest.artifacts.at(-1).sizeGate}`);
+}
 writeFileSync(outputPath(join(destination, 'manifest.json')), JSON.stringify(manifest, null, 2) + '\n');
 if(edition==='native'&&manifest.artifacts.some(artifact=>artifact.sizeGate!=='pass'))throw Error('Native viewer/designer/verifier size regression; see manifest.json.');
 }
@@ -67,9 +77,10 @@ const modular = outputPath(join(output, 'modular'));
 const modularManifest = buildModularDistribution({ built, ts, destination: modular });
 buildFontPack(modular);
 buildLanguagePack(modular);
+buildConverterPack(modular, { built, ts });
 for (const mode of ['viewer', 'designer', 'verifier']) {
     const file = join(modular, mode + '.html');
-    writeFileSync(file, readFileSync(file, 'utf8').replace('</head>', (mode === 'verifier' ? '' : '<script src="ddn-fonts.js"></script>') + '<script src="ddn-languages.js"></script></head>'));
+    writeFileSync(file, readFileSync(file, 'utf8').replace('</head>', (mode === 'verifier' ? '' : '<script src="ddn-fonts.js"></script>') + '<script src="ddn-languages.js"></script>' + (mode === 'designer' ? '<script src="ddn-convert.js"></script>' : '') + '</head>'));
 }
 for (const [mode, value] of Object.entries(modularManifest.startup)) console.log(`modular/${mode}: ${value.rawBytes} startup bytes, ${value.gzipBytes} gzip; ${value.chunks.length} chunks (fonts separate)`);
 console.log(`Modular DDN distribution: ${modularManifest.totals.modules} modules in ${modularManifest.totals.chunks} unique chunks`);

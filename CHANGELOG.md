@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Convert more Mermaid diagrams (converters, second part). 15 more diagram types now convert to DDN, so 20 do in all.
+  - **Charts:** `pie`, `xychart-beta` (bar and line), `sankey-beta`, `quadrantChart`, `radar-beta` and `treemap-beta`.
+  - **Time and structure:** `mindmap`, `timeline`, `journey`, `gantt` and `gitGraph`.
+    - A Gantt chart's dates are worked out from durations, `after` and `excludes`, then written as dates on a business calendar.
+    - A timeline with free-text periods becomes panels instead of a time axis.
+  - **Block, packet, requirement and C4:** `block-beta`, `packet-beta`, `requirementDiagram`, and all five C4 diagrams (`C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`).
+  - **Honest reports:** everything approximated, dropped or unsupported is listed with its source line. Types with no DDN counterpart (`architecture-beta`, `kanban`, `zenuml`) say so; nothing is guessed. Each conversion passes the verifier at the structural, semantic and review levels.
+  - **Standalone, as envisioned (owner, 2026-12-06):** converters are not part of the viewer or the designer any more.
+    - **A converter page,** `ddn-converter.html`, with its own size gate, and **a command-line tool,** `ddn-convert.mjs` (needs only Node).
+    - **An optional pack** (`ddn-convert.js` and `convert/pack.js`) that the designer's *Import from Mermaid…* and `DDN.fromMermaid(text)` use when it sits beside the page. Without it the designer says the pack was not found.
+    - **API change:** `DDN.fromMermaid(text)` now returns a promise, because it loads the pack on first use. The package's own `fromMermaid` stays a plain function.
+    - **Size:** the native designer is smaller than before (385,041 bytes gzipped, from about 394,000), so no size ceiling changes.
+  - **Where to see it:** the converter page and command line, the designer's *Import from Mermaid…* (its note and the page's text are translated into the 14 languages), and the "Coming from Mermaid?" page, which lists every mapping and adds a pie, Gantt and git-graph example.
+
 - Add the interface languages, second part (vision aids part C).
   - **14 translations:** Chinese (Simplified and Traditional), Japanese, Korean, Czech, French, German, Italian, Polish, Russian, Spanish, Swedish, Indonesian and Portuguese (Brazil). With English, that is the 15 languages.
   - **Drafts:** every translation was machine-drafted and has not been reviewed by a person. The Language menu lists each as "· draft", and About says so. Each is complete (every key, the same placeholders, every plural form its language needs), and a test enforces that.

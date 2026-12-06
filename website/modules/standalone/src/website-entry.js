@@ -1,4 +1,4 @@
-import { fromMermaid } from '../../convert/src/index.js';
+import { fromMermaid } from './converter-pack.js';
 import { createSourceSet, verifyText } from '../../runtime/src/index.js';
 import { analyzeProfile } from '../../profiles/src/index.js';
 import { createCompletePresentationPack } from '../../presentation/src/pack.js';
