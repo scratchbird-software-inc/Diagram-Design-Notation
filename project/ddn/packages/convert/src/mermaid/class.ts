@@ -2,9 +2,14 @@
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'uml.structure@2';
-interface Member { text: string; line: number }
-interface Klass { id: string; title?: string; stereotype?: string; members: Member[]; line: number }
-interface Relation { from: string; to: string; kind: string; fromMult?: string; toMult?: string; text?: string; line: number }
+/** A member the caller already took apart (PlantUML); Mermaid members are raw text the writer takes apart itself. */
+export interface ParsedMember { name: string; type?: string; kind: 'attribute' | 'operation' | 'literal'; visibility?: string; static?: boolean; abstract?: boolean }
+export interface Member { text: string; line: number; parsed?: ParsedMember }
+export interface Klass { id: string; title?: string; stereotype?: string; members: Member[]; line: number; role?: string; templates?: string[]; pkg?: string; notes?: string[] }
+export interface Relation { from: string; to: string; kind: string; fromMult?: string; toMult?: string; text?: string; line: number; role?: string; associationClass?: string; notes?: string[] }
+export interface Package { id: string; title?: string; parent?: string; line: number }
+/** What the writer needs; `exact` turns on the reports and marks a converter with richer input wants (Mermaid leaves it off). */
+export interface ClassModel { classes: Map<string, Klass>; relations: Relation[]; comments: string[]; packages?: Map<string, Package>; direction?: 'down' | 'right'; exact?: boolean }
 
 // Mermaid relation tokens. "left" marks sit at the first class, "right" marks at the second.
 const LEFT: Record<string, string> = { '<|': 'inherit', '*': 'composition', o: 'aggregation', '<': 'arrow', '}': 'arrow', '|>': 'inherit' };
@@ -60,13 +65,28 @@ export function classDiagram(lines: Line[], title: string | undefined, notes: No
         if ((m = /^(\S+?)\s*:\s*(.+)$/.exec(t))) { klass(m[1]!, n).members.push({ text: m[2]!.trim(), line: n }); continue; }
         notes.unsupported(n, 'Statement not understood: ' + t);
     }
+    return writeClassDiagram({ classes, relations, comments }, title, notes);
+}
+
+/** Write the DDN for a class model (shared by the Mermaid and PlantUML converters). */
+export function writeClassDiagram(model: ClassModel, title: string | undefined, notes: Notes): ConversionResult {
+    const { classes, relations, comments, packages } = model, exact = model.exact === true;
+
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(title ?? 'Classes');
     const ids = new Map([...classes.keys()].map(id => [id, names.name(id)]));
-    const roleOf = (k: Klass) => k.stereotype === 'interface' ? 'uml.interface' : k.stereotype === 'enumeration' || k.stereotype === 'enum' ? 'uml.enumeration' : 'uml.class';
-    for (const k of classes.values()) if (k.stereotype && !['interface', 'enumeration', 'enum'].includes(k.stereotype)) notes.approximated(k.line, `${k.id}: stereotype «${k.stereotype}» kept as a note in its name`);
+    const roleOf = (k: Klass) => k.role ?? (k.stereotype === 'interface' ? 'uml.interface' : k.stereotype === 'enumeration' || k.stereotype === 'enum' ? 'uml.enumeration' : 'uml.class');
+    const roleLess = (k: Klass) => k.stereotype && (k.role ? true : !['interface', 'enumeration', 'enum'].includes(k.stereotype));
+    for (const k of classes.values()) if (roleLess(k)) notes.approximated(k.line, `${k.id}: stereotype «${k.stereotype}» kept as a note in its name`);
     // Members are file-level field definitions owned by their class (DDN draws the visibility mark and type).
     for (const k of classes.values()) k.members.forEach((member, ordinal) => {
+        const given = member.parsed;
+        if (given) {
+            const memberName = names.fresh(`${ids.get(k.id)} ${given.name.replace(/\(.*$/, '')}`);
+            out.line(0, `element ${q(memberName)} as field : ${q(given.name)}`).line(1, 'with');
+            out.block(2, { content: { parent: { id: ids.get(k.id)! }, ordinal, ...(given.type ? { datatype: given.type } : {}) }, metadata: { x_member: { kind: given.kind, ...(given.visibility ? { visibility: given.visibility } : {}), ...(given.static ? { static: true } : {}), ...(given.abstract ? { abstract: true } : {}) } } });
+            return;
+        }
         let text = member.text.replace(/;$/, '');
         const vis = VISIBILITY[text[0]!]; if (vis) text = text.slice(1).trim();
         const isStatic = /\$$/.test(text) || /\)\s*\$/.test(text), isAbstract = /\*$/.test(text) || /\)\s*\*/.test(text);
@@ -82,12 +102,36 @@ export function classDiagram(lines: Line[], title: string | undefined, notes: No
         out.block(2, { content: { parent: { id: ids.get(k.id)! }, ordinal, ...(type ? { datatype: type } : {}) }, metadata: { x_member: { kind: enumeration && !op ? 'literal' : op ? 'operation' : 'attribute', ...(vis ? { visibility: vis } : {}), ...(isStatic ? { static: true } : {}), ...(isAbstract ? { abstract: true } : {}) } } });
     });
     out.blank().line(0, `view ${q(viewName)} as ${PROFILE}`);
+    const pkgs = [...(packages?.values() ?? [])], pkgIds = new Map(pkgs.map(p => [p.id, names.fresh(p.title ?? p.id)]));
+    const inside = (pkg: string): string[] => [...classes.values()].filter(k => k.pkg === pkg).map(k => k.id).concat(pkgs.filter(p => p.parent === pkg).flatMap(p => [p.id, ...inside(p.id)]));
+    const memberOf = new Set<string>(), regions = pkgs.filter(p => inside(p.id).length).map(p => {
+        const kids = inside(p.id).map(id => classes.has(id) ? ids.get(id)! : pkgIds.get(id)!);
+        kids.forEach(id => memberOf.add(id));
+        return { id: names.fresh((p.title ?? p.id) + ' region'), name: p.title ?? p.id, scope: { id: pkgIds.get(p.id)! }, members: kids.map(id => ({ id })) };
+    });
+    for (const p of pkgs) if (p.parent) memberOf.add(pkgIds.get(p.id)!);
+    if (model.direction || regions.length) {
+        out.line(1, 'with');
+        if (model.direction) out.block(2, { layout: { direction: model.direction } });
+        if (regions.length) out.block(2, { regions });
+    }
+    for (const p of pkgs) {
+        const name = pkgIds.get(p.id)!;
+        out.line(1, `element ${q(name)} as uml.package`);
+        if (memberOf.has(name) || regions.some(r => r.scope.id === name)) out.line(2, 'with').block(3, { id: name });
+    }
+    const referenced = new Set(relations.map(r => r.associationClass).filter((id): id is string => id !== undefined));
     for (const k of classes.values()) {
-        const name = ids.get(k.id)!, shown = (k.stereotype && !['interface', 'enumeration', 'enum'].includes(k.stereotype) ? `«${k.stereotype}» ` : '') + (k.title ?? k.id);
+        const name = ids.get(k.id)!, shown = (roleLess(k) ? `«${k.stereotype}» ` : '') + (k.title ?? k.id);
         out.line(1, `element ${q(name)} as ${roleOf(k)}` + (shown !== name ? ' : ' + q(shown) : ''));
-        if (k.members.length) out.line(2, 'with').block(3, { id: name });
+        const body: Record<string, unknown> = {};
+        if (k.members.length || memberOf.has(name) || referenced.has(k.id)) body.id = name;
+        if (k.templates?.length) body.metadata = { x_template: { parameters: k.templates } };
+        if (k.notes?.length) body.notes = k.notes.map(text => ({ text, format: 'plain' }));
+        if (Object.keys(body).length) out.line(2, 'with').block(3, body);
     }
     for (const c of comments) out.comment(1, c);
+    const parents = new Map<string, string[]>();
     for (const r of relations) {
         // Normalise so the arrowhead (inheritance, realisation) points at the target.
         let { from, to, fromMult, toMult } = r, kind = r.kind;
@@ -95,7 +139,8 @@ export function classDiagram(lines: Line[], title: string | undefined, notes: No
         const fromRole = roleOf(classes.get(from)!), toRole = roleOf(classes.get(to)!);
         let role: string, marks: Record<string, string> = {};
         const hollow: Record<string, { mark: string }> = {};
-        if (kind.includes('inherit') && kind.includes('dashed')) role = toRole === 'uml.interface' ? 'uml.realization' : 'uml.generalization';
+        if (r.role) role = r.role;
+        else if (kind.includes('inherit') && kind.includes('dashed')) role = toRole === 'uml.interface' ? 'uml.realization' : 'uml.generalization';
         else if (kind.includes('inherit')) role = 'uml.generalization';
         else if (kind.includes('dashed')) role = 'uml.dependency';
         else {
@@ -103,16 +148,32 @@ export function classDiagram(lines: Line[], title: string | undefined, notes: No
             if (/Lcomposition/.test(kind)) marks.source_mark = 'diamond'; if (/Laggregation/.test(kind)) hollow.source = { mark: 'hollow-diamond' };
             if (/Rcomposition/.test(kind)) marks.target_mark = 'diamond'; if (/Raggregation/.test(kind)) hollow.target = { mark: 'hollow-diamond' };
             if (/Rarrow/.test(kind)) marks.target_mark = 'open';
+            if (exact && /Larrow/.test(kind)) marks.source_mark = 'open';
         }
         if (role === 'uml.generalization' && (fromRole === 'uml.enumeration' || toRole === 'uml.enumeration')) { role = 'uml.association'; marks = {}; notes.approximated(r.line, `${from} to ${to}: inheritance involving an enumeration drawn as an association`); }
-        if (role === 'uml.realization' && toRole !== 'uml.interface') role = 'uml.dependency';
+        if (role === 'uml.realization' && toRole !== 'uml.interface') { role = 'uml.dependency'; if (exact) notes.approximated(r.line, `${from} to ${to}: realization of something that is not an interface drawn as a dependency`); }
         if (role === 'uml.dependency' && fromRole === 'uml.enumeration') { notes.approximated(r.line, `${from} to ${to}: dependency from an enumeration drawn as an association`); role = 'uml.association'; }
+        if (exact) {
+            const downgrade = (target: string, why: string): void => { notes.approximated(r.line, `${from} to ${to}: ${why}`); role = target; marks = {}; };
+            if (role === 'uml.generalization' && fromRole !== toRole) { if (fromRole === 'uml.class' && toRole === 'uml.interface') downgrade('uml.realization', 'a class inheriting from an interface is drawn as a realization'); else downgrade('uml.association', `inheritance between a ${fromRole.replace('uml.', '')} and a ${toRole.replace('uml.', '')} is drawn as an association`); }
+            if (role === 'uml.realization' && !(fromRole === 'uml.class' && toRole === 'uml.interface')) downgrade(fromRole === 'uml.enumeration' || toRole === 'uml.enumeration' ? 'uml.association' : 'uml.dependency', `a realization from a ${fromRole.replace('uml.', '')} to a ${toRole.replace('uml.', '')} is not drawable as one`);
+            if (role === 'uml.dependency' && (fromRole === 'uml.enumeration' || toRole === 'uml.enumeration')) downgrade('uml.association', 'a dependency involving an enumeration is drawn as an association');
+            if (role === 'uml.provided' && fromRole !== 'uml.class') downgrade('uml.association', `a lollipop interface provided by a ${fromRole.replace('uml.', '')} is drawn as an association`);
+        }
         if (r.kind === 'dashed') notes.approximated(r.line, `${from} .. ${to}: a dashed link without an arrow is drawn as a dependency`);
+        if (exact && from === to && role !== 'uml.association') { notes.unsupported(r.line, `${from} to itself: ${role.replace('uml.', '')} on one classifier cannot be drawn`); continue; }
+        if (exact && role === 'uml.generalization') {
+            const reaches = (a: string, b: string, seen = new Set<string>()): boolean => a === b || (!seen.has(a) && (seen.add(a), (parents.get(a) ?? []).some(p => reaches(p, b, seen))));
+            if (reaches(to, from)) { notes.unsupported(r.line, `${from} to ${to}: this inheritance would make a cycle, which DDN does not allow`); continue; }
+            parents.set(from, [...(parents.get(from) ?? []), to]);
+        }
         out.line(1, `connect ${q(ids.get(from)!)} to ${q(ids.get(to)!)} as ${role}` + (r.text ? ' : ' + q(r.text) : ''));
         const ends = { ...(fromMult ? { source: { multiplicity: fromMult } } : {}), ...(toMult ? { target: { multiplicity: toMult } } : {}) };
         const keepEnds = Object.keys(ends).length > 0 && role === 'uml.association';
         if (Object.keys(ends).length && !keepEnds) notes.dropped(r.line, `${from} to ${to}: multiplicities are kept only on associations`);
-        if (Object.keys(marks).length || keepEnds || Object.keys(hollow).length) out.line(2, 'with').block(3, { ...(Object.keys(marks).length ? { properties: marks } : {}), ...(Object.keys(hollow).length ? { qualifiers: hollow } : {}), ...(keepEnds ? { metadata: { x_endlabels: ends } } : {}) });
+        const assocClass = r.associationClass && classes.has(r.associationClass) && role === 'uml.association' ? { x_association_class: { class: { id: ids.get(r.associationClass)! } } } : undefined;
+        const linkNotes = r.notes?.length ? { notes: r.notes.map(text => ({ text, format: 'plain' })) } : undefined;
+        if (Object.keys(marks).length || keepEnds || Object.keys(hollow).length || assocClass || linkNotes) out.line(2, 'with').block(3, { ...(Object.keys(marks).length ? { properties: marks } : {}), ...(Object.keys(hollow).length ? { qualifiers: hollow } : {}), ...(keepEnds || assocClass ? { metadata: { ...(keepEnds ? { x_endlabels: ends } : {}), ...assocClass } } : {}), ...linkNotes });
     }
     return { ddn: out.toString(), diagram: 'classDiagram', profile: PROFILE, report: notes.list };
 }

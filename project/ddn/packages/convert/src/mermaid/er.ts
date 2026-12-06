@@ -2,9 +2,9 @@
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'erd.crowfoot@1';
-interface Attribute { type: string; name: string; key?: string; comment?: string }
-interface Entity { id: string; title?: string; attributes: Attribute[]; line: number }
-interface Relationship { from: string; to: string; fromMark: string; toMark: string; identifying: boolean; text?: string; line: number }
+export interface Attribute { type: string; name: string; key?: string; comment?: string }
+export interface Entity { id: string; title?: string; attributes: Attribute[]; line: number; notes?: string[] }
+export interface Relationship { from: string; to: string; fromMark: string; toMark: string; identifying: boolean; text?: string; line: number }
 const LEFT: Record<string, string> = { '|o': 'zeroone', '||': 'one', '}o': 'zeromany', '}|': 'many' };
 const RIGHT: Record<string, string> = { 'o|': 'zeroone', '||': 'one', 'o{': 'zeromany', '|{': 'many' };
 const KEYS: Record<string, string> = { PK: 'primary', FK: 'foreign', UK: 'candidate' };
@@ -44,13 +44,20 @@ export function erDiagram(lines: Line[], title: string | undefined, notes: Notes
         if ((m = /^("[^"]+"|[\w-]+(?:\[[^\]]*\])?)$/.exec(t))) { entity(m[1]!, n); continue; }
         notes.unsupported(n, 'Statement not understood: ' + t);
     }
+    return writeEr(entities, relationships, title, notes);
+}
+
+/** Write the DDN for an entity model (shared by the Mermaid and PlantUML converters). */
+export function writeEr(entities: Map<string, Entity>, relationships: Relationship[], title: string | undefined, notes: Notes, diagram = 'erDiagram', direction?: 'down' | 'right'): ConversionResult {
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(title ?? 'Entities');
     const ids = new Map([...entities.keys()].map(id => [id, names.name(id)]));
     out.line(0, `view ${q(viewName)} as ${PROFILE}`);
+    if (direction) out.line(1, 'with').block(2, { layout: { direction } });
     for (const e of entities.values()) {
         const name = ids.get(e.id)!;
         out.line(1, `element ${q(name)} as entity` + (e.title && e.title !== name ? ' : ' + q(e.title) : ''));
+        if (e.notes?.length) out.line(2, 'with').block(3, { notes: e.notes.map(text => ({ text, format: 'plain' })) });
         if (!e.attributes.length) continue;
         const comment = e.attributes.some(a => a.comment), key = e.attributes.some(a => a.key);
         out.line(2, 'data').line(3, ['field', 'type', ...(key ? ['key'] : []), ...(comment ? ['comment'] : [])].join('.'));
@@ -61,5 +68,5 @@ export function erDiagram(lines: Line[], title: string | undefined, notes: Notes
         out.line(1, `connect ${q(ids.get(r.from)!)} to ${q(ids.get(r.to)!)} as ref` + (r.text ? ' : ' + q(r.text) : ''))
             .line(2, 'with').block(3, { properties: { source_mark: r.fromMark, target_mark: r.toMark } });
     }
-    return { ddn: out.toString(), diagram: 'erDiagram', profile: PROFILE, report: notes.list };
+    return { ddn: out.toString(), diagram, profile: PROFILE, report: notes.list };
 }

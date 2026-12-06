@@ -62,13 +62,21 @@ export function erDiagram(lines, title, notes) {
         }
         notes.unsupported(n, 'Statement not understood: ' + t);
     }
+    return writeEr(entities, relationships, title, notes);
+}
+/** Write the DDN for an entity model (shared by the Mermaid and PlantUML converters). */
+export function writeEr(entities, relationships, title, notes, diagram = 'erDiagram', direction) {
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(title ?? 'Entities');
     const ids = new Map([...entities.keys()].map(id => [id, names.name(id)]));
     out.line(0, `view ${q(viewName)} as ${PROFILE}`);
+    if (direction)
+        out.line(1, 'with').block(2, { layout: { direction } });
     for (const e of entities.values()) {
         const name = ids.get(e.id);
         out.line(1, `element ${q(name)} as entity` + (e.title && e.title !== name ? ' : ' + q(e.title) : ''));
+        if (e.notes?.length)
+            out.line(2, 'with').block(3, { notes: e.notes.map(text => ({ text, format: 'plain' })) });
         if (!e.attributes.length)
             continue;
         const comment = e.attributes.some(a => a.comment), key = e.attributes.some(a => a.key);
@@ -82,6 +90,6 @@ export function erDiagram(lines, title, notes) {
         out.line(1, `connect ${q(ids.get(r.from))} to ${q(ids.get(r.to))} as ref` + (r.text ? ' : ' + q(r.text) : ''))
             .line(2, 'with').block(3, { properties: { source_mark: r.fromMark, target_mark: r.toMark } });
     }
-    return { ddn: out.toString(), diagram: 'erDiagram', profile: PROFILE, report: notes.list };
+    return { ddn: out.toString(), diagram, profile: PROFILE, report: notes.list };
 }
 //# sourceMappingURL=er.js.map

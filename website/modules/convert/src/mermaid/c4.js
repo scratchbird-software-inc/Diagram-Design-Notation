@@ -1,7 +1,7 @@
 // Mermaid C4Context / C4Container / C4Component / C4Dynamic / C4Deployment → DDN C4 views (c4.context@1, c4.container@1, c4.component@1, c4.dynamic@1, c4.deployment@1).
 import { label, Names, Notes, q, Writer } from '../common.js';
 const MODES = { c4context: 'context', c4container: 'container', c4component: 'component', c4dynamic: 'dynamic', c4deployment: 'deployment' };
-const PROFILES = { context: 'c4.context@1', container: 'c4.container@1', component: 'c4.component@1', dynamic: 'c4.dynamic@1', deployment: 'c4.deployment@1' };
+export const PROFILES = { context: 'c4.context@1', container: 'c4.container@1', component: 'c4.component@1', dynamic: 'c4.dynamic@1', deployment: 'c4.deployment@1' };
 // Element functions: name pattern → [kind, positional argument names].
 const ELEMENT = /^(Person|System|Container|Component)(Db|Queue)?(_Ext)?$/;
 const BOUNDARY = { Boundary: 'boundary', Enterprise_Boundary: 'enterprise', System_Boundary: 'system', Container_Boundary: 'container' };
@@ -136,9 +136,10 @@ export function c4(lines, title, notes) {
         }
     if (!nodes.size && !boundaries.size)
         return { ddn: '', diagram: header || 'C4Context', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: `The ${header || 'C4'} diagram has no elements to convert` }] };
-    return build(mode, profile, header, heading, nodes, boundaries, rels, notes);
+    return writeC4(mode, profile, header, heading, nodes, boundaries, rels, notes);
 }
-function build(mode, profile, header, heading, nodes, boundaries, rels, notes) {
+/** Write the DDN for a C4 model (elements, boundaries, relationships); shared with the PlantUML converter. */
+export function writeC4(mode, profile, header, heading, nodes, boundaries, rels, notes) {
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(heading ?? 'C4 view');
     const roleOf = new Map(); // alias → DDN role
