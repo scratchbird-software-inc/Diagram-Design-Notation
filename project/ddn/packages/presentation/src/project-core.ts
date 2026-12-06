@@ -20,6 +20,8 @@ import { nativeCode, nativeIcon, nativeContour, nativeBadges, badgePrimitives, i
 import { publicationPageSize } from './publication.js';
 import { prepareRelationPresentation, relationPresentation, relationLegendVisible } from './relation-presentation.js';
 import { edgeLabel } from './graph-common.js';
+import { highContrast } from './vision-aids.js';
+import { themeInfo } from '../../defaults/src/index.js';
 export interface Resolved {
     readonly values: Record<string, Json>;
     readonly properties: readonly {
@@ -408,7 +410,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                             let tx=x;
                             for(const [ci,cell] of tableRow.cells.entries()){
                                 const cw=table.widths[ci]??0,align=columns[ci]?.alignment??'lt';
-                                primitives.push(rect({x:tx,y:ty,width:cw,height:tableRow.height},header&&ri===0?['dark','night','blueprint'].includes(str(pathValue(effectiveView,'style.theme')))?'#334155':'#eef2f6':'transparent','#d4dbe3',.6));
+                                primitives.push(rect({x:tx,y:ty,width:cw,height:tableRow.height},header&&ri===0?themeInfo(pathValue(effectiveView,'style.theme'))?.dark?'#334155':'#eef2f6':'transparent','#d4dbe3',.6));
                                 const txText=align[0]==='r'?tx+cw-8:align[0]==='c'?tx+cw/2:tx+8,anchor=align[0]==='r'?'end':align[0]==='c'?'middle':'start';
                                 const vertical=align[1]==='b'?tableRow.height-cell.lines.length*fontSize*1.3:align[1]==='m'?(tableRow.height-cell.lines.length*fontSize*1.3)/2:4;
                                 for(const [li,value] of cell.lines.entries())primitives.push(text(value,txText,ty+vertical+fontSize+li*fontSize*1.3,fontSize,color,{'text-anchor':anchor,...(header&&ri===0?{'font-weight':600}:{})},font));
@@ -435,7 +437,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                 const rendering=roleDescriptor(role)?.render??{};
                 const authored=(path:string)=>propertyOrigins[path] && !propertyOrigins[path]!.startsWith('standard:');
                 const background=str(pathValue(effective,'background.color'));
-                const themed=['neutral','dark','night','blueprint'].includes(str(pathValue(effectiveView,'style.theme')));
+                const themed=!!themeInfo(pathValue(effectiveView,'style.theme'))?.strict;
                 const fill=authored('background.color')||themed?background:str(rendering.fill,background||'#ffffff');
                 const symbolColor=authored('symbol.color')||themed?str(pathValue(effective,'symbol.color'),'#64748b'):str(rendering.colour,str(pathValue(effective,'symbol.color'),'#64748b'));
                 const borderWidth=num(pathValue(effective,'border.width')),outlineWidth=borderWidth>0?borderWidth:num(pathValue(effective,'symbol.width'),num(rendering.width,1.2));
@@ -597,7 +599,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                     const ends = array(edge.definition.record.endpoints).map(e => resolveRecord(all, object(e).definition, edge.definition.file)).filter((r): r is LocatedRecord => !!r);
                     const semantic = edgeLabel(edge, all) || str(edge.definition.record.description) || str(descriptor.text_label, kind);
                     const label = `${token ? token + '  ' : ''}${ends[0] ? titleOf(ends[0].record) : ''} → ${ends[1] ? titleOf(ends[1].record) : ''}: ${semantic}`;
-                    const legendColor = ['dark', 'night', 'blueprint', 'neutral'].includes(str(pathValue(effectiveView, 'style.theme'))) ? chromeColor : str(descriptor.colour, chromeColor);
+                    const legendColor = themeInfo(pathValue(effectiveView, 'style.theme'))?.strict ? chromeColor : str(descriptor.colour, chromeColor);
                     const body = notePrimitives(label, lx, cursor, lw - 20, 11, legendColor, t => measure(t, 11, 'sans'), false, 5);
                     viewPrimitives.push(...body.primitives); cursor += body.height + 10;
                 }
@@ -682,8 +684,10 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
         });
         return { ...entry, item: { ...entry.item, primitives } };
     });
+    // Vision aids: high-contrast themes thicken lines, recolour chart series and add dash styles and hatching.
+    const aided = painted.map(entry => highContrast(entry));
     // Item 1.18: connector motion (flow/pulse) rides on the finished route.
-    const moving = painted.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined
+    const moving = aided.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined
         ? { ...entry, item: { ...entry.item, primitives: withMotion(entry.item.primitives, entry.definition.record.properties as Json | undefined) } } : entry);
     return { items: moving.map(e => e.item), entries: moving, views, bounds: unionBounds(moving.map(e => e.item.bounds)), coverage: { ...snapshot.coverage, complete: snapshot.coverage.complete && !unavailable.length, unavailable: [...snapshot.coverage.unavailable, ...unavailable] }, diagnostics };
 }

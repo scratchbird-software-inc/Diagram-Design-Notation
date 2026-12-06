@@ -35,6 +35,7 @@ for(const item of cases)test(`theme conformance: ${item.entry}`,async()=>{
   }
  }finally{runtime.destroy();}
 });
-test('the registered themes are the documented five plus default',()=>{
- assert.deepEqual([...themeNames],['default','base','neutral','dark','night','forest']);
+test('the registered themes are the documented seven plus default',()=>{
+ // Vision aids part B (2026-12-05) added the two high-contrast themes.
+ assert.deepEqual([...themeNames],['default','base','neutral','dark','night','forest','high-contrast-light','high-contrast-dark']);
 });

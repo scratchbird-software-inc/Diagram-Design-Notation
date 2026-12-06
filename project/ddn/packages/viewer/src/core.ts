@@ -7,7 +7,7 @@ import type { SceneItem, Primitive } from '@ddn/types/scene';
 import { analyzePresentedProfile as analyzeProfile, isDataProfile } from '../../presentation/src/adapters.js';
 import { registrations } from '../../runtime/src/registry.js';
 import { createRuntime } from '../../runtime/src/native.js';
-import { resolveProperties, validatePreview, parseStylesheet, type StyleRule } from '../../defaults/src/index.js';
+import { resolveProperties, themeInfo, validatePreview, parseStylesheet, type StyleRule } from '../../defaults/src/index.js';
 import { publicationScene, resolveRecord, projectSnapshot, availableProjectionProfiles, recordTableData, findRecord, refKey, titleOf, records, tableData, object, str, num, pathValue, unionBounds, type Projection, type ProjectedRecord } from '../../presentation/src/native.js';
 import {installUITheme} from './ui-theme.js';
 import {uiIcon} from './ui-icons.js';
@@ -160,8 +160,25 @@ export function renderPreviewPrimitives(document: Document, primitives: readonly
     for (const primitive of primitives) group.append(realize(document, primitive, assets, {id: 'ddn-glyph-preview', bounds}));
     return group;
 }
+/**
+ * Text summary of a scene for screen readers, in a fixed order: the views' titles, then the items and the
+ * connections, each list sorted, with each item's own label (which carries data values for charts).
+ */
+function sceneSummary(items: readonly SceneItem[]): { title: string; description: string } {
+    const labels = (filter: (item: SceneItem) => boolean) => items.filter(filter).map(item => item.accessible.label.trim()).filter(Boolean).sort((a, b) => a.localeCompare(b, 'en'));
+    const views = labels(item => item.layer === 'views'), relations = labels(item => item.layer === 'relations'), elements = labels(item => item.layer !== 'views' && item.layer !== 'relations');
+    const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+    const title = views.length ? views.join(' · ') : 'DDN diagram';
+    const parts = [`${count(elements.length, 'item', 'items')} and ${count(relations.length, 'connection', 'connections')}.`];
+    if (elements.length) parts.push('Items: ' + elements.join('; ') + '.');
+    if (relations.length) parts.push('Connections: ' + relations.join('; ') + '.');
+    return { title, description: parts.join(' ') };
+}
 function serializeScene(document: Document, items: readonly SceneItem[], bounds: Bounds, assets: ReadonlyMap<string, LoadedAsset> = new Map(), background = 'transparent', texture?:Json): string {
-    const svg = svgElement(document, 'svg', { viewBox: `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`, width: bounds.width, height: bounds.height, role: 'img' });
+    const svg = svgElement(document, 'svg', { viewBox: `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`, width: bounds.width, height: bounds.height, role: 'img', 'aria-labelledby': 'ddn-title', 'aria-describedby': 'ddn-desc' });
+    // Screen readers (vision aids): the whole picture has a title (its views) and a text summary of what it shows.
+    const summary = sceneSummary(items), title = svgElement(document, 'title', { id: 'ddn-title' }), desc = svgElement(document, 'desc', { id: 'ddn-desc' });
+    title.textContent = summary.title; desc.textContent = summary.description; svg.append(title, desc);
     const css=fontCSS(document,items.flatMap(item=>item.primitives.flatMap(p=>p.kind==='text'?p.runs.map(run=>run.fontKey):[])));
     if(css){const style=svgElement(document,'style');style.textContent=css;svg.append(style);}
     svg.append(texture
@@ -223,7 +240,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     let stale = false, diagnostics: Diagnostic[] = [];
     let runtimeDiagnostics: Diagnostic[] = [];
     let generation = 0;
-    let styleGeneration = 0, fontGeneration = 0;
+    let styleGeneration = 0, fontGeneration = 0, readerTheme: string | undefined;
     let rendering = Promise.resolve();
     async function waitForRendering(): Promise<void> {
         let pending: Promise<void>;
@@ -751,7 +768,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     function styledResolve(snapshot: ModelSnapshot, target: Ref, context: {
         view?: Ref;
         appearance?: Ref;
-    } = {}) {
+    } = {}, reader = true) {
         const files = Array.isArray(object(snapshot.normalized).files) ? object(snapshot.normalized).files as unknown[] : [];
         const rootDocument = object(files.map(object).find(f => f.location === snapshot.rootFile)?.document);
         const ownDocument = object(files.map(object).find(f => f.location === target.file)?.document);
@@ -799,7 +816,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             rules.push(...parsed.rules);
             problems.push(...parsed.diagnostics);
         }
-        const result = resolveProperties(snapshot, target, { ...context, styles: rules });
+        const result = resolveProperties(snapshot, target, { ...context, styles: rules, ...(reader && readerTheme ? { readerTheme } : {}) });
         return { ...result, diagnostics: [...problems, ...result.diagnostics] };
     }
     const canvas = document.createElement('canvas');
@@ -933,7 +950,8 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             workareaTexture=pathValue(resolved,'background.texture') as Json|undefined;
             stage.style.backgroundColor = cssPaint(workareaBackground);
         } else {
-            workareaBackground = '#f2f4f7'; workareaTexture = undefined;
+            workareaBackground = themeInfo(readerTheme)?.background ?? '#f2f4f7'; workareaTexture = undefined;
+            stage.style.backgroundColor = cssPaint(workareaBackground);
         }
         diagnostics = [...runtimeDiagnostics, ...(report?.diagnostics ?? [])];
         const geographyProblems=await loadGeography(snapshot,current);
@@ -1481,6 +1499,15 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             const resolved = styledResolve(snapshot, target);
             return { target, revision: snapshot.revision, properties: resolved.properties.map(p => { const explicit = pathValue(entry.record, p.path); return { path: p.path, effective: p.value, origin: p.origin, ...(explicit !== undefined ? { explicit: explicit as Json } : {}) }; }), diagnostics: diagnostics.filter(d => !d.target || refKey(d.target) === refKey(target)) };
         },
+        setReaderTheme(name) {
+            ensure();
+            if (name !== undefined && !themeInfo(name))
+                throw new Error('Unknown DDN theme "' + name + '"');
+            if (readerTheme === name) return;
+            readerTheme = name;
+            styleGeneration++;
+            schedule();
+        },
         setPreview(properties) {
             ensure();
             const errors = validatePreview(properties ?? {});
@@ -1502,7 +1529,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
                 return { ok: false, reason: 'stale', diagnostics };
             if ((!projection.coverage.complete || assetFailures.size > 0) && request.partial === 'reject')
                 return { ok: false, reason: 'incomplete', diagnostics };
-            const scene = request.includePreview ? projection : projectSnapshot(snapshot, { ...(standalone && projection.views[0] ? { onlyView: projection.views[0].ref } : {}), resolve: (target, context) => styledResolve(snapshot, target, context), measure, geography, assetSizes: assetSizes(), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
+            const scene = request.includePreview ? projection : projectSnapshot(snapshot, { ...(standalone && projection.views[0] ? { onlyView: projection.views[0].ref } : {}), resolve: (target, context) => styledResolve(snapshot, target, context, false), measure, geography, assetSizes: assetSizes(), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
             // Item 1.18: an export shows the current DDNA step, as the canvas does.
             let items = [...drawnItems(scene.items)];
             if (request.scope.kind !== 'workarea') {

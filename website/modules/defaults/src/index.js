@@ -55,11 +55,33 @@ function recordsFor(snapshot) {
 }
 const themePaint = {
     base: { background: '#ffffff', surface: '#ffffff', ink: '#17263d', rule: '#d8e1eb', accent: '#244cb4' },
-    neutral: { background: '#ffffff', surface: '#ffffff', ink: '#222222', rule: '#bbbbbb', accent: '#303030' },
-    dark: { background: '#202c3e', surface: '#2a3a50', ink: '#edf3fc', rule: '#7389a5', accent: '#abcbff' },
-    night: { background: '#2d3b50', surface: '#394b63', ink: '#f1f5fc', rule: '#93a8c1', accent: '#c3daff' },
+    neutral: { background: '#ffffff', surface: '#ffffff', ink: '#222222', rule: '#bbbbbb', accent: '#303030', strict: true },
+    dark: { background: '#202c3e', surface: '#2a3a50', ink: '#edf3fc', rule: '#7389a5', accent: '#abcbff', dark: true, strict: true },
+    night: { background: '#2d3b50', surface: '#394b63', ink: '#f1f5fc', rule: '#93a8c1', accent: '#c3daff', dark: true, strict: true },
     forest: { background: '#f2f6ef', surface: '#fbfdf9', ink: '#20342b', rule: '#d6e0d0', accent: '#375a42' },
+    // Vision aids (part B): every colour pair reaches WCAG AAA (7:1) text contrast; series colours are a
+    // colour-blind-safe set (after Okabe and Ito) that each reach 4.5:1 against the surface.
+    'high-contrast-light': { background: '#ffffff', surface: '#ffffff', ink: '#000000', rule: '#000000', accent: '#000000', strict: true, lineScale: 2,
+        palette: ['#0072B2', '#C24A00', '#007A5A', '#A8458A', '#000000', '#8A6100', '#3D6E99'] },
+    'high-contrast-dark': { background: '#000000', surface: '#000000', ink: '#ffffff', rule: '#ffffff', accent: '#ffe600', dark: true, strict: true, lineScale: 2,
+        palette: ['#56B4E9', '#E69F00', '#2FCB9C', '#F0E442', '#E58CC4', '#FF7A33', '#FFFFFF'] },
 };
+/** Paint and behaviour of a registered theme; undefined for `default` and unknown names. */
+export function themeInfo(name) { return typeof name === 'string' && Object.hasOwn(themePaint, name) ? themePaint[name] : undefined; }
+/** WCAG 2 contrast ratio of two #rgb or #rrggbb colours; undefined when either is not such a colour. */
+export function contrastRatio(foreground, background) {
+    const luminance = (value) => {
+        if (typeof value !== 'string' || !/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(value))
+            return undefined;
+        const hex = value.length === 4 ? [...value.slice(1)].map(c => c + c).join('') : value.slice(1);
+        const [r, g, b] = [0, 2, 4].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
+        return .2126 * r + .7152 * g + .0722 * b;
+    };
+    const a = luminance(foreground), b = luminance(background);
+    return a === undefined || b === undefined ? undefined : (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+}
+/** The minimum text contrast the renderer guarantees (WCAG 2 AA, normal text). */
+export const minimumTextContrast = 4.5;
 /** Registered theme names (item 1.9); `default` sets no colours. */
 export const themeNames = Object.freeze(['default', ...Object.keys(themePaint)]);
 const defs = new Map();
@@ -309,6 +331,26 @@ export function resolve(record, owner, context = {}) {
                 set(path, value, 'standard:theme ' + theme);
         }
     }
+    // Reader display aid: the reader's theme replaces the file's theme and its colours, authored ones included, so a
+    // reader who needs high contrast gets it even from a file with explicit colours. Viewer only; the file is unchanged.
+    const reader = themeInfo(context.readerTheme);
+    if (reader && ['definition', 'appearance', 'view_definition', 'workarea', 'document', 'view_placement'].includes(owner)) {
+        set('style.theme', context.readerTheme, 'reader');
+        for (const [path, value] of Object.entries({ 'background.color': owner === 'view_definition' || owner === 'workarea' ? reader.background : reader.surface, 'text.color': reader.ink, 'border.color': reader.rule, 'symbol.color': reader.accent, 'symbol.fill': reader.surface, 'stroke.color': reader.accent }))
+            set(path, value, 'reader:theme ' + context.readerTheme);
+    }
+    // Contrast repair (fixed display): text must reach 4.5:1 against its own fill. Otherwise the text colour becomes
+    // the theme's ink, black or white, whichever contrasts most. The verifier warns about the authored pair.
+    if (['definition', 'appearance', 'view_definition', 'workarea', 'document'].includes(owner)) {
+        const text = getPath(values, 'text.color'), fill = getPath(values, 'background.color'), ratio = contrastRatio(text, fill);
+        if (ratio !== undefined && ratio < minimumTextContrast) {
+            const ink = themeInfo(getPath(values, 'style.theme'))?.ink, best = [ink, '#000000', '#ffffff'].filter((c) => !!c).sort((x, y) => contrastRatio(y, fill) - contrastRatio(x, fill))[0];
+            const authored = (path) => { const origin = origins.get(path); return !!origin && (origin.startsWith('file:') || origin === 'css'); };
+            if (authored('text.color') || authored('background.color'))
+                diagnostics.push({ code: 'DDN-CONTRAST-LOW', severity: 'warning', message: `Text colour ${String(text)} on fill ${String(fill)} has a contrast of ${ratio.toFixed(2)}:1, below ${minimumTextContrast}:1 (WCAG AA); it is drawn in ${best}.` });
+            set('text.color', best, 'standard:contrast-repair');
+        }
+    }
     if (['note', 'pad'].includes(String(getPath(values, 'style.paper'))) && ['definition', 'appearance', 'view_definition', 'view_placement', 'document'].includes(owner)) {
         const origin = origins.get('background.color');
         if (!origin || origin.startsWith('standard:'))
@@ -447,7 +489,7 @@ export function resolveProperties(snapshot, target, context = {}) {
         }
         surfaceTypography = settings.typography;
     }
-    const resolved = resolve(item.record, item.owner, { ...(typeof theme === 'string' ? { theme } : {}), ...(themeOrigin ? { themeOrigin } : {}), ...(typeof surfacePreset === 'string' ? { surfacePreset } : {}), ...(surfaceTypography ? { surfaceTypography } : {}), file: definitionRecord?.file ?? item.file, ...(method ? { method } : {}), profile, ...(typeof view?.record.subtype === 'string' ? { subtype: view.record.subtype } : Array.isArray(view?.record.subtype) ? { subtype: view.record.subtype.filter((x) => typeof x === 'string') } : {}), ...(typeof view?.record.catalogue === 'string' ? { catalogue: view.record.catalogue } : {}), ...(typeof definitionRecord?.record.role === 'string' ? { role: definitionRecord.record.role } : {}), ...(typeof definitionRecord?.record.category === 'string' ? { category: definitionRecord.record.category } : {}), ...(definitionRecord ? { definition: definitionRecord.record } : {}), fileDefaults: rules(file?.defaults), workareaDefaults: defaultProviders(wa?.defaults, snapshot.rootFile), viewDefaults: [...defaultProviders(view?.record.defaults, view?.file ?? item.file), ...rules(view?.record.role_defaults)], styles: styleRules });
+    const resolved = resolve(item.record, item.owner, { ...(context.readerTheme ? { readerTheme: context.readerTheme } : {}), ...(typeof theme === 'string' ? { theme } : {}), ...(themeOrigin ? { themeOrigin } : {}), ...(typeof surfacePreset === 'string' ? { surfacePreset } : {}), ...(surfaceTypography ? { surfaceTypography } : {}), file: definitionRecord?.file ?? item.file, ...(method ? { method } : {}), profile, ...(typeof view?.record.subtype === 'string' ? { subtype: view.record.subtype } : Array.isArray(view?.record.subtype) ? { subtype: view.record.subtype.filter((x) => typeof x === 'string') } : {}), ...(typeof view?.record.catalogue === 'string' ? { catalogue: view.record.catalogue } : {}), ...(typeof definitionRecord?.record.role === 'string' ? { role: definitionRecord.record.role } : {}), ...(typeof definitionRecord?.record.category === 'string' ? { category: definitionRecord.record.category } : {}), ...(definitionRecord ? { definition: definitionRecord.record } : {}), fileDefaults: rules(file?.defaults), workareaDefaults: defaultProviders(wa?.defaults, snapshot.rootFile), viewDefaults: [...defaultProviders(view?.record.defaults, view?.file ?? item.file), ...rules(view?.record.role_defaults)], styles: styleRules });
     resolved.diagnostics.unshift(...providerDiagnostics);
     return resolved;
 }
