@@ -83,3 +83,33 @@ test('each starter diagnostic template equals the English message its code repor
     assert.ok(entries.length >= 4);
     for (const [, code, message] of entries) assert.ok(sources.includes(`'${code}'`) && sources.includes(message), `${code}: the template matches the reported message`);
 });
+
+test('Chinese is matched by script; a region matches its language; an unlisted language gives English', () => {
+    globalThis.DDN_LANGUAGES = [{locale: 'zh-Hans', name: '简体中文', draft: true}, {locale: 'zh-Hant', name: '繁體中文', draft: true}, {locale: 'pt-BR', name: 'Português (Brasil)', draft: true}, {locale: 'fr', name: 'Français', draft: true}];
+    try {
+        assert.equal(chooseLocale({preferred: ['zh-TW']}), 'zh-Hant');
+        assert.equal(chooseLocale({preferred: ['zh-HK']}), 'zh-Hant');
+        assert.equal(chooseLocale({preferred: ['zh-CN']}), 'zh-Hans');
+        assert.equal(chooseLocale({preferred: ['zh']}), 'zh-Hans', 'bare zh is Simplified');
+        assert.equal(chooseLocale({preferred: ['zh-Hant-TW']}), 'zh-Hant');
+        assert.equal(chooseLocale({preferred: ['pt-PT']}), 'pt-BR', 'another Portuguese is better than English');
+        assert.equal(chooseLocale({preferred: ['fr-CA']}), 'fr');
+        assert.equal(chooseLocale({preferred: ['ja']}), 'en');
+        assert.ok(availableLocales().includes('zh-Hant'), 'indexed languages are available before they are loaded');
+        assert.equal(i18n.languageInfo('fr').draft, true);
+    } finally { delete globalThis.DDN_LANGUAGES; }
+});
+
+test('an indexed language that cannot be loaded leaves English, and the choice is still recorded', async () => {
+    globalThis.DDN_LANGUAGES = [{locale: 'sv', name: 'Svenska', draft: true}];
+    globalThis.DDN_LOAD_LANGUAGE = async () => undefined;
+    try {
+        setLocale('sv');
+        assert.equal(await i18n.loadLocale('sv'), false);
+        assert.equal(t('test.hello', {name: 'Ada'}), 'Hello Ada', 'English text, no error');
+        assert.equal(i18n.currentLocale(), 'sv');
+        globalThis.DDN_LOAD_LANGUAGE = async () => ({'test.hello': 'Hej {name}'});
+        assert.equal(await i18n.loadLocale('sv'), true);
+        assert.equal(t('test.hello', {name: 'Ada'}), 'Hej Ada');
+    } finally { setLocale('en'); delete globalThis.DDN_LANGUAGES; delete globalThis.DDN_LOAD_LANGUAGE; }
+});

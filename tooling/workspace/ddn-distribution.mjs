@@ -7,6 +7,7 @@ import { bundle } from './ddn-bundle.mjs';
 import {standaloneMinifyPasses} from './ddn-optimize.mjs';
 import { buildModularDistribution } from './ddn-modular.mjs';
 import {buildFontPack} from './ddn-fonts.mjs';
+import {buildLanguagePack} from './ddn-languages.mjs';
 import {copyDdnLicense, ddnLicenseMetadata, ddnScriptNotice, ddnHtmlNotice} from './ddn-license.mjs';
 import { root, environment, outputPath } from './context.mjs';
 
@@ -30,8 +31,9 @@ for (const edition of ['native', 'complete']) {
 const destination = edition === 'native' ? output : outputPath(join(output, 'complete'));
 mkdirSync(destination, { recursive: true });
 const fontPack=buildFontPack(destination);
+const languagePack=buildLanguagePack(destination);
 copyDdnLicense(destination);
-const manifest = { contract: 'ddn-next-1', edition, optimization:{esbuild:optimizerPins.esbuild,terser:optimizerPins.terser,passes:standaloneMinifyPasses}, ...ddnLicenseMetadata, profiles: edition === 'native' ? nativeProfiles : Object.keys(profileSource), resources: [{file:'ddn-fonts.js',optional:true,rawBytes:fontPack.bytes,sha256:createHash('sha256').update(readFileSync(fontPack.script)).digest('hex'),provenance:'ddn-fonts-manifest.json',licenses:'ddn-fonts-LICENSES.txt'}], artifacts: [] };
+const manifest = { contract: 'ddn-next-1', edition, optimization:{esbuild:optimizerPins.esbuild,terser:optimizerPins.terser,passes:standaloneMinifyPasses}, ...ddnLicenseMetadata, profiles: edition === 'native' ? nativeProfiles : Object.keys(profileSource), resources: [{file:'ddn-fonts.js',optional:true,rawBytes:fontPack.bytes,sha256:createHash('sha256').update(readFileSync(fontPack.script)).digest('hex'),provenance:'ddn-fonts-manifest.json',licenses:'ddn-fonts-LICENSES.txt'},{file:'ddn-languages.js',optional:true,rawBytes:languagePack.bytes,sha256:createHash('sha256').update(readFileSync(languagePack.script)).digest('hex'),index:'ddn-languages-index.json'}], artifacts: [] };
 const modulePrefix = edition === 'native' ? './modules' : '../modules';
 for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     // Viewer gzip ceiling raised from 250 KiB to 256 KiB, then to 288 KiB, on 2026-12-03 (owner decisions); see standard/utilities/contracts/budgets.json.
@@ -42,7 +44,7 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 192 * 1024],
 ]) {
     const script = ddnScriptNotice + bundle(join(built, 'standalone/src', (edition === 'complete' ? 'complete-' : '') + entry + '.js'), edition, { built, ts }).replace(/<\/script/gi, '<\\/script');
-    const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDN</title>'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'</head><body><noscript>This local DDN utility needs JavaScript enabled.</noscript><script>\n' + script + '\n</script></body></html>\n';
+    const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDN</title>'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'<script src="ddn-languages.js"></script></head><body><noscript>This local DDN utility needs JavaScript enabled.</noscript><script>\n' + script + '\n</script></body></html>\n';
     writeFileSync(outputPath(join(destination, name + '.html')), html);
     const native = edition === 'native';
     const utilityEntry = moduleEntry === 'viewer' && native ? 'viewer/src/native.js' : moduleEntry + '/src/index.js';
@@ -64,9 +66,10 @@ console.log('Standalone DDN distribution: ' + relative(root, output));
 const modular = outputPath(join(output, 'modular'));
 const modularManifest = buildModularDistribution({ built, ts, destination: modular });
 buildFontPack(modular);
-for (const mode of ['viewer', 'designer']) {
+buildLanguagePack(modular);
+for (const mode of ['viewer', 'designer', 'verifier']) {
     const file = join(modular, mode + '.html');
-    writeFileSync(file, readFileSync(file, 'utf8').replace('</head>', '<script src="ddn-fonts.js"></script></head>'));
+    writeFileSync(file, readFileSync(file, 'utf8').replace('</head>', (mode === 'verifier' ? '' : '<script src="ddn-fonts.js"></script>') + '<script src="ddn-languages.js"></script></head>'));
 }
 for (const [mode, value] of Object.entries(modularManifest.startup)) console.log(`modular/${mode}: ${value.rawBytes} startup bytes, ${value.gzipBytes} gzip; ${value.chunks.length} chunks (fonts separate)`);
 console.log(`Modular DDN distribution: ${modularManifest.totals.modules} modules in ${modularManifest.totals.chunks} unique chunks`);

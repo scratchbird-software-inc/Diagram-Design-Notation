@@ -5,19 +5,48 @@ let current = 'en';
 const rightToLeft = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'yi', 'dv', 'ug', 'ckb']);
 /** The pseudo-locales, generated from English. */
 export const PSEUDO_LOCALES = Object.freeze(['en-XA', 'ar-XB']);
+const host = globalThis;
+const indexListeners = new Set();
+const loading = new Map();
+/** The index of external languages, when the pack is present. */
+export function languageIndex() { return Array.isArray(host.DDN_LANGUAGES) ? host.DDN_LANGUAGES : []; }
+/** What the index says about a language (its own name, draft status), if it is listed. */
+export function languageInfo(locale) { return languageIndex().find(entry => entry.locale === locale); }
+/** Be told when the pack's index arrives after startup (the loader script ran late). */
+export function onLanguageIndex(listener) { indexListeners.add(listener); return () => indexListeners.delete(listener); }
+if (typeof globalThis.addEventListener === 'function')
+    globalThis.addEventListener('ddn-languages', () => { for (const listener of [...indexListeners])
+        listener(); });
+/** Load an external language's catalogue (once). Resolves true when it is registered, false when it cannot be loaded. */
+export function loadLocale(locale) {
+    if (catalogues.has(locale) || PSEUDO_LOCALES.includes(locale) || locale === 'en')
+        return Promise.resolve(true);
+    const pending = loading.get(locale);
+    if (pending)
+        return pending;
+    const load = host.DDN_LOAD_LANGUAGE;
+    const task = (load ? Promise.resolve(load(locale)) : Promise.resolve(undefined)).then(messages => { if (messages) {
+        registerCatalogue(locale, messages);
+        return true;
+    } return false; }, () => false).finally(() => loading.delete(locale));
+    loading.set(locale, task);
+    return task;
+}
 /** Add or extend a catalogue. English keys are the full set; other catalogues may be partial. */
 export function registerCatalogue(locale, messages) {
     const existing = catalogues.get(locale);
     catalogues.set(locale, Object.freeze({ ...(existing ?? {}), ...messages }));
 }
-/** Locales that have a catalogue (English first), plus the pseudo-locales. */
+/** Locales that have a catalogue or are listed in the pack's index (English first), plus the pseudo-locales. */
 export function availableLocales() {
-    return ['en', ...[...catalogues.keys()].filter(locale => locale !== 'en').sort(), ...PSEUDO_LOCALES];
+    return ['en', ...[...new Set([...catalogues.keys(), ...languageIndex().map(entry => entry.locale)])].filter(locale => locale !== 'en').sort(), ...PSEUDO_LOCALES];
 }
 export function currentLocale() { return current; }
+/** The language actually on screen: the current one once its catalogue is loaded, English until then (or if it cannot load). */
+export function displayedLocale() { return current === 'en' || PSEUDO_LOCALES.includes(current) || catalogues.has(current) ? current : 'en'; }
 /** 'rtl' for right-to-left locales (including the pseudo-locale ar-XB), otherwise 'ltr'. */
 export function directionOf(locale = current) {
-    return rightToLeft.has(locale.toLowerCase().split('-')[0]) ? 'rtl' : 'ltr';
+    return languageInfo(locale)?.direction ?? (rightToLeft.has(locale.toLowerCase().split('-')[0]) ? 'rtl' : 'ltr');
 }
 const accents = { a: 'á', b: 'ƀ', c: 'ç', d: 'ð', e: 'é', f: 'ƒ', g: 'ĝ', h: 'ĥ', i: 'í', j: 'ĵ', k: 'ķ', l: 'ĺ', n: 'ñ', o: 'ó', p: 'þ', r: 'ŕ', s: 'š', t: 'ţ', u: 'ú', w: 'ŵ', y: 'ý', z: 'ž', A: 'Á', C: 'Ç', D: 'Ð', E: 'É', G: 'Ĝ', I: 'Í', L: 'Ĺ', N: 'Ñ', O: 'Ó', R: 'Ŕ', S: 'Š', T: 'Ţ', U: 'Ú', Y: 'Ý', Z: 'Ž' };
 /** Pseudo-translate a template: accent letters outside {placeholders}, pad by about 35 %, and bracket it. */
@@ -73,18 +102,37 @@ export function formatNumber(value, options) {
  * languages, then English. Only locales with a catalogue (or pseudo-locales) are chosen.
  */
 export function chooseLocale(options) {
-    const available = availableLocales(), match = (locale) => {
+    const available = availableLocales().filter(locale => !PSEUDO_LOCALES.includes(locale) || options.requested === locale || options.saved === locale || options.preferred?.includes(locale));
+    const parts = (locale) => {
+        try {
+            const maximal = new Intl.Locale(locale).maximize();
+            return { language: maximal.language, script: maximal.script ?? '' };
+        }
+        catch {
+            return undefined;
+        }
+    };
+    const match = (locale) => {
         if (!locale)
             return undefined;
         const exact = available.find(a => a.toLowerCase() === locale.toLowerCase());
         if (exact)
             return exact;
-        const language = locale.toLowerCase().split('-')[0];
-        return available.find(a => !PSEUDO_LOCALES.includes(a) && a.toLowerCase() === language) ?? available.find(a => !PSEUDO_LOCALES.includes(a) && a.toLowerCase().split('-')[0] === language);
+        // Same language; where scripts differ (Chinese), the script decides: zh-TW and zh-HK go to the Traditional
+        // catalogue and zh-CN to the Simplified one, never the other way round.
+        const wanted = parts(locale);
+        if (!wanted)
+            return undefined;
+        const sameLanguage = available.filter(a => !PSEUDO_LOCALES.includes(a) && parts(a)?.language === wanted.language);
+        return sameLanguage.find(a => parts(a)?.script === wanted.script) ?? (wanted.language === 'zh' ? undefined : sameLanguage[0]);
     };
     return match(options.saved) ?? match(options.requested) ?? options.preferred?.map(match).find(Boolean) ?? 'en';
 }
-/** Switch the interface language live; listeners re-label what they own. */
+/**
+ * Switch the interface language live; listeners re-label what they own. An external language is loaded first. Until it
+ * arrives the interface shows English, and it is re-labelled when the catalogue registers. If it cannot be loaded the
+ * interface stays in English (the language is still recorded, so a saved choice is retried next time).
+ */
 export function setLocale(locale) {
     if (!availableLocales().includes(locale))
         throw new Error('No DDN interface catalogue for ' + locale);
@@ -93,6 +141,10 @@ export function setLocale(locale) {
     current = locale;
     for (const listener of [...listeners])
         listener(locale);
+    if (!catalogues.has(locale) && !PSEUDO_LOCALES.includes(locale))
+        void loadLocale(locale).then(loaded => { if (loaded && current === locale)
+            for (const listener of [...listeners])
+                listener(locale); });
 }
 export function onLocaleChange(listener) { listeners.add(listener); return () => listeners.delete(listener); }
 /** Attribute naming the key for an element's text, and the attributes that can carry keys for their own values. */

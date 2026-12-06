@@ -336,8 +336,8 @@ export declare const designerMessages: {
     readonly 'designer.menu.status': "Status";
     readonly 'designer.doc.name': "Document name";
     readonly 'designer.doc.output': "Output";
-    readonly 'designer.doc.includeView': " Include the current view ({name}) as a figure";
-    readonly 'designer.doc.include': " Include the current view as a figure";
+    readonly 'designer.doc.includeView': "Include the current view ({name}) as a figure";
+    readonly 'designer.doc.include': "Include the current view as a figure";
     readonly 'designer.doc.note': "A document is a view with output settings: page size, header and footer. Creating it does not render or send anything.";
     readonly 'designer.doc.help': "Leave a setting empty to use the output default. Only what differs is written to the document.";
     readonly 'designer.doc.page': "Page";

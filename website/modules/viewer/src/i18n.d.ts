@@ -18,11 +18,33 @@ export type Messages = Readonly<Record<string, string>>;
 type Params = Readonly<Record<string, string | number>>;
 /** The pseudo-locales, generated from English. */
 export declare const PSEUDO_LOCALES: readonly string[];
+/**
+ * Translations are external resources (a classic script per language beside the tool, like the optional fonts), so
+ * a page loads only the language it needs and the tool still works, in English, when the pack is absent. The pack's
+ * loader script defines `DDN_LANGUAGES` (the index) and `DDN_LOAD_LANGUAGE(locale)`; either may arrive after this
+ * module has started, so everything here reads them when it is used.
+ */
+export interface LanguageEntry {
+    readonly locale: string;
+    readonly name: string;
+    readonly direction?: 'ltr' | 'rtl'; /** Machine-drafted and not yet reviewed by a person. */
+    readonly draft?: boolean;
+}
+/** The index of external languages, when the pack is present. */
+export declare function languageIndex(): readonly LanguageEntry[];
+/** What the index says about a language (its own name, draft status), if it is listed. */
+export declare function languageInfo(locale: string): LanguageEntry | undefined;
+/** Be told when the pack's index arrives after startup (the loader script ran late). */
+export declare function onLanguageIndex(listener: () => void): () => void;
+/** Load an external language's catalogue (once). Resolves true when it is registered, false when it cannot be loaded. */
+export declare function loadLocale(locale: string): Promise<boolean>;
 /** Add or extend a catalogue. English keys are the full set; other catalogues may be partial. */
 export declare function registerCatalogue(locale: string, messages: Messages): void;
-/** Locales that have a catalogue (English first), plus the pseudo-locales. */
+/** Locales that have a catalogue or are listed in the pack's index (English first), plus the pseudo-locales. */
 export declare function availableLocales(): readonly string[];
 export declare function currentLocale(): string;
+/** The language actually on screen: the current one once its catalogue is loaded, English until then (or if it cannot load). */
+export declare function displayedLocale(): string;
 /** 'rtl' for right-to-left locales (including the pseudo-locale ar-XB), otherwise 'ltr'. */
 export declare function directionOf(locale?: string): 'ltr' | 'rtl';
 /** Pseudo-translate a template: accent letters outside {placeholders}, pad by about 35 %, and bracket it. */
@@ -52,7 +74,11 @@ export declare function chooseLocale(options: {
     requested?: string | null;
     preferred?: readonly string[];
 }): string;
-/** Switch the interface language live; listeners re-label what they own. */
+/**
+ * Switch the interface language live; listeners re-label what they own. An external language is loaded first. Until it
+ * arrives the interface shows English, and it is re-labelled when the catalogue registers. If it cannot be loaded the
+ * interface stays in English (the language is still recorded, so a saved choice is retried next time).
+ */
 export declare function setLocale(locale: string): void;
 export declare function onLocaleChange(listener: (locale: string) => void): () => void;
 /** Attribute naming the key for an element's text, and the attributes that can carry keys for their own values. */

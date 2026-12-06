@@ -22,7 +22,9 @@ if (process.execPath !== node) {
 if (process.versions.node !== expectedNode) throw new Error(`Expected Node ${expectedNode}, found ${process.versions.node}`);
 
 function run(executable,args,overrides={}) {
-  const result=spawnSync(executable,args,{cwd:root,env:{...env,...overrides},stdio:'inherit'});
+  // Test and render browsers report the environment's language as the reader's. Pin it to English so a developer's or
+  // CI's own language never changes the interface the English-name tests and the gallery are written against.
+  const result=spawnSync(executable,args,{cwd:root,env:{...env,LANG:'en_US.UTF-8',LANGUAGE:'en_US',LC_ALL:'en_US.UTF-8',...overrides},stdio:'inherit'});
   if(result.error) throw result.error;
   if(result.status!==0) process.exit(result.status ?? 1);
 }

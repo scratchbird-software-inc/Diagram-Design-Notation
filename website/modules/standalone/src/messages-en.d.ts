@@ -1,5 +1,7 @@
 export declare const shellMessages: {
     readonly 'shell.menu.language': "Language";
+    readonly 'shell.language.draft': "{name} · draft";
+    readonly 'shell.about.draftLanguage': "This {name} translation is machine-drafted and has not yet been reviewed by a person. Expect wording that differs from what a reviewed translation would say.";
     readonly 'shell.language.pseudoAccented': "Pseudo-locale (accented, longer)";
     readonly 'shell.language.pseudoRtl': "Pseudo-locale (right to left)";
     readonly 'shell.title.designer': "DDN Designer";

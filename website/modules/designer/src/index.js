@@ -2709,7 +2709,7 @@ export function createDesigner(viewer, options) {
             include.type = 'checkbox';
             include.checked = !!source && str(source.record.kind) !== 'document';
             const includeLabel = document.createElement('label');
-            includeLabel.append(include, source ? t('designer.doc.includeView', { name: titleOf(source.record) }) : t('designer.doc.include'));
+            includeLabel.append(include, ' ' + (source ? t('designer.doc.includeView', { name: titleOf(source.record) }) : t('designer.doc.include')));
             include.disabled = !source || str(source.record.kind) === 'document';
             body.append(includeLabel);
             const note = document.createElement('p');

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Add the interface languages, second part (vision aids part C).
+  - **14 translations:** Chinese (Simplified and Traditional), Japanese, Korean, Czech, French, German, Italian, Polish, Russian, Spanish, Swedish, Indonesian and Portuguese (Brazil). With English, that is the 15 languages.
+  - **Drafts:** every translation was machine-drafted and has not been reviewed by a person. The Language menu lists each as "· draft", and About says so. Each is complete (every key, the same placeholders, every plural form its language needs), and a test enforces that.
+  - **External resources:** the translations are not in the tools' code. A small loader, an index and one script per language sit beside the tool (like the optional fonts), and a language loads only when chosen. Without the pack, or if a language fails to load, the tool stays in English with no error.
+  - **Choosing:** a region matches its language, and Chinese is matched by script (`zh-TW` and `zh-HK` get Traditional).
+  - **Website:** the static pages' own controls (header, navigation, theme and language selectors, footer, filter counts) are translated too. The pages' content is not, and the earlier entry's "website controls" meant the tools' pages only.
+  - **Tests and builds:** test and render browsers now run with an English environment language, so a developer's own language cannot change what the English-name tests see.
+  - **Not done yet:** diagnostic messages that carry values stay English, and the full right-to-left CSS audit waits for a right-to-left language.
+  - **Specification:** `standard/presentation/interface-languages.md`.
+
 - Add interface languages, first part (vision aids part C).
   - **Catalogues:** every string in the viewer, designer, verifier and website controls now comes from a message catalogue, with English as the source. English is unchanged, and no test was edited.
   - **Choosing:** the saved choice wins, then `?lang=`, then the computer's languages, then English. View → Language lists each language in its own name. Switching is live, with no reload.
