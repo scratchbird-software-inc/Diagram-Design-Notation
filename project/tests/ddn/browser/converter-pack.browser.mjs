@@ -56,10 +56,25 @@ test('the command line converts Graphviz DOT too, exactly as the package does', 
     assert.match(run(['--list']).stdout, /Notations: mermaid, dot/);
 });
 
+test('the command line converts PlantUML, picks a diagram with --diagram, and lists the kinds', async () => {
+    const {fromPlantUml} = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+    const TWO = '@startuml\nAlice -> Bob : hi\n@enduml\n@startuml\nclass X\n@enduml\n';
+    const first = run(['plantuml', '-'], TWO);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromPlantUml(TWO).ddn);
+    assert.match(first.stderr, /\[unsupported\] line 4: Diagram 2 .* is not converted/);
+    const second = run(['plantuml', '-', '--diagram', '2'], TWO);
+    assert.equal(second.status, 0); assert.equal(second.stdout, fromPlantUml(TWO, {diagram: 2}).ddn);
+    assert.match(second.stdout, /class|uml\.structure/);
+    const none = run(['plantuml', '-'], '@startarchimate\n@endarchimate\n');
+    assert.equal(none.status, 1); assert.match(none.stderr, /Nothing was converted/);
+    const list = run(['--list']).stdout;
+    assert.match(list, /Notations: mermaid, dot \(Graphviz DOT\), plantuml/); assert.match(list, /PlantUML diagram kinds:[\s\S]*sequence[\s\S]*ebnf/);
+});
+
 test('the command-line tool exits 1 when nothing converts, 2 when misused, and lists the diagram types', () => {
     const unsupported = run(['mermaid', '-'], 'architecture-beta\n');
     assert.equal(unsupported.status, 1); assert.equal(unsupported.stdout, ''); assert.match(unsupported.stderr, /"architecture-beta" diagram is not supported yet[\s\S]*Nothing was converted/);
-    assert.equal(run([]).status, 2); assert.equal(run(['plantuml', 'x']).status, 2);
+    assert.equal(run([]).status, 2); assert.equal(run(['nonsense', 'x']).status, 2);
     const list = run(['--list']);
     assert.equal(list.status, 0); for (const word of ['flowchart', 'gantt', 'C4Deployment', 'architecture-beta']) assert.ok(list.stdout.includes(word), word);
 });

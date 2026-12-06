@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Convert PlantUML to DDN (converters, fourth part).
+  - **Twenty kinds:** sequence, class, object, entity, activity (new and old syntax), state, use case, component, deployment, C4, timing, mind map, WBS, Gantt, JSON, YAML, nwdiag, Chen ER, Salt wireframes and EBNF. Each becomes the DDN diagram type that fits it (listed in `standard/utilities/converters.md`); every conversion passes the verifier.
+  - **Shared writers:** the Mermaid sequence, class, ER, state, C4 and Gantt converters now expose their DDN writer, and the PlantUML converters call it, so both notations write the same DDN.
+  - **The preprocessor is not run:** comments and simple `!define` names are handled; `!include`, `!if`, functions, `skinparam`, themes and `hide`/`show` are reported as unsupported or dropped, with their lines.
+  - **Where:** the converter page has a PlantUML option (its new texts are translated into the 14 languages), the command line is `node ddn-convert.mjs plantuml diagram.puml` (`--diagram N` picks a diagram), and a "Coming from PlantUML?" page shows examples the converter wrote.
+  - **Verifier fix:** the review rule for activity fork and join bars matched `flow.forkjoin` as a join, so a fork bar (one flow in, several out) always failed review, including the shipped activity example. It no longer does.
+
 - Convert Graphviz DOT to DDN (converters, third part).
   - **What becomes what:** a plain graph or digraph becomes a generic DDN diagram (`ddn@1`), with a directed edge as a dependency arrow (source depends on target) and an undirected edge as a plain *associated* line. A two-way edge becomes two arrows. A digraph that uses flowchart shapes (`diamond`, `cylinder`, `parallelogram`) becomes a documented flowchart, written by the same code as the Mermaid flowchart converter (now shared).
   - **Carried:** names, labels (line breaks, `\N`, joined strings, HTML-like labels as text), edge labels, chains, `a -> {b c}`, clusters as groups, `rankdir`, `strict`, arrow directions. Colours, fonts, ports, `rank=same` and other styling and layout are reported as dropped, with their lines.

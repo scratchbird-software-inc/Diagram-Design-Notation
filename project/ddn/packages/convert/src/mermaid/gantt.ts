@@ -3,7 +3,7 @@
 // (from durations, "after" and "until") the way Mermaid does, and writes the results.
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
-const PROFILE = 'timeline.basic@1', DAY = 86_400_000;
+export const PROFILE = 'timeline.basic@1', DAY = 86_400_000;
 const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const FLAGS = new Set(['done', 'active', 'crit', 'milestone', 'vert']);
 const DURATION = /^(\d+(?:\.\d+)?)(ms|s|m|h|d|w|M|y)$/;
@@ -161,21 +161,38 @@ export function gantt(lines: Line[], title: string | undefined, notes: Notes): C
     for (const t of done) if (t.flags.has('vert')) notes.dropped(t.line, `${t.text}: the vertical-marker flag (vert) is not carried`);
     const withTime = done.some(t => t.start! % DAY !== 0 || t.end! % DAY !== 0);
     if (withTime) notes.approximated(done[0]!.line, 'Times of day are written as UTC timestamps (DDN does not accept times without a zone)');
+    return { ddn: writeSchedule(heading, done as unknown as ScheduledTask[], known as unknown as Map<string, ScheduledTask>, calendar ? { working, holidays } : undefined, withTime), diagram: 'gantt', profile: PROFILE, report: notes.list };
+}
+
+/** One task with its dates worked out, ready to be written as a DDN timeline record. */
+export interface ScheduledTask {
+    text: string; id?: string; section?: string; flags: Set<string>; start: number; end: number; duration?: string; until?: string;
+    /** ids (keys of `known`) of the tasks this one starts after: written as analysis.precedes relations. */
+    deps: string[];
+    /** Further fields kept in the task record (for example a completion percentage). */
+    extra?: Record<string, unknown>;
+}
+
+/**
+ * Write scheduled tasks as DDN text (timeline.basic@1). Shared with the PlantUML gantt converter. `calendar` is the business
+ * calendar the axis skips (ISO weekdays that work, and holiday dates); `withTime` writes UTC timestamps instead of dates.
+ */
+export function writeSchedule(heading: string | undefined, done: ScheduledTask[], known: Map<string, ScheduledTask>, calendar: { working: number[]; holidays: string[] } | undefined, withTime: boolean): string {
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(heading ?? 'Schedule');
     const nameOf = new Map(done.map(t => [t, names.fresh(t.text)]));
-    const relations: { from: Task; to: Task; name: string }[] = [];
+    const relations: { from: ScheduledTask; to: ScheduledTask; name: string }[] = [];
     for (const t of done) for (const ref of t.deps) { const from = known.get(ref)!; relations.push({ from, to: t, name: names.fresh(`${nameOf.get(from)!} before ${nameOf.get(t)!}`) }); }
     out.line(0, `view ${q(viewName)} as ${PROFILE}`).line(1, 'with');
-    out.block(2, { ...(calendar ? { calendar: { weekdays: working, ...(holidays.length ? { holidays } : {}) } } : {}), projection: { options: { ...(calendar ? { calendar: 'business' } : {}), records: done.map(t => ({ id: nameOf.get(t)! })), start: 'metadata.x_record.start', end: 'metadata.x_record.end', label: 'title', ...(relations.length ? { dependencies: relations.map(r => ({ id: r.name })) } : {}) } } });
+    out.block(2, { ...(calendar ? { calendar: { weekdays: calendar.working, ...(calendar.holidays.length ? { holidays: calendar.holidays } : {}) } } : {}), projection: { options: { ...(calendar ? { calendar: 'business' } : {}), records: done.map(t => ({ id: nameOf.get(t)! })), start: 'metadata.x_record.start', end: 'metadata.x_record.end', label: 'title', ...(relations.length ? { dependencies: relations.map(r => ({ id: r.name })) } : {}) } } });
     for (const t of done) {
         const name = nameOf.get(t)!, status = t.flags.has('done') ? 'done' : t.flags.has('active') ? 'active' : undefined;
         out.line(1, `element ${q(name)} as activity` + (name !== t.text ? ' : ' + q(t.text) : ''));
-        out.line(2, 'with').block(3, { id: name, metadata: { x_record: { start: iso(t.start!, withTime), end: iso(t.end!, withTime), ...(status ? { status } : {}), ...(t.flags.has('crit') ? { critical: true } : {}), ...(t.flags.has('milestone') ? { milestone: true } : {}), ...(t.id ? { task_id: t.id } : {}), ...(t.duration ? { duration: t.duration } : {}), ...(t.until ? { until: t.until } : {}), ...(t.section ? { section: t.section } : {}) } } });
+        out.line(2, 'with').block(3, { id: name, metadata: { x_record: { start: iso(t.start, withTime), end: iso(t.end, withTime), ...(status ? { status } : {}), ...(t.flags.has('crit') ? { critical: true } : {}), ...(t.flags.has('milestone') ? { milestone: true } : {}), ...(t.id ? { task_id: t.id } : {}), ...(t.duration ? { duration: t.duration } : {}), ...(t.until ? { until: t.until } : {}), ...(t.section ? { section: t.section } : {}), ...(t.extra ?? {}) } } });
     }
     for (const r of relations) {
         out.line(1, `connect ${q(nameOf.get(r.from)!)} to ${q(nameOf.get(r.to)!)} as analysis.precedes`);
         out.line(2, 'with').block(3, { id: r.name });
     }
-    return { ddn: out.toString(), diagram: 'gantt', profile: PROFILE, report: notes.list };
+    return out.toString();
 }

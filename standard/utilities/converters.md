@@ -20,7 +20,7 @@ other metadata is the job of the program that uses DDN.
 | Way | Notes |
 |---|---|
 | **The converter page** `ddn-converter.html` | One self-contained page with the converters inside, and its own size budget. Nothing is uploaded. Its text is translated like the other tools. |
-| **The command line** `ddn-convert.mjs` | Needs only Node. `node ddn-convert.mjs mermaid|dot <file> > out.ddn`; `-` reads standard input; `--out file` writes a file; `--quiet` silences the report; `--list` lists the diagram types. The report goes to standard error. Exit status 0: converted; 1: nothing converted; 2: bad use. |
+| **The command line** `ddn-convert.mjs` | Needs only Node. `node ddn-convert.mjs mermaid|dot|plantuml <file> > out.ddn`; `-` reads standard input; `--out file` writes a file; `--quiet` silences the report; `--list` lists the diagram types. The report goes to standard error. Exit status 0: converted; 1: nothing converted; 2: bad use. |
 | **An optional pack** `ddn-convert.js` + `convert/pack.js` | A tiny loader and one script with the converters, beside a tool page, like the optional fonts and languages. A page loads it on first use. |
 | **The designer** | *File › Import from Mermaid…* converts through the pack and opens the result as a new document, with the report beside it. Without the pack beside the page it says the pack was not found and converts nothing. |
 | **The browser API** | `DDN.fromMermaid(text)` in the designer pages returns a promise of the result, because it loads the pack. |
@@ -54,3 +54,30 @@ input keeps what was read before the error.
 
 Other notations (PlantUML, Structurizr, and further open formats with enough public documentation) follow the same shape:
 a function from text to a result, in the same pack, page and command line.
+
+## PlantUML
+
+The PlantUML converter reads the diagram kinds below. Meaning is carried; positions and styling are not.
+
+| PlantUML | DDN diagram type | Notes |
+|---|---|---|
+| Sequence | `uml.sequence@2` | Participants as lifelines; call, async, reply, create, delete, lost and found messages; gates; activation bars; `alt`/`opt`/`loop`/`par`/`critical`/`break`/`group` frames; `autonumber`. Notes, dividers, delays and boxes become comments. |
+| Class | `uml.structure@2` | Class, interface, enum and the stereotyped kinds; members with visibility, static and abstract; generics; packages; generalisation, realisation, association (with diamonds and multiplicities), dependency; association classes; lollipops. |
+| Object / map | `uml.object@2` | Slots in a table; links with multiplicities. |
+| Entity (IE) | `erd.crowfoot@1` | Attributes with keys; crow's-foot marks at both ends. A link with no marks is reported, not guessed. |
+| Activity (new and old syntax) | `uml.activity@2` | Actions, decisions, `while`/`repeat`/`switch`, fork/split bars, partitions and swimlanes, connectors, signals. |
+| State | `uml.statemachine@1` | Composite and concurrent states, choice/fork/join, history, entry/exit/do, guarded transitions. |
+| Use case | `uml.usecase@1` | Actors, use cases, `include`/`extend`, generalisation. |
+| Component | `uml.structure@2` (or `uml.composite@1` with ports) | Components, interfaces, ports, groups. |
+| Deployment | `uml.deployment@1` | Nodes, artifacts, components, communication paths. |
+| C4 (C4-PlantUML) | `c4.context@1`, `c4.container@1`, `c4.component@1`, `c4.dynamic@1`, `c4.deployment@1` | The level comes from the `!include` line. Same writer as the Mermaid C4 converter. |
+| Timing | `uml.timing@2` | Players with states over time, messages, constraints. |
+| Mind map, WBS | `mindmap.basic@1`, `wbs.tree@1` | Levels and sides. |
+| Gantt | `timeline.basic@1` | Dates are worked out and written, as in the Mermaid Gantt converter. |
+| JSON, YAML | `ddn@1` | Each object or array is a box with a table; nesting is a connection. |
+| nwdiag | `network.basic@1` | Networks as buses, nodes with addresses. |
+| Chen ER | `chen.basic@1`, `chen.binary@2` or `chen.nary@3` | Chosen by what the diagram uses. |
+| Salt | `wireframe.ui@2` | Labels, inputs, buttons, checkboxes, radios, drop-downs, tabs; the grid layout is DDN's. |
+| EBNF | `railroad.syntax@1` | One rule per production. |
+
+Reported as unsupported, not guessed: ArchiMate, ditaa, and the other PlantUML types that have no DDN counterpart. One diagram of a file converts at a time (`--diagram N` on the command line). The preprocessor is not run: `!include`, `!if`, functions and procedures are reported; simple `!define` names are expanded; `skinparam`, themes, `hide`/`show` and sprites are reported as dropped.

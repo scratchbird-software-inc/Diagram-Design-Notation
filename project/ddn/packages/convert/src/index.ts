@@ -22,6 +22,7 @@ import { packet } from './mermaid/packet.js';
 import { requirement } from './mermaid/requirement.js';
 import { c4 } from './mermaid/c4.js';
 export { fromDot } from './dot/dot.js';
+export { fromPlantUml, PLANTUML_KINDS, PLANTUML_UNSUPPORTED, type PlantUmlOptions } from './plantuml/index.js';
 export type { ConversionNote, ConversionResult } from './common.js';
 
 /** The Mermaid diagram types this converter reads, by their header word. */

@@ -1,15 +1,15 @@
 // Mermaid C4Context / C4Container / C4Component / C4Dynamic / C4Deployment → DDN C4 views (c4.context@1, c4.container@1, c4.component@1, c4.dynamic@1, c4.deployment@1).
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
-type Mode = 'context' | 'container' | 'component' | 'dynamic' | 'deployment';
+export type Mode = 'context' | 'container' | 'component' | 'dynamic' | 'deployment';
 const MODES: Record<string, Mode> = { c4context: 'context', c4container: 'container', c4component: 'component', c4dynamic: 'dynamic', c4deployment: 'deployment' };
-const PROFILES: Record<Mode, string> = { context: 'c4.context@1', container: 'c4.container@1', component: 'c4.component@1', dynamic: 'c4.dynamic@1', deployment: 'c4.deployment@1' };
+export const PROFILES: Record<Mode, string> = { context: 'c4.context@1', container: 'c4.container@1', component: 'c4.component@1', dynamic: 'c4.dynamic@1', deployment: 'c4.deployment@1' };
 
-type Kind = 'person' | 'system' | 'container' | 'component' | 'node';
-type Shape = '' | 'db' | 'queue';
-interface Node { alias: string; kind: Kind; shape: Shape; external: boolean; label: string; techn?: string; descr?: string; parent?: Boundary; line: number }
-interface Boundary { alias: string; label: string; role: 'enterprise' | 'system' | 'container' | 'boundary' | 'node'; techn?: string; descr?: string; parent?: Boundary; line: number }
-interface Rel { from: string; to: string; label?: string; techn?: string; index?: string; line: number }
+export type Kind = 'person' | 'system' | 'container' | 'component' | 'node';
+export type Shape = '' | 'db' | 'queue';
+export interface Node { alias: string; kind: Kind; shape: Shape; external: boolean; label: string; techn?: string; descr?: string; parent?: Boundary; line: number }
+export interface Boundary { alias: string; label: string; role: 'enterprise' | 'system' | 'container' | 'boundary' | 'node'; techn?: string; descr?: string; parent?: Boundary; line: number }
+export interface Rel { from: string; to: string; label?: string; techn?: string; index?: string; line: number }
 
 // Element functions: name pattern → [kind, positional argument names].
 const ELEMENT = /^(Person|System|Container|Component)(Db|Queue)?(_Ext)?$/;
@@ -90,10 +90,11 @@ export function c4(lines: Line[], title: string | undefined, notes: Notes): Conv
     for (const nd of nodes.values()) if (nd.parent && nd.parent.alias.endsWith('#')) { notes.unsupported(nd.line, `${nd.alias}: a container opened with "{" is not a boundary; it is treated as the enclosing level`); delete (nd as { parent?: Boundary }).parent; }
     if (!nodes.size && !boundaries.size) return { ddn: '', diagram: header || 'C4Context', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: `The ${header || 'C4'} diagram has no elements to convert` }] };
 
-    return build(mode, profile, header, heading, nodes, boundaries, rels, notes);
+    return writeC4(mode, profile, header, heading, nodes, boundaries, rels, notes);
 }
 
-function build(mode: Mode, profile: string, header: string, heading: string | undefined, nodes: Map<string, Node>, boundaries: Map<string, Boundary>, rels: Rel[], notes: Notes): ConversionResult {
+/** Write the DDN for a C4 model (elements, boundaries, relationships); shared with the PlantUML converter. */
+export function writeC4(mode: Mode, profile: string, header: string, heading: string | undefined, nodes: Map<string, Node>, boundaries: Map<string, Boundary>, rels: Rel[], notes: Notes): ConversionResult {
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(heading ?? 'C4 view');
     const roleOf = new Map<string, string>();      // alias → DDN role

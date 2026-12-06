@@ -259,7 +259,7 @@ export function completeProfileDiagnostics(view, records, review = false) {
                 issue('DDN-ACTIVITY-FAN', 'Fork/join requires a valid split or join fan', n.ref);
             if (/merge$/.test(role(n)) && review && (ins.length < 2 || outs.length !== 1))
                 issue('DDN-ACTIVITY-MERGE', 'Merge requires at least two incoming and exactly one outgoing flow', n.ref);
-            if (/fork$/.test(role(n)) && review && (ins.length !== 1 || outs.length < 2) || /join$/.test(role(n)) && review && (ins.length < 2 || outs.length !== 1))
+            if (/fork$/.test(role(n)) && review && (ins.length !== 1 || outs.length < 2) || /(?<!fork)join$/.test(role(n)) && review && (ins.length < 2 || outs.length !== 1))
                 issue('DDN-ACTIVITY-FAN', 'Fork and join fan counts are invalid', n.ref);
         }
         const reachable = (origins, reverse) => { const visited = new Set(origins.map(key)), queue = [...origins]; for (let i = 0; i < queue.length; i++)
