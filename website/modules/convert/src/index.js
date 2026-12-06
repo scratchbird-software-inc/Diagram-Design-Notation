@@ -21,6 +21,7 @@ import { block } from './mermaid/block.js';
 import { packet } from './mermaid/packet.js';
 import { requirement } from './mermaid/requirement.js';
 import { c4 } from './mermaid/c4.js';
+export { fromDot } from './dot/dot.js';
 /** The Mermaid diagram types this converter reads, by their header word. */
 export const MERMAID_TYPES = ['flowchart', 'graph', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'stateDiagram-v2', 'erDiagram',
     'pie', 'xychart-beta', 'xychart', 'sankey-beta', 'sankey', 'quadrantChart', 'radar-beta', 'treemap-beta', 'mindmap', 'timeline', 'journey', 'gantt', 'gitGraph',

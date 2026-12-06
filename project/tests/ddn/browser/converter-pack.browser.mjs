@@ -45,10 +45,21 @@ test('the command-line tool converts exactly what the package converts, and says
     } finally { rmSync(dir, {recursive: true, force: true}); }
 });
 
+test('the command line converts Graphviz DOT too, exactly as the package does', async () => {
+    const {fromDot} = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+    const DOT = 'digraph g { rankdir=LR; a -> b [label="x"]; b -> c; }';
+    const r = run(['dot', '-'], DOT);
+    assert.equal(r.status, 0); assert.equal(r.stdout, fromDot(DOT).ddn);
+    assert.match(r.stderr, /\[approximated\] line 1: A DOT edge carries no meaning beyond its direction/);
+    const bad = run(['dot', '-'], 'not a graph');
+    assert.equal(bad.status, 1); assert.match(bad.stderr, /No "graph" or "digraph" found[\s\S]*Nothing was converted/);
+    assert.match(run(['--list']).stdout, /Notations: mermaid, dot/);
+});
+
 test('the command-line tool exits 1 when nothing converts, 2 when misused, and lists the diagram types', () => {
     const unsupported = run(['mermaid', '-'], 'architecture-beta\n');
     assert.equal(unsupported.status, 1); assert.equal(unsupported.stdout, ''); assert.match(unsupported.stderr, /"architecture-beta" diagram is not supported yet[\s\S]*Nothing was converted/);
-    assert.equal(run([]).status, 2); assert.equal(run(['dot', 'x']).status, 2);
+    assert.equal(run([]).status, 2); assert.equal(run(['plantuml', 'x']).status, 2);
     const list = run(['--list']);
     assert.equal(list.status, 0); for (const word of ['flowchart', 'gantt', 'C4Deployment', 'architecture-beta']) assert.ok(list.stdout.includes(word), word);
 });

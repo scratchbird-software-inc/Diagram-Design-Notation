@@ -25,8 +25,8 @@ textarea{width:100%;min-height:340px;padding:10px;font:13px/1.45 ui-monospace,SF
 <body><main>
 <header><h1 ${K('converter.title')}>${T('converter.title')}</h1><label class="lang" hidden><span ${K('converter.language')}>${T('converter.language')}</span> <select data-language aria-label="${T('converter.language')}" ${K('converter.language', 'aria-label')}></select></label></header>
 <p class="lead" ${K('converter.tagline')}>${T('converter.tagline')}</p>
-<div class="bar"><div><label for="notation" ${K('converter.notation')}>${T('converter.notation')}</label><select id="notation"><option value="mermaid" ${K('converter.notation.mermaid')}>${T('converter.notation.mermaid')}</option></select></div>
-<button type="button" id="open" ${K('converter.open')}>${T('converter.open')}</button><input type="file" id="file" accept=".mmd,.md,.txt,text/plain" hidden>
+<div class="bar"><div><label for="notation" ${K('converter.notation')}>${T('converter.notation')}</label><select id="notation"><option value="mermaid" ${K('converter.notation.mermaid')}>${T('converter.notation.mermaid')}</option><option value="dot" ${K('converter.notation.dot')}>${T('converter.notation.dot')}</option></select></div>
+<button type="button" id="open" ${K('converter.open')}>${T('converter.open')}</button><input type="file" id="file" accept=".mmd,.dot,.gv,.md,.txt,text/plain" hidden>
 <button type="button" id="convert" data-primary ${K('converter.convert')}>${T('converter.convert')}</button></div>
 <div class="cols"><div><label for="input" ${K('converter.input')}>${T('converter.input')}</label><textarea id="input" spellcheck="false" placeholder="${T('converter.input.placeholder')}" ${K('converter.input.placeholder', 'placeholder')}></textarea></div>
 <div><label for="output" ${K('converter.output')}>${T('converter.output')}</label><textarea id="output" spellcheck="false" readonly></textarea>
@@ -71,13 +71,14 @@ function converterPageScript(english) {
  };
  const use = async next => { const loaded = next === 'en' ? {} : await window.DDN_LOAD_LANGUAGE?.(next); if (next !== 'en' && !loaded) { locale = 'en'; messages = {}; } else { locale = next; messages = loaded; } apply(); const select = document.querySelector('[data-language]'); if (select) select.value = locale; render(); };
  const converters = () => globalThis.DDN_CONVERTERS?.();
- const showSupported = () => { const c = converters(); $('supported').textContent = c ? t('converter.supported', { list: c.MERMAID_TYPES.join(', ') }) : ''; };
+ const notation = () => $('notation').value, notationName = () => t('converter.notation.' + notation());
+ const showSupported = () => { const c = converters(); $('supported').textContent = !c ? '' : notation() === 'dot' ? t('converter.supported.dot') : t('converter.supported', { list: c.MERMAID_TYPES.join(', ') }); $('input').placeholder = t(notation() === 'dot' ? 'converter.input.placeholder.dot' : 'converter.input.placeholder'); };
  let result;
  function render() {
   const body = $('report-body'), section = $('report'), status = $('status');
   body.replaceChildren();
   if (!result) { section.hidden = true; status.textContent = ''; return; }
-  status.textContent = result.ddn ? t('converter.status.converted', { diagram: result.diagram, profile: result.profile ?? '' }) : t('converter.status.nothing');
+  status.textContent = result.ddn ? t('converter.status.converted', { notation: notationName(), diagram: result.diagram, profile: result.profile ?? '' }) : t('converter.status.nothing');
   section.hidden = false;
   if (!result.report.length) { const p = document.createElement('p'); p.textContent = t('converter.report.none'); body.append(p); return; }
   const intro = document.createElement('p'); intro.textContent = t('converter.report.intro'); body.append(intro);
@@ -88,10 +89,11 @@ function converterPageScript(english) {
  function convert() {
   const text = $('input').value, c = converters();
   if (!text.trim()) { result = undefined; $('output').value = ''; lastDdn = ''; $('status').textContent = t('converter.status.empty'); $('report').hidden = true; $('copy').disabled = $('download').disabled = true; return; }
-  result = c ? c.fromMermaid(text) : { ddn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'The converters did not load.' }] };
+  result = c ? (notation() === 'dot' ? c.fromDot(text) : c.fromMermaid(text)) : { ddn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'The converters did not load.' }] };
   lastDdn = result.ddn; $('output').value = result.ddn; $('copy').disabled = $('download').disabled = !result.ddn; render();
  }
  $('convert').addEventListener('click', convert);
+ $('notation').addEventListener('change', () => { showSupported(); result = undefined; render(); });
  $('open').addEventListener('click', () => $('file').click());
  $('file').addEventListener('change', async () => { const file = $('file').files?.[0]; if (!file) return; $('input').value = await file.text(); $('file').value = ''; convert(); });
  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(lastDdn); } catch { $('output').select(); document.execCommand?.('copy'); } $('status').textContent = t('converter.copied'); });

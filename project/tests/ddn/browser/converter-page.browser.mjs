@@ -81,3 +81,18 @@ test('the page is translated from the language pack: ?lang= and the selector cha
     assert.equal(await page.locator('#status').textContent(), 'Nothing was converted.', 'the status line follows the language');
     assert.deepEqual(errors, []);
 });
+
+test('the notation selector switches to Graphviz DOT: its own hint, its own supported line, and a converted graph', async () => {
+    await open();
+    await page.locator('#notation').selectOption('dot');
+    assert.equal(await page.getByLabel('Diagram text').getAttribute('placeholder'), 'Paste a Graphviz DOT graph here');
+    assert.match(await page.locator('#supported').textContent(), /Reads DOT graphs and digraphs/);
+    await page.getByLabel('Diagram text').fill('digraph build { app -> lib [label="links"]; app -> util; }');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /connect "app" to "lib" as depends : "links"/);
+    assert.equal(await page.locator('#status').textContent(), 'Converted a Graphviz DOT digraph to DDN (ddn@1).');
+    await page.locator('#notation').selectOption('mermaid');
+    assert.match(await page.locator('#supported').textContent(), /Supported Mermaid diagrams/);
+    assert.equal(await page.getByLabel('DDN text').inputValue() !== '', true, 'the result stays until the next conversion');
+    assert.deepEqual(errors, []);
+});
