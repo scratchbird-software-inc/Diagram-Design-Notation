@@ -67,3 +67,61 @@ They are not offered in the Language menu unless one is already in use (`?lang=e
 A diagnostic keeps its stable `code` and its English `message`. On screen, the tools show the catalogue's template
 for `diagnostic.<code>` when there is one, and the English message otherwise. A diagnostic that carries values needs
 a parameter field and a template with placeholders.
+
+## The language pack
+
+Translations are **external resources**, not part of the tools' code, so a page loads only the language the reader
+chose and the tools stay small. English is the only catalogue built into the code, and it is always the fallback.
+
+- **Files.** A pack is a loader script `ddn-languages.js`, an index `ddn-languages-index.json` and one script per
+  language, `languages/<locale>.js`. They sit beside the tool page (the viewer, designer and verifier downloads, the
+  modular download and the website), like the optional fonts, so the pages also work from local files.
+- **Loader.** The loader lists the languages (`DDN_LANGUAGES`: locale, the language's own name, direction, whether it
+  is a draft) and loads one on request (`DDN_LOAD_LANGUAGE`). It carries no catalogue.
+- **Without the pack,** or if a language cannot be loaded, the interface stays in English, with no error. A saved
+  choice is kept and retried next time. The page's `lang` always names the language that is actually on screen.
+- **If the index arrives late,** after the tool has started, the language is chosen once more, unless the reader has
+  already picked one.
+- **Choosing by script.** A region matches its language (`fr-CA` gets `fr`; `pt-PT` gets `pt-BR`). Chinese is matched
+  by script: `zh-TW`, `zh-HK` and `zh-MO` get Traditional, `zh-CN`, `zh-SG` and a bare `zh` get Simplified.
+
+### Languages shipped
+
+English, Chinese (Simplified `zh-Hans`, Traditional `zh-Hant`), Japanese, Korean, Czech, French, German, Italian,
+Polish, Russian, Spanish, Swedish, Indonesian and Portuguese (Brazil): English plus 14 translations.
+
+### Drafts
+
+Every translation was **machine-drafted and has not been reviewed by a person**. The product says so: the Language menu
+lists it as “<name> · draft” (in the reader's language), and About says it again. A language's `draft` flag is removed
+only when a person has reviewed it. A reviewer needs the language's `_glossary.json` (its chosen terms) and the English
+source files in `project/ddn/assets/languages/en/`.
+
+### What a language must have
+
+A test holds every shipped language, drafts included, to the same standard:
+- **every English key** is translated (no gaps);
+- **the same placeholders** in every text (a plural form may use any placeholder of its group);
+- **every plural form the language needs** (`Intl.PluralRules` lists them: Russian needs `one`, `few`, `many`, `other`);
+- a closing `…` is kept (it marks a menu item that opens a dialog);
+- the terms that are never translated (DDN, Mermaid, SVG, PNG, JSON, CSS, ScratchBird Software Inc., ScratchWeaver, …)
+  stay as written.
+
+Each translation records a short fingerprint of the English text it was made from (`_source.json`), so a later change
+to the English shows which translations are out of date.
+
+### The website
+
+The website's own controls (header, navigation, theme and language selectors, menu button, project bar, footer and
+filter counts) are translated from the same pack, in a `website` group of keys. The pages are generated from the
+English catalogue (`en/website.json`), so the English page text cannot drift from it. **The pages' content is not
+translated.** The reader's choice is shared with the tools (`localStorage` key `ddn.language.v1`).
+
+## Not yet done
+
+- **Diagnostic parameters.** Diagnostics that carry values (a name, a count) are shown in English, because the
+  diagnostic has no field for its values yet. Four static ones have templates.
+- **Right-to-left CSS.** None of the 14 translations is right to left. The interface mirrors through the page
+  direction and logical properties where they were used, but a full audit of physical `left` and `right` rules waits
+  for a right-to-left language.
+- **Open dialogs** keep the language they opened in until closed, and past messages are not redrawn.

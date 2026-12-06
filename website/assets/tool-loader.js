@@ -5,4 +5,4 @@
 const mode=query.get('mode');const requested=query.get('example')||(mode==='design'?null:catalogue.corpus[0].entry);
 if(requested!==null&&!allowed.has(requested)){document.querySelector('[role="status"]').textContent='Unknown example: '+requested;return;}
 const load=src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(Error('Unable to load '+src));document.body.append(script);});
-(requested===null?Promise.resolve():load('../'+requested+'.js')).then(()=>load('../assets/ddn-fonts.js')).then(()=>load('../assets/ddn-runtime.js')).catch(error=>{const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=error.message;document.body.append(p);});})();
+(requested===null?Promise.resolve():load('../'+requested+'.js')).then(()=>load('../assets/ddn-fonts.js')).then(()=>load('../assets/ddn-languages.js').catch(()=>undefined)).then(()=>load('../assets/ddn-runtime.js')).catch(error=>{const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=error.message;document.body.append(p);});})();

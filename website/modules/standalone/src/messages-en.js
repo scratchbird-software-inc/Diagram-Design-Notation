@@ -2,6 +2,8 @@
 import { registerCatalogue } from '../../viewer/src/i18n.js';
 export const shellMessages = {
     'shell.menu.language': 'Language',
+    'shell.language.draft': '{name} · draft',
+    'shell.about.draftLanguage': 'This {name} translation is machine-drafted and has not yet been reviewed by a person. Expect wording that differs from what a reviewed translation would say.',
     'shell.language.pseudoAccented': 'Pseudo-locale (accented, longer)',
     'shell.language.pseudoRtl': 'Pseudo-locale (right to left)',
     'shell.title.designer': 'DDN Designer',

@@ -2191,7 +2191,7 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
             for (const format of DOCUMENT_OUTPUTS) output.add(new Option(format.toUpperCase(), format));
             const outputLabel = document.createElement('label'); outputLabel.append(t('designer.doc.output'), output); body.append(outputLabel);
             const include = document.createElement('input'); include.type = 'checkbox'; include.checked = !!source && str(source.record.kind) !== 'document';
-            const includeLabel = document.createElement('label'); includeLabel.append(include, source ? t('designer.doc.includeView', { name: titleOf(source.record) }) : t('designer.doc.include')); include.disabled = !source || str(source.record.kind) === 'document';
+            const includeLabel = document.createElement('label'); includeLabel.append(include, ' ' + (source ? t('designer.doc.includeView', { name: titleOf(source.record) }) : t('designer.doc.include'))); include.disabled = !source || str(source.record.kind) === 'document';
             body.append(includeLabel);
             const note = document.createElement('p'); note.className = 'ddn-dock-help';
             note.textContent = t('designer.doc.note');

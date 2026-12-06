@@ -14,7 +14,7 @@ import {replaceKeepingCaret} from '../../viewer/src/text-area.js';
 import {findUICommand, commandEnabled, UI_COMMANDS_CHANGED} from '../../viewer/src/ui-commands.js';
 import {floatPanel, type Detached} from '../../viewer/src/popout.js';
 import {createMenuBar, openPopupMenu, type MenuItem, type MenuSpec} from './menus.js';
-import {diagnosticText, availableLocales, chooseLocale, currentLocale, directionOf, label as setLabel, onLocaleChange, relabel, setLocale, t, PSEUDO_LOCALES} from '../../viewer/src/i18n.js';
+import {displayedLocale, languageInfo, onLanguageIndex, diagnosticText, availableLocales, chooseLocale, currentLocale, directionOf, label as setLabel, onLocaleChange, relabel, setLocale, t, PSEUDO_LOCALES} from '../../viewer/src/i18n.js';
 import {shellMessages} from './messages-en.js';
 import './messages-diagnostics-en.js';
 
@@ -65,12 +65,25 @@ export function mountShell(factories: ShellFactories): void {
     // Interface language (part C): a saved choice wins, then ?lang=, then the computer's languages, then English.
     // The page direction follows the language; the diagram itself stays left to right.
     const LANGUAGE_KEY = 'ddn.language.v1';
-    const applyLanguage = (locale: string) => { setLocale(locale); doc.documentElement.lang = locale; doc.documentElement.dir = directionOf(locale); };
-    applyLanguage(chooseLocale({saved: (() => { try { return localStorage.getItem(LANGUAGE_KEY); } catch { return null; } })(), requested: query.get('lang'), preferred: doc.defaultView?.navigator.languages ?? []}));
-    const languageName = (locale: string): string => locale === 'en-XA' ? t('shell.language.pseudoAccented') : locale === 'ar-XB' ? t('shell.language.pseudoRtl') : (() => { try { return new Intl.DisplayNames([locale], {type: 'language'}).of(locale) ?? locale; } catch { return locale; } })();
+    // The page's lang and dir describe what is on screen: English until an external language has loaded.
+    const syncDocument = () => { const shown = displayedLocale(); doc.documentElement.lang = shown; doc.documentElement.dir = directionOf(shown); };
+    const applyLanguage = (locale: string) => { setLocale(locale); syncDocument(); };
+    const wantedLocale = () => chooseLocale({saved: (() => { try { return localStorage.getItem(LANGUAGE_KEY); } catch { return null; } })(), requested: query.get('lang'), preferred: doc.defaultView?.navigator.languages ?? []});
+    applyLanguage(wantedLocale());
+    // The translations are an optional pack beside the tool. If its index arrives after startup, choose again once,
+    // unless the reader has already picked a language.
+    let languagePicked = false;
+    onLanguageIndex(() => { if (languagePicked) return; const next = wantedLocale(); if (next !== currentLocale()) applyLanguage(next); });
+    // Each language is listed in its own name (from the pack's index, else Intl); a draft translation says so.
+    const languageName = (locale: string): string => {
+        if (locale === 'en-XA') return t('shell.language.pseudoAccented');
+        if (locale === 'ar-XB') return t('shell.language.pseudoRtl');
+        const info = languageInfo(locale), name = info?.name ?? (() => { try { return new Intl.DisplayNames([locale], {type: 'language'}).of(locale) ?? locale; } catch { return locale; } })();
+        return info?.draft ? t('shell.language.draft', {name}) : name;
+    };
     /** Empty a labelled element and forget its key, so a later language change does not bring the old text back. */
     const clearLabel = (element: Element) => { element.textContent = ''; element.removeAttribute('data-ddn-i18n'); element.removeAttribute('data-ddn-i18n-params'); };
-    const chooseLanguage = (locale: string) => { applyLanguage(locale); try { localStorage.setItem(LANGUAGE_KEY, locale); } catch { /* Preferences are optional. */ } };
+    const chooseLanguage = (locale: string) => { languagePicked = true; applyLanguage(locale); try { localStorage.setItem(LANGUAGE_KEY, locale); } catch { /* Preferences are optional. */ } };
     const display: {theme?: UIThemeName | 'system'; presentation?: UIPresentationName; textScale?: number; focusWidth?: number} = (() => { try { return JSON.parse(localStorage.getItem(DISPLAY_KEY) ?? '{}') ?? {}; } catch { return {}; } })();
     // The earlier "High contrast" switch becomes the high-contrast profile, so a saved choice is kept.
     try { if (!display.presentation && JSON.parse(localStorage.getItem('ddn.view.v1') ?? '{}')?.contrast) display.presentation = host?.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'contrast-dark' : 'contrast-light'; } catch { /* Preferences are optional. */ }
@@ -1186,6 +1199,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             t('shell.about.tool', {tool: '@' + titleKey, edition: factories.edition === 'complete' ? '@shell.about.edition.complete' : '@shell.about.edition.native'}),
             t('shell.about.local'),
             t('shell.about.licence'),
+            ...(languageInfo(currentLocale())?.draft ? [t('shell.about.draftLanguage', {name: languageInfo(currentLocale())!.name})] : []),
         ];
         for (const text of lines) { const p = doc.createElement('p'); p.textContent = text; dialog.body.append(p); }
         const link = doc.createElement('a'); link.href = 'https://scratchbird.ca'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'scratchbird.ca'; dialog.body.append(link);
@@ -1355,7 +1369,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     const menuBar = createMenuBar(doc, menuSpecs, {get label() { return t(isDesigner ? 'shell.menubar.designer' : isVerifier ? 'shell.menubar.verifier' : 'shell.menubar.viewer'); }, onError: showError});
     bar.insertBefore(menuBar.element, siteSlot);
     let menuFrame = 0;
-    onLocaleChange(() => { relabel(doc.body); menuBar.refresh(); if (statusKey && !status.classList.contains('app-error')) statusText.textContent = t(statusKey); });
+    onLocaleChange(() => { syncDocument(); relabel(doc.body); menuBar.refresh(); if (statusKey && !status.classList.contains('app-error')) statusText.textContent = t(statusKey); });
     refreshMenus = () => { if (menuFrame || !menuBar.isOpen()) return; menuFrame = requestAnimationFrame(() => { menuFrame = 0; menuBar.refresh(); }); };
     // ----- Status bar zoom control -----
     const zoomGroup = doc.createElement('div');

@@ -14,4 +14,6 @@ GitHub Actions runs standalone checks before publishing Pages on main. A manuall
 
 For deeply nested checkout paths, set `DDN_TEMP_ROOT` to an owned short temporary directory before browser commands; Chromium has platform path-length limits for its temporary sockets. Other generated outputs remain under `.work`.
 
+Interface languages live in `project/ddn/assets/languages/`: the English source in `en/` (regenerate it with `node project/ddn/tooling/language-source.mjs` after changing a catalogue in the code), one folder per translation, and `manifest.json`. Check a translation with `DDN_LANGUAGE_ONLY=fr node --test project/tests/ddn/verification/language-catalogues.test.mjs`, and record the English it was made from with `--stamp <locale>`. A translation stays marked as a draft until a person has reviewed it. The workspace runner (`tooling/run.sh`) runs test and render browsers with an English environment language; if you run a browser test directly with `node --test`, set `LANG=en_US.UTF-8 LANGUAGE=en_US` so your own language does not change the interface the tests expect.
+
 Agents follow [AGENTS.md](AGENTS.md): they keep working files in their own work area outside the repository and build in a disposable checkout. Keep generated logs, profiles, caches and temporary files out of maintained source.

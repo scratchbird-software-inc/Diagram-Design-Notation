@@ -1,6 +1,72 @@
 /* Local navigation, interface preferences and static content filtering. */
 (() => {
     'use strict';
+    // ----- Interface language: the page's own controls only (navigation, theme, menu, footer, filter counts). The pages'
+    // content is not translated. The choice is shared with the tools (localStorage ddn.language.v1, ?lang=), and the
+    // languages come from the optional pack (assets/ddn-languages.js). Without it everything stays English.
+    const languageKey = 'ddn.language.v1';
+    const english = {'web.filter.matching#one': '{count} matching entry', 'web.filter.matching#other': '{count} matching entries', 'web.language.draft': '{name} · draft'};
+    let locale = 'en', messages = {};
+    const index = () => Array.isArray(window.DDN_LANGUAGES) ? window.DDN_LANGUAGES : [];
+    const parts = tag => { try { const maximal = new Intl.Locale(tag).maximize(); return {language: maximal.language, script: maximal.script || ''}; } catch { return undefined; } };
+    /** Same matching as the tools: exact, then the same language (Chinese by script, so zh-TW is Traditional). */
+    const match = tag => {
+        if (!tag) return undefined;
+        const available = index().map(entry => entry.locale), exact = available.find(a => a.toLowerCase() === tag.toLowerCase());
+        if (exact) return exact;
+        const wanted = parts(tag);
+        if (!wanted) return undefined;
+        const same = available.filter(a => parts(a)?.language === wanted.language);
+        return same.find(a => parts(a)?.script === wanted.script) || (wanted.language === 'zh' ? undefined : same[0]);
+    };
+    const wanted = () => {
+        let saved = null; try { saved = localStorage.getItem(languageKey); } catch { /* optional */ }
+        return match(saved) || match(new URLSearchParams(location.search).get('lang')) || (navigator.languages || []).map(match).find(Boolean) || 'en';
+    };
+    const translate = (key, params = {}) => {
+        let template = messages[key];
+        if (template === undefined && typeof params.count === 'number') { const category = new Intl.PluralRules(locale === 'en' ? 'en' : locale).select(params.count); template = messages[key + '#' + category] ?? messages[key + '#other'] ?? english[key + '#' + category] ?? english[key + '#other']; }
+        template = template ?? messages[key] ?? english[key] ?? key;
+        return template.replace(/\{(\w+)\}/g, (whole, name) => name in params ? String(params[name]) : whole);
+    };
+    /** Put each tagged element's catalogue text on it, remembering its English text so English is always the fallback. */
+    function applyLanguage() {
+        for (const element of document.querySelectorAll('[data-ddn-i18n]')) {
+            if (element.dataset.ddnDefault === undefined) element.dataset.ddnDefault = element.textContent;
+            element.textContent = messages[element.dataset.ddnI18n] ?? element.dataset.ddnDefault;
+        }
+        for (const attribute of ['aria-label', 'title']) for (const element of document.querySelectorAll(`[data-ddn-i18n-${attribute}]`)) {
+            const store = 'ddnDefault' + attribute.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
+            if (element.dataset[store] === undefined) element.dataset[store] = element.getAttribute(attribute) || '';
+            element.setAttribute(attribute, messages[element.getAttribute(`data-ddn-i18n-${attribute}`)] ?? element.dataset[store]);
+        }
+        // A sentence with links in it: the template's {name} slots take the page's own link elements, in the new order.
+        for (const element of document.querySelectorAll('[data-ddn-i18n-slots]')) {
+            if (!element.__slots) element.__slots = {default: element.cloneNode(true), nodes: Object.fromEntries([...element.querySelectorAll('[data-slot]')].map(node => [node.dataset.slot, node]))};
+            const template = messages[element.getAttribute('data-ddn-i18n-slots')];
+            if (template === undefined) { element.replaceChildren(...[...element.__slots.default.childNodes].map(node => node.cloneNode(true)).map(node => { const slot = node.dataset?.slot; return slot ? element.__slots.nodes[slot] : node; })); continue; }
+            element.replaceChildren(...template.split(/(\{\w+\})/).filter(Boolean).map(piece => { const slot = /^\{(\w+)\}$/.exec(piece)?.[1]; return slot && element.__slots.nodes[slot] ? element.__slots.nodes[slot] : document.createTextNode(piece); }));
+        }
+        document.documentElement.lang = locale;
+        document.documentElement.dir = index().find(entry => entry.locale === locale)?.direction || 'ltr';
+        applyLanguage.listeners?.forEach(listener => listener());
+    }
+    async function useLanguage(next) {
+        const loaded = next === 'en' ? {} : await window.DDN_LOAD_LANGUAGE?.(next);
+        if (next !== 'en' && !loaded) { locale = 'en'; messages = {}; } else { locale = next; messages = loaded; }
+        applyLanguage();
+        const select = document.querySelector('[data-site-language]');
+        if (select) select.value = locale === next ? next : 'en';
+    }
+    // The selector lists English and the pack's languages, each in its own name; it stays hidden without a pack.
+    const languageSelect = document.querySelector('[data-site-language]');
+    if (languageSelect && index().length) {
+        languageSelect.append(new Option('English', 'en'));
+        for (const entry of index()) languageSelect.append(new Option(entry.draft ? translate('web.language.draft', {name: entry.name}) : entry.name, entry.locale));
+        languageSelect.closest('label').hidden = false;
+        languageSelect.addEventListener('change', () => { try { localStorage.setItem(languageKey, languageSelect.value); } catch { /* optional */ } void useLanguage(languageSelect.value); });
+    }
+    void useLanguage(wanted());
     const themes = ['system', 'light', 'dark', 'midnight', 'warm', 'contrast-light', 'contrast-dark'];
     const darkThemes = ['dark', 'midnight', 'contrast-dark'];
     const preferenceKey = 'ddn.interface.v1';
@@ -64,7 +130,7 @@
             }
             for (const section of target.querySelectorAll('[data-filter-section]')) section.hidden = !section.querySelector('[data-search]:not([hidden])');
             const count = document.getElementById(input.dataset.count);
-            if (count) count.textContent = `${shown} matching entries`;
+            if (count) count.textContent = translate('web.filter.matching', {count: shown});
         });
     }
 })();
