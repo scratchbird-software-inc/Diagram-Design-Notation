@@ -1,3 +1,4 @@
+import { contrastRatio as sharedContrastRatio } from '../../defaults/src/index.js';
 /** Interface preferences only: these tokens never enter a DDN document. */
 export const UI_THEME_NAMES = ['light', 'dark', 'midnight', 'warm', 'contrast-light', 'contrast-dark'] as const;
 export type UIThemeName = typeof UI_THEME_NAMES[number];
@@ -144,15 +145,11 @@ export interface UIPreferences {
 }
 export interface AppliedUIPreferences { readonly theme: UIThemeName; readonly presentation: Exclude<UIPresentationName, 'system'>; readonly reduceMotion: boolean }
 
-/** WCAG 2 contrast ratio of two #rrggbb colours (1 to 21). */
+/** WCAG 2 contrast ratio of two #rrggbb colours (1 to 21); the same calculation the diagram renderer uses. */
 export function contrastRatio(foreground: string, background: string): number {
-    const luminance = (hex: string) => {
-        const value = /^#([\da-f]{6})/i.exec(hex)?.[1]; if (!value) throw new Error('Expected a #rrggbb colour: ' + hex);
-        const [r, g, b] = [0, 2, 4].map(i => { const c = parseInt(value.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
-        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-    };
-    const [a, b] = [luminance(foreground), luminance(background)].sort((x, y) => y - x);
-    return (a! + 0.05) / (b! + 0.05);
+    const ratio = sharedContrastRatio(foreground.slice(0, 7), background.slice(0, 7));
+    if (ratio === undefined) throw new Error('Expected #rrggbb colours: ' + foreground + ', ' + background);
+    return ratio;
 }
 /** The colours of a theme, by token name, for checking and repair. */
 export function uiThemeColours(name: UIThemeName): Readonly<Record<string, string>> {

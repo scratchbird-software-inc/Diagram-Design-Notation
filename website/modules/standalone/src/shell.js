@@ -55,6 +55,9 @@ export function mountShell(factories) {
         displayApplied = applyUIPreferences(doc.body, displayPreferences());
     } return displayApplied; };
     applyDisplay();
+    // Vision aids (part B): a reader in a high-contrast display (chosen, or followed from the computer) sees every
+    // diagram in the matching high-contrast theme. The file is unchanged, and exports keep the file's own theme.
+    const readerTheme = () => displayApplied.theme === 'contrast-dark' ? 'high-contrast-dark' : displayApplied.theme === 'contrast-light' ? 'high-contrast-light' : undefined;
     let displayChanged = () => undefined;
     watchUIPreferences(doc.body, displayPreferences, applied => { displayApplied = applied; displayChanged(); });
     const isDesigner = factories.mode === 'designer', isVerifier = factories.mode === 'verifier';
@@ -991,6 +994,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
             return;
         const attached = factories.viewer(surface, { runtimeOptions: factories.options(), assets: assetProvider, ...(diagramOnly ? { controls: 'host' } : {}) });
         viewer = attached;
+        attached.setReaderTheme(readerTheme());
         if (factories.designer)
             designer = factories.designer(attached);
         attached.subscribe(event => {
@@ -1447,6 +1451,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         dialog.body.append(link);
     };
     const applyViewSettings = (redraw = true) => {
+        viewer?.setReaderTheme(readerTheme());
         if (isDesigner)
             surface.dataset.ddnMenus = '';
         surface.dataset.ddnGrid = viewPrefs.grid ? 'on' : 'off';

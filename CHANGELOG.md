@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Add vision aids to diagrams (vision aids part B).
+  - **New themes:** `high-contrast-light` and `high-contrast-dark`.
+    - Text reaches 7:1 contrast, and lines are twice as thick.
+    - Chart series use a colour-blind-safe set of colours, plus a dash style (lines) or hatching (bars) for each series.
+  - **Contrast repair:** an item's text is always drawn with at least 4.5:1 contrast against its own fill. The verifier warns with `DDN-CONTRAST-LOW` when the file's own colours fall short.
+  - **Reader's display:** the viewer and website draw diagrams in high contrast when the reader's display setting, or their computer, asks for it. The new viewer call is `setReaderTheme`. Files, builds and exports keep their own theme.
+  - **Screen readers:** an exported SVG has a `<title>` and a `<desc>` summary of its items and connections.
+  - **Specification:** written up in `standard/presentation/vision-aids.md`.
+
 - Lay out grouped flows as one graph (drawing fix part 3, compound layered layout). Before this change, a view with regions, swimlanes or partitions placed each group on its own, so a flow passing through the groups lost its direction.
   - **How it works:** elements are now ranked over the whole view, and each group takes its own band across the flow. Loops are broken by a greedy ordering, so a loop through several groups no longer holds them all at one rank.
   - **Gallery:** crossings fall from 213 to 196.

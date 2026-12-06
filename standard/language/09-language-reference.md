@@ -503,7 +503,13 @@ view "customer" as "ddn@1"
 
 ## Themes
 
-A theme sets an item's background, surface, text, line and accent colours together. The registered themes are `base`, `neutral`, `dark`, `night` and `forest`; `default` sets no colours. A theme name that is not registered gives the warning `DDN-THEME-UNKNOWN`, and the item is drawn as `default`.
+A theme sets an item's background, surface, text, line and accent colours together. The registered themes are `base`, `neutral`, `dark`, `night`, `forest`, `high-contrast-light` and `high-contrast-dark`; `default` sets no colours. A theme name that is not registered gives the warning `DDN-THEME-UNKNOWN`, and the item is drawn as `default`.
+
+The two high-contrast themes are vision aids. Their text reaches at least 7:1 against its surface. Lines and outlines are twice as thick. Chart series use a colour-blind-safe set of colours, and each series also gets its own dash style (lines) or hatching (bars), so no meaning is carried by colour alone.
+
+**Text contrast is guaranteed.** When an item's text colour has less than 4.5:1 contrast (WCAG AA) against its own fill, it is drawn in the theme's ink, black or white, whichever contrasts most. If the file chose either colour, the verifier warns with `DDN-CONTRAST-LOW`.
+
+**A reader's display aid.** A viewer may draw every view in a high-contrast theme for one reader, for example when the reader's computer asks for more contrast. This replaces the file's theme and its colours on that reader's screen only. The file is unchanged, and builds and exports draw the file's own theme. See [Vision aids](../presentation/vision-aids.md).
 
 ```text
 workarea Shop

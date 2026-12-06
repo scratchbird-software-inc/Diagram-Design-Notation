@@ -63,6 +63,9 @@ export function mountShell(factories: ShellFactories): void {
     let displayApplied: AppliedUIPreferences;
     const applyDisplay = () => { try { displayApplied = applyUIPreferences(doc.body, displayPreferences()); } catch { for (const key of Object.keys(display)) delete display[key as keyof typeof display]; displayApplied = applyUIPreferences(doc.body, displayPreferences()); } return displayApplied; };
     applyDisplay();
+    // Vision aids (part B): a reader in a high-contrast display (chosen, or followed from the computer) sees every
+    // diagram in the matching high-contrast theme. The file is unchanged, and exports keep the file's own theme.
+    const readerTheme = (): string | undefined => displayApplied.theme === 'contrast-dark' ? 'high-contrast-dark' : displayApplied.theme === 'contrast-light' ? 'high-contrast-light' : undefined;
     let displayChanged = () => undefined as void;
     watchUIPreferences(doc.body, displayPreferences, applied => { displayApplied = applied; displayChanged(); });
     const isDesigner = factories.mode === 'designer', isVerifier = factories.mode === 'verifier';
@@ -820,6 +823,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
     function attachViewer() {
         if (!factories.viewer) return;
         const attached = factories.viewer(surface, {runtimeOptions: factories.options(), assets: assetProvider, ...(diagramOnly ? {controls: 'host' as const} : {})}); viewer = attached;
+        attached.setReaderTheme(readerTheme());
         if (factories.designer) designer = factories.designer(attached);
         attached.subscribe(event => {
             if (attached === viewer && event.kind === 'diagnostics' && event.diagnostics?.length) notify(event.diagnostics.map(d => d.message).join(' · '));
@@ -1159,6 +1163,7 @@ body[data-ddn-ui-presentation]:not([data-ddn-ui-presentation=standard]){line-hei
         const link = doc.createElement('a'); link.href = 'https://scratchbird.ca'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'scratchbird.ca'; dialog.body.append(link);
     };
     const applyViewSettings = (redraw = true) => {
+        viewer?.setReaderTheme(readerTheme());
         if (isDesigner) surface.dataset.ddnMenus = '';
         surface.dataset.ddnGrid = viewPrefs.grid ? 'on' : 'off';
         surface.dataset.ddnSnap = viewPrefs.snap ? 'on' : 'off';

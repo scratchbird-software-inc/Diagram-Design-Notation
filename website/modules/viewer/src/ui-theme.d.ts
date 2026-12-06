@@ -39,7 +39,7 @@ export interface AppliedUIPreferences {
     readonly presentation: Exclude<UIPresentationName, 'system'>;
     readonly reduceMotion: boolean;
 }
-/** WCAG 2 contrast ratio of two #rrggbb colours (1 to 21). */
+/** WCAG 2 contrast ratio of two #rrggbb colours (1 to 21); the same calculation the diagram renderer uses. */
 export declare function contrastRatio(foreground: string, background: string): number;
 /** The colours of a theme, by token name, for checking and repair. */
 export declare function uiThemeColours(name: UIThemeName): Readonly<Record<string, string>>;

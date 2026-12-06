@@ -46,6 +46,10 @@ export interface Viewer {
   navigate(request: Navigation): Promise<void>;
   inspect(target: Ref): Promise<Inspection>;
   /** Keys restricted to codex viewer paint-preview allowlist. Undefined resets. */
+  /** Reader display aid: draw every view in this registered theme (for example high-contrast-dark) for this reader
+   * only, replacing the file's theme and colours on screen. Captures leave it out unless includePreview is set.
+   * undefined restores the file's own theme. */
+  setReaderTheme(name?: string): void;
   setPreview(properties?: Readonly<Record<string, Json>>): void;
   capture(request: CaptureRequest): Promise<CaptureResult>;
   subscribe(listener: (event: ViewerEvent) => void): () => void;
