@@ -60,10 +60,12 @@ test('every event kind and trigger; boundary events attach to their activity; il
     assert.match(element(r.ddn, 'b2'), /position "boundary"\s+on\s+id "Work"/);
     assert.match(element(r.ddn, 'c_timer'), /description "Timer: duration PT5M"/);
     assert.match(element(r.ddn, 'On error'), /as flow\.start/);
-    assert.ok(!/x_event/.test(element(r.ddn, 'On error')) || !/type "error"/.test(element(r.ddn, 'On error')), 'an error trigger is not allowed on a start event');
-    assert.match(element(r.ddn, 'On error'), /trigger not drawn/);
+    // An error start event inside an event subprocess is legal BPMN, and DDN accepts it there: carried with its trigger, in a region scoped to the subprocess.
+    assert.match(element(r.ddn, 'On error'), /x_event\s+type "error"\s+interrupting false/);
+    assert.doesNotMatch(element(r.ddn, 'On error'), /trigger not drawn/);
+    assert.match(r.ddn, /id "[^"]*contents"[\s\S]*?scope\s+id "Timeout handler|id "[^"]*contents"[\s\S]*?scope\s+id "[^"]+"/);
+    assert.ok(!said(r, /On error: DDN does not allow/, 'approximated'));
     assert.match(element(r.ddn, 'e_timer'), /trigger not drawn/);
-    assert.ok(said(r, /On error: DDN does not allow a error trigger on a start event/, 'approximated'));
     assert.ok(!r.ddn.includes('"lost"'), 'a boundary event on an unknown activity is left out');
     assert.ok(said(r, /lost: the activity it is attached to \("Nowhere"\)/, 'unsupported'));
 });
@@ -122,10 +124,11 @@ test('a collaboration: pools and lanes are regions with their bounds, message fl
     assert.match(r.ddn, /connect "Send order" to "ps" as bpmn\.messageflow : "Order"/);
     assert.match(r.ddn, /connect "Send order" to "Bank" as bpmn\.messageflow/);
     assert.ok(said(r, /Collapsed pool "Bank" is drawn as a pool holding one box/, 'approximated'));
-    assert.ok(said(r, /Message flow "mf3" connects an activity "Send order" and an intermediate event/, 'unsupported'), 'DDN message flows cannot end at intermediate events');
+    assert.ok(said(r, /Message flow "mf3" stays inside one pool/, 'unsupported'), 'catch is in the same pool as send');
     assert.ok(said(r, /Message flow "mf4" stays inside one pool/, 'unsupported'));
     assert.ok(said(r, /Sequence flow "x" crosses from the pool/, 'unsupported'));
-    assert.ok(said(r, /association line between an annotation "Within 5 days"/, 'dropped'));
+    assert.ok(!said(r, /association line between an annotation/), 'an association to an annotation is drawn');
+    assert.match(r.ddn, /as bpmn\.association/);
 });
 
 test('positions are pinned: the source x, y, width and height are written on the element; events and gateways keep their centre', async () => {
@@ -163,7 +166,7 @@ test('data objects, stores, associations, annotations and groups', async () => {
     assert.match(element(r.ddn, 'Invoice'), /as flow\.dataobject[\s\S]*description "State: approved"/);
     assert.match(r.ddn, /element "Orders DB" as flow\.datastore/);
     assert.match(r.ddn, /connect "Create" to "Invoice" as bpmn\.association/); assert.match(r.ddn, /connect "Orders DB" to "Create" as bpmn\.association/);
-    assert.match(r.ddn, /element "Check amounts" as flow\.annotation/); assert.match(r.ddn, /element "Phase one" as flow\.group/);
+    assert.match(r.ddn, /connect "Create" to "Check amounts" as bpmn\.association/); assert.match(r.ddn, /element "Check amounts" as flow\.annotation/); assert.match(r.ddn, /element "Phase one" as flow\.group/);
 });
 
 test('extensions and styling are reported once per kind, with the first line', async () => {
@@ -241,4 +244,21 @@ test('the "Coming from BPMN tools?" page shows exactly what the converter writes
         const found = (await verifyText(pair.ddn, {level: 'review'})).diagnostics.filter(d => d.severity === 'error');
         assert.deepEqual(found.map(d => d.code), [], pair.title);
     }
+});
+
+test('an error start event outside an event subprocess is still drawn without its trigger, and reported', async () => {
+    const r = fromBpmn(defs(proc(`<startEvent id="s" name="Failed"><errorEventDefinition id="x"/></startEvent><task id="t" name="Fix"/><endEvent id="e"/>${flow('a', 's', 't')}${flow('b', 't', 'e')}`)));
+    await ok(r, 'bpmn.process@1');
+    assert.ok(said(r, /Failed: DDN does not allow a error trigger on a start event/, 'approximated'));
+});
+
+test('a message flow may end at, and start from, an intermediate event in the other pool (DDN accepts it now)', async () => {
+    const r = fromBpmn(defs(`<collaboration id="C"><participant id="pa" name="Buyer" processRef="PA"/><participant id="pb" name="Seller" processRef="PB"/>
+<messageFlow id="m1" sourceRef="send" targetRef="catch"/><messageFlow id="m2" sourceRef="throw" targetRef="wait"/></collaboration>
+<process id="PA"><startEvent id="s1"/><task id="send" name="Send order"/><intermediateCatchEvent id="wait" name="Wait for reply"><messageEventDefinition/></intermediateCatchEvent><endEvent id="e1"/>${flow('a1', 's1', 'send')}${flow('a2', 'send', 'wait')}${flow('a3', 'wait', 'e1')}</process>
+<process id="PB"><startEvent id="s2"/><intermediateCatchEvent id="catch" name="Order arrives"><messageEventDefinition/></intermediateCatchEvent><intermediateThrowEvent id="throw" name="Reply"><messageEventDefinition/></intermediateThrowEvent><endEvent id="e2"/>${flow('b1', 's2', 'catch')}${flow('b2', 'catch', 'throw')}${flow('b3', 'throw', 'e2')}</process>`));
+    await ok(r, 'bpmn.process@1');
+    assert.match(r.ddn, /connect "Send order" to "Order arrives" as bpmn\.messageflow/);
+    assert.match(r.ddn, /connect "Reply" to "Wait for reply" as bpmn\.messageflow/);
+    assert.ok(!notes(r, 'unsupported').some(n => /Message flow/.test(n.message)));
 });

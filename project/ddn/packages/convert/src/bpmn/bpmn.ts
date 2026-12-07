@@ -314,7 +314,10 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         const node = addNode(el, role, title, region, {});
         if (!node) return;
         const position = local === 'boundaryEvent' ? 'boundary' : local === 'startEvent' ? 'start' : local === 'endEvent' ? 'end' : 'intermediate';
-        if (position === 'start' && NO_START.has(type) || position === 'end' && NO_END.has(type)) {
+        // BPMN allows error and compensation start events inside an event subprocess, and DDN accepts them there (the region that holds the subprocess's contents is scoped to it).
+        const host = region ? regions.get(region)?.parentNode : undefined;
+        const inEventSubprocess = !!host && (nodes.get(host)?.meta?.x_activity as Record<string, unknown> | undefined)?.event_subprocess === true;
+        if (position === 'start' && NO_START.has(type) && !(inEventSubprocess && (type === 'error' || type === 'compensation')) || position === 'end' && NO_END.has(type)) {
             notes.approximated(el.line, `${titleOf(node)}: DDN does not allow a ${type} trigger on a ${position} event; the event is drawn without its trigger and the trigger is named in its description`);
             description = (description ?? type[0]!.toUpperCase() + type.slice(1)) + ` (${position} event trigger not drawn)`;
             type = 'none';
@@ -457,8 +460,8 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
     // ----- Edges -----
     const roleOf = (key: string): string | undefined => nodes.get(key)?.role;
     const SEQ_OK = new Set(['flow.choreotask', 'flow.end', 'flow.gateway', 'flow.intermediate', 'flow.process', 'flow.start', 'flow.subprocess']);
-    const MSG_OK = new Set(['flow.end', 'flow.gateway', 'flow.process', 'flow.start', 'flow.subprocess']);
-    const ASSOC_OK = new Set(['flow.choreotask', 'flow.datainput', 'flow.dataobject', 'flow.dataoutput', 'flow.datastore', 'flow.end', 'flow.gateway', 'flow.intermediate', 'flow.process', 'flow.start', 'flow.subprocess']);
+    const MSG_OK = new Set(['flow.end', 'flow.gateway', 'flow.intermediate', 'flow.process', 'flow.start', 'flow.subprocess']);
+    const ASSOC_OK = new Set(['flow.annotation', 'flow.choreotask', 'flow.datainput', 'flow.dataobject', 'flow.dataoutput', 'flow.datastore', 'flow.end', 'flow.gateway', 'flow.intermediate', 'flow.process', 'flow.start', 'flow.subprocess']);
     const describeRole = (role: string | undefined): string => role === 'flow.intermediate' ? 'an intermediate event' : role === 'flow.annotation' ? 'an annotation' : role === 'flow.dataobject' ? 'a data object' : role === 'flow.datastore' ? 'a data store' : role === 'flow.group' ? 'a group' : role === 'flow.process' || role === 'flow.subprocess' ? 'an activity' : role === 'flow.gateway' ? 'a gateway' : role === 'flow.start' || role === 'flow.end' ? 'an event' : role ?? 'an unknown element';
     const idOf = (key: string): string => nodes.get(key)?.title ?? key;
     let expressionLabelLine = 0, expressionDroppedLine = 0;
@@ -507,7 +510,7 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         const sref = attr(el, 'sourceRef') ?? '', tref = attr(el, 'targetRef') ?? '', id = attr(el, 'id') ?? '';
         const from = endpointFor(sref, el.line), to = endpointFor(tref, el.line);
         if (!from || !to) { notes.unsupported(el.line, `Message flow "${id}" refers to ${!from ? `a missing source "${sref}"` : `a missing target "${tref}"`}; not drawn`); continue; }
-        if (!MSG_OK.has(roleOf(from)!) || !MSG_OK.has(roleOf(to)!)) { notes.unsupported(el.line, `Message flow "${id}" connects ${describeRole(roleOf(from))} "${idOf(from)}" and ${describeRole(roleOf(to))} "${idOf(to)}"; DDN message flows end only at start and end events, activities and gateways, so it is not drawn`); continue; }
+        if (!MSG_OK.has(roleOf(from)!) || !MSG_OK.has(roleOf(to)!)) { notes.unsupported(el.line, `Message flow "${id}" connects ${describeRole(roleOf(from))} "${idOf(from)}" and ${describeRole(roleOf(to))} "${idOf(to)}"; DDN message flows end only at events, activities and gateways, so it is not drawn`); continue; }
         const pa = poolOf(nodes.get(from)), pb = poolOf(nodes.get(to));
         if (pa && pa === pb) { notes.unsupported(el.line, `Message flow "${id}" stays inside one pool; DDN message flows must cross pools, not drawn`); continue; }
         const edge: BEdge = { role: 'bpmn.messageflow', from, to, line: el.line };
@@ -530,7 +533,7 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         }
         const a = nodes.get(sref), b = nodes.get(tref);
         if (!a || !b) { notes.unsupported(el.line, `Association "${id}" refers to a missing element; not drawn`); continue; }
-        if (!ASSOC_OK.has(a.role) || !ASSOC_OK.has(b.role)) { notes.dropped(el.line, `The association line between ${describeRole(a.role)} "${idOf(a.key)}" and ${describeRole(b.role)} "${idOf(b.key)}" is not drawn (DDN associations do not end at annotations or groups); the elements stay where they are`); continue; }
+        if (!ASSOC_OK.has(a.role) || !ASSOC_OK.has(b.role)) { notes.dropped(el.line, `The association line between ${describeRole(a.role)} "${idOf(a.key)}" and ${describeRole(b.role)} "${idOf(b.key)}" is not drawn (DDN associations do not end at groups); the elements stay where they are`); continue; }
         if (a.key === b.key) continue;
         if (attr(el, 'associationDirection') && attr(el, 'associationDirection') !== 'None' && !associationDirectionLine) associationDirectionLine = el.line;
         edges.push({ role: 'bpmn.association', from: a.key, to: b.key, line: el.line });
@@ -606,6 +609,8 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         if (r.parentNode) { const host = nodes.get(r.parentNode); return host?.region ? regionById(host.region)?.id : undefined; }
         return r.parent ? regionById(r.parent)?.id : undefined;
     };
+    // The contents of an event subprocess sit in a region scoped to it, which is what makes an error or compensation start legal there.
+    const eventSubprocessHost = (r: BRegion): string | undefined => { const host = r.parentNode ? nodes.get(r.parentNode) : undefined; return host && (host.meta?.x_activity as Record<string, unknown> | undefined)?.event_subprocess === true ? host.dn : undefined; };
     out.line(0, `view ${q(viewName)} as ${PROFILES[diagram.kind]}`);
     if (usePositions || regionList.length) {
         out.line(1, 'with');
@@ -613,6 +618,7 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         if (regionList.length) out.block(2, {
             regions: regionList.map(r => ({
                 id: r.id, ...(r.name ? { name: r.name } : {}), ...(resolveParent(r) ? { parent: resolveParent(r) } : {}),
+                ...(eventSubprocessHost(r) ? { scope: { id: eventSubprocessHost(r)! } } : {}),
                 ...(r.bounds ? { bounds: { x: r.bounds.x, y: r.bounds.y, width: r.bounds.width, height: r.bounds.height } } : {}),
                 ...(memberOf.get(r.key)?.length ? { members: memberOf.get(r.key)!.map(id => ({ id })) } : {}),
             })),
