@@ -1,4 +1,7 @@
-import { array, object, pathValue, num, str, resolveRecord, refKey, titleOf } from './model.js';
+import { array, object, pathValue, num, str, resolveRecord, refKey, displayTitle } from './model.js';
+import { roleDescriptor } from '../../profiles/src/core.js';
+import { nodeGlyph } from './graph-glyphs.js';
+import { isShape, shapeLabelArea, shapePrimitives } from './shapes.js';
 import { layoutTable } from './table.js';
 import { markdownBlocks } from './markdown.js';
 const text = (value, x, y, size, color, extra = {}, font = 'sans') => ({ kind: 'text', runs: [{ text: value, x, y, fontKey: font, style: { 'font-size': size, fill: color, ...extra } }] });
@@ -46,10 +49,15 @@ export function standaloneChoice(effective, definition, origins = {}) {
         return undefined;
     if (mode === 'text')
         return { mode };
+    if (mode === 'box')
+        return { mode };
     const icon = object(pathValue(definition.record, 'metadata.x_icon'));
     const image = pathValue(effective, 'symbol.image');
     const authoredNull = image === null && !!origins['symbol.image'] && !origins['symbol.image'].startsWith('standard:');
     const selected = image ?? (!authoredNull && Object.keys(icon).length ? pathValue(effective, 'background.image') : undefined);
+    // A named shape, or another role's glyph, is a plain labelled box (symbol.shape / symbol.like); declared imagery still wins in auto.
+    if (mode === 'auto' && !selected && (isShape(pathValue(effective, 'symbol.shape')) || typeof pathValue(effective, 'symbol.like') === 'string'))
+        return { mode: 'box' };
     if (mode !== 'image' && !selected)
         return undefined;
     return { mode: 'image', image: selected, ...(icon.library === 'electrical-common@1' ? { electricalIcon: str(icon.icon, str(icon.name)) } : {}) };
@@ -62,6 +70,45 @@ function dimension(value) { return typeof value === 'number' && Number.isFinite(
 function rawNotes(definition) {
     return str(pathValue(definition.record, 'content.text')) || str(definition.record.description) || str(pathValue(definition.record, 'draft.text')) || array(definition.record.notes).filter(n => !str(object(n).title).startsWith('Additional source')).map(n => str(object(n).text)).join('\n\n');
 }
+/** Wrap a label on spaces and line breaks into lines no wider than `width`; null when a single word is wider. */
+function wrapLabel(value, width, size, font, measure) {
+    const lines = [];
+    for (const paragraph of value.split('\n')) {
+        let current = '';
+        for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+            if (measure(word, size, font) > width)
+                return null;
+            const candidate = current ? current + ' ' + word : word;
+            if (current && measure(candidate, size, font) > width) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = candidate;
+        }
+        lines.push(current);
+    }
+    return lines;
+}
+/** The largest whole font size from `size` down to `minFont` at which the label, wrapped, fits in the area (lines 1.25 times the size high). */
+function fitLabel(value, area, size, minFont, measure, font) {
+    for (let s = Math.floor(size); s >= Math.ceil(minFont); s--) {
+        const lines = wrapLabel(value, area.width, s, font, measure);
+        if (lines && lines.length * s * 1.25 <= area.height + 1e-6)
+            return { size: s, lines };
+    }
+    return null;
+}
+/** One line cut to the width with a closing ellipsis. */
+function ellipsize(value, width, size, measure, font) {
+    const flat = value.replace(/\s+/g, ' ').trim();
+    if (measure(flat, size, font) <= width)
+        return flat;
+    let out = flat;
+    while (out.length > 1 && measure(out + '…', size, font) > width)
+        out = out.slice(0, -1);
+    return out + '…';
+}
 /** Produce paint bounds and routing/hit bounds independently. The latter must
  * never acquire caption margins when a graph lays out or routes this item. */
 export function standaloneNode(input) {
@@ -70,7 +117,7 @@ export function standaloneNode(input) {
     if (!choice)
         return undefined;
     const size = num(pathValue(effective, 'style.font_size'), 16), font = str(pathValue(effective, 'style.font'), 'sans'), color = str(pathValue(effective, 'text.color'), '#1f2933');
-    const title = str(appearance?.record.title) || titleOf(definition.record), primitives = [], diagnostics = [], unavailable = [];
+    const title = displayTitle(appearance, definition), primitives = [], diagnostics = [], unavailable = [];
     const presentation = { mode: choice.mode, ...(choice.electricalIcon !== undefined ? { electricalIcon: choice.electricalIcon } : {}) };
     const requestedWidth = dimension(pathValue(effective, 'size.width')), requestedHeight = dimension(pathValue(effective, 'size.height'));
     const maxWidth = num(pathValue(effective, 'max_size.width'), 4000), maxHeight = num(pathValue(effective, 'max_size.height'), 4000);
@@ -88,7 +135,46 @@ export function standaloneNode(input) {
         return union([body, { x, y, width, height }]);
     };
     let body, bounds;
-    if (choice.mode === 'text') {
+    if (choice.mode === 'box') {
+        // A plain labelled shape of any size, without card chrome (SYMBOL-PRESENTATION.md, "Box mode"). Without an authored min_size the
+        // smallest box is 8 x 8; without a requested size it is 120 x 60.
+        const authoredMin = (key) => { const origin = origins['min_size.' + key] ?? origins['min_size']; return origin && !origin.startsWith('standard:') ? num(pathValue(effective, 'min_size.' + key), 8) : 8; };
+        const width = Math.max(authoredMin('width'), Math.min(maxWidth, requestedWidth ?? 120)), height = Math.max(authoredMin('height'), Math.min(maxHeight, requestedHeight ?? 60));
+        body = { x, y, width, height };
+        bounds = body;
+        const paint = { fill: str(pathValue(effective, 'symbol.fill'), '#edf3fb'), stroke: str(pathValue(effective, 'symbol.color'), '#42689f'), width: num(pathValue(effective, 'symbol.width'), 1.5) };
+        const like = pathValue(effective, 'symbol.like'), rawShape = pathValue(effective, 'symbol.shape'), target = appearance?.ref ?? definition.ref;
+        if (typeof like === 'string') {
+            if (isShape(rawShape))
+                diagnostics.push({ code: 'symbol-like-and-shape', severity: 'warning', message: `symbol.like "${like}" and symbol.shape "${rawShape}" are both set; the glyph of "${like}" is drawn and the shape is ignored.`, target });
+            if (roleDescriptor(like))
+                primitives.push(...nodeGlyph(like, definition.record, body, { fill: paint.fill, stroke: paint.stroke, width: paint.width, title, profile: input.profile ?? 'ddn@1' }));
+            else {
+                diagnostics.push({ code: 'symbol-like-unknown', severity: 'warning', message: `symbol.like "${like}" is not a known role; the element is drawn as a rectangle.`, target });
+                primitives.push(...shapePrimitives('rectangle', body, paint));
+            }
+        }
+        else {
+            const shape = isShape(rawShape) ? rawShape : 'rectangle', placement = str(pathValue(effective, 'symbol.label'), 'auto'), minFont = Math.max(1, num(pathValue(effective, 'text.min_font'), 8));
+            primitives.push(...shapePrimitives(shape, body, paint));
+            if (title && placement !== 'none') {
+                const area = shapeLabelArea(shape, body);
+                const place = (lines, fontSize, lineHeight, within) => lines.forEach((line, index) => primitives.push(text(line, within.x + within.width / 2, within.y + (within.height - lines.length * lineHeight) / 2 + index * lineHeight + fontSize, fontSize, color, { 'text-anchor': 'middle' }, font)));
+                if ((placement === 'auto' || placement === 'inside') && area) {
+                    const fit = fitLabel(title, area, size, minFont, measure, font);
+                    if (fit)
+                        place(fit.lines, fit.size, fit.size * 1.25, area);
+                    else if (placement === 'inside')
+                        place([ellipsize(title, area.width, minFont, measure, font)], minFont, minFont * 1.25, area);
+                    else
+                        bounds = caption(title, 'bottom', body);
+                }
+                else
+                    bounds = caption(title, placement === 'auto' || placement === 'inside' ? 'bottom' : placement, body);
+            }
+        }
+    }
+    else if (choice.mode === 'text') {
         const content = rawNotes(definition), placement = str(pathValue(effective, 'symbol.label'), 'auto'), showTitle = placement !== 'none';
         const inlineTitle = placement === 'auto' || placement === 'inside';
         const value = content ? (showTitle && inlineTitle && title ? title + '\n\n' : '') + content : showTitle ? title : '';

@@ -2,7 +2,7 @@ import { routeConnectors } from './connector-router.js';
 import { roleDescriptor, knownSelectionKey } from '../../profiles/src/core.js';
 import { ruleItems } from '../../profiles/src/selection.js';
 import { isMindmapTopic } from '../../profiles/src/mindmap.js';
-import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
+import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, nameOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { symbolTerminal, symbolTerminals, electricalWireWithoutLabel } from './symbol-presentation.js';
 import { metadata, arrowMarker, sketchPrimitive, line, label, box, oval, path, polygon } from './graph-glyphs.js';
@@ -22,7 +22,7 @@ export function mark(owner, target, suffix, bounds, primitives, description) {
     // A mark is a drawing of its own, not the owner's: it must not inherit the owner's clip. A pinned owner's clip is its own box,
     // which would hide a frame drawn around it (a group of pinned elements showed no frame).
     const { clip: _ownersClip, ...item } = owner.item;
-    return { ...owner, definition: target, item: { ...item, occurrence, target: target.ref, bounds, primitives, transform: identity, hitTargets: [{ id: occurrence, target: target.ref, bounds }], accessible: { role: 'graphics-symbol', label: titleOf(target.record), description } } };
+    return { ...owner, definition: target, item: { ...item, occurrence, target: target.ref, bounds, primitives, transform: identity, hitTargets: [{ id: occurrence, target: target.ref, bounds }], accessible: { role: 'graphics-symbol', label: nameOf(target.record), description } } };
 }
 export function memberRecords(entry, all) {
     const declared = array(entry.definition.record.members).map(ref => resolveRecord(all, ref, entry.definition.file)).filter((v) => !!v);

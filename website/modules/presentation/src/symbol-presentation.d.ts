@@ -2,7 +2,7 @@ import type { Bounds, Diagnostic, Primitive } from '@ddn/types';
 import type { ProjectedRecord } from './project-core.js';
 import { type DataRecord, type LocatedRecord } from './model.js';
 export interface StandalonePresentation {
-    readonly mode: 'image' | 'text';
+    readonly mode: 'image' | 'text' | 'box';
     readonly electricalIcon?: string;
 }
 export interface AssetSize {
@@ -15,7 +15,7 @@ export declare function notePrimitives(value: string, x: number, y: number, widt
 };
 /** Auto recognition is limited to declared artwork, never a decorative background alone. */
 export declare function standaloneChoice(effective: DataRecord, definition: LocatedRecord, origins?: Readonly<Record<string, string>>): {
-    mode: 'image' | 'text';
+    mode: 'image' | 'text' | 'box';
     image?: unknown;
     electricalIcon?: string;
 } | undefined;
@@ -31,6 +31,7 @@ export declare function standaloneNode(input: {
     y: number;
     measure: (value: string, size: number, font: string) => number;
     assetSizes?: ReadonlyMap<string, AssetSize>;
+    profile?: string;
 }): {
     presentation: StandalonePresentation;
     bounds: Bounds;

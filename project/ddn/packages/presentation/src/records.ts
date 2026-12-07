@@ -1,5 +1,5 @@
 import type { Diagnostic, ModelSnapshot, Ref } from '@ddn/types';
-import { array, object, pathValue, records, resolveRecord, str, tableData, titleOf, type DataRecord, type LocatedRecord } from './model.js';
+import { array, object, pathValue, records, resolveRecord, str, tableData, nameOf as titleOf, type DataRecord, type LocatedRecord } from './model.js';
 export interface RecordTable {
     columns: DataRecord[];
     rows: unknown[][];

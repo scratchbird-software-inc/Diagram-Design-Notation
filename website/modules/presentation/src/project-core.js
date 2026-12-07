@@ -1,7 +1,7 @@
 import { cardTextLayout } from './card-text.js';
 import { fixedViewSurface, fitSurfaceContent } from './view-surface.js';
 import { withMotion } from './motion.js';
-import { array, object, pathValue, num, str, records, resolveRecord, refKey, titleOf, tableData } from './model.js';
+import { array, object, pathValue, num, str, records, resolveRecord, refKey, titleOf, nameOf, displayTitle, tableData } from './model.js';
 import { layoutTable, wrapCell } from './table.js';
 import { standaloneNode, notePrimitives } from './symbol-presentation.js';
 import { recordTableData } from './records.js';
@@ -281,12 +281,12 @@ export function projectSnapshot(snapshot, options) {
                 const automatic = mindmap.get(refKey(definition.ref));
                 const x = viewX + num(p.x, automatic?.x ?? (layout === 'mindmap' ? (nodeIndex === 0 ? viewWidth / 2 - 140 : nodeIndex % 2 ? 40 : viewWidth - 320) : 32 + col * 300));
                 const y = viewY + num(p.y, automatic?.y ?? (layout === 'mindmap' ? (nodeIndex === 0 ? viewHeight / 2 - 50 : 65 + Math.floor((nodeIndex - 1) / 2) * 170) : 64 + row * 220));
-                const standalone = standaloneNode({ definition, ...(appearance ? { appearance } : {}), effective, origins: propertyOrigins, all, x, y, measure, ...(options.assetSizes ? { assetSizes: options.assetSizes } : {}) });
+                const standalone = standaloneNode({ definition, ...(appearance ? { appearance } : {}), effective, origins: propertyOrigins, all, x, y, measure, profile, ...(options.assetSizes ? { assetSizes: options.assetSizes } : {}) });
                 if (standalone) {
                     diagnostics.push(...standalone.diagnostics);
                     unavailable.push(...standalone.unavailable);
                     const occurrence = appearance?.ref.id ?? `${refKey(view.ref)}:${refKey(definition.ref)}`, status = str(pathValue(definition.record, 'design.state'), 'draft');
-                    const item = { occurrence, target: definition.ref, view: view.ref, layer: str(effective.layer, 'content'), bounds: standalone.bounds, transform: identity, primitives: standalone.primitives, hitTargets: [{ id: occurrence, target: definition.ref, bounds: standalone.body }], accessible: { role: 'graphics-symbol', label: str(appearance?.record.title) || titleOf(definition.record), description: `${str(definition.record.role)}; ${status}; standalone ${standalone.presentation.mode}` }, status, evidence: snapshot.coverage.complete && !standalone.unavailable.length ? 'current' : 'partial' };
+                    const item = { occurrence, target: definition.ref, view: view.ref, layer: str(effective.layer, 'content'), bounds: standalone.bounds, transform: identity, primitives: standalone.primitives, hitTargets: [{ id: occurrence, target: definition.ref, bounds: standalone.body }], accessible: { role: 'graphics-symbol', label: str(appearance?.record.title) || nameOf(definition.record), description: `${str(definition.record.role)}; ${status}; standalone ${standalone.presentation.mode}` }, status, evidence: snapshot.coverage.complete && !standalone.unavailable.length ? 'current' : 'partial' };
                     positioned.push({ item, definition, view, ...(appearance ? { appearance } : {}), ...(placement ? { placement } : {}), effective, propertyOrigins, standalone: standalone.presentation, ...(profile === 'mindmap.basic@1' ? { mindmapTopic: mindmapTopicKeys.has(mindmapKey(definition)) } : {}) });
                     nodeIndex++;
                     continue;
@@ -294,7 +294,7 @@ export function projectSnapshot(snapshot, options) {
                 const role = str(definition.record.role), native = ['ddn@1', 'mindmap.basic@1', 'concept.map@1'].includes(profile);
                 const showKind = pathValue(effectiveView, 'display.kind') !== 'none', roleWidth = native ? (showKind ? Math.min(96, Math.max(30, measure(nativeCode(role), 10.5, font))) + 12 : 0) : Math.min(130, Math.max(38, measure(role, 9, 'monospace') + 12));
                 let width = num(sz.width, Math.max(248, Math.min(360, widestLine(titleOf(definition.record), value => measure(value, fontSize, font)) + roleWidth + 48)));
-                const titleText = str(appearance?.record.title) || titleOf(definition.record);
+                const titleText = displayTitle(appearance, definition);
                 const primitives = [];
                 const explicitBody = propertyOrigins.body ? !propertyOrigins.body.startsWith('standard:') : appearance?.record.body !== undefined || definition.record.body !== undefined;
                 const contentText = str(pathValue(definition.record, 'content.text')) || str(definition.record.description) || str(pathValue(definition.record, 'content.meaning'));

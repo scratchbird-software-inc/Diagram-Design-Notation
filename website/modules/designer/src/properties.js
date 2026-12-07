@@ -1,7 +1,7 @@
 import { getViewerHandle } from '../../viewer/src/native.js';
 import { codex, setPath } from '../../profiles/src/schema-core.js';
 import { getProfile } from '../../profiles/src/core.js';
-import { records, pathValue, titleOf, refKey, str } from '../../presentation/src/native.js';
+import { records, pathValue, nameOf as titleOf, refKey, str } from '../../presentation/src/native.js';
 import { runtimeState } from '../../runtime/src/runtime.js';
 import { findNode } from '../../language/src/index.js';
 import { colourField, numberField } from './dialogs.js';

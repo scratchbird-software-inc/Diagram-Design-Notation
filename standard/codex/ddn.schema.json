@@ -13031,6 +13031,7 @@
           "enum": [
             "auto",
             "card",
+            "box",
             "image",
             "text"
           ]
@@ -15260,6 +15261,7 @@
               "enum": [
                 "auto",
                 "card",
+                "box",
                 "image",
                 "text"
               ],
@@ -15297,6 +15299,43 @@
               "x-ddn-property": "P06646",
               "x-ddn-storage": "authored",
               "default": 6
+            },
+            "shape": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "rectangle",
+                    "rounded",
+                    "ellipse",
+                    "circle",
+                    "diamond",
+                    "hexagon",
+                    "parallelogram",
+                    "trapezoid",
+                    "cylinder",
+                    "document",
+                    "triangle",
+                    "cloud",
+                    "actor"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "like": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [],
@@ -42921,6 +42960,7 @@
               "enum": [
                 "auto",
                 "card",
+                "box",
                 "image",
                 "text"
               ],
@@ -42958,6 +42998,43 @@
               "x-ddn-property": "P06646",
               "x-ddn-storage": "authored",
               "default": 6
+            },
+            "shape": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "rectangle",
+                    "rounded",
+                    "ellipse",
+                    "circle",
+                    "diamond",
+                    "hexagon",
+                    "parallelogram",
+                    "trapezoid",
+                    "cylinder",
+                    "document",
+                    "triangle",
+                    "cloud",
+                    "actor"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "like": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [],
@@ -56140,6 +56217,7 @@
               "enum": [
                 "auto",
                 "card",
+                "box",
                 "image",
                 "text"
               ],
@@ -56177,6 +56255,43 @@
               "x-ddn-property": "P06650",
               "x-ddn-storage": "authored",
               "default": 6
+            },
+            "shape": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "rectangle",
+                    "rounded",
+                    "ellipse",
+                    "circle",
+                    "diamond",
+                    "hexagon",
+                    "parallelogram",
+                    "trapezoid",
+                    "cylinder",
+                    "document",
+                    "triangle",
+                    "cloud",
+                    "actor"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "like": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [],
@@ -56954,6 +57069,7 @@
               "enum": [
                 "auto",
                 "card",
+                "box",
                 "image",
                 "text"
               ],
@@ -56991,6 +57107,43 @@
               "x-ddn-property": "P06650",
               "x-ddn-storage": "authored",
               "default": 6
+            },
+            "shape": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "rectangle",
+                    "rounded",
+                    "ellipse",
+                    "circle",
+                    "diamond",
+                    "hexagon",
+                    "parallelogram",
+                    "trapezoid",
+                    "cylinder",
+                    "document",
+                    "triangle",
+                    "cloud",
+                    "actor"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "like": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [],

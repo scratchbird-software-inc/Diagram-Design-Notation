@@ -1,4 +1,4 @@
-import { titleOf } from '../../presentation/src/native.js';
+import { nameOf as titleOf } from '../../presentation/src/native.js';
 import { t } from '../../viewer/src/i18n.js';
 import './messages-parts-en.js';
 /** Screen-sized editing affordances; capture uses the scene, never these DOM controls. */

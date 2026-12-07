@@ -42,7 +42,7 @@ const DOCUMENT_OUTPUTS = ['pdf', 'html', 'dashboard', 'docx', 'odt', 'csv', 'jso
 import {listRecords,resolveReference,asString,asArray,asRecord} from '../../model/src/index.js';
 import { getProfile, roleDescriptor } from '../../profiles/src/core.js';
 import { getViewerHandle } from '../../viewer/src/native.js';
-import { records, object, array, str, num, pathValue, tableData, titleOf, refKey, resolveRecord, type ProjectedRecord } from '../../presentation/src/native.js';
+import { records, object, array, str, num, pathValue, tableData, nameOf as titleOf, refKey, resolveRecord, type ProjectedRecord } from '../../presentation/src/native.js';
 type ViewRecord = ProjectedRecord['view'];
 type Point = { x: number; y: number };
 const active = new WeakSet<Viewer>();

@@ -160,6 +160,7 @@ export declare const designerPartMessages: {
     readonly 'symbol.presentation': "Presentation";
     readonly 'symbol.mode.auto': "Automatic";
     readonly 'symbol.mode.card': "Native / card";
+    readonly 'symbol.mode.box': "Plain box";
     readonly 'symbol.mode.image': "Image symbol";
     readonly 'symbol.mode.text': "Unboxed text";
     readonly 'symbol.image.inherit': "Automatic / inherited image";

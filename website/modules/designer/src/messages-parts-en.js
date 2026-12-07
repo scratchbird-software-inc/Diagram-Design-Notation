@@ -166,6 +166,7 @@ export const designerPartMessages = {
     'symbol.presentation': 'Presentation',
     'symbol.mode.auto': 'Automatic',
     'symbol.mode.card': 'Native / card',
+    'symbol.mode.box': 'Plain box',
     'symbol.mode.image': 'Image symbol',
     'symbol.mode.text': 'Unboxed text',
     'symbol.image.inherit': 'Automatic / inherited image',
