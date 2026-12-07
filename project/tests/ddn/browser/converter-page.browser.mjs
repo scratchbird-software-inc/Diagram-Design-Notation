@@ -112,6 +112,13 @@ test('the notation selector switches to Graphviz DOT: its own hint, its own supp
     await page.getByRole('button', {name: 'Convert', exact: true}).click();
     assert.match(await page.getByLabel('DDN text').inputValue(), /bpmn\.process@1/);
     assert.match(await page.locator('#status').textContent(), /^Converted a BPMN 2\.0 XML process to DDN \(bpmn\.process@1\)\.$/);
+    await page.locator('#notation').selectOption('graphml');
+    assert.equal(await page.getByLabel('Diagram text').getAttribute('placeholder'), 'Paste GraphML here (<graphml …>)');
+    assert.match(await page.locator('#supported').textContent(), /Reads GraphML graph files/);
+    await page.getByLabel('Diagram text').fill('<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><graph edgedefault="directed"><node id="a"/><node id="b"/><edge source="a" target="b"/></graph></graphml>');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /connect "a" to "b" as depends/);
+    assert.match(await page.locator('#status').textContent(), /^Converted a GraphML graphml to DDN \(ddn@1\)\.$/);
     await page.locator('#notation').selectOption('mermaid');
     assert.match(await page.locator('#supported').textContent(), /Supported Mermaid diagrams/);
     assert.equal(await page.getByLabel('DDN text').inputValue() !== '', true, 'the result stays until the next conversion');

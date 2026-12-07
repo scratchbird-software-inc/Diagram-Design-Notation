@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Convert GraphML to DDN (converters, seventh part).
+  - **What becomes what:** a graph becomes a generic DDN diagram (`ddn@1`): a directed edge is a dependency arrow, an undirected edge a plain *associated* line; labels come from the label data key or yEd's label; other node data is a table on the node and edge data is its description; nested graphs (yEd groups) are groups. One graph converts at a time (`--graph N|id`).
+  - **Positions are kept as pinned** where yEd's geometry is present (position and size of each node, a smaller box enlarged around its centre; bounds of each group), with arrowheads at either or both ends and edge labels. Connection bends, colours, fonts, ports and descriptions are reported as dropped; hyperedges, self-loops and edges that end at a group are reported and left out.
+  - **Safe:** the XML reader never loads a DOCTYPE or external entity and never throws.
+  - **Where:** the converter page has a GraphML option (its new texts are translated into the 14 languages), the command line is `node ddn-convert.mjs graphml graph.graphml`, and a "Coming from GraphML?" page shows examples the converter wrote.
 - A group frame is drawn around pinned elements.
   - **What was wrong:** a group of elements with pinned positions (`pinned true`) showed no frame in a generic diagram. The frame was drawn, but it carried the clip of the element it is anchored to, and a pinned element's clip is its own box, so the frame was hidden outside it.
   - **The fix:** a frame, a package outline or any other adornment is a drawing of its own and no longer inherits its owner's clip (`mark()` in the graph presentation code, shared by every graph profile). A diagram with no pinned elements is unchanged.
