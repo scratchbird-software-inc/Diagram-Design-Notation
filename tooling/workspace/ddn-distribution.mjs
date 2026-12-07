@@ -42,7 +42,8 @@ const modulePrefix = edition === 'native' ? './modules' : '../modules';
 for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     // Viewer gzip ceiling raised from 250 KiB to 256 KiB, then to 288 KiB, on 2026-12-03 (owner decisions); see standard/utilities/contracts/budgets.json.
     // Raised from 288 KiB to 300 KiB on 2026-12-05 (owner decision, interface languages: the English message catalogues).
-    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 300 * 1024],
+    // Raised from 300 KiB to 320 KiB on 2026-12-07 (owner decision: the Tabler icon artwork, one icon per element role, about 14 KB gzipped).
+    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 320 * 1024],
     ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 440 * 1024], // LOCAL-ONLY TEST OVERRIDE (owner ceiling is 400 KiB): do not commit
     // Verifier gzip ceiling raised from 100 KiB to 192 KiB on 2026-12-03 (owner decision, item V2); now enforced.
     ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 192 * 1024],

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Every element role has its own icon (owner decisions 2026-12-07, after the icons page showed many plain squares).
+  - **What was wrong:** the icon box in an element card was empty for all but a few roles, and the catalogue showed 203 of 393 element roles as a bare rectangle. A shared base glyph (132 roles share `application`) was too coarse to tell roles apart.
+  - **One icon per element role.** `standard/codex/role-icons.json` names a Tabler Icons outline icon for each of the 393 element roles (330 distinct icons; the same idea in different notations, such as a queue, shares one). The card draws it in the icon box; the catalogue page draws it in each role's contour. A third party reads the table to draw the same icon.
+  - **Artwork and licence.** Tabler Icons (MIT, Copyright (c) 2020-2026 Pawel Kuna); the notice is in `website/assets/icons/tabler-roles/NOTICE.txt`. `tooling/website/build-role-icons.mjs` regenerates `presentation/src/role-icons.ts` from an unpacked `@tabler/icons` package.
+  - **Size ceiling (owner decision 2026-12-07):** the path data costs about 14 KB gzipped, so the native viewer's ceiling is raised from 300 KiB to 320 KiB (`budgets.json` and `ddn-distribution.mjs`); the modular build's viewer bootstrap and startup limits (`ddn-modular.mjs`) rise by the same decision, as they did for the interface languages.
+  - Not changed: relation icons.
 - Group titles can be placed and rotated (owner decisions 2026-12-07, after nested swimlanes overlapped).
   - **What was wrong:** a group's title was always drawn horizontally at the frame's top-left, so a swimlane pool with a vertical header drew its title under its lanes' titles ("OrdeCustomer"). BPMN pools had the same problem.
   - **`title.side` and `title.align`.** A group (an item of a view's `regions`) takes `title.side` (`top` default, `left`, `right`, `bottom`) and `title.align` (`start` default, `center`, `end`). The title sits in a band 28 pixels thick on that side; left text is rotated -90 degrees and right text +90, top and bottom stay horizontal. The exact numbers, the band line and a worked example are in `standard/presentation/group-titles.md`.

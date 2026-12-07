@@ -1,4 +1,5 @@
 import { cardTextLayout } from './card-text.js';
+import { roleIcon } from './role-icon-draw.js';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { array, object, str, num, pathValue } from './model.js';
 export const line = (a, b, stroke = '#475569', width = 1.5, dash) => ({ kind: 'path', d: `M${a[0]},${a[1]}L${b[0]},${b[1]}`, paint: { fill: 'none', stroke, 'stroke-width': width, ...(dash ? { 'stroke-dasharray': dash } : {}) } });
@@ -457,8 +458,14 @@ export function nodeGlyph(role, record, b, options) {
         const scale = options.textScale ?? 1;
         if (render?.shape === 'frame')
             ps.push(box({ x: x + 5, y: y + 5, width: w - 10, height: h - 10 }, 'none', stroke, .7, '3 3'));
-        ps.push(box(ib, 'none', stroke, 1.2));
-        if (role === 'application')
+        const icon = roleIcon(role, ib, stroke);
+        // The role's own icon takes the place of the empty square in the corner; the older small drawings stay as the fallback.
+        if (icon)
+            ps.push(...icon);
+        else
+            ps.push(box(ib, 'none', stroke, 1.2));
+        if (icon) { }
+        else if (role === 'application')
             ps.push(line([ib.x, ib.y + 5], [ib.x + 19, ib.y + 5], stroke, 1), path(`M${ib.x + 3},${ib.y + 9}L${ib.x + 7},${ib.y + 12}L${ib.x + 3},${ib.y + 15}M${ib.x + 10},${ib.y + 15}H${ib.x + 16}`, 'none', stroke, 1));
         else if (['service', 'server'].includes(role))
             for (let i = 0; i < 3; i++)

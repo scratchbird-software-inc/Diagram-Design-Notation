@@ -1,5 +1,6 @@
 import type { Bounds, Json, Primitive } from '@ddn/types';
 import { cardTextLayout } from './card-text.js';
+import { roleIcon } from './role-icon-draw.js';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { array, object, str, num, pathValue, type DataRecord } from './model.js';
 export type Point = readonly [
@@ -428,8 +429,12 @@ export function nodeGlyph(role: string, record: DataRecord, b: Bounds, options: 
         const ib={x:x+10,y:y+10,width:19,height:19}, layout=coreCardText(role,options.title,w,options.textScale);
         const scale=options.textScale??1;
         if(render?.shape==='frame')ps.push(box({x:x+5,y:y+5,width:w-10,height:h-10},'none',stroke,.7,'3 3'));
-        ps.push(box(ib,'none',stroke,1.2));
-        if(role==='application')ps.push(line([ib.x,ib.y+5],[ib.x+19,ib.y+5],stroke,1),path(`M${ib.x+3},${ib.y+9}L${ib.x+7},${ib.y+12}L${ib.x+3},${ib.y+15}M${ib.x+10},${ib.y+15}H${ib.x+16}`,'none',stroke,1));
+        const icon=roleIcon(role,ib,stroke);
+        // The role's own icon takes the place of the empty square in the corner; the older small drawings stay as the fallback.
+        if(icon)ps.push(...icon);
+        else ps.push(box(ib,'none',stroke,1.2));
+        if(icon){}
+        else if(role==='application')ps.push(line([ib.x,ib.y+5],[ib.x+19,ib.y+5],stroke,1),path(`M${ib.x+3},${ib.y+9}L${ib.x+7},${ib.y+12}L${ib.x+3},${ib.y+15}M${ib.x+10},${ib.y+15}H${ib.x+16}`,'none',stroke,1));
         else if(['service','server'].includes(role))for(let i=0;i<3;i++)ps.push(line([ib.x,ib.y+5+i*6],[ib.x+19,ib.y+5+i*6],stroke,.8));
         else if(['table','record','entity'].includes(role))ps.push(line([ib.x,ib.y+6],[ib.x+19,ib.y+6],stroke,1),line([ib.x+6,ib.y],[ib.x+6,ib.y+19],stroke,1));
         for (const [i, code] of layout.typeLines.entries()) ps.push(label(code,x+10,y+38+9*scale+i*11*scale,9,stroke,{'font-weight':600}));

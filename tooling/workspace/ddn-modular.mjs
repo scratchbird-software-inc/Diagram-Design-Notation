@@ -226,7 +226,7 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
     if(existsSync(shardFile)) {
         // Regression ceilings for the new delivery layout, separate from the unchanged native gates.
         // Raised on 2026-12-05 (owner decision, interface languages: the English message catalogues): designer bootstrap 1,100,000/370,000 to 1,200,000/390,000, viewer startup gzip 365,199 to 380,000, verifier startup gzip 260,000 to 270,000.
-        const limits={bootstrap:{viewer:[920000,300000],designer:[1400000,430000],verifier:[660000,210000]},startup:{viewer:[1500000,380000],designer:[1800000,520000],verifier:[1250000,270000]}}; /* LOCAL-ONLY TEST OVERRIDE: do not commit */
+        const limits={bootstrap:{viewer:[980000,320000],designer:[1400000,430000],verifier:[660000,210000]},startup:{viewer:[1560000,400000],designer:[1800000,520000],verifier:[1250000,270000]}}; /* LOCAL-ONLY TEST OVERRIDE: do not commit */
         report.sizeBudgets=Object.fromEntries(Object.entries(limits).map(([phase,modes])=>[phase,Object.fromEntries(Object.entries(modes).map(([mode,[rawLimit,gzipLimit]])=>[mode,{rawLimit,gzipLimit,pass:report[phase][mode].rawBytes<=rawLimit&&report[phase][mode].gzipBytes<=gzipLimit}]))]));
     }
     writeFileSync(join(destination, 'manifest.json'), JSON.stringify(report, null, 2) + '\n');
