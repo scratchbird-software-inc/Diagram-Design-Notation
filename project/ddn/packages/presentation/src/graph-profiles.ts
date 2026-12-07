@@ -1546,5 +1546,5 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
             output.push(mark(processes[0]!, view, 'vsm-timeline', { x: frame.x + 30, y: y - 15, width: x - frame.x, height: 90 }, ps, 'Declared non-value-added and value-added timeline ladder'));
         }
     }
-    return { entries: inlineInteractions(snapshot, view, resolvedText(graphAdornments(output, view, all, profile), profile), all, options, diagnostics, unavailable, projectGraphProfile, id => !!graphCatalogue[id]), diagnostics, unavailable };
+    return { entries: inlineInteractions(snapshot, view, resolvedText(graphAdornments(output, view, all, profile, options.viewProperties), profile), all, options, diagnostics, unavailable, projectGraphProfile, id => !!graphCatalogue[id]), diagnostics, unavailable };
 }

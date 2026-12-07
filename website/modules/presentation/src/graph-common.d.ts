@@ -86,5 +86,5 @@ export declare function regionFrames(view: LocatedRecord, nodes: readonly Projec
     selection: (region: DataRecord) => ProjectedRecord[];
     regionBox: (region: DataRecord, trail?: Set<string>) => Bounds;
 };
-export declare function graphAdornments(entries: readonly ProjectedRecord[], view: LocatedRecord, all: readonly LocatedRecord[], profile: string): ProjectedRecord[];
+export declare function graphAdornments(entries: readonly ProjectedRecord[], view: LocatedRecord, all: readonly LocatedRecord[], profile: string, viewProperties?: DataRecord): ProjectedRecord[];
 export declare function inlineInteractions(snapshot: ModelSnapshot, view: LocatedRecord, input: readonly ProjectedRecord[], all: readonly LocatedRecord[], options: GraphProjectionOptions, diagnostics: Diagnostic[], unavailable: string[], fallback?: (snapshot: ModelSnapshot, view: LocatedRecord, entries: readonly ProjectedRecord[], options: GraphProjectionOptions) => GraphProjectionResult, supportsFallback?: (profile: string) => boolean): ProjectedRecord[];

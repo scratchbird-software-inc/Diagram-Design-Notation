@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Group titles can be placed and rotated (owner decisions 2026-12-07, after nested swimlanes overlapped).
+  - **What was wrong:** a group's title was always drawn horizontally at the frame's top-left, so a swimlane pool with a vertical header drew its title under its lanes' titles ("OrdeCustomer"). BPMN pools had the same problem.
+  - **`title.side` and `title.align`.** A group (an item of a view's `regions`) takes `title.side` (`top` default, `left`, `right`, `bottom`) and `title.align` (`start` default, `center`, `end`). The title sits in a band 28 pixels thick on that side; left text is rotated -90 degrees and right text +90, top and bottom stay horizontal. The exact numbers, the band line and a worked example are in `standard/presentation/group-titles.md`.
+  - **Per-diagram-type defaults.** A view can set the defaults for all its groups with `region.title.side` and `region.title.align`, and a diagram type can too: the BPMN diagram types (`bpmn.basic@1`, `bpmn.process@1`, `bpmn.choreography@1`) default to `left`, so declaring a BPMN view gives pools and lanes their rotated left band. A group's own value wins, then the view's, then the type's, then the standard's.
+  - **No name, no title.** A group with no name (or an empty one) draws no title and no band line; its identifier is no longer drawn as a title.
+  - **Viewer.** A text run may carry the style `rotate` (degrees, about its own x and y); the viewer and the SVG capture turn the text with `transform="rotate(a x y)"`. Nested groups with no bounds of their own already leave 30 (40 at the top) around their contents, which holds a 28 band on any side, so their titles cannot meet.
+  - **Next.** The converters map draw.io `horizontal=0`, yEd and BPMN pools and lanes to it.
+
 - Small elements, named shapes, "in the style of" and an empty-title rule (owner decisions 2026-12-07).
   - **Box mode.** `symbol.mode box` draws an element as a plain labelled shape of exactly its `size`: no card, badge or menu, any size down to 8 x 8 (120 x 60 when no size is given). The label is fitted inside the shape (shrunk down to `text.min_font`, wrapped), else drawn below.
   - **Named shapes.** `symbol.shape` takes `rectangle`, `rounded`, `ellipse`, `circle`, `diamond`, `hexagon`, `parallelogram`, `trapezoid`, `cylinder`, `document`, `triangle`, `cloud` or `actor`. The exact geometry of each, and where its label goes, is published with worked arithmetic in `standard/codex/SYMBOL-PRESENTATION.md`. Setting a shape while `symbol.mode` is `auto` gives a box.

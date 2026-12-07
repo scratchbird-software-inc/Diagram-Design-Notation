@@ -624,6 +624,8 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | view_definition | `layout.frame_overflow` | {"kind":"literal","value":"expand"} | true | authored | Retained layout frame_overflow; admitted only by the selected profile and mark. |
 | view_definition | `layout.direction` | {"kind":"literal","value":"right"} | true | authored | Retained layout direction; admitted only by the selected profile and mark. |
 | view_definition | `layout.routing` | {"kind":"literal","value":"orthogonal"} | true | authored | Retained layout routing; admitted only by the selected profile and mark. |
+| view_definition | `region.title.side` | {"kind":"literal","value":"top"} | true | authored | Side of a group's frame that carries its title, in a band 28 logical pixels thick. Left text is rotated -90 degrees and right text +90 degrees; top and bottom are horizontal. View-wide default for groups that do not set title.side; diagram types may set it (BPMN pools and lanes default to left). |
+| view_definition | `region.title.align` | {"kind":"literal","value":"start"} | true | authored | Position of a group's title along its band: start, center or end. View-wide default for groups that do not set title.align. |
 | view_definition | `layout.curve` | {"kind":"literal","value":"bezier"} | true | authored | Retained layout curve; admitted only by the selected profile and mark. |
 | view_definition | `layout.crossings` | {"kind":"literal","value":"gap"} | true | authored | Retained layout crossings; admitted only by the selected profile and mark. |
 | view_definition | `layout.auto_place` | {"kind":"literal","value":true} | true | authored | Retained layout auto_place; admitted only by the selected profile and mark. |

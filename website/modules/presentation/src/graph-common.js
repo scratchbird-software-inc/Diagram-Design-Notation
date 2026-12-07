@@ -2,6 +2,7 @@ import { routeConnectors } from './connector-router.js';
 import { roleDescriptor, knownSelectionKey } from '../../profiles/src/core.js';
 import { ruleItems } from '../../profiles/src/selection.js';
 import { isMindmapTopic } from '../../profiles/src/mindmap.js';
+import { groupTitlePrimitives, isAlign, isSide } from './group-title.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, nameOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { symbolTerminal, symbolTerminals, electricalWireWithoutLabel } from './symbol-presentation.js';
@@ -796,7 +797,7 @@ export function regionFrames(view, nodes, all) {
     };
     return { regions, selection, regionBox };
 }
-export function graphAdornments(entries, view, all, profile) {
+export function graphAdornments(entries, view, all, profile, viewProperties) {
     const nodes = entries.filter(e => e.definition.record.category !== 'relation'), output = [...entries];
     for (const owner of nodes.filter(node => node.definition.record.role === 'uml.package')) {
         const members = nodes.filter(node => { const target = resolveRecord(all, object(metadata(node.definition.record, 'x_pack')).package, node.definition.file); return target && refKey(target.ref) === refKey(owner.definition.ref); });
@@ -814,9 +815,10 @@ export function graphAdornments(entries, view, all, profile) {
         const anchor = nodes.find(n => scope && refKey(n.definition.ref) === refKey(scope.ref)) ?? nodes[0];
         if (!anchor)
             continue;
-        const dashed = /region|interruptible|parallel/.test(role), ps = [box(b, 'none', '#64748b', 1.2, dashed ? '7 5' : undefined), label(str(region.name, id), b.x + 9, b.y + 20, 13, '#334155', { 'font-weight': 600 })];
-        if (/pool|lane|partition/.test(role))
-            ps.push(line([b.x + 25, b.y + 28], [b.x + b.width, b.y + 28], '#94a3b8', 1));
+        // A group's title: its own title.side and title.align, else the view's region.title.* (a diagram type may set them), else top and start.
+        const own = object(region.title), view_ = viewProperties ?? view.record, fromView = (key) => pathValue(view_, 'region.title.' + key);
+        const side = isSide(own.side) ? own.side : isSide(fromView('side')) ? fromView('side') : 'top', align = isAlign(own.align) ? own.align : isAlign(fromView('align')) ? fromView('align') : 'start';
+        const dashed = /region|interruptible|parallel/.test(role), ps = [box(b, 'none', '#64748b', 1.2, dashed ? '7 5' : undefined), ...groupTitlePrimitives(str(region.name), side, align, b, /pool|lane|partition/.test(role) || side !== 'top')];
         if (/expansion/.test(role))
             for (let i = 0; i < 3; i++)
                 ps.push(box({ x: b.x + 24 + i * 14, y: b.y - 6, width: 12, height: 12 }, '#fff', '#475569'));

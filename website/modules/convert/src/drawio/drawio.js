@@ -9,9 +9,16 @@ import { decodeBase64, inflateRaw } from './inflate.js';
 const PROFILE = 'ddn@1';
 const MAX_CELLS = 5000, MAX_ROWS = 40, MAX_COLS = 12, MAX_TEXT = 2000, MAX_DEPTH = 60, MAX_BASE64 = 30_000_000;
 const PLAIN_SHAPES = new Set(['', 'rectangle', 'rect', 'label', 'swimlane', 'group', 'table', 'tablerow', 'partialrectangle', 'process', 'container']);
+/** draw.io shape names (lower case, as written after `shape=` or as the first word of a style) and the DDN `symbol.shape` each is drawn as. */
+const SHAPE_OF = {
+    ellipse: 'ellipse', rhombus: 'diamond', hexagon: 'hexagon', parallelogram: 'parallelogram', trapezoid: 'trapezoid', triangle: 'triangle', cloud: 'cloud',
+    cylinder: 'cylinder', cylinder2: 'cylinder', cylinder3: 'cylinder', document: 'document', actor: 'actor', umlactor: 'actor',
+    'mxgraph.flowchart.decision': 'diamond', 'mxgraph.flowchart.terminator': 'rounded', 'mxgraph.flowchart.document': 'document', 'mxgraph.flowchart.data': 'parallelogram',
+    'mxgraph.flowchart.database': 'cylinder', 'mxgraph.flowchart.start_1': 'rounded', 'mxgraph.flowchart.start_2': 'ellipse', 'mxgraph.flowchart.process': 'rectangle',
+};
 const WRAPPER_ATTRS = new Set(['label', 'id', 'placeholders', 'link', 'tooltip', 'value']);
 // Style keys that carry structure and are read; every other key is drawing style.
-const READ_KEYS = new Set(['shape', 'html', 'swimlane', 'container', 'group', 'startarrow', 'endarrow', 'image', 'collapsed', 'childlayout', 'startsize', 'horizontal']);
+const READ_KEYS = new Set(['shape', 'rounded', 'html', 'swimlane', 'container', 'group', 'startarrow', 'endarrow', 'image', 'collapsed', 'childlayout', 'startsize', 'horizontal']);
 const ROUTE_KEYS = /^(edgestyle|curved|jettysize|orthogonalloop|entryx|entryy|exitx|exity|entrydx|entrydy|exitdx|exitdy|entryperimeter|exitperimeter|waypoints|elbow|noedgestyle|segment)$/;
 const num = (value) => { const n = value === undefined || value.trim() === '' ? NaN : Number(value); return Number.isFinite(n) ? n : undefined; };
 const clip = (value) => value.length > MAX_TEXT ? value.slice(0, MAX_TEXT) : value;
@@ -369,8 +376,11 @@ function convert(model, fixedLine, pageName, notes) {
     let shapeLine = 0;
     const imageNote = { line: 0, data: false, any: false }, styleLine = { v: 0 };
     let textLine = 0;
+    const shapeWord = (c) => (c.style.get('shape') ?? (c.lead && !c.lead.includes('=') && c.style.get(c.lead) === '' ? c.lead : '')).toLowerCase();
+    /** The DDN shape a box is drawn as: a mapped draw.io shape, or `rounded` for a plain shape with rounded corners; undefined is the plain rectangle. */
+    const ddnShape = (c) => { const mapped = SHAPE_OF[shapeWord(c)]; return mapped && mapped !== 'rectangle' ? mapped : !mapped && PLAIN_SHAPES.has(shapeWord(c)) && c.style.get('rounded') === '1' ? 'rounded' : undefined; };
     for (const c of drawn) {
-        const shape = (c.style.get('shape') ?? (c.lead && !c.lead.includes('=') && c.style.get(c.lead) === '' ? c.lead : '')).toLowerCase();
+        const shape = shapeWord(c);
         const image = c.style.get('image') ?? '';
         if (shape.startsWith('image') || image || shape.startsWith('mxgraph') || shape.startsWith('stencil')) {
             imageNote.any = true;
@@ -380,7 +390,7 @@ function convert(model, fixedLine, pageName, notes) {
         }
         else if (shape === 'text' || c.lead === 'text')
             textLine = textLine || c.line;
-        else if (!PLAIN_SHAPES.has(shape) && !isGroup.has(c.id)) {
+        else if (!PLAIN_SHAPES.has(shape) && !SHAPE_OF[shape] && !isGroup.has(c.id)) {
             shapeLine = shapeLine || c.line;
             if (shapeNames.size < 8)
                 shapeNames.add(shape);
@@ -392,11 +402,9 @@ function convert(model, fixedLine, pageName, notes) {
             report('dropped', 'links', c.line, 'Links and tooltips of shapes are not carried');
     }
     if (shapeNames.size)
-        notes.approximated(shapeLine, `Shapes (${[...shapeNames].join(', ')}) are drawn as plain boxes; in a generic diagram a shape is only drawing`);
+        notes.approximated(shapeLine, `Shapes (${[...shapeNames].join(', ')}) have no named shape in DDN and are drawn as plain rectangles`);
     if (imageNote.any)
         notes.approximated(imageNote.line, `Images and stencil shapes are drawn as plain boxes with their label; image data, image links and stencil artwork are not carried${imageNote.data ? ' (embedded image data is never read or written)' : ''}`);
-    if (textLine)
-        notes.approximated(textLine, 'Text-only shapes are drawn as boxes with the text as the title (DDN has no borderless text)');
     const good = [];
     const shown = new Map(boxes.map(b => [b.id, b]));
     for (const e of edgeCells) {
@@ -485,23 +493,41 @@ function convert(model, fixedLine, pageName, notes) {
                 }),
             });
     }
-    let rowsCut = 0, enlarged = 0;
+    let rowsCut = 0, enlarged = 0, tiny = 0, boxProps = 0;
     for (const b of boxes) {
         const name = ids.get(b.id);
-        out.line(1, `element ${q(name)} as object` + (b.label && b.label !== name ? ' : ' + q(b.label) : b.label ? '' : ' : " "')); // an unlabelled box (a spacer) shows no text, not draw.io's random id
+        // An unlabelled box (a spacer) has an empty title: DDN draws no text for it, not draw.io's random id.
+        out.line(1, `element ${q(name)} as object` + (b.label && b.label !== name ? ' : ' + q(b.label) : b.label ? '' : ' : ""'));
         const props = {};
         if (groupOf.get(b.id))
             props.id = name;
-        const geo = boundsOf.get(b.id);
-        if (useBounds && geo) {
-            // DDN's box needs room for its label and badges: a pinned box that is smaller is enlarged around the same centre.
-            const td0 = tableData.get(b.id);
-            // A table box also needs room for its title and every row of its data table (the same centre is kept).
-            const width = Math.max(geo.width, 150, Math.ceil((b.label || name).length * 9) + 60, td0 ? td0.header.length * 120 : 0), height = Math.max(geo.height, 60, td0 ? 70 + 30 * (td0.rows.length + 1) : 0);
-            if (width > geo.width || height > geo.height)
-                enlarged = enlarged || b.line;
-            Object.assign(props, { position: { x: round(geo.x - (width - geo.width) / 2), y: round(geo.y - (height - geo.height) / 2) }, size: { width: round(width), height: round(height) }, pinned: true });
+        const geo = boundsOf.get(b.id), td0 = tableData.get(b.id), shape = ddnShape(b);
+        const textOnly = shapeWord(b) === 'text' || b.lead === 'text';
+        // Every shape that has a place in the file is a plain box of exactly that place and size (box mode); a table is a card, which needs room for its rows.
+        if (!td0) {
+            if (textOnly)
+                props['symbol.mode'] = 'text';
+            else if (shape)
+                props['symbol.shape'] = shape;
+            else if (geo || !textOnly)
+                props['symbol.mode'] = 'box';
         }
+        if (useBounds && geo) {
+            if (td0) {
+                // A table card needs room for its title and every row of its data table (the same centre is kept).
+                const width = Math.max(geo.width, 150, Math.ceil((b.label || name).length * 9) + 60, td0.header.length * 120), height = Math.max(geo.height, 60, 70 + 30 * (td0.rows.length + 1));
+                if (width > geo.width || height > geo.height)
+                    enlarged = enlarged || b.line;
+                Object.assign(props, { position: { x: round(geo.x - (width - geo.width) / 2), y: round(geo.y - (height - geo.height) / 2) }, size: { width: round(width), height: round(height) }, pinned: true });
+            }
+            else {
+                if (geo.width < 8 || geo.height < 8)
+                    tiny = tiny || b.line;
+                Object.assign(props, { position: { x: round(geo.x), y: round(geo.y) }, size: { width: round(geo.width), height: round(geo.height) }, pinned: true });
+            }
+        }
+        if (b.rows.length && !td0)
+            boxProps = boxProps || b.line;
         const td = tableData.get(b.id), rows = td ? [] : b.rows.slice(0, MAX_ROWS);
         if (!td && b.rows.length > MAX_ROWS)
             rowsCut = rowsCut || b.line;
@@ -548,7 +574,11 @@ function convert(model, fixedLine, pageName, notes) {
             write(a, b, 'assoc');
     }
     if (enlarged)
-        notes.approximated(enlarged, 'Boxes smaller than DDN\'s box needs for a label are enlarged around the same centre');
+        notes.approximated(enlarged, 'A table is a card, which needs room for its title and rows, so a table drawn smaller than that is enlarged around the same centre');
+    if (tiny)
+        notes.approximated(tiny, 'DDN draws a box no smaller than 8 x 8, so a smaller one is drawn 8 x 8');
+    if (boxProps)
+        notes.approximated(boxProps, 'Custom properties are kept in the element\'s data; a plain box does not draw them');
     if (rowsCut)
         notes.approximated(rowsCut, `Only the first ${MAX_ROWS} properties of a shape are written to its table`);
     if (useBounds) {
