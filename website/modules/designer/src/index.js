@@ -39,7 +39,7 @@ const DOCUMENT_OUTPUTS = ['pdf', 'html', 'dashboard', 'docx', 'odt', 'csv', 'jso
 import { listRecords, resolveReference, asString, asArray, asRecord } from '../../model/src/index.js';
 import { getProfile, roleDescriptor } from '../../profiles/src/core.js';
 import { getViewerHandle } from '../../viewer/src/native.js';
-import { records, object, array, str, num, pathValue, tableData, titleOf, refKey, resolveRecord } from '../../presentation/src/native.js';
+import { records, object, array, str, num, pathValue, tableData, nameOf as titleOf, refKey, resolveRecord } from '../../presentation/src/native.js';
 const active = new WeakSet();
 function jsonValue(value) { return value; }
 /** Panels that apply as you type (live settings). Compared by their current text and by their English text, since other modules pass their own titles. */

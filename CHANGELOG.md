@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Small elements, named shapes, "in the style of" and an empty-title rule (owner decisions 2026-12-07).
+  - **Box mode.** `symbol.mode box` draws an element as a plain labelled shape of exactly its `size`: no card, badge or menu, any size down to 8 x 8 (120 x 60 when no size is given). The label is fitted inside the shape (shrunk down to `text.min_font`, wrapped), else drawn below.
+  - **Named shapes.** `symbol.shape` takes `rectangle`, `rounded`, `ellipse`, `circle`, `diamond`, `hexagon`, `parallelogram`, `trapezoid`, `cylinder`, `document`, `triangle`, `cloud` or `actor`. The exact geometry of each, and where its label goes, is published with worked arithmetic in `standard/codex/SYMBOL-PRESENTATION.md`. Setting a shape while `symbol.mode` is `auto` gives a box.
+  - **In the style of another role.** `symbol.like flow.decision` draws the element with that role's glyph while it keeps its own role and meaning. An unknown role is drawn as a rectangle with a warning; with `symbol.shape` too, `symbol.like` wins with a warning.
+  - **No text.** An element's drawn text is its title. A title that is given, even an empty one, is what is drawn, so **an empty title draws no text**; the name is drawn only when no title is given at all. Lists, search and accessible names still use the name. This replaces the one-space title workaround the BPMN and draw.io converters used.
+  - **Contract.** `StandalonePresentation.mode` gains `box`; the property codex, schema and CSS map gain `symbol.shape` and `symbol.like` (and `box` for `symbol.mode`); the designer's symbol panel offers "Plain box". Elements drawn as cards are unchanged.
+  - **Next.** The GraphML and draw.io converters will keep exact sizes and map shapes through these properties.
+
 - Convert GraphML to DDN (converters, seventh part).
   - **What becomes what:** a graph becomes a generic DDN diagram (`ddn@1`): a directed edge is a dependency arrow, an undirected edge a plain *associated* line; labels come from the label data key or yEd's label; other node data is a table on the node and edge data is its description; nested graphs (yEd groups) are groups. One graph converts at a time (`--graph N|id`).
   - **Positions are kept as pinned** where yEd's geometry is present (position and size of each node, a smaller box enlarged around its centre; bounds of each group), with arrowheads at either or both ends and edge labels. Connection bends, colours, fonts, ports and descriptions are reported as dropped; hyperedges, self-loops and edges that end at a group are reported and left out.

@@ -7,7 +7,7 @@ import { createRuntime } from '../../runtime/src/native.js';
 import { t, label, relabel, onLocaleChange } from './i18n.js';
 import './messages-en.js';
 import { resolveProperties, themeInfo, validatePreview, parseStylesheet } from '../../defaults/src/index.js';
-import { publicationScene, resolveRecord, projectSnapshot, availableProjectionProfiles, recordTableData, findRecord, refKey, titleOf, records, tableData, object, str, num, pathValue, unionBounds } from '../../presentation/src/native.js';
+import { publicationScene, resolveRecord, projectSnapshot, availableProjectionProfiles, recordTableData, findRecord, refKey, nameOf as titleOf, records, tableData, object, str, num, pathValue, unionBounds } from '../../presentation/src/native.js';
 import { installUITheme } from './ui-theme.js';
 import { uiIcon } from './ui-icons.js';
 import { createStandardDialog } from './dialogs.js';

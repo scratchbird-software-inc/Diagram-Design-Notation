@@ -196,7 +196,7 @@ function decorateNode(entry, all, profile, preserveBounds = false) {
         return entry;
     let bounds = preserveBounds ? entry.item.bounds : dimensions(entry, profile);
     const rows = compartmentRows(entry, all, profile), { fill, stroke, width } = glyphStyle(entry, profile), textScale = num(pathValue(effective, 'style.font_size'), 16) / 16;
-    const nativeCard = !role.includes('.') && !!roleDescriptor(role), title = str(entry.appearance?.record.title) || titleOf(record), decorated = rows.length > 0 && !role.startsWith('ladder.');
+    const nativeCard = !role.includes('.') && !!roleDescriptor(role), title = typeof entry.appearance?.record.title === 'string' ? entry.appearance.record.title : titleOf(record), decorated = rows.length > 0 && !role.startsWith('ladder.');
     if (nativeCard && !isChenFamily(profile)) {
         const header = coreCardText(role, title, bounds.width, textScale);
         if (!preserveBounds && pathValue(effective, 'size.height') === undefined)

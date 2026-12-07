@@ -3,7 +3,7 @@ import { fontFamily, listFonts, loadFontFile, ensureFontResources, getFontResour
 import { textureBackground } from '../../viewer/src/texture.js';
 import { choiceField } from '../../viewer/src/choice-field.js';
 import { flushLiveSettings, notifyLiveSettings } from './live-settings.js';
-import { records, pathValue, str, object, refKey, titleOf } from '../../presentation/src/native.js';
+import { records, pathValue, str, object, refKey, nameOf as titleOf } from '../../presentation/src/native.js';
 import { runtimeState } from '../../runtime/src/runtime.js';
 import { findNode } from '../../language/src/index.js';
 import { colourField, numberField, syncNumberField } from './dialogs.js';

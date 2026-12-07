@@ -146120,6 +146120,7 @@
         "enum": [
           "auto",
           "card",
+          "box",
           "image",
           "text"
         ]
@@ -146130,7 +146131,7 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Presentation mode. Auto preserves native profile symbols and cards, or uses declared symbol artwork. Image displays a standalone asset; text displays transparent unboxed text.",
+      "meaning": "Presentation mode. Auto preserves native profile symbols and cards, or uses declared symbol artwork, or a plain labelled box when symbol.shape or symbol.like is set. Card is the role's normal presentation. Box is a plain labelled shape of any size, without card chrome. Image displays a standalone asset; text displays transparent unboxed text.",
       "provenance": [
         "owner:symbol-presentation-2026-10-24"
       ],
@@ -146219,6 +146220,81 @@
       "css_name": "--ddn-symbol-label-gap"
     },
     {
+      "id": "P06942",
+      "owner": "definition",
+      "path": "symbol.shape",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "rectangle",
+              "rounded",
+              "ellipse",
+              "circle",
+              "diamond",
+              "hexagon",
+              "parallelogram",
+              "trapezoid",
+              "cylinder",
+              "document",
+              "triangle",
+              "cloud",
+              "actor"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": null
+      },
+      "css": true,
+      "storage": "authored",
+      "meaning": "Named shape drawn for the element: rectangle, rounded, ellipse, circle, diamond, hexagon, parallelogram, trapezoid, cylinder, document, triangle, cloud or actor. Null (the default) leaves the role's normal presentation. A shape implies a plain labelled box of the element's size, without card chrome; its exact geometry is published in SYMBOL-PRESENTATION.md.",
+      "provenance": [
+        "owner:small-elements-and-shapes-2026-12-07"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": true,
+      "css_name": "--ddn-symbol-shape"
+    },
+    {
+      "id": "P06943",
+      "owner": "definition",
+      "path": "symbol.like",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": null
+      },
+      "css": true,
+      "storage": "authored",
+      "meaning": "Draw this element with the glyph of another role (for example flow.decision), keeping its own role and meaning. Null (the default) uses the element's own role. An unknown role is a warning and the element is drawn normally.",
+      "provenance": [
+        "owner:small-elements-and-shapes-2026-12-07"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": true,
+      "css_name": "--ddn-symbol-like"
+    },
+    {
       "id": "P06647",
       "owner": "appearance",
       "path": "symbol.mode",
@@ -146227,6 +146303,7 @@
         "enum": [
           "auto",
           "card",
+          "box",
           "image",
           "text"
         ]
@@ -146237,7 +146314,7 @@
       },
       "css": true,
       "storage": "authored",
-      "meaning": "Presentation mode. Auto preserves native profile symbols and cards, or uses declared symbol artwork. Image displays a standalone asset; text displays transparent unboxed text.",
+      "meaning": "Presentation mode. Auto preserves native profile symbols and cards, or uses declared symbol artwork, or a plain labelled box when symbol.shape or symbol.like is set. Card is the role's normal presentation. Box is a plain labelled shape of any size, without card chrome. Image displays a standalone asset; text displays transparent unboxed text.",
       "provenance": [
         "owner:symbol-presentation-2026-10-24"
       ],
@@ -146324,6 +146401,81 @@
       "settable": true,
       "defaultable": true,
       "css_name": "--ddn-symbol-label-gap"
+    },
+    {
+      "id": "P06944",
+      "owner": "appearance",
+      "path": "symbol.shape",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "rectangle",
+              "rounded",
+              "ellipse",
+              "circle",
+              "diamond",
+              "hexagon",
+              "parallelogram",
+              "trapezoid",
+              "cylinder",
+              "document",
+              "triangle",
+              "cloud",
+              "actor"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": null
+      },
+      "css": true,
+      "storage": "authored",
+      "meaning": "Named shape drawn for the element: rectangle, rounded, ellipse, circle, diamond, hexagon, parallelogram, trapezoid, cylinder, document, triangle, cloud or actor. Null (the default) leaves the role's normal presentation. A shape implies a plain labelled box of the element's size, without card chrome; its exact geometry is published in SYMBOL-PRESENTATION.md.",
+      "provenance": [
+        "owner:small-elements-and-shapes-2026-12-07"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": true,
+      "css_name": "--ddn-symbol-shape"
+    },
+    {
+      "id": "P06945",
+      "owner": "appearance",
+      "path": "symbol.like",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": null
+      },
+      "css": true,
+      "storage": "authored",
+      "meaning": "Draw this element with the glyph of another role (for example flow.decision), keeping its own role and meaning. Null (the default) uses the element's own role. An unknown role is a warning and the element is drawn normally.",
+      "provenance": [
+        "owner:small-elements-and-shapes-2026-12-07"
+      ],
+      "version": "ddn-next-1",
+      "settable": true,
+      "defaultable": true,
+      "css_name": "--ddn-symbol-like"
     },
     {
       "id": "P06651",
@@ -160311,7 +160463,7 @@
     }
   },
   "counts": {
-    "properties": 6941,
+    "properties": 6945,
     "structured_properties": 427,
     "core_elements": 55,
     "relation_patterns": 94,

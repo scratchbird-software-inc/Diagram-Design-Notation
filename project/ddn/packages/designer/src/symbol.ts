@@ -1,7 +1,7 @@
 import type {Json, Ref} from '@ddn/types';
 import type {Viewer} from '@ddn/types/browser';
 import {getViewerHandle} from '../../viewer/src/native.js';
-import {records, object, refKey, str, titleOf, type LocatedRecord} from '../../presentation/src/native.js';
+import {records, object, refKey, str, nameOf as titleOf, type LocatedRecord} from '../../presentation/src/native.js';
 import {runtimeState} from '../../runtime/src/runtime.js';
 import {findNode} from '../../language/src/index.js';
 import {numberField, syncNumberField} from './dialogs.js';
@@ -12,7 +12,7 @@ import './messages-parts-en.js';
 
 type Panel = (title:string, build:(body:HTMLElement)=>(()=>Promise<void>))=>HTMLElement;
 type Commit = (target:Ref, properties:Record<string,Json|undefined>)=>Promise<void>;
-const modes = ['auto','card','image','text'];
+const modes = ['auto','card','box','image','text'];
 const labels = ['auto','none','inside','top','bottom','left','right','top-left','top-right','bottom-left','bottom-right'];
 const owns = (record:object,path:string)=>Object.prototype.hasOwnProperty.call(record,path);
 

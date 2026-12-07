@@ -1,5 +1,5 @@
 import { getViewerHandle } from '../../viewer/src/native.js';
-import { records, object, refKey, str, titleOf } from '../../presentation/src/native.js';
+import { records, object, refKey, str, nameOf as titleOf } from '../../presentation/src/native.js';
 import { runtimeState } from '../../runtime/src/runtime.js';
 import { findNode } from '../../language/src/index.js';
 import { numberField, syncNumberField } from './dialogs.js';
@@ -7,7 +7,7 @@ import { choiceField } from '../../viewer/src/choice-field.js';
 import { flushLiveSettings, notifyLiveSettings } from './live-settings.js';
 import { t } from '../../viewer/src/i18n.js';
 import './messages-parts-en.js';
-const modes = ['auto', 'card', 'image', 'text'];
+const modes = ['auto', 'card', 'box', 'image', 'text'];
 const labels = ['auto', 'none', 'inside', 'top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right'];
 const owns = (record, path) => Object.prototype.hasOwnProperty.call(record, path);
 /** Live symbol presentation uses the same authorized transaction as other appearance editors. */
