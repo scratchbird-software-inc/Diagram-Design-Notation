@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The BPMN converter carries what DDN's BPMN rules now accept.
+  - **Message flows** to and from intermediate events (catch, throw and boundary) are drawn, **associations** to text annotations are drawn, and an **error or compensation start event inside an event subprocess** keeps its trigger; the event subprocess's contents sit in a region scoped to it.
+  - Still reported and repaired: an error or compensation start event outside an event subprocess, a message flow inside one pool, a sequence flow across pools, and a gateway that neither splits nor joins.
+
 - BPMN profiles accept the BPMN that real tools write (owner: "we need bpmn compatibility").
   - **Message flows** may start or end at **intermediate events** (message catch, throw and boundary events), as BPMN allows. Before, only start, end, task, subprocess and gateway ends were accepted.
   - **Associations** may reach **text annotations**. A group still cannot be associated, as in BPMN.
