@@ -2,7 +2,7 @@ import { cardTextLayout } from './card-text.js';
 import { fixedViewSurface, fitSurfaceContent } from './view-surface.js';
 import { withMotion } from './motion.js';
 import { array, object, pathValue, num, str, records, resolveRecord, refKey, titleOf, nameOf, displayTitle, tableData } from './model.js';
-import { layoutTable, wrapCell } from './table.js';
+import { layoutTable, longestWord, wrapCell } from './table.js';
 import { standaloneNode, notePrimitives } from './symbol-presentation.js';
 import { recordTableData } from './records.js';
 import { projectNativeGraph } from './graph-native.js';
@@ -302,20 +302,24 @@ export function projectSnapshot(snapshot, options) {
                 const body = explicitBody ? str(effective.body, defaultBody) : defaultBody;
                 const fit = str(pathValue(effective, 'text.fit'), 'auto'), maxWidth = Math.min(num(pathValue(effective, 'text.max_width'), 4000), num(pathValue(effective, 'max_size.width'), 4000)), maxHeight = Math.min(num(pathValue(effective, 'text.max_height'), 4000), num(pathValue(effective, 'max_size.height'), 4000));
                 width = Math.min(maxWidth, Math.max(width, num(pathValue(effective, 'min_size.width'), 0)));
+                if (sz.width === undefined)
+                    width = Math.min(maxWidth, Math.max(width, longestWord(titleText, value => measure(value, fontSize, font)) + roleWidth + 48));
                 if (fit === 'grow' && sz.width === undefined)
                     width = Math.min(maxWidth, Math.max(width, widestLine(titleText, value => measure(value, fontSize, font)) + roleWidth + 48));
                 const actor = ['external_actor', 'uml.actor'].includes(role), centred = actor || role.startsWith('flow.') || role.startsWith('state.') || ['uml.usecase', 'dfd.process', 'dfd.store'].includes(role);
-                const kindLayout = native && showKind && !centred ? cardTextLayout(nativeCode(role), titleText, width, (value, size) => measure(value, size, font), 10.5, fontSize, 14) : undefined;
+                // A size the author fixed, or the widest the card may grow, cannot make room for a long word: the word is cut with an ellipsis instead of spilling out.
+                const clipWords = sz.width !== undefined || width >= maxWidth;
+                const kindLayout = native && showKind && !centred ? cardTextLayout(nativeCode(role), titleText, width, (value, size) => measure(value, size, font), 10.5, fontSize, 14, clipWords) : undefined;
                 const titleWidth = () => kindLayout?.titleWidth ?? Math.max(20, width - roleWidth - 44);
                 const titleLimit = () => {
                     const available = Math.min(maxHeight, num(sz.height, maxHeight)) - (native && showKind ? 38 : 22);
                     return Math.max(1, Math.min(64, Math.floor(available / (fontSize * 1.25))));
                 };
-                let titleLayout = wrapCell(titleText, titleWidth(), txt => measure(txt, fontSize, font), titleLimit());
+                let titleLayout = wrapCell(titleText, titleWidth(), txt => measure(txt, fontSize, font), titleLimit(), { clipWords });
                 if (fit === 'shrink')
                     while (titleLayout.truncated && fontSize > num(pathValue(effective, 'text.min_font'), 8)) {
                         fontSize = Math.max(num(pathValue(effective, 'text.min_font'), 8), fontSize - 1);
-                        titleLayout = wrapCell(titleText, titleWidth(), txt => measure(txt, fontSize, font), titleLimit());
+                        titleLayout = wrapCell(titleText, titleWidth(), txt => measure(txt, fontSize, font), titleLimit(), { clipWords });
                     }
                 const titleLines = titleLayout.lines;
                 const headerHeight = Math.max(kindLayout ? 48 + kindLayout.typeLines.length * 13 : native && showKind ? 60 : 40, 18 + titleLines.length * fontSize * 1.25);
@@ -353,7 +357,11 @@ export function projectSnapshot(snapshot, options) {
                     }));
                     width = num(sz.width, Math.max(width, columns.length * 95, role === 'sample' ? Math.min(1000, columns.length * Math.max(80, ...rows.flatMap(row => row.map(v => measure(String(v ?? ''), fontSize, font) + 18)))) : 0));
                     const header = pathValue(effective, 'table.header') !== false;
-                    const table = layoutTable(columns, rows, width, txt => measure(txt, fontSize, font), { minChars: num(pathValue(effective, 'table.min_chars'), 1), maxLines: num(pathValue(effective, 'table.max_lines'), 6), header, lineHeight: fontSize * 1.3 });
+                    if (sz.width === undefined && columns.length) {
+                        const all = header ? [columns.map(c => c.label ?? c.id), ...rows] : rows;
+                        width = Math.min(maxWidth, Math.max(width, columns.reduce((sum, _, i) => sum + Math.max(0, ...all.map(row => longestWord(row[i], txt => measure(txt, fontSize, font)))) + 16, 0)));
+                    }
+                    const table = layoutTable(columns, rows, width, txt => measure(txt, fontSize, font), { minChars: num(pathValue(effective, 'table.min_chars'), 1), maxLines: num(pathValue(effective, 'table.max_lines'), 6), header, lineHeight: fontSize * 1.3, clipWords });
                     if (!table.fits) {
                         primitives.push(rect({ x: x + 12, y: y + headerHeight + 8, width: 24, height: 24 }, '#9ca3af', '#4b5563'));
                         bodyHeight = 40;

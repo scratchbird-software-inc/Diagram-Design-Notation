@@ -16,7 +16,10 @@ test('column overflow water-fills ties and crosses successive largest groups',()
 });
 test('wrapped values retain full data and show an ellipsis at the line cap',()=>{
  const full='abcdefghijklmnopqrstuvwxyz';const cell=wrapCell(full,5,s=>s.length,2);
- assert.equal(cell.value,full);assert.deepEqual(cell.lines,['abcde','fghi…']);assert.equal(cell.truncated,true);
+ assert.equal(cell.value,full);// A word is never split: the unbroken word stays whole on one line (flagged as overflowing), or is cut with an ellipsis in a fixed-size box.
+ assert.deepEqual(cell.lines,[full]);assert.equal(cell.overflow,true);assert.equal(cell.truncated,false);
+ assert.deepEqual(wrapCell(full,5,s=>s.length,2,{clipWords:true}).lines,['abcd…']);
+ const capped=wrapCell('ab cd ef gh ij',5,s=>s.length,2);assert.deepEqual(capped.lines,['ab cd','ef g…']);assert.equal(capped.truncated,true);
  const table=layoutTable([{id:'name',min_chars:10}],[['long value']],20,s=>s.length*8);
  assert.equal(table.fits,false);assert.equal(table.height,32);
 });
@@ -26,7 +29,8 @@ test('table character limits use the default font zero advance',()=>{
  const minimum=layoutTable([{id:'field',min_chars:1}],[['a']],26,measure,{header:false});
  assert.equal(minimum.fits,true);assert.deepEqual(minimum.rows[0].cells[0].lines,['a']);
  const maximum=layoutTable([{id:'field',max_chars:2}],[['abcde']],100,measure,{header:false});
- assert.deepEqual(maximum.rows[0].cells[0].lines,['ab','cd','e']);
+ // max_chars is a stated limit: a word longer than it is cut with an ellipsis, never wrapped mid-word.
+ assert.deepEqual(maximum.rows[0].cells[0].lines,['a…']);
  assert.equal(maximum.rows[0].cells[0].value,'abcde');
 });
 test('alignment and percentages preserve sparse empty values',()=>{

@@ -47,10 +47,10 @@ for(const [width,height,size]of [[280,null,16],[180,160,16],[280,null,24],[180,6
         if(!height)for(const run of runs)assert.ok(run.box.y+run.box.height<=entry.item.bounds.y+entry.item.bounds.height+1,'auto height includes all header text');
     });
 }
-test('native long type wraps beside its name and stays above the note body',async()=>{
+test('native type sits beside its name, whole words only, and stays above the note body',async()=>{
     const entry=await node(`element Company as organization\n    with\n        title "ScratchBird Software Inc"\n        description "Body notes remain below both header columns."\nview Main as ddn@1\n    use Company\n        with\n            text.max_width 180\n`);
     const runs=await measuredText(entry),type=runsOfSize(runs,10.5),title=runsOfSize(runs,16),body=runs.filter(run=>Math.abs(run.style['font-size']-13.12)<.01);
-    assert.ok(type.length>1);separate(type,title);separate(type,body);separate(title,body);
+    assert.ok(type.length>=1);separate(type,title);separate(type,body);separate(title,body);
     assert.ok(Math.max(...type.concat(title).map(run=>run.box.y+run.box.height))<Math.min(...body.map(run=>run.box.y)));
 });
 test('typed UML name stays below the wrapped type and above its compartments',async()=>{

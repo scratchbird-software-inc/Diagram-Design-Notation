@@ -20,7 +20,7 @@ export function publicationScene(items: readonly SceneItem[], content: Bounds, p
     const contentScale=num(page.content_scale,1);
     if(size==='content')width=content.width*contentScale+left+right;
     const band=(input:unknown)=>{const data=object(input);if(data.visible===false)return[];const entries=Object.entries(object(data.runs)),center=entries.some(([position,value])=>str(object(value).align,position)==='center'),slotWidth=Math.max(1,(width-left-right)/(entries.length<=1?1:center?3:2)-12);
-        return entries.map(([position,value])=>{const run=object(value),fontSize=measure(run.size,12),label=str(run.text).replace(/\$(title|date|pages|page|figure|view_id)\b/g,(_,key:string)=>tokens[key]!);return{run,position,fontSize,lines:wrapCell(label,slotWidth,value=>value.length*fontSize*.6,num(run.lines,1)).lines};});};
+        return entries.map(([position,value])=>{const run=object(value),fontSize=measure(run.size,12),label=str(run.text).replace(/\$(title|date|pages|page|figure|view_id)\b/g,(_,key:string)=>tokens[key]!);return{run,position,fontSize,lines:wrapCell(label,slotWidth,value=>value.length*fontSize*.6,num(run.lines,1),{clipWords:true}).lines};});};
     const header=band(record.header),footer=band(record.footer),bandHeight=(items:typeof header)=>items.length?Math.max(...items.map(item=>item.lines.length*item.fontSize*1.3))+12:0,headerHeight=bandHeight(header),footerHeight=bandHeight(footer);
     if(size==='content')height=content.height*contentScale+top+bottom+headerHeight+footerHeight;
     const destination={x:left,y:top+headerHeight,width:Math.max(1,width-left-right),height:Math.max(1,height-top-bottom-headerHeight-footerHeight)};
