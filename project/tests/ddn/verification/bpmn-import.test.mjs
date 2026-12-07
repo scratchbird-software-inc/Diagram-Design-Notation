@@ -98,6 +98,7 @@ test('sub-processes, activity kinds and markers', async () => {
     await ok(r);
     assert.match(element(r.ddn, 'Prepare'), /as flow\.subprocess/);
     assert.match(r.ddn, /regions\s+item\s+id "Prepare contents"[\s\S]*?members\s+item\s+id "ss"/);
+    assert.match(r.ddn, /id "Prepare contents"\s+name "Prepare"\s+title\s+side "top"/, 'the contents of a sub-process keep their title on top');
     assert.match(element(r.ddn, 'Pay'), /transaction true/); assert.match(element(r.ddn, 'Fix'), /adhoc true/);
     assert.match(element(r.ddn, 'Billing'), /call true[\s\S]*markers\s+item "loop"/);
     assert.match(element(r.ddn, 'Each'), /item "sequential"/); assert.match(element(r.ddn, 'All'), /item "parallel"/); assert.match(element(r.ddn, 'Undo'), /item "compensation"/);
@@ -124,6 +125,10 @@ test('a collaboration: pools and lanes are regions with their bounds, message fl
     assert.match(r.ddn, /connect "Send order" to "ps" as bpmn\.messageflow : "Order"/);
     assert.match(r.ddn, /connect "Send order" to "Bank" as bpmn\.messageflow/);
     assert.ok(said(r, /Collapsed pool "Bank" is drawn as a pool holding one box/, 'approximated'));
+    // BPMN views default group titles to the left, so a pool and a lane say nothing; a collapsed pool is a short bar, so its title stays on top.
+    assert.match(r.ddn, /id "Bank pool"\s+name "[^"]*"\s+title\s+side "top"/);
+    assert.doesNotMatch(r.ddn, /id "Buyer pool"\s+name "Buyer"\s+title/);
+    assert.doesNotMatch(r.ddn, /id "Requester lane"[^\n]*\n\s+name "Requester"\s+parent "Buyer pool"\s+title/);
     assert.ok(said(r, /Message flow "mf3" stays inside one pool/, 'unsupported'), 'catch is in the same pool as send');
     assert.ok(said(r, /Message flow "mf4" stays inside one pool/, 'unsupported'));
     assert.ok(said(r, /Sequence flow "x" crosses from the pool/, 'unsupported'));
