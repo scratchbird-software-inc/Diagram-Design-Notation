@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { root } from './context.mjs';
+
+// The converter is a tool like the viewer, designer and verifier, so it takes its look from the same sources: the interface theme colours and the brand marks.
+const built = join(root, '.work/builds/ddn/ddn/packages');
+const { uiThemeColours, UI_THEME_NAMES } = await import(pathToFileURL(join(built, 'viewer/src/ui-theme.js')));
+const { ddnLogoDataURL, ddnLogoDarkDataURL } = await import(pathToFileURL(join(built, 'standalone/src/brand.js')));
+const themeCss = UI_THEME_NAMES.map(name => `[data-ddn-ui-theme="${name}"]{${Object.entries(uiThemeColours(name)).map(([k, v]) => `--ddn-ui-${k}:${v}`).join(';')};color-scheme:${/dark|midnight/.test(name) ? 'dark' : 'light'}}`).join('\n');
 
 const messages = JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages/en/converter.json'), 'utf8'));
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -8,22 +15,27 @@ const T = key => esc(messages[key]), K = (key, attribute) => `data-ddn-i18n${att
 
 /** The standalone converter: one self-contained page with the converters inside, separate from the viewer and designer. */
 export function converterPage({ library, notice, scriptNotice }) {
- const css = `:root{color-scheme:light dark;--bg:#f6f8fc;--panel:#fff;--ink:#172640;--muted:#52657f;--line:#d6dfed;--accent:#244cb4;--warn:#fff7d6;--warnline:#d4b84a}
-@media(prefers-color-scheme:dark){:root{--bg:#18212f;--panel:#202c3e;--ink:#edf3fc;--muted:#a9b9cf;--line:#4a5d78;--accent:#abcbff;--warn:#3b3513;--warnline:#8a7a2a}}
-@media(prefers-contrast:more){:root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#000;--line:#000;--accent:#000;--warn:#fff;--warnline:#000}}
-@media(prefers-contrast:more) and (prefers-color-scheme:dark){:root{--bg:#000;--panel:#000;--ink:#fff;--muted:#fff;--line:#fff;--accent:#ffe600;--warn:#000;--warnline:#fff}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}main{max-width:1180px;margin:0 auto;padding:20px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}h1{margin:0;font-size:1.5rem}p.lead{margin:.3rem 0 1rem;color:var(--muted)}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 12px}label{display:block;font-weight:600;font-size:.85rem}select,textarea,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px}
-select,button{padding:7px 12px;min-height:38px}button{cursor:pointer}button[data-primary]{background:var(--accent);color:var(--panel);border-color:var(--accent);font-weight:650}button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.cols{grid-template-columns:1fr}}
+ const css = `${themeCss}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--ddn-ui-bg);color:var(--ddn-ui-text)}
+.app-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:6px 14px;min-height:48px;background:var(--ddn-ui-surface);border-bottom:1px solid var(--ddn-ui-border)}
+.app-brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none}.app-brand img{width:22px;height:22px}.app-logo-dark{display:none}[data-ddn-ui-theme=dark] .app-logo-light,[data-ddn-ui-theme=midnight] .app-logo-light,[data-ddn-ui-theme=contrast-dark] .app-logo-light{display:none}[data-ddn-ui-theme=dark] .app-logo-dark,[data-ddn-ui-theme=midnight] .app-logo-dark,[data-ddn-ui-theme=contrast-dark] .app-logo-dark{display:inline}
+.app-brand h1{margin:0;font-size:14px;letter-spacing:-.03em;font-weight:700;line-height:1.2;white-space:nowrap}.app-brand small{display:block;font-size:10px;color:var(--ddn-ui-muted)}
+.app-mode-links{display:flex;gap:2px;border:1px solid var(--ddn-ui-border);border-radius:9px;padding:2px;background:var(--ddn-ui-input)}.app-mode-links a{padding:5px 10px;border-radius:7px;color:var(--ddn-ui-muted);text-decoration:none;font-size:12px}.app-mode-links a:hover{color:var(--ddn-ui-text)}.app-mode-links a[aria-current=page]{background:var(--ddn-ui-accent);color:var(--ddn-ui-accent-text);font-weight:650}
+.lang{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:12px}
+main{max-width:1180px;margin:0 auto;padding:16px 20px}p.lead{margin:.2rem 0 1rem;color:var(--ddn-ui-muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 12px}label{display:block;font-weight:600;font-size:.85rem}select,textarea,button{font:inherit;color:var(--ddn-ui-text);background:var(--ddn-ui-input);border:1px solid var(--ddn-ui-border);border-radius:9px}
+select,button{padding:7px 12px;min-height:36px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--ddn-ui-accent)}button[data-primary]{background:var(--ddn-ui-accent);color:var(--ddn-ui-accent-text);border-color:var(--ddn-ui-accent);font-weight:650}button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ddn-ui-accent);outline-offset:2px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.cols{grid-template-columns:1fr}}
 textarea{width:100%;min-height:340px;padding:10px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;direction:ltr;text-align:left}
-.status{margin:12px 0;font-weight:600}.report{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px}.report ul{margin:.4rem 0;padding-inline-start:1.2rem}.report li{margin:.2rem 0}.muted{color:var(--muted)}
-.next{margin-top:14px;padding:10px 14px;background:var(--warn);border:1px solid var(--warnline);border-radius:8px}`;
+.status{margin:12px 0;font-weight:600}.report{background:var(--ddn-ui-surface);border:1px solid var(--ddn-ui-border);border-radius:10px;padding:10px 16px}.report ul{margin:.4rem 0;padding-inline-start:1.2rem}
+.muted{color:var(--ddn-ui-muted)}.next{margin-top:14px;padding:10px 14px;background:var(--ddn-ui-surface);border:1px solid var(--ddn-ui-border);border-inline-start:4px solid var(--ddn-ui-accent);border-radius:10px}`;
  const page = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${T('converter.title')}</title>${notice}<style>${css}</style></head>
-<body><main>
-<header><h1 ${K('converter.title')}>${T('converter.title')}</h1><label class="lang" hidden><span ${K('converter.language')}>${T('converter.language')}</span> <select data-language aria-label="${T('converter.language')}" ${K('converter.language', 'aria-label')}></select></label></header>
+<body data-ddn-ui-theme="light"><script>(()=>{const q=new URLSearchParams(location.search).get('theme'),names=${JSON.stringify(UI_THEME_NAMES)},m=x=>matchMedia(x).matches;document.body.dataset.ddnUiTheme=names.includes(q)?q:m('(prefers-contrast:more)')?(m('(prefers-color-scheme:dark)')?'contrast-dark':'contrast-light'):m('(prefers-color-scheme:dark)')?'dark':'light';})();</script>
+<header class="app-bar"><a class="app-brand" href="../index.html"><img class="app-logo-light" src="${ddnLogoDataURL}" alt="DDN" width="22" height="22"><img class="app-logo-dark" src="${ddnLogoDarkDataURL}" alt="DDN" width="22" height="22"><span><h1 ${K('converter.title')}>${T('converter.title')}</h1><small ${K('converter.brand')}>${T('converter.brand')}</small></span></a>
+<nav class="app-mode-links" aria-label="${T('converter.nav.label')}" ${K('converter.nav.label', 'aria-label')}><a href="ddn-viewer.html" ${K('converter.nav.viewer')}>${T('converter.nav.viewer')}</a><a href="ddn-visual-designer.html" ${K('converter.nav.designer')}>${T('converter.nav.designer')}</a><a href="ddn-verifier.html" ${K('converter.nav.verifier')}>${T('converter.nav.verifier')}</a><a href="ddn-converter.html" aria-current="page" ${K('converter.nav.converter')}>${T('converter.nav.converter')}</a></nav>
+<label class="lang" hidden><span ${K('converter.language')}>${T('converter.language')}</span> <select data-language aria-label="${T('converter.language')}" ${K('converter.language', 'aria-label')}></select></label></header>
+<main>
 <p class="lead" ${K('converter.tagline')}>${T('converter.tagline')}</p>
 <div class="bar"><div><label for="notation" ${K('converter.notation')}>${T('converter.notation')}</label><select id="notation"><option value="mermaid" ${K('converter.notation.mermaid')}>${T('converter.notation.mermaid')}</option><option value="dot" ${K('converter.notation.dot')}>${T('converter.notation.dot')}</option><option value="plantuml" ${K('converter.notation.plantuml')}>${T('converter.notation.plantuml')}</option><option value="structurizr" ${K('converter.notation.structurizr')}>${T('converter.notation.structurizr')}</option><option value="bpmn" ${K('converter.notation.bpmn')}>${T('converter.notation.bpmn')}</option><option value="graphml" ${K('converter.notation.graphml')}>${T('converter.notation.graphml')}</option></select></div>
 <button type="button" id="open" ${K('converter.open')}>${T('converter.open')}</button><input type="file" id="file" accept=".mmd,.dot,.gv,.puml,.plantuml,.pu,.dsl,.bpmn,.graphml,.xml,.md,.txt,text/plain" hidden>

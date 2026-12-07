@@ -319,6 +319,8 @@ export declare const shellMessages: {
     readonly 'shell.site.viewer.title': "Switch to the viewer";
     readonly 'shell.site.designer.title': "Switch to the designer";
     readonly 'shell.site.verifier.title': "Switch to the verifier";
+    readonly 'shell.site.converter': "Converter";
+    readonly 'shell.site.converter.title': "Switch to the converter";
     readonly 'shell.shortcuts.k.arrowKeys': "Arrow keys";
     readonly 'shell.shortcuts.k.mouseWheel': "Mouse wheel";
     readonly 'shell.shortcuts.k.doubleClick': "Double-click";
