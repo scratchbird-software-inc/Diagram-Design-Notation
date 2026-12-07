@@ -14,7 +14,7 @@ export function installWebsiteNavigation(mode: 'viewer' | 'designer' | 'verifier
     navigationStyle.textContent = `.app-site-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:12px Inter,system-ui,sans-serif;min-width:0}.app-site-nav .app-mode-links{border:1px solid var(--ddn-ui-border);border-radius:9px;padding:2px;background:color-mix(in srgb,var(--ddn-ui-bg) 70%,transparent)}.app-site-nav .app-mode-links a{padding:4px 8px}@media(max-width:1050px){.app-site-nav .app-site-links:not(.app-mode-links) a span{display:none}}@media(max-width:750px){.app-site-nav{width:100%;justify-content:space-between}}`;
     document.head.append(navigationStyle);
     const navigation: {link: HTMLAnchorElement; path: string}[] = [];
-    for (const [id, path, icon, textKey, titleKey] of [['home', '../index.html', 'layers', 'shell.site.home', 'shell.site.home'], ['gallery', '../gallery/index.html', 'grid', 'shell.site.gallery', 'shell.site.gallery'], ['guide', '../guide/index.html', 'info', 'shell.site.guide', 'shell.site.guide'], ['viewer', 'view', 'eye', 'shell.site.viewer', 'shell.site.viewer.title'], ['designer', 'design', 'pen', 'shell.site.designer', 'shell.site.designer.title'], ['verifier', 'verify', 'check', 'shell.site.verifier', 'shell.site.verifier.title']] as const) {
+    for (const [id, path, icon, textKey, titleKey] of [['home', '../index.html', 'layers', 'shell.site.home', 'shell.site.home'], ['gallery', '../gallery/index.html', 'grid', 'shell.site.gallery', 'shell.site.gallery'], ['guide', '../guide/index.html', 'info', 'shell.site.guide', 'shell.site.guide'], ['viewer', 'view', 'eye', 'shell.site.viewer', 'shell.site.viewer.title'], ['designer', 'design', 'pen', 'shell.site.designer', 'shell.site.designer.title'], ['verifier', 'verify', 'check', 'shell.site.verifier', 'shell.site.verifier.title'], ['converter', '../download/ddn-converter.html', 'export', 'shell.site.converter', 'shell.site.converter.title']] as const) {
         const link = document.createElement('a');
         const text = document.createElement('span');
         label(text, textKey);
@@ -22,7 +22,7 @@ export function installWebsiteNavigation(mode: 'viewer' | 'designer' | 'verifier
         label(link, titleKey, 'title');
         if (id === mode)
             link.setAttribute('aria-current', 'page');
-        (path.includes('.html') ? siteLinks : modeLinks).append(link);
+        (path.includes('.html') && id !== 'converter' ? siteLinks : modeLinks).append(link);
         navigation.push({ link, path: path });
     }
     const refreshNavigation = () => {

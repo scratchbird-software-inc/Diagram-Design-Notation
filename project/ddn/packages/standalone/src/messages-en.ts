@@ -321,6 +321,8 @@ export const shellMessages = {
     'shell.site.viewer.title': 'Switch to the viewer',
     'shell.site.designer.title': 'Switch to the designer',
     'shell.site.verifier.title': 'Switch to the verifier',
+    'shell.site.converter': 'Converter',
+    'shell.site.converter.title': 'Switch to the converter',
     'shell.shortcuts.k.arrowKeys': 'Arrow keys',
     'shell.shortcuts.k.mouseWheel': 'Mouse wheel',
     'shell.shortcuts.k.doubleClick': 'Double-click',
