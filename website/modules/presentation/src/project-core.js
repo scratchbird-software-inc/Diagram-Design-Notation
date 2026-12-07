@@ -15,6 +15,7 @@ import { oval, label as glyphLabel } from './graph-glyphs.js';
 import { isMindmapTopic, mindmapKey, mindmapRelationKind } from '../../profiles/src/mindmap.js';
 import { isometricGraph } from './graph-isometric.js';
 import { decoratePaper } from './stationery.js';
+import { roleIcon } from './role-icon-draw.js';
 import { nativeCode, nativeIcon, nativeContour, nativeBadges, badgePrimitives, inheritedPresentation } from './native-render.js';
 import { publicationPageSize } from './publication.js';
 import { prepareRelationPresentation, relationPresentation, relationLegendVisible } from './relation-presentation.js';
@@ -427,7 +428,7 @@ export function projectSnapshot(snapshot, options) {
                         primitives.splice(outline.length, 0, { kind: 'image', assetId: refKey(asset.ref), bounds: { x: x + 12, y: y + headerHeight + 6, width: width - 24, height: Math.max(24, height - headerHeight - 16) } });
                 }
                 if (native && showKind && !centred) {
-                    primitives.push(...nativeIcon(str(rendering.glyph, role), { x: x + 14, y: y + 16, width: 20, height: 20 }, symbolColor));
+                    primitives.push(...(roleIcon(role, { x: x + 14, y: y + 16, width: 20, height: 20 }, symbolColor) ?? nativeIcon(str(rendering.glyph, role), { x: x + 14, y: y + 16, width: 20, height: 20 }, symbolColor)));
                     for (const [i, code] of (kindLayout?.typeLines ?? [nativeCode(role)]).entries())
                         primitives.push(text(code, x + 14, y + 48 + i * 13, 10.5, symbolColor, { 'font-weight': 700 }, font));
                 }

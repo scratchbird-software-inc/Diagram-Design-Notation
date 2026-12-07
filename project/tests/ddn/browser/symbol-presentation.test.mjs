@@ -70,7 +70,8 @@ test('decorative backgrounds and explicit card mode retain ordinary diagrams', (
  const decorated = fixture('ddn@1', { background: { image: ref('image') } }, { electrical: false });
  const entry = node(render(decorated));
  assert.equal(entry.standalone, undefined);
- assert.ok(entry.item.primitives.some(p => p.kind === 'rect'));
+ // An ordinary card is still drawn (its icon is now a role icon, drawn as paths, where it used to be an empty square).
+ assert.ok(entry.item.primitives.some(p => p.kind === 'rect' || p.kind === 'path'));
  assert.ok(entry.item.primitives.some(p => p.kind === 'image'));
  const card = fixture('network.basic@1', { symbol: { mode: 'card' }, background: { image: ref('image') } });
  assert.equal(node(render(card)).standalone, undefined);

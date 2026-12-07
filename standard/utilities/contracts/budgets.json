@@ -8,7 +8,7 @@
   ],
   "gzip_bytes": {
     "verifier": 196608,
-    "viewer": 307200,
+    "viewer": 327680,
     "designer_increment": 153600,
     "designer_total": 409600
   },
@@ -66,6 +66,13 @@
       "from": 294912,
       "to": 307200,
       "reason": "Owner decision (interface languages, part C): the English message catalogues for the viewer, designer, verifier and website controls (about 1,100 strings) cost about 12 KB gzipped and take the native viewer from 283,134 to 295,803 bytes. Raised to 300 KiB. The 15 translations are external resources loaded only when chosen, so they do not count. The modular-build startup and bootstrap limits in tooling/workspace/ddn-modular.mjs were raised by the same decision: designer bootstrap 1,100,000/370,000 to 1,200,000/390,000 (raw/gzip), viewer startup gzip 365,199 to 380,000, verifier startup gzip 260,000 to 270,000."
+    },
+    {
+      "date": "2026-12-07",
+      "target": "gzip_bytes.viewer",
+      "from": 307200,
+      "to": 327680,
+      "reason": "Owner decision (role icons): every element role gets its own icon, drawn from the MIT-licensed Tabler Icons outline set (330 icons for 393 roles). The path data costs about 14 KB gzipped and takes the native viewer past 300 KiB; the ceiling is raised to 320 KiB. The modular-build viewer limits in tooling/workspace/ddn-modular.mjs were raised by the same decision: bootstrap 920,000/300,000 to 980,000/320,000 and startup 1,500,000/380,000 to 1,560,000/400,000 (raw/gzip)."
     }
   ]
 }

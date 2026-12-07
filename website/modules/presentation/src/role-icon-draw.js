@@ -43,7 +43,8 @@ export function transformPath(d, s, tx, ty) {
                 return value * s + (abs ? ty : 0);
             return value * s + (abs ? (k % 2 === 0 ? tx : ty) : 0);
         });
-        out.push(moved.map(fmt).join(' '));
+        const group = moved.map(fmt).join(' ');
+        out.push(out.length && !/[a-zA-Z]$/.test(out[out.length - 1]) ? ' ' + group : group);
         if (lower === 'm')
             command = abs ? 'L' : 'l';
     }

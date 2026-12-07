@@ -8,6 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const option = process.argv.indexOf('--compiled');
 const compiled = option >= 0 ? resolve(process.argv[option + 1]) : resolve(root, '.work/builds/ddn/ddn/packages');
 const { nodeGlyph, arrowMarker, line } = await import(pathToFileURL(join(compiled, 'presentation/src/graph-glyphs.js')));
+const { roleIcon } = await import(pathToFileURL(join(compiled, 'presentation/src/role-icon-draw.js')));
 const contracts = resolve(root, 'standard/codex');
 const roles = JSON.parse(readFileSync(join(contracts, 'role-contracts.json'), 'utf8'));
 const profiles = JSON.parse(readFileSync(join(contracts, 'profile-contracts.json'), 'utf8'));
@@ -38,6 +39,9 @@ for (const [key, role] of Object.entries(roles)) {
         const round = /^(state\.(initial|final|junction|history_deep|history_shallow|entrypoint|exitpoint)|petri\.place|flow\.(start|end|intermediate|flowfinal))$/.test(role.role);
         const bounds = round ? { x: 70, y: 30, width: 80, height: 80 } : { x: 35, y: 30, width: 150, height: 90 };
         primitives = nodeGlyph(role.role, { id: 'preview', role: role.role, metadata: {} }, bounds, { profile, title: '', fill: style.fill || '#fff', stroke: style.colour || '#475569', width: 1.5 });
+        // A card draws the role's icon in its own corner (above). A role with another contour has no text to cover, so its icon sits in the middle of the contour.
+        const cardRole = !role.role.includes('.') && !role.role.includes('::');
+        if (role.category === 'element' && !cardRole) primitives.push(...(roleIcon(role.role, { x: bounds.x + bounds.width / 2 - 20, y: bounds.y + bounds.height / 2 - 20, width: 40, height: 40 }, style.colour || '#475569') ?? []));
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" role="img"><title>${escape(role.role)} — base ${role.category} contour</title><g>${primitives.map(primitive).join('')}</g></svg>\n`;
     if (/NaN|Infinity|undefined/.test(svg)) throw new Error('Nonfinite or incomplete contour: ' + key);
