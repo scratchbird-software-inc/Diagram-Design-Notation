@@ -112,6 +112,23 @@ test('the command line converts GraphML, picks a graph with --graph (number or i
     assert.match(run(['--list']).stdout, /graphml \(GraphML\)/);
 });
 
+test('the command line converts draw.io (plain and compressed), picks a page with --diagram (number or name), and refuses non-draw.io', async () => {
+    const {fromDrawio} = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+    const {deflateRawSync} = await import('node:zlib');
+    const model = '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="a" value="Browser" style="rounded=1;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="120" height="60" as="geometry"/></mxCell><mxCell id="b" value="Server" vertex="1" parent="1"><mxGeometry x="240" y="40" width="120" height="60" as="geometry"/></mxCell><mxCell id="e" value="HTTP" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel>';
+    const packed = deflateRawSync(Buffer.from(encodeURIComponent(model))).toString('base64');
+    const FILE = `<mxfile><diagram id="p1" name="Overview">${model}</diagram><diagram id="p2" name="Packed">${packed}</diagram></mxfile>`;
+    const first = run(['drawio', '-'], FILE);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromDrawio(FILE).ddn); assert.match(first.stdout, /connect "a" to "b" as depends : "HTTP"/);
+    assert.match(first.stderr, /not converted/);
+    const second = run(['drawio', '-', '--diagram', 'Packed'], FILE);
+    assert.equal(second.status, 0); assert.equal(second.stdout.replace(/view "Packed"/, 'view "Overview"'), first.stdout, 'the compressed page converts to the same diagram');
+    assert.equal(run(['drawio', '-', '--diagram', '2'], FILE).stdout, second.stdout);
+    const none = run(['drawio', '-'], '<html/>');
+    assert.equal(none.status, 1); assert.match(none.stderr, /Nothing was converted/);
+    assert.match(run(['--list']).stdout, /drawio \(draw\.io\)/);
+});
+
 test('the command-line tool exits 1 when nothing converts, 2 when misused, and lists the diagram types', () => {
     const unsupported = run(['mermaid', '-'], 'architecture-beta\n');
     assert.equal(unsupported.status, 1); assert.equal(unsupported.stdout, ''); assert.match(unsupported.stderr, /"architecture-beta" diagram is not supported yet[\s\S]*Nothing was converted/);
