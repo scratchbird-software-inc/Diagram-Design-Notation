@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming under GPLv2 or later, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>Coming from GraphML? · DDN</title><link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script>try{let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(['light','dark','midnight','warm'].includes(q))n=q;if(['light','dark','midnight','warm'].includes(n))document.documentElement.dataset.theme=n;}catch{}</script></head>
+<body data-site-root="../"><a class="skip-link" href="#main" data-ddn-i18n="web.skip">Skip to content</a><header class="site-header"><div class="bar"><a class="wordmark" href="../index.html"><img class="logo" data-brand="ddn" src="../assets/brand/ddn-dark.svg" alt="DDN"><span class="name">Diagram Design Notation<small data-ddn-i18n="web.tagline">Design · describe · connect</small></span></a><nav class="site-nav" id="site-nav" aria-label="Main" data-ddn-i18n-aria-label="web.nav.label"><a href="../index.html" data-ddn-i18n="web.nav.home">Home</a><a href="../features/index.html" data-ddn-i18n="web.nav.features">Features</a><a href="../gallery/index.html" data-ddn-i18n="web.nav.gallery">Gallery</a><a href="../icons/index.html" data-ddn-i18n="web.nav.icons">Icons</a><a href="../guide/index.html" class="active" aria-current="page" data-ddn-i18n="web.nav.guide">Guide</a><a href="../reference/index.html" data-ddn-i18n="web.nav.reference">Reference</a><a href="../docs/index.html" data-ddn-i18n="web.nav.docs">Docs</a><a href="../standard/index.html" data-ddn-i18n="web.nav.standard">Standard</a><a href="../tools/index.html" data-ddn-i18n="web.nav.tools">Tools</a><a href="../download/index.html" data-ddn-i18n="web.nav.download">Download</a></nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" data-ddn-i18n="web.language.label">Language</span><select data-site-language aria-label="Language" data-ddn-i18n-aria-label="web.language.label"></select></label><label class="site-theme"><span class="sr-only" data-ddn-i18n="web.theme.label">Website theme</span><select data-site-theme aria-label="Website theme" data-ddn-i18n-aria-label="web.theme.label"><option value="system" data-ddn-i18n="web.theme.system">Follow this computer</option><option value="dark" data-ddn-i18n="web.theme.dark">Dark</option><option value="light" data-ddn-i18n="web.theme.light">Light</option><option value="midnight" data-ddn-i18n="web.theme.midnight">Midnight</option><option value="warm" data-ddn-i18n="web.theme.warm">Warm</option><option value="contrast-light" data-ddn-i18n="web.theme.contrast-light">High contrast light</option><option value="contrast-dark" data-ddn-i18n="web.theme.contrast-dark">High contrast dark</option></select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-ddn-i18n="web.menu">Menu</button></div></div><div class="project-bar" data-ddn-i18n-slots="web.project.bar">Free and open source · <a href="../license/index.html" rel="license" data-slot="licence" data-ddn-i18n="web.project.licence">GPLv2 or later</a> · Sponsored by <a href="https://scratchbird.ca" data-slot="sponsor">ScratchBird Software Inc.</a></div></header>
+<main id="main"><p><a href="bring-your-diagrams.html">&larr; All the formats DDN can read</a></p><p class="eyebrow">Guide</p><h1 class="page-title">Coming from GraphML? Welcome.</h1><p class="lede">GraphML is the XML file format for graphs. yEd, Gephi, NetworkX, igraph, Cytoscape and many other tools save it. DDN reads it, keeps the layout yEd drew, and checks the result.</p><section><h2>Convert a graph</h2><p>The converters are a tool of their own: use the <a href="../download/ddn-converter.html">DDN converter</a> page (choose <strong>GraphML</strong>), or the command line: <code>node ddn-convert.mjs graphml graph.graphml &gt; graph.ddn</code> (the file is on the <a href="../download/index.html">download page</a>; the report goes to standard error; <code>--graph 2</code> or <code>--graph H</code> picks another graph of the file). The report lists everything that was approximated or left out, with its line.</p></section><section><h2>What a graph becomes</h2><ul><li><strong>A graph</strong> becomes a general DDN diagram (<code>ddn@1</code>): every node is a box with its label, every edge a connection with its label. A directed edge becomes a dependency arrow (source depends on target) and an undirected edge a plain <em>associated</em> line, because a GraphML edge carries no meaning beyond its direction.</li><li><strong>Data you attached</strong> to a node (its weight, colour name, type, anything) becomes a small table on the node; data on an edge goes into its description.</li><li><strong>Groups</strong> (a node that holds a graph, as yEd folders and groups do) become groups, nested as in the file.</li><li><strong>yEd positions are kept:</strong> where the file records each shape&#39;s place and size (and each group&#39;s bounds), DDN draws it there (pinned); arrowheads and edge labels are kept too. A file with no positions is laid out by DDN.</li></ul></section><section><h2>What is left out</h2><ul><li><strong>Not carried:</strong> colours, fonts, line styles, the bends of each connection, ports, descriptions and links to other documents. The report says so, once for each kind of thing.</li><li><strong>Not drawn:</strong> hyperedges (an edge between more than two nodes), an edge from a node to itself, and an edge that ends at a group. Each is named in the report.</li><li><strong>Never fetched:</strong> a DOCTYPE or an external entity in the XML is ignored, never loaded.</li></ul></section><section><h2>A small graph with data (NetworkX style)</h2><div class="grid"><div><p class="eyebrow">GraphML</p><pre><code>&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;utf-8&#x27;?&gt;
+&lt;graphml xmlns=&quot;http://graphml.graphdrawing.org/xmlns&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd&quot;&gt;
+  &lt;key id=&quot;d1&quot; for=&quot;edge&quot; attr.name=&quot;weight&quot; attr.type=&quot;double&quot;/&gt;
+  &lt;key id=&quot;d0&quot; for=&quot;node&quot; attr.name=&quot;color&quot; attr.type=&quot;string&quot;&gt;&lt;default&gt;green&lt;/default&gt;&lt;/key&gt;
+  &lt;key id=&quot;d2&quot; for=&quot;node&quot; attr.name=&quot;name&quot; attr.type=&quot;string&quot;/&gt;
+  &lt;graph id=&quot;G&quot; edgedefault=&quot;undirected&quot;&gt;
+    &lt;node id=&quot;n0&quot;&gt;&lt;data key=&quot;d0&quot;&gt;blue&lt;/data&gt;&lt;data key=&quot;d2&quot;&gt;Alice&lt;/data&gt;&lt;/node&gt;
+    &lt;node id=&quot;n1&quot;&gt;&lt;data key=&quot;d2&quot;&gt;Bob&lt;/data&gt;&lt;/node&gt;
+    &lt;node id=&quot;n2&quot;/&gt;
+    &lt;edge source=&quot;n0&quot; target=&quot;n1&quot;&gt;&lt;data key=&quot;d1&quot;&gt;0.5&lt;/data&gt;&lt;/edge&gt;
+    &lt;edge source=&quot;n1&quot; target=&quot;n2&quot;/&gt;
+    &lt;edge source=&quot;n2&quot; target=&quot;n0&quot; directed=&quot;true&quot;/&gt;
+  &lt;/graph&gt;
+&lt;/graphml&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;G&quot; as ddn@1
+    element &quot;n0&quot; as object : &quot;Alice&quot;
+        data
+            key.type.value
+            &quot;color&quot;.string.&quot;blue&quot;
+    element &quot;n1&quot; as object : &quot;Bob&quot;
+        data
+            key.type.value
+            &quot;color&quot;.string.&quot;green&quot;
+    element &quot;n2&quot; as object
+        data
+            key.type.value
+            &quot;color&quot;.string.&quot;green&quot;
+    connect &quot;n0&quot; to &quot;n1&quot; as assoc
+        with
+            description &quot;weight: 0.5&quot;
+    connect &quot;n1&quot; to &quot;n2&quot; as assoc
+    connect &quot;n2&quot; to &quot;n0&quot; as depends</code></pre></div></div></section><section><h2>A yEd diagram with pinned positions</h2><div class="grid"><div><p class="eyebrow">GraphML</p><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;
+&lt;graphml xmlns=&quot;http://graphml.graphdrawing.org/xmlns&quot; xmlns:y=&quot;http://www.yworks.com/xml/graphml&quot; xmlns:yed=&quot;http://www.yworks.com/xml/yed/3&quot;&gt;
+  &lt;key for=&quot;node&quot; id=&quot;d6&quot; yfiles.type=&quot;nodegraphics&quot;/&gt;
+  &lt;key for=&quot;edge&quot; id=&quot;d9&quot; yfiles.type=&quot;edgegraphics&quot;/&gt;
+  &lt;graph edgedefault=&quot;directed&quot; id=&quot;G&quot;&gt;
+    &lt;node id=&quot;n0&quot;&gt;&lt;data key=&quot;d6&quot;&gt;&lt;y:ShapeNode&gt;&lt;y:Geometry height=&quot;30.0&quot; width=&quot;80.0&quot; x=&quot;40.0&quot; y=&quot;40.0&quot;/&gt;&lt;y:Fill color=&quot;#FFCC00&quot;/&gt;&lt;y:NodeLabel&gt;Idea&lt;/y:NodeLabel&gt;&lt;y:Shape type=&quot;roundrectangle&quot;/&gt;&lt;/y:ShapeNode&gt;&lt;/data&gt;&lt;/node&gt;
+    &lt;node id=&quot;n1&quot;&gt;&lt;data key=&quot;d6&quot;&gt;&lt;y:ShapeNode&gt;&lt;y:Geometry height=&quot;30.0&quot; width=&quot;80.0&quot; x=&quot;240.0&quot; y=&quot;40.0&quot;/&gt;&lt;y:NodeLabel&gt;Prototype&lt;/y:NodeLabel&gt;&lt;y:Shape type=&quot;rectangle&quot;/&gt;&lt;/y:ShapeNode&gt;&lt;/data&gt;&lt;/node&gt;
+    &lt;node id=&quot;n2&quot;&gt;&lt;data key=&quot;d6&quot;&gt;&lt;y:ShapeNode&gt;&lt;y:Geometry height=&quot;50.0&quot; width=&quot;90.0&quot; x=&quot;140.0&quot; y=&quot;180.0&quot;/&gt;&lt;y:NodeLabel&gt;Is it fun?&lt;/y:NodeLabel&gt;&lt;y:Shape type=&quot;diamond&quot;/&gt;&lt;/y:ShapeNode&gt;&lt;/data&gt;&lt;/node&gt;
+    &lt;node id=&quot;n3&quot;&gt;&lt;data key=&quot;d6&quot;&gt;&lt;y:ShapeNode&gt;&lt;y:Geometry height=&quot;30.0&quot; width=&quot;80.0&quot; x=&quot;360.0&quot; y=&quot;190.0&quot;/&gt;&lt;y:NodeLabel&gt;Ship it&lt;/y:NodeLabel&gt;&lt;/y:ShapeNode&gt;&lt;/data&gt;&lt;/node&gt;
+    &lt;edge id=&quot;e0&quot; source=&quot;n0&quot; target=&quot;n1&quot;&gt;&lt;data key=&quot;d9&quot;&gt;&lt;y:PolyLineEdge&gt;&lt;y:Arrows source=&quot;none&quot; target=&quot;standard&quot;/&gt;&lt;y:EdgeLabel&gt;build&lt;/y:EdgeLabel&gt;&lt;/y:PolyLineEdge&gt;&lt;/data&gt;&lt;/edge&gt;
+    &lt;edge id=&quot;e1&quot; source=&quot;n1&quot; target=&quot;n2&quot;&gt;&lt;data key=&quot;d9&quot;&gt;&lt;y:PolyLineEdge&gt;&lt;y:Path sx=&quot;0.0&quot; sy=&quot;15.0&quot; tx=&quot;0.0&quot; ty=&quot;-25.0&quot;&gt;&lt;y:Point x=&quot;280.0&quot; y=&quot;205.0&quot;/&gt;&lt;/y:Path&gt;&lt;y:Arrows source=&quot;none&quot; target=&quot;standard&quot;/&gt;&lt;y:EdgeLabel&gt;play&lt;/y:EdgeLabel&gt;&lt;/y:PolyLineEdge&gt;&lt;/data&gt;&lt;/edge&gt;
+    &lt;edge id=&quot;e2&quot; source=&quot;n2&quot; target=&quot;n3&quot;&gt;&lt;data key=&quot;d9&quot;&gt;&lt;y:PolyLineEdge&gt;&lt;y:Arrows source=&quot;none&quot; target=&quot;standard&quot;/&gt;&lt;y:EdgeLabel&gt;yes&lt;/y:EdgeLabel&gt;&lt;/y:PolyLineEdge&gt;&lt;/data&gt;&lt;/edge&gt;
+    &lt;edge id=&quot;e3&quot; source=&quot;n2&quot; target=&quot;n0&quot;&gt;&lt;data key=&quot;d9&quot;&gt;&lt;y:PolyLineEdge&gt;&lt;y:Arrows source=&quot;none&quot; target=&quot;standard&quot;/&gt;&lt;y:EdgeLabel&gt;no&lt;/y:EdgeLabel&gt;&lt;/y:PolyLineEdge&gt;&lt;/data&gt;&lt;/edge&gt;
+  &lt;/graph&gt;
+&lt;/graphml&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;G&quot; as ddn@1
+    with
+        layout
+            algorithm &quot;manual&quot;
+            routing &quot;orthogonal&quot;
+    element &quot;n0&quot; as object : &quot;Idea&quot;
+        with
+            position
+                x 5
+                y 25
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;n1&quot; as object : &quot;Prototype&quot;
+        with
+            position
+                x 205
+                y 25
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;n2&quot; as object : &quot;Is it fun?&quot;
+        with
+            position
+                x 110
+                y 175
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;n3&quot; as object : &quot;Ship it&quot;
+        with
+            position
+                x 325
+                y 175
+            size
+                width 150
+                height 60
+            pinned true
+    connect &quot;n0&quot; to &quot;n1&quot; as depends : &quot;build&quot;
+    connect &quot;n1&quot; to &quot;n2&quot; as depends : &quot;play&quot;
+    connect &quot;n2&quot; to &quot;n3&quot; as depends : &quot;yes&quot;
+    connect &quot;n2&quot; to &quot;n0&quot; as depends : &quot;no&quot;</code></pre></div></div></section><section><h2>A yEd diagram with a group, positions kept</h2><div class="grid"><div><p class="eyebrow">GraphML</p><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;
+&lt;graphml xmlns=&quot;http://graphml.graphdrawing.org/xmlns&quot; xmlns:java=&quot;http://www.yworks.com/xml/yfiles-common/1.0/java&quot; xmlns:y=&quot;http://www.yworks.com/xml/graphml&quot; xmlns:yed=&quot;http://www.yworks.com/xml/yed/3&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt;
+  &lt;key for=&quot;graphml&quot; id=&quot;d0&quot; yfiles.type=&quot;resources&quot;/&gt;
+  &lt;key for=&quot;port&quot; id=&quot;d1&quot; yfiles.type=&quot;portgraphics&quot;/&gt;
+  &lt;key for=&quot;node&quot; id=&quot;d6&quot; yfiles.type=&quot;nodegraphics&quot;/&gt;
+  &lt;key for=&quot;edge&quot; id=&quot;d9&quot; yfiles.type=&quot;edgegraphics&quot;/&gt;
+  &lt;graph edgedefault=&quot;directed&quot; id=&quot;G&quot;&gt;
+    &lt;node id=&quot;n0&quot; yfiles.foldertype=&quot;group&quot;&gt;
+      &lt;data key=&quot;d6&quot;&gt;
+        &lt;y:ProxyAutoBoundsNode&gt;
+          &lt;y:Realizers active=&quot;0&quot;&gt;
+            &lt;y:GroupNode&gt;
+              &lt;y:Geometry height=&quot;200.0&quot; width=&quot;300.0&quot; x=&quot;20.0&quot; y=&quot;20.0&quot;/&gt;
+              &lt;y:Fill color=&quot;#F5F5F5&quot; transparent=&quot;false&quot;/&gt;
+              &lt;y:NodeLabel modelName=&quot;internal&quot; position=&quot;t&quot;&gt;Backend&lt;/y:NodeLabel&gt;
+              &lt;y:Shape type=&quot;roundrectangle&quot;/&gt;
+            &lt;/y:GroupNode&gt;
+          &lt;/y:Realizers&gt;
+        &lt;/y:ProxyAutoBoundsNode&gt;
+      &lt;/data&gt;
+      &lt;graph edgedefault=&quot;directed&quot; id=&quot;n0:&quot;&gt;
+        &lt;node id=&quot;n0::n0&quot;&gt;
+          &lt;data key=&quot;d6&quot;&gt;&lt;y:ShapeNode&gt;&lt;y:Geometry height=&quot;40.0&quot; width=&quot;100.0&quot; x=&quot;50.0&quot; y=&quot;60.0&quot;/&gt;&lt;y:Fill color=&quot;#FFCC00&quot;/&gt;&lt;y:NodeLabel&gt;API&lt;/y:NodeLabel&gt;&lt;y:Shape type=&quot;rectangle&quot;/&gt;&lt;/y:ShapeNode&gt;&lt;/data&gt;
+        &lt;/node&gt;
+        &lt;node id=&quot;n0::n1&quot;&gt;
+          &lt;data key=&quot;d6&quot;&gt;&lt;y:ShapeNode&gt;&lt;y:Geometry height=&quot;40.0&quot; width=&quot;100.0&quot; x=&quot;180.0&quot; y=&quot;140.0&quot;/&gt;&lt;y:NodeLabel&gt;Database&lt;/y:NodeLabel&gt;&lt;y:Shape type=&quot;ellipse&quot;/&gt;&lt;/y:ShapeNode&gt;&lt;/data&gt;
+        &lt;/node&gt;
+        &lt;edge id=&quot;e0&quot; source=&quot;n0::n0&quot; target=&quot;n0::n1&quot;&gt;
+          &lt;data key=&quot;d9&quot;&gt;&lt;y:PolyLineEdge&gt;&lt;y:Path sx=&quot;0.0&quot; sy=&quot;0.0&quot; tx=&quot;0.0&quot; ty=&quot;0.0&quot;&gt;&lt;y:Point x=&quot;230.0&quot; y=&quot;80.0&quot;/&gt;&lt;/y:Path&gt;&lt;y:Arrows source=&quot;none&quot; target=&quot;standard&quot;/&gt;&lt;y:EdgeLabel&gt;reads&lt;/y:EdgeLabel&gt;&lt;/y:PolyLineEdge&gt;&lt;/data&gt;
+        &lt;/edge&gt;
+      &lt;/graph&gt;
+    &lt;/node&gt;
+    &lt;node id=&quot;n1&quot;&gt;
+      &lt;data key=&quot;d6&quot;&gt;&lt;y:ShapeNode&gt;&lt;y:Geometry height=&quot;40.0&quot; width=&quot;100.0&quot; x=&quot;60.0&quot; y=&quot;300.0&quot;/&gt;&lt;y:NodeLabel&gt;Browser&lt;/y:NodeLabel&gt;&lt;/y:ShapeNode&gt;&lt;/data&gt;
+    &lt;/node&gt;
+    &lt;edge id=&quot;e1&quot; source=&quot;n1&quot; target=&quot;n0::n0&quot;&gt;
+      &lt;data key=&quot;d9&quot;&gt;&lt;y:PolyLineEdge&gt;&lt;y:Arrows source=&quot;standard&quot; target=&quot;standard&quot;/&gt;&lt;y:EdgeLabel&gt;HTTP&lt;/y:EdgeLabel&gt;&lt;/y:PolyLineEdge&gt;&lt;/data&gt;
+    &lt;/edge&gt;
+    &lt;edge id=&quot;e2&quot; source=&quot;n1&quot; target=&quot;n0&quot;&gt;&lt;data key=&quot;d9&quot;&gt;&lt;y:PolyLineEdge&gt;&lt;y:Arrows source=&quot;none&quot; target=&quot;none&quot;/&gt;&lt;/y:PolyLineEdge&gt;&lt;/data&gt;&lt;/edge&gt;
+  &lt;/graph&gt;
+&lt;/graphml&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;G&quot; as ddn@1
+    with
+        layout
+            algorithm &quot;manual&quot;
+            routing &quot;orthogonal&quot;
+        regions
+            item
+                id &quot;Backend group&quot;
+                name &quot;Backend&quot;
+                bounds
+                    x 20
+                    y 20
+                    width 300
+                    height 200
+                members
+                    item
+                        id &quot;n0::n0&quot;
+                    item
+                        id &quot;n0::n1&quot;
+    element &quot;n0::n0&quot; as object : &quot;API&quot;
+        with
+            id &quot;n0::n0&quot;
+            position
+                x 25
+                y 50
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;n0::n1&quot; as object : &quot;Database&quot;
+        with
+            id &quot;n0::n1&quot;
+            position
+                x 155
+                y 130
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;n1&quot; as object : &quot;Browser&quot;
+        with
+            position
+                x 35
+                y 290
+            size
+                width 150
+                height 60
+            pinned true
+    connect &quot;n0::n0&quot; to &quot;n0::n1&quot; as depends : &quot;reads&quot;
+    connect &quot;n1&quot; to &quot;n0::n0&quot; as depends : &quot;HTTP&quot;
+    connect &quot;n0::n0&quot; to &quot;n1&quot; as depends : &quot;HTTP&quot;</code></pre></div></div></section><section><h2>Other formats DDN can read</h2><ul><li><a href="from-mermaid.html">Mermaid</a></li><li><a href="from-dot.html">Graphviz DOT</a></li><li><a href="from-plantuml.html">PlantUML</a></li><li><a href="from-structurizr.html">Structurizr DSL</a></li><li><a href="from-bpmn.html">BPMN 2.0 XML</a></li></ul><p>All of them on one page: <a href="bring-your-diagrams.html">Bring your diagrams with you</a>.</p></section></main>
+<footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="https://scratchbird.ca" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="../assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p><span data-ddn-i18n="web.footer.copyright">© ScratchBird Software Inc. and DDN contributors.</span><br><a href="../license/index.html" rel="license" data-ddn-i18n="web.footer.licence">Free and open source — GPLv2 or later</a></p></div><span class="spacer"></span><p><a href="../guide/quick-start.html" data-ddn-i18n="web.footer.start">Start with a few lines</a> · <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation" data-ddn-i18n="web.footer.project">DDN project</a> · <a href="../projects/index.html" data-ddn-i18n="web.footer.projects">Associated projects</a> · <a href="../faq/index.html" data-ddn-i18n="web.footer.faq">FAQ</a> · <a href="../contact/index.html" data-ddn-i18n="web.footer.contact">Contact us</a> · <a href="../license/index.html" data-ddn-i18n="web.footer.sponsorship">Licence &amp; sponsorship</a></p><nav class="suite-links" aria-label="ScratchBird suite" data-ddn-i18n-aria-label="web.suite.label"><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver" data-ddn-i18n="web.suite.weaver">Weaver · commercial</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note" data-ddn-i18n="web.footer.note">DDN is free software for general public use, sponsored by ScratchBird Software Inc. Weaver is a separate commercial platform in the ScratchBird suite of systems software.</p></div></footer>
+<script src="../assets/ddn-languages.js"></script><script src="../assets/site.js"></script>
+</body></html>

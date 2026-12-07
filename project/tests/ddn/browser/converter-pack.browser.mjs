@@ -98,6 +98,20 @@ test('the command line converts BPMN 2.0 XML, picks a diagram with --diagram, an
     assert.match(run(['--list']).stdout, /bpmn \(BPMN 2\.0 XML\)/);
 });
 
+test('the command line converts GraphML, picks a graph with --graph (number or id), and refuses non-GraphML', async () => {
+    const {fromGraphMl} = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+    const GML = '<?xml version="1.0"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n <graph id="G" edgedefault="directed"><node id="a"/><node id="b"/><edge source="a" target="b"/></graph>\n <graph id="H" edgedefault="undirected"><node id="x"/><node id="y"/><edge source="x" target="y"/></graph>\n</graphml>\n';
+    const first = run(['graphml', '-'], GML);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromGraphMl(GML).ddn); assert.match(first.stdout, /as depends/);
+    assert.match(first.stderr, /Graph 2 \("H"\) is not converted/);
+    const second = run(['graphml', '-', '--graph', 'H'], GML);
+    assert.equal(second.status, 0); assert.equal(second.stdout, fromGraphMl(GML, {graph: 'H'}).ddn); assert.match(second.stdout, /as assoc/);
+    assert.equal(run(['graphml', '-', '--graph', '2'], GML).stdout, second.stdout);
+    const none = run(['graphml', '-'], '<html/>');
+    assert.equal(none.status, 1); assert.match(none.stderr, /Nothing was converted/);
+    assert.match(run(['--list']).stdout, /graphml \(GraphML\)/);
+});
+
 test('the command-line tool exits 1 when nothing converts, 2 when misused, and lists the diagram types', () => {
     const unsupported = run(['mermaid', '-'], 'architecture-beta\n');
     assert.equal(unsupported.status, 1); assert.equal(unsupported.stdout, ''); assert.match(unsupported.stderr, /"architecture-beta" diagram is not supported yet[\s\S]*Nothing was converted/);

@@ -252,11 +252,7 @@ function convert(root, options, notes) {
         }
         else
             notes.dropped(g.line, `Group "${g.label ?? g.id}" has no nodes; it is not drawn`);
-    // A generic DDN diagram draws a group's frame only when DDN places the nodes itself, so a file with groups keeps its groups and not
-    // its positions; a file without groups keeps its positions.
-    const useBounds = positioned > 0 && usedRegions.length === 0;
-    if (positioned > 0 && usedRegions.length)
-        notes.approximated(usedRegions[0].line, 'This file has groups. DDN draws a group only when it places the nodes itself, so the positions in the file are not kept (each group keeps its members)');
+    const useBounds = positioned > 0;
     out.line(0, `view ${q(viewName)} as ${PROFILE}`);
     const inRegion = new Set(usedRegions.flatMap(g => g.nodes.map(n => n.id)));
     if (useBounds || usedRegions.length) {
@@ -268,6 +264,7 @@ function convert(root, options, notes) {
                 regions: usedRegions.map(g => ({
                     id: regionId.get(g), name: g.label ?? g.id,
                     ...(g.parent && regionId.has(g.parent) ? { parent: regionId.get(g.parent) } : {}),
+                    ...(useBounds && g.bounds ? { bounds: { x: g.bounds.x, y: g.bounds.y, width: g.bounds.width, height: g.bounds.height } } : {}),
                     ...(g.nodes.length ? { members: g.nodes.map(n => ({ id: ids.get(n.id) })) } : {}),
                 })),
             });
