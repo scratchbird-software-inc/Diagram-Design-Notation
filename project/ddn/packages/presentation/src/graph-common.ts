@@ -34,7 +34,10 @@ export const finiteBounds = (a: Point, b: Point, padding = 4): Bounds => ({ x: M
 export const changed = (entry: ProjectedRecord, bounds: Bounds, primitives: readonly Primitive[], description?: string): ProjectedRecord => ({ ...entry, item: { ...entry.item, bounds, primitives, transform: identity, hitTargets: [{ id: entry.item.occurrence, target: entry.definition.ref, bounds }], accessible: { ...entry.item.accessible, ...(description ? { description } : {}) } } });
 export function mark(owner: ProjectedRecord, target: LocatedRecord, suffix: string, bounds: Bounds, primitives: readonly Primitive[], description: string): ProjectedRecord {
     const occurrence = owner.item.occurrence + ':' + suffix;
-    return { ...owner, definition: target, item: { ...owner.item, occurrence, target: target.ref, bounds, primitives, transform: identity, hitTargets: [{ id: occurrence, target: target.ref, bounds }], accessible: { role: 'graphics-symbol', label: titleOf(target.record), description } } };
+    // A mark is a drawing of its own, not the owner's: it must not inherit the owner's clip. A pinned owner's clip is its own box,
+    // which would hide a frame drawn around it (a group of pinned elements showed no frame).
+    const { clip: _ownersClip, ...item } = owner.item;
+    return { ...owner, definition: target, item: { ...item, occurrence, target: target.ref, bounds, primitives, transform: identity, hitTargets: [{ id: occurrence, target: target.ref, bounds }], accessible: { role: 'graphics-symbol', label: titleOf(target.record), description } } };
 }
 export function memberRecords(entry: ProjectedRecord, all: readonly LocatedRecord[]): LocatedRecord[] {
     const declared = array(entry.definition.record.members).map(ref => resolveRecord(all, ref, entry.definition.file)).filter((v): v is LocatedRecord => !!v);
