@@ -14125,6 +14125,61 @@
       "css_name": "--ddn-layout-quality"
     },
     {
+      "id": "P06946",
+      "owner": "view_definition",
+      "path": "region.title.side",
+      "schema": {
+        "enum": [
+          "top",
+          "left",
+          "right",
+          "bottom"
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": "top"
+      },
+      "css": true,
+      "storage": "authored",
+      "meaning": "Side of a group's frame that carries its title, in a band 28 logical pixels thick. Left text is rotated -90 degrees and right text +90 degrees; top and bottom are horizontal. View-wide default for groups that do not set title.side; diagram types may set it (BPMN pools and lanes default to left).",
+      "provenance": [
+        "owner:group-titles-2026-12-07"
+      ],
+      "version": "ddn-next-1",
+      "nested_of": "region",
+      "settable": true,
+      "defaultable": true,
+      "css_name": "--ddn-region-title-side"
+    },
+    {
+      "id": "P06947",
+      "owner": "view_definition",
+      "path": "region.title.align",
+      "schema": {
+        "enum": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
+      "default": {
+        "kind": "literal",
+        "value": "start"
+      },
+      "css": true,
+      "storage": "authored",
+      "meaning": "Position of a group's title along its band: start, center or end. View-wide default for groups that do not set title.align.",
+      "provenance": [
+        "owner:group-titles-2026-12-07"
+      ],
+      "version": "ddn-next-1",
+      "nested_of": "region",
+      "settable": true,
+      "defaultable": true,
+      "css_name": "--ddn-region-title-align"
+    },
+    {
       "id": "P00622",
       "owner": "view_definition",
       "path": "display.fields",
@@ -160463,7 +160518,7 @@
     }
   },
   "counts": {
-    "properties": 6945,
+    "properties": 6947,
     "structured_properties": 427,
     "core_elements": 55,
     "relation_patterns": 94,

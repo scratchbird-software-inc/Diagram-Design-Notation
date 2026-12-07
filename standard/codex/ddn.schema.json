@@ -551,6 +551,27 @@
           },
           "metadata": {
             "$ref": "#/$defs/content_EL04"
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "side": {
+                "enum": [
+                  "top",
+                  "left",
+                  "right",
+                  "bottom"
+                ]
+              },
+              "align": {
+                "enum": [
+                  "start",
+                  "center",
+                  "end"
+                ]
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -45421,6 +45442,39 @@
           },
           "required": [],
           "additionalProperties": false
+        },
+        "region": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "object",
+              "properties": {
+                "side": {
+                  "enum": [
+                    "top",
+                    "left",
+                    "right",
+                    "bottom"
+                  ],
+                  "x-ddn-property": "P06946",
+                  "x-ddn-storage": "authored",
+                  "default": "top"
+                },
+                "align": {
+                  "enum": [
+                    "start",
+                    "center",
+                    "end"
+                  ],
+                  "x-ddn-property": "P06947",
+                  "x-ddn-storage": "authored",
+                  "default": "start"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
         }
       },
       "required": [],
@@ -54484,6 +54538,39 @@
             }
           },
           "required": [],
+          "additionalProperties": false
+        },
+        "region": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "object",
+              "properties": {
+                "side": {
+                  "enum": [
+                    "top",
+                    "left",
+                    "right",
+                    "bottom"
+                  ],
+                  "x-ddn-property": "P06946",
+                  "x-ddn-storage": "authored",
+                  "default": "top"
+                },
+                "align": {
+                  "enum": [
+                    "start",
+                    "center",
+                    "end"
+                  ],
+                  "x-ddn-property": "P06947",
+                  "x-ddn-storage": "authored",
+                  "default": "start"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
           "additionalProperties": false
         }
       },

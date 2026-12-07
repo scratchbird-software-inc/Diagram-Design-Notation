@@ -31,5 +31,5 @@ export function projectNativeGraph(snapshot: ModelSnapshot, view: LocatedRecord,
     })();
     const output = [...projectedEdges, ...nodes];
 
-    return { entries: inlineInteractions(snapshot, view, resolvedText(graphAdornments(output, view, all, profile), profile), all, options, diagnostics, unavailable, fallback, supportsFallback), diagnostics, unavailable };
+    return { entries: inlineInteractions(snapshot, view, resolvedText(graphAdornments(output, view, all, profile, options.viewProperties), profile), all, options, diagnostics, unavailable, fallback, supportsFallback), diagnostics, unavailable };
 }

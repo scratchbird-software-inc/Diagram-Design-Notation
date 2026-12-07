@@ -96,6 +96,9 @@ function realize(document: Document, primitive: Primitive, assets: ReadonlyMap<s
                     span.setAttribute(key, cssPaint(value));
             result.append(span);
         }
+        // A run may carry style `rotate` (degrees, about its own x, y): a rotated group title. Every run of the text element turns with it.
+        const first = primitive.runs[0], turn = first ? Number(first.style.rotate) : 0;
+        if (first && Number.isFinite(turn) && turn !== 0) result.setAttribute('transform', `rotate(${turn} ${first.x} ${first.y})`);
         return result;
     }
     else if (primitive.kind === 'image' && assets.has(primitive.assetId)) {

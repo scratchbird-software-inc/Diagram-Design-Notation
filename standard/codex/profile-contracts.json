@@ -459067,7 +459067,8 @@
     "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
     "standard_overrides": {
       "projection.kind": "graph",
-      "projection.profile": "bpmn.basic@1"
+      "projection.profile": "bpmn.basic@1",
+      "region.title.side": "left"
     },
     "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
     "profile_rules": [
@@ -459297,7 +459298,12 @@
     "implementation_state": "Existing scope evidenced by baseline tests/witnesses; redesigned defaults, palettes, guided edits, stage policy and new output adapters are specification requirements, not completed implementation.",
     "baseline_path_base": "../2026-10-profile-contracts/",
     "projection_schema": "profile_bpmn.basic@1",
-    "defaults": {},
+    "defaults": {
+      "region.title.side": {
+        "kind": "literal",
+        "value": "left"
+      }
+    },
     "property_bindings": [
       "P00002",
       "P00009",
@@ -460040,7 +460046,8 @@
     "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
     "standard_overrides": {
       "projection.kind": "graph",
-      "projection.profile": "bpmn.process@1"
+      "projection.profile": "bpmn.process@1",
+      "region.title.side": "left"
     },
     "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
     "profile_rules": [
@@ -460235,7 +460242,12 @@
     "implementation_state": "Existing scope evidenced by baseline tests/witnesses; redesigned defaults, palettes, guided edits, stage policy and new output adapters are specification requirements, not completed implementation.",
     "baseline_path_base": "../2026-10-profile-contracts/",
     "projection_schema": "profile_bpmn.process@1",
-    "defaults": {},
+    "defaults": {
+      "region.title.side": {
+        "kind": "literal",
+        "value": "left"
+      }
+    },
     "property_bindings": [
       "P00002",
       "P00009",
@@ -460979,7 +460991,8 @@
     "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
     "standard_overrides": {
       "projection.kind": "graph",
-      "projection.profile": "bpmn.choreography@1"
+      "projection.profile": "bpmn.choreography@1",
+      "region.title.side": "left"
     },
     "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
     "profile_rules": [
@@ -461164,7 +461177,12 @@
     "implementation_state": "Existing scope evidenced by baseline tests/witnesses; redesigned defaults, palettes, guided edits, stage policy and new output adapters are specification requirements, not completed implementation.",
     "baseline_path_base": "../2026-10-profile-contracts/",
     "projection_schema": "profile_bpmn.choreography@1",
-    "defaults": {},
+    "defaults": {
+      "region.title.side": {
+        "kind": "literal",
+        "value": "left"
+      }
+    },
     "property_bindings": [
       "P00002",
       "P00009",
