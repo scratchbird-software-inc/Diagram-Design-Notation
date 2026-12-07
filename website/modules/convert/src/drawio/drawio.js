@@ -354,9 +354,6 @@ function convert(model, fixedLine, pageName, notes) {
             }
         groupOf.set(c.id, owner);
     }
-    const vertical = groups.find(g => g.style.get('horizontal') === '0');
-    if (vertical)
-        report('approximated', 'vertical', vertical.line, 'Vertical swimlane headers (horizontal=0) are not carried; a group\'s name is its title at the top');
     if (groups.some(g => g.collapsed))
         report('approximated', 'collapsed', groups.find(g => g.collapsed).line, 'Collapsed containers are drawn as ordinary groups with their contents shown');
     // absolute geometry: a shape inside a container is relative to the container's top-left
@@ -487,6 +484,8 @@ function convert(model, fixedLine, pageName, notes) {
                     const members = drawn.filter(c => groupOf.get(c.id)?.id === g.id && !isGroup.has(c.id));
                     return {
                         id: regionId.get(g.id), ...(g.label ? { name: g.label } : {}), ...(parent ? { parent: regionId.get(parent.id) } : {}),
+                        // A swimlane's title is centred in its header, which is on the left when the header is vertical (horizontal=0) and on top otherwise.
+                        ...(g.label && (g.style.has('swimlane') || shapeWord(g) === 'swimlane') ? { title: { side: g.style.get('horizontal') === '0' ? 'left' : 'top', align: 'center' } } : {}),
                         ...(useBounds && bounds ? { bounds: { x: round(bounds.x), y: round(bounds.y), width: round(bounds.width), height: round(bounds.height) } } : {}),
                         ...(members.length ? { members: members.map(m => ({ id: ids.get(m.id) })) } : {}),
                     };

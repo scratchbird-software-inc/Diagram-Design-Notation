@@ -14,6 +14,8 @@ export interface CellLayout {
     readonly value: string;
     readonly lines: readonly string[];
     readonly truncated: boolean;
+    /** A word is wider than the width: it is kept whole on its own line (overflowing it), or cut with an ellipsis when `clipWords` was asked for. */
+    readonly overflow?: boolean;
 }
 export interface TableLayout {
     readonly fits: boolean;
@@ -56,7 +58,7 @@ export function columnPercentages(columns: readonly TableColumn[]): number[] {
         widths[widths.length - 1] = (widths[widths.length - 1] ?? 0) + 100 - sum;
     return widths;
 }
-export function wrapCell(value: unknown, width: number, measure: (text: string) => number, maxLines = 6): CellLayout {
+export function wrapCell(value: unknown, width: number, measure: (text: string) => number, maxLines = 6, options: { readonly clipWords?: boolean } = {}): CellLayout {
     const text = value === null || value === undefined ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
     // U+2028 (a DDNN line break) starts a new line; other newlines are shown as spaces.
     if (text.includes('\u2028')) {
@@ -70,20 +72,21 @@ export function wrapCell(value: unknown, width: number, measure: (text: string) 
     }
     const normalized = text.replace(/\r\n?|\n/g, ' ');
     const output: string[] = [];
-    let line = '';
-    for (const word of normalized.match(/\S+\s*|\s+/g) ?? ['']) {
-        if (line && measure(line + word) > width) {
+    let line = '', overflow = false;
+    // A word is never split: a line breaks only between words (or after a slash, as in ORGANIZATION/PARTY). A word wider than the width stands alone on its line, and either overflows it
+    // or, when `clipWords` is set (a box of a fixed size), is cut with a closing ellipsis.
+    for (const word of normalized.match(/[^\s/]*\/\s*|[^\s/]+\s*|\s+/g) ?? ['']) {
+        if (line && measure((line + word).trimEnd()) > width) {
             output.push(line.trimEnd());
             line = '';
         }
-        for (const char of word) {
-            if (line && measure(line + char) > width) {
-                // A space that does not fit ends the line; it never starts the next one as an empty line.
-                if (!char.trim()) continue;
-                output.push(line.trimEnd());
-                line = '';
-            }
-            line += char;
+        // A space that does not fit ends the line; it never starts the next one as an empty line.
+        if (!line && !word.trim()) continue;
+        line += word;
+        const bare = line.trimEnd();
+        if (measure(bare) > width && !/\s/.test(bare)) {
+            overflow = true;
+            if (options.clipWords) { let cut = bare; while (cut.length > 1 && measure(cut + '…') > width) cut = cut.slice(0, -1); line = cut + '…'; }
         }
     }
     if (line || !output.length)
@@ -97,17 +100,37 @@ export function wrapCell(value: unknown, width: number, measure: (text: string) 
             last = last.slice(0, -1);
         lines[cap - 1] = last + '…';
     }
-    return { value: text, lines, truncated };
+    return { value: text, lines, truncated, ...(overflow ? { overflow: true } : {}) };
+}
+/** The width of the widest word in a text (words are separated by white space; a line break counts as a space). */
+export function longestWord(value: unknown, measure: (text: string) => number): number {
+    const text = value === null || value === undefined ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+    return Math.max(0, ...(text.match(/[^\s/]*\/|[^\s/]+/g) ?? []).map(word => measure(word)));
 }
 export function layoutTable(columns: readonly TableColumn[], rows: readonly (readonly unknown[])[], width: number, measure: (text: string) => number, options: {
     minChars?: number;
     maxLines?: number;
     lineHeight?: number;
     header?: boolean;
+    /** The table has a fixed size: a word wider than its column is cut with an ellipsis instead of overflowing. */
+    clipWords?: boolean;
 } = {}): TableLayout {
     const percentages = columnPercentages(columns);
     const widths = percentages.map(p => width * p / 100);
     const pad = 8;
+    // A word is never split, so a column is at least as wide as its longest word when the table can spare it: the surplus of the other columns pays for it.
+    if (options.clipWords !== true && columns.length > 1) {
+        const all = options.header === false ? rows : [columns.map(c => c.label ?? c.id), ...rows];
+        const need = columns.map((_, i) => Math.max(0, ...all.map(row => longestWord(row[i], measure))) + pad * 2);
+        for (let guard = 0; guard < columns.length; guard++) {
+            const short = widths.map((w, i) => Math.max(0, need[i]! - w)), lack = short.reduce((a, b) => a + b, 0);
+            if (lack <= 0.01) break;
+            const spare = widths.map((w, i) => Math.max(0, w - need[i]!)), room = spare.reduce((a, b) => a + b, 0);
+            if (room <= 0.01) break;
+            const take = Math.min(1, lack / room);
+            for (let i = 0; i < widths.length; i++) widths[i] = widths[i]! + short[i]! * Math.min(1, room / lack) - spare[i]! * take;
+        }
+    }
     const lineHeight = options.lineHeight ?? 20;
     // Character units are the default font's zero advance, not a wide glyph.
     const characterWidth = measure('0');
@@ -115,6 +138,6 @@ export function layoutTable(columns: readonly TableColumn[], rows: readonly (rea
     if (!fits)
         return { fits: false, widths, percentages, rows: [], height: 32 };
     const source = options.header === false ? rows : [columns.map(c => c.label ?? c.id), ...rows];
-    const laid = source.map(row => { const cells = columns.map((c, i) => wrapCell(row[i], Math.min((widths[i] ?? 0) - pad * 2, c.max_chars === undefined ? Infinity : characterWidth * c.max_chars), measure, c.max_lines ?? options.maxLines ?? 6)); return { cells, height: Math.max(...cells.map(c => c.lines.length), 1) * lineHeight + pad }; });
+    const laid = source.map(row => { const cells = columns.map((c, i) => wrapCell(row[i], Math.min((widths[i] ?? 0) - pad * 2, c.max_chars === undefined ? Infinity : characterWidth * c.max_chars), measure, c.max_lines ?? options.maxLines ?? 6, { clipWords: options.clipWords === true || c.max_chars !== undefined })); return { cells, height: Math.max(...cells.map(c => c.lines.length), 1) * lineHeight + pad }; });
     return { fits, widths, percentages, rows: laid, height: laid.reduce((sum, row) => sum + row.height, 0) };
 }

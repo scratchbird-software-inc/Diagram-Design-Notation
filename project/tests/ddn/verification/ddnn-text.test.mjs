@@ -96,5 +96,10 @@ test('text layout keeps a DDNN line break (U+2028) and still shows a data newlin
     const capped = wrapCell('a b c', 400, measure, 2);
     assert.deepEqual([capped.lines, capped.truncated], [['a', 'b…'], true]);
     // A trailing space that overflows does not produce an empty line.
-    assert.deepEqual(wrapCell('Time the customer confirmed', 60, measure).lines, ['Time', 'the', 'customer', 'confirme', 'd']);
+    // A word is never split: it stands alone on its line (overflowing), or is cut with an ellipsis when the box has a fixed size.
+    const whole = wrapCell('Time the customer confirmed', 60, measure);
+    assert.deepEqual(whole.lines, ['Time the', 'customer', 'confirmed']);
+    assert.equal(whole.overflow, true);
+    assert.equal(wrapCell('Time the customer confirmed', 60, measure, 6, {clipWords: true}).lines.at(-1)?.endsWith('…'), true);
+    assert.equal(wrapCell('Internationalization_Subsystem is here', 400, measure).overflow, undefined);
 });
