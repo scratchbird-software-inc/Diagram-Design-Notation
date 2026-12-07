@@ -75,4 +75,5 @@ export function fromMermaid(text) {
 export { fromStructurizr } from './structurizr/structurizr.js';
 export { fromBpmn } from './bpmn/bpmn.js';
 export { fromGraphMl } from './graphml/graphml.js';
+export { fromDrawio } from './drawio/drawio.js';
 //# sourceMappingURL=index.js.map

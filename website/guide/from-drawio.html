@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming under GPLv2 or later, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>Coming from draw.io? · DDN</title><link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script>try{let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(['light','dark','midnight','warm'].includes(q))n=q;if(['light','dark','midnight','warm'].includes(n))document.documentElement.dataset.theme=n;}catch{}</script></head>
+<body data-site-root="../"><a class="skip-link" href="#main" data-ddn-i18n="web.skip">Skip to content</a><header class="site-header"><div class="bar"><a class="wordmark" href="../index.html"><img class="logo" data-brand="ddn" src="../assets/brand/ddn-dark.svg" alt="DDN"><span class="name">Diagram Design Notation<small data-ddn-i18n="web.tagline">Design · describe · connect</small></span></a><nav class="site-nav" id="site-nav" aria-label="Main" data-ddn-i18n-aria-label="web.nav.label"><a href="../index.html" data-ddn-i18n="web.nav.home">Home</a><a href="../features/index.html" data-ddn-i18n="web.nav.features">Features</a><a href="../gallery/index.html" data-ddn-i18n="web.nav.gallery">Gallery</a><a href="../icons/index.html" data-ddn-i18n="web.nav.icons">Icons</a><a href="../guide/index.html" class="active" aria-current="page" data-ddn-i18n="web.nav.guide">Guide</a><a href="../reference/index.html" data-ddn-i18n="web.nav.reference">Reference</a><a href="../docs/index.html" data-ddn-i18n="web.nav.docs">Docs</a><a href="../standard/index.html" data-ddn-i18n="web.nav.standard">Standard</a><a href="../tools/choose.html" data-ddn-i18n="web.nav.tools">Tools</a><a href="../download/index.html" data-ddn-i18n="web.nav.download">Download</a></nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" data-ddn-i18n="web.language.label">Language</span><select data-site-language aria-label="Language" data-ddn-i18n-aria-label="web.language.label"></select></label><label class="site-theme"><span class="sr-only" data-ddn-i18n="web.theme.label">Website theme</span><select data-site-theme aria-label="Website theme" data-ddn-i18n-aria-label="web.theme.label"><option value="system" data-ddn-i18n="web.theme.system">Follow this computer</option><option value="dark" data-ddn-i18n="web.theme.dark">Dark</option><option value="light" data-ddn-i18n="web.theme.light">Light</option><option value="midnight" data-ddn-i18n="web.theme.midnight">Midnight</option><option value="warm" data-ddn-i18n="web.theme.warm">Warm</option><option value="contrast-light" data-ddn-i18n="web.theme.contrast-light">High contrast light</option><option value="contrast-dark" data-ddn-i18n="web.theme.contrast-dark">High contrast dark</option></select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-ddn-i18n="web.menu">Menu</button></div></div><div class="project-bar" data-ddn-i18n-slots="web.project.bar">Free and open source · <a href="../license/index.html" rel="license" data-slot="licence" data-ddn-i18n="web.project.licence">GPLv2 or later</a> · Sponsored by <a href="https://scratchbird.ca" data-slot="sponsor">ScratchBird Software Inc.</a></div></header>
+<main id="main"><p><a href="bring-your-diagrams.html">&larr; All the formats DDN can read</a></p><p class="eyebrow">Guide</p><h1 class="page-title">Coming from draw.io? Welcome.</h1><p class="lede">draw.io (diagrams.net) is the free diagram editor many of us started with. DDN reads its files, keeps your layout, and checks the result.</p><section><h2>Convert a file</h2><p>The converters are a tool of their own: use the <a href="../download/ddn-converter.html">DDN converter</a> page (choose <strong>draw.io</strong>), or the command line: <code>node ddn-convert.mjs drawio diagram.drawio &gt; diagram.ddn</code> (the file is on the <a href="../download/index.html">download page</a>; the report goes to standard error; <code>--diagram 2</code> or <code>--diagram "Page name"</code> picks another page of the file). Compressed and plain files both work. The report lists everything that was approximated or left out, with its line.</p></section><section><h2>What a draw.io file becomes</h2><ul><li><strong>A page</strong> becomes a general DDN diagram (<code>ddn@1</code>): every shape is a box with its label, every connector a connection with its label. A connector with an arrowhead becomes a dependency arrow (source depends on target), one with arrowheads at both ends two arrows, and one with none a plain <em>associated</em> line, because a draw.io connector carries no meaning beyond what you drew.</li><li><strong>Containers and swimlanes</strong> become groups, nested as in the file, with their bounds.</li><li><strong>Custom properties</strong> (the extra attributes you add with Edit Data) become a small table on the box; on a connector they go into its description.</li><li><strong>Your layout is kept.</strong> Each shape&#39;s place and size is written as pinned, so DDN draws it where you put it. A box that is smaller than DDN&#39;s box needs for a label is enlarged around the same centre, so in a tightly packed diagram neighbours can touch or overlap; the report says when it happened.</li><li><strong>Tables</strong> stay tables: a draw.io table becomes one box showing a real table (its title, a header row where the table has one, and a row for each record), so an entity diagram built from draw.io tables arrives as entities with their rows. A connector that ends at one row ends at the table, and the report says so.</li></ul></section><section><h2>What is left out</h2><ul><li><strong>Not carried:</strong> colours, fonts, line styles, rotation, shadows, the shape library a shape came from (every shape is drawn as a plain box), pictures (never decoded or written), the bends of each connector, links and tooltips. The report says so, once for each kind of thing.</li><li><strong>Not drawn:</strong> a connector that ends at a container (DDN cannot connect to a group), a connector with a loose end, and one that loops back to its own shape. Each is named in the report. Hidden shapes and layers are skipped.</li><li><strong>One page at a time:</strong> the other pages of the file are listed in the report.</li><li><strong>Never fetched:</strong> a DOCTYPE or an outside file in the XML is ignored, never loaded, and a compressed page that expands to an enormous size is refused.</li></ul></section><section><h2>A small diagram</h2><div class="grid"><div><p class="eyebrow">draw.io</p><pre><code>&lt;mxfile&gt;&lt;diagram id=&quot;p1&quot; name=&quot;Overview&quot;&gt;&lt;mxGraphModel dx=&quot;1200&quot; dy=&quot;800&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;827&quot; pageHeight=&quot;1169&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+&lt;mxCell id=&quot;a1&quot; value=&quot;Browser&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;40&quot; y=&quot;60&quot; width=&quot;120&quot; height=&quot;60&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;a2&quot; value=&quot;Web&amp;amp;nbsp;server&amp;lt;br&amp;gt;(nginx)&quot; style=&quot;shape=hexagon;html=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;260&quot; y=&quot;60&quot; width=&quot;140&quot; height=&quot;80&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;a3&quot; value=&quot;&amp;lt;b&amp;gt;Database&amp;lt;/b&amp;gt;&amp;lt;div&amp;gt;Postgres&amp;lt;/div&amp;gt;&quot; style=&quot;shape=cylinder3;whiteSpace=wrap;html=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;500&quot; y=&quot;50&quot; width=&quot;80&quot; height=&quot;100&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;e1&quot; value=&quot;HTTP&quot; style=&quot;endArrow=classic;html=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;a1&quot; target=&quot;a2&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;200&quot; y=&quot;30&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;e2&quot; style=&quot;endArrow=none;startArrow=none;html=1;dashed=1&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;a2&quot; target=&quot;a3&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;e3&quot; style=&quot;startArrow=open;endArrow=open;html=1;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;a3&quot; target=&quot;a1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;e4&quot; style=&quot;startArrow=block;endArrow=none;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;a3&quot; target=&quot;a2&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;e5&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;a1&quot; target=&quot;a1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;e6&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;a1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;100&quot; y=&quot;300&quot; as=&quot;targetPoint&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;
+&lt;mxCell id=&quot;lbl&quot; value=&quot;TLS&quot; style=&quot;edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];&quot; vertex=&quot;1&quot; connectable=&quot;0&quot; parent=&quot;e1&quot;&gt;&lt;mxGeometry x=&quot;-0.1&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint as=&quot;offset&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Overview&quot; as ddn@1
+    with
+        layout
+            algorithm &quot;manual&quot;
+            routing &quot;orthogonal&quot;
+    element &quot;a1&quot; as object : &quot;Browser&quot;
+        with
+            position
+                x 25
+                y 60
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;a2&quot; as object : &quot;Web server (nginx)&quot;
+        with
+            position
+                x 219
+                y 60
+            size
+                width 222
+                height 80
+            pinned true
+    element &quot;a3&quot; as object : &quot;Database Postgres&quot;
+        with
+            position
+                x 433.5
+                y 50
+            size
+                width 213
+                height 100
+            pinned true
+    connect &quot;a1&quot; to &quot;a2&quot; as depends : &quot;HTTP&quot;
+    connect &quot;a2&quot; to &quot;a3&quot; as assoc
+    connect &quot;a3&quot; to &quot;a1&quot; as depends
+    connect &quot;a1&quot; to &quot;a3&quot; as depends
+    connect &quot;a2&quot; to &quot;a3&quot; as depends</code></pre></div></div></section><section><h2>Containers and swimlanes</h2><div class="grid"><div><p class="eyebrow">draw.io</p><pre><code>&lt;mxfile&gt;&lt;diagram id=&quot;p1&quot; name=&quot;Order flow&quot;&gt;1Zhfc5s4EMA/DY/NgLBd59HYSTpzvksnnrt7lpEKaoWWEeuA++lvBMKGCP/JHE6nb2hZCe1vV7srvHCZVU+a5umfwLj0iM8qL1x5hATE9z1CjGTfSOatINGCWaWjYCN+cits1XaC8aKniAASRd4XxqAUj7Eno1pD2Vf7BrL/1Zwm3BFsYipd6b+CYWqtIJ+P8i9cJGn75WB237zJaKtsLSlSyqDsiMIHL1xqAGyesmrJpYHXcmnmPZ54e9iY5gqdCf5iaE4OIJtpr1TurIXPmnFtVtIQ86Kwm8V9S6AoRSap4l4YpaDFT1BIpReufC+MylQg3+Q0NrqlprlRwsy8DrwwKpBqtD4Njb79ONfIq5NmBAc4WfXEIeOo9x7x7YRPQRtBNqI+Tey4PPpn1uqkHd+EMyukNiaSw+JHzh55tNhOUjQwAgfjclcgZIbkr+bXevkkwrAP0MU3/TyAL5iPh484+DYp5L8fugOTG8GD7XeT1Igv6ZbLZuZXaWwmPjTnlnTQojUJSsV1I1ooZc3UArRAu/FUJGkjl0L9sDJEk1QXZj/kkVc0yyW/iyGzC5jvpiAZ14V7UK2TO87TsFOMM+uPC+66yjuHg3fSPbO+e6audwIy4J13J4Z6aJ3T+urvguvnAX95ZNr4g0zrKmAq11svRbB940nyDrZXwyNn4b2lN7spvQ6uk6miyJ084eSIsQLrPJvJ9CKbyQCayTgps3LLTV213WLNWcI3dggaU0hAUflwlEbH0DFZ8aizBsgts+8ccW9zJ90hDBE1HzpfwYlfwE7HvJ+akOqE40CQd5hrLimK1/76/xehW3JceIotTMvohatY0qIQ8ajmnomyW1gsssQxeQ0JuFU2pbl5FFndC0fmsIiYyrXJYV+hEChAeeFqC4iQeWFEi7xptb+JykRSZGeuGEXqhYtmSB5zlXhkKf6Jnl9K/4+nBMbpAKeT/lkcaGAm84GzOB8Fa4GXA6klmlWJuRXd0bKY3EmabRm9DYLgYxlg5TBYeMRXgNxhgbzCfgKhUiQmnmKu0BTA28SEC2Q+kKDJOAkat+69yhS4gduUDQ2k2zodO31qbJpc0XQGQT2WkuaFqNXrnB2nQrI13cMO24XaUVSfyJfm1hvU2b5cC1VfoEe6f80un75giPT9OKS1WwrPM34x+dy9PnS5X03Gutlls+/fDi6xCMdhEbssBDtJI6caBZUvPEaqkjr43tsn6ROh0bH3/obmuiVcKPwV9lZ9Wz/GfEn3LoC/ALmbZFxL7BZeRZtIrvldlLbR1L2n81hzF/qVbfb+fJd96b/E0FkaqcVOBXPpfhGMcdX8u8vd0nbS6AHM78iwH0KhHh5/PtbvOr9ww4f/AA==&lt;/diagram&gt;&lt;/mxfile&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;Order flow&quot; as ddn@1
+    with
+        layout
+            algorithm &quot;manual&quot;
+            routing &quot;orthogonal&quot;
+        regions
+            item
+                id &quot;Order process group&quot;
+                name &quot;Order process&quot;
+                bounds
+                    x -100
+                    y -40
+                    width 600
+                    height 360
+            item
+                id &quot;Customer group&quot;
+                name &quot;Customer&quot;
+                parent &quot;Order process group&quot;
+                bounds
+                    x -70
+                    y -40
+                    width 570
+                    height 180
+                members
+                    item
+                        id &quot;t1&quot;
+            item
+                id &quot;Shop group&quot;
+                name &quot;Shop&quot;
+                parent &quot;Order process group&quot;
+                bounds
+                    x -70
+                    y 140
+                    width 570
+                    height 180
+                members
+                    item
+                        id &quot;t2&quot;
+                    item
+                        id &quot;sp&quot;
+    element &quot;t1&quot; as object : &quot;Place order&quot;
+        data
+            key.type.value
+            &quot;owner&quot;.string.&quot;Ann&quot;
+            &quot;priority&quot;.string.&quot;high&quot;
+        with
+            id &quot;t1&quot;
+            position
+                x -29.5
+                y 10
+            size
+                width 159
+                height 60
+            pinned true
+    element &quot;t2&quot; as object : &quot;%owner% ships&quot;
+        data
+            key.type.value
+            &quot;owner&quot;.string.&quot;Bob&quot;
+        with
+            id &quot;t2&quot;
+            position
+                x 161.5
+                y 200
+            size
+                width 177
+                height 60
+            pinned true
+    element &quot;sp&quot; as object : &quot; &quot;
+        with
+            id &quot;sp&quot;
+            position
+                x 325
+                y 190
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;img&quot; as object : &quot;Logo&quot;
+        with
+            position
+                x 489
+                y 14
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;st&quot; as object : &quot; &quot;
+        with
+            position
+                x 489
+                y 114
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;tx&quot; as object : &quot;A note&quot;
+        with
+            position
+                x 505
+                y 180
+            size
+                width 150
+                height 60
+            pinned true
+    element &quot;tbl&quot; as object : &quot;Users&quot;
+        data
+            column1.column2
+            &quot;id&quot;.&quot;int&quot;
+        with
+            position
+                x 610
+                y 0
+            size
+                width 240
+                height 130
+            pinned true
+    connect &quot;t1&quot; to &quot;t2&quot; as depends : &quot;Orders&quot;</code></pre></div></div></section><section><h2>An entity diagram</h2><div class="grid"><div><p class="eyebrow">draw.io</p><pre><code>&lt;mxfile&gt;&lt;diagram id=&quot;WIyWlLk6GJQsqaUBKTNV-1&quot; name=&quot;ER&quot;&gt;7Zlfb9owEMA/jR83hWSptscllE4aUye698mLD2LNsaPzQaCffnLs8KcpFUwdnYA33/l8OPc7n3OEJXm1vENel9+MAMWSW5bkaAz5UbXMQSkWR1KwZMjiOGJxzOLRntlBOxvVHEHTIQuKuSW/ZsHVHLwyn1syFaCfsLRSYcKWvHZD4r+cKrPEkR7ko9MlEUuywmjiUgOyZDhoZaV4bWVr7jWlVGLMV2ZOnaNOyqZyCWJiGhts0TRjqcGJzvnUaHoIm3HTXMmZZsmwAE3uFzMEKx9hzC0Fi5IqFYbhIQEJlntj1apCoO7AVEC4YnEUFnzwoYxWu2IjBZVh/cegK0HOyuD0U9Bx6+XZ2vGGC4tHAc1+TO8w6pF6mdDENC4IBuWj46JCHLeptXIjK8U1fAEunqgyI1Zd9KVSuVHGodVGQ4+uMxJo6h8cZ0BBURupqX3wNGNpFrE4j96nLB2yOGdpNtjI6bA1R8qNtoRctlCAW2rAAc3I1MGpgmnnH0Oc3fiXITJVEA7i3WV/H3lgnBzIOHktxr/7jL9/3Uu55kiSqwkUxPVMeSZaO3HD5Blwz4ZyJ3zbcX167swCcKpcbg1LKQRolmRNKQkeal44owZ5/RenbyvJ+0C2CCRHAgjONlE62htXBKg5QWbmWtge1fU+Dwe96IOW4o1BdwXV22a25oXUs7FfefNW5Jf7j2L6qplwkLt/kAo4uNb1E9f1m5PX9SMYn2NV3/NmdXZVvY9Z8wouu66//FZ9lnXdoOglwj2Ka0vVa6nerqcyKK4t1atfvSHz/4uOyhG+5IZqk+FnffO6x7y2UwdyP/Nb99pMnbyin7KXait6n/Dooir6+fdSbUXvYy7Cd4mfF17aL7ChQlA95CBm0B060CRpNQHFSRp9u5nxR9PX8UG8G3HQ4jNiC+l2UnEt7vW6BduZWHnjkVQ718OW7DfndvRyJxRH1syxgP6FRd2NcMQ/4YPoGRBrJbbRWOzu6Ijqy+LR5kOkZ7b9nfIP&lt;/diagram&gt;&lt;/mxfile&gt;</code></pre></div><div><p class="eyebrow">DDN</p><pre><code>view &quot;ER&quot; as ddn@1
+    with
+        layout
+            algorithm &quot;manual&quot;
+            routing &quot;orthogonal&quot;
+    element &quot;cust&quot; as object : &quot;Customer&quot;
+        data
+            column1.column2
+            &quot;PK&quot;.&quot;id&quot;
+            .&quot;name&quot;
+        with
+            position
+                x 10
+                y 5
+            size
+                width 240
+                height 160
+            pinned true
+    element &quot;ord&quot; as object : &quot;Order&quot;
+        data
+            column1.column2
+            &quot;PK&quot;.&quot;id&quot;
+            &quot;FK&quot;.&quot;customer_id&quot;
+        with
+            position
+                x 370
+                y 5
+            size
+                width 240
+                height 160
+            pinned true
+    connect &quot;ord&quot; to &quot;cust&quot; as depends
+    connect &quot;cust&quot; to &quot;ord&quot; as depends</code></pre></div></div></section><section><h2>Other formats DDN can read</h2><ul><li><a href="from-mermaid.html">Mermaid</a></li><li><a href="from-dot.html">Graphviz DOT</a></li><li><a href="from-plantuml.html">PlantUML</a></li><li><a href="from-structurizr.html">Structurizr DSL</a></li><li><a href="from-bpmn.html">BPMN 2.0 XML</a></li><li><a href="from-graphml.html">GraphML</a></li></ul><p>All of them on one page: <a href="bring-your-diagrams.html">Bring your diagrams with you</a>.</p></section></main>
+<footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="https://scratchbird.ca" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="../assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p><span data-ddn-i18n="web.footer.copyright">© ScratchBird Software Inc. and DDN contributors.</span><br><a href="../license/index.html" rel="license" data-ddn-i18n="web.footer.licence">Free and open source — GPLv2 or later</a></p></div><span class="spacer"></span><p><a href="../guide/quick-start.html" data-ddn-i18n="web.footer.start">Start with a few lines</a> · <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation" data-ddn-i18n="web.footer.project">DDN project</a> · <a href="../projects/index.html" data-ddn-i18n="web.footer.projects">Associated projects</a> · <a href="../faq/index.html" data-ddn-i18n="web.footer.faq">FAQ</a> · <a href="../contact/index.html" data-ddn-i18n="web.footer.contact">Contact us</a> · <a href="../license/index.html" data-ddn-i18n="web.footer.sponsorship">Licence &amp; sponsorship</a></p><nav class="suite-links" aria-label="ScratchBird suite" data-ddn-i18n-aria-label="web.suite.label"><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver" data-ddn-i18n="web.suite.weaver">Weaver · commercial</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note" data-ddn-i18n="web.footer.note">DDN is free software for general public use, sponsored by ScratchBird Software Inc. Weaver is a separate commercial platform in the ScratchBird suite of systems software.</p></div></footer>
+<script src="../assets/ddn-languages.js"></script><script src="../assets/site.js"></script>
+</body></html>

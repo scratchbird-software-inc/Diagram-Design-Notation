@@ -119,6 +119,13 @@ test('the notation selector switches to Graphviz DOT: its own hint, its own supp
     await page.getByRole('button', {name: 'Convert', exact: true}).click();
     assert.match(await page.getByLabel('DDN text').inputValue(), /connect "a" to "b" as depends/);
     assert.match(await page.locator('#status').textContent(), /^Converted a GraphML graphml to DDN \(ddn@1\)\.$/);
+    await page.locator('#notation').selectOption('drawio');
+    assert.equal(await page.getByLabel('Diagram text').getAttribute('placeholder'), 'Paste draw.io XML here (<mxfile …>)');
+    assert.match(await page.locator('#supported').textContent(), /Reads draw\.io files/);
+    await page.getByLabel('Diagram text').fill('<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="a" value="A" vertex="1" parent="1"><mxGeometry x="20" y="20" width="120" height="60" as="geometry"/></mxCell><mxCell id="b" value="B" vertex="1" parent="1"><mxGeometry x="220" y="20" width="120" height="60" as="geometry"/></mxCell><mxCell id="e" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel>');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /connect "a" to "b" as depends/);
+    assert.match(await page.locator('#status').textContent(), /^Converted a draw\.io drawio to DDN \(ddn@1\)\.$/);
     await page.locator('#notation').selectOption('mermaid');
     assert.match(await page.locator('#supported').textContent(), /Supported Mermaid diagrams/);
     assert.equal(await page.getByLabel('DDN text').inputValue() !== '', true, 'the result stays until the next conversion');

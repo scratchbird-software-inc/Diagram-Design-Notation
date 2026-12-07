@@ -30,6 +30,12 @@
   - **No text.** An element's drawn text is its title. A title that is given, even an empty one, is what is drawn, so **an empty title draws no text**; the name is drawn only when no title is given at all. Lists, search and accessible names still use the name. This replaces the one-space title workaround the BPMN and draw.io converters used.
   - **Contract.** `StandalonePresentation.mode` gains `box`; the property codex, schema and CSS map gain `symbol.shape` and `symbol.like` (and `box` for `symbol.mode`); the designer's symbol panel offers "Plain box". Elements drawn as cards are unchanged.
   - **Next.** The GraphML and draw.io converters will keep exact sizes and map shapes through these properties.
+- Convert draw.io files to DDN (converters, eighth part).
+  - **What becomes what:** a page of a draw.io file (plain or compressed) becomes a generic DDN diagram (`ddn@1`): a connector with an arrowhead is a dependency arrow, arrowheads at both ends two arrows, none a plain *associated* line; containers and swimlanes are groups (relative geometry made absolute); custom properties are a data table; tables stay tables (one element with a data table: title, header row, a row per record; connectors to a row end at the table, reported). One page converts at a time (`--diagram N|name`).
+  - **Positions are kept as pinned** (a box smaller than DDN's box needs is enlarged around its centre, so tightly packed diagrams can overlap; reported). Unlabelled boxes show no text.
+  - **Reported:** colours, fonts, shape libraries, pictures (never decoded), bends, links and tooltips; connectors to a group, loose ends and self-loops are left out.
+  - **Safe:** the compressed form is decoded by a small dependency-free inflater with a size cap; the XML reader never loads a DOCTYPE or external entity; broken input never throws.
+  - **Where:** the converter page has a draw.io option (its new texts are translated into the 14 languages), the command line is `node ddn-convert.mjs drawio diagram.drawio`, and a "Coming from draw.io?" page, listed on the "Bring your diagrams with you" hub, shows examples the converter wrote.
 
 - Convert GraphML to DDN (converters, seventh part).
   - **What becomes what:** a graph becomes a generic DDN diagram (`ddn@1`): a directed edge is a dependency arrow, an undirected edge a plain *associated* line; labels come from the label data key or yEd's label; other node data is a table on the node and edge data is its description; nested graphs (yEd groups) are groups. One graph converts at a time (`--graph N|id`).

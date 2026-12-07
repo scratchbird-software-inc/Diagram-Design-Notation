@@ -11,3 +11,4 @@ export declare function fromMermaid(text: string): ConversionResult;
 export { fromStructurizr, type StructurizrOptions } from './structurizr/structurizr.js';
 export { fromBpmn, type BpmnOptions } from './bpmn/bpmn.js';
 export { fromGraphMl, type GraphMlOptions } from './graphml/graphml.js';
+export { fromDrawio, type DrawioOptions } from './drawio/drawio.js';
