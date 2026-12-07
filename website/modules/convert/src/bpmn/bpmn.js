@@ -696,6 +696,8 @@ function convert(text, options) {
         if (!pool)
             return undefined;
         const bounds = pool.bounds;
+        // A BPMN view puts pool and lane titles in a rotated band on the left; a collapsed pool is a short bar, so its title stays on top.
+        pool.titleTop = true;
         const node = addNode(part, 'flow.process', pool.name, pool.key, bounds ? { bounds } : {});
         if (!node)
             return undefined;
@@ -881,6 +883,8 @@ function convert(text, options) {
             out.block(2, {
                 regions: regionList.map(r => ({
                     id: r.id, ...(r.name ? { name: r.name } : {}), ...(resolveParent(r) ? { parent: resolveParent(r) } : {}),
+                    // BPMN views default group titles to the left (pools and lanes); the contents of a sub-process and a collapsed pool keep theirs on top.
+                    ...(r.parentNode || r.titleTop ? { title: { side: 'top' } } : {}),
                     ...(eventSubprocessHost(r) ? { scope: { id: eventSubprocessHost(r) } } : {}),
                     ...(r.bounds ? { bounds: { x: r.bounds.x, y: r.bounds.y, width: r.bounds.width, height: r.bounds.height } } : {}),
                     ...(memberOf.get(r.key)?.length ? { members: memberOf.get(r.key).map(id => ({ id })) } : {}),

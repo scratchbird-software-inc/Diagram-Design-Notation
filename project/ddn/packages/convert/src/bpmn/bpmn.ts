@@ -19,7 +19,7 @@ interface BNode {
     region?: string; bounds?: Bounds; host?: string; sourceTag: string; type?: string; position?: string; interrupting?: boolean;
 }
 interface BEdge { role: string; from: string; to: string; title?: string; description?: string; mark?: string; line: number }
-interface BRegion { key: string; id: string; name?: string; parent?: string; parentNode?: string; bounds?: Bounds; line: number }
+interface BRegion { key: string; id: string; name?: string; parent?: string; parentNode?: string; bounds?: Bounds; line: number; titleTop?: boolean }
 interface Flow { el: XNode; scope: XNode }
 
 const TASKS: Record<string, string> = table({ task: '', userTask: 'User task', serviceTask: 'Service task', scriptTask: 'Script task', businessRuleTask: 'Business rule task', sendTask: 'Send task', receiveTask: 'Receive task', manualTask: 'Manual task', callActivity: '' });
@@ -500,6 +500,8 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         const pool = regions.get(poolOfParticipant.get(ref) ?? '');
         if (!pool) return undefined;
         const bounds = pool.bounds;
+        // A BPMN view puts pool and lane titles in a rotated band on the left; a collapsed pool is a short bar, so its title stays on top.
+        pool.titleTop = true;
         const node = addNode(part, 'flow.process', pool.name, pool.key, bounds ? { bounds } : {});
         if (!node) return undefined;
         placeholders.set(ref, node.key);
@@ -618,6 +620,8 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         if (regionList.length) out.block(2, {
             regions: regionList.map(r => ({
                 id: r.id, ...(r.name ? { name: r.name } : {}), ...(resolveParent(r) ? { parent: resolveParent(r) } : {}),
+                // BPMN views default group titles to the left (pools and lanes); the contents of a sub-process and a collapsed pool keep theirs on top.
+                ...(r.parentNode || r.titleTop ? { title: { side: 'top' } } : {}),
                 ...(eventSubprocessHost(r) ? { scope: { id: eventSubprocessHost(r)! } } : {}),
                 ...(r.bounds ? { bounds: { x: r.bounds.x, y: r.bounds.y, width: r.bounds.width, height: r.bounds.height } } : {}),
                 ...(memberOf.get(r.key)?.length ? { members: memberOf.get(r.key)!.map(id => ({ id })) } : {}),
