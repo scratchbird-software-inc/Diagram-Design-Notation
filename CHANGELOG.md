@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A group frame is drawn around pinned elements.
+  - **What was wrong:** a group of elements with pinned positions (`pinned true`) showed no frame in a generic diagram. The frame was drawn, but it carried the clip of the element it is anchored to, and a pinned element's clip is its own box, so the frame was hidden outside it.
+  - **The fix:** a frame, a package outline or any other adornment is a drawing of its own and no longer inherits its owner's clip (`mark()` in the graph presentation code, shared by every graph profile). A diagram with no pinned elements is unchanged.
+
 - The BPMN converter carries what DDN's BPMN rules now accept.
   - **Message flows** to and from intermediate events (catch, throw and boundary) are drawn, **associations** to text annotations are drawn, and an **error or compensation start event inside an event subprocess** keeps its trigger; the event subprocess's contents sit in a region scoped to it.
   - Still reported and repaired: an error or compensation start event outside an event subprocess, a message flow inside one pool, a sequence flow across pools, and a gateway that neither splits nor joins.
