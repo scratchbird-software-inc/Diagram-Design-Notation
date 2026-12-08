@@ -1,0 +1,70 @@
+# Symbol terminals
+
+**Status: design and first step, for the owner's review (owner decisions 2026-12-08).** An element drawn as an icon (a standalone
+symbol, such as an electrical gate or a resistor) has **terminals**: the points where a connector meets it. This chapter says
+what a terminal is, where terminals are declared, and how a connector chooses one. It replaces rule 1 of
+`rendering-attachment.md`, which said only that the symbol's own terminal geometry applies.
+
+## 1. Terminals are data of the icon pack
+
+The owner decided (2026-12-08) that terminals are **data**, not code. They are declared per icon in
+`standard/codex/icon-terminals.json`, in the icon's own coordinate grid, and the renderer reads a table generated from that file
+(`tooling/website/build-icon-terminals.mjs` writes `presentation/src/icon-terminals.ts`; a test fails if the table is out of date).
+
+A **terminal** has:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | a name, unique within the icon: lower case letters, digits, `-` and `_`, beginning with a letter |
+| `x`, `y` | its position in the icon's grid (the icon's `viewBox`, 24 by 24 for the bundled packs); 0 to the grid size |
+| `side` | the side its wire leaves by: `north`, `south`, `west` or `east` |
+
+An icon is keyed by its library and name (`electrical-common@1:gate-and`), as in `website/assets/icons/manifest.json`, and
+has a `grid` (its width and height, which must equal its `viewBox`). A terminal's position on the drawn element is
+`(x₀ + w · x / grid, y₀ + h · y / grid)` for the element's port box `(x₀, y₀, w, h)`; the wire leaves in the direction of the
+side (`north` is `(0, −1)`, `south` `(0, 1)`, `west` `(−1, 0)`, `east` `(1, 0)`).
+
+## 2. The bundled terminals
+
+The electrical pack's 13 icons keep exactly the terminals the viewer used before (the numbers did not move; a test compares
+them with the old values):
+
+| Icon | Terminals (id: x, y, side) |
+| --- | --- |
+| `ground` | pin: 12, 4, north |
+| `gate-and`, `gate-xor`, `op-amp` | in1: 1, 9, west · in2: 1, 15, west · out: 23, 12, east |
+| `switch-no` | a: 1, 18, west · b: 23, 18, east |
+| `transistor-npn` | base: 1, 12, west · collector: 18, 1, north · emitter: 18, 23, south |
+| `battery`, `fuse`, `resistor`, `capacitor`, `inductor`, `diode`, `led` | a: 1, 12, west · b: 23, 12, east |
+
+## 3. Choosing a terminal
+
+For a connector end at an element that has terminals (rule 1 of the attachment chapter):
+
+1. **Named** (a later step, below): the terminal whose `id` the connector names.
+2. **By side.** When the connector names a side (`route.source_side` or `route.target_side`) and the icon has terminals on that
+   side, only those terminals are candidates, and the target point is the point at the connector's fraction along the element's
+   box (`(x₀ + w·f, y₀ + h·f)`, `f` standard 0.5).
+3. **Nearest.** Otherwise every terminal is a candidate, and the target point is the centre of the other element's box.
+
+The chosen terminal is the candidate **nearest** the target point (straight-line distance); the first in the file's order wins a
+tie. An icon with no terminals, or an element that is not an icon, attaches by the other rules of the attachment chapter.
+
+## 4. What is decided and what comes next
+
+**Decided and done in this step:** terminals are data in a file; the electrical icons were moved into it without changing any point.
+
+**Decided, not yet built (the next step):**
+- **Naming a terminal.** `route.source_terminal` and `route.target_terminal` (a terminal id) choose a terminal by name; the
+  nearest rule stays the default when none is named. This needs the two properties registered in the property catalogue and the
+  schema, so it is its own change.
+- **Terminals for the other icon packs** (network, P&ID, value-stream and the rest). Each icon needs its terminals read off its
+  artwork, which the owner reviews; until an icon has an entry it attaches by the box, as today.
+- **Terminals declared by a third party's pack.** A pack other than the bundled ones would carry its terminals in its own
+  manifest; how the page passes them to the renderer is part of the property step.
+
+## Open points for the owner
+
+1. **Terminal names.** The ids above are mine (`in1`, `in2`, `out`, `a`, `b`, `base`, `collector`, `emitter`, `pin`). A diode or a
+   battery has a polarity that `a` and `b` do not say. Should they be `anode` and `cathode`, `positive` and `negative`?
+2. **Which side is `a`.** Today `a` is the west terminal and `b` the east, by position only.

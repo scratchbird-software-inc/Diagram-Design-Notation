@@ -44,6 +44,7 @@ type Point = readonly [number, number];
 /** Terminals are the visible lead endpoints of the bundled 24-unit SVGs.
  * This is attachment geometry, not an electrical/circuit verification model. */
 export declare function symbolTerminals(entry: ProjectedRecord): readonly {
+    id: string;
     point: Point;
     direction: Point;
     side: string;

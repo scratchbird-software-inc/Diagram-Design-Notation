@@ -2,6 +2,7 @@ import type { Bounds, Diagnostic, Json, Primitive } from '@ddn/types';
 import type { ProjectedRecord } from './project-core.js';
 import { array, object, pathValue, num, str, resolveRecord, refKey, displayTitle, type DataRecord, type LocatedRecord } from './model.js';
 import { roleDescriptor } from '../../profiles/src/core.js';
+import { ICON_TERMINALS } from './icon-terminals.js';
 import { nodeGlyph } from './graph-glyphs.js';
 import { isShape, shapeLabelArea, shapePrimitives, type ShapeName } from './shapes.js';
 import { layoutTable } from './table.js';
@@ -215,21 +216,18 @@ export function standaloneNode(input: {
 }
 
 type Point = readonly [number, number];
-interface Terminal { readonly x: number; readonly y: number; readonly side: 'north' | 'south' | 'west' | 'east'; }
+interface Terminal { readonly id: string; readonly x: number; readonly y: number; readonly side: 'north' | 'south' | 'west' | 'east'; }
 /** Terminals are the visible lead endpoints of the bundled 24-unit SVGs.
  * This is attachment geometry, not an electrical/circuit verification model. */
-export function symbolTerminals(entry: ProjectedRecord): readonly { point: Point; direction: Point; side: string }[] {
+export function symbolTerminals(entry: ProjectedRecord): readonly { id: string; point: Point; direction: Point; side: string }[] {
     const icon = entry.standalone?.electricalIcon;
     if (icon === undefined) return [];
     const body = entry.item.hitTargets.find(hit => refKey(hit.target) === refKey(entry.definition.ref))?.bounds ?? entry.item.bounds;
-    let terminals: Terminal[];
-    if (icon === 'ground') terminals = [{ x: 12, y: 4, side: 'north' }];
-    else if (['gate-and', 'gate-xor', 'op-amp'].includes(icon)) terminals = [{ x: 1, y: 9, side: 'west' }, { x: 1, y: 15, side: 'west' }, { x: 23, y: 12, side: 'east' }];
-    else if (icon === 'switch-no') terminals = [{ x: 1, y: 18, side: 'west' }, { x: 23, y: 18, side: 'east' }];
-    else if (icon === 'transistor-npn') terminals = [{ x: 1, y: 12, side: 'west' }, { x: 18, y: 1, side: 'north' }, { x: 18, y: 23, side: 'south' }];
-    else if (['battery', 'fuse', 'resistor', 'capacitor', 'inductor', 'diode', 'led'].includes(icon)) terminals = [{ x: 1, y: 12, side: 'west' }, { x: 23, y: 12, side: 'east' }];
-    else return [];
-    return terminals.map(t => ({ point: [body.x + body.width * t.x / 24, body.y + body.height * t.y / 24] as Point, direction: t.side === 'north' ? [0, -1] as Point : t.side === 'south' ? [0, 1] as Point : t.side === 'west' ? [-1, 0] as Point : [1, 0] as Point, side: t.side }));
+    // The terminals come from the icon pack's data (standard/codex/icon-terminals.json); an icon without an entry has none.
+    const entryTerminals = ICON_TERMINALS['electrical-common@1:' + icon];
+    if (!entryTerminals) return [];
+    const grid = entryTerminals.grid, terminals: readonly Terminal[] = entryTerminals.terminals;
+    return terminals.map(t => ({ id: t.id, point: [body.x + body.width * t.x / grid, body.y + body.height * t.y / grid] as Point, direction: t.side === 'north' ? [0, -1] as Point : t.side === 'south' ? [0, 1] as Point : t.side === 'west' ? [-1, 0] as Point : [1, 0] as Point, side: t.side }));
 }
 export function symbolTerminal(entry: ProjectedRecord, other: ProjectedRecord, side = '', fraction = .5): Point | undefined {
     const terminals = symbolTerminals(entry);
