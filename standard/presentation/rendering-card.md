@@ -163,4 +163,4 @@ The test `project/tests/ddn/verification/rendering-card.test.mjs` projects this 
    they are. Should `text.fit grow` and the longest-word rule be one rule?
 2. **The non-native card** (other profiles) uses a different role width (the role name in monospace, 9 pixels) and a minimum
    height of 60; it is stated above in one place only and should have its own section when the graph profiles are written.
-3. **Section 7** points at the generated tables rather than printing the type codes; the role part will print them all.
+3. *Resolved:* the type codes and role colours are printed in full in the role table (`rendering-roles.md`, `reference/roles.md`).

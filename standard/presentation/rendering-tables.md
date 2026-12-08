@@ -117,8 +117,7 @@ The test `rendering-tables.test.mjs` projects this element with the reference co
 
 ## Open points for the owner
 
-1. **Section 2 step 2** (water-filling the largest percentages) is exactly what the code does; it is unusual. Keep it, or
-   make an over-full table scale all columns proportionally?
+1. *Decided (owner, 2026-12-07):* keep the water-filling of section 2, step 2.
 2. **A card has two heights of text** (the font size for cells, 0.82 of it for notes); a table cell cannot have its own size.
 3. **Markdown in notes** (section 6) is described by its effect; the exact inline syntax (emphasis, code, links) belongs to a
    chapter on text and is still to be written.
