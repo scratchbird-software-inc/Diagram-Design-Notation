@@ -229,9 +229,12 @@ export function symbolTerminals(entry: ProjectedRecord): readonly { id: string; 
     const grid = entryTerminals.grid, terminals: readonly Terminal[] = entryTerminals.terminals;
     return terminals.map(t => ({ id: t.id, point: [body.x + body.width * t.x / grid, body.y + body.height * t.y / grid] as Point, direction: t.side === 'north' ? [0, -1] as Point : t.side === 'south' ? [0, 1] as Point : t.side === 'west' ? [-1, 0] as Point : [1, 0] as Point, side: t.side }));
 }
-export function symbolTerminal(entry: ProjectedRecord, other: ProjectedRecord, side = '', fraction = .5): Point | undefined {
+export function symbolTerminal(entry: ProjectedRecord, other: ProjectedRecord, side = '', fraction = .5, terminal = ''): Point | undefined {
     const terminals = symbolTerminals(entry);
     if (!terminals.length) return undefined;
+    // A terminal the connector names by its id is used as it is; a name the icon does not have is ignored (the nearest is chosen).
+    const named = terminal ? terminals.find(t => t.id === terminal) : undefined;
+    if (named) return named.point;
     const body = entry.item.hitTargets.find(hit => refKey(hit.target) === refKey(entry.definition.ref))?.bounds ?? entry.item.bounds;
     const target = other.item.hitTargets.find(hit => refKey(hit.target) === refKey(other.definition.ref))?.bounds ?? other.item.bounds;
     const sameSide = terminals.filter(t => t.side === side);

@@ -49,6 +49,6 @@ export declare function symbolTerminals(entry: ProjectedRecord): readonly {
     direction: Point;
     side: string;
 }[];
-export declare function symbolTerminal(entry: ProjectedRecord, other: ProjectedRecord, side?: string, fraction?: number): Point | undefined;
+export declare function symbolTerminal(entry: ProjectedRecord, other: ProjectedRecord, side?: string, fraction?: number, terminal?: string): Point | undefined;
 export declare function electricalWireWithoutLabel(edge: ProjectedRecord, from: ProjectedRecord, to: ProjectedRecord): boolean;
 export {};

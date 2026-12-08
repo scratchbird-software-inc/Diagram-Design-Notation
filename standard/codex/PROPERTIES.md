@@ -750,6 +750,8 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | appearance | `route.via` | {"kind":"absent"} | false | authored | Retained route via; admitted only by the selected profile and mark. |
 | appearance | `route.source_side` | {"kind":"absent"} | false | authored | Retained route source_side; admitted only by the selected profile and mark. |
 | appearance | `route.target_side` | {"kind":"absent"} | false | authored | Retained route target_side; admitted only by the selected profile and mark. |
+| appearance | `route.source_terminal` | {"kind":"absent"} | false | authored | The terminal of the source element's icon that this connector meets, by the id the icon pack gives it; the nearest terminal when absent. Used only when the element is drawn as an icon that declares terminals. |
+| appearance | `route.target_terminal` | {"kind":"absent"} | false | authored | The terminal of the target element's icon that this connector meets, by the id the icon pack gives it; the nearest terminal when absent. Used only when the element is drawn as an icon that declares terminals. |
 | appearance | `route.callout` | {"kind":"absent"} | false | authored | Retained route callout; admitted only by the selected profile and mark. |
 | appearance | `route.policy` | {"kind":"absent"} | false | authored | Retained route policy; admitted only by the selected profile and mark. |
 | appearance | `route.source_fraction` | {"kind":"absent"} | false | authored | Retained route source_fraction; admitted only by the selected profile and mark. |

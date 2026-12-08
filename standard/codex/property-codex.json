@@ -152946,6 +152946,52 @@
       "legacy_absence": "absent / not asserted",
       "settable": true,
       "defaultable": false
+    },
+    {
+      "id": "P06948",
+      "owner": "appearance",
+      "path": "route.source_terminal",
+      "schema": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]*$",
+        "maxLength": 64
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The terminal of the source element's icon that this connector meets, by the id the icon pack gives it; the nearest terminal when absent. Used only when the element is drawn as an icon that declares terminals.",
+      "provenance": [
+        "owner:symbol-terminals-2026-12-08"
+      ],
+      "version": "ddn-next-1",
+      "nested_of": "route",
+      "settable": true,
+      "defaultable": false
+    },
+    {
+      "id": "P06949",
+      "owner": "appearance",
+      "path": "route.target_terminal",
+      "schema": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]*$",
+        "maxLength": 64
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The terminal of the target element's icon that this connector meets, by the id the icon pack gives it; the nearest terminal when absent. Used only when the element is drawn as an icon that declares terminals.",
+      "provenance": [
+        "owner:symbol-terminals-2026-12-08"
+      ],
+      "version": "ddn-next-1",
+      "nested_of": "route",
+      "settable": true,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -160518,7 +160564,7 @@
     }
   },
   "counts": {
-    "properties": 6947,
+    "properties": 6949,
     "structured_properties": 427,
     "core_elements": 55,
     "relation_patterns": 94,
