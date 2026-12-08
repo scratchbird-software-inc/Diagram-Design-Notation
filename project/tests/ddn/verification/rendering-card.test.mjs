@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+
+// Recomputes the worked example of standard/presentation/rendering-card.md with the reference code.
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
+const {projectSnapshot} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/index.js')));
+const snapshot = (definition, appearance = {}) => ({contract: 'ddn-next-1', rootFile: 'main.ddn', revision: {model: '1', sources: {'main.ddn': '1'}, data: {}}, versions: {api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {}}, semanticFingerprint: 't', coverage: {scope: {kind: 'workarea'}, complete: true, checked: [], unavailable: []}, normalized: {version: 'ddn-next-1', entry: 'main.ddn', files: [{location: 'main.ddn', document: {definitions: [definition], views: [{id: 'view', name: 'V', profile: 'ddn@1', selection: {include: [{id: 'e'}]}}], appearances: [{id: 'a', target: {id: 'e'}, parent: {id: 'view'}, position: {x: 0, y: 0}, ...appearance}]}}]}});
+const resolver = input => (target, {appearance} = {}) => {
+    const document = input.normalized.files[0].document;
+    return {values: [...document.definitions, ...document.views, ...document.appearances].find(r => r.id === (appearance?.id ?? target.id)) ?? {}, properties: [], diagnostics: []};
+};
+const measure = (text, size) => 0.58 * size * text.length;
+
+test('the worked example of the card chapter', () => {
+    const source = snapshot({id: 'e', role: 'table', name: 'Orders'});
+    const entry = projectSnapshot(source, {resolve: resolver(source), measure}).entries.find(e => e.definition.ref.id === 'e');
+    const {bounds, primitives} = entry.item;
+    assert.deepEqual([bounds.width, bounds.height], [248, 100]);
+    const outline = primitives[0];
+    assert.equal(outline.kind, 'path');
+    assert.equal(outline.d, 'M5,0H243Q248,0 248,5V95Q248,100 243,100H5Q0,100 0,95V5Q0,0 5,0Z');
+    assert.equal(outline.paint['stroke-width'], 1.2);
+    const texts = primitives.filter(p => p.kind === 'text').map(p => p.runs[0]);
+    const code = texts.find(t => t.text === 'TBL'), title = texts.find(t => t.text === 'Orders');
+    assert.deepEqual([code.x, code.y, code.style['font-size'], code.style['font-weight']], [14, 48, 10.5, 700]);
+    assert.deepEqual([title.x, Math.round(title.y * 10) / 10, title.style['font-size'], title.style['font-weight']], [46, 30.8, 16, 600]);
+    const dot = primitives.find(p => p.kind === 'ellipse');
+    assert.deepEqual(dot.bounds, {x: 231, y: 9, width: 7, height: 7});
+    assert.equal(dot.paint.fill, '#d97706');
+});
+
+test('the header grows with the type column and a declared width is used as given', () => {
+    const source = snapshot({id: 'e', role: 'table', name: 'Orders'}, {size: {width: 300, height: 120}});
+    const entry = projectSnapshot(source, {resolve: resolver(source), measure}).entries.find(e => e.definition.ref.id === 'e');
+    assert.deepEqual([entry.item.bounds.width, entry.item.bounds.height], [300, 120]);
+    const title = entry.item.primitives.filter(p => p.kind === 'text').map(p => p.runs[0]).find(t => t.text === 'Orders');
+    assert.equal(title.x, 46);
+});
