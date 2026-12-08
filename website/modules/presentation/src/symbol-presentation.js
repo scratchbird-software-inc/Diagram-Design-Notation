@@ -247,10 +247,14 @@ export function symbolTerminals(entry) {
     const grid = entryTerminals.grid, terminals = entryTerminals.terminals;
     return terminals.map(t => ({ id: t.id, point: [body.x + body.width * t.x / grid, body.y + body.height * t.y / grid], direction: t.side === 'north' ? [0, -1] : t.side === 'south' ? [0, 1] : t.side === 'west' ? [-1, 0] : [1, 0], side: t.side }));
 }
-export function symbolTerminal(entry, other, side = '', fraction = .5) {
+export function symbolTerminal(entry, other, side = '', fraction = .5, terminal = '') {
     const terminals = symbolTerminals(entry);
     if (!terminals.length)
         return undefined;
+    // A terminal the connector names by its id is used as it is; a name the icon does not have is ignored (the nearest is chosen).
+    const named = terminal ? terminals.find(t => t.id === terminal) : undefined;
+    if (named)
+        return named.point;
     const body = entry.item.hitTargets.find(hit => refKey(hit.target) === refKey(entry.definition.ref))?.bounds ?? entry.item.bounds;
     const target = other.item.hitTargets.find(hit => refKey(hit.target) === refKey(other.definition.ref))?.bounds ?? other.item.bounds;
     const sameSide = terminals.filter(t => t.side === side);

@@ -114,7 +114,7 @@ export function endpoint(edge: ProjectedRecord, at: number, entry: ProjectedReco
     const end = object(array(edge.definition.record.endpoints)[at]);
     const member = resolveRecord(all, end.member ?? end.port, edge.definition.file), bounds = shaped || entry.standalone ? portBounds(entry) : entry.item.bounds;
     const routeSide = str(pathValue(edge.appearance?.record, at === 0 ? 'route.source_side' : 'route.target_side')), routeFraction = num(pathValue(edge.appearance?.record, at === 0 ? 'route.source_fraction' : 'route.target_fraction'), .5);
-    const terminal = symbolTerminal(entry, other, routeSide, routeFraction);
+    const terminal = symbolTerminal(entry, other, routeSide, routeFraction, str(pathValue(edge.appearance?.record, at === 0 ? 'route.source_terminal' : 'route.target_terminal')));
     if (terminal) return terminal;
     if (routeSide === 'north' || routeSide === 'south')
         return sidePoint(entry, routeSide, routeFraction, shaped);

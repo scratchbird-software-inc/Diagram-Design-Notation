@@ -12252,6 +12252,16 @@
         "target_fraction": {
           "$ref": "#/$defs/opacity"
         },
+        "source_terminal": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 64
+        },
+        "target_terminal": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 64
+        },
         "routing": {
           "enum": [
             "orthogonal",
@@ -55891,6 +55901,20 @@
               "x-ddn-property": "P00718",
               "x-ddn-storage": "authored"
             },
+            "source_terminal": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "maxLength": 64,
+              "x-ddn-property": "P06948",
+              "x-ddn-storage": "authored"
+            },
+            "target_terminal": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "maxLength": 64,
+              "x-ddn-property": "P06949",
+              "x-ddn-storage": "authored"
+            },
             "routing": {
               "enum": [
                 "orthogonal",
@@ -56741,6 +56765,20 @@
             "target_fraction": {
               "$ref": "#/$defs/opacity",
               "x-ddn-property": "P00718",
+              "x-ddn-storage": "authored"
+            },
+            "source_terminal": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "maxLength": 64,
+              "x-ddn-property": "P06948",
+              "x-ddn-storage": "authored"
+            },
+            "target_terminal": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "maxLength": 64,
+              "x-ddn-property": "P06949",
               "x-ddn-storage": "authored"
             },
             "routing": {

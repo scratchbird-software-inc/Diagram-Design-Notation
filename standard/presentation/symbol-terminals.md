@@ -41,7 +41,10 @@ them with the old values):
 
 For a connector end at an element that has terminals (rule 1 of the attachment chapter):
 
-1. **Named** (a later step, below): the terminal whose `id` the connector names.
+1. **Named.** The connector's appearance names a terminal with `route.source_terminal` (its first end) or
+   `route.target_terminal` (its second end), a terminal id (lower case letters, digits, `-` and `_`, beginning with a letter). That
+   terminal is used, whatever the side and the other element. A name the icon does not have is ignored, and the choice
+   continues with rule 2 or 3.
 2. **By side.** When the connector names a side (`route.source_side` or `route.target_side`) and the icon has terminals on that
    side, only those terminals are candidates, and the target point is the point at the connector's fraction along the element's
    box (`(x₀ + w·f, y₀ + h·f)`, `f` standard 0.5).
@@ -52,12 +55,12 @@ tie. An icon with no terminals, or an element that is not an icon, attaches by t
 
 ## 4. What is decided and what comes next
 
-**Decided and done in this step:** terminals are data in a file; the electrical icons were moved into it without changing any point.
+**Decided and done in the first step:** terminals are data in a file; the electrical icons were moved into it without changing any point.
 
-**Decided, not yet built (the next step):**
-- **Naming a terminal.** `route.source_terminal` and `route.target_terminal` (a terminal id) choose a terminal by name; the
-  nearest rule stays the default when none is named. This needs the two properties registered in the property catalogue and the
-  schema, so it is its own change.
+**Decided and done in the second step:** naming a terminal with `route.source_terminal` and `route.target_terminal` (registered in
+the property catalogue and the schema, with the nearest rule as the default when none is named).
+
+**Decided, not yet built:**
 - **Terminals for the other icon packs** (network, P&ID, value-stream and the rest). Each icon needs its terminals read off its
   artwork, which the owner reviews; until an icon has an entry it attaches by the box, as today.
 - **Terminals declared by a third party's pack.** A pack other than the bundled ones would carry its terminals in its own
