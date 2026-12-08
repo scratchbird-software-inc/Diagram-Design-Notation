@@ -35,7 +35,7 @@ these rules that applies:
    `|dx| / w ≥ |dy| / h` the side is `east` when `dx ≥ 0`, else `west`; otherwise it is `south` when `dy ≥ 0`, else `north`.
    The fraction is 0.5 for an element that is not shaped; for a shaped element it is the transverse offset
    `0.5 + dy / (2h)` (for east and west) or `0.5 + dx / (2w)` (for north and south), held to the range 0.25 to 0.75. The point is the side
-   point of that side and fraction, **automatic** (section 3).
+   point of that side and fraction (section 3).
 
 ## 2. Several connectors on one side
 
@@ -48,9 +48,16 @@ The rules above give one point per connector end from that connector's own setti
 
 - An element is an **ellipse** when it is shaped and one of its drawn primitives is an `ellipse` with exactly the box's
   position and size (within 0.01, after the item's own offset); the head of an actor, a status dot or a port is not.
-- When the point is **automatic** and the element is **not** an ellipse, `f = 0.5` whatever the fraction (diamonds, capsules,
-  tags and cylinders keep a central anchor: their edge is not their box).
-- Let `t = 2 (f − 0.5)` and `k = √(1 − t²)` for an ellipse, `k = 1` otherwise.
+- An element that is shaped and **not** an ellipse **follows its outline** (owner decision 2026-12-08): the outline is every
+  filled path (written with the absolute commands `M L H V Q C Z`; each sub-path, which begins at an `M`, is a separate outline, so a note's fold is not joined to its body; curves sampled at 8 points per quadratic and 16 per cubic) and
+  rectangle the element draws that is at least half the box's width and height (an ellipse has its own rule; a small or displaced
+  ellipse is decoration). The line through the box at the fraction `f`
+  (the horizontal `y = y₀ + h·f` for east and west, the vertical `x = x₀ + w·f` for north and south) is cut with every edge of
+  every outline; the point is the **outermost** cut (the largest x for east, the smallest for west, the largest y for south, the
+  smallest for north). An **automatic** point uses `f = 0.5`: the middle of the side, on the outline (so a diamond or a plain
+  rectangle keeps its middle anchor, and a slanted shape's anchor moves onto its edge). If the line meets no outline, or the
+  element draws none, the box's side point is used, with `f = 0.5` when the point is automatic.
+- For the remaining cases let `t = 2 (f − 0.5)` and `k = √(1 − t²)` for an ellipse, `k = 1` otherwise.
 - `east`: `(cx + w/2 · k, y + h·f)`; `west`: `(cx − w/2 · k, y + h·f)`;
   `south`: `(x + w·f, cy + h/2 · k)`; `north`: `(x + w·f, cy − h/2 · k)`.
 
@@ -70,11 +77,13 @@ So for a box (0, 0, 100, 50), the east side at `f = 0.75` is `(100, 37.5)`, and 
 | `source_side east`, `source_fraction 1.4` | `(100, 50)` (the fraction is held to 1) |
 | ellipse, `source_side east`, fraction 0.75 | `(93.30, 37.5)` |
 | ellipse, automatic, other at (300, 100, 100, 50) | `(93.30, 37.5)` (the fraction 1.5 is held to 0.75) |
-| shaped non-ellipse, automatic, the same | `(100, 25)` (automatic gives the centre) |
-| shaped non-ellipse, `source_side east`, fraction 0.75 | `(100, 37.5)` (an authored fraction is kept) |
+| a diamond, `source_side east`, fraction 0.75 | `(75, 37.5)`: on the diamond's edge, not the box's |
+| a diamond, `source_side east`, fraction 0.5 | `(100, 25)` (its vertex) |
+| a diamond, automatic, the same other element | `(100, 25)` (the middle of the side, on the outline) |
+| a diamond, `source_side north`, fraction 0.25 | `(25, 12.5)` |
+| a shaped element with no outline, automatic | `(100, 25)` (the centre of the box side) |
 
 ## Open points for the owner
 
-1. **Rule 5 for a shaped non-ellipse** always gives the centre of the side, however far the other element is; only an authored
-   fraction moves it. Keep, or follow the shape's outline?
-2. **The standalone symbol terminals** (rule 1) are not yet specified; they belong with the symbol part.
+1. *Decided (owner, 2026-12-08):* a shaped element follows its outline (section 3).
+2. **The standalone symbol terminals** (rule 1) are not yet specified; the owner has asked for a discussion first (see the pull request).

@@ -58,6 +58,44 @@ export function endEntry(edge: ProjectedRecord, at: number, nodes: readonly Proj
 function portBounds(entry: ProjectedRecord): Bounds {
     return entry.item.hitTargets.find(hit => refKey(hit.target) === refKey(entry.definition.ref))?.bounds ?? entry.item.bounds;
 }
+/** The closed outlines an element draws, as polygons: its filled paths (absolute M, L, H, V, Q, C and Z only; each sub-path is its own outline; curves are sampled), and rectangles that are at least half the body's size each way (an ellipse is handled by its own rule, and a small or displaced ellipse is decoration). */
+function outlines(entry: ProjectedRecord, b: Bounds): Point[][] {
+    const [, , , , tx, ty] = entry.item.transform, result: Point[][] = [], big = (w: number, h: number) => w >= b.width / 2 - .01 && h >= b.height / 2 - .01;
+    for (const p of entry.item.primitives) {
+        if (p.kind === 'rect' && big(p.bounds.width, p.bounds.height) && p.paint.fill !== 'none') { const r = p.bounds; result.push([[r.x + tx, r.y + ty], [r.x + r.width + tx, r.y + ty], [r.x + r.width + tx, r.y + r.height + ty], [r.x + tx, r.y + r.height + ty]]); }
+        else if (p.kind === 'path' && p.paint.fill !== 'none' && p.paint.fill !== 'transparent') {
+            const tokens = p.d.match(/[A-Za-z]|-?\d+\.?\d*(?:e[-+]?\d+)?/g) ?? [], found: Point[][] = [];
+            let polygon: Point[] = [], i = 0, command = '', x = 0, y = 0, valid = true;
+            const next = () => Number(tokens[i++]);
+            while (i < tokens.length && valid) {
+                if (/[A-Za-z]/.test(tokens[i]!)) command = tokens[i++]!;
+                if (command === 'M' || command === 'L') { if (command === 'M' && polygon.length) { found.push(polygon); polygon = []; } x = next(); y = next(); polygon.push([x + tx, y + ty]); if (command === 'M') command = 'L'; }
+                else if (command === 'H') { x = next(); polygon.push([x + tx, y + ty]); }
+                else if (command === 'V') { y = next(); polygon.push([x + tx, y + ty]); }
+                else if (command === 'Q') { const [c1, c2, e1, e2] = [next(), next(), next(), next()]; for (let k = 1; k <= 8; k++) { const t = k / 8, u = 1 - t; polygon.push([u * u * x + 2 * u * t * c1 + t * t * e1 + tx, u * u * y + 2 * u * t * c2 + t * t * e2 + ty]); } x = e1; y = e2; }
+                else if (command === 'C') { const [c1, c2, d1, d2, e1, e2] = [next(), next(), next(), next(), next(), next()]; for (let k = 1; k <= 16; k++) { const t = k / 16, u = 1 - t; polygon.push([u * u * u * x + 3 * u * u * t * c1 + 3 * u * t * t * d1 + t * t * t * e1 + tx, u * u * u * y + 3 * u * u * t * c2 + 3 * u * t * t * d2 + t * t * t * e2 + ty]); } x = e1; y = e2; }
+                else if (command === 'Z') { command = ''; }
+                else valid = false;
+            }
+            if (polygon.length) found.push(polygon);
+            // Each sub-path is its own outline (a note's fold is not joined to its body).
+            if (valid) for (const part of found) if (part.length > 2) result.push(part);
+        }
+    }
+    return result;
+}
+/** Where the line through the box at the fraction `f` of the side meets the outermost outline of the element, coming from outside; undefined when it meets none. */
+function outlinePoint(entry: ProjectedRecord, b: Bounds, side: string, f: number): Point | undefined {
+    const horizontal = side === 'west' || side === 'east', line = horizontal ? b.y + b.height * f : b.x + b.width * f;
+    let best: number | undefined;
+    for (const polygon of outlines(entry, b)) for (let i = 0; i < polygon.length; i++) {
+        const p = polygon[i]!, q = polygon[(i + 1) % polygon.length]!, from = horizontal ? p[1] : p[0], to = horizontal ? q[1] : q[0];
+        if ((from - line) * (to - line) > 0 || from === to) continue;
+        const t = (line - from) / (to - from), along = horizontal ? p[0] + (q[0] - p[0]) * t : p[1] + (q[1] - p[1]) * t;
+        best = best === undefined ? along : side === 'east' || side === 'south' ? Math.max(best, along) : Math.min(best, along);
+    }
+    return best === undefined ? undefined : horizontal ? [best, line] : [line, best];
+}
 function sidePoint(entry: ProjectedRecord, side: string, fraction: number, shaped: boolean, automatic = false): Point {
     const b = shaped || entry.standalone ? portBounds(entry) : entry.item.bounds, horizontal = side === 'west' || side === 'east', sign = side === 'west' || side === 'north' ? -1 : 1;
     const c = center(b);
@@ -66,6 +104,8 @@ function sidePoint(entry: ProjectedRecord, side: string, fraction: number, shape
     // Automatic distribution is safe only for a positively identified body
     // ellipse. Keep established central anchors for diamonds, capsules, tags,
     // cylinders and other path contours; an SVG bounding box is not their edge.
+    // A shaped element that is not an ellipse follows its outline: the point is where the line through the box at the fraction meets the drawn outline. An automatic point is at the middle of the side (fraction 0.5), on the outline. Without an outline, or when the line meets none, the box's side point is used.
+    if (shaped && !ellipse && !entry.standalone) { const onOutline = outlinePoint(entry, b, side, automatic ? .5 : Math.max(0, Math.min(1, fraction))); if (onOutline) return onOutline; }
     const f = automatic && !ellipse ? .5 : Math.max(0, Math.min(1, fraction)), transverse = (f - .5) * 2;
     const extent = ellipse ? Math.sqrt(Math.max(0, 1 - transverse * transverse)) : 1;
     return horizontal ? [c[0] + sign * b.width / 2 * extent, b.y + b.height * f] : [b.x + b.width * f, c[1] + sign * b.height / 2 * extent];
