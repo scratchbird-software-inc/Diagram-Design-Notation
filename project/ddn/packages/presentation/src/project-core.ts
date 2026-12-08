@@ -66,7 +66,8 @@ export interface Projection {
 }
 export interface ProjectionOptions {
     readonly resolve: Resolve;
-    readonly measure?: (text: string, size: number, font: string) => number;
+    /** The width of a text; `weight` (standard 400) is the font weight it will be drawn in. */
+    readonly measure?: (text: string, size: number, font: string, weight?: number) => number;
     readonly preview?: Readonly<Record<string, Json>>;
     readonly supports?: (profile: string) => boolean;
     readonly geography?: ReadonlyMap<string, unknown>;
@@ -354,8 +355,8 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                     nodeIndex++; continue;
                 }
                 const role = str(definition.record.role), native = ['ddn@1','mindmap.basic@1','concept.map@1'].includes(profile);
-                const showKind = pathValue(effectiveView,'display.kind') !== 'none', roleWidth = native ? (showKind ? Math.min(96, Math.max(30, measure(nativeCode(role),10.5,font)))+12 : 0) : Math.min(130, Math.max(38, measure(role, 9, 'monospace') + 12));
-                let width = num(sz.width, Math.max(248, Math.min(360, widestLine(titleOf(definition.record), value => measure(value, fontSize, font)) + roleWidth + 48)));
+                const showKind = pathValue(effectiveView,'display.kind') !== 'none', roleWidth = native ? (showKind ? Math.min(96, Math.max(30, measure(nativeCode(role),10.5,font,700)))+12 : 0) : Math.min(130, Math.max(38, measure(role, 9, 'monospace') + 12));
+                let width = num(sz.width, Math.max(248, Math.min(360, widestLine(titleOf(definition.record), value => measure(value, fontSize, font, 600)) + roleWidth + 48)));
                 const titleText = displayTitle(appearance, definition);
                 const primitives: Primitive[] = [];
                 const explicitBody = propertyOrigins.body ? !propertyOrigins.body.startsWith('standard:') : appearance?.record.body !== undefined || definition.record.body !== undefined;
@@ -364,19 +365,19 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                 const body = explicitBody ? str(effective.body,defaultBody) : defaultBody;
                 const fit=str(pathValue(effective,'text.fit'),'auto'),maxWidth=Math.min(num(pathValue(effective,'text.max_width'),4000),num(pathValue(effective,'max_size.width'),4000)),maxHeight=Math.min(num(pathValue(effective,'text.max_height'),4000),num(pathValue(effective,'max_size.height'),4000));
                 width=Math.min(maxWidth,Math.max(width,num(pathValue(effective,'min_size.width'),0)));
-                if(sz.width===undefined)width=Math.min(maxWidth,Math.max(width,longestWord(titleText,value=>measure(value,fontSize,font))+roleWidth+48));
-                if(fit==='grow' && sz.width===undefined)width=Math.min(maxWidth,Math.max(width,widestLine(titleText,value=>measure(value,fontSize,font))+roleWidth+48));
+                if(sz.width===undefined)width=Math.min(maxWidth,Math.max(width,longestWord(titleText,value=>measure(value,fontSize,font,600))+roleWidth+48));
+                if(fit==='grow' && sz.width===undefined)width=Math.min(maxWidth,Math.max(width,widestLine(titleText,value=>measure(value,fontSize,font,600))+roleWidth+48));
                 const actor=['external_actor','uml.actor'].includes(role),centred=actor || role.startsWith('flow.') || role.startsWith('state.') || ['uml.usecase','dfd.process','dfd.store'].includes(role);
                 // A size the author fixed, or the widest the card may grow, cannot make room for a long word: the word is cut with an ellipsis instead of spilling out.
                 const clipWords=sz.width!==undefined||width>=maxWidth;
-                const kindLayout=native && showKind && !centred ? cardTextLayout(nativeCode(role),titleText,width,(value,size)=>measure(value,size,font),10.5,fontSize,14,clipWords) : undefined;
+                const kindLayout=native && showKind && !centred ? cardTextLayout(nativeCode(role),titleText,width,(value,size,weight)=>measure(value,size,font,weight),10.5,fontSize,14,clipWords) : undefined;
                 const titleWidth=()=>kindLayout?.titleWidth??Math.max(20,width-roleWidth-44);
                 const titleLimit=()=>{
                     const available=Math.min(maxHeight,num(sz.height,maxHeight))-(native&&showKind?38:22);
                     return Math.max(1,Math.min(64,Math.floor(available/(fontSize*1.25))));
                 };
-                let titleLayout=wrapCell(titleText,titleWidth(),txt=>measure(txt,fontSize,font),titleLimit(),{clipWords});
-                if(fit==='shrink')while(titleLayout.truncated && fontSize>num(pathValue(effective,'text.min_font'),8)){fontSize=Math.max(num(pathValue(effective,'text.min_font'),8),fontSize-1);titleLayout=wrapCell(titleText,titleWidth(),txt=>measure(txt,fontSize,font),titleLimit(),{clipWords});}
+                let titleLayout=wrapCell(titleText,titleWidth(),txt=>measure(txt,fontSize,font,600),titleLimit(),{clipWords});
+                if(fit==='shrink')while(titleLayout.truncated && fontSize>num(pathValue(effective,'text.min_font'),8)){fontSize=Math.max(num(pathValue(effective,'text.min_font'),8),fontSize-1);titleLayout=wrapCell(titleText,titleWidth(),txt=>measure(txt,fontSize,font,600),titleLimit(),{clipWords});}
                 const titleLines=titleLayout.lines;
                 const headerHeight = Math.max(kindLayout ? 48+kindLayout.typeLines.length*13 : native && showKind ? 60 : 40, 18 + titleLines.length*fontSize*1.25);
                 let bodyHeight = 0;

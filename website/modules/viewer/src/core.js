@@ -836,11 +836,12 @@ export function createViewer(element, options) {
         return { ...result, diagnostics: [...problems, ...result.diagnostics] };
     }
     const canvas = document.createElement('canvas');
-    const measure = (value, size, font) => {
+    // The width of text depends on its weight as well as its size: bold text is wider, and the diagram draws titles and labels in bold.
+    const measure = (value, size, font, weight = 400) => {
         const context = canvas.getContext('2d');
         if (!context)
             return value.length * size * .58;
-        context.font = `${size}px ${fontFamily(font)}`;
+        context.font = `${weight} ${size}px ${fontFamily(font)}`;
         return context.measureText(value).width;
     };
     async function loadAssets(scene, current) {

@@ -85,7 +85,7 @@ changes a little with the size it is drawn at, and a program must interpolate th
 tables) for the weight and the optical size at that size. The italic file is used for
 `font-style italic` and `oblique`.
 
-**Text width.** The width of a string at a size is: the sum of the horizontal advance widths of its shaped glyphs, in the font's
+**Text width.** The width of a string at a size and a weight is: the sum of the horizontal advance widths of its shaped glyphs, in the font's
 units, times the size divided by the units per em, with the font's default OpenType features on (kerning and standard
 ligatures) and no letter or word spacing. The string is shaped as one run in its own direction.
 

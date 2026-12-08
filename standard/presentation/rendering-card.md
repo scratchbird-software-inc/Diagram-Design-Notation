@@ -28,7 +28,9 @@ The card is placed at `x = vx + px`, `y = vy + py`.
 
 ## 2. Width
 
-Let `code` be the role's type code (section 7). With the type label shown (`display.kind` not `none`):
+**Text is measured in the weight it is drawn in:** the type label and its code at weight 700, the title at 600 (the
+header of a table is drawn at 600; the cells and notes at 400). `m(text, size, font, weight)` below always means this. Let `code` be
+the role's type code (section 7). With the type label shown (`display.kind` not `none`):
 `roleWidth = min(96, max(30, m(code, 10.5))) + 12`; with it hidden, `roleWidth = 0`.
 
 `width = size.width` when declared. Otherwise
