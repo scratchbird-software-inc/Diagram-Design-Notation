@@ -33,11 +33,12 @@ test('loaded resources notify detached font consumers after registration; failur
 
 test('generic font keys preserve existing defaults and family strings cannot introduce CSS rules', () => {
     // The generic keys are the bundled standard fonts, with the computer's font behind them (rendering specification part 1).
-    assert.equal(fontFamily('sans'), '"Inter", system-ui, sans-serif'); assert.equal(fontFamily('serif'), '"Source Serif 4", serif');
-    assert.equal(fontFamily('mono'), '"JetBrains Mono", monospace'); assert.equal(fontFamily('handwriting'), '"Caveat", cursive');
+    // (single quotes, which every SVG reader accepts, and none for a one-word name)
+    assert.equal(fontFamily('sans'), 'Inter, system-ui, sans-serif'); assert.equal(fontFamily('serif'), "'Source Serif 4', serif");
+    assert.equal(fontFamily('mono'), "'JetBrains Mono', monospace"); assert.equal(fontFamily('handwriting'), 'Caveat, cursive');
     assert.equal(fontFamily('Inter'), '"Inter"'); assert.equal(fontFamily('constructor'), '"constructor"'); assert.equal(fontFamily('"Source Serif 4", serif'), '"Source Serif 4", serif');
     assert.equal(fontFamily('A";x:<style>'), '"A\\22 ;x:\\3c style\\3e "');
-    assert.equal(fontFamily(''), '"Inter", system-ui, sans-serif');
+    assert.equal(fontFamily(''), 'Inter, system-ui, sans-serif');
 });
 
 test('missing optional packs are harmless and standard fonts become available only after loading', async () => {

@@ -31,7 +31,7 @@ async function capture(source, id) {
             const result = await viewer.capture({ scope: { kind: 'view', target: { file: 'main.ddn', id } }, format: 'svg', extent: 'content', stale: 'reject', partial: 'reject', includePreview: false });
             if (!result.ok) return result;
             const svg = await result.artifacts[0].blob.text(), dom = new DOMParser().parseFromString(svg, 'image/svg+xml');
-            return { ok: true, expected, bounds: dom.documentElement.getAttribute('viewBox').split(/\s+/).map(Number), occurrences: [...dom.querySelectorAll('[data-occurrence]')].map(group => group.getAttribute('data-occurrence')), text: [...dom.querySelectorAll('tspan')].map(span => span.textContent), fills: [...dom.querySelectorAll('rect')].map(rect => rect.getAttribute('fill')) };
+            return { ok: true, expected, bounds: dom.documentElement.getAttribute('viewBox').split(/\s+/).map(Number), occurrences: [...dom.querySelectorAll('[data-occurrence]')].map(group => group.getAttribute('data-occurrence')), text: [...dom.querySelectorAll('text')].map(span => span.textContent), fills: [...dom.querySelectorAll('rect')].map(rect => rect.getAttribute('fill')) };
         } finally { viewer.destroy(); runtime.destroy(); host.remove(); }
     }, { source, id });
 }

@@ -62,5 +62,5 @@ test('UML markers and native DDN icons remain visible in previews',async t=>{
  const wireframe=await palette(t,'wireframe.ui@1','ui.label'),sample=wireframe.tile('ui.label').locator('svg');
  assert.equal((await sample.textContent()).trim(),'Text');
  assert.equal(await sample.locator('path,rect,ellipse').count(),0,'A text label has no invented surrounding box');
- assert.equal(await sample.locator('tspan').getAttribute('fill'),'currentColor');
+ assert.equal(await sample.locator('text').getAttribute('fill'),'currentColor');
 });

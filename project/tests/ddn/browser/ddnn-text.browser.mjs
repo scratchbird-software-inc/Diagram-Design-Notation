@@ -39,7 +39,7 @@ test('a DDNN title with the newline symbol is drawn on two lines, and the node i
         await node(page, 'Customer\u2028account').waitFor();
         const drawn = await lines(page, 'Customer\u2028account');
         assert.ok(drawn.includes('Customer') && drawn.includes('account'), JSON.stringify(drawn));
-        const ys = await node(page, 'Customer\u2028account').first().evaluate(element => [...element.querySelectorAll('tspan')].filter(t => ['Customer', 'account'].includes(t.textContent)).map(t => Number(t.getAttribute('y'))));
+        const ys = await node(page, 'Customer\u2028account').first().evaluate(element => [...element.querySelectorAll('text')].filter(t => ['Customer', 'account'].includes(t.textContent)).map(t => Number(t.getAttribute('y'))));
         assert.ok(ys.length === 2 && ys[1] > ys[0], 'the second line is below the first: ' + JSON.stringify(ys));
         // Five lines no longer fit the default card height, so the card grows.
         await open(page, words.replace('Customer\\naccount', 'One\\nTwo\\nThree\\nFour\\nFive'));

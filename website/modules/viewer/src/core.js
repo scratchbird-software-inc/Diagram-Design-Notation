@@ -48,17 +48,22 @@ function realize(document, primitive, assets, effect) {
         result = svgElement(document, 'ellipse', { cx: b.x + b.width / 2, cy: b.y + b.height / 2, rx: b.width / 2, ry: b.height / 2 });
     }
     else if (primitive.kind === 'text') {
-        result = svgElement(document, 'text');
-        // A run with DDNN line breaks (U+2028) that no layout split is drawn one line per tspan.
-        for (const run of primitive.runs.flatMap(run => run.text.includes('\u2028') ? run.text.split('\u2028').map((text, i) => ({ ...run, text, y: run.y + i * Number(run.style['font-size'] ?? 16) * 1.25 })) : [run])) {
-            const span = svgElement(document, 'tspan', { x: run.x, y: run.y, 'font-family': fontFamily(run.fontKey) });
-            span.textContent = run.text;
+        // Every run is its own `text` element with its own x and y (not a `tspan` with x and y): programs that read SVG through a
+        // reduced text model (Qt's, in Gwenview and other KDE tools) ignore the position written on a `tspan` and pile the text up.
+        // A run with DDNN line breaks (U+2028) that no layout split is drawn one line per element. A single run is the element itself;
+        // several runs are wrapped in a group.
+        const texts = primitive.runs.flatMap(run => run.text.includes('\u2028') ? run.text.split('\u2028').map((text, i) => ({ ...run, text, y: run.y + i * Number(run.style['font-size'] ?? 16) * 1.25 })) : [run]).map(run => {
+            const element = svgElement(document, 'text', { x: run.x, y: run.y, 'font-family': fontFamily(run.fontKey) });
+            element.textContent = run.text;
             for (const [key, value] of Object.entries(run.style))
                 if (['font-size', 'font-weight', 'font-style', 'font-variant', 'text-decoration', 'text-anchor', 'fill', 'opacity'].includes(key))
-                    span.setAttribute(key, cssPaint(value));
-            result.append(span);
-        }
-        // A run may carry style `rotate` (degrees, about its own x, y): a rotated group title. Every run of the text element turns with it.
+                    element.setAttribute(key, cssPaint(value));
+            return element;
+        });
+        result = texts.length === 1 ? texts[0] : svgElement(document, 'g');
+        if (texts.length !== 1)
+            result.append(...texts);
+        // A run may carry style `rotate` (degrees, about its own x, y): a rotated group title. Every run of the text turns with it.
         const first = primitive.runs[0], turn = first ? Number(first.style.rotate) : 0;
         if (first && Number.isFinite(turn) && turn !== 0)
             result.setAttribute('transform', `rotate(${turn} ${first.x} ${first.y})`);
