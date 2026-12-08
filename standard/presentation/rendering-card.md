@@ -105,12 +105,12 @@ For a card at (x, y), width w, height h, with `border` colour, `fill`, `symbolCo
 | --- | --- | --- |
 | 1 | Outline | A rounded rectangle path with corner radius `min(5, w/2, h/2)`: `M x+r,y H x+w−r Q x+w,y x+w,y+r V y+h−r Q x+w,y+h x+w−r,y+h H x+r Q x,y+h x,y+h−r V y+r Q x,y x+r,y Z`, fill `fill`, stroke `border`, width = outline width. Role shapes `activity` use radius 12; `note` is a rectangle with its top-right corner cut by 16; other shapes radius 0. A `border.style` of `dashed` adds `stroke-dasharray 6 4`, `dotted` adds `2 3`. |
 | 2 | Image | When `background.image` names an asset: the image in (x+12, y+headerHeight+6, w−24, max(24, h−headerHeight−16)). |
-| 3 | Icon | The role's icon (part 1 of the icon table) in the box (x+14, y+16, 20, 20), stroke `symbolColor`. |
-| 4 | Type label | Each line `i` of `typeLines`: text at (x+14, y+48+13 i), size 10.5, weight 700, fill `symbolColor`. |
-| 5 | Title | Each line `i`: text at (x + titleOffset, y + 18 + 0.8 S + 1.25 S i), size `S`, weight 600, fill the text colour. A centred role instead centres the lines on x + w/2. |
-| 6 | Status dot | An ellipse in (x+w−17, y+9, 7, 7), stroke `#ffffff` 1 wide, fill by the design state: `accepted` `#15803d`, `in-review` `#7c3aed`, `in-progress` `#2563eb`, any other `#d97706`. |
-| 7 | Divider | When the body is not empty: a line from (x, y+headerHeight) to (x+w, y+headerHeight), stroke `border`, 0.8 wide. |
-| 8 | Body | The table, note or sample caption (sections 5). |
+| 3 | Body | The table, note or sample caption (sections 5; the table chapter fixes the table). It is painted **before** the icon, label, title and dot, so those are drawn over it. |
+| 4 | Icon | The role's icon (part 1 of the icon table) in the box (x+14, y+16, 20, 20), stroke `symbolColor`. |
+| 5 | Type label | Each line `i` of `typeLines`: text at (x+14, y+48+13 i), size 10.5, weight 700, fill `symbolColor`. |
+| 6 | Title | Each line `i`: text at (x + titleOffset, y + 18 + 0.8 S + 1.25 S i), size `S`, weight 600, fill the text colour. A centred role instead centres the lines on x + w/2. |
+| 7 | Status dot | An ellipse in (x+w−17, y+9, 7, 7), stroke `#ffffff` 1 wide, fill by the design state: `accepted` `#15803d`, `in-review` `#7c3aed`, `in-progress` `#2563eb`, any other `#d97706`. |
+| 8 | Divider | When the body is not empty: a line from (x, y+headerHeight) to (x+w, y+headerHeight), stroke `border`, 0.8 wide. |
 | 9 | Badges | See section 9. |
 | 10 | Text style | Any of `text.weight`, `text.italic`, `text.variant`, `text.decoration` that the author set is added to the style of every text of the card. |
 | 11 | Overflow mark | When the title was cut or the content is taller than `height`: a rectangle (x+w−26, y+h−20, 24, 18) in the fill colour with no stroke, then the text `…` at (x+w−23, y+h−7), size 14; and the card's clip is its own bounds. A diagnostic `text-overflow` is raised. |
