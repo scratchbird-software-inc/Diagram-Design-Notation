@@ -39,3 +39,16 @@ test('the header grows with the type column and a declared width is used as give
     const title = entry.item.primitives.filter(p => p.kind === 'text').map(p => p.runs[0]).find(t => t.text === 'Orders');
     assert.equal(title.x, 46);
 });
+
+test('a title is measured in the weight it is drawn in (600), so bold text that does not fit wraps', () => {
+    // A measurement that makes weight 600 text 10 percent wider than weight 400.
+    const weighted = (text, size, font, weight = 400) => 0.58 * size * text.length * (weight >= 600 ? 1.1 : 1);
+    const lines = title => {
+        const source = snapshot({id: 'e', role: 'table', name: title});
+        const entry = projectSnapshot(source, {resolve: resolver(source), measure: weighted}).entries.find(e => e.definition.ref.id === 'e');
+        return entry.item.primitives.filter(p => p.kind === 'text').map(p => p.runs[0]).filter(t => t.style['font-weight'] === 600).map(t => t.text);
+    };
+    // 31 characters: 288 wide at weight 400 and 316 at weight 600; the card is at its widest (360), so the title has room for 300.
+    assert.deepEqual(lines('AAAA BBBB CCCC DDDD EEEE FFFF G'), ['AAAA BBBB CCCC DDDD EEEE FFFF', 'G']);
+    assert.deepEqual(lines('AAAA BBBB CCC'), ['AAAA BBBB CCC']);
+});

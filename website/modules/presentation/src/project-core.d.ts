@@ -45,7 +45,8 @@ export interface Projection {
 }
 export interface ProjectionOptions {
     readonly resolve: Resolve;
-    readonly measure?: (text: string, size: number, font: string) => number;
+    /** The width of a text; `weight` (standard 400) is the font weight it will be drawn in. */
+    readonly measure?: (text: string, size: number, font: string, weight?: number) => number;
     readonly preview?: Readonly<Record<string, Json>>;
     readonly supports?: (profile: string) => boolean;
     readonly geography?: ReadonlyMap<string, unknown>;

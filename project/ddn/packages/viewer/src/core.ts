@@ -833,11 +833,12 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         return { ...result, diagnostics: [...problems, ...result.diagnostics] };
     }
     const canvas = document.createElement('canvas');
-    const measure = (value: string, size: number, font: string) => {
+    // The width of text depends on its weight as well as its size: bold text is wider, and the diagram draws titles and labels in bold.
+    const measure = (value: string, size: number, font: string, weight = 400) => {
         const context = canvas.getContext('2d');
         if (!context)
             return value.length * size * .58;
-        context.font = `${size}px ${fontFamily(font)}`;
+        context.font = `${weight} ${size}px ${fontFamily(font)}`;
         return context.measureText(value).width;
     };
     async function loadAssets(scene: Projection, current:()=>boolean) {
