@@ -39,7 +39,7 @@ const MAX_FONT_BYTES = 16 * 1024 * 1024;
 const MAX_FACES = 128;
 const aliases: Readonly<Record<string, string>> = Object.freeze(Object.assign(Object.create(null) as Record<string, string>, {
     // The generic keys are the bundled standard fonts (owner decision 2026-12-07, rendering specification part 1), with the computer's font as the fallback when the font pack is not beside the page.
-    sans: `"Inter", system-ui, sans-serif`, serif: `"Source Serif 4", serif`, mono: `"JetBrains Mono", monospace`, monospace: `"JetBrains Mono", monospace`, handwriting: `"Caveat", cursive`,
+    sans: `Inter, system-ui, sans-serif`, serif: `'Source Serif 4', serif`, mono: `'JetBrains Mono', monospace`, monospace: `'JetBrains Mono', monospace`, handwriting: `Caveat, cursive`,
 }));
 /** The bundled font each generic key stands for; the pack is asked for it by name. */
 const standardFamily: Readonly<Record<string, string>> = Object.freeze({ sans: 'Inter', serif: 'Source Serif 4', mono: 'JetBrains Mono', monospace: 'JetBrains Mono', handwriting: 'Caveat' });
