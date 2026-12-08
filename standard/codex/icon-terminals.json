@@ -1,0 +1,19 @@
+{
+ "contract": "ddn-icon-terminals@1",
+ "note": "The connection points of an icon, in the icon's own coordinate grid (its viewBox, 24 by 24 for the bundled packs). A connector that ends at an element drawn as one of these icons meets one of its terminals instead of the side of its box. Each terminal has an id (unique in the icon), a position (x, y) in the grid, and the side its wire leaves by (north, south, west or east). The key is the library and the icon, as in website/assets/icons/manifest.json. Edit this file, then run tooling/website/build-icon-terminals.mjs.",
+ "icons": {
+  "electrical-common@1:ground": { "grid": 24, "terminals": [ { "id": "pin", "x": 12, "y": 4, "side": "north" } ] },
+  "electrical-common@1:gate-and": { "grid": 24, "terminals": [ { "id": "in1", "x": 1, "y": 9, "side": "west" }, { "id": "in2", "x": 1, "y": 15, "side": "west" }, { "id": "out", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:gate-xor": { "grid": 24, "terminals": [ { "id": "in1", "x": 1, "y": 9, "side": "west" }, { "id": "in2", "x": 1, "y": 15, "side": "west" }, { "id": "out", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:op-amp": { "grid": 24, "terminals": [ { "id": "in1", "x": 1, "y": 9, "side": "west" }, { "id": "in2", "x": 1, "y": 15, "side": "west" }, { "id": "out", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:switch-no": { "grid": 24, "terminals": [ { "id": "a", "x": 1, "y": 18, "side": "west" }, { "id": "b", "x": 23, "y": 18, "side": "east" } ] },
+  "electrical-common@1:transistor-npn": { "grid": 24, "terminals": [ { "id": "base", "x": 1, "y": 12, "side": "west" }, { "id": "collector", "x": 18, "y": 1, "side": "north" }, { "id": "emitter", "x": 18, "y": 23, "side": "south" } ] },
+  "electrical-common@1:battery": { "grid": 24, "terminals": [ { "id": "a", "x": 1, "y": 12, "side": "west" }, { "id": "b", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:fuse": { "grid": 24, "terminals": [ { "id": "a", "x": 1, "y": 12, "side": "west" }, { "id": "b", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:resistor": { "grid": 24, "terminals": [ { "id": "a", "x": 1, "y": 12, "side": "west" }, { "id": "b", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:capacitor": { "grid": 24, "terminals": [ { "id": "a", "x": 1, "y": 12, "side": "west" }, { "id": "b", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:inductor": { "grid": 24, "terminals": [ { "id": "a", "x": 1, "y": 12, "side": "west" }, { "id": "b", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:diode": { "grid": 24, "terminals": [ { "id": "a", "x": 1, "y": 12, "side": "west" }, { "id": "b", "x": 23, "y": 12, "side": "east" } ] },
+  "electrical-common@1:led": { "grid": 24, "terminals": [ { "id": "a", "x": 1, "y": 12, "side": "west" }, { "id": "b", "x": 23, "y": 12, "side": "east" } ] }
+ }
+}

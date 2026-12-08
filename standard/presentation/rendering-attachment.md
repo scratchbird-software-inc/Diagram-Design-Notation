@@ -16,8 +16,8 @@ own target**, when the item has one, otherwise the item's bounds. Let the box be
 For the end of a connector at an element `E` whose other end is at an element `O`, the point is found by the first of
 these rules that applies:
 
-1. **A standalone symbol's terminal** (an electrical symbol, for example): the symbol's own terminal geometry, in the symbol
-   part of this specification.
+1. **A standalone symbol's terminal** (an electrical symbol, for example): a terminal declared in the icon pack's data, chosen as
+   `symbol-terminals.md` says (the nearest, limited by an authored side).
 2. **An authored side.** The connector's appearance names the side with `route.source_side` (first end) or
    `route.target_side` (second end), one of `north`, `south`, `west`, `east`, and optionally a fraction with
    `route.source_fraction` or `route.target_fraction` (standard 0.5). The point is the **side point** (section 3) of that
@@ -86,4 +86,4 @@ So for a box (0, 0, 100, 50), the east side at `f = 0.75` is `(100, 37.5)`, and 
 ## Open points for the owner
 
 1. *Decided (owner, 2026-12-08):* a shaped element follows its outline (section 3).
-2. **The standalone symbol terminals** (rule 1) are not yet specified; the owner has asked for a discussion first (see the pull request).
+2. *Decided (owner, 2026-12-08):* standalone symbol terminals are data of the icon pack; see `symbol-terminals.md`.
