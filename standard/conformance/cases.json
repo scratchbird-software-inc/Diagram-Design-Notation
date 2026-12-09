@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 139,
+ "count": 147,
  "cases": [
   {
    "name": "001-card-short",
@@ -1124,6 +1124,70 @@
     "rendering-chen §1"
    ],
    "items": 6
+  },
+  {
+   "name": "140-fish-one-category",
+   "title": "One category with two causes",
+   "rules": [
+    "rendering-fishbone §3"
+   ],
+   "items": 10
+  },
+  {
+   "name": "141-fish-two-categories",
+   "title": "Two categories: one above the spine, one below",
+   "rules": [
+    "rendering-fishbone §3"
+   ],
+   "items": 12
+  },
+  {
+   "name": "142-fish-three-categories",
+   "title": "A third category starts a second column",
+   "rules": [
+    "rendering-fishbone §4"
+   ],
+   "items": 16
+  },
+  {
+   "name": "143-fish-nested",
+   "title": "A cause with sub-causes",
+   "rules": [
+    "rendering-fishbone §3"
+   ],
+   "items": 12
+  },
+  {
+   "name": "144-fish-nested-below",
+   "title": "Sub-causes of a category below the spine",
+   "rules": [
+    "rendering-fishbone §3"
+   ],
+   "items": 14
+  },
+  {
+   "name": "145-fish-caption",
+   "title": "A caption on a bone (shown only when label.visible is true)",
+   "rules": [
+    "rendering-fishbone §5"
+   ],
+   "items": 8
+  },
+  {
+   "name": "146-fish-no-category",
+   "title": "An effect with no categories",
+   "rules": [
+    "rendering-fishbone §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "147-fish-no-effect",
+   "title": "No effect is reported",
+   "rules": [
+    "rendering-fishbone §2"
+   ],
+   "items": 3
   }
  ]
 }

@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::ef" as "quality.effect"
+    with
+        id "conf::ef"
+        title "Late delivery"
+
+element "conf::c1" as "quality.category"
+    with
+        id "conf::c1"
+        title "People"
+
+element "conf::k1" as "quality.cause"
+    with
+        id "conf::k1"
+        title "Training"
+
+relation "conf::b0" as "quality.cause"
+    with
+        id "conf::b0"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::ef"
+
+relation "conf::b1" as "quality.cause"
+    with
+        id "conf::b1"
+        title "often"
+        endpoints
+            item
+                definition
+                    id "conf::k1"
+            item
+                definition
+                    id "conf::c1"
+
+view "view" as "fishbone.basic@1"
+    with
+        id "view"
+        title "A caption on a bone (shown only when label.visible is true)"
+        selection
+            include
+                item
+                    id "conf::ef"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::b0"
+                item
+                    id "conf::b1"
+        background
+            color "#ffffff"
+
+    use "conf::b1" named "appearance:b1"
+        with
+            id "appearance:b1"
+            label
+                visible true

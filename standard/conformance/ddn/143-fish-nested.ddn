@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::ef" as "quality.effect"
+    with
+        id "conf::ef"
+        title "Late delivery"
+
+element "conf::c1" as "quality.category"
+    with
+        id "conf::c1"
+        title "People"
+
+element "conf::k1" as "quality.cause"
+    with
+        id "conf::k1"
+        title "Training"
+
+element "conf::k2" as "quality.cause"
+    with
+        id "conf::k2"
+        title "No onboarding"
+
+element "conf::k3" as "quality.cause"
+    with
+        id "conf::k3"
+        title "No budget"
+
+relation "conf::b0" as "quality.cause"
+    with
+        id "conf::b0"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::ef"
+
+relation "conf::b1" as "quality.cause"
+    with
+        id "conf::b1"
+        endpoints
+            item
+                definition
+                    id "conf::k1"
+            item
+                definition
+                    id "conf::c1"
+
+relation "conf::b2" as "quality.cause"
+    with
+        id "conf::b2"
+        endpoints
+            item
+                definition
+                    id "conf::k2"
+            item
+                definition
+                    id "conf::k1"
+
+relation "conf::b3" as "quality.cause"
+    with
+        id "conf::b3"
+        endpoints
+            item
+                definition
+                    id "conf::k3"
+            item
+                definition
+                    id "conf::k1"
+
+view "view" as "fishbone.basic@1"
+    with
+        id "view"
+        title "A cause with sub-causes"
+        selection
+            include
+                item
+                    id "conf::ef"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+                item
+                    id "conf::b0"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::b3"
+        background
+            color "#ffffff"
