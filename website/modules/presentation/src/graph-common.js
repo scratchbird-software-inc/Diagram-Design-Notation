@@ -330,7 +330,21 @@ export function placeGraphLabel(value, points, obstacles, reserved, size, avoidR
                     candidates.push({ bounds, point, cost: gap + cost + (verticalOffset === horizontal ? 0 : 4) });
                 }
     const chosen = candidates.sort((a, b) => a.cost - b.cost).find(candidate => candidate.bounds.y >= (obstacles[0]?.y ?? 0) + (obstacles[0]?.height ?? 0) && occupied.every(bound => !intersects(candidate.bounds, bound)) && (!avoidRoute || !routeIntersects(points, { x: candidate.bounds.x - 5, y: candidate.bounds.y - 5, width: candidate.bounds.width + 10, height: candidate.bounds.height + 10 })));
-    const point = chosen?.point ?? points[0] ?? [0, 0], bounds = chosen?.bounds ?? { x: point[0] - width / 2, y: Math.max(point[1], ...occupied.map(bound => bound.y + bound.height), ...(avoidRoute ? points.map(p => p[1]) : [])) + 16, width, height };
+    // No room beside the line, or only far from it: centre the label on a long enough stretch of its own line (the label's
+    // box is filled with the page colour, so the line is interrupted behind the text). Longest stretches first.
+    let onLine;
+    if (!chosen || chosen.cost >= 40)
+        for (const segment of routeSegments.map((seg, i) => ({ ...seg, i })).sort((u, v) => v.length - u.length || u.i - v.i)) {
+            const horizontal = Math.abs(segment.b[0] - segment.a[0]) >= Math.abs(segment.b[1] - segment.a[1]);
+            if (segment.length < (horizontal ? width : height) + 24)
+                break;
+            const point = [(segment.a[0] + segment.b[0]) / 2, (segment.a[1] + segment.b[1]) / 2], bounds = { x: point[0] - width / 2, y: point[1] - height / 2, width, height };
+            if (occupied.every(bound => !intersects(bounds, bound))) {
+                onLine = { bounds, point };
+                break;
+            }
+        }
+    const point = onLine?.point ?? chosen?.point ?? points[0] ?? [0, 0], bounds = onLine?.bounds ?? chosen?.bounds ?? { x: point[0] - width / 2, y: Math.max(point[1], ...occupied.map(bound => bound.y + bound.height), ...(avoidRoute ? points.map(p => p[1]) : [])) + 16, width, height };
     reserved.push(bounds);
     const closest = [Math.max(bounds.x, Math.min(bounds.x + bounds.width, point[0])), Math.max(bounds.y, Math.min(bounds.y + bounds.height, point[1]))];
     return { bounds, point: [bounds.x + 4, bounds.y + size + 3], ...(Math.hypot(point[0] - closest[0], point[1] - closest[1]) > 18 ? { leader: line(point, closest, '#94a3b8', .7, '2 2') } : {}) };
