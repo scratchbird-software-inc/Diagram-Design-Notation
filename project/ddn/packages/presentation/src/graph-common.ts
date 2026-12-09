@@ -366,7 +366,7 @@ export function crossingRoute(points:readonly Point[],prior:readonly (readonly P
 }
 export function cleanRoute(points:readonly Point[]):Point[]{const result:Point[]=[];for(const p of points){if(result.length&&result.at(-1)![0]===p[0]&&result.at(-1)![1]===p[1])continue;while(result.length>1){const a=result.at(-2)!,b=result.at(-1)!;if(Math.abs((b[0]-a[0])*(p[1]-b[1])-(b[1]-a[1])*(p[0]-b[0]))>.001||(b[0]-a[0])*(p[0]-b[0])+(b[1]-a[1])*(p[1]-b[1])<0)break;result.pop();}result.push(p);}return result;}
 /** Outward cardinal normal, including authored attachment sides. */
-function portDirection(edge: ProjectedRecord, at: number, node: ProjectedRecord, point: Point): Point {
+export function portDirection(edge: ProjectedRecord, at: number, node: ProjectedRecord, point: Point): Point {
     const terminal = symbolTerminals(node).find(t => Math.hypot(t.point[0] - point[0], t.point[1] - point[1]) < .01);
     if (terminal) return terminal.direction;
     const side = pathValue(edge.appearance?.record, at === 0 ? 'route.source_side' : 'route.target_side');
@@ -378,7 +378,7 @@ function portDirection(edge: ProjectedRecord, at: number, node: ProjectedRecord,
 /** Route between escape points; endpoint bodies remain obstacles for the middle
  * section. Rounded corners reserve extra length so their visible straight
  * segment still satisfies layout.port_clearance. Explicit waypoints bypass this. */
-function portRoute(a: Point, b: Point, from: ProjectedRecord, to: ProjectedRecord, source: Point, target: Point, obstacles: readonly Bounds[], clearance: number, objectClearance: number, radius: number, parallel: number, prior: readonly (readonly Point[])[]): Point[] {
+export function portRoute(a: Point, b: Point, from: ProjectedRecord, to: ProjectedRecord, source: Point, target: Point, obstacles: readonly Bounds[], clearance: number, objectClearance: number, radius: number, parallel: number, prior: readonly (readonly Point[])[]): Point[] {
     const escape = (p: Point, n: Point, body: Bounds): Point => {
         const face = n[0] ? n[0] > 0 ? body.x + body.width - p[0] : p[0] - body.x : n[1] > 0 ? body.y + body.height - p[1] : p[1] - body.y;
         const reach = Math.max(clearance + radius, face + objectClearance + radius + .01);

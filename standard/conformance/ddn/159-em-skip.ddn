@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::s1" as "em.screen"
+    with
+        id "conf::s1"
+        title "A"
+        metadata
+            x_em
+                lane "Customer"
+
+element "conf::c1" as "em.command"
+    with
+        id "conf::c1"
+        title "B"
+
+element "conf::e1" as "em.event"
+    with
+        id "conf::e1"
+        title "C"
+        metadata
+            x_em
+                lane "Events"
+
+element "conf::s2" as "em.screen"
+    with
+        id "conf::s2"
+        title "D"
+        metadata
+            x_em
+                lane "Customer"
+
+element "conf::s3" as "em.screen"
+    with
+        id "conf::s3"
+        title "E"
+        metadata
+            x_em
+                lane "Customer"
+
+relation "conf::r1" as "em.flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::c1"
+
+relation "conf::r2" as "em.flow"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e1"
+
+relation "conf::r3" as "em.flow"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s3"
+
+view "view" as "event.model@1"
+    with
+        id "view"
+        title "A forward arrow over a blocked row goes through the channel above"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        background
+            color "#ffffff"

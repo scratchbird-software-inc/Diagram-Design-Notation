@@ -378,7 +378,8 @@ RENDERING = [
         ('rendering-timing.md', 'timing', 'Timing diagrams.'),
         ('rendering-railroad.md', 'railroad', 'Railroad syntax diagrams.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
-        ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.')]),
+        ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
+        ('rendering-trees.md', 'trees', 'Organisation, work breakdown, family, fault and event trees, and event modeling.')]),
     ('Reference tables', [
         ('reference/shapes.md', 'reference-shapes', 'The reference geometry of every element shape, drawn by the reference code.'),
         ('reference/roles.md', 'reference-roles', 'Every element and relation role with its drawing.'),

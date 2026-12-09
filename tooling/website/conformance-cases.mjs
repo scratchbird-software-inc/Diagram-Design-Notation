@@ -175,4 +175,32 @@ fish('fish-caption', 'A caption on a bone (shown only when label.visible is true
 fish('fish-no-category', 'An effect with no categories', ['rendering-fishbone §2'], [effectEl], []);
 fish('fish-no-effect', 'No effect is reported', ['rendering-fishbone §2'], [cat('c1', 'People')], []);
 
+// 15. Tree profiles (rendering-trees).
+const tree = (slug, title, rules, profile, elements, relations, layout) => add(slug, title, rules, { profile, elements, relations, ...(layout ? { layout } : {}) });
+const orgs = (ids) => ids.map(([id, t]) => el(id, 'role', t));
+const reports = (pairs) => pairs.map(([a, b], i) => rel('r' + (i + 1), 'reports_to', a, b, ''));
+tree('tree-org', 'An organisation chart: one head, three reports', ['rendering-trees §2'], 'org.tree@1', orgs([['a', 'Director'], ['b', 'Sales'], ['c', 'Delivery'], ['d', 'Support']]), reports([['a', 'b'], ['a', 'c'], ['a', 'd']]));
+tree('tree-org-deep', 'Three levels', ['rendering-trees §2'], 'org.tree@1', orgs([['a', 'Director'], ['b', 'Sales'], ['c', 'Delivery'], ['d', 'North'], ['e', 'South']]), reports([['a', 'b'], ['a', 'c'], ['b', 'd'], ['b', 'e']]));
+tree('tree-org-right', 'direction right grows the tree to the right', ['rendering-trees §2'], 'org.tree@1', orgs([['a', 'Director'], ['b', 'Sales'], ['c', 'Delivery']]), reports([['a', 'b'], ['a', 'c']]), { direction: 'right' });
+tree('tree-wbs', 'A work breakdown structure', ['rendering-trees §2'], 'wbs.tree@1', ['a', 'b', 'c', 'd'].map((id, i) => el(id, 'analysis.task', ['Project', 'Design', 'Build', 'Test'][i])), [rel('r1', 'analysis.decomposes', 'a', 'b', ''), rel('r2', 'analysis.decomposes', 'a', 'c', ''), rel('r3', 'analysis.decomposes', 'a', 'd', '')]);
+tree('tree-family', 'A family tree with dates and a union', ['rendering-trees §3'], 'family.tree@1', [
+    el('a', 'family.person', 'Alex', { def: { metadata: { x_birth: 1948, x_death: 2019 } } }), el('b', 'family.person', 'Miriam', { def: { metadata: { x_birth: 1951 } } }),
+    el('u', 'family.union', 'A+M'), el('c', 'family.person', 'Sam', { def: { metadata: { x_birth: 1976 } } })],
+    [rel('r1', 'family.partner_of', 'a', 'u', ''), rel('r2', 'family.partner_of', 'b', 'u', ''), rel('r3', 'family.parent_of', 'u', 'c', '')]);
+tree('tree-fault', 'A fault tree with an OR gate and an AND gate', ['rendering-trees §2'], 'fault.tree@1', [
+    el('g1', 'tree.gate', 'Outage', { def: { metadata: { x_gate: { type: 'or' } } } }), el('g2', 'tree.gate', 'Power cut', { def: { metadata: { x_gate: { type: 'and' } } } }), el('e1', 'tree.event', 'Grid down'), el('e2', 'tree.event', 'Generator fails'), el('e3', 'tree.event', 'Operator error')],
+    [rel('r1', 'tree.input', 'g1', 'g2', ''), rel('r2', 'tree.input', 'g1', 'e3', ''), rel('r3', 'tree.input', 'g2', 'e1', ''), rel('r4', 'tree.input', 'g2', 'e2', '')]);
+tree('tree-event', 'An event tree', ['rendering-trees §2'], 'event.tree@1', [el('e1', 'tree.event', 'Initiating event'), el('e2', 'tree.event', 'Success'), el('e3', 'tree.event', 'Failure')], [rel('r1', 'tree.input', 'e1', 'e2', ''), rel('r2', 'tree.input', 'e1', 'e3', '')]);
+
+// 16. Event modeling (rendering-trees, part B).
+const em = (id, role, title, lane) => el(id, role, title, lane ? { def: { metadata: { x_em: { lane } } } } : {});
+const flow = (pairs) => pairs.map(([a, b], i) => rel('r' + (i + 1), 'em.flow', a, b, ''));
+const model = (slug, title, rules, elements, relations) => add(slug, title, rules, { profile: 'event.model@1', elements, relations });
+model('em-slice', 'One slice: a screen, its command, its event and a view', ['rendering-trees §6'], [em('s', 'em.screen', 'Sign-up form', 'Customer'), em('c', 'em.command', 'Register'), em('e', 'em.event', 'Customer registered', 'Account'), em('v', 'em.view', 'Customer profile')], flow([['s', 'c'], ['c', 'e'], ['e', 'v']]));
+model('em-two-slices', 'Two slices side by side', ['rendering-trees §6'], [em('s1', 'em.screen', 'Sign-up form', 'Customer'), em('c1', 'em.command', 'Register'), em('e1', 'em.event', 'Customer registered', 'Account'), em('s2', 'em.screen', 'Shop page', 'Customer'), em('c2', 'em.command', 'Place order'), em('e2', 'em.event', 'Order placed', 'Orders')], flow([['s1', 'c1'], ['c1', 'e1'], ['e1', 's2'], ['s2', 'c2'], ['c2', 'e2']]));
+model('em-automation', 'An automation is wider and has a gear', ['rendering-trees §6'], [em('e1', 'em.event', 'Order placed', 'Orders'), el('a1', 'em.automation', 'Send receipt'), em('c1', 'em.command', 'Mail receipt')], flow([['e1', 'a1'], ['a1', 'c1']]));
+model('em-backward', 'An arrow back to an earlier column', ['rendering-trees §6'], [em('s', 'em.screen', 'Form', 'Customer'), em('c', 'em.command', 'Submit'), em('e', 'em.event', 'Submitted', 'Events'), em('c2', 'em.command', 'Retry')], flow([['s', 'c'], ['c', 'e'], ['e', 'c2'], ['c2', 's']]));
+model('em-skip', 'A forward arrow over a blocked row goes through the channel above', ['rendering-trees §6'], [em('s1', 'em.screen', 'A', 'Customer'), em('c1', 'em.command', 'B'), em('e1', 'em.event', 'C', 'Events'), em('s2', 'em.screen', 'D', 'Customer'), em('s3', 'em.screen', 'E', 'Customer')], flow([['s1', 'c1'], ['c1', 'e1'], ['s1', 's3']]));
+model('em-note', 'Other elements stand to the right as notes', ['rendering-trees §6'], [em('s', 'em.screen', 'Form', 'Customer'), em('c', 'em.command', 'Submit'), el('n', 'note', 'A note')], flow([['s', 'c']]));
+
 export default cases;

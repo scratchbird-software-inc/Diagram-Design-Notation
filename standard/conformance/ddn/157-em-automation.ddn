@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::e1" as "em.event"
+    with
+        id "conf::e1"
+        title "Order placed"
+        metadata
+            x_em
+                lane "Orders"
+
+element "conf::a1" as "em.automation"
+    with
+        id "conf::a1"
+        title "Send receipt"
+
+element "conf::c1" as "em.command"
+    with
+        id "conf::c1"
+        title "Mail receipt"
+
+relation "conf::r1" as "em.flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::r2" as "em.flow"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::c1"
+
+view "view" as "event.model@1"
+    with
+        id "view"
+        title "An automation is wider and has a gear"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        background
+            color "#ffffff"
