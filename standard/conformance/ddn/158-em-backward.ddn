@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::s" as "em.screen"
+    with
+        id "conf::s"
+        title "Form"
+        metadata
+            x_em
+                lane "Customer"
+
+element "conf::c" as "em.command"
+    with
+        id "conf::c"
+        title "Submit"
+
+element "conf::e" as "em.event"
+    with
+        id "conf::e"
+        title "Submitted"
+        metadata
+            x_em
+                lane "Events"
+
+element "conf::c2" as "em.command"
+    with
+        id "conf::c2"
+        title "Retry"
+
+relation "conf::r1" as "em.flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::r2" as "em.flow"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::r3" as "em.flow"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::c2"
+
+relation "conf::r4" as "em.flow"
+    with
+        id "conf::r4"
+        endpoints
+            item
+                definition
+                    id "conf::c2"
+            item
+                definition
+                    id "conf::s"
+
+view "view" as "event.model@1"
+    with
+        id "view"
+        title "An arrow back to an earlier column"
+        selection
+            include
+                item
+                    id "conf::s"
+                item
+                    id "conf::c"
+                item
+                    id "conf::e"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+        background
+            color "#ffffff"

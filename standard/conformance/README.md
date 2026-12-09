@@ -13,9 +13,9 @@ code draws. The reference code is the standard viewer's presentation package; th
 | `widths.json` | the width of every string the cases ask to measure, in Inter |
 | `cases.json`, `index.md` | the list of cases: what each shows and which rule it exercises |
 
-There are 147 cases: the first 100 (cases 001 to 100) are text on a card, the 13 named shapes and their variants, tables, role glyphs, connector routing (straight,
+There are 160 cases: the first 100 (cases 001 to 100) are text on a card, the 13 named shapes and their variants, tables, role glyphs, connector routing (straight,
 offset, around an obstacle, pairs, fans, crossings, a diamond, curved, authored waypoints and sides), connector labels,
-arrowheads, the layout algorithms and group titles; cases 101 to 112 are sequence diagrams (`rendering-sequence.md`) and cases 113 to 120 are timing diagrams (`rendering-timing.md`) cases 121 to 131 are railroad syntax diagrams (`rendering-railroad.md`) cases 132 to 139 are Chen diagrams (`rendering-chen.md`) and cases 140 to 147 are fishbone diagrams (`rendering-fishbone.md`). Each diagram
+arrowheads, the layout algorithms and group titles; cases 101 to 112 are sequence diagrams (`rendering-sequence.md`) and cases 113 to 120 are timing diagrams (`rendering-timing.md`) cases 121 to 131 are railroad syntax diagrams (`rendering-railroad.md`) cases 132 to 139 are Chen diagrams (`rendering-chen.md`) cases 140 to 147 are fishbone diagrams (`rendering-fishbone.md`), cases 148 to 154 are tree profiles and cases 155 to 160 are event models (`rendering-trees.md`). Each diagram
 family chapter adds its own cases.
 
 ## How to use it

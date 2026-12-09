@@ -1,0 +1,84 @@
+version ddn-next-1
+
+element "conf::a" as "family.person"
+    with
+        id "conf::a"
+        title "Alex"
+        metadata
+            x_birth 1948
+            x_death 2019
+
+element "conf::b" as "family.person"
+    with
+        id "conf::b"
+        title "Miriam"
+        metadata
+            x_birth 1951
+
+element "conf::u" as "family.union"
+    with
+        id "conf::u"
+        title "A+M"
+
+element "conf::c" as "family.person"
+    with
+        id "conf::c"
+        title "Sam"
+        metadata
+            x_birth 1976
+
+relation "conf::r1" as "family.partner_of"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::u"
+
+relation "conf::r2" as "family.partner_of"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::u"
+
+relation "conf::r3" as "family.parent_of"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::u"
+            item
+                definition
+                    id "conf::c"
+
+view "view" as "family.tree@1"
+    with
+        id "view"
+        title "A family tree with dates and a union"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::u"
+                item
+                    id "conf::c"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        background
+            color "#ffffff"

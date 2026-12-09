@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::s" as "em.screen"
+    with
+        id "conf::s"
+        title "Form"
+        metadata
+            x_em
+                lane "Customer"
+
+element "conf::c" as "em.command"
+    with
+        id "conf::c"
+        title "Submit"
+
+element "conf::n" as "note"
+    with
+        id "conf::n"
+        title "A note"
+
+relation "conf::r1" as "em.flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s"
+            item
+                definition
+                    id "conf::c"
+
+view "view" as "event.model@1"
+    with
+        id "view"
+        title "Other elements stand to the right as notes"
+        selection
+            include
+                item
+                    id "conf::s"
+                item
+                    id "conf::c"
+                item
+                    id "conf::n"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

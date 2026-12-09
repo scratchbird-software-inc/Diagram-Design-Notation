@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 147,
+ "count": 160,
  "cases": [
   {
    "name": "001-card-short",
@@ -1188,6 +1188,110 @@
     "rendering-fishbone §2"
    ],
    "items": 3
+  },
+  {
+   "name": "148-tree-org",
+   "title": "An organisation chart: one head, three reports",
+   "rules": [
+    "rendering-trees §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "149-tree-org-deep",
+   "title": "Three levels",
+   "rules": [
+    "rendering-trees §2"
+   ],
+   "items": 10
+  },
+  {
+   "name": "150-tree-org-right",
+   "title": "direction right grows the tree to the right",
+   "rules": [
+    "rendering-trees §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "151-tree-wbs",
+   "title": "A work breakdown structure",
+   "rules": [
+    "rendering-trees §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "152-tree-family",
+   "title": "A family tree with dates and a union",
+   "rules": [
+    "rendering-trees §3"
+   ],
+   "items": 8
+  },
+  {
+   "name": "153-tree-fault",
+   "title": "A fault tree with an OR gate and an AND gate",
+   "rules": [
+    "rendering-trees §2"
+   ],
+   "items": 10
+  },
+  {
+   "name": "154-tree-event",
+   "title": "An event tree",
+   "rules": [
+    "rendering-trees §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "155-em-slice",
+   "title": "One slice: a screen, its command, its event and a view",
+   "rules": [
+    "rendering-trees §6"
+   ],
+   "items": 9
+  },
+  {
+   "name": "156-em-two-slices",
+   "title": "Two slices side by side",
+   "rules": [
+    "rendering-trees §6"
+   ],
+   "items": 13
+  },
+  {
+   "name": "157-em-automation",
+   "title": "An automation is wider and has a gear",
+   "rules": [
+    "rendering-trees §6"
+   ],
+   "items": 7
+  },
+  {
+   "name": "158-em-backward",
+   "title": "An arrow back to an earlier column",
+   "rules": [
+    "rendering-trees §6"
+   ],
+   "items": 10
+  },
+  {
+   "name": "159-em-skip",
+   "title": "A forward arrow over a blocked row goes through the channel above",
+   "rules": [
+    "rendering-trees §6"
+   ],
+   "items": 10
+  },
+  {
+   "name": "160-em-note",
+   "title": "Other elements stand to the right as notes",
+   "rules": [
+    "rendering-trees §6"
+   ],
+   "items": 6
   }
  ]
 }

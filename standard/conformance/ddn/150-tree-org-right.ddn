@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::a" as "role"
+    with
+        id "conf::a"
+        title "Director"
+
+element "conf::b" as "role"
+    with
+        id "conf::b"
+        title "Sales"
+
+element "conf::c" as "role"
+    with
+        id "conf::c"
+        title "Delivery"
+
+relation "conf::r1" as "reports_to"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::r2" as "reports_to"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+
+view "view" as "org.tree@1"
+    with
+        id "view"
+        title "direction right grows the tree to the right"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        layout
+            direction "right"
+        background
+            color "#ffffff"

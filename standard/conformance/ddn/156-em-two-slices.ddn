@@ -1,0 +1,129 @@
+version ddn-next-1
+
+element "conf::s1" as "em.screen"
+    with
+        id "conf::s1"
+        title "Sign-up form"
+        metadata
+            x_em
+                lane "Customer"
+
+element "conf::c1" as "em.command"
+    with
+        id "conf::c1"
+        title "Register"
+
+element "conf::e1" as "em.event"
+    with
+        id "conf::e1"
+        title "Customer registered"
+        metadata
+            x_em
+                lane "Account"
+
+element "conf::s2" as "em.screen"
+    with
+        id "conf::s2"
+        title "Shop page"
+        metadata
+            x_em
+                lane "Customer"
+
+element "conf::c2" as "em.command"
+    with
+        id "conf::c2"
+        title "Place order"
+
+element "conf::e2" as "em.event"
+    with
+        id "conf::e2"
+        title "Order placed"
+        metadata
+            x_em
+                lane "Orders"
+
+relation "conf::r1" as "em.flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::c1"
+
+relation "conf::r2" as "em.flow"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e1"
+
+relation "conf::r3" as "em.flow"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::s2"
+
+relation "conf::r4" as "em.flow"
+    with
+        id "conf::r4"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::c2"
+
+relation "conf::r5" as "em.flow"
+    with
+        id "conf::r5"
+        endpoints
+            item
+                definition
+                    id "conf::c2"
+            item
+                definition
+                    id "conf::e2"
+
+view "view" as "event.model@1"
+    with
+        id "view"
+        title "Two slices side by side"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+        background
+            color "#ffffff"

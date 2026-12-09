@@ -73,7 +73,35 @@ the path of the route with the crossings marked:
 
    The standard mode of a view is `gap`; a view that sets `layout.crossings none` does not call this function at all.
 
-## 6. Worked examples, recomputed by a test
+
+## 6. The route of one connector (the port route)
+
+A connector that is not in the view-wide plan (`rendering-planner.md`: the tree profiles, a connector with its own route, and every
+connector of a view the planner leaves to this) is routed by itself, between its two attachment points a and b, with the direction
+each leaves its element (the **port direction**: the authored side, the direction of an icon terminal, otherwise the side of the
+element's box the point is nearest to, judged by the offset from the centre divided by the box's width and height; a tie goes to the
+horizontal side).
+
+1. **Escape points.** Each end leaves its element a distance, in its direction `n`: `reach = max(clearance + radius, face +
+   objectClearance + radius + 0.01)`, where `face` is the distance from the point to the element's face in that direction (0 when the
+   point is on it), `clearance` is the view's `layout.port_clearance` (default 28), `objectClearance` its `layout.object_clearance`
+   (default 16) and `radius` the corner radius of the route (0 for a straight-cornered one). The escape points are s and t.
+2. **The candidates.** The route between s and t is one of: the orthogonal route of section 2 around the elements (each grown by the
+   object clearance); for each x in a list, `s → (x, s.y) → (x, t.y) → t`; and for each y in a list, `s → (s.x, y) → (t.x, y) → t`.
+   The x list is the middle `(s.x + t.x) / 2`, then a lane left of everything and a lane right of everything
+   (`lane = max(clearance, objectClearance, 12) + radius` beyond the outermost grown element or end), and, for the second and later
+   connector between the same two points, first `middle ± 48 × n` (n the number of earlier connectors between them). The y list is the
+   same on the other axis.
+3. **The choice.** Each candidate, with a and b added at its ends and straight runs merged, is scored by, in this order of
+   importance (lower wins): the number of elements it passes through; the number of ends that it first leaves backward; the number of
+   grown elements it touches; the length it shares with earlier connectors between the same points (only when there are some); its
+   length. The first candidate in the order above wins a tie.
+
+The route of a connector between two plain boxes in line is straight; one box lower, it turns in the gap next to the target's escape
+point. A tree's parent leaves by its bottom edge and each child is entered by its top edge, so every child's horizontal run is at
+the same height, `clearance` below the parent: the **shared bar** of the tree profiles.
+
+## 7. Worked examples, recomputed by a test
 
 All from the reference code, in `rendering-route-geometry.test.mjs`:
 
@@ -88,6 +116,12 @@ All from the reference code, in `rendering-route-geometry.test.mjs`:
 | the same, `bridge` | `M0,0L44,0Q50,9 56,0L100,0` |
 | the same, `square_bridge` | `M0,0L44,0L44,9L56,9L56,0L100,0` |
 | a prior route crossing at 5 from the start | not counted: `M0,0L100,0` |
+| the port route (boxes 100 × 50 at (0,0) and (300,0); points (100,25) leaving east and (300,25) entering west) | the straight line `(100,25), (300,25)` |
+| the same with the second box at (300,150), the end at (300,175) | `(100,25), (272,25), (272,175), (300,175)` |
+| the same with a box 60 × 70 at (150,−10) between them | `(100,25), (128,25), (128,−34), (272,−34), (272,25), (300,25)` |
+| a parent (150,0) leaving south at (200,50), a child (0,150) entered north at (50,150) | `(200,50), (200,78), (50,78), (50,150)`: the bar is at 50 + 28 |
+| the same child at (300,150), entered at (350,150) | `(200,50), (200,78), (350,78), (350,150)` |
+| a second connector between the first two boxes (one earlier, straight) | `(100,25), (128,25), (128,73), (272,73), (272,25), (300,25)` |
 
 ## Open points for the owner
 

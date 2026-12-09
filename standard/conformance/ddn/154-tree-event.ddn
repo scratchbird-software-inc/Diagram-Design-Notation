@@ -1,0 +1,57 @@
+version ddn-next-1
+
+element "conf::e1" as "tree.event"
+    with
+        id "conf::e1"
+        title "Initiating event"
+
+element "conf::e2" as "tree.event"
+    with
+        id "conf::e2"
+        title "Success"
+
+element "conf::e3" as "tree.event"
+    with
+        id "conf::e3"
+        title "Failure"
+
+relation "conf::r1" as "tree.input"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::e2"
+
+relation "conf::r2" as "tree.input"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::e3"
+
+view "view" as "event.tree@1"
+    with
+        id "view"
+        title "An event tree"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        background
+            color "#ffffff"

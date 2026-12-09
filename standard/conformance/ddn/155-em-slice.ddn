@@ -1,0 +1,83 @@
+version ddn-next-1
+
+element "conf::s" as "em.screen"
+    with
+        id "conf::s"
+        title "Sign-up form"
+        metadata
+            x_em
+                lane "Customer"
+
+element "conf::c" as "em.command"
+    with
+        id "conf::c"
+        title "Register"
+
+element "conf::e" as "em.event"
+    with
+        id "conf::e"
+        title "Customer registered"
+        metadata
+            x_em
+                lane "Account"
+
+element "conf::v" as "em.view"
+    with
+        id "conf::v"
+        title "Customer profile"
+
+relation "conf::r1" as "em.flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::r2" as "em.flow"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::r3" as "em.flow"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::v"
+
+view "view" as "event.model@1"
+    with
+        id "view"
+        title "One slice: a screen, its command, its event and a view"
+        selection
+            include
+                item
+                    id "conf::s"
+                item
+                    id "conf::c"
+                item
+                    id "conf::e"
+                item
+                    id "conf::v"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        background
+            color "#ffffff"
