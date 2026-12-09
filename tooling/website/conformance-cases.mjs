@@ -1,5 +1,6 @@
 /** The cases of the rendering conformance set (standard/conformance). Each case is a small view described as data; build-conformance.mjs
  *  turns it into DDN text, draws it with the reference code and writes the scene. A case names the rules it exercises. */
+const NS = 'conf::';
 const el = (id, role, title, extra = {}) => ({ id, role, title, ...extra });
 const rel = (id, role, from, to, title, extra = {}) => ({ id, role, from, to, title, ...extra });
 const at = (x, y, w = 150, h = 70) => ({ position: { x, y }, pinned: true, size: { width: w, height: h } });
@@ -96,5 +97,26 @@ for (const [slug, side, align] of [['top', undefined, undefined], ['top-center',
     add('group-' + slug, 'A group with its title ' + (side ?? 'top') + (align ? ', ' + align : ''), ['group titles'], { elements: [el('n1', 'dataset', 'A', { app: at(60, 60, 100, 50) }), el('n2', 'dataset', 'B', { app: at(200, 60, 100, 50) })], ...region(side, align) });
 add('group-unnamed', 'A group without a name draws no title', ['group titles'], { elements: [el('n1', 'dataset', 'A', { app: at(60, 60, 100, 50) })], regions: [{ id: 'g1', members: ['n1'] }] });
 add('group-long-title', 'A long title is drawn in full', ['group titles'], { elements: [el('n1', 'dataset', 'A', { app: at(60, 60, 100, 50) })], regions: [{ id: 'g1', name: 'A group title that is a good deal longer than its frame', members: ['n1'] }] });
+
+// 10. Sequence diagrams (rendering-sequence).
+const lifelines = n => ['Customer', 'Checkout', 'Payments'].slice(0, n).map((t, i) => el('p' + (i + 1), i ? 'service' : 'application', t));
+const msg = (id, from, to, title, message, extra = {}) => rel(id, 'uml.message', from, to, title, { def: { metadata: { ...(message ? { x_message: message } : {}), ...extra } } });
+const seq = (slug, title, rules, elements, relations, extra = {}) => add(slug, title, rules, { profile: 'uml.sequence@2', elements, relations, ...extra });
+seq('seq-two', 'Two lifelines and one message', ['rendering-sequence §2'], lifelines(2), [msg('m1', 'p1', 'p2', 'Submit order')]);
+seq('seq-call-reply', 'A call and its reply give an activation', ['rendering-sequence §4'], lifelines(2), [msg('m1', 'p1', 'p2', 'Submit order', { sort: 'synch' }), msg('m2', 'p2', 'p1', 'Accepted', { sort: 'reply' })]);
+seq('seq-asynch', 'An asynchronous message has an open arrowhead', ['rendering-sequence §5'], lifelines(2), [msg('m1', 'p1', 'p2', 'Notify', { sort: 'asynch' })]);
+seq('seq-three', 'Three lifelines, numbered messages', ['rendering-sequence §2', 'rendering-sequence §5'], lifelines(3), [msg('m1', 'p1', 'p2', 'Submit order'), msg('m2', 'p2', 'p3', 'Charge card'), msg('m3', 'p3', 'p2', 'Paid', { sort: 'reply' }), msg('m4', 'p2', 'p1', 'Confirmed', { sort: 'reply' })]);
+seq('seq-explicit-seq', 'A message with its own sequence number is not numbered again', ['rendering-sequence §5'], lifelines(2), [msg('m1', 'p1', 'p2', 'Submit order', { sort: 'synch', seq: 1 })]);
+seq('seq-self', 'A message to the same lifeline', ['rendering-sequence §5'], lifelines(2), [msg('m1', 'p1', 'p2', 'Submit order'), msg('m2', 'p2', 'p2', 'Validate')]);
+seq('seq-create-delete', 'A lifeline created and deleted by messages', ['rendering-sequence §3'], lifelines(2), [msg('m1', 'p1', 'p2', 'Spawn', { sort: 'create' }), msg('m2', 'p1', 'p2', 'Work', { sort: 'synch' }), msg('m3', 'p1', 'p2', 'Stop', { sort: 'delete' })]);
+seq('seq-lost-found', 'Lost and found messages', ['rendering-sequence §5'], lifelines(2), [msg('m1', 'p1', 'p2', 'Lost', { sort: 'lost' }), msg('m2', 'p1', 'p2', 'Found', { sort: 'found' })]);
+seq('seq-activation', 'An activation named by its messages', ['rendering-sequence §4'], [el('p1', 'application', 'Customer'), el('p2', 'service', 'Checkout', { def: { metadata: { x_activation: [{ from: { id: NS + 'm1' }, to: { id: NS + 'm2' } }] } } })], [msg('m1', 'p1', 'p2', 'Start', { sort: 'synch' }), msg('m2', 'p1', 'p2', 'Finish', { sort: 'synch' })]);
+seq('seq-invariant', 'A state invariant on a lifeline', ['rendering-sequence §6'], [el('p1', 'application', 'Customer'), el('p2', 'service', 'Checkout', { def: { metadata: { x_invariant: [{ after: { id: NS + 'm1' }, label: 'idle', role: 'setting' }] } } })], [msg('m1', 'p1', 'p2', 'Submit order')]);
+seq('seq-fragment-alt', 'A combined fragment with two operands', ['rendering-sequence §7'], lifelines(3), [
+    msg('m1', 'p1', 'p2', 'Charge card', { sort: 'synch' }, { x_fragment: { operator: 'alt', operands: [{ guard: 'card valid', messages: [{ id: NS + 'm1' }, { id: NS + 'm2' }] }, { guard: 'else', messages: [{ id: NS + 'm3' }] }] } }),
+    msg('m2', 'p2', 'p3', 'Capture', { sort: 'synch' }), msg('m3', 'p2', 'p1', 'Declined', { sort: 'reply' })]);
+seq('seq-fragment-nested', 'A fragment inside a fragment', ['rendering-sequence §7'], lifelines(2), [
+    msg('m1', 'p1', 'p2', 'Poll', { sort: 'synch' }, { x_fragment: { operator: 'loop', operands: [{ guard: 'until done', messages: [{ id: NS + 'm1' }, { id: NS + 'm2' }], fragments: [{ operator: 'opt', operands: [{ guard: 'retry', messages: [{ id: NS + 'm2' }] }] }] }] } }),
+    msg('m2', 'p2', 'p1', 'Result', { sort: 'reply' })]);
 
 export default cases;

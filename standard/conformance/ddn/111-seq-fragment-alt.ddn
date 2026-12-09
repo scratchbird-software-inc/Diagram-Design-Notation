@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::p1" as "application"
+    with
+        id "conf::p1"
+        title "Customer"
+
+element "conf::p2" as "service"
+    with
+        id "conf::p2"
+        title "Checkout"
+
+element "conf::p3" as "service"
+    with
+        id "conf::p3"
+        title "Payments"
+
+relation "conf::m1" as "uml.message"
+    with
+        id "conf::m1"
+        title "Charge card"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_message
+                sort "synch"
+            x_fragment
+                operator "alt"
+                operands
+                    item
+                        guard "card valid"
+                        messages
+                            item
+                                id "conf::m1"
+                            item
+                                id "conf::m2"
+                    item
+                        guard "else"
+                        messages
+                            item
+                                id "conf::m3"
+
+relation "conf::m2" as "uml.message"
+    with
+        id "conf::m2"
+        title "Capture"
+        endpoints
+            item
+                definition
+                    id "conf::p2"
+            item
+                definition
+                    id "conf::p3"
+        metadata
+            x_message
+                sort "synch"
+
+relation "conf::m3" as "uml.message"
+    with
+        id "conf::m3"
+        title "Declined"
+        endpoints
+            item
+                definition
+                    id "conf::p2"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_message
+                sort "reply"
+
+view "view" as "uml.sequence@2"
+    with
+        id "view"
+        title "A combined fragment with two operands"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+        background
+            color "#ffffff"

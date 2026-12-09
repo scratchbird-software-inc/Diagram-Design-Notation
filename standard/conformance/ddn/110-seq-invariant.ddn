@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::p1" as "application"
+    with
+        id "conf::p1"
+        title "Customer"
+
+element "conf::p2" as "service"
+    with
+        id "conf::p2"
+        title "Checkout"
+        metadata
+            x_invariant
+                item
+                    after
+                        id "conf::m1"
+                    label "idle"
+                    role "setting"
+
+relation "conf::m1" as "uml.message"
+    with
+        id "conf::m1"
+        title "Submit order"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+
+view "view" as "uml.sequence@2"
+    with
+        id "view"
+        title "A state invariant on a lifeline"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::m1"
+        background
+            color "#ffffff"

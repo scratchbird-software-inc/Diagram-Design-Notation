@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::p1" as "application"
+    with
+        id "conf::p1"
+        title "Customer"
+
+element "conf::p2" as "service"
+    with
+        id "conf::p2"
+        title "Checkout"
+
+relation "conf::m1" as "uml.message"
+    with
+        id "conf::m1"
+        title "Poll"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_message
+                sort "synch"
+            x_fragment
+                operator "loop"
+                operands
+                    item
+                        guard "until done"
+                        messages
+                            item
+                                id "conf::m1"
+                            item
+                                id "conf::m2"
+                        fragments
+                            item
+                                operator "opt"
+                                operands
+                                    item
+                                        guard "retry"
+                                        messages
+                                            item
+                                                id "conf::m2"
+
+relation "conf::m2" as "uml.message"
+    with
+        id "conf::m2"
+        title "Result"
+        endpoints
+            item
+                definition
+                    id "conf::p2"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_message
+                sort "reply"
+
+view "view" as "uml.sequence@2"
+    with
+        id "view"
+        title "A fragment inside a fragment"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+        background
+            color "#ffffff"

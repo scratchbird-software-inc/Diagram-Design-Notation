@@ -1,0 +1,41 @@
+version ddn-next-1
+
+element "conf::p1" as "application"
+    with
+        id "conf::p1"
+        title "Customer"
+
+element "conf::p2" as "service"
+    with
+        id "conf::p2"
+        title "Checkout"
+
+relation "conf::m1" as "uml.message"
+    with
+        id "conf::m1"
+        title "Notify"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_message
+                sort "asynch"
+
+view "view" as "uml.sequence@2"
+    with
+        id "view"
+        title "An asynchronous message has an open arrowhead"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::m1"
+        background
+            color "#ffffff"

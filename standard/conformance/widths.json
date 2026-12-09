@@ -8,6 +8,20 @@
  "fontManifestSha256": "d995e0a54c98cb1c594998f4a4f69cdf0920a45dc113e25e1cb533da0d048570",
  "widths": [
   {
+   "fontKey": "monospace",
+   "size": 9,
+   "weight": 400,
+   "text": "application",
+   "width": 59.4
+  },
+  {
+   "fontKey": "monospace",
+   "size": 9,
+   "weight": 400,
+   "text": "service",
+   "width": 37.8
+  },
+  {
    "fontKey": "sans",
    "size": 10.5,
    "weight": 700,
@@ -115,6 +129,13 @@
   {
    "fontKey": "sans",
    "size": 10,
+   "weight": 400,
+   "text": "uml.sequence@2",
+   "width": 82.158
+  },
+  {
+   "fontKey": "sans",
+   "size": 10,
    "weight": 600,
    "text": "A",
    "width": 7.275
@@ -146,6 +167,13 @@
    "weight": 600,
    "text": "DDN / ddn@1 / ddn-next-1",
    "width": 125.669
+  },
+  {
+   "fontKey": "sans",
+   "size": 10,
+   "weight": 600,
+   "text": "DDN / uml.sequence@2 / ddn-next-1",
+   "width": 177.544
   },
   {
    "fontKey": "sans",
@@ -270,6 +298,34 @@
    "fontKey": "sans",
    "size": 11,
    "weight": 400,
+   "text": "[card valid]",
+   "width": 58.625
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "[else]",
+   "width": 29.074
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "[retry]",
+   "width": 32.49
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "[until done]",
+   "width": 59.168
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
    "text": "0",
    "width": 6.939
   },
@@ -312,8 +368,36 @@
    "fontKey": "sans",
    "size": 11,
    "weight": 400,
+   "text": "alt",
+   "width": 12.601
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "idle",
+   "width": 18.477
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
    "text": "items 0..*",
    "width": 49.613
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "loop",
+   "width": 22.591
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "opt",
+   "width": 16.93
   },
   {
    "fontKey": "sans",
@@ -480,6 +564,146 @@
    "fontKey": "sans",
    "size": 12,
    "weight": 400,
+   "text": "1: «create» Spawn",
+   "width": 103.711
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "1: Charge card",
+   "width": 81.738
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "1: Lost",
+   "width": 35.953
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "1: Notify",
+   "width": 45.967
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "1: Poll",
+   "width": 32.32
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "1: Start",
+   "width": 38.766
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "1: Submit order",
+   "width": 84.949
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "2: Accepted",
+   "width": 68.637
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "2: Capture",
+   "width": 59.338
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "2: Charge card",
+   "width": 84.176
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "2: Finish",
+   "width": 47.566
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "2: Found",
+   "width": 49.488
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "2: Result",
+   "width": 49.131
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "2: Validate",
+   "width": 59.262
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "2: Work",
+   "width": 43.852
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "3: «delete» Stop",
+   "width": 92.701
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "3: Declined",
+   "width": 64.002
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "3: Paid",
+   "width": 38.9
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "4: Confirmed",
+   "width": 74.543
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "bars are receiver activations.",
+   "width": 164.086
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
    "text": "Callout text",
    "width": 64.154
   },
@@ -522,6 +746,48 @@
    "fontKey": "sans",
    "size": 12,
    "weight": 400,
+   "text": "dashed arrows are returns · bars are receiver activations.",
+   "width": 323.689
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Declaration order, not a verified protocol · 2 participants · 1 messages ·",
+   "width": 399.732
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Declaration order, not a verified protocol · 2 participants · 2 messages ·",
+   "width": 402.17
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Declaration order, not a verified protocol · 2 participants · 3 messages ·",
+   "width": 402.264
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Declaration order, not a verified protocol · 3 participants · 3 messages · dashed arrows are returns · bars are",
+   "width": 611.818
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Declaration order, not a verified protocol · 3 participants · 4 messages · dashed arrows are returns ·",
+   "width": 562.301
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
    "text": "evidence",
    "width": 51.697
   },
@@ -531,6 +797,13 @@
    "weight": 400,
    "text": "passes",
    "width": 40.201
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "receiver activations.",
+   "width": 114.229
   },
   {
    "fontKey": "sans",
@@ -1138,6 +1411,20 @@
    "fontKey": "sans",
    "size": 15,
    "weight": 600,
+   "text": "Checkout",
+   "width": 69.456
+  },
+  {
+   "fontKey": "sans",
+   "size": 15,
+   "weight": 600,
+   "text": "Customer",
+   "width": 70.879
+  },
+  {
+   "fontKey": "sans",
+   "size": 15,
+   "weight": 600,
    "text": "far",
    "width": 20.031
   },
@@ -1203,6 +1490,13 @@
    "weight": 600,
    "text": "long for",
    "width": 55.718
+  },
+  {
+   "fontKey": "sans",
+   "size": 15,
+   "weight": 600,
+   "text": "Payments",
+   "width": 71.482
   },
   {
    "fontKey": "sans",
@@ -1852,6 +2146,13 @@
    "fontKey": "sans",
    "size": 16,
    "weight": 600,
+   "text": "Checkout",
+   "width": 73.883
+  },
+  {
+   "fontKey": "sans",
+   "size": 16,
+   "weight": 600,
    "text": "conf::n1",
    "width": 60.484
   },
@@ -2328,6 +2629,13 @@
    "fontKey": "sans",
    "size": 16,
    "weight": 600,
+   "text": "Payments",
+   "width": 75.987
+  },
+  {
+   "fontKey": "sans",
+   "size": 16,
+   "weight": 600,
    "text": "Price",
    "width": 39.436
   },
@@ -2629,6 +2937,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
+   "text": "A call and its reply give an activation",
+   "width": 392.546
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
    "text": "A caption broken into lines",
    "width": 286.315
   },
@@ -2638,6 +2953,13 @@
    "weight": 400,
    "text": "A column widens to its longest word",
    "width": 390.797
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
+   "text": "A combined fragment with two operands",
+   "width": 441.066
   },
   {
    "fontKey": "sans",
@@ -2659,6 +2981,13 @@
    "weight": 400,
    "text": "A fixed size clips an overlong title",
    "width": 359.091
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
+   "text": "A fragment inside a fragment",
+   "width": 314.408
   },
   {
    "fontKey": "sans",
@@ -2713,6 +3042,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
+   "text": "A lifeline created and deleted by messages",
+   "width": 463.728
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
    "text": "A long cell wraps at spaces",
    "width": 295.309
   },
@@ -2729,6 +3065,20 @@
    "weight": 400,
    "text": "A loop stays in one rank",
    "width": 258.366
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
+   "text": "A message to the same lifeline",
+   "width": 329.581
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
+   "text": "A message with its own sequence number is not numbered again",
+   "width": 704.894
   },
   {
    "fontKey": "sans",
@@ -2783,6 +3133,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
+   "text": "A state invariant on a lifeline",
+   "width": 302.568
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
    "text": "A stereotype in front of the text",
    "width": 337.505
   },
@@ -2813,6 +3170,20 @@
    "weight": 400,
    "text": "A word wider than the card grows the card",
    "width": 460.031
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
+   "text": "An activation named by its messages",
+   "width": 401.789
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
+   "text": "An asynchronous message has an open arrowhead",
+   "width": 553.237
   },
   {
    "fontKey": "sans",
@@ -2974,6 +3345,13 @@
    "weight": 400,
    "text": "Layout tree, down",
    "width": 193.613
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
+   "text": "Lost and found messages",
+   "width": 278.816
   },
   {
    "fontKey": "sans",
@@ -3287,6 +3665,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
+   "text": "Three lifelines, numbered messages",
+   "width": 390.267
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
    "text": "Two boxes side by side",
    "width": 250.586
   },
@@ -3307,6 +3692,13 @@
   {
    "fontKey": "sans",
    "size": 24,
+   "weight": 400,
+   "text": "Two lifelines and one message",
+   "width": 330.857
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
    "weight": 700,
    "text": "A box in the way",
    "width": 185.207
@@ -3322,6 +3714,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
+   "text": "A call and its reply give an activation",
+   "width": 412.164
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
    "text": "A caption broken into lines",
    "width": 301.16
   },
@@ -3331,6 +3730,13 @@
    "weight": 700,
    "text": "A column widens to its longest word",
    "width": 410.014
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "A combined fragment with two operands",
+   "width": 463.21
   },
   {
    "fontKey": "sans",
@@ -3352,6 +3758,13 @@
    "weight": 700,
    "text": "A fixed size clips an overlong title",
    "width": 377.664
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "A fragment inside a fragment",
+   "width": 331.086
   },
   {
    "fontKey": "sans",
@@ -3406,6 +3819,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
+   "text": "A lifeline created and deleted by messages",
+   "width": 485.481
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
    "text": "A long cell wraps at spaces",
    "width": 308.247
   },
@@ -3422,6 +3842,20 @@
    "weight": 700,
    "text": "A loop stays in one rank",
    "width": 269.308
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "A message to the same lifeline",
+   "width": 345.15
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "A message with its own sequence number is not numbered again",
+   "width": 735.835
   },
   {
    "fontKey": "sans",
@@ -3476,6 +3910,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
+   "text": "A state invariant on a lifeline",
+   "width": 319.917
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
    "text": "A stereotype in front of the text",
    "width": 355.479
   },
@@ -3506,6 +3947,20 @@
    "weight": 700,
    "text": "A word wider than the card grows the card",
    "width": 480.56
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "An activation named by its messages",
+   "width": 421.928
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "An asynchronous message has an open arrowhead",
+   "width": 578.504
   },
   {
    "fontKey": "sans",
@@ -3667,6 +4122,13 @@
    "weight": 700,
    "text": "Layout tree, down",
    "width": 203.631
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "Lost and found messages",
+   "width": 291.358
   },
   {
    "fontKey": "sans",
@@ -3980,6 +4442,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
+   "text": "Three lifelines, numbered messages",
+   "width": 410.878
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
    "text": "Two boxes side by side",
    "width": 260.469
   },
@@ -3996,6 +4465,13 @@
    "weight": 700,
    "text": "Two connectors that must cross",
    "width": 365.118
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "Two lifelines and one message",
+   "width": 346.36
   },
   {
    "fontKey": "sans",
@@ -4133,6 +4609,13 @@
   {
    "fontKey": "sans",
    "size": 9,
+   "weight": 400,
+   "text": "setting",
+   "width": 28.903
+  },
+  {
+   "fontKey": "sans",
+   "size": 9,
    "weight": 600,
    "text": "A",
    "width": 6.548
@@ -4171,6 +4654,13 @@
    "weight": 600,
    "text": "A title far…",
    "width": 47.604
+  },
+  {
+   "fontKey": "sans",
+   "size": 9,
+   "weight": 600,
+   "text": "APP",
+   "width": 18.158
   },
   {
    "fontKey": "sans",
@@ -4234,6 +4724,13 @@
    "weight": 600,
    "text": "given to this",
    "width": 53.037
+  },
+  {
+   "fontKey": "sans",
+   "size": 9,
+   "weight": 600,
+   "text": "SRV",
+   "width": 18.104
   },
   {
    "fontKey": "sans",

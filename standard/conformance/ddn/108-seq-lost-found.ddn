@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::p1" as "application"
+    with
+        id "conf::p1"
+        title "Customer"
+
+element "conf::p2" as "service"
+    with
+        id "conf::p2"
+        title "Checkout"
+
+relation "conf::m1" as "uml.message"
+    with
+        id "conf::m1"
+        title "Lost"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_message
+                sort "lost"
+
+relation "conf::m2" as "uml.message"
+    with
+        id "conf::m2"
+        title "Found"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_message
+                sort "found"
+
+view "view" as "uml.sequence@2"
+    with
+        id "view"
+        title "Lost and found messages"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+        background
+            color "#ffffff"

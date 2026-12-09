@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::p1" as "application"
+    with
+        id "conf::p1"
+        title "Customer"
+
+element "conf::p2" as "service"
+    with
+        id "conf::p2"
+        title "Checkout"
+
+relation "conf::m1" as "uml.message"
+    with
+        id "conf::m1"
+        title "Spawn"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_message
+                sort "create"
+
+relation "conf::m2" as "uml.message"
+    with
+        id "conf::m2"
+        title "Work"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_message
+                sort "synch"
+
+relation "conf::m3" as "uml.message"
+    with
+        id "conf::m3"
+        title "Stop"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_message
+                sort "delete"
+
+view "view" as "uml.sequence@2"
+    with
+        id "view"
+        title "A lifeline created and deleted by messages"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+        background
+            color "#ffffff"
