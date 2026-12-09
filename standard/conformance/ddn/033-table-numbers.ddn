@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "Figures"
+        data
+            columns
+                item
+                    id "item"
+                    label "Item"
+                item
+                    id "qty"
+                    label "Qty"
+                item
+                    id "price"
+                    label "Price"
+            rows
+                item
+                    item "Bolt"
+                    item "120"
+                    item "0.35"
+                item
+                    item "Nut"
+                    item "8"
+                    item "1200.50"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "Numeric cells"
+        selection
+            include
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"

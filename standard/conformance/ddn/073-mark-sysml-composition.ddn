@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "A"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "B"
+
+relation "conf::r1" as "sysml.composition"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "The relation role sysml.composition"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 100
+                height 50
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 260
+                y 0
+            pinned true
+            size
+                width 100
+                height 50

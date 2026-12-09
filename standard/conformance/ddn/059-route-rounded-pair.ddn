@@ -1,0 +1,72 @@
+version ddn-next-1
+
+element "conf::a" as "state.state"
+    with
+        id "conf::a"
+        title "A"
+
+element "conf::b" as "state.state"
+    with
+        id "conf::b"
+        title "B"
+
+relation "conf::r1" as "state.transition"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::r2" as "state.transition"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A pair between rounded boxes"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 120
+                height 50
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 0
+                y 150
+            pinned true
+            size
+                width 120
+                height 50

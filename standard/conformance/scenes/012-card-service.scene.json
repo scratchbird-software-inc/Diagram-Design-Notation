@@ -1,0 +1,236 @@
+{
+ "case": "012-card-service",
+ "title": "A second role: type label and colour",
+ "rules": [
+  "rendering-card",
+  "rendering-roles"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 428.007,
+    "height": 196
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 428.007,
+      "height": 196
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / ddn@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A second role: type label and colour",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,166H408.007",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "ddn@1",
+       "x": 20,
+       "y": 184,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::n1",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 150,
+    "height": 70
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M0,0H150Q150,0 150,0V70Q150,70 150,70H0Q0,70 0,70V0Q0,0 0,0Z",
+     "paint": {
+      "fill": "#F6F0E9",
+      "stroke": "#7A5535",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 5,
+      "y": 5,
+      "width": 140,
+      "height": 60
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#7A5535",
+      "stroke-width": 0.7,
+      "stroke-dasharray": "2 2"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M16.5 21.833a2.5 2.5 0 0 1 2.5 -2.5h10a2.5 2.5 0 0 1 2.5 2.5v1.667a2.5 2.5 0 0 1 -2.5 2.5h-10a2.5 2.5 0 0 1 -2.5 -2.5v-1.667",
+     "paint": {
+      "fill": "none",
+      "stroke": "#7A5535",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M16.5 28.5a2.5 2.5 0 0 1 2.5 -2.5h10a2.5 2.5 0 0 1 2.5 2.5v1.667a2.5 2.5 0 0 1 -2.5 2.5h-10a2.5 2.5 0 0 1 -2.5 -2.5l0 -1.667",
+     "paint": {
+      "fill": "none",
+      "stroke": "#7A5535",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M19.833 22.667l0 0.008",
+     "paint": {
+      "fill": "none",
+      "stroke": "#7A5535",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M19.833 29.333l0 0.008",
+     "paint": {
+      "fill": "none",
+      "stroke": "#7A5535",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "SRV",
+       "x": 14,
+       "y": 48,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10.5,
+        "fill": "#7A5535",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Billing",
+       "x": 47.403,
+       "y": 30.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 133,
+      "y": 9,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#ffffff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  }
+ ]
+}

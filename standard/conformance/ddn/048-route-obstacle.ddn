@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "A"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "B"
+
+element "conf::c" as "dataset"
+    with
+        id "conf::c"
+        title "C"
+
+relation "conf::r1" as "flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A box in the way"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 100
+                height 50
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 300
+                y 0
+            pinned true
+            size
+                width 100
+                height 50
+
+    use "conf::c" named "appearance:c"
+        with
+            id "appearance:c"
+            position
+                x 150
+                y -10
+            pinned true
+            size
+                width 60
+                height 70

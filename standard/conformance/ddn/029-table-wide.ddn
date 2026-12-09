@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "Accounts"
+        data
+            columns
+                item
+                    id "id"
+                    label "Id"
+                item
+                    id "description"
+                    label "Description"
+            rows
+                item
+                    item "1"
+                    item "Reconciliation"
+                item
+                    item "2"
+                    item "Intercompany"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A column widens to its longest word"
+        selection
+            include
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"

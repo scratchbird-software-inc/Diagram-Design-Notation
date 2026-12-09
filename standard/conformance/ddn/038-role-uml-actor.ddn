@@ -1,0 +1,28 @@
+version ddn-next-1
+
+element "conf::n1" as "uml.actor"
+    with
+        id "conf::n1"
+        title "Name"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "The role uml.actor"
+        selection
+            include
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 90

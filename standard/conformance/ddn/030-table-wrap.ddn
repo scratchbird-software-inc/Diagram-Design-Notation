@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "Notes"
+        data
+            columns
+                item
+                    id "id"
+                    label "Id"
+                item
+                    id "note"
+                    label "Note"
+            rows
+                item
+                    item "1"
+                    item "Posted after the approval by the second reviewer"
+                item
+                    item "2"
+                    item "Short"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A long cell wraps at spaces"
+        selection
+            include
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"

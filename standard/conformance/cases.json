@@ -1,0 +1,816 @@
+{
+ "format": "ddn-conformance-cases-1",
+ "count": 100,
+ "cases": [
+  {
+   "name": "001-card-short",
+   "title": "A short title",
+   "rules": [
+    "rendering-foundations §4",
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "002-card-two-words",
+   "title": "A title of two words",
+   "rules": [
+    "rendering-foundations §4",
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "003-card-wraps",
+   "title": "A title that wraps at spaces",
+   "rules": [
+    "rendering-foundations §4",
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "004-card-long-word",
+   "title": "A word wider than the card grows the card",
+   "rules": [
+    "rendering-foundations §4",
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "005-card-slash",
+   "title": "A break after a slash",
+   "rules": [
+    "rendering-foundations §4",
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "006-card-unicode",
+   "title": "Text outside Latin",
+   "rules": [
+    "rendering-foundations §4",
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "007-card-empty",
+   "title": "An empty title draws no text",
+   "rules": [
+    "rendering-foundations §4",
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "008-card-bold-edge",
+   "title": "Bold measured at its own weight",
+   "rules": [
+    "rendering-foundations §4",
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "009-card-no-title",
+   "title": "No title: the identifier is shown",
+   "rules": [
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "010-card-fixed-size",
+   "title": "A fixed size clips an overlong title",
+   "rules": [
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "011-card-max-width",
+   "title": "text.max_width limits the card width",
+   "rules": [
+    "rendering-card"
+   ],
+   "items": 2
+  },
+  {
+   "name": "012-card-service",
+   "title": "A second role: type label and colour",
+   "rules": [
+    "rendering-card",
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "013-shape-rectangle",
+   "title": "symbol.shape rectangle",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "014-shape-rounded",
+   "title": "symbol.shape rounded",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "015-shape-ellipse",
+   "title": "symbol.shape ellipse",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "016-shape-circle",
+   "title": "symbol.shape circle",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "017-shape-diamond",
+   "title": "symbol.shape diamond",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "018-shape-hexagon",
+   "title": "symbol.shape hexagon",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "019-shape-parallelogram",
+   "title": "symbol.shape parallelogram",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "020-shape-trapezoid",
+   "title": "symbol.shape trapezoid",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "021-shape-cylinder",
+   "title": "symbol.shape cylinder",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "022-shape-document",
+   "title": "symbol.shape document",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "023-shape-triangle",
+   "title": "symbol.shape triangle",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "024-shape-cloud",
+   "title": "symbol.shape cloud",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "025-shape-actor",
+   "title": "symbol.shape actor",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "026-shape-like",
+   "title": "symbol.like draws one role in the glyph of another",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "027-shape-box-small",
+   "title": "A compact box of 24 by 24",
+   "rules": [
+    "rendering-shapes"
+   ],
+   "items": 2
+  },
+  {
+   "name": "028-table-small",
+   "title": "A table of two columns and two rows",
+   "rules": [
+    "rendering-tables"
+   ],
+   "items": 2
+  },
+  {
+   "name": "029-table-wide",
+   "title": "A column widens to its longest word",
+   "rules": [
+    "rendering-tables"
+   ],
+   "items": 2
+  },
+  {
+   "name": "030-table-wrap",
+   "title": "A long cell wraps at spaces",
+   "rules": [
+    "rendering-tables"
+   ],
+   "items": 2
+  },
+  {
+   "name": "031-table-many",
+   "title": "Six columns",
+   "rules": [
+    "rendering-tables"
+   ],
+   "items": 2
+  },
+  {
+   "name": "032-table-empty-rows",
+   "title": "Columns and no rows",
+   "rules": [
+    "rendering-tables"
+   ],
+   "items": 2
+  },
+  {
+   "name": "033-table-numbers",
+   "title": "Numeric cells",
+   "rules": [
+    "rendering-tables"
+   ],
+   "items": 2
+  },
+  {
+   "name": "034-role-state-initial",
+   "title": "The role state.initial",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "035-role-state-state",
+   "title": "The role state.state",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "036-role-flow-decision",
+   "title": "The role flow.decision",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "037-role-flow-forkjoin",
+   "title": "The role flow.forkjoin",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "038-role-uml-actor",
+   "title": "The role uml.actor",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "039-role-uml-usecase",
+   "title": "The role uml.usecase",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "040-role-uml-class",
+   "title": "The role uml.class",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "041-role-petri-place",
+   "title": "The role petri.place",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "042-role-petri-transition",
+   "title": "The role petri.transition",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "043-role-dfd-store",
+   "title": "The role dfd.store",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "044-role-dfd-process",
+   "title": "The role dfd.process",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "045-role-note",
+   "title": "The role note",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 2
+  },
+  {
+   "name": "046-route-straight",
+   "title": "Two boxes side by side",
+   "rules": [
+    "rendering-planner §7"
+   ],
+   "items": 4
+  },
+  {
+   "name": "047-route-offset",
+   "title": "One box lower: two turns",
+   "rules": [
+    "rendering-planner §7"
+   ],
+   "items": 4
+  },
+  {
+   "name": "048-route-obstacle",
+   "title": "A box in the way",
+   "rules": [
+    "rendering-planner §7"
+   ],
+   "items": 5
+  },
+  {
+   "name": "049-route-pair",
+   "title": "A pair between the same boxes",
+   "rules": [
+    "rendering-planner §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "050-route-three",
+   "title": "Three connectors between the same boxes",
+   "rules": [
+    "rendering-planner §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "051-route-side-fraction",
+   "title": "An authored side and fraction",
+   "rules": [
+    "rendering-attachment"
+   ],
+   "items": 4
+  },
+  {
+   "name": "052-route-via",
+   "title": "Authored waypoints",
+   "rules": [
+    "rendering-route-geometry"
+   ],
+   "items": 4
+  },
+  {
+   "name": "053-route-fan-out",
+   "title": "One box to three",
+   "rules": [
+    "rendering-planner §3"
+   ],
+   "items": 8
+  },
+  {
+   "name": "054-route-crossing",
+   "title": "Two connectors that must cross",
+   "rules": [
+    "rendering-route-geometry",
+    "rendering-planner §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "055-route-diamond",
+   "title": "Two connectors on one side of a diamond",
+   "rules": [
+    "rendering-planner §2.1"
+   ],
+   "items": 6
+  },
+  {
+   "name": "056-route-curved",
+   "title": "Curved routing",
+   "rules": [
+    "rendering-route-geometry"
+   ],
+   "items": 4
+  },
+  {
+   "name": "057-route-straight-line",
+   "title": "Straight routing",
+   "rules": [
+    "rendering-route-geometry"
+   ],
+   "items": 4
+  },
+  {
+   "name": "058-route-self",
+   "title": "A connector from a box to itself",
+   "rules": [
+    "rendering-planner §1"
+   ],
+   "items": 3
+  },
+  {
+   "name": "059-route-rounded-pair",
+   "title": "A pair between rounded boxes",
+   "rules": [
+    "rendering-planner §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "060-label-short",
+   "title": "A short caption",
+   "rules": [
+    "rendering-labels"
+   ],
+   "items": 4
+  },
+  {
+   "name": "061-label-wrap",
+   "title": "A caption broken into lines",
+   "rules": [
+    "rendering-labels"
+   ],
+   "items": 4
+  },
+  {
+   "name": "062-label-stereotype",
+   "title": "A stereotype in front of the text",
+   "rules": [
+    "rendering-labels"
+   ],
+   "items": 4
+  },
+  {
+   "name": "063-label-numbers",
+   "title": "Numbers mode",
+   "rules": [
+    "rendering-labels §1"
+   ],
+   "items": 4
+  },
+  {
+   "name": "064-label-callout",
+   "title": "route.callout replaces the text",
+   "rules": [
+    "rendering-labels"
+   ],
+   "items": 4
+  },
+  {
+   "name": "065-label-end",
+   "title": "End labels",
+   "rules": [
+    "rendering-labels"
+   ],
+   "items": 4
+  },
+  {
+   "name": "066-label-crowded",
+   "title": "A label with no room beside its line goes on it",
+   "rules": [
+    "rendering-labels §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "067-label-hidden",
+   "title": "label.visible false hides the caption",
+   "rules": [
+    "rendering-labels §1"
+   ],
+   "items": 4
+  },
+  {
+   "name": "068-mark-uml-association",
+   "title": "The relation role uml.association",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "069-mark-uml-generalization",
+   "title": "The relation role uml.generalization",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "070-mark-uml-realization",
+   "title": "The relation role uml.realization",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "071-mark-uml-dependency",
+   "title": "The relation role uml.dependency",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "072-mark-uml-extension",
+   "title": "The relation role uml.extension",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "073-mark-sysml-composition",
+   "title": "The relation role sysml.composition",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "074-mark-petri-arc",
+   "title": "The relation role petri.arc",
+   "rules": [
+    "rendering-roles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "075-layout-grid",
+   "title": "Layout grid",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "076-layout-grid-2",
+   "title": "Layout grid",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "077-layout-ladder",
+   "title": "Layout ladder",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "078-layout-circular",
+   "title": "Layout circular",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "079-layout-layered-right",
+   "title": "Layout layered",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "080-layout-layered-down",
+   "title": "Layout layered, down",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "081-layout-layered-left",
+   "title": "Layout layered, left",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "082-layout-layered-up",
+   "title": "Layout layered, up",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "083-layout-tree-down",
+   "title": "Layout tree, down",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "084-layout-tree-right",
+   "title": "Layout tree",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "085-layout-spanning-tree",
+   "title": "Layout spanning_tree",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "086-layout-mindmap",
+   "title": "Layout mindmap",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "087-layout-radial",
+   "title": "Layout radial",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "088-layout-fit-grid",
+   "title": "Layout fit_grid",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "089-layout-organic",
+   "title": "Layout organic",
+   "rules": [
+    "rendering-layout"
+   ],
+   "items": 9
+  },
+  {
+   "name": "090-layout-loop",
+   "title": "A loop stays in one rank",
+   "rules": [
+    "rendering-layout §6"
+   ],
+   "items": 10
+  },
+  {
+   "name": "091-layout-pinned",
+   "title": "A pinned element keeps its place",
+   "rules": [
+    "rendering-layout §3"
+   ],
+   "items": 9
+  },
+  {
+   "name": "092-layout-grouped",
+   "title": "Grouped layout",
+   "rules": [
+    "rendering-layout §4"
+   ],
+   "items": 9
+  },
+  {
+   "name": "093-layout-star",
+   "title": "A star around one hub",
+   "rules": [
+    "rendering-layout §7"
+   ],
+   "items": 9
+  },
+  {
+   "name": "094-group-top",
+   "title": "A group with its title top",
+   "rules": [
+    "group titles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "095-group-top-center",
+   "title": "A group with its title top, center",
+   "rules": [
+    "group titles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "096-group-left",
+   "title": "A group with its title left",
+   "rules": [
+    "group titles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "097-group-right",
+   "title": "A group with its title right, center",
+   "rules": [
+    "group titles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "098-group-bottom",
+   "title": "A group with its title bottom, start",
+   "rules": [
+    "group titles"
+   ],
+   "items": 4
+  },
+  {
+   "name": "099-group-unnamed",
+   "title": "A group without a name draws no title",
+   "rules": [
+    "group titles"
+   ],
+   "items": 3
+  },
+  {
+   "name": "100-group-long-title",
+   "title": "A long title is drawn in full",
+   "rules": [
+    "group titles"
+   ],
+   "items": 3
+  }
+ ]
+}

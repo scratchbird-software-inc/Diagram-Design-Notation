@@ -1,0 +1,100 @@
+/** The cases of the rendering conformance set (standard/conformance). Each case is a small view described as data; build-conformance.mjs
+ *  turns it into DDN text, draws it with the reference code and writes the scene. A case names the rules it exercises. */
+const el = (id, role, title, extra = {}) => ({ id, role, title, ...extra });
+const rel = (id, role, from, to, title, extra = {}) => ({ id, role, from, to, title, ...extra });
+const at = (x, y, w = 150, h = 70) => ({ position: { x, y }, pinned: true, size: { width: w, height: h } });
+const cases = [];
+const add = (slug, title, rules, body) => cases.push({ slug, title, rules, ...body });
+const chain = (n, role = 'dataset', titles) => Array.from({ length: n }, (_, i) => el('n' + (i + 1), role, titles?.[i] ?? 'Node ' + 'ABCDEFGHIJ'[i]));
+const links = (pairs, role = 'flow') => pairs.map(([a, b], i) => rel('r' + (i + 1), role, a, b, ''));
+
+// 1. Text on a card (rendering-foundations, rendering-card).
+for (const [slug, title, text] of [
+    ['card-short', 'A short title', 'Alpha'],
+    ['card-two-words', 'A title of two words', 'Order capture'],
+    ['card-wraps', 'A title that wraps at spaces', 'Customer onboarding and verification flow'],
+    ['card-long-word', 'A word wider than the card grows the card', 'Internationalisation'],
+    ['card-slash', 'A break after a slash', 'north/south/east/west gateway'],
+    ['card-unicode', 'Text outside Latin', '日本語の表題'],
+    ['card-empty', 'An empty title draws no text', ''],
+    ['card-bold-edge', 'Bold measured at its own weight', 'Quarterly reconciliation'],
+]) add(slug, title, ['rendering-foundations §4', 'rendering-card'], { elements: [el('n1', 'dataset', text, { app: at(0, 0, 150, 70) })] });
+add('card-no-title', 'No title: the identifier is shown', ['rendering-card'], { elements: [el('n1', 'dataset', undefined, { app: at(0, 0, 150, 70) })] });
+add('card-fixed-size', 'A fixed size clips an overlong title', ['rendering-card'], { elements: [el('n1', 'dataset', 'A title far too long for the fixed width given to this card', { app: { ...at(0, 0, 120, 60), text: { fit: 'shrink' } } })] });
+add('card-max-width', 'text.max_width limits the card width', ['rendering-card'], { elements: [el('n1', 'dataset', 'A title longer than the maximum width allows on one line', { app: { size: { width: 150, height: 70 }, text: { max_width: 180 } } })] });
+add('card-service', 'A second role: type label and colour', ['rendering-card', 'rendering-roles'], { elements: [el('n1', 'service', 'Billing', { app: at(0, 0, 150, 70) })] });
+
+// 2. Named shapes (rendering-shapes): each at the same box.
+for (const shape of ['rectangle', 'rounded', 'ellipse', 'circle', 'diamond', 'hexagon', 'parallelogram', 'trapezoid', 'cylinder', 'document', 'triangle', 'cloud', 'actor'])
+    add('shape-' + shape, 'symbol.shape ' + shape, ['rendering-shapes'], { elements: [el('n1', 'dataset', shape, { app: { ...at(0, 0, 150, 90), symbol: { shape } } })] });
+add('shape-like', 'symbol.like draws one role in the glyph of another', ['rendering-shapes'], { elements: [el('n1', 'dataset', 'Like', { app: { ...at(0, 0, 150, 90), symbol: { like: 'state.initial' } } })] });
+add('shape-box-small', 'A compact box of 24 by 24', ['rendering-shapes'], { elements: [el('n1', 'dataset', 'x', { app: { ...at(0, 0, 24, 24), symbol: { mode: 'box' } } })] });
+
+// 3. Tables (rendering-tables).
+const table = (columns, rows) => ({ data: { columns: columns.map(c => ({ id: c.toLowerCase(), label: c })), rows } });
+add('table-small', 'A table of two columns and two rows', ['rendering-tables'], { elements: [el('n1', 'dataset', 'Customers', { def: table(['Id', 'Name'], [['1', 'Ada'], ['2', 'Grace']]) })] });
+add('table-wide', 'A column widens to its longest word', ['rendering-tables'], { elements: [el('n1', 'dataset', 'Accounts', { def: table(['Id', 'Description'], [['1', 'Reconciliation'], ['2', 'Intercompany']]) })] });
+add('table-wrap', 'A long cell wraps at spaces', ['rendering-tables'], { elements: [el('n1', 'dataset', 'Notes', { def: table(['Id', 'Note'], [['1', 'Posted after the approval by the second reviewer'], ['2', 'Short']]) })] });
+add('table-many', 'Six columns', ['rendering-tables'], { elements: [el('n1', 'dataset', 'Wide', { def: table(['A', 'B', 'C', 'D', 'E', 'F'], [['1', '2', '3', '4', '5', '6']]) })] });
+add('table-empty-rows', 'Columns and no rows', ['rendering-tables'], { elements: [el('n1', 'dataset', 'Empty', { def: table(['Id', 'Name'], []) })] });
+add('table-numbers', 'Numeric cells', ['rendering-tables'], { elements: [el('n1', 'dataset', 'Figures', { def: table(['Item', 'Qty', 'Price'], [['Bolt', '120', '0.35'], ['Nut', '8', '1200.50']]) })] });
+
+// 4. Roles with their own glyph (rendering-roles).
+for (const role of ['state.initial', 'state.state', 'flow.decision', 'flow.forkjoin', 'uml.actor', 'uml.usecase', 'uml.class', 'petri.place', 'petri.transition', 'dfd.store', 'dfd.process', 'note'])
+    add('role-' + role.replace('.', '-'), 'The role ' + role, ['rendering-roles'], { elements: [el('n1', role, 'Name', { app: at(0, 0, 150, 90) })] });
+
+// 5. Connectors (rendering-planner, rendering-route-geometry, rendering-attachment).
+const pair = (slug, title, rules, boxes, r, extra = {}) => add(slug, title, rules, { elements: boxes, relations: r, ...extra });
+const A = (x, y) => ({ app: at(x, y, 100, 50) });
+pair('route-straight', 'Two boxes side by side', ['rendering-planner §7'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0))], [rel('r1', 'flow', 'a', 'b', '')]);
+pair('route-offset', 'One box lower: two turns', ['rendering-planner §7'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 150))], [rel('r1', 'flow', 'a', 'b', '')]);
+pair('route-obstacle', 'A box in the way', ['rendering-planner §7'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0)), el('c', 'dataset', 'C', { app: at(150, -10, 60, 70) })], [rel('r1', 'flow', 'a', 'b', '')]);
+pair('route-pair', 'A pair between the same boxes', ['rendering-planner §4'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0))], [rel('r1', 'flow', 'a', 'b', ''), rel('r2', 'flow', 'b', 'a', '')]);
+pair('route-three', 'Three connectors between the same boxes', ['rendering-planner §4'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0))], [rel('r1', 'flow', 'a', 'b', ''), rel('r2', 'flow', 'a', 'b', ''), rel('r3', 'flow', 'a', 'b', '')]);
+pair('route-side-fraction', 'An authored side and fraction', ['rendering-attachment'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0))], [rel('r1', 'flow', 'a', 'b', '', { app: { route: { source_side: 'south', source_fraction: 0.25, target_side: 'north', target_fraction: 0.75 } } })]);
+pair('route-via', 'Authored waypoints', ['rendering-route-geometry'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0))], [rel('r1', 'flow', 'a', 'b', '', { app: { route: { source_side: 'east', target_side: 'west', via: [{ x: 200, y: 25 }, { x: 200, y: 120 }, { x: 260, y: 120 }, { x: 260, y: 25 }] } } })]);
+pair('route-fan-out', 'One box to three', ['rendering-planner §3'], [el('a', 'dataset', 'A', A(0, 100)), el('b', 'dataset', 'B', A(300, 0)), el('c', 'dataset', 'C', A(300, 100)), el('d', 'dataset', 'D', A(300, 200))], [rel('r1', 'flow', 'a', 'b', ''), rel('r2', 'flow', 'a', 'c', ''), rel('r3', 'flow', 'a', 'd', '')]);
+pair('route-crossing', 'Two connectors that must cross', ['rendering-route-geometry', 'rendering-planner §3'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0)), el('c', 'dataset', 'C', A(0, 200)), el('d', 'dataset', 'D', A(300, 200))], [rel('r1', 'flow', 'a', 'd', ''), rel('r2', 'flow', 'c', 'b', '')]);
+pair('route-diamond', 'Two connectors on one side of a diamond', ['rendering-planner §2.1'], [el('d', 'flow.decision', 'Ok?', { app: at(200, 100, 88, 80) }), el('a', 'dataset', 'A', A(200, 0)), el('b', 'dataset', 'B', A(200, 300))], [rel('r1', 'flow', 'd', 'b', ''), rel('r2', 'flow', 'b', 'd', '')]);
+pair('route-curved', 'Curved routing', ['rendering-route-geometry'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 150))], [rel('r1', 'flow', 'a', 'b', '')], { layout: { routing: 'curved' } });
+pair('route-straight-line', 'Straight routing', ['rendering-route-geometry'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 150))], [rel('r1', 'flow', 'a', 'b', '')], { layout: { routing: 'straight' } });
+pair('route-self', 'A connector from a box to itself', ['rendering-planner §1'], [el('a', 'dataset', 'A', A(0, 0))], [rel('r1', 'flow', 'a', 'a', '')]);
+pair('route-rounded-pair', 'A pair between rounded boxes', ['rendering-planner §2'], [el('a', 'state.state', 'A', { app: at(0, 0, 120, 50) }), el('b', 'state.state', 'B', { app: at(0, 150, 120, 50) })], [rel('r1', 'state.transition', 'a', 'b', ''), rel('r2', 'state.transition', 'b', 'a', '')]);
+
+// 6. Labels (rendering-labels).
+const lab = (slug, title, text, role = 'flow', extra = {}, rules = ['rendering-labels']) => pair(slug, title, rules, [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0))], [rel('r1', role, 'a', 'b', text, extra)]);
+lab('label-short', 'A short caption', 'sends');
+lab('label-wrap', 'A caption broken into lines', 'sends the signed order to the warehouse', 'flow');
+lab('label-stereotype', 'A stereotype in front of the text', 'Includes evidence', 'uml.include');
+lab('label-numbers', 'Numbers mode', 'sends', 'flow', {}, ['rendering-labels §1']);
+cases.at(-1).view = { legend: { mode: 'numbers' } };
+lab('label-callout', 'route.callout replaces the text', 'ignored', 'flow', { app: { route: { callout: 'Callout text' } } });
+lab('label-end', 'End labels', '', 'uml.association', { def: { metadata: { x_endlabels: { source: { role: 'owner', multiplicity: '1' }, target: { role: 'items', multiplicity: '0..*' } } } } });
+add('label-crowded', 'A label with no room beside its line goes on it', ['rendering-labels §4'], { elements: [el('a', 'dataset', 'A', A(0, 100)), el('b', 'dataset', 'B', A(300, 100)), el('c', 'dataset', 'C', { app: at(80, 0, 140, 90) }), el('d', 'dataset', 'D', { app: at(80, 160, 140, 90) })], relations: [rel('r1', 'flow', 'a', 'b', 'passes')] });
+add('label-hidden', 'label.visible false hides the caption', ['rendering-labels §1'], { elements: [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(300, 0))], relations: [rel('r1', 'flow', 'a', 'b', 'hidden', { app: { label: { visible: false } } })] });
+
+// 7. Marks at the ends of a connector (rendering-roles, relation roles).
+for (const role of ['uml.association', 'uml.generalization', 'uml.realization', 'uml.dependency', 'uml.extension', 'sysml.composition', 'petri.arc'])
+    pair('mark-' + role.replace('.', '-'), 'The relation role ' + role, ['rendering-roles'], [el('a', 'dataset', 'A', A(0, 0)), el('b', 'dataset', 'B', A(260, 0))], [rel('r1', role, 'a', 'b', '')]);
+
+// 8. Layout (rendering-layout): four nodes, links A-B, A-C, B-D, C-D.
+const four = () => ({ elements: chain(4, 'dataset', ['A', 'B', 'C', 'D']).map(e => ({ ...e, app: { size: { width: 100, height: 50 } } })), relations: links([['n1', 'n2'], ['n1', 'n3'], ['n2', 'n4'], ['n3', 'n4']]) });
+for (const [slug, layout] of [
+    ['grid', { algorithm: 'grid' }], ['grid-2', { algorithm: 'grid', columns: 2, gap: 20, row_gap: 30 }], ['ladder', { algorithm: 'ladder' }], ['circular', { algorithm: 'circular' }],
+    ['layered-right', { algorithm: 'layered' }], ['layered-down', { algorithm: 'layered', direction: 'down' }], ['layered-left', { algorithm: 'layered', direction: 'left' }], ['layered-up', { algorithm: 'layered', direction: 'up' }],
+    ['tree-down', { algorithm: 'tree', direction: 'down' }], ['tree-right', { algorithm: 'tree' }], ['spanning-tree', { algorithm: 'spanning_tree' }], ['mindmap', { algorithm: 'mindmap' }],
+    ['radial', { algorithm: 'radial' }], ['fit-grid', { algorithm: 'fit_grid' }], ['organic', { algorithm: 'organic' }],
+]) add('layout-' + slug, 'Layout ' + (layout.algorithm ?? slug) + (layout.direction ? ', ' + layout.direction : ''), ['rendering-layout'], { ...four(), layout });
+add('layout-loop', 'A loop stays in one rank', ['rendering-layout §6'], { ...four(), relations: links([['n1', 'n2'], ['n1', 'n3'], ['n2', 'n4'], ['n3', 'n4'], ['n4', 'n1']]), layout: { algorithm: 'layered' } });
+add('layout-pinned', 'A pinned element keeps its place', ['rendering-layout §3'], { ...four(), elements: four().elements.map((e, i) => i ? e : { ...e, app: { size: { width: 100, height: 50 }, position: { x: 10, y: 10 }, pinned: true } }), layout: { algorithm: 'layered' } });
+add('layout-grouped', 'Grouped layout', ['rendering-layout §4'], { ...four(), layout: { algorithm: 'grouped', columns: 2, group_by: 'role' }, elements: four().elements.map((e, i) => ({ ...e, role: i < 3 ? 'dataset' : 'service' })) });
+add('layout-star', 'A star around one hub', ['rendering-layout §7'], { ...four(), layout: { algorithm: 'star' } });
+
+// 9. Groups and their titles (rendering group titles).
+const region = (side, align, extra = {}) => ({ regions: [{ id: 'g1', name: 'Group', members: ['n1', 'n2'], title: { ...(side ? { side } : {}), ...(align ? { align } : {}) }, ...extra }] });
+for (const [slug, side, align] of [['top', undefined, undefined], ['top-center', 'top', 'center'], ['left', 'left', undefined], ['right', 'right', 'center'], ['bottom', 'bottom', 'start']])
+    add('group-' + slug, 'A group with its title ' + (side ?? 'top') + (align ? ', ' + align : ''), ['group titles'], { elements: [el('n1', 'dataset', 'A', { app: at(60, 60, 100, 50) }), el('n2', 'dataset', 'B', { app: at(200, 60, 100, 50) })], ...region(side, align) });
+add('group-unnamed', 'A group without a name draws no title', ['group titles'], { elements: [el('n1', 'dataset', 'A', { app: at(60, 60, 100, 50) })], regions: [{ id: 'g1', members: ['n1'] }] });
+add('group-long-title', 'A long title is drawn in full', ['group titles'], { elements: [el('n1', 'dataset', 'A', { app: at(60, 60, 100, 50) })], regions: [{ id: 'g1', name: 'A group title that is a good deal longer than its frame', members: ['n1'] }] });
+
+export default cases;

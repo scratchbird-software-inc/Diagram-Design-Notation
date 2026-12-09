@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "x"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A compact box of 24 by 24"
+        selection
+            include
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 24
+                height 24
+            symbol
+                mode "box"
