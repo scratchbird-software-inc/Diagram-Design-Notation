@@ -435,13 +435,14 @@ function straightSide(entry: ProjectedRecord, side: 'north' | 'south' | 'east' |
     const b = portBounds(entry), m = entry.item.transform, vertical = side === 'east' || side === 'west';
     const line = side === 'north' ? b.y : side === 'south' ? b.y + b.height : side === 'west' ? b.x : b.x + b.width, length = vertical ? b.height : b.width;
     for (const p of entry.item.primitives) {
-        if (p.kind !== 'path' || !/Z\s*$/i.test(p.d) || /[QCASTqcast]/.test(p.d)) continue;
+        if (p.kind !== 'path' || !/Z\s*$/i.test(p.d) || /[CASTcastq]/.test(p.d)) continue;
         const pts: Point[] = [];
-        for (const c of p.d.matchAll(/([MLHV])\s*([-\d.]+)(?:[ ,]([-\d.]+))?/g)) {
-            const last = pts.at(-1);
-            if (c[1] === 'H' && last) pts.push([Number(c[2]) + m[4], last[1]]);
-            else if (c[1] === 'V' && last) pts.push([last[0], Number(c[2]) + m[5]]);
-            else if (c[3] !== undefined) pts.push([Number(c[2]) + m[4], Number(c[3]) + m[5]]);
+        // A rounded corner (Q) counts as a cut corner: the straight runs between corners are what matter.
+        for (const c of p.d.matchAll(/([MLHVQ])([^MLHVQZ]*)/g)) {
+            const n = c[2]!.trim().split(/[\s,]+/).filter(Boolean).map(Number), last = pts.at(-1);
+            if (c[1] === 'H' && last && n.length) pts.push([n[0]! + m[4], last[1]]);
+            else if (c[1] === 'V' && last && n.length) pts.push([last[0], n[0]! + m[5]]);
+            else if (n.length >= 2) pts.push([n.at(-2)! + m[4], n.at(-1)! + m[5]]);
         }
         if (pts.length < 3) continue;
         let covered = 0;
