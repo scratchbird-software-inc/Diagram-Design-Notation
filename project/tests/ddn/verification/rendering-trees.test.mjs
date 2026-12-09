@@ -13,17 +13,21 @@ const at = (scene, id) => [item(scene, id).bounds.x, item(scene, id).bounds.y];
 const route = (scene, id) => item(scene, id, 'relations').primitives.find(p => p.kind === 'path').d;
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.1, `${a} vs ${b}`);
 
-test('an organisation chart grows to the right with 64 between cards', () => {
+test('the tree profiles default to down; an organisation chart has 64 between cards', () => {
+    const contracts = JSON.parse(readFileSync(path.join(root, 'standard/codex/profile-contracts.json'), 'utf8'));
+    for (const id of ['org.tree@1', 'wbs.tree@1', 'family.tree@1', 'fault.tree@1', 'event.tree@1'])
+        assert.deepEqual(contracts[id].defaults['layout.direction'], {kind: 'literal', value: 'down'}, id);
     const s = load('tree-org');
-    assert.deepEqual(at(s, 'a'), [32, 200]);
-    assert.deepEqual(['b', 'c', 'd'].map(id => at(s, id)), [[344, 64], [344, 200], [344, 336]]);
-    assert.equal(route(s, 'r1'), 'M156,200L156,172L468,172L468,136');
+    assert.deepEqual(at(s, 'a'), [344, 64]);
+    assert.deepEqual(['b', 'c', 'd'].map(id => at(s, id)), [[32, 200], [344, 200], [656, 200]]);
+    assert.equal(route(s, 'r1'), 'M468,136L468,164L156,164L156,200');
     const deep = load('tree-org-deep');
-    assert.deepEqual([at(deep, 'd')[0], at(deep, 'b')[0]], [656, 344]);
+    assert.deepEqual([at(deep, 'a'), at(deep, 'b'), at(deep, 'd'), at(deep, 'e')], [[422, 64], [188, 200], [32, 336], [344, 336]]);
     assert.deepEqual(at(load('tree-org-right'), 'b'), [344, 64]);
+    assert.deepEqual(at(load('tree-org-right'), 'a'), [32, 132]);
 });
 
-test('a work breakdown grows down, a tree event is 140 square', () => {
+test('a work breakdown has the same shape; a tree event is 140 square', () => {
     const s = load('tree-wbs');
     assert.deepEqual(at(s, 'a'), [344, 64]);
     assert.deepEqual(['b', 'c', 'd'].map(id => at(s, id)[1]), [200, 200, 200]);

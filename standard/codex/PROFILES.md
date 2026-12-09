@@ -51,7 +51,7 @@
 | c4.context@1 | graph | MT08 | {} |
 | c4.container@1 | graph | MT08 | {} |
 | c4.component@1 | graph | MT08 | {} |
-| org.tree@1 | graph | MT01 | {"layout.algorithm":{"kind":"literal","value":"tree"}} |
+| org.tree@1 | graph | MT01 | {"layout.algorithm":{"kind":"literal","value":"tree"},"layout.direction":{"kind":"literal","value":"down"}} |
 | wbs.tree@1 | graph | MT01 | {"layout.algorithm":{"kind":"literal","value":"tree"},"layout.direction":{"kind":"literal","value":"down"}} |
 | mindmap.basic@1 | graph | MT01 | {"layout.algorithm":{"kind":"literal","value":"mindmap"}} |
 | concept.map@1 | graph | MT01 | {} |
@@ -99,14 +99,14 @@
 | sysml.parametric@1 | graph | MT10 | {} |
 | archimate.basic@1 | graph | MT11 | {} |
 | pert.cpm@1 | graph | MT01 | {} |
-| fault.tree@1 | graph | MT01 | {} |
-| event.tree@1 | graph | MT01 | {} |
+| fault.tree@1 | graph | MT01 | {"layout.direction":{"kind":"literal","value":"down"}} |
+| event.tree@1 | graph | MT01 | {"layout.direction":{"kind":"literal","value":"down"}} |
 | network.basic@1 | graph | MT01 | {} |
 | network.rack@1 | graph | MT01 | {} |
 | wireframe.ui@1 | graph | MT01 | {} |
 | wireframe.ui@2 | graph | MT01 | {} |
 | wireframe.flow@1 | graph | MT01 | {"layout.algorithm":"layered","layout.direction":"down"} |
-| family.tree@1 | graph | MT01 | {} |
+| family.tree@1 | graph | MT01 | {"layout.direction":{"kind":"literal","value":"down"}} |
 | chart.histogram@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"histogram"},"projection.options.x_type":{"kind":"literal","value":"number"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal |
 | chart.density@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"density"},"projection.options.x_type":{"kind":"literal","value":"number"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal", |
 | chart.qq@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"qq"},"projection.options.x_type":{"kind":"literal","value":"number"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal","valu |

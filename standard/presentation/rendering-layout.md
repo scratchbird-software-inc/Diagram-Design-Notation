@@ -146,13 +146,13 @@ a tenth of the cell in each direction. The result depends on the floating-point 
 
 The native graph views call it once for the whole view with the settings above. **Profile views** (every graph profile other than the
 native ones) call it with the view's **resolved** layout: the standard defaults (`algorithm` `auto`, `direction` `right`, `gap` 64,
-`row_gap` 64, `columns` 3), then the defaults of the profile (for example `org.tree@1` sets `algorithm` `tree`; `wbs.tree@1` sets
-`tree` and `down`), then the view's own `layout`. `auto` is `tree` for the profiles whose names begin `org.`, `wbs.`, `family.`,
-`fault.` and `event.`, and `layered` for every other profile. A profile may replace some of these in code (the Chen views set the
-two gaps, `rendering-chen.md`). The reference code also holds fallbacks of its own (`gap` 88, `row_gap` 76, direction `down` for
-those five profiles), but they apply only when no resolved layout is given, which does not happen for a view in the reference viewer, so the organisation
-chart, the family tree and the fault and event trees grow to the **right** by default, and only the WBS grows down. Profile views
-that have regions
+`row_gap` 64, `columns` 3), then the defaults of the profile, then the view's own `layout`. The five tree profiles (`org.tree@1`,
+`wbs.tree@1`, `family.tree@1`, `fault.tree@1`, `event.tree@1`) set `direction` `down` (owner decision 2026-12-09), and `org.tree@1`
+and `wbs.tree@1` set `algorithm` `tree`; other profiles set their own (for example the mind map, the ladder and the star). `auto` is
+`tree` for the profiles whose names begin `org.`, `wbs.`, `family.`, `fault.` and `event.`, and `layered` for every other profile. A
+profile may replace some of these in code (the Chen views set the two gaps, `rendering-chen.md`). The reference code also holds
+fallbacks of its own (`gap` 88, `row_gap` 76), which apply only when no resolved layout is given, and which does not happen for a view
+in the reference viewer. Profile views that have regions
 (`graph-profiles`) lay each group out on its own and stack the groups along the cross axis, or, with `layered` and more than one
 group, lay the whole graph out once with `compound`. The stacking and the order of the groups are not yet specified here.
 
