@@ -1,0 +1,202 @@
+{
+ "case": "038-role-uml-actor",
+ "title": "The role uml.actor",
+ "rules": [
+  "rendering-roles"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 235.9,
+    "height": 216
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 235.9,
+      "height": 216
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / ddn@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The role uml.actor",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,186H215.9",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "ddn@1",
+       "x": 20,
+       "y": 204,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::n1",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 150,
+    "height": 90
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 63,
+      "y": 8,
+      "width": 24,
+      "height": 24
+     },
+     "paint": {
+      "fill": "#EEF3F9",
+      "stroke": "#365C8D",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M75,32L75,52.2",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M50,34L100,34",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M75,52.2L50,73",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M75,52.2L100,73",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Name",
+       "x": 75,
+       "y": 78,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 133,
+      "y": 9,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#ffffff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  }
+ ]
+}

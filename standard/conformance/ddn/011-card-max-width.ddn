@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "A title longer than the maximum width allows on one line"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "text.max_width limits the card width"
+        selection
+            include
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            size
+                width 150
+                height 70
+            text
+                max_width 180

@@ -1,0 +1,124 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "A"
+
+element "conf::n2" as "dataset"
+    with
+        id "conf::n2"
+        title "B"
+
+element "conf::n3" as "dataset"
+    with
+        id "conf::n3"
+        title "C"
+
+element "conf::n4" as "dataset"
+    with
+        id "conf::n4"
+        title "D"
+
+relation "conf::r1" as "flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::n2"
+
+relation "conf::r2" as "flow"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::n3"
+
+relation "conf::r3" as "flow"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::n2"
+            item
+                definition
+                    id "conf::n4"
+
+relation "conf::r4" as "flow"
+    with
+        id "conf::r4"
+        endpoints
+            item
+                definition
+                    id "conf::n3"
+            item
+                definition
+                    id "conf::n4"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A pinned element keeps its place"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::n3"
+                item
+                    id "conf::n4"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+        layout
+            algorithm "layered"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            size
+                width 100
+                height 50
+            position
+                x 10
+                y 10
+            pinned true
+
+    use "conf::n2" named "appearance:n2"
+        with
+            id "appearance:n2"
+            size
+                width 100
+                height 50
+
+    use "conf::n3" named "appearance:n3"
+        with
+            id "appearance:n3"
+            size
+                width 100
+                height 50
+
+    use "conf::n4" named "appearance:n4"
+        with
+            id "appearance:n4"
+            size
+                width 100
+                height 50

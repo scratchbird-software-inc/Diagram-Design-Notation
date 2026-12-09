@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "Wide"
+        data
+            columns
+                item
+                    id "a"
+                    label "A"
+                item
+                    id "b"
+                    label "B"
+                item
+                    id "c"
+                    label "C"
+                item
+                    id "d"
+                    label "D"
+                item
+                    id "e"
+                    label "E"
+                item
+                    id "f"
+                    label "F"
+            rows
+                item
+                    item "1"
+                    item "2"
+                    item "3"
+                    item "4"
+                    item "5"
+                    item "6"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "Six columns"
+        selection
+            include
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"

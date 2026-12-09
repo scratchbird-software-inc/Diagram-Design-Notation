@@ -106,10 +106,11 @@ still draw with another font; it then is not conformant, and says so in its outp
   profile's defaults, then the properties on the view, the element and its appearance (the standard resolution order of
   `standard/` chapter on properties).
 
-## 6. What the conformance set will contain
+## 6. The conformance set
 
-For this part: a list of small DDN files and, for each, the exact SVG the reference viewer produces, so a program can compare
-its own output primitive by primitive; and, under Option A, the width table of section 4.1.
+The conformance set is in `standard/conformance/` (see its `README.md`): 100 small DDN files and, for each, the scene the reference
+code draws, so a program can compare its own output item by item, and `widths.json`, the width in Inter of every string the
+cases measure, which is the proof of section 4.1. Further cases come with the chapters for the other diagram families.
 
 ## Open points for the owner
 
@@ -120,3 +121,8 @@ its own output primitive by primitive; and, under Option A, the width table of s
 3. Whether a diagram that declares no paper should follow a dark interface theme (today it stays white, as section 5 states).
 4. **Implementation.** Option A needs the viewer to make Inter its default font, always load it, pin `opsz`, and show the
    notice when it cannot. The specification is written as if that is done; the code change is a separate pull request.
+5. **The browser rounds text widths.** The viewer measures text with the browser's canvas. With text hinting on (the default of
+   Chromium on Linux), the width of every string is a whole number of pixels (`Alpha` at 16 px, weight 600 is 45, but the sum of
+   the font's advances is 44.492), so the viewer's layout depends on the user's browser and system settings and can differ by up
+   to half a pixel per string from this specification and from the conformance widths. A fix would measure at a large size and
+   scale (with the optical size fixed to the real size), or measure with the font's own tables; either is a change to the viewer.

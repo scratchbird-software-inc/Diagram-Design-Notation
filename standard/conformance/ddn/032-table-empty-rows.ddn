@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "Empty"
+        data
+            columns
+                item
+                    id "id"
+                    label "Id"
+                item
+                    id "name"
+                    label "Name"
+            rows
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "Columns and no rows"
+        selection
+            include
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"

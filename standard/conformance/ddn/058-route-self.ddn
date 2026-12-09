@@ -1,0 +1,41 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "A"
+
+relation "conf::r1" as "flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A connector from a box to itself"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 100
+                height 50
