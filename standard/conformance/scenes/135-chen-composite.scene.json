@@ -1,0 +1,402 @@
+{
+ "case": "135-chen-composite",
+ "title": "An attribute with attributes of its own",
+ "rules": [
+  "rendering-chen §3"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 509,
+    "height": 496.4
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 509,
+      "height": 496.4
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chen.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "An attribute with attributes of its own",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,466.4H489",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chen.basic@1",
+       "x": 20,
+       "y": 484.4,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::e1",
+   "layer": "content",
+   "bounds": {
+    "x": 114.5,
+    "y": 64,
+    "width": 280,
+    "height": 134.4
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    82.5,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 64,
+      "width": 280,
+      "height": 134.4
+     },
+     "paint": {
+      "fill": "#EEF3F9",
+      "stroke": "#365C8D",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Person",
+       "x": 172,
+       "y": 136.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 302,
+      "y": 60,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#fff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::a1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 268.4,
+    "width": 135,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    82.5,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M107.385,198.4L40.077,268.4",
+     "paint": {
+      "fill": "none",
+      "stroke": "#475569",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": -50.5,
+      "y": 268.4,
+      "width": 135,
+      "height": 48
+     },
+     "paint": {
+      "fill": "#fff",
+      "stroke": "#64748b",
+      "stroke-width": 1.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "name",
+       "x": 17,
+       "y": 297.4,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::a2",
+   "layer": "content",
+   "bounds": {
+    "x": 264.5,
+    "y": 268.4,
+    "width": 135,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    82.5,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M204.308,198.4L237.962,268.4",
+     "paint": {
+      "fill": "none",
+      "stroke": "#475569",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 182,
+      "y": 268.4,
+      "width": 135,
+      "height": 48
+     },
+     "paint": {
+      "fill": "#fff",
+      "stroke": "#64748b",
+      "stroke-width": 1.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "address",
+       "x": 249.5,
+       "y": 297.4,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::a3",
+   "layer": "content",
+   "bounds": {
+    "x": 187,
+    "y": 386.4,
+    "width": 135,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    82.5,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M233.737,316.4L187.763,386.4",
+     "paint": {
+      "fill": "none",
+      "stroke": "#475569",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 104.5,
+      "y": 386.4,
+      "width": 135,
+      "height": 48
+     },
+     "paint": {
+      "fill": "#fff",
+      "stroke": "#64748b",
+      "stroke-width": 1.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "street",
+       "x": 172,
+       "y": 415.4,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::a4",
+   "layer": "content",
+   "bounds": {
+    "x": 342,
+    "y": 386.4,
+    "width": 135,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    82.5,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M265.263,316.4L311.237,386.4",
+     "paint": {
+      "fill": "none",
+      "stroke": "#475569",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 259.5,
+      "y": 386.4,
+      "width": 135,
+      "height": 48
+     },
+     "paint": {
+      "fill": "#fff",
+      "stroke": "#64748b",
+      "stroke-width": 1.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "city",
+       "x": 327,
+       "y": 415.4,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

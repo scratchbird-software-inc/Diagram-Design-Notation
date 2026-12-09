@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::e1" as "entity"
+    with
+        id "conf::e1"
+        title "Order"
+        metadata
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+            item
+                id "conf::a4"
+
+element "conf::a1" as "field"
+    with
+        id "conf::a1"
+        title "number"
+        content
+            parent
+                id "conf::e1"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::a2" as "field"
+    with
+        id "conf::a2"
+        title "total"
+        content
+            parent
+                id "conf::e1"
+            ordinal 1
+        metadata
+            x_chen
+                derived true
+
+element "conf::a3" as "field"
+    with
+        id "conf::a3"
+        title "phones"
+        content
+            parent
+                id "conf::e1"
+            ordinal 2
+        metadata
+            x_chen
+                multivalued true
+
+element "conf::a4" as "field"
+    with
+        id "conf::a4"
+        title "line"
+        content
+            parent
+                id "conf::e1"
+            ordinal 3
+        metadata
+            x_chen
+                partial_key true
+
+view "view" as "chen.basic@1"
+    with
+        id "view"
+        title "Key, derived, multivalued and partial-key attributes"
+        selection
+            include
+                item
+                    id "conf::e1"
+        background
+            color "#ffffff"

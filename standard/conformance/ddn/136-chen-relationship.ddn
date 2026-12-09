@@ -1,0 +1,78 @@
+version ddn-next-1
+
+element "conf::e1" as "entity"
+    with
+        id "conf::e1"
+        title "Customer"
+        metadata
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "field"
+    with
+        id "conf::a1"
+        title "id"
+        content
+            parent
+                id "conf::e1"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::e2" as "entity"
+    with
+        id "conf::e2"
+        title "Order"
+        metadata
+        members
+            item
+                id "conf::a2"
+
+element "conf::a2" as "field"
+    with
+        id "conf::a2"
+        title "number"
+        content
+            parent
+                id "conf::e2"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        title "places"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::e2"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 1
+                    max 1
+
+view "view" as "chen.basic@1"
+    with
+        id "view"
+        title "A relationship between two entities with cardinalities"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

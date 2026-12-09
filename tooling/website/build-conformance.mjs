@@ -50,7 +50,7 @@ function ddnText(c, index) {
         emitObject(r.def ?? {}, 2, lines); lines.push('');
     }
     lines.push(`view ${quote(viewId)} as ${quote(c.profile ?? 'ddn@1')}`, '    with', `        id ${quote(viewId)}`, `        title ${quote(c.title)}`, '        selection', '            include');
-    for (const id of [...(c.elements ?? []).map(e => e.id), ...(c.relations ?? []).map(r => r.id)]) lines.push('                item', `                    id ${quote(NS + id)}`);
+    for (const id of [...(c.elements ?? []).filter(e => !e.hidden).map(e => e.id), ...(c.relations ?? []).map(r => r.id)]) lines.push('                item', `                    id ${quote(NS + id)}`);
     emitObject({ layout: c.layout, ...(c.view ?? {}), regions: c.regions?.map(r => ({ ...r, members: r.members.map(m => ({ id: NS + m })) })) }, 2, lines);
     lines.push('        background', '            color "#ffffff"');
     for (const x of [...(c.elements ?? []), ...(c.relations ?? [])]) if (x.app) { lines.push('', `    use ${quote(NS + x.id)} named ${quote('appearance:' + x.id)}`, '        with', `            id ${quote('appearance:' + x.id)}`); emitObject(x.app, 3, lines); }
