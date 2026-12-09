@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 100,
+ "count": 112,
  "cases": [
   {
    "name": "001-card-short",
@@ -811,6 +811,103 @@
     "group titles"
    ],
    "items": 3
+  },
+  {
+   "name": "101-seq-two",
+   "title": "Two lifelines and one message",
+   "rules": [
+    "rendering-sequence §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "102-seq-call-reply",
+   "title": "A call and its reply give an activation",
+   "rules": [
+    "rendering-sequence §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "103-seq-asynch",
+   "title": "An asynchronous message has an open arrowhead",
+   "rules": [
+    "rendering-sequence §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "104-seq-three",
+   "title": "Three lifelines, numbered messages",
+   "rules": [
+    "rendering-sequence §2",
+    "rendering-sequence §5"
+   ],
+   "items": 9
+  },
+  {
+   "name": "105-seq-explicit-seq",
+   "title": "A message with its own sequence number is not numbered again",
+   "rules": [
+    "rendering-sequence §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "106-seq-self",
+   "title": "A message to the same lifeline",
+   "rules": [
+    "rendering-sequence §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "107-seq-create-delete",
+   "title": "A lifeline created and deleted by messages",
+   "rules": [
+    "rendering-sequence §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "108-seq-lost-found",
+   "title": "Lost and found messages",
+   "rules": [
+    "rendering-sequence §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "109-seq-activation",
+   "title": "An activation named by its messages",
+   "rules": [
+    "rendering-sequence §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "110-seq-invariant",
+   "title": "A state invariant on a lifeline",
+   "rules": [
+    "rendering-sequence §6"
+   ],
+   "items": 5
+  },
+  {
+   "name": "111-seq-fragment-alt",
+   "title": "A combined fragment with two operands",
+   "rules": [
+    "rendering-sequence §7"
+   ],
+   "items": 9
+  },
+  {
+   "name": "112-seq-fragment-nested",
+   "title": "A fragment inside a fragment",
+   "rules": [
+    "rendering-sequence §7"
+   ],
+   "items": 8
   }
  ]
 }

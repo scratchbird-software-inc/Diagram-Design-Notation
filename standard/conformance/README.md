@@ -13,9 +13,10 @@ code draws. The reference code is the standard viewer's presentation package; th
 | `widths.json` | the width of every string the cases ask to measure, in Inter |
 | `cases.json`, `index.md` | the list of cases: what each shows and which rule it exercises |
 
-There are 100 cases: text on a card, the 13 named shapes and their variants, tables, role glyphs, connector routing (straight,
+There are 112 cases: the first 100 (cases 001 to 100) are text on a card, the 13 named shapes and their variants, tables, role glyphs, connector routing (straight,
 offset, around an obstacle, pairs, fans, crossings, a diamond, curved, authored waypoints and sides), connector labels,
-arrowheads, the layout algorithms, and group titles.
+arrowheads, the layout algorithms and group titles; cases 101 to 112 are sequence diagrams (`rendering-sequence.md`). Each diagram
+family chapter adds its own cases.
 
 ## How to use it
 
@@ -56,5 +57,5 @@ The cases are described in `tooling/website/conformance-cases.mjs`. Do not edit 
 
 ## Not covered yet
 
-Charts, matrices, timelines, maps, sequence and timing diagrams, the profile views with regions and their own layouts, the
+Charts, matrices, timelines, maps, timing diagrams, the profile views with regions and their own layouts, the
 visual look settings (hand-drawn, high contrast), and the export formats. The cases for them come with their chapters.
