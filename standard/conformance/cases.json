@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 131,
+ "count": 139,
  "cases": [
   {
    "name": "001-card-short",
@@ -1060,6 +1060,70 @@
     "rendering-railroad §4"
    ],
    "items": 3
+  },
+  {
+   "name": "132-chen-entity",
+   "title": "An entity and its attributes",
+   "rules": [
+    "rendering-chen §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "133-chen-attribute-kinds",
+   "title": "Key, derived, multivalued and partial-key attributes",
+   "rules": [
+    "rendering-chen §3"
+   ],
+   "items": 6
+  },
+  {
+   "name": "134-chen-weak",
+   "title": "A weak entity has a second outline",
+   "rules": [
+    "rendering-chen §2"
+   ],
+   "items": 3
+  },
+  {
+   "name": "135-chen-composite",
+   "title": "An attribute with attributes of its own",
+   "rules": [
+    "rendering-chen §3"
+   ],
+   "items": 6
+  },
+  {
+   "name": "136-chen-relationship",
+   "title": "A relationship between two entities with cardinalities",
+   "rules": [
+    "rendering-chen §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "137-chen-identifying",
+   "title": "An identifying relationship has a second diamond",
+   "rules": [
+    "rendering-chen §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "138-chen-nary",
+   "title": "A relationship among three entities",
+   "rules": [
+    "rendering-chen §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "139-chen-two-entities",
+   "title": "Two entities with no relationship",
+   "rules": [
+    "rendering-chen §1"
+   ],
+   "items": 6
   }
  ]
 }

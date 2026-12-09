@@ -144,7 +144,10 @@ a tenth of the cell in each direction. The result depends on the floating-point 
 
 ## 10. Where it is called
 
-The native graph views call it once for the whole view with the settings above. Profile views that have regions
+The native graph views call it once for the whole view with the settings above. **Profile views** (every graph profile other than the
+native ones) call it with their own defaults: `algorithm` `layered` (`tree` for the profiles whose names begin `org.`, `wbs.`, `family.`,
+`fault.` and `event.`), `direction` `right` (`down` for those), `gap` 88, `row_gap` 76 and `columns` 3, the view's `layout` overriding each
+(`auto` means the default algorithm); a profile may replace some (the Chen views set the two gaps, `rendering-chen.md`). Profile views that have regions
 (`graph-profiles`) lay each group out on its own and stack the groups along the cross axis, or, with `layered` and more than one
 group, lay the whole graph out once with `compound`. The stacking and the order of the groups are not yet specified here.
 
