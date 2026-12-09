@@ -1,0 +1,215 @@
+{
+ "case": "147-fish-no-effect",
+ "title": "No effect is reported",
+ "rules": [
+  "rendering-fishbone §2"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 544,
+    "height": 256
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 544,
+      "height": 256
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / fishbone.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "No effect is reported",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,226H524",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "fishbone.basic@1",
+       "x": 20,
+       "y": 244,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 248,
+    "height": 60
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 64,
+      "width": 248,
+      "height": 60
+     },
+     "paint": {
+      "fill": "#EEF3F9",
+      "stroke": "#365C8D",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "People",
+       "x": 144.401,
+       "y": 94.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 263,
+      "y": 73,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#ffffff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "annotations",
+   "bounds": {
+    "x": 32,
+    "y": 152,
+    "width": 480,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Possible causes, not proven causality · branches are source relationships ·",
+       "x": 32,
+       "y": 165,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "repeated appearances retain one identity.",
+       "x": 32,
+       "y": 182,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

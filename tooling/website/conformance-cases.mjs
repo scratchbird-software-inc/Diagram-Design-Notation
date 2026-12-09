@@ -160,4 +160,19 @@ chenView('chen-identifying', 'An identifying relationship has a second diamond',
 chenView('chen-nary', 'A relationship among three entities', ['rendering-chen §4'], [entity('e1', 'Supplier'), entity('e2', 'Part'), entity('e3', 'Project')], [rel('r1', 'assoc', 'e1', 'e2', 'supplies', { def: { metadata: { x_nary: { ends: [{ element: { id: NS + 'e3' }, role: 'for', multiplicity: '(1..N)' }] }, x_chen: { from: { min: 0, max: 'many' }, to: { min: 0, max: 'many' } } } } })], 'chen.nary@3');
 chenView('chen-two-entities', 'Two entities with no relationship', ['rendering-chen §1'], [entity('e1', 'Alpha', { fields: ['a1'] }), field('a1', 'e1', 'one', 0), entity('e2', 'Beta', { fields: ['a2', 'a3'] }), field('a2', 'e2', 'two', 0), field('a3', 'e2', 'three', 1)]);
 
+// 14. Fishbone (cause and effect) diagrams (rendering-fishbone).
+const fish = (slug, title, rules, elements, relations) => add(slug, title, rules, { profile: 'fishbone.basic@1', elements, relations });
+const effectEl = el('ef', 'quality.effect', 'Late delivery');
+const cat = (id, title) => el(id, 'quality.category', title);
+const cause = (id, title) => el(id, 'quality.cause', title);
+const bone = (id, child, parent, title = '') => rel(id, 'quality.cause', child, parent, title);
+fish('fish-one-category', 'One category with two causes', ['rendering-fishbone §3'], [effectEl, cat('c1', 'People'), cause('k1', 'Training'), cause('k2', 'Staffing')], [bone('b0', 'c1', 'ef'), bone('b1', 'k1', 'c1'), bone('b2', 'k2', 'c1')]);
+fish('fish-two-categories', 'Two categories: one above the spine, one below', ['rendering-fishbone §3'], [effectEl, cat('c1', 'People'), cat('c2', 'Process'), cause('k1', 'Training'), cause('k2', 'Handover')], [bone('b0', 'c1', 'ef'), bone('b9', 'c2', 'ef'), bone('b1', 'k1', 'c1'), bone('b2', 'k2', 'c2')]);
+fish('fish-three-categories', 'A third category starts a second column', ['rendering-fishbone §4'], [effectEl, cat('c1', 'People'), cat('c2', 'Process'), cat('c3', 'Tools'), cause('k1', 'Training'), cause('k2', 'Handover'), cause('k3', 'Software')], [bone('b0', 'c1', 'ef'), bone('b9', 'c2', 'ef'), bone('b8', 'c3', 'ef'), bone('b1', 'k1', 'c1'), bone('b2', 'k2', 'c2'), bone('b3', 'k3', 'c3')]);
+fish('fish-nested', 'A cause with sub-causes', ['rendering-fishbone §3'], [effectEl, cat('c1', 'People'), cause('k1', 'Training'), cause('k2', 'No onboarding'), cause('k3', 'No budget')], [bone('b0', 'c1', 'ef'), bone('b1', 'k1', 'c1'), bone('b2', 'k2', 'k1'), bone('b3', 'k3', 'k1')]);
+fish('fish-nested-below', 'Sub-causes of a category below the spine', ['rendering-fishbone §3'], [effectEl, cat('c1', 'People'), cat('c2', 'Process'), cause('k1', 'Handover'), cause('k2', 'No checklist'), cause('k3', 'No owner')], [bone('b0', 'c1', 'ef'), bone('b9', 'c2', 'ef'), bone('b1', 'k1', 'c2'), bone('b2', 'k2', 'k1'), bone('b3', 'k3', 'k1')]);
+fish('fish-caption', 'A caption on a bone (shown only when label.visible is true)', ['rendering-fishbone §5'], [effectEl, cat('c1', 'People'), cause('k1', 'Training')], [bone('b0', 'c1', 'ef'), { ...bone('b1', 'k1', 'c1', 'often'), app: { label: { visible: true } } }]);
+fish('fish-no-category', 'An effect with no categories', ['rendering-fishbone §2'], [effectEl], []);
+fish('fish-no-effect', 'No effect is reported', ['rendering-fishbone §2'], [cat('c1', 'People')], []);
+
 export default cases;

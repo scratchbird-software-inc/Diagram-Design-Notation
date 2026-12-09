@@ -1,0 +1,17 @@
+version ddn-next-1
+
+element "conf::c1" as "quality.category"
+    with
+        id "conf::c1"
+        title "People"
+
+view "view" as "fishbone.basic@1"
+    with
+        id "view"
+        title "No effect is reported"
+        selection
+            include
+                item
+                    id "conf::c1"
+        background
+            color "#ffffff"

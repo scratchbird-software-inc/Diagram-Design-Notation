@@ -1,0 +1,17 @@
+version ddn-next-1
+
+element "conf::ef" as "quality.effect"
+    with
+        id "conf::ef"
+        title "Late delivery"
+
+view "view" as "fishbone.basic@1"
+    with
+        id "view"
+        title "An effect with no categories"
+        selection
+            include
+                item
+                    id "conf::ef"
+        background
+            color "#ffffff"
