@@ -8,7 +8,7 @@ import { isShape, shapeLabelArea, shapePrimitives, type ShapeName } from './shap
 import { layoutTable } from './table.js';
 import { markdownBlocks } from './markdown.js';
 
-export interface StandalonePresentation { readonly mode: 'image' | 'text' | 'box'; readonly electricalIcon?: string; }
+export interface StandalonePresentation { readonly mode: 'image' | 'text' | 'box'; readonly electricalIcon?: string; /** The icon the element is drawn as, "library:name", when it names one of a pack. */ readonly iconKey?: string; }
 export interface AssetSize { readonly width: number; readonly height: number; }
 const text = (value: string, x: number, y: number, size: number, color: string, extra: Record<string, Json> = {}, font = 'sans'): Primitive => ({ kind: 'text', runs: [{ text: value, x, y, fontKey: font, style: { 'font-size': size, fill: color, ...extra } }] });
 export function notePrimitives(value: string, x: number, y: number, width: number, size: number, color: string, measure: (s: string) => number, formatted: boolean, maxLines = 30, bodyFont = 'sans'): {
@@ -51,7 +51,7 @@ export function notePrimitives(value: string, x: number, y: number, width: numbe
 }
 
 /** Auto recognition is limited to declared artwork, never a decorative background alone. */
-export function standaloneChoice(effective: DataRecord, definition: LocatedRecord, origins: Readonly<Record<string, string>> = {}): { mode: 'image' | 'text' | 'box'; image?: unknown; electricalIcon?: string } | undefined {
+export function standaloneChoice(effective: DataRecord, definition: LocatedRecord, origins: Readonly<Record<string, string>> = {}): { mode: 'image' | 'text' | 'box'; image?: unknown; electricalIcon?: string; iconKey?: string } | undefined {
     const mode = str(pathValue(effective, 'symbol.mode'), 'auto');
     if (mode === 'card') return undefined;
     if (mode === 'text') return { mode };
@@ -63,7 +63,8 @@ export function standaloneChoice(effective: DataRecord, definition: LocatedRecor
     // A named shape, or another role's glyph, is a plain labelled box (symbol.shape / symbol.like); declared imagery still wins in auto.
     if (mode === 'auto' && !selected && (isShape(pathValue(effective, 'symbol.shape')) || typeof pathValue(effective, 'symbol.like') === 'string')) return { mode: 'box' };
     if (mode !== 'image' && !selected) return undefined;
-    return { mode: 'image', image: selected, ...(icon.library === 'electrical-common@1' ? { electricalIcon: str(icon.icon, str(icon.name)) } : {}) };
+    const iconName = str(icon.icon, str(icon.name));
+    return { mode: 'image', image: selected, ...(icon.library === 'electrical-common@1' ? { electricalIcon: iconName } : {}), ...(typeof icon.library === 'string' && iconName ? { iconKey: icon.library + ':' + iconName } : {}) };
 }
 function union(boxes: readonly Bounds[]): Bounds {
     const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
@@ -116,7 +117,7 @@ export function standaloneNode(input: {
     if (!choice) return undefined;
     const size = num(pathValue(effective, 'style.font_size'), 16), font = str(pathValue(effective, 'style.font'), 'sans'), color = str(pathValue(effective, 'text.color'), '#1f2933');
     const title = displayTitle(appearance, definition), primitives: Primitive[] = [], diagnostics: Diagnostic[] = [], unavailable: string[] = [];
-    const presentation: StandalonePresentation = { mode: choice.mode, ...(choice.electricalIcon !== undefined ? { electricalIcon: choice.electricalIcon } : {}) };
+    const presentation: StandalonePresentation = { mode: choice.mode, ...(choice.electricalIcon !== undefined ? { electricalIcon: choice.electricalIcon } : {}), ...(choice.iconKey !== undefined ? { iconKey: choice.iconKey } : {}) };
     const requestedWidth = dimension(pathValue(effective, 'size.width')), requestedHeight = dimension(pathValue(effective, 'size.height'));
     const maxWidth = num(pathValue(effective, 'max_size.width'), 4000), maxHeight = num(pathValue(effective, 'max_size.height'), 4000);
     const clampWidth = (v: number) => Math.max(1, Math.min(maxWidth, Math.max(v, num(pathValue(effective, 'min_size.width'), 0))));
@@ -220,11 +221,11 @@ interface Terminal { readonly id: string; readonly x: number; readonly y: number
 /** Terminals are the visible lead endpoints of the bundled 24-unit SVGs.
  * This is attachment geometry, not an electrical/circuit verification model. */
 export function symbolTerminals(entry: ProjectedRecord): readonly { id: string; point: Point; direction: Point; side: string }[] {
-    const icon = entry.standalone?.electricalIcon;
-    if (icon === undefined) return [];
+    const key = entry.standalone?.iconKey ?? (entry.standalone?.electricalIcon !== undefined ? 'electrical-common@1:' + entry.standalone.electricalIcon : undefined);
+    if (key === undefined) return [];
     const body = entry.item.hitTargets.find(hit => refKey(hit.target) === refKey(entry.definition.ref))?.bounds ?? entry.item.bounds;
     // The terminals come from the icon pack's data (standard/codex/icon-terminals.json); an icon without an entry has none.
-    const entryTerminals = ICON_TERMINALS['electrical-common@1:' + icon];
+    const entryTerminals = ICON_TERMINALS[key];
     if (!entryTerminals) return [];
     const grid = entryTerminals.grid, terminals: readonly Terminal[] = entryTerminals.terminals;
     return terminals.map(t => ({ id: t.id, point: [body.x + body.width * t.x / grid, body.y + body.height * t.y / grid] as Point, direction: t.side === 'north' ? [0, -1] as Point : t.side === 'south' ? [0, 1] as Point : t.side === 'west' ? [-1, 0] as Point : [1, 0] as Point, side: t.side }));

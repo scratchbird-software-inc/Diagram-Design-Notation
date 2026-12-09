@@ -238,6 +238,167 @@ export const ICON_TERMINALS = {
                 "side": "south"
             }
         ]
+    },
+    "network-generic@1:load-balancer": {
+        "grid": 24,
+        "terminals": [
+            {
+                "id": "in",
+                "x": 12,
+                "y": 3.6,
+                "side": "north"
+            },
+            {
+                "id": "out1",
+                "x": 3.2,
+                "y": 18.5,
+                "side": "west"
+            },
+            {
+                "id": "out2",
+                "x": 20.8,
+                "y": 18.5,
+                "side": "east"
+            }
+        ]
+    },
+    "pid-common@1:pump-centrifugal": {
+        "grid": 24,
+        "terminals": [
+            {
+                "id": "suction",
+                "x": 11,
+                "y": 2.5,
+                "side": "north"
+            },
+            {
+                "id": "discharge",
+                "x": 21.5,
+                "y": 13,
+                "side": "east"
+            }
+        ]
+    },
+    "pid-common@1:tank-roof": {
+        "grid": 24,
+        "terminals": [
+            {
+                "id": "top",
+                "x": 12,
+                "y": 5,
+                "side": "north"
+            },
+            {
+                "id": "west",
+                "x": 5,
+                "y": 14.5,
+                "side": "west"
+            },
+            {
+                "id": "east",
+                "x": 19,
+                "y": 14.5,
+                "side": "east"
+            },
+            {
+                "id": "bottom",
+                "x": 12,
+                "y": 20,
+                "side": "south"
+            }
+        ]
+    },
+    "pid-common@1:valve-control": {
+        "grid": 24,
+        "terminals": [
+            {
+                "id": "in",
+                "x": 4,
+                "y": 12,
+                "side": "west"
+            },
+            {
+                "id": "out",
+                "x": 20,
+                "y": 12,
+                "side": "east"
+            },
+            {
+                "id": "actuator",
+                "x": 12,
+                "y": 2,
+                "side": "north"
+            }
+        ]
+    },
+    "pid-common@1:valve-gate": {
+        "grid": 24,
+        "terminals": [
+            {
+                "id": "in",
+                "x": 4,
+                "y": 12,
+                "side": "west"
+            },
+            {
+                "id": "out",
+                "x": 20,
+                "y": 12,
+                "side": "east"
+            },
+            {
+                "id": "actuator",
+                "x": 12,
+                "y": 4,
+                "side": "north"
+            }
+        ]
+    },
+    "pid-common@1:valve-relief": {
+        "grid": 24,
+        "terminals": [
+            {
+                "id": "in",
+                "x": 5,
+                "y": 12,
+                "side": "west"
+            },
+            {
+                "id": "out",
+                "x": 19,
+                "y": 12,
+                "side": "east"
+            }
+        ]
+    },
+    "pid-common@1:vessel-vertical": {
+        "grid": 24,
+        "terminals": [
+            {
+                "id": "top",
+                "x": 12,
+                "y": 2.2,
+                "side": "north"
+            },
+            {
+                "id": "west",
+                "x": 7,
+                "y": 12,
+                "side": "west"
+            },
+            {
+                "id": "east",
+                "x": 17,
+                "y": 12,
+                "side": "east"
+            },
+            {
+                "id": "bottom",
+                "x": 12,
+                "y": 21.8,
+                "side": "south"
+            }
+        ]
     }
 };
 //# sourceMappingURL=icon-terminals.js.map
