@@ -3,7 +3,8 @@ import type { ProjectedRecord } from './project-core.js';
 import { type DataRecord, type LocatedRecord } from './model.js';
 export interface StandalonePresentation {
     readonly mode: 'image' | 'text' | 'box';
-    readonly electricalIcon?: string;
+    readonly electricalIcon?: string; /** The icon the element is drawn as, "library:name", when it names one of a pack. */
+    readonly iconKey?: string;
 }
 export interface AssetSize {
     readonly width: number;
@@ -18,6 +19,7 @@ export declare function standaloneChoice(effective: DataRecord, definition: Loca
     mode: 'image' | 'text' | 'box';
     image?: unknown;
     electricalIcon?: string;
+    iconKey?: string;
 } | undefined;
 /** Produce paint bounds and routing/hit bounds independently. The latter must
  * never acquire caption margins when a graph lays out or routes this item. */

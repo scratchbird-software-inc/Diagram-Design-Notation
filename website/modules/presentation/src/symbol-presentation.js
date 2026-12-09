@@ -61,7 +61,8 @@ export function standaloneChoice(effective, definition, origins = {}) {
         return { mode: 'box' };
     if (mode !== 'image' && !selected)
         return undefined;
-    return { mode: 'image', image: selected, ...(icon.library === 'electrical-common@1' ? { electricalIcon: str(icon.icon, str(icon.name)) } : {}) };
+    const iconName = str(icon.icon, str(icon.name));
+    return { mode: 'image', image: selected, ...(icon.library === 'electrical-common@1' ? { electricalIcon: iconName } : {}), ...(typeof icon.library === 'string' && iconName ? { iconKey: icon.library + ':' + iconName } : {}) };
 }
 function union(boxes) {
     const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
@@ -119,7 +120,7 @@ export function standaloneNode(input) {
         return undefined;
     const size = num(pathValue(effective, 'style.font_size'), 16), font = str(pathValue(effective, 'style.font'), 'sans'), color = str(pathValue(effective, 'text.color'), '#1f2933');
     const title = displayTitle(appearance, definition), primitives = [], diagnostics = [], unavailable = [];
-    const presentation = { mode: choice.mode, ...(choice.electricalIcon !== undefined ? { electricalIcon: choice.electricalIcon } : {}) };
+    const presentation = { mode: choice.mode, ...(choice.electricalIcon !== undefined ? { electricalIcon: choice.electricalIcon } : {}), ...(choice.iconKey !== undefined ? { iconKey: choice.iconKey } : {}) };
     const requestedWidth = dimension(pathValue(effective, 'size.width')), requestedHeight = dimension(pathValue(effective, 'size.height'));
     const maxWidth = num(pathValue(effective, 'max_size.width'), 4000), maxHeight = num(pathValue(effective, 'max_size.height'), 4000);
     const clampWidth = (v) => Math.max(1, Math.min(maxWidth, Math.max(v, num(pathValue(effective, 'min_size.width'), 0))));
@@ -236,12 +237,12 @@ export function standaloneNode(input) {
 /** Terminals are the visible lead endpoints of the bundled 24-unit SVGs.
  * This is attachment geometry, not an electrical/circuit verification model. */
 export function symbolTerminals(entry) {
-    const icon = entry.standalone?.electricalIcon;
-    if (icon === undefined)
+    const key = entry.standalone?.iconKey ?? (entry.standalone?.electricalIcon !== undefined ? 'electrical-common@1:' + entry.standalone.electricalIcon : undefined);
+    if (key === undefined)
         return [];
     const body = entry.item.hitTargets.find(hit => refKey(hit.target) === refKey(entry.definition.ref))?.bounds ?? entry.item.bounds;
     // The terminals come from the icon pack's data (standard/codex/icon-terminals.json); an icon without an entry has none.
-    const entryTerminals = ICON_TERMINALS['electrical-common@1:' + icon];
+    const entryTerminals = ICON_TERMINALS[key];
     if (!entryTerminals)
         return [];
     const grid = entryTerminals.grid, terminals = entryTerminals.terminals;

@@ -60,9 +60,25 @@ tie. An icon with no terminals, or an element that is not an icon, attaches by t
 **Decided and done in the second step:** naming a terminal with `route.source_terminal` and `route.target_terminal` (registered in
 the property catalogue and the schema, with the nearest rule as the default when none is named).
 
+**Decided and done in the third step (proposed terminals, for the owner's review):** icons of the other packs have terminals,
+found by library and name. Seven icons have them, read from the icons' drawing coordinates (the review page shows each on its
+artwork):
+
+| Icon | Terminals (id: x, y, side) |
+| --- | --- |
+| `pid-common@1:pump-centrifugal` | suction: 11, 2.5, north · discharge: 21.5, 13, east |
+| `pid-common@1:valve-gate` | in: 4, 12, west · out: 20, 12, east · actuator: 12, 4, north |
+| `pid-common@1:valve-control` | in: 4, 12, west · out: 20, 12, east · actuator: 12, 2, north |
+| `pid-common@1:valve-relief` | in: 5, 12, west · out: 19, 12, east |
+| `pid-common@1:tank-roof` | top: 12, 5, north · west: 5, 14.5, west · east: 19, 14.5, east · bottom: 12, 20, south |
+| `pid-common@1:vessel-vertical` | top: 12, 2.2, north · west: 7, 12, west · east: 17, 12, east · bottom: 12, 21.8, south |
+| `network-generic@1:load-balancer` | in: 12, 3.6, north · out1: 3.2, 18.5, west · out2: 20.8, 18.5, east |
+
+The other icons are pictograms of devices or symbols with no defined connection point (a cloud, a server, a router, an
+instrument bubble, a value-stream symbol); they attach by the box, as before. An element knows its icon by `iconKey`
+(`library:name`) in its standalone presentation; the electrical pack's `electricalIcon` is kept.
+
 **Decided, not yet built:**
-- **Terminals for the other icon packs** (network, P&ID, value-stream and the rest). Each icon needs its terminals read off its
-  artwork, which the owner reviews; until an icon has an entry it attaches by the box, as today.
 - **Terminals declared by a third party's pack.** A pack other than the bundled ones would carry its terminals in its own
   manifest; how the page passes them to the renderer is part of the property step.
 

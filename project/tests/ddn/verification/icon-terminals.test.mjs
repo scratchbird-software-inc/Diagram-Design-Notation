@@ -6,7 +6,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const {symbolTerminals, symbolTerminal} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/symbol-presentation.js')));
+const {symbolTerminals, symbolTerminal, standaloneChoice} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/symbol-presentation.js')));
 
 test('the generated terminal table is current with the data file', () => {
     const result = spawnSync(process.execPath, [path.join(root, 'tooling/website/build-icon-terminals.mjs'), '--check'], {encoding: 'utf8'});
@@ -75,4 +75,27 @@ view "V" as "ddn@1"
     assert.deepEqual(opened.diagnostics.filter(d => d.severity === 'error'), []);
     const routes = opened.snapshot.normalized.files[0].document.appearances.map(a => a.route).filter(Boolean);
     assert.deepEqual(routes.map(r => [r.source_terminal, r.target_terminal]), [['out', 'in2']]);
+});
+
+const keyed = key => ({standalone: {iconKey: key}, definition: {ref: {file: 'f', id: 'e'}}, item: {bounds: {x: 0, y: 0, width: 48, height: 48}, hitTargets: []}});
+
+test('icons of the other packs have terminals, found by library and name (48 pixels: 2 per grid unit)', () => {
+    const at = (key, id) => { const t = symbolTerminals(keyed(key)).find(x => x.id === id); return [...t.point, t.side]; };
+    assert.deepEqual(at('pid-common@1:pump-centrifugal', 'suction'), [22, 5, 'north']);
+    assert.deepEqual(at('pid-common@1:pump-centrifugal', 'discharge'), [43, 26, 'east']);
+    assert.deepEqual(at('pid-common@1:valve-gate', 'in'), [8, 24, 'west']);
+    assert.deepEqual(at('pid-common@1:valve-gate', 'out'), [40, 24, 'east']);
+    assert.deepEqual(at('pid-common@1:vessel-vertical', 'bottom'), [24, 43.6, 'south']);
+    assert.deepEqual(at('network-generic@1:load-balancer', 'out2'), [41.6, 37, 'east']);
+    // An icon with no entry has no terminals, whatever its pack.
+    assert.deepEqual(symbolTerminals(keyed('network-generic@1:router')), []);
+    assert.deepEqual(symbolTerminals(keyed('presentation-devices@1:server')), []);
+});
+
+test('a standalone element drawn as a pack icon carries the icon key', () => {
+    const choice = standaloneChoice({background: {image: 'asset'}}, {record: {metadata: {x_icon: {library: 'pid-common@1', icon: 'pump-centrifugal'}}}, file: 'f', ref: {file: 'f', id: 'e'}, owner: 'definition'});
+    assert.equal(choice.iconKey, 'pid-common@1:pump-centrifugal');
+    assert.equal(choice.electricalIcon, undefined);
+    const electrical = standaloneChoice({background: {image: 'asset'}}, {record: {metadata: {x_icon: {library: 'electrical-common@1', icon: 'resistor'}}}, file: 'f', ref: {file: 'f', id: 'e'}, owner: 'definition'});
+    assert.deepEqual([electrical.electricalIcon, electrical.iconKey], ['resistor', 'electrical-common@1:resistor']);
 });
