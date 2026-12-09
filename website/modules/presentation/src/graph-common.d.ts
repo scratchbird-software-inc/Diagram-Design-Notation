@@ -55,14 +55,6 @@ export declare function routeIntersects(points: readonly Point[], bounds: Bounds
  * crossing exactly on a sample vertex. The source curve stays smooth elsewhere. */
 export declare function crossingRoute(points: readonly Point[], prior: readonly (readonly Point[])[], mode: string): string;
 export declare function cleanRoute(points: readonly Point[]): Point[];
-/**
- * Connector router plan for one view (owner decision 2026-12-05): every connector drawn with the orthogonal routing
- * is routed together, so connectors avoid crossing each other and keep apart. Left out: connectors with an
- * author-drawn route, self-loops, mind maps and trees (which keep their shared bar), and frames such as UML subjects
- * and racks. An end is free (the router picks the side and spreads it) only on a plain box with nothing chosen for
- * it; ports, author-chosen sides and shaped symbols keep the point the endpoint rules give. Returns no plan when the
- * view is over the router's grid budget, so the per-connector routing is used.
- */
 export declare function planRoutes(edges: readonly ProjectedRecord[], nodes: readonly ProjectedRecord[], all: readonly LocatedRecord[], profile: string, viewProperties: DataRecord): Map<ProjectedRecord, Point[]>;
 /**
  * Safety net for the connector router: a score for drawn connectors (crossings and lines through boxes they do not
