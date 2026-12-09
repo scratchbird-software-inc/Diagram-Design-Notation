@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::r1" as "rr.rule"
+    with
+        id "conf::r1"
+        title "number"
+        properties
+            syntax "digit ('.' digit)?"
+
+view "view" as "railroad.syntax@1"
+    with
+        id "view"
+        title "An optional part has a bypass above"
+        selection
+            include
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

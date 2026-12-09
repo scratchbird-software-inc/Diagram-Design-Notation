@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 120,
+ "count": 131,
  "cases": [
   {
    "name": "001-card-short",
@@ -970,6 +970,94 @@
    "title": "States that are not in increasing time are reported",
    "rules": [
     "rendering-timing §6"
+   ],
+   "items": 3
+  },
+  {
+   "name": "121-rr-terminal",
+   "title": "A terminal",
+   "rules": [
+    "rendering-railroad §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "122-rr-rule-ref",
+   "title": "A reference to another rule",
+   "rules": [
+    "rendering-railroad §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "123-rr-sequence",
+   "title": "A sequence",
+   "rules": [
+    "rendering-railroad §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "124-rr-choice",
+   "title": "A choice of three",
+   "rules": [
+    "rendering-railroad §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "125-rr-optional",
+   "title": "An optional part has a bypass above",
+   "rules": [
+    "rendering-railroad §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "126-rr-zero-or-more",
+   "title": "Zero or more has a bypass and a loop",
+   "rules": [
+    "rendering-railroad §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "127-rr-one-or-more",
+   "title": "One or more has a loop below",
+   "rules": [
+    "rendering-railroad §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "128-rr-nested",
+   "title": "Nested choices and repetitions",
+   "rules": [
+    "rendering-railroad §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "129-rr-two-rules",
+   "title": "Rules are stacked and share the left column",
+   "rules": [
+    "rendering-railroad §4"
+   ],
+   "items": 3
+  },
+  {
+   "name": "130-rr-error",
+   "title": "A syntax error is reported under an empty track",
+   "rules": [
+    "rendering-railroad §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "131-rr-note",
+   "title": "Elements that are not rules stand to the right as notes",
+   "rules": [
+    "rendering-railroad §4"
    ],
    "items": 3
   }
