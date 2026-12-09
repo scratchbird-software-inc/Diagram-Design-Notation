@@ -66,7 +66,7 @@ export function nodeGlyph(role: string, record: DataRecord, b: Bounds, options: 
     const hexagon = () => polygon([[x + 20, y], [x + w - 20, y], [x + w, cy], [x + w - 20, y + h], [x + 20, y + h], [x, cy]], fill, stroke, width);
     const document = () => path(`M${x},${y}H${x + w}V${y + h - 10}C${x + w * .66},${y + h - 26} ${x + w * .4},${y + h + 10} ${x},${y + h - 8}Z`, fill, stroke, width);
     const cylinder = () => { ps.push(path(`M${x},${y + 12}C${x},${y - 4} ${x + w},${y - 4} ${x + w},${y + 12}V${y + h - 12}C${x + w},${y + h + 4} ${x},${y + h + 4} ${x},${y + h - 12}Z`, fill, stroke, width), oval({ x, y, width: w, height: 24 }, fill, stroke, width)); };
-    let title = true;
+    let title = true, sideTitle = false;
     if (role === 'uml.actor' || role === 'vsm.operator' || role === 'c4.person' || silhouette === 'actor') {
         const r = Math.min(16, h / 6), yy = y + r + 5;
         ps.push(oval({ x: cx - r, y: yy - r, width: 2 * r, height: 2 * r }, fill, stroke, width), line([cx, yy + r], [cx, y + h * .65], stroke), line([cx - 24, Math.max(yy + r + 5, y + h * .4)], [cx + 24, Math.max(yy + r + 5, y + h * .4)], stroke), line([cx, y + h * .65], [cx - 24, y + h * .8], stroke), line([cx, y + h * .65], [cx + 24, y + h * .8], stroke), label(options.title, cx, y + h - 3, 13, stroke, { 'text-anchor': 'middle' }));
@@ -180,6 +180,12 @@ export function nodeGlyph(role: string, record: DataRecord, b: Bounds, options: 
             }
             title = false;
             ps.push(label(options.title, cx, y + h + 17, 13, stroke, { 'text-anchor': 'middle' }));
+        }
+        else if (options.title && options.title.length * 15 * .58 > w / 2 - 4) {
+            // The inscribed box of a diamond is half its width: a wider title is drawn outside, beside the upper right edge,
+            // clear of the four corners where connectors attach.
+            ps.push(label(options.title, x + w * .75 + 6, y + h * .25, 13, stroke));
+            title = false; sideTitle = true;
         }
     }
     else if (role === 'uml.usecase' || role === 'orm.entitytype' || role === 'orm.valuetype' || role === 'uml.collaboration' || role === 'soaml.servicecontract')
@@ -423,7 +429,7 @@ export function nodeGlyph(role: string, record: DataRecord, b: Bounds, options: 
     if (role === 'network.server' || role === 'network.switch')
         for (let i = 0; i < 3; i++)
             ps.push(line([x + 10, y + h - 12 - i * 8], [x + 44, y + h - 12 - i * 8], stroke), oval({ x: x + w - 16, y: y + h - 16 - i * 8, width: 4, height: 4 }, '#16a34a', '#16a34a'));
-    if (!title && /^(state\.|flow\.(forkjoin|parallelmode|flowfinal)|petri\.transition|tree\.gate|epk\.connector)/.test(role) && options.title)
+    if (!title && !sideTitle && /^(state\.|flow\.(forkjoin|parallelmode|flowfinal)|petri\.transition|tree\.gate|epk\.connector)/.test(role) && options.title)
         ps.push(label(options.title,cx,y+h+18,13,stroke,{'text-anchor':'middle'}));
     if(coreCard){
         const ib={x:x+10,y:y+10,width:19,height:19}, layout=coreCardText(role,options.title,w,options.textScale);
