@@ -121,8 +121,7 @@ cases measure, which is the proof of section 4.1. Further cases come with the ch
 3. Whether a diagram that declares no paper should follow a dark interface theme (today it stays white, as section 5 states).
 4. **Implementation.** Option A needs the viewer to make Inter its default font, always load it, pin `opsz`, and show the
    notice when it cannot. The specification is written as if that is done; the code change is a separate pull request.
-5. **The browser rounds text widths.** The viewer measures text with the browser's canvas. With text hinting on (the default of
-   Chromium on Linux), the width of every string is a whole number of pixels (`Alpha` at 16 px, weight 600 is 45, but the sum of
-   the font's advances is 44.492), so the viewer's layout depends on the user's browser and system settings and can differ by up
-   to half a pixel per string from this specification and from the conformance widths. A fix would measure at a large size and
-   scale (with the optical size fixed to the real size), or measure with the font's own tables; either is a change to the viewer.
+5. **The browser rounded text widths** (fixed 2026-12-09). The viewer measures text with the browser's canvas. With text hinting on (the default of
+   Chromium on Linux), the width of every string was a whole number of pixels (`Alpha` at 16 px, weight 600 was 45, but the sum of
+   the font's advances is 44.492). The viewer now sets `textRendering = 'geometricPrecision'` on its measuring canvas, which gives
+   the unrounded widths. The conformance widths are measured the same way.
