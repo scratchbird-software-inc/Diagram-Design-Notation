@@ -575,6 +575,8 @@ function straightSide(entry, side) {
  * it; ports, author-chosen sides and shaped symbols keep the point the endpoint rules give. Returns no plan when the
  * view is over the router's grid budget, so the per-connector routing is used.
  */
+/** Roles drawn as a diamond: connectors meeting the same side of one are spread along it. */
+const DIAMOND_ROLES = /^(flow\.(decision|gateway|merge)|state\.choice|cmmn\.sentry|chen\.association)$/;
 export function planRoutes(edges, nodes, all, profile, viewProperties) {
     const plan = new Map();
     if (profile === 'mindmap.basic@1' || /^(org|wbs|family|fault|event)\./.test(profile))
@@ -582,6 +584,7 @@ export function planRoutes(edges, nodes, all, profile, viewProperties) {
     const frame = (node) => ['uml.subject', 'network.rack'].includes(str(node.definition.record.role));
     const boxes = nodes.filter(node => !frame(node)), index = new Map(boxes.map((node, i) => [node, i]));
     const planned = [], connectors = [];
+    const spreadable = [];
     const sideOf = (d) => Math.abs(d[0]) >= Math.abs(d[1]) ? (d[0] > 0 ? 'east' : 'west') : (d[1] > 0 ? 'south' : 'north');
     for (const edge of edges) {
         if (array(pathValue(edge.appearance?.record, 'route.via')).length)
@@ -602,6 +605,9 @@ export function planRoutes(edges, nodes, all, profile, viewProperties) {
             const facing = Math.abs(dx) / Math.max(1, box.width) >= Math.abs(dy) / Math.max(1, box.height) ? (dx >= 0 ? 'east' : 'west') : (dy >= 0 ? 'south' : 'north');
             if (chosen === undefined && record.port === undefined && straightSide(entry, facing) && Math.hypot(point[0] - mid[0], point[1] - mid[1]) < .5)
                 return entry === other ? { box: index.get(entry) } : { box: index.get(entry), side: facing };
+            // An automatic end on a shaped element (no port, member, terminal or authored side): remember it, so ends that share a side can be spread below.
+            if (chosen === undefined && record.port === undefined && record.member === undefined && entry !== other && DIAMOND_ROLES.test(str(entry.definition.record.role)) && !symbolTerminal(entry, other, '', .5, '') && Math.hypot(point[0] - mid[0], point[1] - mid[1]) < portBounds(entry).width + portBounds(entry).height)
+                spreadable.push({ k: connectors.length, at, entry, other, facing });
             return { box: index.get(entry), point, side: sideOf(portDirection(edge, at, entry, point)) };
         };
         const source = end(0, from, to), target = end(1, to, from);
@@ -614,6 +620,27 @@ export function planRoutes(edges, nodes, all, profile, viewProperties) {
     }
     if (!connectors.length)
         return plan;
+    // Connectors that meet the same side of a diamond are spread along that side
+    // (fractions i/(n+1), ordered by where the other end lies along the side, ties by declaration order), so they
+    // no longer share one point. A single connector on a side is unchanged.
+    const groups = new Map();
+    for (const item of spreadable) {
+        const key = `${index.get(item.entry)}:${item.facing}`;
+        groups.set(key, [...(groups.get(key) ?? []), item]);
+    }
+    for (const group of groups.values()) {
+        if (group.length < 2)
+            continue;
+        const vertical = group[0].facing === 'north' || group[0].facing === 'south';
+        const along = (item) => { const c = center(portBounds(item.other)); return vertical ? c[0] : c[1]; };
+        const ordered = group.map((item, i) => ({ item, i })).sort((u, v) => along(u.item) - along(v.item) || u.i - v.i);
+        ordered.forEach(({ item }, rank) => {
+            const fraction = Math.max(.15, Math.min(.85, (rank + 1) / (ordered.length + 1))), entry = item.entry;
+            const point = sidePoint(entry, item.facing, fraction, true), connector = connectors[item.k], current = item.at === 0 ? connector.source : connector.target;
+            const moved = { box: current.box, point, side: item.facing };
+            connectors[item.k] = item.at === 0 ? { source: moved, target: connector.target } : { source: connector.source, target: moved };
+        });
+    }
     const objectClearance = Math.max(0, num(pathValue(viewProperties, 'layout.object_clearance'), 16));
     const routes = routeConnectors(boxes.map(portBounds), connectors, { margin: objectClearance });
     if (!routes)
