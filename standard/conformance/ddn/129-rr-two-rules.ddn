@@ -1,0 +1,28 @@
+version ddn-next-1
+
+element "conf::r1" as "rr.rule"
+    with
+        id "conf::r1"
+        title "expression"
+        properties
+            syntax "term (('+' | '-') term)*"
+
+element "conf::r2" as "rr.rule"
+    with
+        id "conf::r2"
+        title "term"
+        properties
+            syntax "factor (('*' | '/') factor)*"
+
+view "view" as "railroad.syntax@1"
+    with
+        id "view"
+        title "Rules are stacked and share the left column"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        background
+            color "#ffffff"

@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::r1" as "rr.rule"
+    with
+        id "conf::r1"
+        title "digit"
+        properties
+            syntax "'0' | '1'"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "A note"
+
+view "view" as "railroad.syntax@1"
+    with
+        id "view"
+        title "Elements that are not rules stand to the right as notes"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            size
+                width 220
+                height 80

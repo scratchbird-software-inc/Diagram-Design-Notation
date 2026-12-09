@@ -1,0 +1,274 @@
+{
+ "case": "127-rr-one-or-more",
+ "title": "One or more has a loop below",
+ "rules": [
+  "rendering-railroad §3"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 363.669,
+    "height": 174
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 363.669,
+      "height": 174
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / railroad.syntax@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "One or more has a loop below",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,144H343.669",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "railroad.syntax@1",
+       "x": 20,
+       "y": 162,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 24,
+    "y": 64,
+    "width": 217,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "digits",
+       "x": 24,
+       "y": 87,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M104,74L104,90",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M109,74L109,90",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M109,82L124,82",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M124,82L144,82",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 144,
+      "y": 70,
+      "width": 57,
+      "height": 24
+     },
+     "paint": {
+      "fill": "#eff6ff",
+      "stroke": "#1d4ed8",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "digit",
+       "x": 172.5,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M201,82L221,82",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M211,82L211,106",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M211,106L134,106",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M134,106L134,82",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M176.5,102L172.5,106L176.5,110",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M221,82L236,82",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M236,74L236,90",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M241,74L241,90",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 2
+     }
+    }
+   ]
+  }
+ ]
+}

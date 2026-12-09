@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::r1" as "rr.rule"
+    with
+        id "conf::r1"
+        title "digits"
+        properties
+            syntax "digit+"
+
+view "view" as "railroad.syntax@1"
+    with
+        id "view"
+        title "One or more has a loop below"
+        selection
+            include
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

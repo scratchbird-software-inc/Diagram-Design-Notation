@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::r1" as "rr.rule"
+    with
+        id "conf::r1"
+        title "broken"
+        properties
+            syntax "'open' ("
+
+view "view" as "railroad.syntax@1"
+    with
+        id "view"
+        title "A syntax error is reported under an empty track"
+        selection
+            include
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

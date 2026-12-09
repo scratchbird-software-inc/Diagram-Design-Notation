@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::r1" as "rr.rule"
+    with
+        id "conf::r1"
+        title "list"
+        properties
+            syntax "item (',' item)*"
+
+view "view" as "railroad.syntax@1"
+    with
+        id "view"
+        title "Zero or more has a bypass and a loop"
+        selection
+            include
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

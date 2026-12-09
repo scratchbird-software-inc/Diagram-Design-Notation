@@ -131,4 +131,19 @@ timing('timing-constraint', 'A time constraint under the plot', ['rendering-timi
 timing('timing-message', 'A message at a time between two signals', ['rendering-timing §5'], [signal('s1', 'Card', [[0, 'idle'], [30, 'reading']]), signal('s2', 'Reader', [[0, 'wait'], [30, 'busy']])], [rel('r1', 'uml.message', 's1', 's2', 'insert', { def: { metadata: { x_message: { at: 15 } } } })]);
 timing('timing-invalid', 'States that are not in increasing time are reported', ['rendering-timing §6'], [signal('s1', 'Bad', [[10, 'a'], [5, 'b']])]);
 
+// 12. Railroad syntax diagrams (rendering-railroad).
+const rule = (id, title, syntax) => el(id, 'rr.rule', title, { def: { properties: { syntax } } });
+const railroad = (slug, title, rules, elements) => add(slug, title, rules, { profile: 'railroad.syntax@1', elements });
+railroad('rr-terminal', 'A terminal', ['rendering-railroad §3'], [rule('r1', 'plus', "'+'")]);
+railroad('rr-rule-ref', 'A reference to another rule', ['rendering-railroad §3'], [rule('r1', 'expr', 'term')]);
+railroad('rr-sequence', 'A sequence', ['rendering-railroad §3'], [rule('r1', 'pair', "'(' number ')'")]);
+railroad('rr-choice', 'A choice of three', ['rendering-railroad §3'], [rule('r1', 'sign', "'+' | '-' | 'none'")]);
+railroad('rr-optional', 'An optional part has a bypass above', ['rendering-railroad §3'], [rule('r1', 'number', "digit ('.' digit)?")]);
+railroad('rr-zero-or-more', 'Zero or more has a bypass and a loop', ['rendering-railroad §3'], [rule('r1', 'list', "item (',' item)*")]);
+railroad('rr-one-or-more', 'One or more has a loop below', ['rendering-railroad §3'], [rule('r1', 'digits', 'digit+')]);
+railroad('rr-nested', 'Nested choices and repetitions', ['rendering-railroad §3'], [rule('r1', 'expression', "term (('+' | '-') term)*")]);
+railroad('rr-two-rules', 'Rules are stacked and share the left column', ['rendering-railroad §4'], [rule('r1', 'expression', "term (('+' | '-') term)*"), rule('r2', 'term', "factor (('*' | '/') factor)*")]);
+railroad('rr-error', 'A syntax error is reported under an empty track', ['rendering-railroad §2'], [rule('r1', 'broken', "'open' (")]);
+railroad('rr-note', 'Elements that are not rules stand to the right as notes', ['rendering-railroad §4'], [rule('r1', 'digit', "'0' | '1'"), el('n1', 'note', 'A note', { app: { size: { width: 220, height: 80 } } })]);
+
 export default cases;
