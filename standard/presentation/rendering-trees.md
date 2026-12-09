@@ -17,11 +17,11 @@ A view of these profiles is laid out as `rendering-layout.md` says (section 10),
 
 | Profile | `algorithm` | `direction` |
 | --- | --- | --- |
-| `org.tree@1` | `tree` (the profile's own default) | `right` |
-| `wbs.tree@1` | `tree` | `down` (the profile's own default) |
-| `family.tree@1`, `fault.tree@1`, `event.tree@1` | `auto`, which is `tree` | `right` |
+| `org.tree@1`, `wbs.tree@1` | `tree` (the profile's own default) | `down` (the profile's own default) |
+| `family.tree@1`, `fault.tree@1`, `event.tree@1` | `auto`, which is `tree` | `down` (the profile's own default) |
 
-and `gap` and `row_gap` 64, `columns` 3, unless the view says otherwise. Relations run from the parent to the child: the first end of
+and `gap` and `row_gap` 64, `columns` 3, unless the view says otherwise. (Until 2026-12-09 only the WBS defaulted to `down`;
+the others grew to the right. The owner decided that all five are drawn from the top.) Relations run from the parent to the child: the first end of
 a relation is the parent. The tree algorithm (`rendering-layout.md`, section 5) puts each parent beside (for `right`) or above (for
 `down`) the middle of its children; an element that two parents reach is placed under the first that reached it. Two element sizes are
 fixed by their roles: `tree.event` is 140 × 140 and `family.union` is 110 × 110; every other element has the card size.
@@ -30,9 +30,10 @@ fixed by their roles: `tree.event` is 140 × 140 and `family.union` is 110 × 11
 
 The connectors of these profiles are **not** planned together (`rendering-planner.md`, section 1): each is routed by itself, by the
 port route of `rendering-route-geometry.md`, section 6. A parent leaves by the side that faces its child and a child is entered
-by the side that faces its parent, so with the direction `right` the connectors leave the right of the parent and enter the left of
-each child, and the vertical runs of all the children of one parent are in one line, `layout.port_clearance` (28) beyond the parent:
-the shared bar of an organisation chart or a work breakdown.
+by the side that faces its parent, so with the direction `down` the connectors leave the bottom of the parent and enter the top of
+each child, and the horizontal runs of all the children of one parent are in one line, `layout.port_clearance` (28) below the parent:
+the shared bar of an organisation chart or a work breakdown. With the direction `right` they leave the right of the parent and the
+vertical runs form the bar.
 
 ### 3. What the roles add
 
@@ -46,15 +47,16 @@ the shared bar of an organisation chart or a work breakdown.
 
 From the conformance cases `tree-*`, tested by `rendering-trees.test.mjs`. Cards are 248 × 72.
 
-1. **An organisation chart** (`tree-org`): the director is at (32, 200) and its three reports at x = 344 (= 32 + 248 + 64) and
-   y = 64, 200 and 336 (136 = 72 + 64 apart); the director is centred on them.
-2. **Three levels** (`tree-org-deep`): the second level at x = 344 and the third at x = 656; the first report is centred on its two
-   reports.
-3. **A work breakdown** (`tree-wbs`): the direction is `down`, so the three tasks are in a row at y = 200 and the project is above
-   the middle one, at (344, 64).
-4. **A family tree** (`tree-family`): the person's dates `1948 – 2019` are a compartment of the person's element.
-5. **The route** (`tree-org`): the connector from the director to the first report is `M156,200 L156,172 L468,172 L468,136`, a
-   vertical run to the bar and across, as in section 6 of the route chapter.
+1. **An organisation chart** (`tree-org`): the three reports are in a row at y = 200 (= 64 + 72 + 64) and x = 32, 344 and 656
+   (312 = 248 + 64 apart); the director is above the middle one, at (344, 64).
+2. **Three levels** (`tree-org-deep`): the director at (422, 64); the second level at y = 200 and the third at y = 336; the first
+   report, at x = 188, is centred on its two reports at x = 32 and 344.
+3. **A work breakdown** (`tree-wbs`): the same shape as the first example.
+4. **The direction right** (`tree-org-right`, `direction right` written in the view): the director at (32, 132) and its two reports
+   at x = 344, y = 64 and 200.
+5. **A family tree** (`tree-family`): the person's dates `1948 – 2019` are a compartment of the person's element.
+6. **The route** (`tree-org`): the connector from the director to the first report is `M468,136 L468,164 L156,164 L156,200`: down to
+   the bar 28 below the parent, across, and down into the child, as in section 6 of the route chapter.
 
 ## Part B. The event model
 
@@ -142,10 +144,7 @@ From the conformance cases `em-*`.
 
 ## Open points for the owner
 
-1. **The organisation chart grows to the right by default**, although the reference code's own defaults say `down` for these profiles
-   (section 1): the code's fallbacks are never used for a view. An organisation chart or a family tree is usually drawn from the top.
-   Either the profile defaults should say `down` (as `wbs.tree@1` does), or the code's fallbacks should be removed.
-2. **The connectors of a tree are routed one by one**, not by the planner, so they can cross each other where a tree is wide.
-3. **The event model has no limit** on the number of columns or lanes; a large model is a very wide drawing.
-4. **The channel above the bands is used by every blocked forward arrow**, 8 apart upward, so many of them run out of the room above
+1. **The connectors of a tree are routed one by one**, not by the planner, so they can cross each other where a tree is wide.
+2. **The event model has no limit** on the number of columns or lanes; a large model is a very wide drawing.
+3. **The channel above the bands is used by every blocked forward arrow**, 8 apart upward, so many of them run out of the room above
    the first band.

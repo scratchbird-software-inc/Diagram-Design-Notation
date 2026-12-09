@@ -800,7 +800,7 @@ chart.sankey@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggre
 c4.context@1 graph E16 L19 opts_ddn@1 R110,R111
 c4.container@1 graph E17 L19 opts_ddn@1 R112,R111,R113
 c4.component@1 graph E18 L19 opts_ddn@1 R112,R111,R114
-org.tree@1 graph E19 L20 opts_ddn@1 defaults={"layout.algorithm":"tree"} R115,R116
+org.tree@1 graph E19 L20 opts_ddn@1 defaults={"layout.algorithm":"tree","layout.direction":"down"} R115,R116
 wbs.tree@1 graph E20 L21 opts_ddn@1 defaults={"layout.algorithm":"tree","layout.direction":"down"} R117,R118
 mindmap.basic@1 graph E1 L1 opts_ddn@1 defaults={"layout.algorithm":"mindmap"} R119,R120,R121,R122,R123,R124,R125,R126
 concept.map@1 graph E21 L9 opts_ddn@1 R127,R128
@@ -839,12 +839,12 @@ sysml.ibd@1 graph E30 L36 opts_ddn@1 R191,R192
 sysml.parametric@1 graph E30 L36 opts_ddn@1 R191,R192,R193
 archimate.basic@1 graph E31 L37 opts_ddn@1 R194,R195,R196
 pert.cpm@1 graph E20 L38 opts_ddn@1 R197,R198,R199
-fault.tree@1 graph E32 L39 opts_ddn@1 R200,R201
-event.tree@1 graph E32 L39 opts_ddn@1 R200,R201
+fault.tree@1 graph E32 L39 opts_ddn@1 defaults={"layout.direction":"down"} R200,R201
+event.tree@1 graph E32 L39 opts_ddn@1 defaults={"layout.direction":"down"} R200,R201
 network.basic@1 graph E33 L40 opts_ddn@1 R202,R203
 network.rack@1 graph E34 L41 opts_ddn@1 R202,R203,R204,R205
 wireframe.ui@1 graph E35 L23 opts_ddn@1 R206,R207
-family.tree@1 graph E36 L42 opts_ddn@1 R208,R209
+family.tree@1 graph E36 L42 opts_ddn@1 defaults={"layout.direction":"down"} R208,R209
 chart.histogram@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"histogram","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R210
 chart.density@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"density","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R211
 chart.qq@1 chart E10 L13 opts_chart.qq@1 defaults={"projection.options.aggregate":"none","projection.options.mark":"qq","projection.options.missing":"error","projection.options.x_type":"number"} R51,R52,R53,R54,R55,R212
