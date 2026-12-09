@@ -12,6 +12,9 @@ from html import escape
 import json
 import re
 from urllib.parse import urlencode
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+import markdown_html
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'website'
@@ -343,7 +346,115 @@ page('docs/embedding.html','Embedding',heading('Embed the complete viewer.','Use
 
 page('docs/architecture.html','Architecture',heading('One model and shared rules.','Small modules separate semantic work from rendering, editing, IO and optional services.','Architecture') + '''<div class="table-scroll"><table><thead><tr><th>Modules</th><th>Responsibility</th></tr></thead><tbody><tr><td>types</td><td>Core, scene and browser API contracts.</td></tr><tr><td>model, language</td><td>Qualified identities, indentation parsing, typed records and source patches.</td></tr><tr><td>profiles, defaults</td><td>Codex, profile rules and file &gt; CSS &gt; standard resolution.</td></tr><tr><td>execution</td><td>Fingerprints, budgets, cancellation and optional worker execution.</td></tr><tr><td>runtime</td><td>Immutable revisions, data providers, commands, lifecycle protection and history.</td></tr><tr><td>presentation, viewer</td><td>Profile scenes, tables, safe Markdown, navigation, inspection and capture.</td></tr><tr><td>designer</td><td>Editing controls using the shared viewer and command service.</td></tr><tr><td>verifier, standalone</td><td>Staged verification and local browser application shells.</td></tr></tbody></table></div><section><h2>Versioned identity and updates</h2><p>Definitions carry stable identity separate from the displayed label. Files retain their identity when included in a main workarea. Commands and data revisions check their base state so a stale operation cannot quietly overwrite newer work.</p></section><section><h2>Boundary with Weaver</h2><p>The DDN foundation is a standalone single-user client system. Commercial coordination, multi-user collaboration, meetings, media and server paging are Weaver responsibilities. None is required to open or edit a local DDN diagram.</p></section><section><h2>Scope and qualification</h2><p>The complete edition implements the adopted bounded profiles. Full standards execution and external certification are not implied. Browser, accessibility, performance and release qualification remain separate from the presence of a profile in the registry.</p></section>''',active='Docs')
 
-page('standard/index.html','The DDN standard',heading('A small language. Explicit contracts.','The adopted ddn-next-1 language and codex define source spelling, data, defaults and rules independently of any one application.','Standard') + '<div class="grid">' + card('../guide/language.html','Language reference','Declarations, indentation, table cells, quotes, notes, files and status.') + card('../reference/properties.html','Property and default codex','Every property’s ownership, meaning, omission rule and CSS eligibility.') + card('../reference/profiles.html','Profile contracts','All {{PROFILE_COUNT}} method-specific palettes, connections, projections and bounded rules.') + card('../reference/roles.html','Elements and relations','Roles and semantic meanings connected to their permitted profiles.') + card('../docs/architecture.html','Utility architecture','Viewer, designer, verifier and shared runtime responsibilities.') + card('../guide/quick-start.html','Readable authoring','Minimal examples with progressive detail.') + '</div><section><h2>How the contracts fit together</h2><ol><li>A file declares one workarea and contains views, documents, definitions and data.</li><li>The selected profile supplies method-specific rules and defaults.</li><li>Elements and relations retain identity independently of appearances.</li><li>Explicit file settings override eligible type-scoped CSS, then versioned standards.</li><li>Verification reports logical consistency and completeness for the requested scope.</li></ol></section><section><h2>Version and release status</h2><p><code>ddn-next-1</code> is the current implementation contract identifier. It is distinct from the deprecated prototype dialect. A change to standard defaults requires a new version; software upgrades do not silently alter an existing file’s defaults.</p><p>DDN is an open-source project and open standard proposal, sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The language documentation, examples and tools are available under <a href="../license/index.html">GPLv2 or later</a>.</p></section>',active='Standard')
+page('standard/index.html','The DDN standard',heading('A small language. Explicit contracts.','The adopted ddn-next-1 language and codex define source spelling, data, defaults and rules independently of any one application.','Standard') + '<div class="grid">' + card('../guide/language.html','Language reference','Declarations, indentation, table cells, quotes, notes, files and status.') + card('../reference/properties.html','Property and default codex','Every property’s ownership, meaning, omission rule and CSS eligibility.') + card('../reference/profiles.html','Profile contracts','All {{PROFILE_COUNT}} method-specific palettes, connections, projections and bounded rules.') + card('../reference/roles.html','Elements and relations','Roles and semantic meanings connected to their permitted profiles.') + card('rendering/index.html','Rendering specification','How every element, connector, layout and diagram family is drawn, exactly, with a conformance set to test a program against.','Draft for review') + card('../docs/architecture.html','Utility architecture','Viewer, designer, verifier and shared runtime responsibilities.') + card('../guide/quick-start.html','Readable authoring','Minimal examples with progressive detail.') + '</div><section><h2>How the contracts fit together</h2><ol><li>A file declares one workarea and contains views, documents, definitions and data.</li><li>The selected profile supplies method-specific rules and defaults.</li><li>Elements and relations retain identity independently of appearances.</li><li>Explicit file settings override eligible type-scoped CSS, then versioned standards.</li><li>Verification reports logical consistency and completeness for the requested scope.</li></ol></section><section><h2>Version and release status</h2><p><code>ddn-next-1</code> is the current implementation contract identifier. It is distinct from the deprecated prototype dialect. A change to standard defaults requires a new version; software upgrades do not silently alter an existing file’s defaults.</p><p>DDN is an open-source project and open standard proposal, sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The language documentation, examples and tools are available under <a href="../license/index.html">GPLv2 or later</a>.</p></section>',active='Standard')
+
+
+# ---- The rendering specification: pages built from standard/presentation/*.md and standard/conformance ----
+PRESENTATION = ROOT / 'standard/presentation'
+CONFORMANCE = ROOT / 'standard/conformance'
+BLOB = PUBLIC_PROJECT + '/blob/main/'
+TREE = PUBLIC_PROJECT + '/tree/main/'
+RENDERING = [
+    ('Foundations', [
+        ('rendering-foundations.md', 'foundations', 'Coordinates, the scene, the four drawing primitives, text and the standard font.')]),
+    ('Elements', [
+        ('rendering-card.md', 'card', 'The card: its width, its text and its title, with no word split.'),
+        ('rendering-shapes.md', 'shapes', 'The thirteen named shapes and how an element takes one.'),
+        ('rendering-tables.md', 'tables', 'Tables inside an element: columns, wrapping and headers.'),
+        ('rendering-roles.md', 'roles', 'The role table: the shape, colour and icon of every element and relation role.'),
+        ('group-titles.md', 'group-titles', 'The title of a group and the band it sits in.'),
+        ('symbol-terminals.md', 'symbol-terminals', 'The connection points of an icon, and how a connector names one.'),
+        ('element-tiles.md', 'element-tiles', 'Minimized tiles when zoomed out. A design, not yet built.')]),
+    ('Connectors', [
+        ('rendering-relations.md', 'relations', 'The look of a relation: colour, width, dash and end marks.'),
+        ('rendering-route-geometry.md', 'route-geometry', 'The geometry of a route: corners, crossings, bridges.'),
+        ('rendering-attachment.md', 'attachment', 'Where a connector meets an element.'),
+        ('rendering-planner.md', 'planner', 'The router that plans every connector of a view together.'),
+        ('rendering-labels.md', 'labels', 'What a connector says, how wide it is counted, and where its label goes.')]),
+    ('Layout', [
+        ('rendering-layout.md', 'layout', 'Where the elements of a view go: every algorithm, with worked examples.')]),
+    ('Diagram families', [
+        ('rendering-sequence.md', 'sequence', 'Sequence diagrams.'),
+        ('rendering-timing.md', 'timing', 'Timing diagrams.'),
+        ('rendering-railroad.md', 'railroad', 'Railroad syntax diagrams.'),
+        ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
+        ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.')]),
+    ('Reference tables', [
+        ('reference/shapes.md', 'reference-shapes', 'The reference geometry of every element shape, drawn by the reference code.'),
+        ('reference/roles.md', 'reference-roles', 'Every element and relation role with its drawing.'),
+        ('reference/marks.md', 'reference-marks', 'The end marks of connectors.')]),
+]
+RENDERING_FLAT = [(file, slug_, text) for _, items in RENDERING for file, slug_, text in items]
+RENDERING_PAGES = {file: slug_ + '.html' for file, slug_, _ in RENDERING_FLAT}
+RENDERING_PAGES['conformance/README.md'] = 'conformance.html'
+
+
+def rendering_link(value, is_link=False):
+    """The page for a chapter file named in the text (as code or as a link target), else nothing."""
+    name = re.sub(r'^(?:\./|\.\./)*(?:standard/presentation/)?', '', value.strip())
+    if name in RENDERING_PAGES:
+        return RENDERING_PAGES[name]
+    if re.fullmatch(r'[\w-]+\.md', name) and name in RENDERING_PAGES:
+        return RENDERING_PAGES[name]
+    base = name.rsplit('/', 1)[-1]
+    for file, target in RENDERING_PAGES.items():
+        if file.rsplit('/', 1)[-1] == base and re.fullmatch(r'(?:[\w-]+/)?[\w-]+\.md', name):
+            return target
+    if is_link:
+        if value.startswith('standard/') or value.endswith('.md'):
+            return BLOB + re.sub(r'^(?:\./|\.\./)+', '', value) if value.startswith('standard/') else None
+        return None
+    return None
+
+
+def rendering_markdown(path):
+    return markdown_html.Renderer(rendering_link).render(path.read_text(encoding='utf-8'), demote=0)
+
+
+def split_title(html):
+    """The chapter's first heading becomes the page title; the rest of the chapter is the body."""
+    m = re.match(r'\s*<h1 id="[^"]*">(.*?)</h1>', html, re.S)
+    return (m.group(1), html[m.end():]) if m else ('Rendering specification', html)
+
+
+def pager(position):
+    previous = RENDERING_FLAT[position - 1] if position > 0 else None
+    following = RENDERING_FLAT[position + 1] if position + 1 < len(RENDERING_FLAT) else None
+    parts = ['<p><a href="index.html">&uarr; The rendering specification</a></p>']
+    if previous:
+        parts.append(f'<p>Previous: <a href="{previous[1]}.html">{esc(previous[2].rstrip("."))}</a></p>')
+    if following:
+        parts.append(f'<p>Next: <a href="{following[1]}.html">{esc(following[2].rstrip("."))}</a></p>')
+    return '<nav class="pager" aria-label="Chapters">' + ''.join(parts) + '</nav>'
+
+
+for position, (file, slug_, summary) in enumerate(RENDERING_FLAT):
+    title_html, body_html = split_title(rendering_markdown(PRESENTATION / file))
+    source = BLOB + 'standard/presentation/' + file
+    page(f'standard/rendering/{slug_}.html', re.sub(r'<[^>]+>', '', title_html),
+         '<p><a href="index.html">&larr; The rendering specification</a></p>' + heading(title_html, esc(summary), 'Rendering specification') +
+         body_html + f'<p class="meta">This chapter is <a href="{esc(source)}"><code>standard/presentation/{esc(file)}</code></a> in the repository, and is checked against the reference code by the project&rsquo;s tests.</p>' + pager(position),
+         active='Standard')
+
+_cases = json.loads((CONFORMANCE / 'cases.json').read_text())
+_readme_html = markdown_html.Renderer(rendering_link).render((CONFORMANCE / 'README.md').read_text(encoding='utf-8'))
+_title_html, _readme_body = split_title(_readme_html)
+_index_html = markdown_html.Renderer(rendering_link).render((CONFORMANCE / 'index.md').read_text(encoding='utf-8'))
+_index_table = _index_html[_index_html.index('<div class="table-scroll">'):]
+page('standard/rendering/conformance.html', 'Rendering conformance set',
+     '<p><a href="index.html">&larr; The rendering specification</a></p>' + heading('Rendering conformance set', f'{_cases["count"]} small DDN files, the scene the reference code draws from each, and the width of every measured string in Inter.', 'Rendering specification') +
+     _readme_body + '<h2>The cases</h2>' + _index_table +
+     f'<p class="meta">The files are in <a href="{TREE}standard/conformance"><code>standard/conformance</code></a> in the repository: the DDN files, the scenes, <code>widths.json</code> and the generator.</p>' +
+     '<nav class="pager" aria-label="Chapters"><p><a href="index.html">&uarr; The rendering specification</a></p></nav>', active='Standard')
+
+_groups = ''.join('<section><h2>' + esc(group) + '</h2><div class="grid">' + ''.join(card(slug_ + '.html', esc(re.sub(r'<[^>]+>', '', split_title(rendering_markdown(PRESENTATION / file))[0])), esc(summary)) for file, slug_, summary in items) + '</div></section>' for group, items in RENDERING)
+page('standard/rendering/index.html', 'The rendering specification',
+     heading('Draw the same graphic from the same DDN.', 'The rendering specification says, in plain language with the arithmetic, how every element, connector, label and layout is drawn, so that two programs with no shared code produce the same picture.', 'Standard') +
+     '<section><h2>How it is written</h2><ul><li>Each chapter is <strong>checked against the reference code</strong>: its worked examples are recomputed by a test, and the generated tables are regenerated and compared, so a chapter cannot drift from the viewer.</li>'
+     '<li>The numbers are in <strong>logical pixels</strong>; text is measured in <strong>Inter</strong>, the standard font, and the specification says exactly how.</li>'
+     '<li>Each chapter ends with the <strong>open points</strong> it leaves for decision. It is a draft for review, not yet a final standard.</li></ul></section>' +
+     f'<section><h2>The conformance set</h2><p>A program can test itself: <a href="conformance.html">{_cases["count"]} cases</a>, each a small DDN file with the scene the reference code draws, and the width of every measured string in Inter.</p></section>' +
+     _groups + '<section><h2>Related</h2><ul><li><a href="../index.html">The DDN standard</a></li><li><a href="../../reference/properties.html">Property and default codex</a></li><li><a href="../../icons/index.html">Icons</a></li></ul></section>', active='Standard')
 
 page('tools/choose.html','Tools',heading('Choose a tool.','Four tools share one file format and one look. Each runs in your browser; nothing is uploaded. Pick the one you need; you can switch between the first three from the bar at the top of each.','Tools')
     + '<div class="grid">'
