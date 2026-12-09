@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::s1" as "application"
+    with
+        id "conf::s1"
+        title "Idle"
+        metadata
+            x_states
+                item
+                    at 0
+                    state "idle"
+
+view "view" as "uml.timing@1"
+    with
+        id "view"
+        title "One state for the whole time"
+        selection
+            include
+                item
+                    id "conf::s1"
+        background
+            color "#ffffff"

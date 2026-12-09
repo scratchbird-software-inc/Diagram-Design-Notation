@@ -1,0 +1,25 @@
+version ddn-next-1
+
+element "conf::s1" as "application"
+    with
+        id "conf::s1"
+        title "Bad"
+        metadata
+            x_states
+                item
+                    at 10
+                    state "a"
+                item
+                    at 5
+                    state "b"
+
+view "view" as "uml.timing@1"
+    with
+        id "view"
+        title "States that are not in increasing time are reported"
+        selection
+            include
+                item
+                    id "conf::s1"
+        background
+            color "#ffffff"

@@ -1,0 +1,28 @@
+version ddn-next-1
+
+element "conf::s1" as "application"
+    with
+        id "conf::s1"
+        title "Clock"
+        metadata
+            x_states
+                item
+                    at 0
+                    state "low"
+                item
+                    at 500
+                    state "high"
+                item
+                    at 1000
+                    state "low"
+
+view "view" as "uml.timing@1"
+    with
+        id "view"
+        title "The time axis follows the largest time"
+        selection
+            include
+                item
+                    id "conf::s1"
+        background
+            color "#ffffff"

@@ -1,0 +1,28 @@
+version ddn-next-1
+
+element "conf::s1" as "application"
+    with
+        id "conf::s1"
+        title "Pulse"
+        metadata
+            x_states
+                item
+                    at -10
+                    state "low"
+                item
+                    at 0
+                    state "high"
+                item
+                    at 10
+                    state "low"
+
+view "view" as "uml.timing@1"
+    with
+        id "view"
+        title "A time before zero extends the axis"
+        selection
+            include
+                item
+                    id "conf::s1"
+        background
+            color "#ffffff"

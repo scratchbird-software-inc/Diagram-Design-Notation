@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 112,
+ "count": 120,
  "cases": [
   {
    "name": "001-card-short",
@@ -908,6 +908,70 @@
     "rendering-sequence §7"
    ],
    "items": 8
+  },
+  {
+   "name": "113-timing-two",
+   "title": "Two signals",
+   "rules": [
+    "rendering-timing §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "114-timing-one-state",
+   "title": "One state for the whole time",
+   "rules": [
+    "rendering-timing §3"
+   ],
+   "items": 3
+  },
+  {
+   "name": "115-timing-scale",
+   "title": "The time axis follows the largest time",
+   "rules": [
+    "rendering-timing §2"
+   ],
+   "items": 3
+  },
+  {
+   "name": "116-timing-negative",
+   "title": "A time before zero extends the axis",
+   "rules": [
+    "rendering-timing §2"
+   ],
+   "items": 3
+  },
+  {
+   "name": "117-timing-duration-slew",
+   "title": "A duration and a slew on a state",
+   "rules": [
+    "rendering-timing §3"
+   ],
+   "items": 3
+  },
+  {
+   "name": "118-timing-constraint",
+   "title": "A time constraint under the plot",
+   "rules": [
+    "rendering-timing §4"
+   ],
+   "items": 3
+  },
+  {
+   "name": "119-timing-message",
+   "title": "A message at a time between two signals",
+   "rules": [
+    "rendering-timing §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "120-timing-invalid",
+   "title": "States that are not in increasing time are reported",
+   "rules": [
+    "rendering-timing §6"
+   ],
+   "items": 3
   }
  ]
 }
