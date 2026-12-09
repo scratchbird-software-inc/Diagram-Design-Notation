@@ -119,4 +119,16 @@ seq('seq-fragment-nested', 'A fragment inside a fragment', ['rendering-sequence 
     msg('m1', 'p1', 'p2', 'Poll', { sort: 'synch' }, { x_fragment: { operator: 'loop', operands: [{ guard: 'until done', messages: [{ id: NS + 'm1' }, { id: NS + 'm2' }], fragments: [{ operator: 'opt', operands: [{ guard: 'retry', messages: [{ id: NS + 'm2' }] }] }] }] } }),
     msg('m2', 'p2', 'p1', 'Result', { sort: 'reply' })]);
 
+// 11. Timing diagrams (rendering-timing).
+const signal = (id, title, states, extra = {}) => el(id, 'application', title, { def: { metadata: { x_states: states.map(([at, state, more]) => ({ at, state, ...(more ?? {}) })), ...extra } } });
+const timing = (slug, title, rules, elements, relations = [], extra = {}) => add(slug, title, rules, { profile: 'uml.timing@1', elements, relations, ...extra });
+timing('timing-two', 'Two signals', ['rendering-timing §2'], [signal('s1', 'Controller', [[0, 'red'], [25, 'green'], [55, 'amber']]), signal('s2', 'Pedestrian', [[0, 'wait'], [25, 'walk'], [45, 'wait']])]);
+timing('timing-one-state', 'One state for the whole time', ['rendering-timing §3'], [signal('s1', 'Idle', [[0, 'idle']])]);
+timing('timing-scale', 'The time axis follows the largest time', ['rendering-timing §2'], [signal('s1', 'Clock', [[0, 'low'], [500, 'high'], [1000, 'low']])]);
+timing('timing-negative', 'A time before zero extends the axis', ['rendering-timing §2'], [signal('s1', 'Pulse', [[-10, 'low'], [0, 'high'], [10, 'low']])]);
+timing('timing-duration-slew', 'A duration and a slew on a state', ['rendering-timing §3'], [signal('s1', 'Link', [[0, 'down'], [20, 'up', { duration: '{3..5}' }], [60, 'down', { slew: '2ns' }]])]);
+timing('timing-constraint', 'A time constraint under the plot', ['rendering-timing §4'], [signal('s1', 'Timer', [[0, 'idle'], [40, 'busy']], { x_timeconstraint: ['{0..40}'] })]);
+timing('timing-message', 'A message at a time between two signals', ['rendering-timing §5'], [signal('s1', 'Card', [[0, 'idle'], [30, 'reading']]), signal('s2', 'Reader', [[0, 'wait'], [30, 'busy']])], [rel('r1', 'uml.message', 's1', 's2', 'insert', { def: { metadata: { x_message: { at: 15 } } } })]);
+timing('timing-invalid', 'States that are not in increasing time are reported', ['rendering-timing §6'], [signal('s1', 'Bad', [[10, 'a'], [5, 'b']])]);
+
 export default cases;

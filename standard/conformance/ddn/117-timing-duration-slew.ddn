@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::s1" as "application"
+    with
+        id "conf::s1"
+        title "Link"
+        metadata
+            x_states
+                item
+                    at 0
+                    state "down"
+                item
+                    at 20
+                    state "up"
+                    duration "{3..5}"
+                item
+                    at 60
+                    state "down"
+                    slew "2ns"
+
+view "view" as "uml.timing@1"
+    with
+        id "view"
+        title "A duration and a slew on a state"
+        selection
+            include
+                item
+                    id "conf::s1"
+        background
+            color "#ffffff"
