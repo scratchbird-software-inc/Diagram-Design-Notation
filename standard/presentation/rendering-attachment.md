@@ -40,7 +40,8 @@ these rules that applies:
 ## 2. Several connectors on one side
 
 The rules above give one point per connector end from that connector's own settings. Whether and how the view-wide planner
-(6b-3, not yet specified) moves the points of several connectors that meet the same side is stated there.
+(`rendering-planner.md`) moves the points of several connectors that meet the same side is stated there: free ends are spread
+by the router, and the ends on a diamond are spread by fractions.
 
 ## 3. The side point
 
