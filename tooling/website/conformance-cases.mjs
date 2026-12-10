@@ -450,4 +450,27 @@ chart('chart-links-zero', 'A link of weight 0 is an error', ['rendering-chart-li
 chart('chart-links-notarget', 'A record with no target is an error', ['rendering-chart-links §1'], rowsOf([['A', 1]]), { mark: 'arc', target: 'metadata.x_record.to' });
 chart('chart-links-many', 'More than 200 nodes are an error', ['rendering-chart-links §1'], lk(Array.from({ length: 101 }, (_, i) => ['n' + i, 'm' + i, 1])), { mark: 'arc', ...LO });
 
+// 29. Dense charts: heatmap, density heatmap, calendar and word cloud (rendering-chart-dense).
+chart('chart-heatmap', 'A heatmap of two columns by two rows', ['rendering-chart-dense §2'], rowsOf([['Mon', 1, 'A'], ['Tue', 5, 'A'], ['Mon', 3, 'B'], ['Tue', 9, 'B']]), { mark: 'heatmap', ...S });
+chart('chart-heatmap-unit', 'A unit follows the colour scale', ['rendering-chart-dense §2'], rowsOf([['Mon', 1, 'A'], ['Tue', 5, 'A'], ['Mon', 3, 'B'], ['Tue', 9, 'B']]), { mark: 'heatmap', ...S, unit: 'ms' });
+chart('chart-heatmap-missing', 'A missing pair is blank', ['rendering-chart-dense §2'], rowsOf([['Mon', 1, 'A'], ['Tue', 5, 'A'], ['Mon', 3, 'B']]), { mark: 'heatmap', ...S });
+chart('chart-heatmap-flat', 'Equal values take the middle colour', ['rendering-chart-dense §2'], rowsOf([['Mon', 4, 'A'], ['Tue', 4, 'A']]), { mark: 'heatmap', ...S });
+chart('chart-heatmap-duplicate', 'A repeated cell is an error', ['rendering-chart-dense §2'], rowsOf([['Mon', 1, 'A'], ['Mon', 2, 'A']]), { mark: 'heatmap', ...S });
+chart('chart-heatmap-noseries', 'A heatmap needs a series', ['rendering-chart-dense §2'], rowsOf([['Mon', 1], ['Tue', 2]]), { mark: 'heatmap' });
+const XY = [[1, 1], [1.5, 2], [2, 2], [2.5, 3], [3, 3], [3.5, 3], [4, 4], [8, 9], [9, 9], [10, 10]].map(([x, y]) => ({ label: x, value: y }));
+chart('chart-density-heatmap', 'A density heatmap of ten points in 4 by 4 bins', ['rendering-chart-dense §3'], XY, { mark: 'densityheatmap', x_type: 'number', bin_count: 4 });
+chart('chart-density-heatmap-auto', 'The default is 20 by 20 bins', ['rendering-chart-dense §3'], XY, { mark: 'densityheatmap', x_type: 'number' });
+chart('chart-density-heatmap-flat', 'A zero range is unknown', ['rendering-chart-dense §3'], [{ label: 1, value: 2 }, { label: 1, value: 3 }], { mark: 'densityheatmap', x_type: 'number' });
+chart('chart-density-heatmap-bins', 'Fewer than 2 bins is an error', ['rendering-chart-dense §3'], XY, { mark: 'densityheatmap', x_type: 'number', bin_count: 1 });
+const CAL = ['2026-02-27', '2026-02-28', '2026-03-01', '2026-03-02', '2026-03-04', '2026-03-05', '2026-03-08', '2026-03-09'].map((d, i) => ({ label: d, value: [3, 8, 1, 5, 9, 2, 6, 4][i] }));
+chart('chart-calendar', 'A calendar over a month boundary', ['rendering-chart-dense §4'], CAL, { mark: 'calendar', x_type: 'date' });
+chart('chart-calendar-iso', 'iso adds the week numbers', ['rendering-chart-dense §4'], CAL, { mark: 'calendar', x_type: 'date', iso: true });
+chart('chart-calendar-year', 'A calendar over a year boundary', ['rendering-chart-dense §4'], [{ label: '2025-12-29', value: 1 }, { label: '2026-01-04', value: 2 }, { label: '2026-01-05', value: 3 }], { mark: 'calendar', x_type: 'date', iso: true });
+chart('chart-calendar-duplicate', 'Two values for one day are an error', ['rendering-chart-dense §4'], [{ label: '2026-03-01', value: 1 }, { label: '2026-03-01T10:00:00Z', value: 2 }], { mark: 'calendar', x_type: 'date' });
+const WC = rowsOf([['alpha', 10], ['beta', 6], ['gamma', 4], ['delta', 2], ['epsilon', 1]]);
+chart('chart-wordcloud', 'A word cloud of five words', ['rendering-chart-dense §5'], WC, { mark: 'wordcloud' });
+chart('chart-wordcloud-one', 'One word', ['rendering-chart-dense §5'], rowsOf([['alpha', 3]]), { mark: 'wordcloud' });
+chart('chart-wordcloud-zero', 'A weight of 0 is an error', ['rendering-chart-dense §5'], rowsOf([['alpha', 3], ['beta', 0]]), { mark: 'wordcloud' });
+chart('chart-wordcloud-duplicate', 'A repeated word is an error', ['rendering-chart-dense §5'], rowsOf([['alpha', 3], ['alpha', 2]]), { mark: 'wordcloud' });
+
 export default cases;

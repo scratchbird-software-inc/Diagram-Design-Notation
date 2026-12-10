@@ -1,0 +1,29 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "alpha"
+        metadata
+            x_record
+                label "alpha"
+                value 3
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "One word"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                mark "wordcloud"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+        background
+            color "#ffffff"

@@ -1,0 +1,81 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "alpha"
+        metadata
+            x_record
+                label "alpha"
+                value 10
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "beta"
+        metadata
+            x_record
+                label "beta"
+                value 6
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "gamma"
+        metadata
+            x_record
+                label "gamma"
+                value 4
+
+element "conf::r4" as "record"
+    with
+        id "conf::r4"
+        title "delta"
+        metadata
+            x_record
+                label "delta"
+                value 2
+
+element "conf::r5" as "record"
+    with
+        id "conf::r5"
+        title "epsilon"
+        metadata
+            x_record
+                label "epsilon"
+                value 1
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A word cloud of five words"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                    item
+                        id "conf::r4"
+                    item
+                        id "conf::r5"
+                mark "wordcloud"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+        background
+            color "#ffffff"

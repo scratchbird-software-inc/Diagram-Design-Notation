@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 352,
+ "count": 370,
  "cases": [
   {
    "name": "001-card-short",
@@ -2826,6 +2826,150 @@
    "title": "More than 200 nodes are an error",
    "rules": [
     "rendering-chart-links §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "353-chart-heatmap",
+   "title": "A heatmap of two columns by two rows",
+   "rules": [
+    "rendering-chart-dense §2"
+   ],
+   "items": 11
+  },
+  {
+   "name": "354-chart-heatmap-unit",
+   "title": "A unit follows the colour scale",
+   "rules": [
+    "rendering-chart-dense §2"
+   ],
+   "items": 11
+  },
+  {
+   "name": "355-chart-heatmap-missing",
+   "title": "A missing pair is blank",
+   "rules": [
+    "rendering-chart-dense §2"
+   ],
+   "items": 10
+  },
+  {
+   "name": "356-chart-heatmap-flat",
+   "title": "Equal values take the middle colour",
+   "rules": [
+    "rendering-chart-dense §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "357-chart-heatmap-duplicate",
+   "title": "A repeated cell is an error",
+   "rules": [
+    "rendering-chart-dense §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "358-chart-heatmap-noseries",
+   "title": "A heatmap needs a series",
+   "rules": [
+    "rendering-chart-dense §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "359-chart-density-heatmap",
+   "title": "A density heatmap of ten points in 4 by 4 bins",
+   "rules": [
+    "rendering-chart-dense §3"
+   ],
+   "items": 8
+  },
+  {
+   "name": "360-chart-density-heatmap-auto",
+   "title": "The default is 20 by 20 bins",
+   "rules": [
+    "rendering-chart-dense §3"
+   ],
+   "items": 14
+  },
+  {
+   "name": "361-chart-density-heatmap-flat",
+   "title": "A zero range is unknown",
+   "rules": [
+    "rendering-chart-dense §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "362-chart-density-heatmap-bins",
+   "title": "Fewer than 2 bins is an error",
+   "rules": [
+    "rendering-chart-dense §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "363-chart-calendar",
+   "title": "A calendar over a month boundary",
+   "rules": [
+    "rendering-chart-dense §4"
+   ],
+   "items": 20
+  },
+  {
+   "name": "364-chart-calendar-iso",
+   "title": "iso adds the week numbers",
+   "rules": [
+    "rendering-chart-dense §4"
+   ],
+   "items": 23
+  },
+  {
+   "name": "365-chart-calendar-year",
+   "title": "A calendar over a year boundary",
+   "rules": [
+    "rendering-chart-dense §4"
+   ],
+   "items": 17
+  },
+  {
+   "name": "366-chart-calendar-duplicate",
+   "title": "Two values for one day are an error",
+   "rules": [
+    "rendering-chart-dense §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "367-chart-wordcloud",
+   "title": "A word cloud of five words",
+   "rules": [
+    "rendering-chart-dense §5"
+   ],
+   "items": 7
+  },
+  {
+   "name": "368-chart-wordcloud-one",
+   "title": "One word",
+   "rules": [
+    "rendering-chart-dense §5"
+   ],
+   "items": 3
+  },
+  {
+   "name": "369-chart-wordcloud-zero",
+   "title": "A weight of 0 is an error",
+   "rules": [
+    "rendering-chart-dense §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "370-chart-wordcloud-duplicate",
+   "title": "A repeated word is an error",
+   "rules": [
+    "rendering-chart-dense §5"
    ],
    "items": 2
   }
