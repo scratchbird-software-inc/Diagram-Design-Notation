@@ -15,7 +15,7 @@ A distribution chart compares **groups of measurements**.
   does not apply to boxplot`, `chart-box-series`). x must be a category. A group is the records with the same x, the groups in order
   of first appearance, **at most 40** (`Distribution charts are bounded to 40 categories.`, `chart-box-many`). Aggregation does not apply.
 - **The plot** is the common one, (96, 108), 800 by 468. The **y domain is not zero-based**: the lowest to the highest value that
-  is drawn (for a violin, of the densities, section 3); six equal ticks. The y axis is titled `unit` or the `y` binding as written;
+  is drawn (for a violin, of the densities, section 3); six equal ticks. The y axis is titled `unit` or the last dotted part of the `y` binding;
   the x axis has one label for each group, centred in its band, `band = plot.width / n`, group `k` having its centre at
   `x = plot.x + (k + ½) × band`. The axes are the one item of the common chapter.
 - **Colour** `k mod 7` of the palette belongs to group `k`.

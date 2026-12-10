@@ -45,10 +45,10 @@ reverses it, and the order the records were selected in breaks ties. More than *
 **The points.** Each datum becomes a point with an x, a y and a series, by the bindings `x`, `y`, `series`:
 
 - without `x`, or without `y`, nothing can be drawn: `Choose the required x and y channel bindings.`;
-- a **missing** y (absent or null) is by default an error naming the record (`Record R has an invalid y value; numeric strings are
-  not coerced.`); `missing` `skip` leaves the record out; `missing` `gap` keeps it as a gap for the marks that can show one
-  (bar, line, area, point). A y that is not a finite number, **including a number written as text**, is the same error: nothing is
-  converted;
+- a **missing** y (absent or null) is by default an error naming the record and the field (`Record R has no value for y (field F).`);
+  `missing` `skip` leaves the record out; `missing` `gap` keeps it as a gap for the marks that can show one (bar, line, area, point). A y that
+  is not a finite number, **including a number written as text**, is the error `Record R has a y value that is not a number (field F).`:
+  nothing is converted;
 - x is a text or a finite number for `category`, a finite number for `number`, and for `date` an ISO date (`2026-12-09`) or a
   date with a time and a zone, read as a time; anything else is an error;
 - a series is a text or a finite number; anything else is an error;
@@ -81,11 +81,12 @@ multiplied by the view's `style.font_size / 16`, and text is drawn in the view's
 
 The **axes** are one item, named "Chart axes", drawn in this order (a text starts at its x unless it says centred or ending):
 
-1. the **title of the y axis**, at `(plot.x, plot.y − 12)`, size 11: the `unit` when it is set, else the `y` binding as written;
+1. the **title of the y axis**, at `(plot.x, plot.y − 12)`, size 11: the `unit` when it is set, else the **last dotted part of the `y` binding** (`value` for `metadata.x_record.value`);
 2. the **axis lines**: the path `M plot.x,plot.y V plot.bottom H plot.right`, `#64748b`, 1.5 wide;
 3. **six horizontal lines** and tick labels, for `i` from 0 to 5: a line at `y = plot.bottom − i / 5 × plot.height` from `plot.x` to
-   `plot.right` in `#e2e8f0`, 1.5 wide, and the label of the value `interpolate(low, high, i / 5)` ending at `(plot.x − 6, y + 4)`,
-   size 10;
+   `plot.right` in `#e2e8f0`, **1 wide**, and the label of the value `interpolate(low, high, i / 5)` ending at `(plot.x − 6, y + 4)`,
+   size 10; then, **when the domain has both negative and positive values**, one more line at the height of 0, `M plot.x,y₀ H plot.right`,
+   `#64748b`, 1.5 wide (the colour and width of the axis lines);
 4. for categories, the **label of each category** centred at `(plot.x + (k + ½) × plot.width / n, plot.bottom + 18)`, size 10 (k from
    0 and n the number of categories); for number and date axes, six labels centred at `plot.x + i / 5 × plot.width` (dates written
    as `YYYY-MM-DD`).
@@ -111,14 +112,11 @@ from `plot.bottom` (the low end) to `plot.top` (the high end).
 - A **caption** is a note under the chart (some kinds add one, 11 on 16, `#53657D`): at `x = allocated x + 16` and at `y` the
   larger of `allocated bottom − 10` and `(the bottom of every item so far) + 20`, wrapped to `width − 32` on spaces, 16 apart.
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **The y axis is titled with the binding as written** (`metadata.x_record.value`) when no `unit` is given; a title or the bare
-   field name would read better.
-2. **The ticks are not rounded**: a domain of 0 to 7 has ticks at 1.4, 2.8, 4.2, …. Tidy ticks (1, 2, 3, …) would change every chart.
-3. **There is no axis title on the x axis** and no title for a legend.
-4. **A zero line is not drawn** when the domain has negative values; the bars hang from zero but the only line is the bottom of the
-   plot.
-5. **The gridlines are as heavy as the axis** (both 1.5 wide).
-6. **The error for a missing value names the record but not the field**, and says "numeric strings are not coerced" even when the
-   value is simply absent.
+1. **The y axis is titled with the last dotted part of its binding** (`value` for `metadata.x_record.value`) when no `unit` is given (section 3).
+2. **The ticks stay unrounded**: tidy ticks would change every chart; they can come later as an option.
+3. **There is no x axis title and no legend title**, as intended: category labels name the x axis and the legend names the series.
+4. **A zero line is drawn** when the domain has both negative and positive values (section 3).
+5. **The gridlines are 1 wide**, the axes 1.5 (section 3).
+6. **A missing y and a y that is not a number have two messages that name the field** (section 2).

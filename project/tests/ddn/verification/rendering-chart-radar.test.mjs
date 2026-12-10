@@ -38,7 +38,7 @@ test('a radar: rings, axes and closed polygons', () => {
 });
 test('a radar without a series, and with a unit', () => {
     const s = load('chart-radar-single');
-    assert.equal(texts(views(s)[0])[0].text, 'metadata.x_record.value');
+    assert.equal(texts(views(s)[0])[0].text, 'value');
     assert.equal(paths(marks(s)[0])[0].d, 'M496,243.72L692.56,342L496,489.42L446.86,342Z');
     assert.equal(caption(load('chart-radar-unit')), 'Shared radial scale: 0–8 pts.');
 });
@@ -92,4 +92,10 @@ test('errors are shown as text', () => {
         ['chart-candle-number', 'Candlestick x must be category or UTC date.'],
         ['chart-candle-duplicate', 'Duplicate coordinates require an applicable explicit aggregation.'],
     ]) assert.equal(message(load(slug)), text, slug);
+});
+
+test('a candlestick y axis is titled with the unit, or nothing', () => {
+    const title = slug => texts(views(load(slug))[0])[0].text;
+    assert.equal(title('chart-candle-unit'), 'USD');
+    assert.equal(title('chart-candle'), '');
 });

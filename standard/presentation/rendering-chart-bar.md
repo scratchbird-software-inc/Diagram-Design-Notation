@@ -90,7 +90,7 @@ All come from the conformance cases `chart-bar*`, tested by `rendering-chart-bar
    centred at 229.33, 496 and 762.67 and have colours blue, green and orange.
 2. **A unit** (`chart-bar-unit`): the y axis is titled `ms` instead of the binding.
 3. **A negative value** (`chart-bar-negative`; 3, −2, 5): the domain is [−2, 5]; zero is at `576 − 2 / 7 × 468 = 442.29`; the second bar
-   hangs from there to 576.
+   hangs from there to 576, and the **zero line** `M96,442.286 H896` is drawn (`#64748b`, 1.5 wide).
 4. **One bar** (`chart-bar-one`): the band is the whole 800, so the bar is 639 wide at x = 176; the domain is [0, 4].
 5. **All zero** (`chart-bar-zero`): the domain is [0, 1] and both bars have height 0 at y = 576.
 6. **Grouped** (`chart-bar-group`): the band is 400 and the bars 159 wide: series A starts at `296 − 160 = 136` and series B at 296.
