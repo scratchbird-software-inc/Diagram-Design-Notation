@@ -289,4 +289,30 @@ chart('chart-layers', 'A bar layer and a line layer', ['rendering-chart-line §8
 chart('chart-trend-loess', 'A local (LOESS) trend', ['rendering-chart-line §7'], num([[1, 2], [2, 3], [3, 5], [4, 4], [5, 7]]), { mark: 'point', x_type: 'number', trend: { method: 'loess' } });
 chart('chart-trend-hidden', 'trend show false draws no trend', ['rendering-chart-line §7'], num([[1, 2], [2, 3], [3, 5]]), { mark: 'point', x_type: 'number', trend: { method: 'linear', show: false } });
 
+// 22. Pie, donut, funnel and gauge charts (rendering-chart-pie).
+const ABC = rowsOf([['A', 30], ['B', 20], ['C', 50]]);
+chart('chart-pie', 'A pie of three shares', ['rendering-chart-pie §2'], ABC, { mark: 'pie' });
+chart('chart-pie-small', 'A slice under 5 percent has no label', ['rendering-chart-pie §2'], rowsOf([['A', 96], ['B', 4]]), { mark: 'pie' });
+chart('chart-pie-one', 'One slice is a whole circle', ['rendering-chart-pie §2'], rowsOf([['A', 7]]), { mark: 'pie' });
+chart('chart-pie-zero', 'A zero slice is not drawn', ['rendering-chart-pie §2'], rowsOf([['A', 5], ['B', 0], ['C', 5]]), { mark: 'pie' });
+chart('chart-pie-unit', 'A unit follows the values', ['rendering-chart-pie §3'], ABC, { mark: 'pie', unit: 'ms' });
+chart('chart-pie-sum', 'aggregate sum adds records of one label', ['rendering-chart-pie §1'], rowsOf([['A', 10], ['A', 20], ['B', 30]]), { mark: 'pie', aggregate: 'sum' });
+chart('chart-pie-negative', 'A negative value is an error', ['rendering-chart-pie §1'], rowsOf([['A', 10], ['B', -2]]), { mark: 'pie' });
+chart('chart-pie-total', 'A zero total is an error', ['rendering-chart-pie §1'], rowsOf([['A', 0], ['B', 0]]), { mark: 'pie' });
+chart('chart-pie-series', 'A pie with a series is an error', ['rendering-chart-pie §1'], rowsOf([['A', 10, 'S'], ['B', 5, 'S']]), { mark: 'pie', ...S });
+chart('chart-pie-duplicate', 'Two records of one label are an error', ['rendering-chart-pie §1'], rowsOf([['A', 10], ['A', 20]]), { mark: 'pie' });
+chart('chart-donut', 'A donut of three shares', ['rendering-chart-pie §4'], ABC, { mark: 'donut' });
+chart('chart-donut-inner', 'inner_radius sets the hole', ['rendering-chart-pie §4'], ABC, { mark: 'donut', inner_radius: 40 });
+chart('chart-donut-wide', 'A hole larger than 90 percent is cut to 90 percent', ['rendering-chart-pie §4'], ABC, { mark: 'donut', inner_radius: 900 });
+chart('chart-funnel', 'A funnel of four stages', ['rendering-chart-pie §5'], rowsOf([['Visit', 1000], ['Sign up', 600], ['Trial', 300], ['Pay', 90]]), { mark: 'funnel' });
+chart('chart-funnel-unit', 'A unit follows the stage values', ['rendering-chart-pie §5'], rowsOf([['Visit', 1000], ['Pay', 90]]), { mark: 'funnel', unit: 'users' });
+chart('chart-funnel-many', 'Many stages keep a minimum height of 20', ['rendering-chart-pie §5'], rowsOf([['a', 90], ['b', 80], ['c', 70], ['d', 60], ['e', 50], ['f', 40], ['g', 30], ['h', 20]]), { mark: 'funnel' });
+chart('chart-funnel-one', 'One stage is an error', ['rendering-chart-pie §5'], rowsOf([['Visit', 1000]]), { mark: 'funnel' });
+chart('chart-funnel-negative', 'A negative stage is an error', ['rendering-chart-pie §5'], rowsOf([['Visit', 10], ['Pay', -1]]), { mark: 'funnel' });
+chart('chart-gauge', 'A gauge at 62 percent', ['rendering-chart-pie §6'], rowsOf([['CPU', 62]]), { mark: 'gauge' });
+chart('chart-gauge-target', 'A gauge with a target mark', ['rendering-chart-pie §6'], rowsOf([['CPU', 62]]), { mark: 'gauge', target: 80 });
+chart('chart-gauge-zero', 'A gauge at zero', ['rendering-chart-pie §6'], rowsOf([['CPU', 0]]), { mark: 'gauge' });
+chart('chart-gauge-range', 'A value above 100 is an error', ['rendering-chart-pie §6'], rowsOf([['CPU', 120]]), { mark: 'gauge' });
+chart('chart-gauge-two', 'Two values are an error', ['rendering-chart-pie §6'], rowsOf([['CPU', 20], ['Disk', 30]]), { mark: 'gauge' });
+
 export default cases;

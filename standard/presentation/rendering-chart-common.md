@@ -16,7 +16,7 @@ A chart view has a profile of the `chart.*` family and **no elements of its own 
 | `records` | the records to draw: a list of references (a single reference is a list of one); without it, the view's `selection.include` |
 | `mark` | the kind of mark (`bar` for `chart.basic@1`; the chart kinds are the other chapters) |
 | `x`, `y` | the **bindings**: the key of the field that gives the coordinate (section 2) |
-| `series` | the binding of the series label (bar, line, area, point, pie, donut, radar, heatmap, parallel coordinates) |
+| `series` | the binding of the series label (bar, line, area, point, radar, heatmap, parallel coordinates; a pie, donut, funnel or gauge rejects it) |
 | `unit` | a text naming the unit of y; it is the title of the y axis |
 | `x_type` | `category` (the default for bars), `number` or `date` |
 | `aggregate`, `order`, `filter`, `missing`, `transform`, `width`, `height` | sections 2 and 3 |

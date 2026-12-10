@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 226,
+ "count": 249,
  "cases": [
   {
    "name": "001-card-short",
@@ -1820,6 +1820,190 @@
     "rendering-chart-line §7"
    ],
    "items": 5
+  },
+  {
+   "name": "227-chart-pie",
+   "title": "A pie of three shares",
+   "rules": [
+    "rendering-chart-pie §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "228-chart-pie-small",
+   "title": "A slice under 5 percent has no label",
+   "rules": [
+    "rendering-chart-pie §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "229-chart-pie-one",
+   "title": "One slice is a whole circle",
+   "rules": [
+    "rendering-chart-pie §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "230-chart-pie-zero",
+   "title": "A zero slice is not drawn",
+   "rules": [
+    "rendering-chart-pie §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "231-chart-pie-unit",
+   "title": "A unit follows the values",
+   "rules": [
+    "rendering-chart-pie §3"
+   ],
+   "items": 6
+  },
+  {
+   "name": "232-chart-pie-sum",
+   "title": "aggregate sum adds records of one label",
+   "rules": [
+    "rendering-chart-pie §1"
+   ],
+   "items": 5
+  },
+  {
+   "name": "233-chart-pie-negative",
+   "title": "A negative value is an error",
+   "rules": [
+    "rendering-chart-pie §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "234-chart-pie-total",
+   "title": "A zero total is an error",
+   "rules": [
+    "rendering-chart-pie §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "235-chart-pie-series",
+   "title": "A pie with a series is an error",
+   "rules": [
+    "rendering-chart-pie §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "236-chart-pie-duplicate",
+   "title": "Two records of one label are an error",
+   "rules": [
+    "rendering-chart-pie §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "237-chart-donut",
+   "title": "A donut of three shares",
+   "rules": [
+    "rendering-chart-pie §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "238-chart-donut-inner",
+   "title": "inner_radius sets the hole",
+   "rules": [
+    "rendering-chart-pie §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "239-chart-donut-wide",
+   "title": "A hole larger than 90 percent is cut to 90 percent",
+   "rules": [
+    "rendering-chart-pie §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "240-chart-funnel",
+   "title": "A funnel of four stages",
+   "rules": [
+    "rendering-chart-pie §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "241-chart-funnel-unit",
+   "title": "A unit follows the stage values",
+   "rules": [
+    "rendering-chart-pie §5"
+   ],
+   "items": 4
+  },
+  {
+   "name": "242-chart-funnel-many",
+   "title": "Many stages keep a minimum height of 20",
+   "rules": [
+    "rendering-chart-pie §5"
+   ],
+   "items": 10
+  },
+  {
+   "name": "243-chart-funnel-one",
+   "title": "One stage is an error",
+   "rules": [
+    "rendering-chart-pie §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "244-chart-funnel-negative",
+   "title": "A negative stage is an error",
+   "rules": [
+    "rendering-chart-pie §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "245-chart-gauge",
+   "title": "A gauge at 62 percent",
+   "rules": [
+    "rendering-chart-pie §6"
+   ],
+   "items": 3
+  },
+  {
+   "name": "246-chart-gauge-target",
+   "title": "A gauge with a target mark",
+   "rules": [
+    "rendering-chart-pie §6"
+   ],
+   "items": 3
+  },
+  {
+   "name": "247-chart-gauge-zero",
+   "title": "A gauge at zero",
+   "rules": [
+    "rendering-chart-pie §6"
+   ],
+   "items": 3
+  },
+  {
+   "name": "248-chart-gauge-range",
+   "title": "A value above 100 is an error",
+   "rules": [
+    "rendering-chart-pie §6"
+   ],
+   "items": 2
+  },
+  {
+   "name": "249-chart-gauge-two",
+   "title": "Two values are an error",
+   "rules": [
+    "rendering-chart-pie §6"
+   ],
+   "items": 2
   }
  ]
 }
