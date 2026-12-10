@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::rk" as "network.rack"
+    with
+        id "conf::rk"
+        title "Rack A"
+        metadata
+            x_rack
+                units 42
+
+element "conf::s1" as "network.server"
+    with
+        id "conf::s1"
+        title "Server"
+        metadata
+            x_rack
+                unit 20
+
+view "view" as "network.rack@1"
+    with
+        id "view"
+        title "A tall rack of 42 units"
+        selection
+            include
+                item
+                    id "conf::rk"
+                item
+                    id "conf::s1"
+        regions
+            item
+                id "g1"
+                name "Rack"
+                scope
+                    id "conf::rk"
+                members
+                    item
+                        id "conf::s1"
+        background
+            color "#ffffff"

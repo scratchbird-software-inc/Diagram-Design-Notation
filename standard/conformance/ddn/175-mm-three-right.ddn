@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Plan"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Scope"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "In"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Out"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Later"
+
+relation "conf::q1" as "assoc"
+    with
+        id "conf::q1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::q2" as "assoc"
+    with
+        id "conf::q2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::q3" as "assoc"
+    with
+        id "conf::q3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a2"
+
+relation "conf::q4" as "assoc"
+    with
+        id "conf::q4"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a3"
+
+view "view" as "mindmap.basic@1"
+    with
+        id "view"
+        title "Three sub-topics share the right side of a topic"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::q1"
+                item
+                    id "conf::q2"
+                item
+                    id "conf::q3"
+                item
+                    id "conf::q4"
+        background
+            color "#ffffff"

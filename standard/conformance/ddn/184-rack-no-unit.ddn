@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::rk" as "network.rack"
+    with
+        id "conf::rk"
+        title "Rack A"
+        metadata
+            x_rack
+                units 4
+
+element "conf::s1" as "network.server"
+    with
+        id "conf::s1"
+        title "Loose"
+
+view "view" as "network.rack@1"
+    with
+        id "view"
+        title "A device with no unit is laid out as an ordinary node"
+        selection
+            include
+                item
+                    id "conf::rk"
+                item
+                    id "conf::s1"
+        regions
+            item
+                id "g1"
+                name "Rack"
+                scope
+                    id "conf::rk"
+                members
+                    item
+                        id "conf::s1"
+        background
+            color "#ffffff"

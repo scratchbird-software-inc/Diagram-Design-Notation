@@ -1,0 +1,17 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Plan"
+
+view "view" as "mindmap.basic@1"
+    with
+        id "view"
+        title "A mind map of one topic"
+        selection
+            include
+                item
+                    id "conf::r"
+        background
+            color "#ffffff"
