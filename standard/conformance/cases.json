@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 340,
+ "count": 352,
  "cases": [
   {
    "name": "001-card-short",
@@ -2730,6 +2730,102 @@
    "title": "A depth over 3 is an error",
    "rules": [
     "rendering-chart-hierarchy §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "341-chart-sankey",
+   "title": "A Sankey of four flows",
+   "rules": [
+    "rendering-chart-links §2"
+   ],
+   "items": 10
+  },
+  {
+   "name": "342-chart-sankey-unit",
+   "title": "A unit follows the node totals",
+   "rules": [
+    "rendering-chart-links §2"
+   ],
+   "items": 10
+  },
+  {
+   "name": "343-chart-sankey-one",
+   "title": "One flow",
+   "rules": [
+    "rendering-chart-links §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "344-chart-sankey-cycle",
+   "title": "A cycle is an error",
+   "rules": [
+    "rendering-chart-links §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "345-chart-arc",
+   "title": "An arc diagram with arcs above and below",
+   "rules": [
+    "rendering-chart-links §3"
+   ],
+   "items": 11
+  },
+  {
+   "name": "346-chart-force",
+   "title": "A force-directed layout",
+   "rules": [
+    "rendering-chart-links §4"
+   ],
+   "items": 10
+  },
+  {
+   "name": "347-chart-edgebundle",
+   "title": "An edge bundle on a two-level hierarchy",
+   "rules": [
+    "rendering-chart-links §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "348-chart-edgebundle-deep",
+   "title": "More than three levels are an error",
+   "rules": [
+    "rendering-chart-links §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "349-chart-links-self",
+   "title": "A link to itself is an error",
+   "rules": [
+    "rendering-chart-links §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "350-chart-links-zero",
+   "title": "A link of weight 0 is an error",
+   "rules": [
+    "rendering-chart-links §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "351-chart-links-notarget",
+   "title": "A record with no target is an error",
+   "rules": [
+    "rendering-chart-links §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "352-chart-links-many",
+   "title": "More than 200 nodes are an error",
+   "rules": [
+    "rendering-chart-links §1"
    ],
    "items": 2
   }

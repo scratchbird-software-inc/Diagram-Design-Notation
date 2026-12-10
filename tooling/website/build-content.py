@@ -390,7 +390,8 @@ RENDERING = [
         ('rendering-chart-quality.md', 'chart-quality', 'Histogram, Pareto and waterfall charts (the quality transforms).'),
         ('rendering-chart-samples.md', 'chart-samples', 'Sample charts: histogram, density, Q–Q and quantile dots.'),
         ('rendering-chart-distributions.md', 'chart-distributions', 'Distribution charts: box, violin, dot plot and beeswarm.'),
-        ('rendering-chart-hierarchy.md', 'chart-hierarchy', 'Hierarchy charts: treemap, trees, sunburst, circle packing and packed bubbles.')]),
+        ('rendering-chart-hierarchy.md', 'chart-hierarchy', 'Hierarchy charts: treemap, trees, sunburst, circle packing and packed bubbles.'),
+        ('rendering-chart-links.md', 'chart-links', 'Link charts: Sankey, arc, force and edge bundle.')]),
     ('Reference tables', [
         ('reference/shapes.md', 'reference-shapes', 'The reference geometry of every element shape, drawn by the reference code.'),
         ('reference/roles.md', 'reference-roles', 'Every element and relation role with its drawing.'),
