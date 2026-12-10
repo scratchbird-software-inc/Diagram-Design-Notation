@@ -1,0 +1,505 @@
+{
+ "case": "347-chart-edgebundle",
+ "title": "An edge bundle on a two-level hierarchy",
+ "rules": [
+  "rendering-chart-links §5"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 710
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 710
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chart.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "An edge bundle on a two-level hierarchy",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,680H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chart.basic@1",
+       "x": 20,
+       "y": 698,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 104,
+    "y": 90,
+    "width": 752,
+    "height": 490
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M595.206,176.433Q573.204,304.716 526.602,319.858Q480,335 451.199,374.642Q422.397,414.284 451.199,472.642L480,531",
+     "paint": {
+      "fill": "none",
+      "stroke": "#337DB7",
+      "stroke-width": 2.875,
+      "stroke-opacity": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 104,
+    "y": 90,
+    "width": 752,
+    "height": 490
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M666.407,395.567Q573.204,304.716 526.602,319.858Q480,335 451.199,374.642Q422.397,414.284 357.995,404.925L293.593,395.567",
+     "paint": {
+      "fill": "none",
+      "stroke": "#34976E",
+      "stroke-width": 2.25,
+      "stroke-opacity": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::r3",
+   "layer": "content",
+   "bounds": {
+    "x": 104,
+    "y": 90,
+    "width": 752,
+    "height": 490
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M595.206,176.433Q573.204,304.716 619.805,350.142L666.407,395.567",
+     "paint": {
+      "fill": "none",
+      "stroke": "#AC6538",
+      "stroke-width": 1.625,
+      "stroke-opacity": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::r4",
+   "layer": "content",
+   "bounds": {
+    "x": 104,
+    "y": 90,
+    "width": 752,
+    "height": 490
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M480,531Q422.397,414.284 451.199,374.642Q480,335 451.199,295.358Q422.397,255.716 393.596,216.075L364.794,176.433",
+     "paint": {
+      "fill": "none",
+      "stroke": "#8259B1",
+      "stroke-width": 3.5,
+      "stroke-opacity": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 591.706,
+    "y": 159.724,
+    "width": 16.73,
+    "height": 20.208
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 591.706,
+      "y": 172.933,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#1E2D43",
+      "stroke": "#fff",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "a",
+       "x": 602.259,
+       "y": 170.724,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "start"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 476.5,
+    "y": 527.5,
+    "width": 9.784,
+    "height": 22.25
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 476.5,
+      "y": 527.5,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#1E2D43",
+      "stroke": "#fff",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "c",
+       "x": 480,
+       "y": 547,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "start"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 662.907,
+    "y": 392.067,
+    "width": 21.648,
+    "height": 13.958
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 662.907,
+      "y": 392.067,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#1E2D43",
+      "stroke": "#fff",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "b",
+       "x": 677.82,
+       "y": 403.276,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "start"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 275.445,
+    "y": 392.067,
+    "width": 21.648,
+    "height": 13.958
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 290.093,
+      "y": 392.067,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#1E2D43",
+      "stroke": "#fff",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "d",
+       "x": 282.18,
+       "y": 403.276,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r4",
+   "layer": "content",
+   "bounds": {
+    "x": 351.328,
+    "y": 159.724,
+    "width": 16.966,
+    "height": 20.208
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 361.294,
+      "y": 172.933,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#1E2D43",
+      "stroke": "#fff",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "e",
+       "x": 357.741,
+       "y": 170.724,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 626,
+    "width": 483.64,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Links follow smooth paths through their lowest common ancestor; thickness encodes weight.",
+       "x": 48,
+       "y": 638,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#53657D"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

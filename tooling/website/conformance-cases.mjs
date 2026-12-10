@@ -432,4 +432,22 @@ chart('chart-hierarchy-total', 'A zero total is an error', ['rendering-chart-hie
 chart('chart-hierarchy-negative', 'A negative weight is an error', ['rendering-chart-hierarchy §1'], rowsOf([['A', 5], ['B', -1]]), { mark: 'treemap' });
 chart('chart-hierarchy-depth', 'A depth over 3 is an error', ['rendering-chart-hierarchy §1'], HH, { mark: 'treemap', depth: 4 });
 
+// 28. Link charts: sankey, arc, force and edge bundle (rendering-chart-links).
+const lk = (triples) => triples.map(([label, to, value]) => ({ label, to, value }));
+const LO = { target: 'metadata.x_record.to' };
+const LL = lk([['A', 'B', 5], ['A', 'C', 3], ['B', 'D', 4], ['C', 'D', 2]]);
+chart('chart-sankey', 'A Sankey of four flows', ['rendering-chart-links §2'], LL, { mark: 'sankey', ...LO });
+chart('chart-sankey-unit', 'A unit follows the node totals', ['rendering-chart-links §2'], LL, { mark: 'sankey', ...LO, unit: 'GB' });
+chart('chart-sankey-one', 'One flow', ['rendering-chart-links §2'], lk([['A', 'B', 5]]), { mark: 'sankey', ...LO });
+chart('chart-sankey-cycle', 'A cycle is an error', ['rendering-chart-links §2'], lk([['A', 'B', 1], ['B', 'A', 1]]), { mark: 'sankey', ...LO });
+chart('chart-arc', 'An arc diagram with arcs above and below', ['rendering-chart-links §3'], LL, { mark: 'arc', ...LO });
+chart('chart-force', 'A force-directed layout', ['rendering-chart-links §4'], LL, { mark: 'force', ...LO });
+const EB = lk([['g1.a', 'g2.c', 3], ['g1.b', 'g2.d', 2], ['g1.a', 'g1.b', 1], ['g2.c', 'g3.e', 4]]);
+chart('chart-edgebundle', 'An edge bundle on a two-level hierarchy', ['rendering-chart-links §5'], EB, { mark: 'edgebundle', ...LO });
+chart('chart-edgebundle-deep', 'More than three levels are an error', ['rendering-chart-links §5'], lk([['a.b.c.d', 'x', 1]]), { mark: 'edgebundle', ...LO });
+chart('chart-links-self', 'A link to itself is an error', ['rendering-chart-links §1'], lk([['A', 'A', 1]]), { mark: 'sankey', ...LO });
+chart('chart-links-zero', 'A link of weight 0 is an error', ['rendering-chart-links §1'], lk([['A', 'B', 0]]), { mark: 'arc', ...LO });
+chart('chart-links-notarget', 'A record with no target is an error', ['rendering-chart-links §1'], rowsOf([['A', 1]]), { mark: 'arc', target: 'metadata.x_record.to' });
+chart('chart-links-many', 'More than 200 nodes are an error', ['rendering-chart-links §1'], lk(Array.from({ length: 101 }, (_, i) => ['n' + i, 'm' + i, 1])), { mark: 'arc', ...LO });
+
 export default cases;
