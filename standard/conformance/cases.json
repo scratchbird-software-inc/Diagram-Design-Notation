@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 303,
+ "count": 305,
  "cases": [
   {
    "name": "001-card-short",
@@ -2436,6 +2436,22 @@
     "rendering-chart-samples §5"
    ],
    "items": 23
+  },
+  {
+   "name": "304-chart-hist-category",
+   "title": "A sample chart with a category x is an error",
+   "rules": [
+    "rendering-chart-samples §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "305-chart-hist-normalize-true",
+   "title": "normalize true is probability",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 7
   }
  ]
 }

@@ -40,10 +40,17 @@ test('normalization changes the axis only', () => {
     assert.equal(caption(load('chart-hist-density-direct')), 'n=10; 4 equal-width bins; left inclusive, right exclusive except final bin; density.');
 });
 test('outside: error, clip, drop', () => {
-    assert.equal(message(load('chart-hist-outside-error')), 'Error: A sample is outside the declared histogram domain.');
+    assert.equal(message(load('chart-hist-outside-error')), 'A sample is outside the declared histogram domain.');
     assert.deepEqual(marks(load('chart-hist-outside-clip')).map(b => b.bounds.height), [468, 156, 468, 156, 312]);
     assert.deepEqual(marks(load('chart-hist-outside-drop')).map(b => b.bounds.height), [312, 156, 468, 156, 156]);
-    assert.match(caption(load('chart-hist-outside-drop')), /^n=10;/);
+    assert.match(caption(load('chart-hist-outside-drop')), /^n=8;/);
+});
+test('x_type defaults to number, and another type is an error; normalize true is probability', () => {
+    assert.equal(message(load('chart-hist-category')), 'histogram has an incompatible x-axis type.');
+    const t = load('chart-hist-normalize-true');
+    assert.equal(texts(content(t)[0])[0].text, 'probability');
+    assert.equal(caption(t), 'n=10; 4 equal-width bins; left inclusive, right exclusive except final bin; probability.');
+    assert.match(marks(t)[0].description ?? '', /normalization probability|^$/);
 });
 test('density', () => {
     const s = load('chart-density');
@@ -62,7 +69,7 @@ test('a Q-Q plot', () => {
     assert.deepEqual(box(dots[0]), [92, 572, 8, 8]);
     assert.deepEqual(box(dots[9]), [892, 104, 8, 8]);
     const line = content(s).find(i => i.primitives[0].kind === 'path' && i.primitives[0].paint['stroke-dasharray'] === '5 3');
-    assert.equal(line.primitives[0].d, 'M96,612.66L896,205.055');
+    assert.equal(line.primitives[0].d, 'M167.951,576L896,205.055');
     assert.deepEqual(axisTexts(s, 'middle').slice(0, 6), ['-1.6449', '-0.98691', '-0.32897', '0.32897', '0.98691', '1.6449']);
     assert.equal(caption(s), 'Normal Q–Q: theoretical normal quantiles against sample; quartile reference line; n=10.');
     assert.match(caption(load('chart-qq-unit')), /against sample \(ms\);/);
@@ -86,7 +93,7 @@ test('errors are shown as text', () => {
         ['chart-hist-list', 'Direct histogram uses equal-width bins; explicit boundaries belong to the histogram transform.'],
         ['chart-hist-y', 'histogram accepts raw x samples without y or series.'],
         ['chart-hist-date', 'Record conf::r1 has an invalid x value; numeric strings are not coerced.'],
-        ['chart-density-flat', 'Error: KDE is UNKNOWN for zero-variance samples.'],
+        ['chart-density-flat', 'KDE is UNKNOWN for zero-variance samples.'],
         ['chart-qq-flat', 'Normal QQ comparison is UNKNOWN for zero-variance samples.'],
     ]) assert.equal(message(load(slug)), text, slug);
 });

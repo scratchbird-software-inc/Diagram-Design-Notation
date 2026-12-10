@@ -40,6 +40,8 @@ export const scale = (domain: readonly number[], range: readonly number[]) => {
     const magnitude = Math.max(Math.abs(domain[0]!), Math.abs(domain[1]!), 1), low = domain[0]! / magnitude, span = domain[1]! / magnitude - low;
     return (value: number) => range[0]! + (value / magnitude - low) / span * (range[1]! - range[0]!);
 };
+/** The text of a caught error: its message only, without the class name that String() would add. */
+export const errorText = (error: unknown): string => error instanceof Error ? error.message : String(error);
 export const numberLabel = (n: number) => Number(n.toPrecision(5)).toString();
 export const box = (bounds: Bounds, fill = '#fff', stroke = '#cbd5e1', extra: Record<string, Json> = {}): Primitive => ({ kind: 'rect', bounds, paint: { fill, stroke, 'stroke-width': 1, rx: 0, ry: 0, ...extra } });
 export const ellipse = (x: number, y: number, r: number, fill = colors[0]!, extra: Record<string, Json> = {}): Primitive => ({ kind: 'ellipse', bounds: { x: x - r, y: y - r, width: r * 2, height: r * 2 }, paint: { fill, stroke: '#fff', 'stroke-width': 1, ...extra } });

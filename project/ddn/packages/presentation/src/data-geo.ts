@@ -1,7 +1,7 @@
 import type { Bounds, Primitive } from '@ddn/types';
 import { array, object, str, num, pathValue, refKey, type DataRecord } from './model.js';
 import { matrixEncoding } from './data-encoding.js';
-import { DataScene, type Datum, finite, extent, ellipse, path, pointsPath, colors, label, numberLabel } from './data-common.js';
+import { DataScene, type Datum, finite, extent, ellipse, path, pointsPath, colors, label, numberLabel, errorText } from './data-common.js';
 export type Coordinate = [
     number,
     number
@@ -219,7 +219,7 @@ export function drawGeo(scene: DataScene, supplied?: ReadonlyMap<string, unknown
         geo = features(raw, method === 'cartesian');
     }
     catch (error) {
-        scene.issue(String(error));
+        scene.issue(errorText(error));
         return;
     }
     let count = 0;

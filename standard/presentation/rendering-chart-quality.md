@@ -23,8 +23,8 @@ from raw samples without boundaries is specified there too). The records, the bi
   tick labels of the y axis end at `plot.x − 6` = 78 (as before) and that **the y axis is titled with `unit` or the `y` binding as
   written**. The y domain is zero-based, six equal ticks.
 - **Errors** are those of the data (section 1 of the common chapter) and, for the three operations, a message from the operation
-  itself. An operation error is shown as text at (40, 82) with the word **`Error: `** in front of it
-  (`Error: A sample is outside the declared histogram boundaries.`), and nothing else is drawn.
+  itself. An operation error is shown as text at (40, 82), **the message alone** (`A sample is outside the declared histogram
+  boundaries.`), and nothing else is drawn.
 - The **caption** is below.
 
 ## 2. Histogram
@@ -107,7 +107,7 @@ All come from the conformance cases named above, tested by `rendering-chart-qual
 
 1. **The quality charts have a different plot** from the other charts (84 and 786 wide against 96 and 800), so a Pareto and a bar
    chart of the same data do not line up.
-2. **Operation errors carry the word `Error: `** in front, and only the first message is shown; the data errors have no such prefix.
+2. **Decided (owner, 2026-12-10): operation errors are the message alone**, with no `Error: ` in front, as the data errors are; only the first message is shown.
 3. **The histogram's bars are 96 % of their bins**, so there is a small gap between them, starting flush at the boundary; the usual
    histogram has no gap.
 4. **A Pareto's bars are all different colours**, though they are one measure; the cumulative scale is shown only by the labels at the

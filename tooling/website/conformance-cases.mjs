@@ -361,7 +361,7 @@ chart('chart-quality-series', 'A quality transform does not take a series', ['re
 
 // 25. Sample charts: histogram, density, Q-Q and quantile dots (rendering-chart-samples).
 const samp = (values) => values.map((v, i) => ({ label: 's' + (i + 1), value: v }));
-const SO = { x: 'metadata.x_record.value', y: undefined, x_type: 'number' };
+const SO = { x: 'metadata.x_record.value', y: undefined };
 const SV = samp([2, 3, 3, 4, 5, 5, 5, 6, 8, 9]);
 chart('chart-hist-auto', 'A histogram with the automatic bin count', ['rendering-chart-samples §2'], SV, { mark: 'histogram', ...SO });
 chart('chart-hist-count', 'bin_count sets the number of bins', ['rendering-chart-samples §2'], SV, { mark: 'histogram', ...SO, bin_count: 4 });
@@ -375,7 +375,7 @@ chart('chart-hist-outside-drop', 'outside drop leaves it out', ['rendering-chart
 chart('chart-hist-flat', 'Equal samples get a domain of one unit', ['rendering-chart-samples §2'], samp([4, 4, 4]), { mark: 'histogram', ...SO });
 chart('chart-hist-one', 'One sample is too few', ['rendering-chart-samples §1'], samp([4]), { mark: 'histogram', ...SO });
 chart('chart-hist-list', 'A list of boundaries belongs to the transform', ['rendering-chart-samples §2'], SV, { mark: 'histogram', ...SO, bins: [0, 5, 10] });
-chart('chart-hist-y', 'A sample chart takes no y binding', ['rendering-chart-samples §1'], SV, { mark: 'histogram', x: 'metadata.x_record.value', x_type: 'number' });
+chart('chart-hist-y', 'A sample chart takes no y binding', ['rendering-chart-samples §1'], SV, { mark: 'histogram', x: 'metadata.x_record.value' });
 chart('chart-hist-date', 'A sample chart needs a number x', ['rendering-chart-samples §1'], SV, { mark: 'histogram', ...SO, x_type: 'date' });
 chart('chart-density', 'A Gaussian density estimate', ['rendering-chart-samples §3'], SV, { mark: 'density', ...SO });
 chart('chart-density-flat', 'A density of equal samples is unknown', ['rendering-chart-samples §3'], samp([4, 4, 4]), { mark: 'density', ...SO });
@@ -384,5 +384,7 @@ chart('chart-qq-unit', 'A unit follows the Q-Q caption', ['rendering-chart-sampl
 chart('chart-qq-flat', 'A Q-Q plot of equal samples is unknown', ['rendering-chart-samples §4'], samp([4, 4, 4]), { mark: 'qq', ...SO });
 chart('chart-quantiledot', 'Quantile dots of ten samples', ['rendering-chart-samples §5'], SV, { mark: 'quantiledot', ...SO });
 chart('chart-quantiledot-many', 'Quantile dots of forty samples: twenty dots in lanes', ['rendering-chart-samples §5'], samp(Array.from({ length: 40 }, (_, i) => Math.round(20 + 15 * Math.sin(i))).map(v => v + 0)), { mark: 'quantiledot', ...SO, unit: 'ms' });
+chart('chart-hist-category', 'A sample chart with a category x is an error', ['rendering-chart-samples §1'], SV, { mark: 'histogram', ...SO, x_type: 'category' });
+chart('chart-hist-normalize-true', 'normalize true is probability', ['rendering-chart-samples §2'], SV, { mark: 'histogram', ...SO, bin_count: 4, normalize: true });
 
 export default cases;

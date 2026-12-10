@@ -2860,6 +2860,83 @@
    "fontKey": "sans",
    "size": 11,
    "weight": 400,
+   "text": "n=8; 5",
+   "width": 33.521
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width",
+   "width": 98.833
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins;",
+   "width": 126.951
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins; left",
+   "width": 146.416
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins; left inclusive,",
+   "width": 198.145
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins; left inclusive, right",
+   "width": 225
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins; left inclusive, right exclusive",
+   "width": 276.321
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins; left inclusive, right exclusive except",
+   "width": 314.37
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins; left inclusive, right exclusive except final",
+   "width": 339.539
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins; left inclusive, right exclusive except final bin;",
+   "width": 361.851
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "n=8; 5 equal-width bins; left inclusive, right exclusive except final bin; count.",
+   "width": 397.595
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
    "text": "Normal Q–Q:",
    "width": 66.258
   },
@@ -4029,6 +4106,20 @@
    "fontKey": "sans",
    "size": 12,
    "weight": 400,
+   "text": "A sample is outside the declared histogram boundaries.",
+   "width": 314.795
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "A sample is outside the declared histogram domain.",
+   "width": 292.898
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
    "text": "a: 90",
    "width": 28.582
   },
@@ -4232,69 +4323,6 @@
    "fontKey": "sans",
    "size": 12,
    "weight": 400,
-   "text": "Error: A sample is outside the declared histogram boundaries.",
-   "width": 349.576
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
-   "text": "Error: A sample is outside the declared histogram domain.",
-   "width": 327.68
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
-   "text": "Error: Histogram needs 2..101 finite, strictly increasing bin boundaries.",
-   "width": 395.08
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
-   "text": "Error: Histogram transform requires explicit bin boundaries.",
-   "width": 335.977
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
-   "text": "Error: KDE is UNKNOWN for zero-variance samples.",
-   "width": 295.5
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
-   "text": "Error: Pareto requires nonnegative finite category measurements.",
-   "width": 370.559
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
-   "text": "Error: Waterfall requires distinct ordered stage labels.",
-   "width": 302.145
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
-   "text": "Error: Waterfall step values are delta, subtotal or total.",
-   "width": 304.787
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
-   "text": "Error: Waterfall subtotal/total differs from the running total.",
-   "width": 331.553
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
    "text": "evidence",
    "width": 51.697
   },
@@ -4358,8 +4386,29 @@
    "fontKey": "sans",
    "size": 12,
    "weight": 400,
+   "text": "histogram has an incompatible x-axis type.",
+   "width": 243.217
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Histogram needs 2..101 finite, strictly increasing bin boundaries.",
+   "width": 360.299
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
    "text": "histogram requires at least two observations.",
    "width": 255.146
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Histogram transform requires explicit bin boundaries.",
+   "width": 301.195
   },
   {
    "fontKey": "sans",
@@ -4374,6 +4423,13 @@
    "weight": 400,
    "text": "item",
    "width": 24.223
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "KDE is UNKNOWN for zero-variance samples.",
+   "width": 260.719
   },
   {
    "fontKey": "sans",
@@ -4430,6 +4486,13 @@
    "weight": 400,
    "text": "parallelcoords requires a series binding.",
    "width": 226.676
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Pareto requires nonnegative finite category measurements.",
+   "width": 335.777
   },
   {
    "fontKey": "sans",
@@ -4591,6 +4654,27 @@
    "weight": 400,
    "text": "Waterfall requires a step field binding.",
    "width": 214.781
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Waterfall requires distinct ordered stage labels.",
+   "width": 267.363
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Waterfall step values are delta, subtotal or total.",
+   "width": 270.006
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "Waterfall subtotal/total differs from the running total.",
+   "width": 296.771
   },
   {
    "fontKey": "sans",
@@ -9167,6 +9251,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
+   "text": "A sample chart with a category x is an error",
+   "width": 469.714
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
    "text": "A sample outside the boundaries is an error",
    "width": 469.206
   },
@@ -9876,6 +9967,13 @@
    "weight": 400,
    "text": "normalize probability",
    "width": 225.664
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 400,
+   "text": "normalize true is probability",
+   "width": 298.52
   },
   {
    "fontKey": "sans",
@@ -11281,6 +11379,13 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
+   "text": "A sample chart with a category x is an error",
+   "width": 490.732
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
    "text": "A sample outside the boundaries is an error",
    "width": 491.455
   },
@@ -11990,6 +12095,13 @@
    "weight": 700,
    "text": "normalize probability",
    "width": 240.321
+  },
+  {
+   "fontKey": "sans",
+   "size": 24,
+   "weight": 700,
+   "text": "normalize true is probability",
+   "width": 316.587
   },
   {
    "fontKey": "sans",
