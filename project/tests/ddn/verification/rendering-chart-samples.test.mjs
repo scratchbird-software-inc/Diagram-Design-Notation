@@ -24,7 +24,7 @@ test('a histogram with automatic bins', () => {
     assert.equal(bars[3].target, 'view');
     assert.deepEqual(axisTexts(s, 'middle').slice(0, 6), ['2', '3.4', '4.8', '6.2', '7.6', '9']);
     assert.equal(texts(content(s)[0]).at(0).text, 'count');
-    assert.equal(texts(content(s)[0]).at(-1).text, 'metadata.x_record.value');
+    assert.equal(texts(content(s)[0]).at(-1).text, 'value');
     assert.equal(caption(s), 'n=10; 5 equal-width bins; left inclusive, right exclusive except final bin; count.');
 });
 test('bin_count, domain and step', () => {

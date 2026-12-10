@@ -40,7 +40,7 @@ transform.`; a `bins` count that disagrees with `bin_count` is `Explicit bins an
   samples **kept**; the y domain is `[0, the largest value]`.
 
 **What is drawn.** The axes (the y title is the normalization by name, `count`, `probability` or `density`, the **x axis** has six numeric labels at `plot.x + i / 5 ×
-plot.width` and a title, the `unit` or the `x` binding as written, centred at `(plot.x + plot.width / 2, plot.bottom + 38)`, size 11),
+plot.width` and a title, the `unit` or the last dotted part of the `x` binding, centred at `(plot.x + plot.width / 2, plot.bottom + 38)`, size 11),
 then one **bar for each bin, empty bins included**: x `xs(low)`, width `max(0.1, (xs(high) − xs(low)) − min(1, 0.1 × (xs(high) −
 xs(low))))`, top `ys(value)` down to `plot.bottom`, `#337DB7`, no outline. The item is named `low–high: value` (five significant
 digits), its target is the first sample in the bin (the view for an empty one), its contributors all the samples, its description
@@ -98,9 +98,9 @@ otherwise:     q = p − 0.5, r = q²;   Φ⁻¹ =  horner(a, r) × q / (horner(
 `count = min(20, n)` **equal-probability quantiles** `q(i)` for `p = (i + 0.5) / count`, `i` from 0, each computed by the **R-7**
 rule: position `(n − 1) × p` in the sorted samples, interpolated between the two neighbours (so a quantile is generally not a
 sample). There is one numeric axis, no y axis: the item `Quantile sample axis` (the bounds of the plot, extended to its text) holds
-the baseline `M plot.x,plot.bottom H plot.right` (`#64748b`, 1.5 wide), five vertical lines `M x,plot.y V plot.bottom` (`#E2E8F0`)
+the baseline `M plot.x,plot.bottom H plot.right` (`#64748b`, 1.5 wide), five vertical lines `M x,plot.y V plot.bottom` (`#E2E8F0`, 1 wide)
 and their labels at `plot.x + i / 4 × plot.width`, `i` from 0 to 4, size 10 centred 18 below the plot, and the title `count quantiles
-of unit` (the `unit`, else the `x` binding as written) at `(plot.x, plot.y − 12)`. The domain is the lowest to the highest sample. The
+of unit` (the `unit`, else the last dotted part of the `x` binding) at `(plot.x, plot.y − 12)`. The domain is the lowest to the highest sample. The
 **caption comes next**: `count equal-probability quantiles[; unit]; vertical displacement avoids overlap and has no quantitative meaning.`
 
 Then one **dot** for each quantile, **in increasing order of probability** (which is left to right, and is the order in which the lanes are taken): a circle of radius 7, `#337DB7`, outlined white, at `x = xs(q)` and

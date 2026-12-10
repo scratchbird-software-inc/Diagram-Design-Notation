@@ -1,0 +1,68 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 13
+                open 10
+                high 14
+                low 9
+                close 13
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 12
+                open 13
+                high 15
+                low 11
+                close 12
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Wed"
+        metadata
+            x_record
+                label "Wed"
+                value 12
+                open 12
+                high 12
+                low 12
+                close 12
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A candlestick title is the unit"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                mark "candlestick"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                unit "USD"
+        background
+            color "#ffffff"

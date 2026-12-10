@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 370,
+ "count": 374,
  "cases": [
   {
    "name": "001-card-short",
@@ -2972,6 +2972,38 @@
     "rendering-chart-dense §5"
    ],
    "items": 2
+  },
+  {
+   "name": "371-chart-candle-unit",
+   "title": "A candlestick title is the unit",
+   "rules": [
+    "rendering-chart-bar §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "372-chart-pareto-thirds",
+   "title": "Cumulative percentages are rounded in their names",
+   "rules": [
+    "rendering-chart-quality §3"
+   ],
+   "items": 10
+  },
+  {
+   "name": "373-chart-waterfall-negative",
+   "title": "A waterfall below zero has a zero line",
+   "rules": [
+    "rendering-chart-quality §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "374-chart-line-negative",
+   "title": "A line below zero has a zero line",
+   "rules": [
+    "rendering-chart-common §3"
+   ],
+   "items": 3
   }
  ]
 }

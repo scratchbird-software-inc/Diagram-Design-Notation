@@ -473,4 +473,10 @@ chart('chart-wordcloud-one', 'One word', ['rendering-chart-dense §5'], rowsOf([
 chart('chart-wordcloud-zero', 'A weight of 0 is an error', ['rendering-chart-dense §5'], rowsOf([['alpha', 3], ['beta', 0]]), { mark: 'wordcloud' });
 chart('chart-wordcloud-duplicate', 'A repeated word is an error', ['rendering-chart-dense §5'], rowsOf([['alpha', 3], ['alpha', 2]]), { mark: 'wordcloud' });
 
+// 30. Decisions of the chart review, part A: axis titles, zero line, gridlines (2026-12-10).
+chart('chart-candle-unit', 'A candlestick title is the unit', ['rendering-chart-bar §6'], OHLC, { mark: 'candlestick', unit: 'USD' });
+chart('chart-pareto-thirds', 'Cumulative percentages are rounded in their names', ['rendering-chart-quality §3'], [{ label: 'A', value: 1 }, { label: 'B', value: 1 }, { label: 'C', value: 1 }], { transform: 'pareto' });
+chart('chart-waterfall-negative', 'A waterfall below zero has a zero line', ['rendering-chart-quality §4'], [['Start', 10, 'delta'], ['Loss', -30, 'delta'], ['Total', -20, 'total']].map(([label, value, step]) => ({ label, value, step })), W);
+chart('chart-line-negative', 'A line below zero has a zero line', ['rendering-chart-common §3'], rowsOf([['Mon', 3], ['Tue', -2], ['Wed', 5]]), { mark: 'line' });
+
 export default cases;

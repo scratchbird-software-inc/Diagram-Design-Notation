@@ -17,7 +17,7 @@ by axes.
   coordinates; otherwise the whole view is an error (`Axes and series must have unique samples and stay within the axis bound.`;
   `chart-radar-two`). Aggregation is not available.
 - x must be a category (`radar requires categorical x.`). Options admitted besides the common ones: `series` for both.
-- Items are drawn in this order: the **legend** (the common one: one swatch and the series name, or the `y` binding as written when
+- Items are drawn in this order: the **legend** (the common one: one swatch and the series name, or the last dotted part of the `y` binding when
   the series is `""`), for a radar the four **rings**, then one **axis** item for each axis, then one item for each series, then the
   **caption**. Colour `s mod 7` of the palette belongs to series `s`.
 - A series item is named after the series (or `radar` / `parallelcoords`), its target is the first of its records and its
@@ -76,6 +76,7 @@ close)`, or the whole view is an error (`OHLC values must be finite and enclosed
   `ys(max(open, close))` down, of height `max(1, ys(min(open, close)) − ys(max(open, close)))`, 1 wide outline `#cbd5e1`. Both are
   filled / stroked **`#34976E` (green) when `close ≥ open`** and **`#AC6538` (brown)** otherwise. The item's bounds are the body's
   width and the wick's height.
+- The y axis title is the **`unit`** when it is set and **empty** otherwise (`chart-candle-unit`; owner, 2026-12-10): a candle has no single y.
 - The accessible description is `Open o; high h; low l; close c`. The caption is `OHLC: bodies span open to close; wicks span low
   to high; green indicates close at or above open, brown indicates a fall.`
 
@@ -86,7 +87,7 @@ All come from the conformance cases named above, tested by `rendering-chart-rada
 1. **A radar** (`chart-radar`; A: 4, 8, 6; B: 7, 3, 5 on Speed, Power, Range): `max` is 8; the rings are triangles, the first
    `M496,292.86 L538.556,366.57 L453.444,366.57 Z` with the label `2` at (502, 292.86); the Power axis ends at (666.226, 440.28);
    A is `M496,243.72 L666.226,440.28 L368.331,415.71 Z`; the caption is `Shared radial scale: 0–8.`
-2. **Without a series** (`chart-radar-single`; 4 axes): the legend has one swatch and the binding as written; the axes point up,
+2. **Without a series** (`chart-radar-single`; 4 axes): the legend has one swatch and the last dotted part of the binding (`value`); the axes point up,
    right, down, left.
 3. **Parallel coordinates** (`chart-parallel`): the axes are at x = 96, 496 and 896; Speed is labelled 7 above and 4 below; A is
    `M96,576 L496,108 L896,108`, B `M96,108 L496,576 L896,576`.

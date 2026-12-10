@@ -1,6 +1,6 @@
 import type { Bounds, Primitive, Json } from '@ddn/types';
 import { array, object, str, num, pathValue } from './model.js';
-import { DataScene, type Datum, finite, valueAt, colors, label, box, path, ellipse, extent, scale, unique, sum, numberLabel, pointsPath, boundsOf, arcPath, colorScale, numericDate, mergedDatum, interpolate, errorText } from './data-common.js';
+import { DataScene, type Datum, finite, valueAt, colors, label, box, path, ellipse, extent, scale, unique, sum, numberLabel, pointsPath, boundsOf, arcPath, colorScale, numericDate, mergedDatum, interpolate, errorText, bindingTitle } from './data-common.js';
 import { fiveNumber, histogramBins, histogramPlan, inverseNormal, kernelDensity, linearTrend, loessTrend, quantileContributors } from './data-statistics.js';
 import { chartOptionErrors } from '../../profiles/src/projection-rules.js';
 import { drawQuality } from './data-quality.js';
@@ -62,7 +62,7 @@ export function drawChart(scene: DataScene) {
             continue;
         const gap = (rawY === null || rawY === undefined) && settings.missing === 'gap' && ['bar', 'line', 'area', 'point'].includes(mark) && !layers.length;
         if (!finite(rawY) && !gap || (xType === 'number' || xType === 'date' ? !finite(x) : typeof x !== 'string' && !finite(x))) {
-            scene.issue(`Record ${datum.source.ref.id} has an invalid ${!finite(rawY) ? 'y' : 'x'} value; numeric strings are not coerced.`, 'DDN-CHART-DATA', 'error', datum.source.ref);
+            scene.issue(!finite(rawY) ? rawY === null || rawY === undefined ? `Record ${datum.source.ref.id} has no value for y (field ${yKey}).` : `Record ${datum.source.ref.id} has a y value that is not a number (field ${yKey}).` : `Record ${datum.source.ref.id} has an invalid x value; numeric strings are not coerced.`, 'DDN-CHART-DATA', 'error', datum.source.ref);
             continue;
         }
         const series = seriesKey ? valueAt(datum.values, seriesKey) : '';
@@ -149,17 +149,21 @@ export function drawChart(scene: DataScene) {
         if (entry && finite(depth)) scene.extrusionDepths.set(entry.item.occurrence, depth);
     };
     const axes = (xDomain: readonly number[], yDomain: readonly number[], categories?: readonly string[]) => {
-        const primitive: Primitive[] = [label(mark === 'histogram' ? normalizationName(settings.normalize) : mark === 'density' ? 'Density' : str(settings.unit, str(settings.y)), plot.x, plot.y - 12, 11), path(`M${plot.x},${plot.y}V${plot.y + plot.height}H${plot.x + plot.width}`)];
+        const primitive: Primitive[] = [label(mark === 'histogram' ? normalizationName(settings.normalize) : mark === 'density' ? 'Density' : mark === 'candlestick' ? str(settings.unit) : str(settings.unit, bindingTitle(str(settings.y))), plot.x, plot.y - 12, 11), path(`M${plot.x},${plot.y}V${plot.y + plot.height}H${plot.x + plot.width}`)];
         for (let i = 0; i <= 5; i++) {
             const y = plot.y + plot.height * (1 - i / 5);
-            primitive.push(path(`M${plot.x},${y}H${plot.x + plot.width}`, '#e2e8f0'), label(numberLabel(interpolate(yDomain[0]!, yDomain[1]!, i / 5)), plot.x - 6, y + 4, 10, { 'text-anchor': 'end' }));
+            primitive.push(path(`M${plot.x},${y}H${plot.x + plot.width}`, '#e2e8f0', 'none', { 'stroke-width': 1 }), label(numberLabel(interpolate(yDomain[0]!, yDomain[1]!, i / 5)), plot.x - 6, y + 4, 10, { 'text-anchor': 'end' }));
+        }
+        if (yDomain[0]! < 0 && yDomain[1]! > 0) {
+            const zero = plot.y + plot.height * (1 - (0 - yDomain[0]!) / (yDomain[1]! - yDomain[0]!));
+            primitive.push(path(`M${plot.x},${zero}H${plot.x + plot.width}`));
         }
         if (categories)
             categories.forEach((name, i) => primitive.push(label(name, plot.x + (i + .5) * plot.width / Math.max(1, categories.length), plot.y + plot.height + 18, 10, { 'text-anchor': 'middle' })));
         else
             for (let i = 0; i <= 5; i++)
                 primitive.push(label(xType === 'date' ? xLabel(interpolate(xDomain[0]!, xDomain[1]!, i / 5)) : numberLabel(interpolate(xDomain[0]!, xDomain[1]!, i / 5)), plot.x + plot.width * i / 5, plot.y + plot.height + 18, 10, { 'text-anchor': 'middle' }));
-        if (mark === 'histogram' || mark === 'density') primitive.push(label(str(settings.unit, xKey), plot.x + plot.width / 2, plot.y + plot.height + 38, 11, { 'text-anchor': 'middle' }));
+        if (mark === 'histogram' || mark === 'density') primitive.push(label(str(settings.unit, bindingTitle(xKey)), plot.x + plot.width / 2, plot.y + plot.height + 38, 11, { 'text-anchor': 'middle' }));
         scene.add('Chart axes', { ...plot, x: plot.x - 48, width: plot.width + 48, height: plot.height + 28 }, primitive);
     };
     if (mark === 'gauge') {
@@ -231,7 +235,7 @@ export function drawChart(scene: DataScene) {
             scene.issue('Radar values must be nonnegative.');
             return;
         }
-        scene.legend(series.map((name, i) => ({ label: name || str(settings.y), color: colors[i % colors.length]! })));
+        scene.legend(series.map((name, i) => ({ label: name || bindingTitle(str(settings.y)), color: colors[i % colors.length]! })));
         if (mark === 'radar') for (let ring = 1; ring <= 4; ring++) scene.add('Radar scale', plot, [path(pointsPath(categories.map((_, i) => point(i, max * ring / 4)), true), '#D9E3EF'), label(numberLabel(max * ring / 4), center[0] + 6, center[1] - radius * ring / 4, 10)]);
         categories.forEach((category, i) => {
             const end = mark === 'radar' ? point(i, max) : [plot.x + i * plot.width / (categories.length - 1), plot.y] as [
@@ -554,8 +558,8 @@ function drawSamples(scene: DataScene, points: Point[], mark: string, plot: Boun
         number
     ][] = [];
     const axis: Primitive[] = [path(`M${plot.x},${plot.y + plot.height}H${plot.x + plot.width}`)];
-    for (let i = 0; i <= 4; i++) { const x = plot.x + plot.width * i / 4; axis.push(path(`M${x},${plot.y}V${plot.y + plot.height}`, '#E2E8F0'), label(numberLabel(interpolate(xd[0], xd[1], i / 4)), x, plot.y + plot.height + 18, 10, { 'text-anchor': 'middle' })); }
-    axis.push(label(`${count} quantiles of ${str(scene.settings.unit, str(scene.settings.x))}`, plot.x, plot.y - 12, 11));
+    for (let i = 0; i <= 4; i++) { const x = plot.x + plot.width * i / 4; axis.push(path(`M${x},${plot.y}V${plot.y + plot.height}`, '#E2E8F0', 'none', { 'stroke-width': 1 }), label(numberLabel(interpolate(xd[0], xd[1], i / 4)), x, plot.y + plot.height + 18, 10, { 'text-anchor': 'middle' })); }
+    axis.push(label(`${count} quantiles of ${str(scene.settings.unit, bindingTitle(str(scene.settings.x)))}`, plot.x, plot.y - 12, 11));
     scene.add('Quantile sample axis', plot, axis);
     scene.caption(`${count} equal-probability quantiles${scene.settings.unit ? '; ' + scene.settings.unit : ''}; vertical displacement avoids overlap and has no quantitative meaning.`);
     for (let i = 0; i < count; i++) {

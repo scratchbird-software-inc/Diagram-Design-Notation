@@ -19,6 +19,8 @@ export const scale = (domain, range) => {
 };
 /** The text of a caught error: its message only, without the class name that String() would add. */
 export const errorText = (error) => error instanceof Error ? error.message : String(error);
+/** The title a binding gives an axis: its last dotted part (`metadata.x_record.value` is `value`). */
+export const bindingTitle = (key) => key.split('.').at(-1) || key;
 export const numberLabel = (n) => Number(n.toPrecision(5)).toString();
 export const box = (bounds, fill = '#fff', stroke = '#cbd5e1', extra = {}) => ({ kind: 'rect', bounds, paint: { fill, stroke, 'stroke-width': 1, rx: 0, ry: 0, ...extra } });
 export const ellipse = (x, y, r, fill = colors[0], extra = {}) => ({ kind: 'ellipse', bounds: { x: x - r, y: y - r, width: r * 2, height: r * 2 }, paint: { fill, stroke: '#fff', 'stroke-width': 1, ...extra } });

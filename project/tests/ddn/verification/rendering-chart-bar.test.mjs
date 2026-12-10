@@ -31,7 +31,7 @@ test('three bars', () => {
 });
 test('a unit titles the y axis, else the binding does', () => {
     assert.equal(texts(axes(load('chart-bar-unit')))[0], 'ms');
-    assert.equal(texts(axes(load('chart-bar')))[0], 'metadata.x_record.value');
+    assert.equal(texts(axes(load('chart-bar')))[0], 'value');
 });
 test('a negative value hangs below zero', () => {
     const s = load('chart-bar-negative');
@@ -91,7 +91,7 @@ test('a gap keeps its category, skip drops it, a missing value is an error', () 
     assert.deepEqual(texts(axes(gap), 'middle'), ['Mon', 'Tue', 'Wed']);
     assert.deepEqual(gap.items.find(i => i.target === 'conf::r2').bounds, {x: 472, y: 598, width: 48, height: 18});
     assert.deepEqual(texts(axes(load('chart-bar-skip')), 'middle'), ['Mon', 'Wed']);
-    assert.match(message(load('chart-bar-missing')).text, /^Record conf::r2 has an invalid y value/);
+    assert.match(message(load('chart-bar-missing')).text, /^Record conf::r2 has no value for y \(field metadata\.x_record\.value\)\.$/);
     assert.equal(message(load('chart-bar-nobinding')).text, 'Choose the required x and y channel bindings.');
 });
 test('log transforms the values', () => {
@@ -103,4 +103,16 @@ test('width and height set the plot, and the view follows', () => {
     const s = load('chart-bar-width');
     assert.deepEqual(s.items[0].bounds, {x: 0, y: 0, width: 564, height: 420});
     assert.ok(axes(s).primitives.some(p => p.kind === 'path' && p.d === 'M96,108V286H500'));
+});
+
+test('gridlines are 1 wide and a zero line is drawn when the domain has both signs', () => {
+    const paths = scene => axes(scene).primitives.filter(p => p.kind === 'path');
+    const plain = paths(load('chart-bar'));
+    assert.equal(plain.length, 7);
+    assert.deepEqual(plain.slice(1).map(p => p.paint['stroke-width']), [1, 1, 1, 1, 1, 1]);
+    for (const slug of ['chart-bar-negative', 'chart-line-negative']) {
+        const n = paths(load(slug));
+        assert.equal(n.length, 8, slug);
+        assert.deepEqual([n[7].d, n[7].paint.stroke, n[7].paint['stroke-width']], ['M96,442.286H896', '#64748b', 1.5], slug);
+    }
 });

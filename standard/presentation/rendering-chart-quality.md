@@ -17,11 +17,10 @@ from raw samples without boundaries is specified there too). The records, the bi
   (`Option series does not apply to bar`, `chart-quality-series`), and `x_type` must be `category` for the Pareto and the waterfall.
   The options admitted besides the common ones are, for the histogram, `bins`, `normalize` and `outside`; for the waterfall `step`
   and `baseline`; for the Pareto none.
-- **A different plot.** The plot of these charts is `(allocated x + 52, allocated y + 50, w, h)` with `w = max(80, W − 110)` and
-  `h = max(80, H − 122)`: with the default view **(84, 108), 786 by 468**, not the 800 by 468 of the other charts. The axes are
-  one item named `histogram axes`, `pareto axes` or `waterfall axes`, drawn as in the common chapter, section 3, except that the
-  tick labels of the y axis end at `plot.x − 6` = 78 (as before) and that **the y axis is titled with `unit` or the `y` binding as
-  written**. The y domain is zero-based, six equal ticks.
+- **The plot** is the common one (`rendering-chart-common.md`, section 3), **(96, 108), 800 by 468** (it was 786 wide from x = 84 in the first
+  version; owner, 2026-12-10). The axes are one item named `histogram axes`, `pareto axes` or `waterfall axes`, drawn as in the common
+  chapter, section 3 (the y axis titled `unit` or the last dotted part of the `y` binding, the gridlines 1 wide, and a zero line when the
+  domain has both signs). The y domain is zero-based, six equal ticks.
 - **Errors** are those of the data (section 1 of the common chapter) and, for the three operations, a message from the operation
   itself. An operation error is shown as text at (40, 82), **the message alone** (`A sample is outside the declared histogram
   boundaries.`), and nothing else is drawn.
@@ -57,11 +56,10 @@ measurements.`). The groups are sorted **from the largest sum down**, a tie keep
 With `n` groups the band is `plot.width / n`; group `k` has the centre `x = plot.x + (k + ½) × band`, and its y domain is `[0, the
 largest sum]`. Items, in this order, for each group in turn:
 
-1. its **bar**: x `x − 0.4 × band`, width `0.8 × band`, top `ys(sum)` to the bottom; colour `k mod 7` of the palette (a different
-   colour for each bar); named `label: sum`, targeting the first record of the group, its contributors the group's records;
+1. its **bar**: x `x − 0.4 × band`, width `0.8 × band`, top `ys(sum)` to the bottom; the **first colour** of the palette for every bar; named `label: sum`, targeting the first record of the group, its contributors the group's records;
 2. its **cumulative marker**: a circle of radius 4, `#dc2626`, outlined white, centred at `(x, py(cumulative))`, where `cumulative`
    is the running sum of the groups so far as a percentage of the total (the last is exactly 100) and `py` maps 0–100 onto the
-   plot's height; named `Cumulative c%` with `c` written in full (it is not rounded); its contributors are all the records of
+   plot's height; named `Cumulative c%` with `c` written with five significant digits; its contributors are all the records of
    the groups up to and including this one.
 
 Then one item, `Pareto cumulative percentage`, with the bounds of the plot extended by its labels: the polyline `M x₀,py₀ L …`
@@ -88,31 +86,29 @@ not additional deltas.` The caption is `Running totals; deltas change the total,
 
 ## 5. Worked examples
 
-All come from the conformance cases named above, tested by `rendering-chart-quality.test.mjs`. The plot is (84, 108), 786 by 468.
+All come from the conformance cases named above, tested by `rendering-chart-quality.test.mjs`. The plot is (96, 108), 800 by 468.
 
 1. **A histogram** (`chart-hist`; 1, 2, 2, 3, 5, 8, 9, 12 in `[0, 4, 8, 12]`): counts 4, 1, 3; the domain is [0, 4]; the bars are
-   251.52 wide (`0.96 × 262`) at x = 84, 346 and 608, 468, 117 and 351 high; the x labels are 0, 2.4, 4.8, 7.2, 9.6, 12 (the 12 is in
+   256 wide (`0.96 × 266.67`) at x = 96, 362.67 and 629.33, 468, 117 and 351 high; the x labels are 0, 2.4, 4.8, 7.2, 9.6, 12 (the 12 is in
    the last bin).
 2. **Normalized** (`chart-hist-probability`, `-density`): the y labels end at 0.5 and 0.125 and the bars do not change.
 3. **Outside** (a sample 20): an error (`chart-hist-outside`); `drop` gives the bars of 1; `clip` makes the last bin 4, 468 high.
-4. **A Pareto** (`chart-pareto`; A 5, B 20, C 10, A 5): B, A, C with 20, 10, 10; the bars are 209.6 wide at 110.2, 372.2, 634.2; the
-   cumulative percentages are 50, 75, 100 and the line is `M215,342 L477,225 L739,108`.
+4. **A Pareto** (`chart-pareto`; A 5, B 20, C 10, A 5): B, A, C with 20, 10, 10; the bars are 213.33 wide at 122.67, 389.33, 656, all the first colour; the
+   cumulative percentages are 50, 75, 100 and the line is `M229.333,342 L496,225 L762.667,108`. With three equal groups (`chart-pareto-thirds`) the
+   markers are named `Cumulative 33.333%`, `Cumulative 66.667%` and `Cumulative 100%`.
 5. **A waterfall** (`chart-waterfall`; Start 100, Sales +50, Costs −30, Subtotal 120, Tax −20, Total 100): the domain is [0, 150]; the
-   band is 131 and the bars 104.8 wide; Start is green from 576 up to 264; Costs brown from 108 to 201.6; Subtotal blue from 0;
-   Total purple. **With a baseline of 10** (`chart-waterfall-baseline`) Start runs from 10 to 110 and the domain is [0, 160].
+   band is 133.33 and the bars 106.67 wide; Start is green from 576 up to 264; Costs brown from 108 to 201.6; Subtotal blue from 0;
+   Total purple. **Below zero** (`chart-waterfall-negative`) a zero line is drawn. **With a baseline of 10** (`chart-waterfall-baseline`) Start runs from 10 to 110 and the domain is [0, 160].
 6. **Errors**: each of `chart-hist-nobins`, `-order`, `chart-pareto-negative`, `chart-waterfall-mismatch`, `-step`, `-nostep`,
    `-duplicate` shows its message at (40, 82).
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **The quality charts have a different plot** from the other charts (84 and 786 wide against 96 and 800), so a Pareto and a bar
-   chart of the same data do not line up.
-2. **Decided (owner, 2026-12-10): operation errors are the message alone**, with no `Error: ` in front, as the data errors are; only the first message is shown.
-3. **The histogram's bars are 96 % of their bins**, so there is a small gap between them, starting flush at the boundary; the usual
-   histogram has no gap.
-4. **A Pareto's bars are all different colours**, though they are one measure; the cumulative scale is shown only by the labels at the
-   right, with no axis line or title, and the names of the markers carry unrounded percentages (`Cumulative 66.6666666667%`).
-5. **A waterfall's baseline moves only the deltas**: a subtotal or total bar still starts at 0, and the baseline is not drawn.
-6. **A delta of 0 is a bar 1 high**, the same as a negligible rise.
-7. **The connector is outside the bar's bounds**, so a selection highlight does not include it.
-8. **The histogram must be given its boundaries here**; the choice of bins from the data is the mark in the statistics chapter.
+1. **The quality charts use the common plot** (section 1), so a Pareto and a bar chart of the same data line up.
+2. **Operation errors are the message alone**, with no `Error: ` in front, as the data errors are; only the first message is shown.
+3. **The histogram's bars are 96 % of their bins**, as intended (the gap separates the bars).
+4. **A Pareto's bars are one colour**, and the markers' names are rounded (section 3); the cumulative scale stays the labels at the right.
+5. **A waterfall's baseline moves only the deltas**, as intended: a subtotal or total bar still starts at 0, and the baseline is not drawn.
+6. **A delta of 0 is a bar 1 high**, as intended.
+7. **The connector is outside the bar's bounds**, as intended: the bounds are the bar.
+8. **The histogram must be given its boundaries here**; the choice of bins from the data is the mark of `rendering-chart-samples.md`.
