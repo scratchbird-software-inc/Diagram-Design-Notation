@@ -62,7 +62,7 @@ roots remain separate; position encodes hierarchy, not weight.` (`Radial hierarc
 
 `ring = min(bounds.width, bounds.height) / (2 × max(1, D))`, the centre the middle of the bounds. The angle is shared **clockwise from the
 top** (−90°): a node takes the share `weight / parent weight` of its parent's angle, a node of weight 0 none. The node of depth `d` is the
-sector from the radius `(d − 1) × ring` to `d × ring` (a pie slice for `d = 1`) with `arcPath` as for the pie, filled in its colour at the
+sector from the radius `(d − 1) × ring` to `d × ring` (a pie slice for `d = 1`) with `arcPath` as for the pie (a sector of a whole circle, a single group, is two half arcs, `chart-sunburst-single`), filled in its colour at the
 opacity `0.45 + 0.5 × d / D`, stroked `#fff` 1.5 wide; its `name` is size 11, centred at the middle angle at the distance `(d − ½) × ring`, 4 below. The
 item has the bounds of the whole chart. The caption is `Sector angle encodes weight; concentric rings encode hierarchy depth.`
 

@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "A.x"
+        metadata
+            x_record
+                label "A.x"
+                value 5
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "A.y"
+        metadata
+            x_record
+                label "A.y"
+                value 5
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A sunburst of one group is a full ring"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                mark "sunburst"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+        background
+            color "#ffffff"

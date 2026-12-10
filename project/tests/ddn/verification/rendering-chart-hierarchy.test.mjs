@@ -102,3 +102,8 @@ test('errors are shown as text', () => {
         ['chart-hierarchy-depth', 'Hierarchy display depth must be an integer in 0..3.'],
     ]) assert.equal(message(load(slug)), text, slug);
 });
+
+test('a sunburst of a whole circle is two half arcs', () => {
+    const n = nodes(load('chart-sunburst-single'));
+    assert.equal(shape(n[0], 'path').d, 'M480,207.5A125.5,125.5 0 1 1 480,458.5A125.5,125.5 0 1 1 480,207.5Z');
+});

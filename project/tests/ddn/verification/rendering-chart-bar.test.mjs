@@ -116,3 +116,9 @@ test('gridlines are 1 wide and a zero line is drawn when the domain has both sig
         assert.deepEqual([n[7].d, n[7].paint.stroke, n[7].paint['stroke-width']], ['M96,442.286H896', '#64748b', 1.5], slug);
     }
 });
+
+test('an error interval is centred on its own bar in a grouped chart', () => {
+    const s = load('chart-bar-error-group');
+    const lines = s.items.filter(i => i.layer === 'content' && i.target.startsWith('conf::') && i.primitives[0].kind === 'path' && i.primitives[0].paint.stroke === '#334155');
+    assert.deepEqual(lines.map(i => i.primitives[0].d.split('V')[0]), ['M216,442.286', 'M376,375.429', 'M616,241.714', 'M776,509.143']);
+});
