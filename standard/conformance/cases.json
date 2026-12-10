@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 282,
+ "count": 303,
  "cases": [
   {
    "name": "001-card-short",
@@ -2268,6 +2268,174 @@
     "rendering-chart-quality §1"
    ],
    "items": 2
+  },
+  {
+   "name": "283-chart-hist-auto",
+   "title": "A histogram with the automatic bin count",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "284-chart-hist-count",
+   "title": "bin_count sets the number of bins",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 7
+  },
+  {
+   "name": "285-chart-hist-domain",
+   "title": "bins with min and max fix the domain",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "286-chart-hist-step",
+   "title": "step gives equal bins over the domain",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "287-chart-hist-probability-direct",
+   "title": "normalize probability",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 7
+  },
+  {
+   "name": "288-chart-hist-density-direct",
+   "title": "normalize density",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 7
+  },
+  {
+   "name": "289-chart-hist-outside-error",
+   "title": "A sample outside the declared domain is an error",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "290-chart-hist-outside-clip",
+   "title": "outside clip counts it in the end bin",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "291-chart-hist-outside-drop",
+   "title": "outside drop leaves it out",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "292-chart-hist-flat",
+   "title": "Equal samples get a domain of one unit",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "293-chart-hist-one",
+   "title": "One sample is too few",
+   "rules": [
+    "rendering-chart-samples §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "294-chart-hist-list",
+   "title": "A list of boundaries belongs to the transform",
+   "rules": [
+    "rendering-chart-samples §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "295-chart-hist-y",
+   "title": "A sample chart takes no y binding",
+   "rules": [
+    "rendering-chart-samples §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "296-chart-hist-date",
+   "title": "A sample chart needs a number x",
+   "rules": [
+    "rendering-chart-samples §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "297-chart-density",
+   "title": "A Gaussian density estimate",
+   "rules": [
+    "rendering-chart-samples §3"
+   ],
+   "items": 4
+  },
+  {
+   "name": "298-chart-density-flat",
+   "title": "A density of equal samples is unknown",
+   "rules": [
+    "rendering-chart-samples §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "299-chart-qq",
+   "title": "A normal Q-Q plot",
+   "rules": [
+    "rendering-chart-samples §4"
+   ],
+   "items": 15
+  },
+  {
+   "name": "300-chart-qq-unit",
+   "title": "A unit follows the Q-Q caption",
+   "rules": [
+    "rendering-chart-samples §4"
+   ],
+   "items": 15
+  },
+  {
+   "name": "301-chart-qq-flat",
+   "title": "A Q-Q plot of equal samples is unknown",
+   "rules": [
+    "rendering-chart-samples §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "302-chart-quantiledot",
+   "title": "Quantile dots of ten samples",
+   "rules": [
+    "rendering-chart-samples §5"
+   ],
+   "items": 13
+  },
+  {
+   "name": "303-chart-quantiledot-many",
+   "title": "Quantile dots of forty samples: twenty dots in lanes",
+   "rules": [
+    "rendering-chart-samples §5"
+   ],
+   "items": 23
   }
  ]
 }
