@@ -1,0 +1,56 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Speed"
+        metadata
+            x_record
+                label "Speed"
+                value 4
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Power"
+        metadata
+            x_record
+                label "Power"
+                value 8
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Range"
+        metadata
+            x_record
+                label "Range"
+                value 6
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A unit follows the radial scale"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                mark "radar"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                unit "pts"
+        background
+            color "#ffffff"

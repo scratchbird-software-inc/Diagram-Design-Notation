@@ -1,0 +1,73 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Speed"
+        metadata
+            x_record
+                label "Speed"
+                value 4
+                series "A"
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Power"
+        metadata
+            x_record
+                label "Power"
+                value 5
+                series "A"
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Speed"
+        metadata
+            x_record
+                label "Speed"
+                value 7
+                series "B"
+
+element "conf::r4" as "record"
+    with
+        id "conf::r4"
+        title "Power"
+        metadata
+            x_record
+                label "Power"
+                value 5
+                series "B"
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "An axis with one value is placed at mid-height"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                    item
+                        id "conf::r4"
+                mark "parallelcoords"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                series "metadata.x_record.series"
+        background
+            color "#ffffff"
