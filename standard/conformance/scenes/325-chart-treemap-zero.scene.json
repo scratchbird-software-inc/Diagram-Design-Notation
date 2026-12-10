@@ -1,0 +1,239 @@
+{
+ "case": "325-chart-treemap-zero",
+ "title": "A leaf of zero weight is not drawn",
+ "rules": [
+  "rendering-chart-hierarchy §2"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 710
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 710
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chart.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A leaf of zero weight is not drawn",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,680H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chart.basic@1",
+       "x": 20,
+       "y": 698,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 56,
+    "y": 82,
+    "width": 424,
+    "height": 502
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 56,
+      "y": 82,
+      "width": 424,
+      "height": 502
+     },
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#fff",
+      "stroke-width": 2,
+      "rx": 0,
+      "ry": 0,
+      "fill-opacity": 0.8
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A: 5",
+       "x": 61,
+       "y": 97,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#ffffff"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r3",
+   "layer": "content",
+   "bounds": {
+    "x": 480,
+    "y": 82,
+    "width": 424,
+    "height": 502
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 480,
+      "y": 82,
+      "width": 424,
+      "height": 502
+     },
+     "paint": {
+      "fill": "#AC6538",
+      "stroke": "#fff",
+      "stroke-width": 2,
+      "rx": 0,
+      "ry": 0,
+      "fill-opacity": 0.8
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "C: 5",
+       "x": 485,
+       "y": 97,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#ffffff"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 626,
+    "width": 359.326,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Rectangle area encodes weight; header strips identify parent groups.",
+       "x": 48,
+       "y": 638,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#53657D"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

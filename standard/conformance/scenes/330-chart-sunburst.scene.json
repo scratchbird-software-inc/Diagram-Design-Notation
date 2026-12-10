@@ -1,0 +1,411 @@
+{
+ "case": "330-chart-sunburst",
+ "title": "A sunburst of two groups",
+ "rules": [
+  "rendering-chart-hierarchy §4"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 710
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 710
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chart.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A sunburst of two groups",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,680H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chart.basic@1",
+       "x": 20,
+       "y": 698,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 56,
+    "y": 82,
+    "width": 848,
+    "height": 502
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M480,207.5A125.5,125.5 0 0 1 553.767,434.532L480,333Z",
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#fff",
+      "stroke-width": 1.5,
+      "fill-opacity": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A",
+       "x": 539.679,
+       "y": 317.609,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 56,
+    "y": 82,
+    "width": 848,
+    "height": 502
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M480,82A251,251 0 0 1 718.715,410.563L599.358,371.782A125.5,125.5 0 0 0 480,207.5Z",
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#fff",
+      "stroke-width": 1.5,
+      "fill-opacity": 0.95
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "x",
+       "x": 632.297,
+       "y": 226.349,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 56,
+    "y": 82,
+    "width": 848,
+    "height": 502
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M718.715,410.563A251,251 0 0 1 627.534,536.063L553.767,434.532A125.5,125.5 0 0 0 599.358,371.782Z",
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "#fff",
+      "stroke-width": 1.5,
+      "fill-opacity": 0.95
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "y",
+       "x": 632.297,
+       "y": 447.651,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r3",
+   "layer": "content",
+   "bounds": {
+    "x": 56,
+    "y": 82,
+    "width": 848,
+    "height": 502
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M553.767,434.532A125.5,125.5 0 1 1 480,207.5L480,333Z",
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "#fff",
+      "stroke-width": 1.5,
+      "fill-opacity": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "B",
+       "x": 420.321,
+       "y": 356.391,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r3",
+   "layer": "content",
+   "bounds": {
+    "x": 56,
+    "y": 82,
+    "width": 848,
+    "height": 502
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M627.534,536.063A251,251 0 0 1 332.466,536.063L406.233,434.532A125.5,125.5 0 0 0 553.767,434.532Z",
+     "paint": {
+      "fill": "#AC6538",
+      "stroke": "#fff",
+      "stroke-width": 1.5,
+      "fill-opacity": 0.95
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "z",
+       "x": 480,
+       "y": 525.25,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r4",
+   "layer": "content",
+   "bounds": {
+    "x": 56,
+    "y": 82,
+    "width": 848,
+    "height": 502
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M332.466,536.063A251,251 0 0 1 480,82L480,207.5A125.5,125.5 0 0 0 406.233,434.532Z",
+     "paint": {
+      "fill": "#8259B1",
+      "stroke": "#fff",
+      "stroke-width": 1.5,
+      "fill-opacity": 0.95
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "w",
+       "x": 300.964,
+       "y": 278.828,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 626,
+    "width": 372.125,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Sector angle encodes weight; concentric rings encode hierarchy depth.",
+       "x": 48,
+       "y": 638,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#53657D"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

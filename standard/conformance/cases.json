@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 319,
+ "count": 340,
  "cases": [
   {
    "name": "001-card-short",
@@ -2562,6 +2562,174 @@
    "title": "min and max whiskers need the boxplot transform",
    "rules": [
     "rendering-chart-distributions §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "320-chart-treemap",
+   "title": "A treemap of two groups",
+   "rules": [
+    "rendering-chart-hierarchy §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "321-chart-treemap-three",
+   "title": "A treemap of three levels",
+   "rules": [
+    "rendering-chart-hierarchy §2"
+   ],
+   "items": 9
+  },
+  {
+   "name": "322-chart-treemap-depth",
+   "title": "depth 1 shows only the first level",
+   "rules": [
+    "rendering-chart-hierarchy §1"
+   ],
+   "items": 4
+  },
+  {
+   "name": "323-chart-treemap-flat",
+   "title": "A treemap of one level",
+   "rules": [
+    "rendering-chart-hierarchy §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "324-chart-treemap-small",
+   "title": "A tiny share has no room for text",
+   "rules": [
+    "rendering-chart-hierarchy §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "325-chart-treemap-zero",
+   "title": "A leaf of zero weight is not drawn",
+   "rules": [
+    "rendering-chart-hierarchy §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "326-chart-hierarchy-summary",
+   "title": "depth 0 shows only the total",
+   "rules": [
+    "rendering-chart-hierarchy §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "327-chart-tidytree",
+   "title": "A tidy tree",
+   "rules": [
+    "rendering-chart-hierarchy §3"
+   ],
+   "items": 12
+  },
+  {
+   "name": "328-chart-tidytree-flat",
+   "title": "A tidy tree of one level",
+   "rules": [
+    "rendering-chart-hierarchy §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "329-chart-radialtree",
+   "title": "A radial tree",
+   "rules": [
+    "rendering-chart-hierarchy §3"
+   ],
+   "items": 12
+  },
+  {
+   "name": "330-chart-sunburst",
+   "title": "A sunburst of two groups",
+   "rules": [
+    "rendering-chart-hierarchy §4"
+   ],
+   "items": 8
+  },
+  {
+   "name": "331-chart-sunburst-three",
+   "title": "A sunburst of three levels",
+   "rules": [
+    "rendering-chart-hierarchy §4"
+   ],
+   "items": 9
+  },
+  {
+   "name": "332-chart-circlepack",
+   "title": "Circle packing of two groups",
+   "rules": [
+    "rendering-chart-hierarchy §5"
+   ],
+   "items": 10
+  },
+  {
+   "name": "333-chart-circlepack-flat",
+   "title": "Circle packing of one level",
+   "rules": [
+    "rendering-chart-hierarchy §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "334-chart-packedbubble",
+   "title": "Packed bubbles of one level",
+   "rules": [
+    "rendering-chart-hierarchy §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "335-chart-packedbubble-grouped",
+   "title": "Packed bubbles grouped by the first path part",
+   "rules": [
+    "rendering-chart-hierarchy §5"
+   ],
+   "items": 8
+  },
+  {
+   "name": "336-chart-hierarchy-parent",
+   "title": "A leaf that is also a parent is an error",
+   "rules": [
+    "rendering-chart-hierarchy §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "337-chart-hierarchy-deep",
+   "title": "More than three levels are an error",
+   "rules": [
+    "rendering-chart-hierarchy §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "338-chart-hierarchy-total",
+   "title": "A zero total is an error",
+   "rules": [
+    "rendering-chart-hierarchy §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "339-chart-hierarchy-negative",
+   "title": "A negative weight is an error",
+   "rules": [
+    "rendering-chart-hierarchy §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "340-chart-hierarchy-depth",
+   "title": "A depth over 3 is an error",
+   "rules": [
+    "rendering-chart-hierarchy §1"
    ],
    "items": 2
   }

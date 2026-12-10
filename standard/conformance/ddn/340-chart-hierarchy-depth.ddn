@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "A.x"
+        metadata
+            x_record
+                label "A.x"
+                value 30
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "A.y"
+        metadata
+            x_record
+                label "A.y"
+                value 10
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "B.z"
+        metadata
+            x_record
+                label "B.z"
+                value 20
+
+element "conf::r4" as "record"
+    with
+        id "conf::r4"
+        title "B.w"
+        metadata
+            x_record
+                label "B.w"
+                value 40
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A depth over 3 is an error"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                    item
+                        id "conf::r4"
+                mark "treemap"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                depth 4
+        background
+            color "#ffffff"
