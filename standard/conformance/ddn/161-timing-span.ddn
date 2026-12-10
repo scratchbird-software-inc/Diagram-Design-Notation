@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::s1" as "application"
+    with
+        id "conf::s1"
+        title "Timer"
+        metadata
+            x_states
+                item
+                    at 0
+                    state "idle"
+                item
+                    at 40
+                    state "busy"
+            x_duration
+                item
+                    from 0
+                    to 40
+                    label "cycle"
+
+view "view" as "uml.timing@1"
+    with
+        id "view"
+        title "A duration span above the plot"
+        selection
+            include
+                item
+                    id "conf::s1"
+        background
+            color "#ffffff"

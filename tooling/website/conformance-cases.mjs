@@ -203,4 +203,6 @@ model('em-backward', 'An arrow back to an earlier column', ['rendering-trees §6
 model('em-skip', 'A forward arrow over a blocked row goes through the channel above', ['rendering-trees §6'], [em('s1', 'em.screen', 'A', 'Customer'), em('c1', 'em.command', 'B'), em('e1', 'em.event', 'C', 'Events'), em('s2', 'em.screen', 'D', 'Customer'), em('s3', 'em.screen', 'E', 'Customer')], flow([['s1', 'c1'], ['c1', 'e1'], ['s1', 's3']]));
 model('em-note', 'Other elements stand to the right as notes', ['rendering-trees §6'], [em('s', 'em.screen', 'Form', 'Customer'), em('c', 'em.command', 'Submit'), el('n', 'note', 'A note')], flow([['s', 'c']]));
 
+// 17. Added after the first cuts, so that the numbers of the earlier cases do not change.
+timing('timing-span', 'A duration span above the plot', ['rendering-timing §3'], [signal('s1', 'Timer', [[0, 'idle'], [40, 'busy']], { x_duration: [{ from: 0, to: 40, label: 'cycle' }] })]);
 export default cases;

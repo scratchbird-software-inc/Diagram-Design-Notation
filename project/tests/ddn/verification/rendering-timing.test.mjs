@@ -52,3 +52,10 @@ test('invalid states draw only the title and a notice', () => {
     assert.deepEqual(texts(it).map(t => t.text), ['Bad', 'Incomplete timing states']);
     assert.deepEqual(paths(it), []);
 });
+
+test('a duration span is a line with end ticks and a label', () => {
+    const it = item(load('timing-span'), 's1');
+    assert.ok(paths(it).includes('M170,77L920,77'));
+    assert.ok(paths(it).includes('M170,73L170,81') && paths(it).includes('M920,73L920,81'));
+    assert.deepEqual(texts(it).find(t => t.text === 'cycle'), {text: 'cycle', x: 545, y: 70});
+});

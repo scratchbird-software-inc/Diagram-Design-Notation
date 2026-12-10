@@ -1722,7 +1722,7 @@ marker_size=num>=0.01<=128
 marker_speed=num>=0.01<=10000
 meta_analysis.task=meta_cmmn.task+{x_estimate:num}
 meta_api=meta_msc.hmscref+{x_chen:partial_x_chen_object;x_instance:partial_x_instance_object;x_states:meta_x_states_object}
-meta_c4.person=meta_em.view+{x_timeconstraint:meta_x_timeconstraint_object}
+meta_c4.person=meta_em.view+{x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_cmmn.task=meta_dfd.store+{x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object}
 meta_container=meta_api+{x_grid:partial_x_grid_container}
 meta_dfd.store={x_requirement:partial_x_requirement_object;x_record:typed_metadata;x_category:partial_x_category_object;x_diagram:meta_x_diagram_object;x_sets:meta_x_sets_object;x_icon:partial_x_icon_object}
@@ -1739,7 +1739,7 @@ meta_field={x_role:meta_x_role_field;x_chen:partial_x_chen_field;x_member:meta_x
 meta_flow.io=meta_uaf.post+{x_continuation:partial_x_continuation_object;x_partition:partial_x_em_em_event;x_event:partial_x_event_object;x_gateway:partial_x_gateway_object;x_use:meta_x_use_object;x_activity:meta_x_activity_object;x_io:meta_x_io_object;x_bands:meta_x_bands_object}
 meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_object;x_record:typed_metadata}
 meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
-meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object}
+meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
 meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object}
 meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
@@ -1853,6 +1853,7 @@ partial_x_cynefin_object={domain:"clear"|"complicated"|"complex"|"chaotic"|"conf
 partial_x_derive_object={text:text len>=1}
 partial_x_dim_field={kind:"measure"|"key"|"level"|"attribute"|"degenerate";additivity:"additive"|"semi"|"non";scd:0|1|2|3|4|5|6|7}
 partial_x_dim_object={grain:text}
+partial_x_duration_object=list<{from:num;to:num;label:text len>=1}>(1..8)
 partial_x_em_em_event={lane:text len>=1}
 partial_x_event_object={type:"none"|"message"|"timer"|"signal"|"error"|"escalation"|"compensation"|"conditional"|"link"|"terminate"|"cancel"|"multiple"|"parallel_multiple";position:"start"|"intermediate"|"end"|"boundary";interrupting:bool;on:{*:json_value}}
 partial_x_evidence_object={method:ref_or_text;scope:(text|refs);observed_at:instant;subject_hash:id;result:evidence_result;artifact_digest:id}

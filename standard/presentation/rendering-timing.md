@@ -44,9 +44,9 @@ item. It draws, in this order:
    change goes `H sx(at) V sy(state)`; it ends with `H plotX + plotW`.
 6. **The time constraint**, when the signal has one (`x_timeconstraint`: a text, a list of texts joined by `; `, or a record with a
    `text` or `label`): at `(plotX, b.y + 155)`, size 10, colour `#475569`.
-7. **Duration spans**, for each entry `{from, to, label}` of `x_duration`: a line at `b.y + 12` from sx(from) to sx(to), a short
-   vertical line (4 up and 4 down) at each end, and the label (default `{from..to}`) centred between, at `b.y + 5`, size 11. The
-   reference code reads `x_duration`, but it is not a registered property, so no valid DDN can carry it (see the open points).
+7. **Duration spans**, for each entry `{from, to, label}` of `x_duration` (a registered metadata property since 2026-12-09: one to
+   eight entries, `from` and `to` numbers and `label` optional text): a line at `b.y + 12` from sx(from) to sx(to), a short vertical
+   line (4 up and 4 down) at each end, and the label (default `{from..to}`) centred between, at `b.y + 5`, size 11, colour `#475569`.
 
 ## 4. Constraints under the plot
 
@@ -83,15 +83,15 @@ All come from the conformance cases `timing-*`, tested by `rendering-timing.test
 5. **A time constraint** (`timing-constraint`): `{0..40}` is at `(170, 220)` (`b.y + 155`).
 6. **A message** (`timing-message`): at time 15 between two signals, with `max = 30`, it is the vertical line at
    `x = 170 + 15/30 × 750 = 545` from y = 115 to y = 280; its bounds are `(530, 100, 31, 195)`.
-7. **Invalid states** (`timing-invalid`): times 10 then 5 are not increasing, so only the title and the text
+7. **A duration span** (`timing-span`, `x_duration` from 0 to 40 labelled `cycle`): the line `M170,77 L920,77`, the end ticks
+   `M170,73 L170,81` and `M920,73 L920,81`, and `cycle` centred at (545, 70).
+8. **Invalid states** (`timing-invalid`): times 10 then 5 are not increasing, so only the title and the text
    `Incomplete timing states` are drawn.
 
 ## Open points for the owner
 
-1. **`x_duration` is read by the code but is not a registered property**, so it cannot be written in valid DDN. Either it should be
-   registered (with the `from`, `to` and `label` fields of section 3) or removed from the code.
-2. **The band height is fixed** (145 plus 20 between bands) whatever the number of states, and the state names are spread over 70
+1. **The band height is fixed** (145 plus 20 between bands) whatever the number of states, and the state names are spread over 70
    pixels, so many distinct states are crowded.
-3. **The state name inside a stretch** is not checked against the stretch's width: a short stretch with a long name overlaps its
+2. **The state name inside a stretch** is not checked against the stretch's width: a short stretch with a long name overlaps its
    neighbours.
-4. **Not specified yet:** the interaction overview diagrams.
+3. **Not specified yet:** the interaction overview diagrams.
