@@ -73,6 +73,13 @@
       "from": 307200,
       "to": 327680,
       "reason": "Owner decision (role icons): every element role gets its own icon, drawn from the MIT-licensed Tabler Icons outline set (330 icons for 393 roles). The path data costs about 14 KB gzipped and takes the native viewer past 300 KiB; the ceiling is raised to 320 KiB. The modular-build viewer limits in tooling/workspace/ddn-modular.mjs were raised by the same decision: bootstrap 920,000/300,000 to 980,000/320,000 and startup 1,500,000/380,000 to 1,560,000/400,000 (raw/gzip)."
+    },
+    {
+      "date": "2026-12-09",
+      "target": "modular build, designer bootstrap raw bytes",
+      "from": 1200000,
+      "to": 1210000,
+      "reason": "Owner decision: the designer carries the converter integration and measured 1,206,367 bytes raw, 6,367 over the limit. Raised by 10,000 raw bytes; the gzip limit stays 390,000 (measured 384,246). The same decision removed an accidental local-only raise of the designer limits that had been committed (native designer 440 KiB back to 400 KiB, modular designer startup gzip 520,000 back to 472,266 and bootstrap raw 1,400,000 and gzip 430,000 back to 1,210,000 and 390,000); the native designer measures 408,630 gzip, under 409,600."
     }
   ]
 }
