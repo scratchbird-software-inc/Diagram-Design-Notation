@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "A"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A long title on the left is cut with an ellipsis"
+        selection
+            include
+                item
+                    id "conf::n1"
+        regions
+            item
+                id "g1"
+                name "A group title that is a good deal longer than its frame is high"
+                members
+                    item
+                        id "conf::n1"
+                title
+                    side "left"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 60
+                y 60
+            pinned true
+            size
+                width 100
+                height 50

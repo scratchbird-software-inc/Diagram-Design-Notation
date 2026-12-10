@@ -98,3 +98,21 @@ test('the verifier accepts the sides and alignments and rejects others, for a gr
     const badView = await verifyText(view('ddn@1', [], {viewLines: ['region.title.align "justify"']}), {level: 'structural'});
     assert.ok(badView.diagnostics.some(d => d.severity === 'error'));
 });
+
+// A title on the left or right is cut with an ellipsis to the room between its two 9 margins; one on the top or bottom is drawn in full.
+const estimate = value => [...value].reduce((sum, char) => sum + (/[^\u0000-ɏ]/u.test(char) ? 1 : /[MW@#%]/.test(char) ? .9 : /[il.,' :;]/.test(char) ? .4 : .65) * 13, 0);
+const LONG = 'A group title that is a good deal longer than the frame is high';
+for (const side of ['left', 'right']) test(`a long title on the ${side} is cut with an ellipsis to the frame's height less 18`, async () => {
+    const {run, b} = await title(view('ddn@1', ['title', `    side "${side}"`], {name: LONG}));
+    const room = b.height - 18;
+    assert.ok(run.text.endsWith('…') && run.text.length < LONG.length, run.text);
+    assert.ok(estimate(run.text) <= room, `${estimate(run.text)} > ${room}`);
+    // The rule of the standard, written again: the most characters that fit with the ellipsis, trailing spaces dropped.
+    let want = '…';
+    for (let k = LONG.length - 1; k >= 1; k--) { const candidate = LONG.slice(0, k).trimEnd() + '…'; if (estimate(candidate) <= room) { want = candidate; break; } }
+    assert.equal(run.text, want);
+});
+test('a title that fits, and a title on the top or bottom however long, are drawn in full', async () => {
+    assert.equal((await title(view('ddn@1', ['title', '    side "left"']))).run.text, 'Group');
+    for (const side of ['top', 'bottom']) assert.equal((await title(view('ddn@1', ['title', `    side "${side}"`], {name: LONG}))).run.text, LONG);
+});
