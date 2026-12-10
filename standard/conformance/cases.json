@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 249,
+ "count": 265,
  "cases": [
   {
    "name": "001-card-short",
@@ -2002,6 +2002,134 @@
    "title": "Two values are an error",
    "rules": [
     "rendering-chart-pie §6"
+   ],
+   "items": 2
+  },
+  {
+   "name": "250-chart-radar",
+   "title": "A radar of two series on three axes",
+   "rules": [
+    "rendering-chart-radar §2"
+   ],
+   "items": 12
+  },
+  {
+   "name": "251-chart-radar-single",
+   "title": "A radar without a series binding",
+   "rules": [
+    "rendering-chart-radar §2"
+   ],
+   "items": 12
+  },
+  {
+   "name": "252-chart-radar-unit",
+   "title": "A unit follows the radial scale",
+   "rules": [
+    "rendering-chart-radar §2"
+   ],
+   "items": 11
+  },
+  {
+   "name": "253-chart-radar-two",
+   "title": "Two axes are too few for a radar",
+   "rules": [
+    "rendering-chart-radar §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "254-chart-radar-negative",
+   "title": "A negative radar value is an error",
+   "rules": [
+    "rendering-chart-radar §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "255-chart-radar-absent",
+   "title": "A series with no value on an axis is an error",
+   "rules": [
+    "rendering-chart-radar §2"
+   ],
+   "items": 11
+  },
+  {
+   "name": "256-chart-parallel",
+   "title": "Parallel coordinates of two series on three axes",
+   "rules": [
+    "rendering-chart-radar §4"
+   ],
+   "items": 8
+  },
+  {
+   "name": "257-chart-parallel-flat",
+   "title": "An axis with one value is placed at mid-height",
+   "rules": [
+    "rendering-chart-radar §4"
+   ],
+   "items": 7
+  },
+  {
+   "name": "258-chart-parallel-absent",
+   "title": "A series with no value on an axis is a warning",
+   "rules": [
+    "rendering-chart-radar §4"
+   ],
+   "items": 8
+  },
+  {
+   "name": "259-chart-parallel-noseries",
+   "title": "Parallel coordinates need a series",
+   "rules": [
+    "rendering-chart-radar §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "260-chart-candle",
+   "title": "Three candles: a rise, a fall and a flat day",
+   "rules": [
+    "rendering-chart-radar §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "261-chart-candle-fields",
+   "title": "open, high, low and close name other fields",
+   "rules": [
+    "rendering-chart-radar §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "262-chart-candle-date",
+   "title": "Candles on dates",
+   "rules": [
+    "rendering-chart-radar §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "263-chart-candle-invalid",
+   "title": "A low above the open is an error",
+   "rules": [
+    "rendering-chart-radar §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "264-chart-candle-number",
+   "title": "A number x is an error for candles",
+   "rules": [
+    "rendering-chart-radar §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "265-chart-candle-duplicate",
+   "title": "Two candles on one x are an error",
+   "rules": [
+    "rendering-chart-radar §5"
    ],
    "items": 2
   }

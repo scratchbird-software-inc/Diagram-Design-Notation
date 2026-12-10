@@ -315,4 +315,24 @@ chart('chart-gauge-zero', 'A gauge at zero', ['rendering-chart-pie §6'], rowsOf
 chart('chart-gauge-range', 'A value above 100 is an error', ['rendering-chart-pie §6'], rowsOf([['CPU', 120]]), { mark: 'gauge' });
 chart('chart-gauge-two', 'Two values are an error', ['rendering-chart-pie §6'], rowsOf([['CPU', 20], ['Disk', 30]]), { mark: 'gauge' });
 
+// 23. Radar, parallel coordinates and candlestick charts (rendering-chart-radar).
+const RAD = rowsOf([['Speed', 4, 'A'], ['Power', 8, 'A'], ['Range', 6, 'A'], ['Speed', 7, 'B'], ['Power', 3, 'B'], ['Range', 5, 'B']]);
+chart('chart-radar', 'A radar of two series on three axes', ['rendering-chart-radar §2'], RAD, { mark: 'radar', ...S });
+chart('chart-radar-single', 'A radar without a series binding', ['rendering-chart-radar §2'], rowsOf([['Speed', 4], ['Power', 8], ['Range', 6], ['Cost', 2]]), { mark: 'radar' });
+chart('chart-radar-unit', 'A unit follows the radial scale', ['rendering-chart-radar §2'], rowsOf([['Speed', 4], ['Power', 8], ['Range', 6]]), { mark: 'radar', unit: 'pts' });
+chart('chart-radar-two', 'Two axes are too few for a radar', ['rendering-chart-radar §2'], rowsOf([['Speed', 4], ['Power', 8]]), { mark: 'radar' });
+chart('chart-radar-negative', 'A negative radar value is an error', ['rendering-chart-radar §2'], rowsOf([['Speed', 4], ['Power', -8], ['Range', 6]]), { mark: 'radar' });
+chart('chart-radar-absent', 'A series with no value on an axis is an error', ['rendering-chart-radar §2'], rowsOf([['Speed', 4, 'A'], ['Power', 8, 'A'], ['Range', 6, 'A'], ['Speed', 7, 'B'], ['Power', 3, 'B']]), { mark: 'radar', ...S });
+chart('chart-parallel', 'Parallel coordinates of two series on three axes', ['rendering-chart-radar §4'], RAD, { mark: 'parallelcoords', ...S });
+chart('chart-parallel-flat', 'An axis with one value is placed at mid-height', ['rendering-chart-radar §4'], rowsOf([['Speed', 4, 'A'], ['Power', 5, 'A'], ['Speed', 7, 'B'], ['Power', 5, 'B']]), { mark: 'parallelcoords', ...S });
+chart('chart-parallel-absent', 'A series with no value on an axis is a warning', ['rendering-chart-radar §4'], rowsOf([['Speed', 4, 'A'], ['Power', 8, 'A'], ['Range', 6, 'A'], ['Speed', 7, 'B'], ['Power', 3, 'B']]), { mark: 'parallelcoords', ...S });
+chart('chart-parallel-noseries', 'Parallel coordinates need a series', ['rendering-chart-radar §4'], rowsOf([['Speed', 4], ['Power', 8]]), { mark: 'parallelcoords' });
+const OHLC = [['Mon', 10, 14, 9, 13], ['Tue', 13, 15, 11, 12], ['Wed', 12, 12, 12, 12]].map(([label, open, high, low, close]) => ({ label, value: close, open, high, low, close }));
+chart('chart-candle', 'Three candles: a rise, a fall and a flat day', ['rendering-chart-radar §5'], OHLC, { mark: 'candlestick' });
+chart('chart-candle-fields', 'open, high, low and close name other fields', ['rendering-chart-radar §5'], OHLC.map(r => ({ label: r.label, value: 0, o: r.open, h: r.high, l: r.low, c: r.close })), { mark: 'candlestick', open: 'metadata.x_record.o', high: 'metadata.x_record.h', low: 'metadata.x_record.l', close: 'metadata.x_record.c' });
+chart('chart-candle-date', 'Candles on dates', ['rendering-chart-radar §5'], OHLC.map((r, i) => ({ ...r, label: '2026-03-0' + (i + 1) })), { mark: 'candlestick', x_type: 'date' });
+chart('chart-candle-invalid', 'A low above the open is an error', ['rendering-chart-radar §5'], [{ label: 'Mon', value: 1, open: 10, high: 14, low: 11, close: 13 }], { mark: 'candlestick' });
+chart('chart-candle-number', 'A number x is an error for candles', ['rendering-chart-radar §5'], OHLC.map((r, i) => ({ ...r, label: i + 1 })), { mark: 'candlestick', x_type: 'number' });
+chart('chart-candle-duplicate', 'Two candles on one x are an error', ['rendering-chart-radar §5'], [OHLC[0], OHLC[0]], { mark: 'candlestick' });
+
 export default cases;

@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 0
+                o 10
+                h 14
+                l 9
+                c 13
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 0
+                o 13
+                h 15
+                l 11
+                c 12
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Wed"
+        metadata
+            x_record
+                label "Wed"
+                value 0
+                o 12
+                h 12
+                l 12
+                c 12
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "open, high, low and close name other fields"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                mark "candlestick"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                open "metadata.x_record.o"
+                high "metadata.x_record.h"
+                low "metadata.x_record.l"
+                close "metadata.x_record.c"
+        background
+            color "#ffffff"
