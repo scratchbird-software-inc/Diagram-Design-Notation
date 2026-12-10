@@ -1,0 +1,24 @@
+version ddn-next-1
+
+element "conf::rk" as "network.rack"
+    with
+        id "conf::rk"
+        title "Rack A"
+
+view "view" as "network.rack@1"
+    with
+        id "view"
+        title "A rack without units has 42"
+        selection
+            include
+                item
+                    id "conf::rk"
+        regions
+            item
+                id "g1"
+                name "Rack"
+                scope
+                    id "conf::rk"
+                members
+        background
+            color "#ffffff"

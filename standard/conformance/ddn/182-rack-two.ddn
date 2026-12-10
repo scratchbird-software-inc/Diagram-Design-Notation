@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::rk" as "network.rack"
+    with
+        id "conf::rk"
+        title "Rack A"
+        metadata
+            x_rack
+                units 4
+
+element "conf::s1" as "network.server"
+    with
+        id "conf::s1"
+        title "File server"
+        metadata
+            x_rack
+                unit 1
+
+element "conf::s2" as "network.switch"
+    with
+        id "conf::s2"
+        title "Core switch"
+        metadata
+            x_rack
+                unit 3
+
+view "view" as "network.rack@1"
+    with
+        id "view"
+        title "Two devices at units 1 and 3"
+        selection
+            include
+                item
+                    id "conf::rk"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        regions
+            item
+                id "g1"
+                name "Rack"
+                scope
+                    id "conf::rk"
+                members
+                    item
+                        id "conf::s1"
+                    item
+                        id "conf::s2"
+        background
+            color "#ffffff"

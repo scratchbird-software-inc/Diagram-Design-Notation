@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 162,
+ "count": 186,
  "cases": [
   {
    "name": "001-card-short",
@@ -1308,6 +1308,198 @@
     "group titles"
    ],
    "items": 3
+  },
+  {
+   "name": "163-mm-root-only",
+   "title": "A mind map of one topic",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "164-mm-one-branch",
+   "title": "One branch goes to the right",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "165-mm-two-branches",
+   "title": "Two branches: right, then left",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "166-mm-four-branches",
+   "title": "Four branches alternate sides",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 10
+  },
+  {
+   "name": "167-mm-deep",
+   "title": "Sub-topics grow away from the root",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 12
+  },
+  {
+   "name": "168-mm-side-west",
+   "title": "An authored side puts the first branch on the left",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "169-mm-leaf-first",
+   "title": "Relations declared leaf to root give the same map",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "170-mm-context",
+   "title": "A context element linked to a topic is not a branch",
+   "rules": [
+    "rendering-mindmap §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "171-mm-pinned",
+   "title": "A pinned topic keeps its place",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "172-mm-left",
+   "title": "direction left reverses the sides",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "173-mm-title",
+   "title": "A branch with a title",
+   "rules": [
+    "rendering-mindmap §3"
+   ],
+   "items": 4
+  },
+  {
+   "name": "174-mm-style",
+   "title": "A branch with its own colour, weight and dash",
+   "rules": [
+    "rendering-mindmap §3"
+   ],
+   "items": 4
+  },
+  {
+   "name": "175-mm-three-right",
+   "title": "Three sub-topics share the right side of a topic",
+   "rules": [
+    "rendering-mindmap §3"
+   ],
+   "items": 10
+  },
+  {
+   "name": "176-mm-two-context",
+   "title": "Two context elements",
+   "rules": [
+    "rendering-mindmap §4"
+   ],
+   "items": 8
+  },
+  {
+   "name": "177-mm-context-north",
+   "title": "A context link attached to the top of the root",
+   "rules": [
+    "rendering-mindmap §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "178-mm-cycle",
+   "title": "A relation back to an ancestor",
+   "rules": [
+    "rendering-mindmap §2"
+   ],
+   "items": 7
+  },
+  {
+   "name": "179-mm-context-label",
+   "title": "A context relation keeps its caption",
+   "rules": [
+    "rendering-mindmap §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "180-rack-empty",
+   "title": "A rack of four units",
+   "rules": [
+    "rendering-rack §2"
+   ],
+   "items": 3
+  },
+  {
+   "name": "181-rack-default",
+   "title": "A rack without units has 42",
+   "rules": [
+    "rendering-rack §2"
+   ],
+   "items": 3
+  },
+  {
+   "name": "182-rack-two",
+   "title": "Two devices at units 1 and 3",
+   "rules": [
+    "rendering-rack §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "183-rack-top",
+   "title": "A device in the top unit",
+   "rules": [
+    "rendering-rack §3"
+   ],
+   "items": 4
+  },
+  {
+   "name": "184-rack-no-unit",
+   "title": "A device with no unit is laid out as an ordinary node",
+   "rules": [
+    "rendering-rack §3"
+   ],
+   "items": 4
+  },
+  {
+   "name": "185-rack-big",
+   "title": "A tall rack of 42 units",
+   "rules": [
+    "rendering-rack §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "186-rack-over",
+   "title": "A unit above the rack is drawn above its frame",
+   "rules": [
+    "rendering-rack §3"
+   ],
+   "items": 4
   }
  ]
 }

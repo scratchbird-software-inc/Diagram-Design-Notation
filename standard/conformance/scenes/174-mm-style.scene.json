@@ -1,0 +1,370 @@
+{
+ "case": "174-mm-style",
+ "title": "A branch with its own colour, weight and dash",
+ "rules": [
+  "rendering-mindmap §3"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 624,
+    "height": 226
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 624,
+      "height": 226
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / mindmap.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A branch with its own colour, weight and dash",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,196H604",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "mindmap.basic@1",
+       "x": 20,
+       "y": 214,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::q1",
+   "layer": "relations",
+   "bounds": {
+    "x": 272,
+    "y": 106,
+    "width": 80,
+    "height": 17
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M280,114C312,114 312,114 344,114",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 4,
+      "stroke-dasharray": "6 4"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::r",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 248,
+    "height": 100
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    -310,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M347,64H585Q590,64 590,69V159Q590,164 585,164H347Q342,164 342,159V69Q342,64 347,64Z",
+     "paint": {
+      "fill": "#EEF3F9",
+      "stroke": "#365C8D",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M373.5 93.34v-6.682a1.65 1.65 0 0 0 -0.833 -1.431l-5.833 -3.34a1.68 1.68 0 0 0 -1.667 0l-5.833 3.34c-0.516 0.296 -0.833 0.842 -0.833 1.432v6.682c0 0.591 0.318 1.136 0.833 1.431l5.833 3.34a1.68 1.68 0 0 0 1.667 0l5.833 -3.34c0.516 -0.296 0.833 -0.842 0.833 -1.432",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M366 98.333v-8.333",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M366 90l7.275 -4.2",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M358.725 85.8l7.275 4.2",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "OBJ",
+       "x": 356,
+       "y": 112,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10.5,
+        "fill": "#365C8D",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Plan",
+       "x": 389.174,
+       "y": 94.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 573,
+      "y": 73,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#ffffff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::a",
+   "layer": "content",
+   "bounds": {
+    "x": 344,
+    "y": 64,
+    "width": 248,
+    "height": 100
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    312,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M37,64H275Q280,64 280,69V159Q280,164 275,164H37Q32,164 32,159V69Q32,64 37,64Z",
+     "paint": {
+      "fill": "#EEF3F9",
+      "stroke": "#365C8D",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M63.5 93.34v-6.682a1.65 1.65 0 0 0 -0.833 -1.431l-5.833 -3.34a1.68 1.68 0 0 0 -1.667 0l-5.833 3.34c-0.516 0.296 -0.833 0.842 -0.833 1.432v6.682c0 0.591 0.318 1.136 0.833 1.431l5.833 3.34a1.68 1.68 0 0 0 1.667 0l5.833 -3.34c0.516 -0.296 0.833 -0.842 0.833 -1.432",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M56 98.333v-8.333",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M56 90l7.275 -4.2",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M48.725 85.8l7.275 4.2",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "OBJ",
+       "x": 46,
+       "y": 112,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10.5,
+        "fill": "#365C8D",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Scope",
+       "x": 79.174,
+       "y": 94.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 263,
+      "y": 73,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#ffffff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  }
+ ]
+}

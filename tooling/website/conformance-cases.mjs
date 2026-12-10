@@ -207,4 +207,38 @@ model('em-note', 'Other elements stand to the right as notes', ['rendering-trees
 timing('timing-span', 'A duration span above the plot', ['rendering-timing §3'], [signal('s1', 'Timer', [[0, 'idle'], [40, 'busy']], { x_duration: [{ from: 0, to: 40, label: 'cycle' }] })]);
 add('group-left-long', 'A long title on the left is cut with an ellipsis', ['group titles'], { elements: [el('n1', 'dataset', 'A', { app: at(60, 60, 100, 50) })], regions: [{ id: 'g1', name: 'A group title that is a good deal longer than its frame is high', members: ['n1'], title: { side: 'left' } }] });
 
+// 18. Mind maps (rendering-mindmap).
+const mm = (slug, title, rules, elements, relations = [], extra = {}) => add(slug, title, rules, { profile: 'mindmap.basic@1', elements, relations, ...extra });
+const topic = (id, title, extra = {}) => el(id, 'object', title, extra);
+const branch = (id, from, to, extra = {}) => rel(id, 'assoc', from, to, '', extra);
+mm('mm-root-only', 'A mind map of one topic', ['rendering-mindmap §2'], [topic('r', 'Plan')]);
+mm('mm-one-branch', 'One branch goes to the right', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope')], [branch('q1', 'r', 'a')]);
+mm('mm-two-branches', 'Two branches: right, then left', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope'), topic('b', 'Budget')], [branch('q1', 'r', 'a'), branch('q2', 'r', 'b')]);
+mm('mm-four-branches', 'Four branches alternate sides', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope'), topic('b', 'Budget'), topic('c', 'Risks'), topic('d', 'Team')], [branch('q1', 'r', 'a'), branch('q2', 'r', 'b'), branch('q3', 'r', 'c'), branch('q4', 'r', 'd')]);
+mm('mm-deep', 'Sub-topics grow away from the root', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope'), topic('a1', 'In'), topic('a2', 'Out'), topic('b', 'Budget'), topic('b1', 'Travel')], [branch('q1', 'r', 'a'), branch('q2', 'r', 'b'), branch('q3', 'a', 'a1'), branch('q4', 'a', 'a2'), branch('q5', 'b', 'b1')]);
+mm('mm-side-west', 'An authored side puts the first branch on the left', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope'), topic('b', 'Budget')], [branch('q1', 'r', 'a', { app: { route: { source_side: 'west' } } }), branch('q2', 'r', 'b')]);
+mm('mm-leaf-first', 'Relations declared leaf to root give the same map', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope'), topic('a1', 'In')], [branch('q2', 'a', 'a1'), branch('q1', 'r', 'a')]);
+mm('mm-context', 'A context element linked to a topic is not a branch', ['rendering-mindmap §4'], [topic('r', 'Plan'), topic('a', 'Scope'), el('x', 'service', 'Billing')], [branch('q1', 'r', 'a'), rel('q9', 'assoc', 'a', 'x', '')]);
+mm('mm-pinned', 'A pinned topic keeps its place', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope', { app: at(600, 300, 150, 60) }), topic('b', 'Budget')], [branch('q1', 'r', 'a'), branch('q2', 'r', 'b')]);
+mm('mm-left', 'direction left reverses the sides', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope'), topic('b', 'Budget')], [branch('q1', 'r', 'a'), branch('q2', 'r', 'b')], { layout: { direction: 'left' } });
+mm('mm-title', 'A branch with a title', ['rendering-mindmap §3'], [topic('r', 'Plan'), topic('a', 'Scope')], [rel('q1', 'assoc', 'r', 'a', 'covers')]);
+mm('mm-style', 'A branch with its own colour, weight and dash', ['rendering-mindmap §3'], [topic('r', 'Plan'), topic('a', 'Scope')], [branch('q1', 'r', 'a', { app: { stroke: { color: '#b91c1c', weight: 4, dash: 'dashed' } } })]);
+mm('mm-three-right', 'Three sub-topics share the right side of a topic', ['rendering-mindmap §3'], [topic('r', 'Plan'), topic('a', 'Scope'), topic('a1', 'In'), topic('a2', 'Out'), topic('a3', 'Later')], [branch('q1', 'r', 'a'), branch('q2', 'a', 'a1'), branch('q3', 'a', 'a2'), branch('q4', 'a', 'a3')]);
+mm('mm-two-context', 'Two context elements', ['rendering-mindmap §4'], [topic('r', 'Plan'), topic('a', 'Scope'), el('x', 'service', 'Billing'), el('y', 'service', 'Support')], [branch('q1', 'r', 'a'), rel('q8', 'assoc', 'a', 'x', ''), rel('q9', 'assoc', 'r', 'y', '')]);
+mm('mm-context-north', 'A context link attached to the top of the root', ['rendering-mindmap §4'], [topic('r', 'Plan'), topic('a', 'Scope'), el('x', 'service', 'Billing')], [branch('q1', 'r', 'a'), rel('q9', 'assoc', 'x', 'r', '', { app: { route: { target_side: 'north' } } })]);
+mm('mm-cycle', 'A relation back to an ancestor', ['rendering-mindmap §2'], [topic('r', 'Plan'), topic('a', 'Scope'), topic('a1', 'In')], [branch('q1', 'r', 'a'), branch('q2', 'a', 'a1'), branch('q3', 'a1', 'r')]);
+mm('mm-context-label', 'A context relation keeps its caption', ['rendering-mindmap §4'], [topic('r', 'Plan'), topic('a', 'Scope'), el('x', 'service', 'Billing')], [branch('q1', 'r', 'a'), rel('q9', 'assoc', 'a', 'x', 'billed by')]);
+
+// 19. Rack elevations (rendering-rack).
+const rackEl = (id, title, units) => el(id, 'network.rack', title, units ? { def: { metadata: { x_rack: { units } } } } : {});
+const unitEl = (id, role, title, unit) => el(id, role, title, unit ? { def: { metadata: { x_rack: { unit } } } } : {});
+const rackView = (slug, title, rules, elements, members = elements.filter(e => e.role !== 'network.rack').map(e => e.id)) => add(slug, title, rules, { profile: 'network.rack@1', elements, regions: [{ id: 'g1', name: 'Rack', scope: { id: NS + 'rk' }, members }] });
+rackView('rack-empty', 'A rack of four units', ['rendering-rack §2'], [rackEl('rk', 'Rack A', 4)]);
+rackView('rack-default', 'A rack without units has 42', ['rendering-rack §2'], [rackEl('rk', 'Rack A')]);
+rackView('rack-two', 'Two devices at units 1 and 3', ['rendering-rack §3'], [rackEl('rk', 'Rack A', 4), unitEl('s1', 'network.server', 'File server', 1), unitEl('s2', 'network.switch', 'Core switch', 3)]);
+rackView('rack-top', 'A device in the top unit', ['rendering-rack §3'], [rackEl('rk', 'Rack A', 4), unitEl('s1', 'network.server', 'Top', 4)]);
+rackView('rack-no-unit', 'A device with no unit is laid out as an ordinary node', ['rendering-rack §3'], [rackEl('rk', 'Rack A', 4), unitEl('s1', 'network.server', 'Loose')]);
+rackView('rack-big', 'A tall rack of 42 units', ['rendering-rack §2'], [rackEl('rk', 'Rack A', 42), unitEl('s1', 'network.server', 'Server', 20)]);
+rackView('rack-over', 'A unit above the rack is drawn above its frame', ['rendering-rack §3'], [rackEl('rk', 'Rack A', 4), unitEl('s1', 'network.server', 'Too high', 6)]);
+
 export default cases;

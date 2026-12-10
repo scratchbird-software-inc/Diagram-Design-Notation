@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Plan"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Scope"
+
+relation "conf::q1" as "assoc"
+    with
+        id "conf::q1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::a"
+
+view "view" as "mindmap.basic@1"
+    with
+        id "view"
+        title "One branch goes to the right"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a"
+                item
+                    id "conf::q1"
+        background
+            color "#ffffff"

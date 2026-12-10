@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Plan"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Scope"
+
+element "conf::x" as "service"
+    with
+        id "conf::x"
+        title "Billing"
+
+relation "conf::q1" as "assoc"
+    with
+        id "conf::q1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::q9" as "assoc"
+    with
+        id "conf::q9"
+        endpoints
+            item
+                definition
+                    id "conf::x"
+            item
+                definition
+                    id "conf::r"
+
+view "view" as "mindmap.basic@1"
+    with
+        id "view"
+        title "A context link attached to the top of the root"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a"
+                item
+                    id "conf::x"
+                item
+                    id "conf::q1"
+                item
+                    id "conf::q9"
+        background
+            color "#ffffff"
+
+    use "conf::q9" named "appearance:q9"
+        with
+            id "appearance:q9"
+            route
+                target_side "north"

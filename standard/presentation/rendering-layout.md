@@ -191,5 +191,5 @@ rank, written as a column.
 3. **Cells are all the same size.** One very large element makes every cell large. A layout by the real size of each rank would
    be tighter but would change every diagram.
 4. **The organic layout depends on floating-point order** (section 9), so two programs agree only to rounding.
-5. **Not yet specified:** the stacking of groups in the profile views (section 10), the `mindmap` and `star` details beyond the
-   summary here, and a test for each (the examples above cover the other algorithms).
+5. **Not yet specified:** the stacking of groups in the profile views (section 10), the `star` details beyond the
+   summary here (the profile `mindmap.basic@1` has its own chapter, `rendering-mindmap.md`), and a test for each (the examples above cover the other algorithms).
