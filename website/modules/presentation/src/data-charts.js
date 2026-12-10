@@ -137,8 +137,8 @@ export function drawChart(scene) {
     }
     const plot = { x: scene.bounds.x + 64, y: scene.bounds.y + 50, width: Math.max(80, num(settings.width, scene.bounds.width) - 96), height: Math.max(80, num(settings.height, scene.bounds.height) - 122) };
     const xLabel = (value) => xType === 'date' && typeof value === 'number' ? new Date(value).toISOString().slice(0, 10) : String(value);
-    const addPoint = (p, bounds, primitives, description = '') => {
-        scene.add(`${xLabel(p.x)}: ${numberLabel(p.y)}${p.series ? ` (${p.series})` : ''}`, bounds, primitives, p.datum.source, p.datum.contributors, description);
+    const addPoint = (p, bounds, primitives, description = '', name) => {
+        scene.add(name ?? `${xLabel(p.x)}: ${numberLabel(p.y)}${p.series ? ` (${p.series})` : ''}`, bounds, primitives, p.datum.source, p.datum.contributors, description);
         const entry = scene.result.entries.at(-1), depth = typeof settings.depth === 'string' ? valueAt(p.datum.values, settings.depth) : undefined;
         if (entry && finite(depth))
             scene.extrusionDepths.set(entry.item.occurrence, depth);
@@ -206,11 +206,12 @@ export function drawChart(scene) {
             return;
         }
         const total = sum(grouped.map(p => p.y)), legendWidth = Math.min(240, plot.width * .35), cx = plot.x + (plot.width - legendWidth) / 2, cy = plot.y + plot.height / 2, radius = Math.min(plot.width - legendWidth - 24, plot.height) / 2;
+        const hole = mark === 'donut' ? Math.min(radius * .9, num(settings.inner_radius, radius * .55)) : 0, labelRadius = hole > 0 ? (hole + radius) / 2 : radius * .72;
         let angle = -Math.PI / 2;
         grouped.forEach((p, i) => {
             const end = angle + p.y / total * Math.PI * 2;
             if (end > angle)
-                addPoint(p, { x: cx - radius, y: cy - radius, width: radius * 2, height: radius * 2 }, [path(arcPath(cx, cy, radius, angle, end, mark === 'donut' ? Math.min(radius * .9, num(settings.inner_radius, radius * .55)) : 0), '#fff', colors[i % colors.length]), ...(p.y / total > .05 ? [label(`${numberLabel(p.y / total * 100)}%`, cx + Math.cos((angle + end) / 2) * radius * .72, cy + Math.sin((angle + end) / 2) * radius * .72, 11, { 'text-anchor': 'middle', fill: '#ffffff' })] : [])]);
+                addPoint(p, { x: cx - radius, y: cy - radius, width: radius * 2, height: radius * 2 }, [path(arcPath(cx, cy, radius, angle, end, hole), '#fff', colors[i % colors.length]), ...(p.y / total > .05 ? [label(`${numberLabel(p.y / total * 100)}%`, cx + Math.cos((angle + end) / 2) * labelRadius, cy + Math.sin((angle + end) / 2) * labelRadius, 11, { 'text-anchor': 'middle', fill: '#ffffff' })] : [])]);
             angle = end;
         });
         scene.legend(grouped.map((p, i) => ({ label: `${p.x}: ${numberLabel(p.y)}${settings.unit ? ' ' + settings.unit : ''}`, color: colors[i % colors.length] })), plot.x + plot.width - legendWidth, plot.y + 20, true);
@@ -237,29 +238,35 @@ export function drawChart(scene) {
             const end = mark === 'radar' ? point(i, max) : [plot.x + i * plot.width / (categories.length - 1), plot.y], start = mark === 'radar' ? center : [end[0], plot.y + plot.height];
             scene.add(category, plot, [path(pointsPath([start, end]), '#cbd5e1'), label(category, end[0], end[1] - 6, 11, { 'text-anchor': 'middle' }), ...(mark === 'parallelcoords' ? [label(numberLabel(domains[i][1]), end[0] + 6, end[1] + 14, 10), label(numberLabel(domains[i][0]), end[0] + 6, plot.y + plot.height - 4, 10)] : [])]);
         });
+        const omitted = [];
         series.forEach((name, si) => {
-            const members = points.filter(p => p.series === name), coordinates = [];
+            const members = points.filter(p => p.series === name), coordinates = [], unknownAt = [], absent = [];
             let unknown = false;
             categories.forEach((category, i) => {
                 const p = members.find(v => String(v.x) === category);
+                let isUnknown = false;
                 if (!p) {
                     if (mark === 'radar') {
                         scene.issue('Radar requires a declared value at every series/axis intersection.');
+                        absent.push(category);
                         return;
                     }
-                    unknown = true;
+                    unknown = isUnknown = true;
                 }
                 if (mark === 'parallelcoords' && byCategory[i].every(v => v.y === byCategory[i][0].y))
-                    unknown = true;
+                    unknown = isUnknown = true;
+                unknownAt.push(isUnknown);
                 coordinates.push(point(i, p?.y));
             });
-            if (coordinates.length !== categories.length)
+            if (coordinates.length !== categories.length) {
+                omitted.push(`${name || mark} (no value for ${absent.join(', ')})`);
                 return;
+            }
             if (unknown)
                 scene.issue('Constant or missing axes are UNKNOWN at mid-height.', 'DDN-PJW04', 'warning');
-            scene.add(name || mark, plot, [path(pointsPath(coordinates, mark === 'radar'), colors[si % colors.length], mark === 'radar' ? colors[si % colors.length] : 'none', { 'fill-opacity': .12 }), ...coordinates.map(([x, y]) => ellipse(x, y, 3, colors[si % colors.length]))], members[0].datum.source, members.flatMap(p => p.datum.contributors));
+            scene.add(name || mark, plot, [path(pointsPath(coordinates, mark === 'radar'), colors[si % colors.length], mark === 'radar' ? colors[si % colors.length] : 'none', { 'fill-opacity': .12 }), ...coordinates.map(([x, y], k) => unknownAt[k] ? ellipse(x, y, 3, '#fff', { stroke: colors[si % colors.length], 'stroke-width': 1.5 }) : ellipse(x, y, 3, colors[si % colors.length]))], members[0].datum.source, members.flatMap(p => p.datum.contributors));
         });
-        scene.caption(mark === 'radar' ? `Shared radial scale: 0–${numberLabel(max)}${settings.unit ? ' ' + settings.unit : ''}.` : 'Each axis is normalized independently; constant or missing values are UNKNOWN at mid-height.');
+        scene.caption(mark === 'radar' ? `Shared radial scale: 0–${numberLabel(max)}${settings.unit ? ' ' + settings.unit : ''}.${omitted.length ? ' Omitted: ' + omitted.join('; ') + '.' : ''}` : 'Each axis is normalized independently; constant or missing values are UNKNOWN at mid-height.');
         return;
     }
     if (mark === 'candlestick') {
@@ -270,7 +277,7 @@ export function drawChart(scene) {
         }
         const domain = extent(rows.flatMap(r => [num(r.low), num(r.high)])), ys = scale(domain, [plot.y + plot.height, plot.y]), step = plot.width / Math.max(1, rows.length);
         axes([0, rows.length], domain, rows.map(r => xLabel(r.p.x)));
-        rows.forEach((r, i) => { const x = plot.x + (i + .5) * step, top = ys(Math.max(num(r.open), num(r.close))), bottom = ys(Math.min(num(r.open), num(r.close))), fill = num(r.close) >= num(r.open) ? colors[1] : colors[2]; addPoint(r.p, { x: x - step * .22, y: ys(num(r.high)), width: step * .44, height: ys(num(r.low)) - ys(num(r.high)) }, [path(`M${x},${ys(num(r.high))}V${ys(num(r.low))}`, fill), box({ x: x - step * .22, y: top, width: step * .44, height: Math.max(1, bottom - top) }, fill)], `Open ${r.open}; high ${r.high}; low ${r.low}; close ${r.close}`); });
+        rows.forEach((r, i) => { const x = plot.x + (i + .5) * step, top = ys(Math.max(num(r.open), num(r.close))), bottom = ys(Math.min(num(r.open), num(r.close))), fill = num(r.close) >= num(r.open) ? colors[1] : colors[2]; addPoint(r.p, { x: x - step * .22, y: ys(num(r.high)), width: step * .44, height: ys(num(r.low)) - ys(num(r.high)) }, [path(`M${x},${ys(num(r.high))}V${ys(num(r.low))}`, fill), box({ x: x - step * .22, y: top, width: step * .44, height: Math.max(1, bottom - top) }, fill)], `Open ${r.open}; high ${r.high}; low ${r.low}; close ${r.close}`, `${xLabel(r.p.x)}: close ${numberLabel(num(r.close))}`); });
         scene.caption('OHLC: bodies span open to close; wicks span low to high; green indicates close at or above open, brown indicates a fall.');
         return;
     }
@@ -363,6 +370,7 @@ export function drawChart(scene) {
         scene.issue('Layer marks must match the shared x-axis type.');
         return;
     }
+    const barNames = series.filter(name => { const q = plotted.find(r => r.series === name); return !!q && ['bar', 'topk'].includes(markFor(q)); }), barCentre = new Map();
     for (const p of plotted) {
         if (p.gap) {
             scene.add(`${xLabel(p.x)}: missing`, { x: xs(p) - 24, y: plot.y + plot.height + 22, width: 48, height: 18 }, [label('missing', xs(p), plot.y + plot.height + 34, 10, { 'text-anchor': 'middle' })], p.datum.source, p.datum.contributors);
@@ -370,7 +378,8 @@ export function drawChart(scene) {
         }
         const shape = markFor(p), opacity = p.opacity ?? 1;
         if (shape === 'bar' || shape === 'topk') {
-            const i = series.indexOf(p.series), band = plot.width / Math.max(1, categories.length), width = band * .8 / (arrangement === 'group' ? series.length : 1), x = xs(p) - band * .4 + (arrangement === 'group' ? i * width : 0), base = offsets.get(p), y = ys(Math.max(base, base + p.y)), height = Math.max(0, ys(Math.min(base, base + p.y)) - y), bounds = { x, y, width: Math.max(1, width - 1), height };
+            const i = barNames.indexOf(p.series), band = plot.width / Math.max(1, categories.length), width = band * .8 / (arrangement === 'group' ? Math.max(1, barNames.length) : 1), x = xs(p) - band * .4 + (arrangement === 'group' ? i * width : 0), base = offsets.get(p), y = ys(Math.max(base, base + p.y)), height = Math.max(0, ys(Math.min(base, base + p.y)) - y), bounds = { x, y, width: Math.max(1, width - 1), height };
+            barCentre.set(p, x + width / 2);
             addPoint(p, bounds, [box(bounds, colorFor(p), 'none', { opacity })], `Contributors: ${p.datum.contributors.map(r => r.id).join(', ')}`);
         }
         else if (shape === 'point') {
@@ -437,7 +446,7 @@ export function drawChart(scene) {
                 scene.issue('Error bounds must be finite and increasing.');
                 continue;
             }
-            const x = xs(p);
+            const x = barCentre.get(p) ?? xs(p);
             scene.add('Error interval', boundsOf([[x, ys(lo)], [x, ys(hi)]], 4), [path(`M${x},${ys(lo)}V${ys(hi)}M${x - 4},${ys(lo)}h8M${x - 4},${ys(hi)}h8`, '#334155')], p.datum.source, p.datum.contributors);
         }
     if (settings.iso === true)

@@ -89,7 +89,7 @@ transform. Without `series` each layer is a series named `Layer 1`, `Layer 2`, �
 `x` and `y` fields (or the chart's); with `series` there must be exactly one layer for each series, in the order of the series. The
 layer's `color` (default the palette in order) and `opacity` (default 1) replace the colour and the opacity of its marks. All the
 layers share the plot and the domain, and the **bars of a layered chart are laid out as a group** (`rendering-chart-bar.md`,
-section 3) of as many series as there are layers. A layered bar and a `line` must have the same kind of x as the chart.
+section 3) of as many series as there are **bar layers**: a line, point or area layer takes no part of the band (owner, 2026-12-10). A layered bar and a `line` must have the same kind of x as the chart.
 (`chart-layers`: a bar layer and a line layer.)
 
 ## 9. Worked examples
@@ -108,14 +108,14 @@ All come from the conformance cases named above, tested by `rendering-chart-line
 7. **Points** (`chart-point`): circles of radius 5, coloured by category; **sizes** (`chart-point-size`, areas 100 and 400): radius 10 and 20.
 8. **Trend** (`chart-trend`; (1, 2), (2, 3), (3, 5), (4, 4), (5, 7)): slope 1.1, intercept 0.9; the line goes from (96, 442.286) to (896, 148.114);
    **LOESS** (`chart-trend-loess`) has five vertices, the first at (96, 450.293); `show: false` (`chart-trend-hidden`) draws none.
-9. **Layers** (`chart-layers`): the bars are 105.67 wide (`0.8 × 266.67 / 2 − 1`) and the line is the second layer: green, dashed.
+9. **Layers** (`chart-layers`): the bar is 212.33 wide (`0.8 × 266.67 − 1`: it has its whole band) and the line is the second layer: green, dashed.
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **Dashes repeat**: only odd series are dashed, so series 1 and 3 look alike but for their colour.
-2. **A one-point line is invisible** but for its marker (its path has no segment).
-3. **Layers narrow the bars**: in `chart-layers` a bar layer takes half its band because the line layer counts as a second series.
-4. **The trend is of all the points together**, never of one series.
-5. **Absent points exist only on a category axis**; on a number or date axis a short series is simply shorter.
-6. **A date axis shows only the date** whatever the time of the records, and its ticks are equal parts of the time, not days.
-7. **The areas of series overlap** by default (`group`); a stack must be asked for.
+1. **Only odd series are dashed**, as intended: colour is the main cue.
+2. **A one-point line shows only its marker**, and a one-point area nothing, as intended.
+3. **Only the bar layers share a band** (section 8).
+4. **The trend is of all the points together**, never of one series; a trend for each series may come later as an option.
+5. **Absent points exist only on a category axis**, as intended.
+6. **A date axis shows only the date**, its ticks equal parts of the time, as intended.
+7. **The areas of series overlap by default** (`group`); a stack has to be asked for, as intended.

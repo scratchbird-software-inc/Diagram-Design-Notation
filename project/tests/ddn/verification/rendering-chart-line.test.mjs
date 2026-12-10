@@ -83,10 +83,10 @@ test('a LOESS trend has a vertex for each distinct x, and show false draws none'
     assert.ok(trend.primitives[0].d.startsWith('M96,450.293L'));
     assert.equal(content(load('chart-trend-hidden')).some(i => i.primitives[0].kind === 'path' && i.primitives[0].paint.stroke === '#dc2626'), false);
 });
-test('layers: a bar layer shares its band with a line layer', () => {
+test('layers: only the bar layers share a band, so a bar next to a line has its whole band', () => {
     const s = load('chart-layers');
     const bar = content(s).find(i => i.target === 'conf::r1' && i.primitives[0].kind === 'rect');
-    assert.deepEqual([round(bar.primitives[0].bounds.x), round(bar.primitives[0].bounds.width)], [122.67, 105.67]);
+    assert.deepEqual([round(bar.primitives[0].bounds.x), round(bar.primitives[0].bounds.width)], [122.67, 212.33]);
     const [line] = lines(s);
     assert.deepEqual([line.primitives[0].paint.stroke, line.primitives[0].paint['stroke-dasharray']], ['#34976E', '6 3']);
 });

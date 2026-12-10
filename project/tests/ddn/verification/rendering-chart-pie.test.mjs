@@ -43,7 +43,7 @@ test('a slice under 5 percent has no label; a zero slice has no item but keeps i
 });
 test('a pie of one slice is an arc with equal ends', () => {
     const [a] = marks(load('chart-pie-one'));
-    assert.equal(a.primitives[0].d, 'M376,108A234,234 0 1 1 376,108L376,342Z');
+    assert.equal(a.primitives[0].d, 'M376,108A234,234 0 1 1 376,576A234,234 0 1 1 376,108Z');
     assert.equal(texts(a)[0].text, '100%');
 });
 test('unit and aggregation', () => {
@@ -57,7 +57,7 @@ test('a donut has a hole of 0.55 of the radius, or inner_radius cut at 0.9', () 
     assert.equal(marks(load('chart-donut'))[0].primitives[0].d, 'M376,108A234,234 0 0 1 598.547,414.31L498.401,381.77A128.7,128.7 0 0 0 376,213.3Z');
     assert.ok(marks(load('chart-donut-inner'))[0].primitives[0].d.includes('A40,40 0 0 0 376,302Z'));
     assert.ok(marks(load('chart-donut-wide'))[0].primitives[0].d.includes('A210.6,210.6 0 0 0 376,131.4Z'));
-    assert.equal(texts(marks(load('chart-donut-wide'))[0])[0].x, 512.303);
+    assert.equal(texts(marks(load('chart-donut-wide'))[0])[0].x, 555.844);
 });
 test('a funnel narrows from stage to stage', () => {
     const s = load('chart-funnel');
@@ -105,4 +105,15 @@ test('errors are shown as text', () => {
         ['chart-gauge-range', 'Gauge requires one value and optional target in 0..100.'],
         ['chart-gauge-two', 'Gauge requires one value and optional target in 0..100.'],
     ]) assert.equal(message(load(slug)), text, slug);
+});
+
+test('donut labels are at the middle of the ring; a whole circle is two half arcs', () => {
+    const label = slug => texts(marks(load(slug))[0])[0];
+    assert.deepEqual([label('chart-donut').x, label('chart-donut').y], [522.715, 235.405]);
+    assert.deepEqual([label('chart-donut-inner').x, label('chart-donut-inner').y], [486.835, 261.473]);
+    assert.deepEqual([label('chart-donut-one').x, label('chart-donut-one').y], [376, 523.35]);
+    const d = marks(load('chart-donut-one'))[0].primitives[0].d;
+    assert.equal(d.split('M').length - 1, 2);
+    assert.equal(d.split('A').length - 1, 4);
+    assert.ok(d.startsWith('M376,108A234,234 0 1 1 376,576A234,234 0 1 1 376,108Z'));
 });

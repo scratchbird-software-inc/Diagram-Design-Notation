@@ -79,7 +79,7 @@ When `error` is given as `{value, low, high}` (fields of the record), every bar 
 vertical line at the bar's centre with a cap 8 wide at each end, `#334155`, 1.5 wide:
 `M cx,ys(low) V ys(high) M cx−4,ys(low) h8 M cx−4,ys(high) h8`. The ends enter the domain (so the domain grows to hold them).
 An end that is not a finite number, or `low > high`, is an error for that bar (`Error bounds must be finite and increasing.`).
-The interval is centred on the **category**, even for a grouped bar.
+The interval is centred on **its own bar**: for a grouped chart on the middle of the bar's slot of the band (`chart-bar-error-group`: A and B of Mon at x = 216 and 376), for every other arrangement on the category's centre.
 
 ## 6. Worked examples
 
@@ -103,11 +103,10 @@ All come from the conformance cases `chart-bar*`, tested by `rendering-chart-bar
 12. **A gap** (`chart-bar-gap`) and **skip** (`chart-bar-skip`), **a missing value** (`chart-bar-missing`) and **no binding**
     (`chart-bar-nobinding`) show the rules of section 2 of the common chapter.
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **A bar of height 0 is still drawn** as a rectangle of no height (and a bar of `log` 1 is drawn as nothing); it could be omitted.
-2. **A bar is at least 1 wide but may be less than 1 high**: a very small value is a line too thin to see.
-3. **The colour by category** means one series is a rainbow while two series are two colours; a chart of one series and a chart of
-   two series do not use the same colours for the same series.
-4. **Grouped and stacked bars can have an `Others`** only through top-k, which does not accept a series.
-5. **The error interval is centred on the category**, not on its bar, so in a grouped chart it does not touch the bar it belongs to.
+1. **A bar of height 0 is still an item**, a rectangle of no height, as intended (it can be selected and read).
+2. **A very small value is a thin bar**, as intended: the rendering is faithful.
+3. **Colour by category for one series, by series for several**, as intended.
+4. **Top-k takes no series**, as intended: it is a single-series mark.
+5. **The error interval is centred on its own bar** (section 5).

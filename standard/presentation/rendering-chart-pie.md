@@ -40,11 +40,11 @@ o'clock) and each ends `share × 360°` later. A slice is the path
 
 where the points are `(cx + r cos a, cy + r sin a)`, `large` is 1 when the slice is more than half the circle and 0 otherwise, and
 the sweep is 1. It is filled with colour `k mod 7` of the palette, where **k is the position of the label among all the labels**,
-and stroked `#fff` 1.5 wide. The item's bounds are the **whole circle's square** (468 by 468), the same for every slice.
+and stroked `#fff` 1.5 wide. **A whole circle** (a single slice, or the only slice that is not 0) is drawn as **two half arcs**, `M start A r,r 0 1 1 opposite A r,r 0 1 1 start Z` (the arc of a slice whose end is its start would be omitted by SVG; `chart-pie-one`), and with a hole as the outer circle followed by the inner circle in the opposite direction (`chart-donut-one`). The item's bounds are the **whole circle's square** (468 by 468), the same for every slice.
 
 - A slice of **0** is not drawn (no item, no label), but it keeps its place in the colours and in the legend (`chart-pie-zero`).
 - A slice of more than **5 %** of the total has a **label** `NN%` (the share in percent, five significant digits, `30%`), size 11,
-  white, centred at the point of its middle angle at **0.72 of the radius**. The label is not moved down to its centre line.
+  white, centred at the point of its middle angle at **0.72 of the radius** for a pie, and at the **middle of the ring**, `(ri + r) / 2`, for a donut (owner, 2026-12-10). The label is not moved down to its centre line.
 - The **legend** is vertical, with one row for each label *including zero ones*: at `left = plot.right − legendWidth` and a first
   row at `y = plot.y + 20`, rows 22 apart; each row is a swatch 10 by 10 at `(left, y − 9)` and the text `label: value` (with
   ` unit` after the value when `unit` is set) at `(left + 16, y)`, size 11.
@@ -61,7 +61,7 @@ A donut is a pie in which each slice has a hole: the path is
 `M start-point A r,r 0 large 1 end-point L end-inner A ri,ri 0 large 0 start-inner Z`, with `ri` the inner radius,
 `min(0.9 × r, inner_radius)` where `inner_radius` is a number of **pixels** (default `0.55 × r`, 128.7 for the default radius).
 `inner_radius` that is not a number is ignored; one that is 0 or negative gives the plain pie slice. Everything else — angles,
-colours, legend, caption, labels at 0.72 of the **outer** radius — is a pie's (`chart-donut`, `chart-donut-inner` with 40,
+colours, legend, caption, labels at the middle of the ring, `(ri + r) / 2` — is a pie's (`chart-donut`, `chart-donut-inner` with 40,
 `chart-donut-wide` with 900, which is cut to 210.6).
 
 ## 5. Funnel
@@ -125,19 +125,12 @@ All come from the conformance cases named above, tested by `rendering-chart-pie.
 7. **Errors**: each of `chart-pie-negative`, `-total`, `-series`, `-duplicate`, `chart-funnel-one`, `-negative`,
    `chart-gauge-range` and `-two` shows its message as text at (40, 82).
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **A pie of one slice may not draw.** A single slice (or a pie in which every other value is 0) is an arc whose end is the
-   start, within a millionth of a pixel, and the written coordinates are equal. A renderer that follows the SVG rule that an arc
-   with the same start and end is **omitted** shows only the line to the centre (`chart-pie-one`; `chart-pie-zero` has two slices and is
-   not affected). Two half-arcs, or a circle element, would be safe.
-2. **The labels sit at 0.72 of the outer radius** also in a donut, so a wide hole (`inner_radius` over 72 % of the radius) leaves
-   the labels in the hole, and a thin ring has labels over its edge.
-3. **A slice of exactly 0 keeps a legend row and a colour** but has no item, so it cannot be selected.
-4. **The funnel overflows** when more than 23 stages are given (each is at least 20 high), and its outside text starts past the
-   plot, so the first stage's text can be cut by the view's edge (`chart-funnel-unit` ends at 1,004 in a 960 view).
-5. **The funnel is not sorted** and its shape for a stage larger than the one above it widens again.
-6. **The gauge's four bands are the first four palette colours** (blue, green, orange, purple): they carry no meaning such as
-   good and bad, and the bands are fixed at quarters. Its `unit` is ignored, and `target` is an option (a number), not a record.
-7. **The common chapter listed `series` for pie and donut.** It is rejected (section 1); the list is corrected there.
-8. **`iso` and `depth`** (extruded pies and donuts) are admitted options and are not specified in this chapter.
+1. **A pie of one slice is drawn as two half arcs** (section 2).
+2. **The labels of a donut are at the middle of the ring** (section 2).
+3. **A slice of 0 keeps a legend row and a colour but has no item**, as intended.
+4. **The funnel overflows** beyond 23 stages and its outside text can leave the view, as documented; a layout for the funnel is a separate design item.
+5. **The funnel is not sorted**, as intended: the stages are in the order given.
+6. **The gauge gets band options** (owner, 2026-12-10, a change from keeping its four fixed bands). **Not yet drawn: an authored option has to be registered in the adopted codex** (`standard/codex`, about a hundred places for one option, with hashes in the generated data), which needs the owner's decision. The four fixed quarters stay until then.
+7. **`iso` and `depth`** (extruded pies and donuts) are not specified here; an "extruded charts" chapter is on the work list.

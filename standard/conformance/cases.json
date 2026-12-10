@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 374,
+ "count": 377,
  "cases": [
   {
    "name": "001-card-short",
@@ -3004,6 +3004,30 @@
     "rendering-chart-common §3"
    ],
    "items": 3
+  },
+  {
+   "name": "375-chart-bar-error-group",
+   "title": "An error interval is centred on its own bar in a grouped chart",
+   "rules": [
+    "rendering-chart-bar §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "376-chart-donut-one",
+   "title": "A donut of one slice is a ring",
+   "rules": [
+    "rendering-chart-pie §4"
+   ],
+   "items": 4
+  },
+  {
+   "name": "377-chart-sunburst-single",
+   "title": "A sunburst of one group is a full ring",
+   "rules": [
+    "rendering-chart-hierarchy §4"
+   ],
+   "items": 5
   }
  ]
 }

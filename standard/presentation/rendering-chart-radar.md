@@ -40,7 +40,7 @@ be nonnegative.`; `chart-radar-negative`); the scale is shared by every axis.
   centred at `(end x, end y − 6)`.
 - **A series** is the **closed** polygon through its vertices in the order of the axes, filled and stroked in its colour. A series
   that lacks a value on an axis is **not drawn at all**, and an error `Radar requires a declared value at every series/axis
-  intersection.` is reported for it (the other series are drawn; `chart-radar-absent`).
+  intersection.` is reported for it (the other series are drawn; `chart-radar-absent`), and the **caption names it**: `Shared radial scale: 0–8. Omitted: B (no value for Range).` (several series are separated by `;`, several axes by `,`; owner, 2026-12-10).
 - The caption is `Shared radial scale: 0–max.` with ` unit` before the full stop when `unit` is set (`chart-radar-unit`); the unit
   appears nowhere else.
 
@@ -55,7 +55,7 @@ to `plot.top`, `#cbd5e1`, 1.5 wide. Every axis has **its own scale**: the domain
   `(x + 6, plot.y + 14)` and the **low end** at `(x + 6, plot.bottom − 4)`.
 - **A series** is the **open** polyline through the points `(x(i), scale value)` (no fill), with its markers.
 - An axis on which all the values are equal, or on which a series has no value, is **UNKNOWN**: the point is drawn at the middle of
-  the plot's height, `plot.y + plot.height / 2`, and one **warning** `Constant or missing axes are UNKNOWN at mid-height.`
+  the plot's height, `plot.y + plot.height / 2`, **with a hollow marker** (white fill, outline in the series colour 1.5 wide) instead of the filled one, and one **warning** `Constant or missing axes are UNKNOWN at mid-height.`
   (code `DDN-PJW04`) is reported for each series that has such a point (`chart-parallel-flat`, `chart-parallel-absent`). The
   chart is still complete.
 - The caption is `Each axis is normalized independently; constant or missing values are UNKNOWN at mid-height.`
@@ -77,7 +77,7 @@ close)`, or the whole view is an error (`OHLC values must be finite and enclosed
   filled / stroked **`#34976E` (green) when `close ≥ open`** and **`#AC6538` (brown)** otherwise. The item's bounds are the body's
   width and the wick's height.
 - The y axis title is the **`unit`** when it is set and **empty** otherwise (`chart-candle-unit`; owner, 2026-12-10): a candle has no single y.
-- The accessible description is `Open o; high h; low l; close c`. The caption is `OHLC: bodies span open to close; wicks span low
+- The accessible name is `x: close c` (`Mon: close 13`; owner, 2026-12-10) and the description `Open o; high h; low l; close c`. The caption is `OHLC: bodies span open to close; wicks span low
   to high; green indicates close at or above open, brown indicates a fall.`
 
 ## 5. Worked examples
@@ -99,17 +99,14 @@ All come from the conformance cases named above, tested by `rendering-chart-rada
 7. **Errors**: `chart-radar-two`, `chart-radar-negative`, `chart-parallel-noseries`, `chart-candle-invalid`, `-number`, `-duplicate`
    show their message as text at (40, 82).
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **A radar with a missing value draws the other series and omits that one without saying so in the picture**: only the error
-   in the diagnostics says why it is absent, whereas parallel coordinates draw it at mid-height.
-2. **Mid-height is not neutral**: an unknown value on a parallel axis is drawn as a real value in the middle of the scale (with only
-   a warning), and a constant axis likewise.
-3. **A radar has a single scale for all axes**, so axes with different units are not comparable; there is no per-axis scale as in
-   parallel coordinates.
-4. **The radar's rings carry labels only up the first axis**, and the axis names are not moved away from the ring.
-5. **The radar and the parallel chart have no unit** apart from the radar's caption; the legend of a series-less chart shows the
-   binding as written.
-6. **A candlestick item is named `x: 0`**: the generic name uses the (unused) y value, which is 0, instead of the closing value.
-7. **A candle is not sorted** and a body of 1 high is drawn for a flat day, which also looks like a "rise" (green).
-8. **The candlestick's y axis is titled with the `y` binding** when it has one (or nothing), not `close` or a unit-less `price`.
+1. **A radar names an omitted series in its caption** (section 2).
+2. **Unknown parallel points have a hollow marker** (section 3).
+3. **A radar has one scale for all axes**, as intended; the per-axis scale is the parallel chart.
+4. **The radar's rings are labelled up the first axis only**, as intended.
+5. **The unit** stays as it is; the legend of a series-less chart shows the last dotted part of the binding.
+6. **A candlestick item is named `x: close c`** (section 4).
+7. **Candles are not sorted**, and a flat day is a green body 1 high, as intended.
+8. **A candlestick's y title is the unit or empty** (section 4).
+9. **Gauge bands**: see `rendering-chart-pie.md` (not yet drawn).

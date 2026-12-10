@@ -479,4 +479,9 @@ chart('chart-pareto-thirds', 'Cumulative percentages are rounded in their names'
 chart('chart-waterfall-negative', 'A waterfall below zero has a zero line', ['rendering-chart-quality §4'], [['Start', 10, 'delta'], ['Loss', -30, 'delta'], ['Total', -20, 'total']].map(([label, value, step]) => ({ label, value, step })), W);
 chart('chart-line-negative', 'A line below zero has a zero line', ['rendering-chart-common §3'], rowsOf([['Mon', 3], ['Tue', -2], ['Wed', 5]]), { mark: 'line' });
 
+// 31. Decisions of the chart review, part B: bars, pies, gauges, radars (2026-12-10).
+chart('chart-bar-error-group', 'An error interval is centred on its own bar in a grouped chart', ['rendering-chart-bar §5'], rowsOf([['Mon', 3, 'A'], ['Mon', 4, 'B'], ['Tue', 6, 'A'], ['Tue', 2, 'B']]).map(r => ({ ...r, err: 1 })), { series: 'metadata.x_record.series', error: { value: 'metadata.x_record.err' } });
+chart('chart-donut-one', 'A donut of one slice is a ring', ['rendering-chart-pie §4'], rowsOf([['A', 7]]), { mark: 'donut' });
+chart('chart-sunburst-single', 'A sunburst of one group is a full ring', ['rendering-chart-hierarchy §4'], rowsOf([['A.x', 5], ['A.y', 5]]), { mark: 'sunburst' });
+
 export default cases;

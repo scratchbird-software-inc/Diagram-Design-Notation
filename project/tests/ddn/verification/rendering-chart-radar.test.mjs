@@ -99,3 +99,12 @@ test('a candlestick y axis is titled with the unit, or nothing', () => {
     assert.equal(title('chart-candle-unit'), 'USD');
     assert.equal(title('chart-candle'), '');
 });
+
+test('a radar caption names an omitted series, and unknown parallel points are hollow', () => {
+    assert.equal(caption(load('chart-radar-absent')), 'Shared radial scale: 0–8. Omitted: B (no value for Range).');
+    const flat = marks(load('chart-parallel-flat'));
+    assert.deepEqual(dots(flat[0]).map(p => [p.paint.fill, p.paint.stroke]), [['#337DB7', '#fff'], ['#fff', '#337DB7']]);
+    assert.deepEqual(dots(flat[1]).map(p => [p.paint.fill, p.paint.stroke]), [['#34976E', '#fff'], ['#fff', '#34976E']]);
+    const absent = marks(load('chart-parallel-absent'));
+    assert.deepEqual(dots(absent[1]).map(p => p.paint.fill), ['#34976E', '#34976E', '#fff']);
+});

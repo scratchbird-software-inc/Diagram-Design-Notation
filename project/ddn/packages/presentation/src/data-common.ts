@@ -59,9 +59,12 @@ export function boundsOf(points: readonly (readonly [
 ])[], padding = 0): Bounds { const xs = points.map(p => p[0]), ys = points.map(p => p[1]); const [x, right] = extent(xs), [y, bottom] = extent(ys); return { x: x - padding, y: y - padding, width: right - x + padding * 2, height: bottom - y + padding * 2 }; }
 export function colorScale(value: number, domain: readonly number[]): string { const t = Math.max(0, Math.min(1, domain[0] === domain[1] ? .5 : scale(domain, [0, 1])(value))); return `rgb(${Math.round(240 - 189 * t)},${Math.round(245 - 120 * t)},${Math.round(250 - 67 * t)})`; }
 export function arcPath(cx: number, cy: number, radius: number, start: number, end: number, inner = 0): string {
-    if (end - start >= Math.PI * 2 - 1e-8)
-        end = start + Math.PI * 2 - 1e-8;
     const p = (r: number, a: number) => `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
+    if (end - start >= Math.PI * 2 - 1e-8) {
+        // A whole circle: an arc whose end is its start is omitted by SVG, so it is two half arcs (and, with a hole, a reversed inner circle).
+        const circle = (r: number, sweep: number) => `M${p(r, start)}A${r},${r} 0 1 ${sweep} ${p(r, start + Math.PI)}A${r},${r} 0 1 ${sweep} ${p(r, start)}Z`;
+        return circle(radius, 1) + (inner > 0 ? circle(inner, 0) : '');
+    }
     return `M${p(radius, start)}A${radius},${radius} 0 ${end - start > Math.PI ? 1 : 0} 1 ${p(radius, end)}` + (inner > 0 ? `L${p(inner, end)}A${inner},${inner} 0 ${end - start > Math.PI ? 1 : 0} 0 ${p(inner, start)}Z` : `L${cx},${cy}Z`);
 }
 export class DataScene {
