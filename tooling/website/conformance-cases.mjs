@@ -406,4 +406,30 @@ chart('chart-beeswarm', 'A beeswarm: close values pushed aside', ['rendering-cha
 chart('chart-beeswarm-wide', 'A swarm too wide for its lane is a warning', ['rendering-chart-distributions §5'], rowsOf([...grp('A', Array(14).fill(3)), ...grp('B', [1, 5]), ...grp('C', [2, 4])]), { mark: 'beeswarm' });
 chart('chart-box-whiskers', 'min and max whiskers need the boxplot transform', ['rendering-chart-distributions §2'], DIST, { mark: 'boxplot', whiskers: 'minmax' });
 
+// 27. Hierarchy charts: treemap, trees, sunburst, circle packing and packed bubbles (rendering-chart-hierarchy).
+const HH = rowsOf([['A.x', 30], ['A.y', 10], ['B.z', 20], ['B.w', 40]]);
+const H3 = rowsOf([['A.x.p', 20], ['A.x.q', 10], ['A.y', 10], ['B.z', 60]]);
+const HF = rowsOf([['A', 30], ['B', 10], ['C', 20]]);
+chart('chart-treemap', 'A treemap of two groups', ['rendering-chart-hierarchy §2'], HH, { mark: 'treemap' });
+chart('chart-treemap-three', 'A treemap of three levels', ['rendering-chart-hierarchy §2'], H3, { mark: 'treemap' });
+chart('chart-treemap-depth', 'depth 1 shows only the first level', ['rendering-chart-hierarchy §1'], H3, { mark: 'treemap', depth: 1 });
+chart('chart-treemap-flat', 'A treemap of one level', ['rendering-chart-hierarchy §2'], HF, { mark: 'treemap', unit: 'ms' });
+chart('chart-treemap-small', 'A tiny share has no room for text', ['rendering-chart-hierarchy §2'], rowsOf([['A', 500], ['B', 1], ['C', 20]]), { mark: 'treemap' });
+chart('chart-treemap-zero', 'A leaf of zero weight is not drawn', ['rendering-chart-hierarchy §2'], rowsOf([['A', 5], ['B', 0], ['C', 5]]), { mark: 'treemap' });
+chart('chart-hierarchy-summary', 'depth 0 shows only the total', ['rendering-chart-hierarchy §1'], HH, { mark: 'treemap', depth: 0 });
+chart('chart-tidytree', 'A tidy tree', ['rendering-chart-hierarchy §3'], HH, { mark: 'tidytree' });
+chart('chart-tidytree-flat', 'A tidy tree of one level', ['rendering-chart-hierarchy §3'], HF, { mark: 'tidytree' });
+chart('chart-radialtree', 'A radial tree', ['rendering-chart-hierarchy §3'], HH, { mark: 'radialtree' });
+chart('chart-sunburst', 'A sunburst of two groups', ['rendering-chart-hierarchy §4'], HH, { mark: 'sunburst' });
+chart('chart-sunburst-three', 'A sunburst of three levels', ['rendering-chart-hierarchy §4'], H3, { mark: 'sunburst' });
+chart('chart-circlepack', 'Circle packing of two groups', ['rendering-chart-hierarchy §5'], HH, { mark: 'circlepack' });
+chart('chart-circlepack-flat', 'Circle packing of one level', ['rendering-chart-hierarchy §5'], HF, { mark: 'circlepack' });
+chart('chart-packedbubble', 'Packed bubbles of one level', ['rendering-chart-hierarchy §5'], HF, { mark: 'packedbubble' });
+chart('chart-packedbubble-grouped', 'Packed bubbles grouped by the first path part', ['rendering-chart-hierarchy §5'], HH, { mark: 'packedbubble' });
+chart('chart-hierarchy-parent', 'A leaf that is also a parent is an error', ['rendering-chart-hierarchy §1'], rowsOf([['A', 5], ['A.x', 5]]), { mark: 'treemap' });
+chart('chart-hierarchy-deep', 'More than three levels are an error', ['rendering-chart-hierarchy §1'], rowsOf([['A.b.c.d', 5]]), { mark: 'treemap' });
+chart('chart-hierarchy-total', 'A zero total is an error', ['rendering-chart-hierarchy §1'], rowsOf([['A', 0], ['B', 0]]), { mark: 'treemap' });
+chart('chart-hierarchy-negative', 'A negative weight is an error', ['rendering-chart-hierarchy §1'], rowsOf([['A', 5], ['B', -1]]), { mark: 'treemap' });
+chart('chart-hierarchy-depth', 'A depth over 3 is an error', ['rendering-chart-hierarchy §1'], HH, { mark: 'treemap', depth: 4 });
+
 export default cases;
