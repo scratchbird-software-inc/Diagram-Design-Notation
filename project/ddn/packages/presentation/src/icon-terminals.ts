@@ -41,13 +41,13 @@ export const ICON_TERMINALS: Readonly<Record<string, { readonly grid: number; re
   "grid": 24,
   "terminals": [
    {
-    "id": "a",
+    "id": "anode",
     "x": 1,
     "y": 12,
     "side": "west"
    },
    {
-    "id": "b",
+    "id": "cathode",
     "x": 23,
     "y": 12,
     "side": "east"
@@ -149,13 +149,13 @@ export const ICON_TERMINALS: Readonly<Record<string, { readonly grid: number; re
   "grid": 24,
   "terminals": [
    {
-    "id": "a",
+    "id": "anode",
     "x": 1,
     "y": 12,
     "side": "west"
    },
    {
-    "id": "b",
+    "id": "cathode",
     "x": 23,
     "y": 12,
     "side": "east"
