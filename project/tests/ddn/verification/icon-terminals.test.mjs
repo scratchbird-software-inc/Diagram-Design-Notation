@@ -99,3 +99,15 @@ test('a standalone element drawn as a pack icon carries the icon key', () => {
     const electrical = standaloneChoice({background: {image: 'asset'}}, {record: {metadata: {x_icon: {library: 'electrical-common@1', icon: 'resistor'}}}, file: 'f', ref: {file: 'f', id: 'e'}, owner: 'definition'});
     assert.deepEqual([electrical.electricalIcon, electrical.iconKey], ['resistor', 'electrical-common@1:resistor']);
 });
+
+test('a diode and an LED name their terminals anode and cathode, the anode on the west where the triangle starts', () => {
+    for (const icon of ['diode', 'led']) {
+        const found = symbolTerminals(entry(icon));
+        assert.deepEqual(found.map(t => [t.id, t.side]), [['anode', 'west'], ['cathode', 'east']], icon);
+        const other = {item: {bounds: {x: 400, y: 60, width: 40, height: 40}, hitTargets: []}, definition: {ref: {file: 'f', id: 'o'}}};
+        assert.deepEqual(symbolTerminal(entry(icon), other, '', 0.5, 'anode'), [102, 74], icon);
+        assert.deepEqual(symbolTerminal(entry(icon), other, '', 0.5, 'cathode'), [146, 74], icon);
+    }
+    // a, b stay for the parts that are not polarised
+    assert.deepEqual(symbolTerminals(entry('resistor')).map(t => t.id), ['a', 'b']);
+});

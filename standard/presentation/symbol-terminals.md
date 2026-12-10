@@ -35,7 +35,8 @@ them with the old values):
 | `gate-and`, `gate-xor`, `op-amp` | in1: 1, 9, west · in2: 1, 15, west · out: 23, 12, east |
 | `switch-no` | a: 1, 18, west · b: 23, 18, east |
 | `transistor-npn` | base: 1, 12, west · collector: 18, 1, north · emitter: 18, 23, south |
-| `battery`, `fuse`, `resistor`, `capacitor`, `inductor`, `diode`, `led` | a: 1, 12, west · b: 23, 12, east |
+| `battery`, `fuse`, `resistor`, `capacitor`, `inductor` | a: 1, 12, west · b: 23, 12, east |
+| `diode`, `led` | anode: 1, 12, west · cathode: 23, 12, east (the triangle points at the bar, east: owner decision 2026-12-09) |
 
 ## 3. Choosing a terminal
 
@@ -84,6 +85,8 @@ instrument bubble, a value-stream symbol); they attach by the box, as before. An
 
 ## Open points for the owner
 
-1. **Terminal names.** The ids above are mine (`in1`, `in2`, `out`, `a`, `b`, `base`, `collector`, `emitter`, `pin`). A diode or a
-   battery has a polarity that `a` and `b` do not say. Should they be `anode` and `cathode`, `positive` and `negative`?
-2. **Which side is `a`.** Today `a` is the west terminal and `b` the east, by position only.
+1. **A battery's terminals** are still `a` and `b`. A polarised part named its ends `anode` and `cathode` (the owner decided that, with
+   the anode first, for the diode and the LED, whose artwork has the triangle point at the bar). A battery or an electrolytic capacitor
+   has a polarity too, but `anode` and `cathode` mean different ends while charging and discharging, so `positive` and `negative` may
+   suit them better.
+2. **Which side is `a`** for the parts that are not polarised: today `a` is the west terminal and `b` the east, by position only.
