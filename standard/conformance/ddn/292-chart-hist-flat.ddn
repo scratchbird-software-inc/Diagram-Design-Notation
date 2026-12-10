@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "s1"
+        metadata
+            x_record
+                label "s1"
+                value 4
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "s2"
+        metadata
+            x_record
+                label "s2"
+                value 4
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "s3"
+        metadata
+            x_record
+                label "s3"
+                value 4
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "Equal samples get a domain of one unit"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                mark "histogram"
+                x "metadata.x_record.value"
+                x_type "number"
+        background
+            color "#ffffff"
