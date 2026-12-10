@@ -1,0 +1,81 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 3
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 6
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Wed"
+        metadata
+            x_record
+                label "Wed"
+
+element "conf::r4" as "record"
+    with
+        id "conf::r4"
+        title "Thu"
+        metadata
+            x_record
+                label "Thu"
+                value 4
+
+element "conf::r5" as "record"
+    with
+        id "conf::r5"
+        title "Fri"
+        metadata
+            x_record
+                label "Fri"
+                value 5
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A gap breaks the line"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                    item
+                        id "conf::r4"
+                    item
+                        id "conf::r5"
+                mark "line"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                missing "gap"
+        background
+            color "#ffffff"

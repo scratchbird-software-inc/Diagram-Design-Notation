@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 3
+                series "A"
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 7
+                series "A"
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 5
+                series "B"
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "series_missing error reports an absent point"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                mark "line"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                series "metadata.x_record.series"
+                series_missing "error"
+        background
+            color "#ffffff"

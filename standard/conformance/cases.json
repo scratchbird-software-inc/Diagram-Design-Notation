@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 208,
+ "count": 226,
  "cases": [
   {
    "name": "001-card-short",
@@ -1676,6 +1676,150 @@
     "rendering-chart-common §2"
    ],
    "items": 4
+  },
+  {
+   "name": "209-chart-line",
+   "title": "A line through three categories",
+   "rules": [
+    "rendering-chart-line §2"
+   ],
+   "items": 3
+  },
+  {
+   "name": "210-chart-line-number",
+   "title": "A line on a numeric x axis",
+   "rules": [
+    "rendering-chart-line §3"
+   ],
+   "items": 3
+  },
+  {
+   "name": "211-chart-line-date",
+   "title": "A line on a date axis",
+   "rules": [
+    "rendering-chart-line §3"
+   ],
+   "items": 3
+  },
+  {
+   "name": "212-chart-line-series",
+   "title": "Two series: the second is dashed",
+   "rules": [
+    "rendering-chart-line §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "213-chart-line-gap",
+   "title": "A gap breaks the line",
+   "rules": [
+    "rendering-chart-line §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "214-chart-line-zero",
+   "title": "series_missing zero fills an absent point with 0",
+   "rules": [
+    "rendering-chart-line §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "215-chart-line-absent",
+   "title": "An absent point breaks the line by default",
+   "rules": [
+    "rendering-chart-line §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "216-chart-line-absent-error",
+   "title": "series_missing error reports an absent point",
+   "rules": [
+    "rendering-chart-line §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "217-chart-area",
+   "title": "An area under a line",
+   "rules": [
+    "rendering-chart-line §5"
+   ],
+   "items": 3
+  },
+  {
+   "name": "218-chart-area-stack",
+   "title": "Two stacked areas",
+   "rules": [
+    "rendering-chart-line §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "219-chart-point",
+   "title": "Points",
+   "rules": [
+    "rendering-chart-line §6"
+   ],
+   "items": 5
+  },
+  {
+   "name": "220-chart-point-number",
+   "title": "Points on numeric axes",
+   "rules": [
+    "rendering-chart-line §6"
+   ],
+   "items": 5
+  },
+  {
+   "name": "221-chart-point-size",
+   "title": "A size field gives the radius",
+   "rules": [
+    "rendering-chart-line §6"
+   ],
+   "items": 4
+  },
+  {
+   "name": "222-chart-trend",
+   "title": "A linear trend on points",
+   "rules": [
+    "rendering-chart-line §7"
+   ],
+   "items": 8
+  },
+  {
+   "name": "223-chart-line-duplicate",
+   "title": "Two points at one x of a series are an error",
+   "rules": [
+    "rendering-chart-line §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "224-chart-layers",
+   "title": "A bar layer and a line layer",
+   "rules": [
+    "rendering-chart-line §8"
+   ],
+   "items": 7
+  },
+  {
+   "name": "225-chart-trend-loess",
+   "title": "A local (LOESS) trend",
+   "rules": [
+    "rendering-chart-line §7"
+   ],
+   "items": 8
+  },
+  {
+   "name": "226-chart-trend-hidden",
+   "title": "trend show false draws no trend",
+   "rules": [
+    "rendering-chart-line §7"
+   ],
+   "items": 5
   }
  ]
 }
