@@ -1,0 +1,400 @@
+{
+ "case": "200-chart-bar-width",
+ "title": "width and height set the plot size",
+ "rules": [
+  "rendering-chart-common §3"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 564,
+    "height": 420
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 564,
+      "height": 420
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chart.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "width and height set the plot size",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,390H544",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chart.basic@1",
+       "x": 20,
+       "y": 408,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 85,
+    "width": 452,
+    "height": 229
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "metadata.x_record.value",
+       "x": 96,
+       "y": 96,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,108V286H500",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M96,286H500",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "0",
+       "x": 90,
+       "y": 290,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,250.4H500",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1.4",
+       "x": 90,
+       "y": 254.4,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,214.8H500",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2.8",
+       "x": 90,
+       "y": 218.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,179.2H500",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "4.2",
+       "x": 90,
+       "y": 183.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,143.6H500",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "5.6",
+       "x": 90,
+       "y": 147.6,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,108H500",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "7",
+       "x": 90,
+       "y": 112,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Mon",
+       "x": 197,
+       "y": 304,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Tue",
+       "x": 399,
+       "y": 304,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 116.2,
+    "y": 209.714,
+    "width": 160.6,
+    "height": 76.286
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 116.2,
+      "y": 209.714,
+      "width": 160.6,
+      "height": 76.286
+     },
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0,
+      "opacity": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 318.2,
+    "y": 108,
+    "width": 160.6,
+    "height": 178
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 318.2,
+      "y": 108,
+      "width": 160.6,
+      "height": 178
+     },
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0,
+      "opacity": 1
+     }
+    }
+   ]
+  }
+ ]
+}

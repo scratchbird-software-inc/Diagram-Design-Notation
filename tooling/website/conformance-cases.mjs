@@ -241,4 +241,30 @@ rackView('rack-no-unit', 'A device with no unit is laid out as an ordinary node'
 rackView('rack-big', 'A tall rack of 42 units', ['rendering-rack §2'], [rackEl('rk', 'Rack A', 42), unitEl('s1', 'network.server', 'Server', 20)]);
 rackView('rack-over', 'A unit above the rack is drawn above its frame', ['rendering-rack §3'], [rackEl('rk', 'Rack A', 4), unitEl('s1', 'network.server', 'Too high', 6)]);
 
+// 20. Charts (rendering-chart-common, rendering-chart-bar).
+const chart = (slug, title, rules, rows, options = {}, extra = {}) => add(slug, title, rules, { profile: 'chart.basic@1', elements: rows.map((r, i) => el('r' + (i + 1), 'record', r.label, { def: { metadata: { x_record: r } } })), view: { projection: { options: { records: rows.map((_, i) => ({ id: NS + 'r' + (i + 1) })), mark: 'bar', x: 'metadata.x_record.label', y: 'metadata.x_record.value', ...options } } }, ...extra });
+const rowsOf = (pairs) => pairs.map(([label, value, series]) => ({ label, value, ...(series ? { series } : {}) }));
+chart('chart-bar', 'Three bars', ['rendering-chart-bar §2'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]));
+chart('chart-bar-unit', 'A unit names the axis', ['rendering-chart-common §3'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]), { unit: 'ms' });
+chart('chart-bar-negative', 'A negative bar hangs below zero', ['rendering-chart-bar §2'], rowsOf([['Mon', 3], ['Tue', -2], ['Wed', 5]]));
+chart('chart-bar-one', 'One bar', ['rendering-chart-bar §2'], rowsOf([['Mon', 4]]));
+chart('chart-bar-zero', 'All values zero', ['rendering-chart-common §4'], rowsOf([['Mon', 0], ['Tue', 0]]));
+chart('chart-bar-group', 'Two series side by side', ['rendering-chart-bar §3'], rowsOf([['Mon', 3, 'A'], ['Mon', 4, 'B'], ['Tue', 6, 'A'], ['Tue', 2, 'B']]), { series: 'metadata.x_record.series' });
+chart('chart-bar-stack', 'Two series stacked', ['rendering-chart-bar §3'], rowsOf([['Mon', 3, 'A'], ['Mon', 4, 'B'], ['Tue', 6, 'A'], ['Tue', 2, 'B']]), { series: 'metadata.x_record.series', arrangement: 'stack' });
+chart('chart-bar-percent', 'Two series as percent of the total', ['rendering-chart-bar §3'], rowsOf([['Mon', 3, 'A'], ['Mon', 1, 'B'], ['Tue', 2, 'A'], ['Tue', 2, 'B']]), { series: 'metadata.x_record.series', arrangement: 'percent' });
+chart('chart-bar-topk', 'The top two of four, the rest as Others', ['rendering-chart-bar §4'], rowsOf([['A', 5], ['B', 9], ['C', 2], ['D', 4]]), { mark: 'topk', k: 2 });
+chart('chart-bar-duplicate', 'Two records at one coordinate are an error', ['rendering-chart-common §2'], rowsOf([['Mon', 3], ['Mon', 4]]));
+chart('chart-bar-sum', 'sum adds the records of one coordinate', ['rendering-chart-common §2'], rowsOf([['Mon', 3], ['Mon', 4], ['Tue', 1]]), { aggregate: 'sum' });
+chart('chart-bar-error', 'An error interval on each bar', ['rendering-chart-bar §5'], rowsOf([['Mon', 3], ['Tue', 7]]).map(r => ({ ...r, err: 1 })), { error: { value: 'metadata.x_record.err' } });
+chart('chart-bar-order', 'order sorts the records', ['rendering-chart-common §2'], rowsOf([['B', 2], ['A', 9], ['C', 5]]), { order: [{ key: 'metadata.x_record.value', direction: 'desc' }] });
+chart('chart-bar-width', 'width and height set the plot size', ['rendering-chart-common §3'], rowsOf([['Mon', 3], ['Tue', 7]]), { width: 500, height: 300 });
+chart('chart-bar-gap', 'missing gap marks a record with no value', ['rendering-chart-common §2'], [{ label: 'Mon', value: 3 }, { label: 'Tue' }, { label: 'Wed', value: 5 }], { missing: 'gap' });
+chart('chart-bar-skip', 'missing skip leaves such a record out', ['rendering-chart-common §2'], [{ label: 'Mon', value: 3 }, { label: 'Tue' }, { label: 'Wed', value: 5 }], { missing: 'skip' });
+chart('chart-bar-missing', 'A record with no value is an error by default', ['rendering-chart-common §2'], [{ label: 'Mon', value: 3 }, { label: 'Tue' }]);
+chart('chart-bar-nobinding', 'No x or y binding is an error', ['rendering-chart-common §2'], rowsOf([['Mon', 3]]), { x: undefined, y: undefined });
+chart('chart-bar-stack-gap', 'A stack with a missing series is an error', ['rendering-chart-bar §3'], rowsOf([['Mon', 3, 'A'], ['Mon', 4, 'B'], ['Tue', 6, 'A']]), { series: 'metadata.x_record.series', arrangement: 'stack' });
+chart('chart-bar-stack-zero', 'series_missing zero fills the stack', ['rendering-chart-bar §3'], rowsOf([['Mon', 3, 'A'], ['Mon', 4, 'B'], ['Tue', 6, 'A']]), { series: 'metadata.x_record.series', arrangement: 'stack', series_missing: 'zero' });
+chart('chart-bar-log', 'transform log', ['rendering-chart-bar §2'], rowsOf([['Mon', 1], ['Tue', 10], ['Wed', 100]]), { transform: 'log' });
+chart('chart-bar-count', 'count counts the records of a coordinate', ['rendering-chart-common §2'], rowsOf([['Mon', 3], ['Mon', 4], ['Tue', 1]]), { aggregate: 'count' });
+
 export default cases;

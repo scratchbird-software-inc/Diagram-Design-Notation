@@ -381,7 +381,9 @@ RENDERING = [
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
         ('rendering-trees.md', 'trees', 'Organisation, work breakdown, family, fault and event trees, and event modeling.'),
         ('rendering-mindmap.md', 'mindmap', 'Mind maps: topics, branches and context.'),
-        ('rendering-rack.md', 'rack', 'Rack elevations: the unit scale and the devices pinned on it.')]),
+        ('rendering-rack.md', 'rack', 'Rack elevations: the unit scale and the devices pinned on it.'),
+        ('rendering-chart-common.md', 'chart-common', 'Data charts, the common part: records, bindings, plot, axes and legend.'),
+        ('rendering-chart-bar.md', 'chart-bar', 'Bar charts: grouped, stacked, percent, top-k and error intervals.')]),
     ('Reference tables', [
         ('reference/shapes.md', 'reference-shapes', 'The reference geometry of every element shape, drawn by the reference code.'),
         ('reference/roles.md', 'reference-roles', 'Every element and relation role with its drawing.'),
