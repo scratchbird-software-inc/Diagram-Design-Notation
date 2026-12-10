@@ -1,0 +1,495 @@
+{
+ "case": "242-chart-funnel-many",
+ "title": "Many stages keep a minimum height of 20",
+ "rules": [
+  "rendering-chart-pie §5"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 710
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 710
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chart.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Many stages keep a minimum height of 20",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,680H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chart.basic@1",
+       "x": 20,
+       "y": 698,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 96,
+    "y": 108,
+    "width": 800,
+    "height": 58.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M96,108L896,108L851.556,166.5L140.444,166.5Z",
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#fff",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "a: 90",
+       "x": 496,
+       "y": 141.25,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#ffffff",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 140.444,
+    "y": 166.5,
+    "width": 711.111,
+    "height": 58.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M140.444,166.5L851.556,166.5L807.111,225L184.889,225Z",
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "#fff",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "b: 80",
+       "x": 496,
+       "y": 199.75,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#ffffff",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r3",
+   "layer": "content",
+   "bounds": {
+    "x": 184.889,
+    "y": 225,
+    "width": 622.222,
+    "height": 58.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M184.889,225L807.111,225L762.667,283.5L229.333,283.5Z",
+     "paint": {
+      "fill": "#AC6538",
+      "stroke": "#fff",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "c: 70",
+       "x": 496,
+       "y": 258.25,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#ffffff",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r4",
+   "layer": "content",
+   "bounds": {
+    "x": 229.333,
+    "y": 283.5,
+    "width": 533.333,
+    "height": 58.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M229.333,283.5L762.667,283.5L718.222,342L273.778,342Z",
+     "paint": {
+      "fill": "#8259B1",
+      "stroke": "#fff",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "d: 60",
+       "x": 496,
+       "y": 316.75,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#ffffff",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r5",
+   "layer": "content",
+   "bounds": {
+    "x": 273.778,
+    "y": 342,
+    "width": 444.444,
+    "height": 58.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M273.778,342L718.222,342L673.778,400.5L318.222,400.5Z",
+     "paint": {
+      "fill": "#967421",
+      "stroke": "#fff",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "e: 50",
+       "x": 496,
+       "y": 375.25,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#ffffff",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r6",
+   "layer": "content",
+   "bounds": {
+    "x": 318.222,
+    "y": 400.5,
+    "width": 355.556,
+    "height": 58.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M318.222,400.5L673.778,400.5L629.333,459L362.667,459Z",
+     "paint": {
+      "fill": "#347D8E",
+      "stroke": "#fff",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "f: 40",
+       "x": 496,
+       "y": 433.75,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#ffffff",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r7",
+   "layer": "content",
+   "bounds": {
+    "x": 362.667,
+    "y": 459,
+    "width": 266.667,
+    "height": 58.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M362.667,459L629.333,459L584.889,517.5L407.111,517.5Z",
+     "paint": {
+      "fill": "#AC5573",
+      "stroke": "#fff",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "g: 30",
+       "x": 496,
+       "y": 492.25,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#ffffff",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r8",
+   "layer": "content",
+   "bounds": {
+    "x": 407.111,
+    "y": 517.5,
+    "width": 177.778,
+    "height": 58.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M407.111,517.5L584.889,517.5L584.889,576L407.111,576Z",
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#fff",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "h: 20",
+       "x": 496,
+       "y": 550.75,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#ffffff",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 626,
+    "width": 253.473,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Stage widths encode values; 8 stages; total 440.",
+       "x": 48,
+       "y": 638,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#53657D"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

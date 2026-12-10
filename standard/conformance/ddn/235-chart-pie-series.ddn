@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "A"
+        metadata
+            x_record
+                label "A"
+                value 10
+                series "S"
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "B"
+        metadata
+            x_record
+                label "B"
+                value 5
+                series "S"
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A pie with a series is an error"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                mark "pie"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                series "metadata.x_record.series"
+        background
+            color "#ffffff"

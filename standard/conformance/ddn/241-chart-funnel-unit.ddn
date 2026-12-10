@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Visit"
+        metadata
+            x_record
+                label "Visit"
+                value 1000
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Pay"
+        metadata
+            x_record
+                label "Pay"
+                value 90
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A unit follows the stage values"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                mark "funnel"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                unit "users"
+        background
+            color "#ffffff"
