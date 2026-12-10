@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 265,
+ "count": 282,
  "cases": [
   {
    "name": "001-card-short",
@@ -2130,6 +2130,142 @@
    "title": "Two candles on one x are an error",
    "rules": [
     "rendering-chart-radar §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "266-chart-hist",
+   "title": "A histogram with explicit boundaries",
+   "rules": [
+    "rendering-chart-quality §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "267-chart-hist-probability",
+   "title": "A histogram of probabilities",
+   "rules": [
+    "rendering-chart-quality §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "268-chart-hist-density",
+   "title": "A histogram of densities",
+   "rules": [
+    "rendering-chart-quality §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "269-chart-hist-outside",
+   "title": "A sample outside the boundaries is an error",
+   "rules": [
+    "rendering-chart-quality §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "270-chart-hist-drop",
+   "title": "outside drop leaves such a sample out",
+   "rules": [
+    "rendering-chart-quality §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "271-chart-hist-clip",
+   "title": "outside clip moves such a sample to the nearest end",
+   "rules": [
+    "rendering-chart-quality §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "272-chart-hist-nobins",
+   "title": "A histogram needs explicit boundaries",
+   "rules": [
+    "rendering-chart-quality §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "273-chart-hist-order",
+   "title": "Boundaries must increase",
+   "rules": [
+    "rendering-chart-quality §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "274-chart-pareto",
+   "title": "A Pareto chart: totals by category, largest first, with the cumulative line",
+   "rules": [
+    "rendering-chart-quality §3"
+   ],
+   "items": 10
+  },
+  {
+   "name": "275-chart-pareto-negative",
+   "title": "A negative measurement is an error",
+   "rules": [
+    "rendering-chart-quality §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "276-chart-waterfall",
+   "title": "A waterfall with deltas, a subtotal and a total",
+   "rules": [
+    "rendering-chart-quality §4"
+   ],
+   "items": 9
+  },
+  {
+   "name": "277-chart-waterfall-baseline",
+   "title": "A baseline starts the running total",
+   "rules": [
+    "rendering-chart-quality §4"
+   ],
+   "items": 9
+  },
+  {
+   "name": "278-chart-waterfall-mismatch",
+   "title": "A subtotal that differs from the running total is an error",
+   "rules": [
+    "rendering-chart-quality §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "279-chart-waterfall-step",
+   "title": "An unknown step kind is an error",
+   "rules": [
+    "rendering-chart-quality §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "280-chart-waterfall-nostep",
+   "title": "A waterfall needs a step field",
+   "rules": [
+    "rendering-chart-quality §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "281-chart-waterfall-duplicate",
+   "title": "Stage labels must be distinct",
+   "rules": [
+    "rendering-chart-quality §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "282-chart-quality-series",
+   "title": "A quality transform does not take a series",
+   "rules": [
+    "rendering-chart-quality §1"
    ],
    "items": 2
   }

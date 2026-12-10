@@ -1,0 +1,102 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Start"
+        metadata
+            x_record
+                label "Start"
+                value 100
+                step "delta"
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Sales"
+        metadata
+            x_record
+                label "Sales"
+                value 50
+                step "delta"
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Costs"
+        metadata
+            x_record
+                label "Costs"
+                value -30
+                step "delta"
+
+element "conf::r4" as "record"
+    with
+        id "conf::r4"
+        title "Subtotal"
+        metadata
+            x_record
+                label "Subtotal"
+                value 120
+                step "subtotal"
+
+element "conf::r5" as "record"
+    with
+        id "conf::r5"
+        title "Tax"
+        metadata
+            x_record
+                label "Tax"
+                value -20
+                step "delta"
+
+element "conf::r6" as "record"
+    with
+        id "conf::r6"
+        title "Total"
+        metadata
+            x_record
+                label "Total"
+                value 100
+                step "total"
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A waterfall with deltas, a subtotal and a total"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                    item
+                        id "conf::r4"
+                    item
+                        id "conf::r5"
+                    item
+                        id "conf::r6"
+                mark "bar"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                transform "waterfall"
+                step "metadata.x_record.step"
+        background
+            color "#ffffff"

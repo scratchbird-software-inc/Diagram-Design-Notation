@@ -386,7 +386,8 @@ RENDERING = [
         ('rendering-chart-bar.md', 'chart-bar', 'Bar charts: grouped, stacked, percent, top-k and error intervals.'),
         ('rendering-chart-line.md', 'chart-line', 'Line, area and point charts: gaps, trends and layers.'),
         ('rendering-chart-pie.md', 'chart-pie', 'Pie, donut, funnel and gauge charts.'),
-        ('rendering-chart-radar.md', 'chart-radar', 'Radar, parallel-coordinate and candlestick charts.')]),
+        ('rendering-chart-radar.md', 'chart-radar', 'Radar, parallel-coordinate and candlestick charts.'),
+        ('rendering-chart-quality.md', 'chart-quality', 'Histogram, Pareto and waterfall charts (the quality transforms).')]),
     ('Reference tables', [
         ('reference/shapes.md', 'reference-shapes', 'The reference geometry of every element shape, drawn by the reference code.'),
         ('reference/roles.md', 'reference-roles', 'Every element and relation role with its drawing.'),

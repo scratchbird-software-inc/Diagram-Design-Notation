@@ -335,4 +335,28 @@ chart('chart-candle-invalid', 'A low above the open is an error', ['rendering-ch
 chart('chart-candle-number', 'A number x is an error for candles', ['rendering-chart-radar §5'], OHLC.map((r, i) => ({ ...r, label: i + 1 })), { mark: 'candlestick', x_type: 'number' });
 chart('chart-candle-duplicate', 'Two candles on one x are an error', ['rendering-chart-radar §5'], [OHLC[0], OHLC[0]], { mark: 'candlestick' });
 
+// 24. Quality transforms: histogram, pareto and waterfall (rendering-chart-quality).
+const HV = [1, 2, 2, 3, 5, 8, 9, 12].map((v, i) => ({ label: 'm' + (i + 1), value: v }));
+const H = { transform: 'histogram', bins: [0, 4, 8, 12] };
+chart('chart-hist', 'A histogram with explicit boundaries', ['rendering-chart-quality §2'], HV, H);
+chart('chart-hist-probability', 'A histogram of probabilities', ['rendering-chart-quality §2'], HV, { ...H, normalize: 'probability' });
+chart('chart-hist-density', 'A histogram of densities', ['rendering-chart-quality §2'], HV, { ...H, normalize: 'density' });
+chart('chart-hist-outside', 'A sample outside the boundaries is an error', ['rendering-chart-quality §2'], [...HV, { label: 'm9', value: 20 }], H);
+chart('chart-hist-drop', 'outside drop leaves such a sample out', ['rendering-chart-quality §2'], [...HV, { label: 'm9', value: 20 }], { ...H, outside: 'drop' });
+chart('chart-hist-clip', 'outside clip moves such a sample to the nearest end', ['rendering-chart-quality §2'], [...HV, { label: 'm9', value: 20 }], { ...H, outside: 'clip' });
+chart('chart-hist-nobins', 'A histogram needs explicit boundaries', ['rendering-chart-quality §2'], HV, { transform: 'histogram' });
+chart('chart-hist-order', 'Boundaries must increase', ['rendering-chart-quality §2'], HV, { transform: 'histogram', bins: [0, 8, 4, 12] });
+const PV = [['A', 5], ['B', 20], ['C', 10], ['A', 5]].map(([label, value]) => ({ label, value }));
+chart('chart-pareto', 'A Pareto chart: totals by category, largest first, with the cumulative line', ['rendering-chart-quality §3'], PV, { transform: 'pareto' });
+chart('chart-pareto-negative', 'A negative measurement is an error', ['rendering-chart-quality §3'], [{ label: 'A', value: 5 }, { label: 'B', value: -1 }], { transform: 'pareto' });
+const WV = [['Start', 100, 'delta'], ['Sales', 50, 'delta'], ['Costs', -30, 'delta'], ['Subtotal', 120, 'subtotal'], ['Tax', -20, 'delta'], ['Total', 100, 'total']].map(([label, value, step]) => ({ label, value, step }));
+const W = { transform: 'waterfall', step: 'metadata.x_record.step' };
+chart('chart-waterfall', 'A waterfall with deltas, a subtotal and a total', ['rendering-chart-quality §4'], WV, W);
+chart('chart-waterfall-baseline', 'A baseline starts the running total', ['rendering-chart-quality §4'], WV.map((r, i) => i === 3 ? { ...r, value: 130 } : i === 5 ? { ...r, value: 110 } : r), { ...W, baseline: 10 });
+chart('chart-waterfall-mismatch', 'A subtotal that differs from the running total is an error', ['rendering-chart-quality §4'], WV.map(r => r.step === 'subtotal' ? { ...r, value: 99 } : r), W);
+chart('chart-waterfall-step', 'An unknown step kind is an error', ['rendering-chart-quality §4'], WV.map((r, i) => i === 1 ? { ...r, step: 'jump' } : r), W);
+chart('chart-waterfall-nostep', 'A waterfall needs a step field', ['rendering-chart-quality §4'], WV, { transform: 'waterfall' });
+chart('chart-waterfall-duplicate', 'Stage labels must be distinct', ['rendering-chart-quality §4'], WV.map((r, i) => i === 2 ? { ...r, label: 'Sales' } : r), W);
+chart('chart-quality-series', 'A quality transform does not take a series', ['rendering-chart-quality §1'], PV, { transform: 'pareto', series: 'metadata.x_record.label' });
+
 export default cases;
