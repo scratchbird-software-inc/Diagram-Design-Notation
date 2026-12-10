@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 305,
+ "count": 319,
  "cases": [
   {
    "name": "001-card-short",
@@ -2452,6 +2452,118 @@
     "rendering-chart-samples §2"
    ],
    "items": 7
+  },
+  {
+   "name": "306-chart-box",
+   "title": "Two boxes, one with an outlier",
+   "rules": [
+    "rendering-chart-distributions §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "307-chart-box-transform",
+   "title": "The boxplot transform with Tukey whiskers",
+   "rules": [
+    "rendering-chart-distributions §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "308-chart-box-minmax",
+   "title": "The boxplot transform with min and max whiskers",
+   "rules": [
+    "rendering-chart-distributions §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "309-chart-box-one",
+   "title": "A box of one value",
+   "rules": [
+    "rendering-chart-distributions §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "310-chart-box-unit",
+   "title": "A unit names the axis",
+   "rules": [
+    "rendering-chart-distributions §1"
+   ],
+   "items": 6
+  },
+  {
+   "name": "311-chart-box-series",
+   "title": "A series is not admitted",
+   "rules": [
+    "rendering-chart-distributions §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "312-chart-box-bar",
+   "title": "The boxplot transform needs the boxplot mark",
+   "rules": [
+    "rendering-chart-distributions §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "313-chart-box-many",
+   "title": "More than 40 categories are an error",
+   "rules": [
+    "rendering-chart-distributions §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "314-chart-violin",
+   "title": "Two violins on a common density scale",
+   "rules": [
+    "rendering-chart-distributions §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "315-chart-violin-flat",
+   "title": "A violin of equal values is unknown",
+   "rules": [
+    "rendering-chart-distributions §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "316-chart-dotplot",
+   "title": "A dot plot: equal values side by side",
+   "rules": [
+    "rendering-chart-distributions §4"
+   ],
+   "items": 11
+  },
+  {
+   "name": "317-chart-beeswarm",
+   "title": "A beeswarm: close values pushed aside",
+   "rules": [
+    "rendering-chart-distributions §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "318-chart-beeswarm-wide",
+   "title": "A swarm too wide for its lane is a warning",
+   "rules": [
+    "rendering-chart-distributions §5"
+   ],
+   "items": 21
+  },
+  {
+   "name": "319-chart-box-whiskers",
+   "title": "min and max whiskers need the boxplot transform",
+   "rules": [
+    "rendering-chart-distributions §2"
+   ],
+   "items": 2
   }
  ]
 }

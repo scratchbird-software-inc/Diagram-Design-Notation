@@ -1,0 +1,161 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "A"
+        metadata
+            x_record
+                label "A"
+                value 2
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "A"
+        metadata
+            x_record
+                label "A"
+                value 4
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "A"
+        metadata
+            x_record
+                label "A"
+                value 5
+
+element "conf::r4" as "record"
+    with
+        id "conf::r4"
+        title "A"
+        metadata
+            x_record
+                label "A"
+                value 6
+
+element "conf::r5" as "record"
+    with
+        id "conf::r5"
+        title "A"
+        metadata
+            x_record
+                label "A"
+                value 9
+
+element "conf::r6" as "record"
+    with
+        id "conf::r6"
+        title "A"
+        metadata
+            x_record
+                label "A"
+                value 30
+
+element "conf::r7" as "record"
+    with
+        id "conf::r7"
+        title "B"
+        metadata
+            x_record
+                label "B"
+                value 1
+
+element "conf::r8" as "record"
+    with
+        id "conf::r8"
+        title "B"
+        metadata
+            x_record
+                label "B"
+                value 2
+
+element "conf::r9" as "record"
+    with
+        id "conf::r9"
+        title "B"
+        metadata
+            x_record
+                label "B"
+                value 3
+
+element "conf::r10" as "record"
+    with
+        id "conf::r10"
+        title "B"
+        metadata
+            x_record
+                label "B"
+                value 4
+
+element "conf::r11" as "record"
+    with
+        id "conf::r11"
+        title "B"
+        metadata
+            x_record
+                label "B"
+                value 5
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "The boxplot transform with min and max whiskers"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r11"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                    item
+                        id "conf::r4"
+                    item
+                        id "conf::r5"
+                    item
+                        id "conf::r6"
+                    item
+                        id "conf::r7"
+                    item
+                        id "conf::r8"
+                    item
+                        id "conf::r9"
+                    item
+                        id "conf::r10"
+                    item
+                        id "conf::r11"
+                mark "boxplot"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                transform "boxplot"
+                whiskers "minmax"
+        background
+            color "#ffffff"

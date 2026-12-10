@@ -387,4 +387,23 @@ chart('chart-quantiledot-many', 'Quantile dots of forty samples: twenty dots in 
 chart('chart-hist-category', 'A sample chart with a category x is an error', ['rendering-chart-samples §1'], SV, { mark: 'histogram', ...SO, x_type: 'category' });
 chart('chart-hist-normalize-true', 'normalize true is probability', ['rendering-chart-samples §2'], SV, { mark: 'histogram', ...SO, bin_count: 4, normalize: true });
 
+// 26. Distribution charts: box, violin, dot plot and beeswarm (rendering-chart-distributions).
+const grp = (name, values) => values.map(v => [name, v]);
+const DA = grp('A', [2, 4, 5, 6, 9, 30]), DB = grp('B', [1, 2, 3, 4, 5]);
+const DIST = rowsOf([...DA, ...DB]);
+chart('chart-box', 'Two boxes, one with an outlier', ['rendering-chart-distributions §2'], DIST, { mark: 'boxplot' });
+chart('chart-box-transform', 'The boxplot transform with Tukey whiskers', ['rendering-chart-distributions §2'], DIST, { mark: 'boxplot', transform: 'boxplot' });
+chart('chart-box-minmax', 'The boxplot transform with min and max whiskers', ['rendering-chart-distributions §2'], DIST, { mark: 'boxplot', transform: 'boxplot', whiskers: 'minmax' });
+chart('chart-box-one', 'A box of one value', ['rendering-chart-distributions §2'], rowsOf([['A', 4]]), { mark: 'boxplot' });
+chart('chart-box-unit', 'A unit names the axis', ['rendering-chart-distributions §1'], DIST, { mark: 'boxplot', unit: 'ms' });
+chart('chart-box-series', 'A series is not admitted', ['rendering-chart-distributions §1'], DIST.map(r => ({ ...r, series: 'S' })), { mark: 'boxplot', ...S });
+chart('chart-box-bar', 'The boxplot transform needs the boxplot mark', ['rendering-chart-distributions §2'], DIST, { transform: 'boxplot' });
+chart('chart-box-many', 'More than 40 categories are an error', ['rendering-chart-distributions §1'], rowsOf(Array.from({ length: 41 }, (_, i) => ['c' + i, i])), { mark: 'boxplot' });
+chart('chart-violin', 'Two violins on a common density scale', ['rendering-chart-distributions §3'], rowsOf([...grp('A', [2, 4, 5, 6, 9, 10]), ...grp('B', [1, 2, 3, 4, 5, 5])]), { mark: 'violin' });
+chart('chart-violin-flat', 'A violin of equal values is unknown', ['rendering-chart-distributions §3'], rowsOf([...grp('A', [4, 4, 4]), ...grp('B', [1, 2, 3])]), { mark: 'violin' });
+chart('chart-dotplot', 'A dot plot: equal values side by side', ['rendering-chart-distributions §4'], rowsOf([...grp('A', [1, 2, 2, 2, 5]), ...grp('B', [3, 3, 4])]), { mark: 'dotplot' });
+chart('chart-beeswarm', 'A beeswarm: close values pushed aside', ['rendering-chart-distributions §5'], rowsOf([...grp('A', [1, 1.1, 1.2, 1.3, 5]), ...grp('B', [3, 3.05, 4])]), { mark: 'beeswarm' });
+chart('chart-beeswarm-wide', 'A swarm too wide for its lane is a warning', ['rendering-chart-distributions §5'], rowsOf([...grp('A', Array(14).fill(3)), ...grp('B', [1, 5]), ...grp('C', [2, 4])]), { mark: 'beeswarm' });
+chart('chart-box-whiskers', 'min and max whiskers need the boxplot transform', ['rendering-chart-distributions §2'], DIST, { mark: 'boxplot', whiskers: 'minmax' });
+
 export default cases;
