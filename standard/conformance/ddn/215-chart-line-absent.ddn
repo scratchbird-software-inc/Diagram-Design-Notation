@@ -1,0 +1,87 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 3
+                series "A"
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 7
+                series "A"
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Wed"
+        metadata
+            x_record
+                label "Wed"
+                value 2
+                series "A"
+
+element "conf::r4" as "record"
+    with
+        id "conf::r4"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 5
+                series "B"
+
+element "conf::r5" as "record"
+    with
+        id "conf::r5"
+        title "Wed"
+        metadata
+            x_record
+                label "Wed"
+                value 4
+                series "B"
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "An absent point breaks the line by default"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                    item
+                        id "conf::r4"
+                    item
+                        id "conf::r5"
+                mark "line"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                series "metadata.x_record.series"
+        background
+            color "#ffffff"

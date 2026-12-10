@@ -267,4 +267,26 @@ chart('chart-bar-stack-zero', 'series_missing zero fills the stack', ['rendering
 chart('chart-bar-log', 'transform log', ['rendering-chart-bar §2'], rowsOf([['Mon', 1], ['Tue', 10], ['Wed', 100]]), { transform: 'log' });
 chart('chart-bar-count', 'count counts the records of a coordinate', ['rendering-chart-common §2'], rowsOf([['Mon', 3], ['Mon', 4], ['Tue', 1]]), { aggregate: 'count' });
 
+// 21. Line, area and point charts (rendering-chart-line).
+const num = (pairs, series) => pairs.map(([x, y, sr]) => ({ label: x, value: y, ...(sr ? { series: sr } : {}) }));
+const S = { series: 'metadata.x_record.series' };
+chart('chart-line', 'A line through three categories', ['rendering-chart-line §2'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]), { mark: 'line' });
+chart('chart-line-number', 'A line on a numeric x axis', ['rendering-chart-line §3'], num([[0, 1], [10, 5], [20, 3]]), { mark: 'line', x_type: 'number' });
+chart('chart-line-date', 'A line on a date axis', ['rendering-chart-line §3'], rowsOf([['2026-01-01', 2], ['2026-01-11', 6], ['2026-01-21', 4]]), { mark: 'line', x_type: 'date' });
+chart('chart-line-series', 'Two series: the second is dashed', ['rendering-chart-line §2'], rowsOf([['Mon', 3, 'A'], ['Tue', 7, 'A'], ['Mon', 5, 'B'], ['Tue', 2, 'B']]), { mark: 'line', ...S });
+chart('chart-line-gap', 'A gap breaks the line', ['rendering-chart-line §4'], [{ label: 'Mon', value: 3 }, { label: 'Tue', value: 6 }, { label: 'Wed' }, { label: 'Thu', value: 4 }, { label: 'Fri', value: 5 }], { mark: 'line', missing: 'gap' });
+chart('chart-line-zero', 'series_missing zero fills an absent point with 0', ['rendering-chart-line §4'], rowsOf([['Mon', 3, 'A'], ['Tue', 7, 'A'], ['Mon', 5, 'B']]), { mark: 'line', ...S, series_missing: 'zero' });
+chart('chart-line-absent', 'An absent point breaks the line by default', ['rendering-chart-line §4'], rowsOf([['Mon', 3, 'A'], ['Tue', 7, 'A'], ['Wed', 2, 'A'], ['Mon', 5, 'B'], ['Wed', 4, 'B']]), { mark: 'line', ...S });
+chart('chart-line-absent-error', 'series_missing error reports an absent point', ['rendering-chart-line §4'], rowsOf([['Mon', 3, 'A'], ['Tue', 7, 'A'], ['Mon', 5, 'B']]), { mark: 'line', ...S, series_missing: 'error' });
+chart('chart-area', 'An area under a line', ['rendering-chart-line §5'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]), { mark: 'area' });
+chart('chart-area-stack', 'Two stacked areas', ['rendering-chart-line §5'], rowsOf([['Mon', 3, 'A'], ['Tue', 6, 'A'], ['Mon', 4, 'B'], ['Tue', 2, 'B']]), { mark: 'area', ...S, arrangement: 'stack' });
+chart('chart-point', 'Points', ['rendering-chart-line §6'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]), { mark: 'point' });
+chart('chart-point-number', 'Points on numeric axes', ['rendering-chart-line §6'], num([[1, 1], [4, 5], [9, 3]]), { mark: 'point', x_type: 'number' });
+chart('chart-point-size', 'A size field gives the radius', ['rendering-chart-line §6'], rowsOf([['Mon', 3], ['Tue', 7]]).map((r, i) => ({ ...r, area: [100, 400][i] })), { mark: 'point', size: 'metadata.x_record.area' });
+chart('chart-trend', 'A linear trend on points', ['rendering-chart-line §7'], num([[1, 2], [2, 3], [3, 5], [4, 4], [5, 7]]), { mark: 'point', x_type: 'number', trend: { method: 'linear' } });
+chart('chart-line-duplicate', 'Two points at one x of a series are an error', ['rendering-chart-line §2'], rowsOf([['Mon', 3], ['Mon', 4]]), { mark: 'line' });
+chart('chart-layers', 'A bar layer and a line layer', ['rendering-chart-line §8'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]).map(r => ({ ...r, other: r.value + 1 })), { layers: [{ mark: 'bar', x: 'metadata.x_record.label', y: 'metadata.x_record.value' }, { mark: 'line', x: 'metadata.x_record.label', y: 'metadata.x_record.other' }] });
+chart('chart-trend-loess', 'A local (LOESS) trend', ['rendering-chart-line §7'], num([[1, 2], [2, 3], [3, 5], [4, 4], [5, 7]]), { mark: 'point', x_type: 'number', trend: { method: 'loess' } });
+chart('chart-trend-hidden', 'trend show false draws no trend', ['rendering-chart-line §7'], num([[1, 2], [2, 3], [3, 5]]), { mark: 'point', x_type: 'number', trend: { method: 'linear', show: false } });
+
 export default cases;

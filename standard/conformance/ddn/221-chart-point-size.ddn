@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 3
+                area 100
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 7
+                area 400
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A size field gives the radius"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                mark "point"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                size "metadata.x_record.area"
+        background
+            color "#ffffff"
