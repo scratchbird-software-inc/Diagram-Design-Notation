@@ -31,8 +31,9 @@ position (x, y) for every node, with its width and height unchanged.
 
 `layout.algorithm` is one of `auto`, `grid`, `manual`, `layered`, `tree`, `mindmap`, `grouped`, `fit_grid`, `circular`, `radial`,
 `spanning_tree`, `organic`, `star`, `ladder`. When it is not set, it is `mindmap` for a `mindmap.basic@1` view and `grid` otherwise.
-`auto` is `mindmap` for a mind map, otherwise `layered` when the view has connectors and `grid` when it has none. `manual` is not
-an algorithm of its own: the elements are placed as for `grid` and an element with an authored position keeps it.
+`auto` is `mindmap` for a mind map, otherwise `layered` when the view has connectors and `grid` when it has none. `manual` keeps
+the elements where the author put them: an element with an authored position is drawn there, and an element without one is placed
+in the grid. It is the way to hand-place some elements and leave the rest to the layout.
 
 ## 3. What every algorithm shares
 
@@ -183,8 +184,8 @@ rank, written as a column.
 
 ## Open points for the owner
 
-1. **`manual` is `grid` with pins.** It is listed as an algorithm but the layout has no code of its own for it. Either it should
-   be removed from the list or it should place nothing (leaving every element where it is).
+1. **`manual` (decided 2026-12-09).** The owner chose to keep it as an algorithm and document it as in section 2: authored
+   positions are kept and any element without one is placed in the grid. No change to the layout is needed.
 2. **Small rings are straight lines.** `radial` and `star` put the elements of a ring with one or two members on one line (for
    the example above, all four elements have the same x). A small ring could start at a different angle.
 3. **Cells are all the same size.** One very large element makes every cell large. A layout by the real size of each rank would
