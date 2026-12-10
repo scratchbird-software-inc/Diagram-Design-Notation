@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 3
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 4
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "Two records at one coordinate are an error"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                mark "bar"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+        background
+            color "#ffffff"

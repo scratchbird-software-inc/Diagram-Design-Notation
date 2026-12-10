@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 186,
+ "count": 208,
  "cases": [
   {
    "name": "001-card-short",
@@ -1498,6 +1498,182 @@
    "title": "A unit above the rack is drawn above its frame",
    "rules": [
     "rendering-rack §3"
+   ],
+   "items": 4
+  },
+  {
+   "name": "187-chart-bar",
+   "title": "Three bars",
+   "rules": [
+    "rendering-chart-bar §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "188-chart-bar-unit",
+   "title": "A unit names the axis",
+   "rules": [
+    "rendering-chart-common §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "189-chart-bar-negative",
+   "title": "A negative bar hangs below zero",
+   "rules": [
+    "rendering-chart-bar §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "190-chart-bar-one",
+   "title": "One bar",
+   "rules": [
+    "rendering-chart-bar §2"
+   ],
+   "items": 3
+  },
+  {
+   "name": "191-chart-bar-zero",
+   "title": "All values zero",
+   "rules": [
+    "rendering-chart-common §4"
+   ],
+   "items": 4
+  },
+  {
+   "name": "192-chart-bar-group",
+   "title": "Two series side by side",
+   "rules": [
+    "rendering-chart-bar §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "193-chart-bar-stack",
+   "title": "Two series stacked",
+   "rules": [
+    "rendering-chart-bar §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "194-chart-bar-percent",
+   "title": "Two series as percent of the total",
+   "rules": [
+    "rendering-chart-bar §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "195-chart-bar-topk",
+   "title": "The top two of four, the rest as Others",
+   "rules": [
+    "rendering-chart-bar §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "196-chart-bar-duplicate",
+   "title": "Two records at one coordinate are an error",
+   "rules": [
+    "rendering-chart-common §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "197-chart-bar-sum",
+   "title": "sum adds the records of one coordinate",
+   "rules": [
+    "rendering-chart-common §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "198-chart-bar-error",
+   "title": "An error interval on each bar",
+   "rules": [
+    "rendering-chart-bar §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "199-chart-bar-order",
+   "title": "order sorts the records",
+   "rules": [
+    "rendering-chart-common §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "200-chart-bar-width",
+   "title": "width and height set the plot size",
+   "rules": [
+    "rendering-chart-common §3"
+   ],
+   "items": 4
+  },
+  {
+   "name": "201-chart-bar-gap",
+   "title": "missing gap marks a record with no value",
+   "rules": [
+    "rendering-chart-common §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "202-chart-bar-skip",
+   "title": "missing skip leaves such a record out",
+   "rules": [
+    "rendering-chart-common §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "203-chart-bar-missing",
+   "title": "A record with no value is an error by default",
+   "rules": [
+    "rendering-chart-common §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "204-chart-bar-nobinding",
+   "title": "No x or y binding is an error",
+   "rules": [
+    "rendering-chart-common §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "205-chart-bar-stack-gap",
+   "title": "A stack with a missing series is an error",
+   "rules": [
+    "rendering-chart-bar §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "206-chart-bar-stack-zero",
+   "title": "series_missing zero fills the stack",
+   "rules": [
+    "rendering-chart-bar §3"
+   ],
+   "items": 6
+  },
+  {
+   "name": "207-chart-bar-log",
+   "title": "transform log",
+   "rules": [
+    "rendering-chart-bar §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "208-chart-bar-count",
+   "title": "count counts the records of a coordinate",
+   "rules": [
+    "rendering-chart-common §2"
    ],
    "items": 4
   }
