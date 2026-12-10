@@ -33,7 +33,7 @@ test('normalization changes the axis, not the bars', () => {
     assert.deepEqual(bars(load('chart-hist-density')).map(box), bars(load('chart-hist')).map(box));
 });
 test('outside: error, drop, clip', () => {
-    assert.equal(message(load('chart-hist-outside')), 'Error: A sample is outside the declared histogram boundaries.');
+    assert.equal(message(load('chart-hist-outside')), 'A sample is outside the declared histogram boundaries.');
     assert.deepEqual(bars(load('chart-hist-drop')).map(box), bars(load('chart-hist')).map(box));
     assert.equal(box(bars(load('chart-hist-clip'))[2])[3], 468);
 });
@@ -71,13 +71,13 @@ test('a waterfall baseline starts the running total', () => {
 });
 test('errors are shown as text', () => {
     for (const [slug, text] of [
-        ['chart-hist-nobins', 'Error: Histogram transform requires explicit bin boundaries.'],
-        ['chart-hist-order', 'Error: Histogram needs 2..101 finite, strictly increasing bin boundaries.'],
-        ['chart-pareto-negative', 'Error: Pareto requires nonnegative finite category measurements.'],
-        ['chart-waterfall-mismatch', 'Error: Waterfall subtotal/total differs from the running total.'],
-        ['chart-waterfall-step', 'Error: Waterfall step values are delta, subtotal or total.'],
+        ['chart-hist-nobins', 'Histogram transform requires explicit bin boundaries.'],
+        ['chart-hist-order', 'Histogram needs 2..101 finite, strictly increasing bin boundaries.'],
+        ['chart-pareto-negative', 'Pareto requires nonnegative finite category measurements.'],
+        ['chart-waterfall-mismatch', 'Waterfall subtotal/total differs from the running total.'],
+        ['chart-waterfall-step', 'Waterfall step values are delta, subtotal or total.'],
         ['chart-waterfall-nostep', 'Waterfall requires a step field binding.'],
-        ['chart-waterfall-duplicate', 'Error: Waterfall requires distinct ordered stage labels.'],
+        ['chart-waterfall-duplicate', 'Waterfall requires distinct ordered stage labels.'],
         ['chart-quality-series', 'Option series does not apply to bar'],
     ]) assert.equal(message(load(slug)), text, slug);
 });

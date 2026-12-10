@@ -11,9 +11,8 @@ against, the reference code (`drawSamples` in `data-charts.ts` and `data-statist
 A sample chart draws **one list of numbers** and nothing else.
 
 - **The samples.** Each record gives one sample: the number in the field named by `x`. There is **no `y` and no `series`** (a binding
-  of either is an error, `histogram accepts raw x samples without y or series.`), and `x_type` must be `number` (it is not the default
-  of `chart.basic@1`, so it is set; with the default `category` the chart is an error `histogram has an incompatible x-axis type.`, and with
-  `date` the numbers are read as dates and rejected, `chart-hist-date`). A record with no usable x is an error as
+  of either is an error, `histogram accepts raw x samples without y or series.`), and `x_type` is `number`: it **defaults to `number` for these marks** when the view does not set it (a view that sets another
+  type is an error, `histogram has an incompatible x-axis type.`, or with `date` the numbers are read as dates and rejected, `chart-hist-date`). A record with no usable x is an error as
   in section 2 of the common chapter. **At least two samples** are needed (`histogram requires at least two observations.`).
   Aggregation does not apply.
 - **The plot** is the common one, (96, 108), 800 by 468. The x axis is **numeric** (the domain is the lowest and the highest value
@@ -40,18 +39,21 @@ transform.`; a `bins` count that disagrees with `bin_count` is `Explicit bins an
 - **Normalize** is `count` (also `false`), `probability` (also `true`) or `density` (`count / n / w`), where `n` is the number of
   samples **kept**; the y domain is `[0, the largest value]`.
 
-**What is drawn.** The axes (the y title is the normalization as written, the **x axis** has six numeric labels at `plot.x + i / 5 ×
+**What is drawn.** The axes (the y title is the normalization by name, `count`, `probability` or `density`, the **x axis** has six numeric labels at `plot.x + i / 5 ×
 plot.width` and a title, the `unit` or the `x` binding as written, centred at `(plot.x + plot.width / 2, plot.bottom + 38)`, size 11),
 then one **bar for each bin, empty bins included**: x `xs(low)`, width `max(0.1, (xs(high) − xs(low)) − min(1, 0.1 × (xs(high) −
 xs(low))))`, top `ys(value)` down to `plot.bottom`, `#337DB7`, no outline. The item is named `low–high: value` (five significant
 digits), its target is the first sample in the bin (the view for an empty one), its contributors all the samples, its description
 `N contributing observations; normalization X`. The caption is `n=N; K equal-width bins; left inclusive, right exclusive except
-final bin; X.` with `N` the number of samples **before** dropping and `X` the normalization as authored (`count` by default).
+final bin; X.` with `N` the number of samples **kept** (those counted in the bins) and `X` the normalization by name (`true` is
+`probability`, `false` and nothing are `count`).
+
+The gap between the bars and the items of empty bins are as specified (owner, 2026-12-10): the bars separate on purpose, and an empty bin
+is an item of height 0 so that it can be selected and read as `0 contributing observations`.
 
 ## 3. Density
 
-A **Gaussian kernel density estimate** of the samples (two or more, not all equal: `KDE is UNKNOWN for zero-variance samples.`, shown
-with the prefix `Error: `). With `n` samples, mean `m`, the standard deviation `s` (**population**, dividing by `n`) the bandwidth is
+A **Gaussian kernel density estimate** of the samples (two or more, not all equal: `KDE is UNKNOWN for zero-variance samples.`). With `n` samples, mean `m`, the standard deviation `s` (**population**, dividing by `n`) the bandwidth is
 `h = 1.06 × s × n^(−1/5)`. 81 evaluation points `x(i) = low + (high − low) × i / 80` run over `low = min − 3h` to `high = max +
 3h`, with `f(x) = Σ exp(−½ ((x − v) / h)²) / (n × h × √(2π))`.
 
@@ -72,9 +74,24 @@ point `i` of `n` is `(z, v)` with `z = Φ⁻¹((i + 0.5) / n)` (the inverse norm
 - One **marker** for each point, named `Rank i: v`: a circle of radius 4, `#337DB7`, outlined white 1 wide, centred at `(xs(z), ys(v))`,
   its target the record.
 - The **reference line** (item `Quartile reference`): through the points of the quartiles, `slope = (q3 − q1) / (Φ⁻¹(0.75) −
-  Φ⁻¹(0.25))`, `intercept = q1 − slope × Φ⁻¹(0.25)` (`q1`, `q3` the 0.25 and 0.75 quantiles of the samples, R-7), drawn across the whole x domain from
-  `(xs(z low), ys(intercept + slope × z low))` to the high end; `#64748b`, 1.5 wide, dashed `5 3`.
+  Φ⁻¹(0.25))`, `intercept = q1 − slope × Φ⁻¹(0.25)` (`q1`, `q3` the 0.25 and 0.75 quantiles of the samples, R-7), across the whole x
+  domain, from `(xs(z low), ys(intercept + slope × z low))` to the high end, **clipped to the plot** (the part below `plot.bottom` or
+  above `plot.top` is cut, and the line is not drawn at all when none of it is inside; owner, 2026-12-10); `#64748b`, 1.5 wide,
+  dashed `5 3`.
 - The caption is `Normal Q–Q: theoretical normal quantiles against sample` (` (unit)` after it when set)`; quartile reference line; n=N.`
+
+**The inverse normal Φ⁻¹(p)** is Acklam's rational approximation, which is the definition (so independent programs get the same digits):
+
+```
+a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924]
+b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857]
+c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878]
+d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742]
+horner(k, x) = (((k0 × x + k1) × x + k2) × x + …) × x + k_last        (k0 the first coefficient)
+p < 0.02425:   q = √(−2 ln p);        Φ⁻¹ =  horner(c, q) / (horner(d, q) × q + 1)
+p > 0.97575:   q = √(−2 ln(1 − p));   Φ⁻¹ = −horner(c, q) / (horner(d, q) × q + 1)
+otherwise:     q = p − 0.5, r = q²;   Φ⁻¹ =  horner(a, r) × q / (horner(b, r) × r + 1)
+```
 
 ## 5. Quantile dots
 
@@ -86,7 +103,7 @@ and their labels at `plot.x + i / 4 × plot.width`, `i` from 0 to 4, size 10 cen
 of unit` (the `unit`, else the `x` binding as written) at `(plot.x, plot.y − 12)`. The domain is the lowest to the highest sample. The
 **caption comes next**: `count equal-probability quantiles[; unit]; vertical displacement avoids overlap and has no quantitative meaning.`
 
-Then one **dot** for each quantile: a circle of radius 7, `#337DB7`, outlined white, at `x = xs(q)` and
+Then one **dot** for each quantile, **in increasing order of probability** (which is left to right, and is the order in which the lanes are taken): a circle of radius 7, `#337DB7`, outlined white, at `x = xs(q)` and
 `y = plot.bottom − lane × 16.8 − 7`, where the **lane** is the lowest whole number from 0 at which no earlier dot of that lane is
 within 16.8 of `x`. Its name is `Quantile p: q`; its target is the first of its two source samples and its contributors both of
 them; its description lists their indices and weights (`R-7 interpolated value; source indices …; weights …`).
@@ -103,26 +120,20 @@ unless said.
    are 0, 2, …, 10. **A step** (`chart-hist-step`, `step` 2) is the same. **Normalized** (`-probability-direct`, `-density-direct`): y labels end at 0.4
    and 0.22857 for 4 bins; the bars do not change.
 3. **Outside**: `error` (`chart-hist-outside-error`), `clip` (`-clip`: the 2 and the 9 go to the end bins) and `drop` (`-drop`: they
-   are left out, but the caption still says `n=10`).
+   are left out, and the caption says `n=8`).
 4. **Density** (`chart-density`): bandwidth 1.4029, x labels from −2.2088 to 13.209.
 5. **Q–Q** (`chart-qq`): the x labels run from −1.6449 to 1.6449; the first marker's box is (92, 572) and the last (892, 104); the reference
-   line `M96,612.66 L896,205.055` leaves the plot.
+   line, clipped to the plot, is `M167.951,576 L896,205.055`.
 6. **Quantile dots** (`chart-quantiledot`): 10 dots; the first at x = 147.43 (box 140.43, 562, 14 wide); the fifth and sixth are
    the same value, so they sit in lanes 0, 1 and 2 (y boxes 562, 545.2, 528.4); with forty samples (`chart-quantiledot-many`) there are 20 dots.
-7. **Errors**: `chart-hist-one`, `-list`, `-y`, `-date`, `chart-density-flat`, `chart-qq-flat`, `chart-hist-outside-error` show their message at (40, 82).
+7. **Errors**: `chart-hist-one`, `-list`, `-y`, `-category`, `-date`, `chart-density-flat`, `chart-qq-flat`, `chart-hist-outside-error` show their message at (40, 82).
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **The Q–Q reference line leaves the plot**: it is drawn across the whole x domain without clipping, so it can pass below the axis
-   and above the plot (`chart-qq`: it starts at y = 612.66, under the axis labels).
-2. **Normal-only**: there is no choice of distribution; the quantile function is an approximation (Acklam), so the last digits of a
-   position are those of that approximation, not of an exact inverse.
-3. **A caption says `n=N` before dropping**, so with `outside` `drop` it counts samples that are not in the chart; and with
-   `normalize` `true` the caption and the item descriptions read `true`, not `probability`.
-4. **The histogram's bars lose 1 pixel of width** (or 10 %) from their bin, and an empty bin is an item of height 0 that can be
-   selected but not seen.
-5. **The quantile dots have a vertical lane that means nothing**, which the caption says, and no y axis; two charts of the same
-   samples can differ only by lane order.
-6. **`x_type` must be set to `number`** on `chart.basic@1` for every sample chart, although a sample chart can have no other kind of x;
-   the single-kind profiles may supply it.
-7. **Operation errors carry `Error: `** (density) while the Q–Q and quantile errors do not.
+1. **The Q–Q reference line is clipped to the plot** (section 4).
+2. **The inverse normal stays Acklam's approximation**, and its coefficients are given in section 4.
+3. **`n=` counts the samples kept**, and the normalization is written by name (section 2).
+4. **The gap between histogram bars and the items of empty bins are intended** (section 2).
+5. **The quantile dots' lanes stay**, with the order of placement stated (section 5).
+6. **`x_type` defaults to `number`** for the sample marks (section 1).
+7. **Errors are the message alone**, with no `Error: ` in front (here and in `rendering-chart-quality.md`).

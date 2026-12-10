@@ -1,6 +1,6 @@
 import type { Bounds, Json, Primitive, Ref } from '@ddn/types';
 import { array, object, num, str, pathValue, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
-import { DataScene, type Datum, box, label, path, ellipse, pointsPath, finite, valueAt, sum, unique, numericDate, colors } from './data-common.js';
+import { DataScene, type Datum, box, label, path, ellipse, pointsPath, finite, valueAt, sum, unique, numericDate, colors, errorText } from './data-common.js';
 import { matrixEncoding } from './data-encoding.js';
 import { wrapCell } from './table.js';
 import { analyzeProfile } from '../../profiles/src/analysis-profile.js';
@@ -86,7 +86,7 @@ export function drawMatrix(scene: DataScene) {
         try {
             if ([...map.values()].some(contributions => contributions.length > 1)) throw new Error('Encoded heatmap cells require exactly one contribution.');
             heatColor = matrixEncoding(encoding, values);
-        } catch (error) { scene.issue(String(error)); return; }
+        } catch (error) { scene.issue(errorText(error)); return; }
     }
     const texts = rows.map((row, ri) => {
         let accountable = 0, responsible = 0;
@@ -145,7 +145,7 @@ export function drawMatrix(scene: DataScene) {
         columns.forEach((column, ci) => {
             const contributors = map.get(`${ri}:${ci}`) ?? [], b = { x: x + rowWidth + ci * cellWidth, y: top, width: cellWidth, height };
             let background = fill;
-            if (heatmap && contributors.length) { try { background = heatColor(rawValue(contributors[0]!)); } catch (error) { scene.issue(String(error)); } }
+            if (heatmap && contributors.length) { try { background = heatColor(rawValue(contributors[0]!)); } catch (error) { scene.issue(errorText(error)); } }
             const content = cellLines[ri]![ci]!;
             scene.add(`${titleOf(row!.record)} / ${titleOf(column!.record)}: ${texts[ri]![ci]}`, b, [box(b, background), ...block(content, b.x + b.width / 2, b.y + b.height / 2 - (content.length - 1) * 23 * s / 2 + size * s * .35, size, 23 * s, { 'text-anchor': 'middle', 'font-weight': 600, fill: heatmap && contributors.length ? contrast(background) : '#243449' })], contributors[0] ?? row!, [row!.ref, column!.ref, ...contributors.map(r => r.ref)], 'Row-to-column assignment; a missing cell is not zero or an implied relation.');
         });
@@ -489,7 +489,7 @@ export function drawTimeline(scene: DataScene) {
         items = data.map(datum => { const rawStart = valueAt(datum.values, startKey), rawEnd = valueAt(datum.values, endKey); return { datum, start: timelineMoment(rawStart, zone), end: timelineMoment(rawEnd == null ? rawStart : rawEnd, zone) }; });
     }
     catch (error) {
-        scene.issue(`Timezone/date ${zone}: ${String(error)}`);
+        scene.issue(`Timezone/date ${zone}: ${errorText(error)}`);
         return;
     }
     if (items.some(item => item.end.instant < item.start.instant)) {
@@ -514,7 +514,7 @@ export function drawTimeline(scene: DataScene) {
         span = (calendar === 'business' ? businessPosition(maximum) : maximum - minimum) || 1;
     }
     catch (error) {
-        scene.issue(String(error));
+        scene.issue(errorText(error));
         return;
     }
     const s = fontScale(scene), names = items.map(item => String(valueAt(item.datum.values, labelKey) ?? titleOf(item.datum.source.record)));

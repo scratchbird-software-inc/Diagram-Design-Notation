@@ -1,6 +1,6 @@
 import type { Bounds } from '@ddn/types';
 import { str, num } from './model.js';
-import { DataScene, type Datum, colors, finite, sum, unique, box, ellipse, path, label, arcPath, pointsPath, boundsOf, numberLabel } from './data-common.js';
+import { DataScene, type Datum, colors, finite, sum, unique, box, ellipse, path, label, arcPath, pointsPath, boundsOf, numberLabel, errorText } from './data-common.js';
 interface Tree {
     key: string;
     name: string;
@@ -59,7 +59,7 @@ export function drawHierarchy(scene: DataScene, mark: string, data: Datum[]) {
         root = hierarchy(data);
     }
     catch (error) {
-        scene.issue(String(error));
+        scene.issue(errorText(error));
         return;
     }
     if (!(root.value > 0) || !finite(root.value)) {
