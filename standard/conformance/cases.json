@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 161,
+ "count": 162,
  "cases": [
   {
    "name": "001-card-short",
@@ -1298,6 +1298,14 @@
    "title": "A duration span above the plot",
    "rules": [
     "rendering-timing §3"
+   ],
+   "items": 3
+  },
+  {
+   "name": "162-group-left-long",
+   "title": "A long title on the left is cut with an ellipsis",
+   "rules": [
+    "group titles"
    ],
    "items": 3
   }

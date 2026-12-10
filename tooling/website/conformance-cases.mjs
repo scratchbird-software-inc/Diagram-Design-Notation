@@ -205,4 +205,6 @@ model('em-note', 'Other elements stand to the right as notes', ['rendering-trees
 
 // 17. Added after the first cuts, so that the numbers of the earlier cases do not change.
 timing('timing-span', 'A duration span above the plot', ['rendering-timing §3'], [signal('s1', 'Timer', [[0, 'idle'], [40, 'busy']], { x_duration: [{ from: 0, to: 40, label: 'cycle' }] })]);
+add('group-left-long', 'A long title on the left is cut with an ellipsis', ['group titles'], { elements: [el('n1', 'dataset', 'A', { app: at(60, 60, 100, 50) })], regions: [{ id: 'g1', name: 'A group title that is a good deal longer than its frame is high', members: ['n1'], title: { side: 'left' } }] });
+
 export default cases;

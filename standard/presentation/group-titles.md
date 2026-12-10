@@ -54,7 +54,11 @@ The title sits in a **band** 28 logical pixels thick along the chosen side of th
   inside edge of its band, colour `#94a3b8`, width 1: for `top` from (x+25, y+28) to (x+w, y+28); for `bottom` from (x, y+h-28) to
   (x+w, y+h-28); for `left` from (x+28, y) to (x+28, y+h); for `right` from (x+w-28, y) to (x+w-28, y+h). A plain group with its
   title on top has none.
-- **A long title** is drawn in full; it is not shortened or wrapped.
+- **A long title** is never wrapped. On the **top** or **bottom** it is drawn in full. On the **left** or **right** it runs along the
+  frame, so it is cut to fit: its room is the frame's height less 18 (the 9 margin at each end), its width is the fixed estimate of
+  `rendering-labels.md`, section 2, at size 13 without the 8 added for a box, and a title wider than the room keeps as many whole
+  characters as fit together with a final `…` (at least one), trailing spaces dropped; a title that fits is unchanged (owner decision
+  2026-12-09).
 
 ## Groups inside groups
 
