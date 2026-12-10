@@ -159439,6 +159439,49 @@
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     },
     {
+      "schema": "meta_x_duration_object",
+      "path": "[].from",
+      "type": {
+        "type": "number"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_duration_object",
+      "path": "[].to",
+      "type": {
+        "type": "number"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_duration_object",
+      "path": "[].label",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
       "schema": "meta_x_transition_relation",
       "path": "event",
       "type": {
@@ -160565,7 +160608,7 @@
   },
   "counts": {
     "properties": 6949,
-    "structured_properties": 427,
+    "structured_properties": 430,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,

@@ -10111,6 +10111,31 @@
         "minLength": 1
       }
     },
+    "meta_x_duration_object": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "number"
+          },
+          "to": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
     "meta_x_block_field": {
       "type": "object",
       "required": [
@@ -60821,6 +60846,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_quadrant": {
           "$ref": "#/$defs/meta_x_quadrant_object"
         },
@@ -61666,6 +61694,27 @@
         "minLength": 1
       }
     },
+    "partial_meta_x_duration_object": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "number"
+          },
+          "to": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
     "partial_meta_x_contract_object": {
       "type": "object",
       "properties": {
@@ -61815,6 +61864,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_quadrant": {
           "$ref": "#/$defs/partial_meta_x_quadrant_object"
@@ -62062,6 +62114,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -62111,6 +62166,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -62346,6 +62404,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -62395,6 +62456,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -62630,6 +62694,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -62679,6 +62746,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -62781,6 +62851,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -62830,6 +62903,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -63065,6 +63141,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -63114,6 +63193,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -63349,6 +63431,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -63398,6 +63483,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -63633,6 +63721,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -63682,6 +63773,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -63917,6 +64011,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -63966,6 +64063,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -64201,6 +64301,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -64250,6 +64353,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -64485,6 +64591,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -64534,6 +64643,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -64769,6 +64881,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -64818,6 +64933,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -65053,6 +65171,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -65102,6 +65223,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -65337,6 +65461,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -65386,6 +65513,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -65621,6 +65751,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -65670,6 +65803,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -65905,6 +66041,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -65954,6 +66093,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -66189,6 +66331,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -66238,6 +66383,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -66473,6 +66621,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -66522,6 +66673,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -66757,6 +66911,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -66806,6 +66963,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -67041,6 +67201,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -67090,6 +67253,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -67325,6 +67491,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -67374,6 +67543,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -67609,6 +67781,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -67658,6 +67833,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -67893,6 +68071,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -67942,6 +68123,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -68177,6 +68361,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -68226,6 +68413,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -68461,6 +68651,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -68510,6 +68703,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -68745,6 +68941,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -68794,6 +68993,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -69029,6 +69231,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -69078,6 +69283,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -69313,6 +69521,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -69362,6 +69573,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -69597,6 +69811,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -69646,6 +69863,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -69881,6 +70101,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -69930,6 +70153,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -70165,6 +70391,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -70214,6 +70443,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -70449,6 +70681,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -70498,6 +70733,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -70733,6 +70971,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -70782,6 +71023,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -71017,6 +71261,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -71066,6 +71313,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -71621,6 +71871,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -71670,6 +71923,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -71905,6 +72161,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -71954,6 +72213,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -72189,6 +72451,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -72238,6 +72503,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -72473,6 +72741,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -72522,6 +72793,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -72757,6 +73031,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -72806,6 +73083,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -73041,6 +73321,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -73090,6 +73373,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -73325,6 +73611,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -73374,6 +73663,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -73609,6 +73901,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -73658,6 +73953,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -73893,6 +74191,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -73942,6 +74243,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -74177,6 +74481,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -74226,6 +74533,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -74461,6 +74771,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -74510,6 +74823,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -74745,6 +75061,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -74794,6 +75113,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -75029,6 +75351,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -75078,6 +75403,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -75313,6 +75641,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -75362,6 +75693,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -75597,6 +75931,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -75646,6 +75983,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -75881,6 +76221,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -75930,6 +76273,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -76165,6 +76511,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -76214,6 +76563,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -76449,6 +76801,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -76498,6 +76853,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -76733,6 +77091,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -76782,6 +77143,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -77017,6 +77381,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -77066,6 +77433,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -77301,6 +77671,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -77350,6 +77723,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -77586,6 +77962,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_dim": {
           "$ref": "#/$defs/meta_x_dim_object"
         }
@@ -77637,6 +78016,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_dim": {
           "$ref": "#/$defs/partial_meta_x_dim_object"
@@ -77876,6 +78258,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_dim": {
           "$ref": "#/$defs/meta_x_dim_object"
         }
@@ -77927,6 +78312,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_dim": {
           "$ref": "#/$defs/partial_meta_x_dim_object"
@@ -78166,6 +78554,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_dim": {
           "$ref": "#/$defs/meta_x_dim_object"
         }
@@ -78217,6 +78608,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_dim": {
           "$ref": "#/$defs/partial_meta_x_dim_object"
@@ -78455,6 +78849,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -78504,6 +78901,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -78739,6 +79139,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -78788,6 +79191,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -79023,6 +79429,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -79072,6 +79481,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -79307,6 +79719,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -79356,6 +79771,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -79591,6 +80009,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -79640,6 +80061,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -79875,6 +80299,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -79924,6 +80351,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -80159,6 +80589,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -80208,6 +80641,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -80443,6 +80879,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -80492,6 +80931,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -80727,6 +81169,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -80776,6 +81221,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -81011,6 +81459,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -81060,6 +81511,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -81295,6 +81749,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -81344,6 +81801,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -81579,6 +82039,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -81628,6 +82091,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -81863,6 +82329,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -81912,6 +82381,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -82147,6 +82619,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -82196,6 +82671,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -82431,6 +82909,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -82480,6 +82961,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -82715,6 +83199,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -82764,6 +83251,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -82999,6 +83489,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -83048,6 +83541,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -83283,6 +83779,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -83332,6 +83831,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -83567,6 +84069,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -83616,6 +84121,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -83851,6 +84359,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -83900,6 +84411,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -84135,6 +84649,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -84184,6 +84701,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -84419,6 +84939,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -84468,6 +84991,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -84703,6 +85229,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -84752,6 +85281,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -84987,6 +85519,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -85036,6 +85571,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -85271,6 +85809,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -85320,6 +85861,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -85555,6 +86099,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -85604,6 +86151,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -85839,6 +86389,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -85888,6 +86441,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -86123,6 +86679,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -86172,6 +86731,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -86407,6 +86969,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -86456,6 +87021,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -86691,6 +87259,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -86740,6 +87311,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -86975,6 +87549,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -87024,6 +87601,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -87259,6 +87839,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -87308,6 +87891,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -87543,6 +88129,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -87592,6 +88181,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -87827,6 +88419,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -87876,6 +88471,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -88111,6 +88709,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -88160,6 +88761,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -88395,6 +88999,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -88444,6 +89051,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -88679,6 +89289,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -88728,6 +89341,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -88963,6 +89579,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -89012,6 +89631,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -89247,6 +89869,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -89296,6 +89921,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -89531,6 +90159,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -89580,6 +90211,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -89815,6 +90449,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -89864,6 +90501,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -90099,6 +90739,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -90148,6 +90791,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -90383,6 +91029,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -90432,6 +91081,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -90667,6 +91319,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -90716,6 +91371,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -90951,6 +91609,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -91000,6 +91661,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -91235,6 +91899,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -91284,6 +91951,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -91519,6 +92189,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -91568,6 +92241,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -91803,6 +92479,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -91852,6 +92531,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -92087,6 +92769,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -92136,6 +92821,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -92371,6 +93059,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -92420,6 +93111,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -92656,6 +93350,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_grid": {
           "$ref": "#/$defs/meta_x_grid_container"
         }
@@ -92707,6 +93404,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_grid": {
           "$ref": "#/$defs/partial_meta_x_grid_container"
@@ -92945,6 +93645,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -92994,6 +93697,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -93229,6 +93935,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -93278,6 +93987,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -93513,6 +94225,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -93562,6 +94277,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -93797,6 +94515,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -93846,6 +94567,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -94081,6 +94805,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -94130,6 +94857,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -94365,6 +95095,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -94414,6 +95147,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -94649,6 +95385,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -94698,6 +95437,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -94933,6 +95675,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -94982,6 +95727,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -95217,6 +95965,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -95266,6 +96017,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -95501,6 +96255,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -95550,6 +96307,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -95785,6 +96545,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -95834,6 +96597,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -96069,6 +96835,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -96118,6 +96887,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -96353,6 +97125,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -96402,6 +97177,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -96640,6 +97418,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -96692,6 +97473,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -96927,6 +97711,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -96976,6 +97763,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -97211,6 +98001,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -97260,6 +98053,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -97495,6 +98291,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -97544,6 +98343,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -97779,6 +98581,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -97828,6 +98633,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -98063,6 +98871,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -98112,6 +98923,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -98347,6 +99161,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -98396,6 +99213,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -98631,6 +99451,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -98680,6 +99503,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -98915,6 +99741,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -98964,6 +99793,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -99199,6 +100031,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -99248,6 +100083,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -99483,6 +100321,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -99532,6 +100373,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -99767,6 +100611,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -99816,6 +100663,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -100051,6 +100901,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -100100,6 +100953,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -100335,6 +101191,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -100384,6 +101243,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -100619,6 +101481,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -100668,6 +101533,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -100903,6 +101771,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -100952,6 +101823,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -101187,6 +102061,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -101236,6 +102113,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -101471,6 +102351,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -101520,6 +102403,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -101755,6 +102641,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -101804,6 +102693,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -102039,6 +102931,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -102088,6 +102983,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -102323,6 +103221,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -102372,6 +103273,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -102607,6 +103511,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -102656,6 +103563,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -102909,6 +103819,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -102958,6 +103871,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -103193,6 +104109,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -103242,6 +104161,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -103477,6 +104399,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -103589,6 +104514,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -103691,6 +104619,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -103740,6 +104671,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -103975,6 +104909,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -104024,6 +104961,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -104259,6 +105199,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -104308,6 +105251,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -104543,6 +105489,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -104592,6 +105541,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -104827,6 +105779,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -104876,6 +105831,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -107856,6 +108814,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -107913,6 +108874,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -108158,6 +109122,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -108215,6 +109182,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -108460,6 +109430,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -108517,6 +109490,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -108762,6 +109738,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -108819,6 +109798,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -109067,6 +110049,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -109127,6 +110112,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -109372,6 +110360,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -109429,6 +110420,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -109674,6 +110668,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -109731,6 +110728,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -109976,6 +110976,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -110033,6 +111036,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -110278,6 +111284,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -110335,6 +111344,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -110577,6 +111589,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -110631,6 +111646,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -110873,6 +111891,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -110927,6 +111948,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -111169,6 +112193,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -111223,6 +112250,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -111471,6 +112501,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -111531,6 +112564,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -111776,6 +112812,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -111833,6 +112872,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -117279,6 +118321,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_contract": {
           "$ref": "#/$defs/meta_x_contract_object"
         }
@@ -117336,6 +118381,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_contract": {
           "$ref": "#/$defs/partial_meta_x_contract_object"
@@ -120450,6 +121498,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -120481,6 +121532,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -120940,6 +121994,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -120971,6 +122028,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -152984,6 +154044,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -153024,6 +154087,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -221380,6 +222446,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -221411,6 +222480,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -222112,6 +223184,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
         }
       },
       "required": [],
@@ -222143,6 +223218,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         }
       },
       "required": [],
@@ -224096,6 +225174,9 @@
         "x_timeconstraint": {
           "$ref": "#/$defs/meta_x_timeconstraint_object"
         },
+        "x_duration": {
+          "$ref": "#/$defs/meta_x_duration_object"
+        },
         "x_em": {
           "$ref": "#/$defs/meta_x_em_em_screen"
         }
@@ -224129,6 +225210,9 @@
         },
         "x_timeconstraint": {
           "$ref": "#/$defs/partial_meta_x_timeconstraint_object"
+        },
+        "x_duration": {
+          "$ref": "#/$defs/partial_meta_x_duration_object"
         },
         "x_em": {
           "$ref": "#/$defs/partial_meta_x_em_em_screen"
