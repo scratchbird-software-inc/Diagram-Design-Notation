@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Stand-up"
+        metadata
+            x_record
+                label "Stand-up"
+                start "2026-06-01T09:00:00Z"
+                end "2026-06-01T09:30:00Z"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Review"
+        metadata
+            x_record
+                label "Review"
+                start "2026-06-01T10:00:00Z"
+                end "2026-06-01T12:00:00Z"
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "Demo"
+        metadata
+            x_record
+                label "Demo"
+                start "2026-06-01T15:00:00Z"
+                end "2026-06-01T16:00:00Z"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Within one day the axis shows the hours"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+        background
+            color "#ffffff"

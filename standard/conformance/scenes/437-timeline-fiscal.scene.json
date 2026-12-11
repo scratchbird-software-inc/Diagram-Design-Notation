@@ -1,0 +1,444 @@
+{
+ "case": "437-timeline-fiscal",
+ "title": "A fiscal calendar writes the fiscal year and quarter",
+ "rules": [
+  "rendering-timelines §6"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 344
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 344
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / timeline.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A fiscal calendar writes the fiscal year and quarter",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,314H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "timeline.basic@1",
+       "x": 20,
+       "y": 332,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 212,
+    "y": 58,
+    "width": 700,
+    "height": 178
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M212,110h700",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M212,110v126",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-01-05 · FY2026 Q3",
+       "x": 212,
+       "y": 100,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "start"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M449.736,110v126",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-01-23 · FY2026 Q3",
+       "x": 449.736,
+       "y": 100,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M687.472,110v126",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-02-10 · FY2026 Q3",
+       "x": 687.472,
+       "y": 100,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M912,110v126",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-02-27 · FY2026 Q3",
+       "x": 912,
+       "y": 100,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::t1",
+   "layer": "content",
+   "bounds": {
+    "x": 35,
+    "y": 120,
+    "width": 322.283,
+    "height": 22
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,152H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Design",
+       "x": 35,
+       "y": 135,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 212,
+      "y": 120,
+      "width": 145.283,
+      "height": 22
+     },
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t2",
+   "layer": "content",
+   "bounds": {
+    "x": 35,
+    "y": 162,
+    "width": 692.094,
+    "height": 22
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,194H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Build",
+       "x": 35,
+       "y": 177,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 304.453,
+      "y": 162,
+      "width": 422.642,
+      "height": 22
+     },
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t3",
+   "layer": "content",
+   "bounds": {
+    "x": 35,
+    "y": 204,
+    "width": 877,
+    "height": 22
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,236H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Test",
+       "x": 35,
+       "y": 219,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 581.811,
+      "y": 204,
+      "width": 330.189,
+      "height": 22
+     },
+     "paint": {
+      "fill": "#AC6538",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 246,
+    "width": 880,
+    "height": 36
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Fiscal calendar · UTC · Intervals are end-exclusive; diamonds are milestones.",
+       "x": 32,
+       "y": 264,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

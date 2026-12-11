@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Plan"
+        metadata
+            x_record
+                label "Plan"
+                start "2026-01-05"
+                end "2026-03-31"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Run"
+        metadata
+            x_record
+                label "Run"
+                start "2026-04-01"
+                end "2026-11-30"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "A fiscal year starting in January"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                calendar "fiscal"
+        background
+            color "#ffffff"

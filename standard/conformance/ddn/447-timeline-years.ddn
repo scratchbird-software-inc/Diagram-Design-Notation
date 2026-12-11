@@ -1,0 +1,41 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Phase 1"
+        metadata
+            x_record
+                label "Phase 1"
+                start "2024-01-01"
+                end "2025-06-30"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Phase 2"
+        metadata
+            x_record
+                label "Phase 2"
+                start "2025-07-01"
+                end "2027-12-31"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Several years: ticks are whole days apart"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+        background
+            color "#ffffff"

@@ -1,0 +1,27 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Soon"
+        metadata
+            x_record
+                label "Soon"
+                start "next week"
+                end "2026-05-01"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "A date that is not ISO is an error"
+        selection
+            include
+                item
+                    id "conf::t1"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+        background
+            color "#ffffff"

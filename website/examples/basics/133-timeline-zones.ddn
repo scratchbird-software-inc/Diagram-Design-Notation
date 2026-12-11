@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "t1" as "analysis.task"
+    with
+        id "t1"
+        title "Freeze deploys"
+        metadata
+            x_record
+                label "Freeze deploys"
+                start "2026-03-07"
+                end "2026-03-09"
+                role "analysis.task"
+
+element "t2" as "analysis.task"
+    with
+        id "t2"
+        title "Database upgrade"
+        metadata
+            x_record
+                label "Database upgrade"
+                start "2026-03-08T06:00:00Z"
+                end "2026-03-08T09:00:00Z"
+                role "analysis.task"
+
+element "t3" as "analysis.task"
+    with
+        id "t3"
+        title "Checks"
+        metadata
+            x_record
+                label "Checks"
+                start "2026-03-09"
+                end "2026-03-10"
+                role "analysis.task"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Maintenance window across the change to summer time, New York"
+        selection
+            include
+                item
+                    id "t1"
+                item
+                    id "t2"
+                item
+                    id "t3"
+        projection
+            options
+                records
+                    item
+                        id "t1"
+                    item
+                        id "t2"
+                    item
+                        id "t3"
+                timezone "America/New_York"
+        background
+            color "#ffffff"

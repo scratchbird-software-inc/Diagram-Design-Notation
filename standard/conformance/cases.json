@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 426,
+ "count": 452,
  "cases": [
   {
    "name": "001-card-short",
@@ -3420,6 +3420,214 @@
     "rendering-matrices §6"
    ],
    "items": 2
+  },
+  {
+   "name": "427-timeline-basic",
+   "title": "Three intervals on a date axis",
+   "rules": [
+    "rendering-timelines §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "428-timeline-single",
+   "title": "One interval",
+   "rules": [
+    "rendering-timelines §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "429-timeline-milestone",
+   "title": "A milestone is a diamond; no end is a milestone",
+   "rules": [
+    "rendering-timelines §3"
+   ],
+   "items": 6
+  },
+  {
+   "name": "430-timeline-order-error",
+   "title": "An end before the start is an error",
+   "rules": [
+    "rendering-timelines §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "431-timeline-date-error",
+   "title": "A date that is not ISO is an error",
+   "rules": [
+    "rendering-timelines §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "432-timeline-calendar-error",
+   "title": "An unknown calendar is an error",
+   "rules": [
+    "rendering-timelines §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "433-timeline-zone-error",
+   "title": "An unknown time zone is an error",
+   "rules": [
+    "rendering-timelines §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "434-timeline-hours",
+   "title": "Within one day the axis shows the hours",
+   "rules": [
+    "rendering-timelines §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "435-timeline-newyork",
+   "title": "Timestamps are shown in the chosen zone",
+   "rules": [
+    "rendering-timelines §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "436-timeline-zone-dates",
+   "title": "Dates in a zone: the start of the day in that zone",
+   "rules": [
+    "rendering-timelines §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "437-timeline-fiscal",
+   "title": "A fiscal calendar writes the fiscal year and quarter",
+   "rules": [
+    "rendering-timelines §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "438-timeline-fiscal-view",
+   "title": "A fiscal year starting in January",
+   "rules": [
+    "rendering-timelines §6"
+   ],
+   "items": 5
+  },
+  {
+   "name": "439-timeline-business",
+   "title": "A business calendar counts only working days",
+   "rules": [
+    "rendering-timelines §7"
+   ],
+   "items": 6
+  },
+  {
+   "name": "440-timeline-business-holiday",
+   "title": "Holidays are not working days",
+   "rules": [
+    "rendering-timelines §7"
+   ],
+   "items": 6
+  },
+  {
+   "name": "441-timeline-business-days",
+   "title": "The working weekdays can be chosen",
+   "rules": [
+    "rendering-timelines §7"
+   ],
+   "items": 4
+  },
+  {
+   "name": "442-timeline-label-long",
+   "title": "A long label wraps in the label column",
+   "rules": [
+    "rendering-timelines §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "443-timeline-label-capped",
+   "title": "The label column is never wider than 300",
+   "rules": [
+    "rendering-timelines §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "444-timeline-many",
+   "title": "More than seven intervals reuse the colours",
+   "rules": [
+    "rendering-timelines §5"
+   ],
+   "items": 12
+  },
+  {
+   "name": "445-timeline-width",
+   "title": "A declared width spreads the axis",
+   "rules": [
+    "rendering-timelines §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "446-timeline-narrow",
+   "title": "The axis is never narrower than 360",
+   "rules": [
+    "rendering-timelines §5"
+   ],
+   "items": 6
+  },
+  {
+   "name": "447-timeline-years",
+   "title": "Several years: ticks are whole days apart",
+   "rules": [
+    "rendering-timelines §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "448-timeline-keys",
+   "title": "The fields can be named",
+   "rules": [
+    "rendering-timelines §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "449-timeline-order",
+   "title": "Records can be ordered",
+   "rules": [
+    "rendering-timelines §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "450-timeline-filter",
+   "title": "Records can be filtered",
+   "rules": [
+    "rendering-timelines §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "451-timeline-dependency",
+   "title": "A dependency joins the end of one interval to the start of another",
+   "rules": [
+    "rendering-timelines §8"
+   ],
+   "items": 8
+  },
+  {
+   "name": "452-timeline-dependency-outside",
+   "title": "A dependency whose end is not drawn is an error",
+   "rules": [
+    "rendering-timelines §8"
+   ],
+   "items": 5
   }
  ]
 }

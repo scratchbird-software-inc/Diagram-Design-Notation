@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "t1" as "analysis.task"
+    with
+        id "t1"
+        title "Review"
+        metadata
+            x_record
+                label "Review"
+                start "2026-01-05"
+                end "2026-01-09"
+                role "analysis.task"
+
+element "t2" as "analysis.task"
+    with
+        id "t2"
+        title "Wait for approval"
+        metadata
+            x_record
+                label "Wait for approval"
+                start "2026-01-09"
+                end "2026-01-19"
+                role "analysis.task"
+
+element "t3" as "analysis.task"
+    with
+        id "t3"
+        title "Sign-off"
+        metadata
+            x_record
+                label "Sign-off"
+                start "2026-01-19"
+                end "2026-01-23"
+                role "analysis.task"
+
+element "t4" as "cmmn.milestone"
+    with
+        id "t4"
+        title "Archive"
+        metadata
+            x_record
+                label "Archive"
+                start "2026-01-23"
+                role "cmmn.milestone"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Review and sign-off in working days, with two holidays"
+        selection
+            include
+                item
+                    id "t1"
+                item
+                    id "t2"
+                item
+                    id "t3"
+                item
+                    id "t4"
+        projection
+            options
+                records
+                    item
+                        id "t1"
+                    item
+                        id "t2"
+                    item
+                        id "t3"
+                    item
+                        id "t4"
+                calendar "business"
+        calendar
+            holidays
+                item "2026-01-12"
+                item "2026-01-13"
+        background
+            color "#ffffff"

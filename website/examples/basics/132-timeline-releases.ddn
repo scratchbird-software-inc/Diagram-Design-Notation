@@ -1,0 +1,121 @@
+version ddn-next-1
+
+element "t1" as "analysis.task"
+    with
+        id "t1"
+        title "Design"
+        metadata
+            x_record
+                label "Design"
+                start "2026-01-05"
+                end "2026-01-16"
+                role "analysis.task"
+
+element "t2" as "analysis.task"
+    with
+        id "t2"
+        title "Build"
+        metadata
+            x_record
+                label "Build"
+                start "2026-01-16"
+                end "2026-02-13"
+                role "analysis.task"
+
+element "t3" as "analysis.task"
+    with
+        id "t3"
+        title "Test"
+        metadata
+            x_record
+                label "Test"
+                start "2026-02-13"
+                end "2026-02-27"
+                role "analysis.task"
+
+element "t4" as "cmmn.milestone"
+    with
+        id "t4"
+        title "Launch"
+        metadata
+            x_record
+                label "Launch"
+                start "2026-02-27"
+                role "cmmn.milestone"
+
+relation "d1" as "depends"
+    with
+        id "d1"
+        title "Design before build"
+        endpoints
+            item
+                definition
+                    id "t1"
+            item
+                definition
+                    id "t2"
+
+relation "d2" as "depends"
+    with
+        id "d2"
+        title "Build before test"
+        endpoints
+            item
+                definition
+                    id "t2"
+            item
+                definition
+                    id "t3"
+
+relation "d3" as "depends"
+    with
+        id "d3"
+        title "Test before launch"
+        endpoints
+            item
+                definition
+                    id "t3"
+            item
+                definition
+                    id "t4"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Release plan: bars, milestones and what must finish first"
+        selection
+            include
+                item
+                    id "t1"
+                item
+                    id "t2"
+                item
+                    id "t3"
+                item
+                    id "t4"
+                item
+                    id "d1"
+                item
+                    id "d2"
+                item
+                    id "d3"
+        projection
+            options
+                records
+                    item
+                        id "t1"
+                    item
+                        id "t2"
+                    item
+                        id "t3"
+                    item
+                        id "t4"
+                dependencies
+                    item
+                        id "d1"
+                    item
+                        id "d2"
+                    item
+                        id "d3"
+        background
+            color "#ffffff"

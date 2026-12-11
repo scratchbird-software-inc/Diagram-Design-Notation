@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Migration"
+        metadata
+            x_record
+                label "Migration"
+                start "2026-03-07"
+                end "2026-03-09"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Freeze"
+        metadata
+            x_record
+                label "Freeze"
+                start "2026-03-08"
+                end "2026-03-10"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Dates in a zone: the start of the day in that zone"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                timezone "America/New_York"
+        background
+            color "#ffffff"

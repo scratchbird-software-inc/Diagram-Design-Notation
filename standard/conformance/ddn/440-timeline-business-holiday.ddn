@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Review"
+        metadata
+            x_record
+                label "Review"
+                start "2026-01-05"
+                end "2026-01-09"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Wait"
+        metadata
+            x_record
+                label "Wait"
+                start "2026-01-09"
+                end "2026-01-19"
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "Ship"
+        metadata
+            x_record
+                label "Ship"
+                start "2026-01-19"
+                end "2026-01-23"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Holidays are not working days"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+                calendar "business"
+        calendar
+            holidays
+                item "2026-01-12"
+                item "2026-01-13"
+        background
+            color "#ffffff"
