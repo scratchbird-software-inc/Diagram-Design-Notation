@@ -94,6 +94,15 @@ test('a gauge target, and a gauge at zero', () => {
     assert.equal(caption(t), 'Gauge: 0–100%; needle encodes value; outer tick marks target 80%.');
     assert.equal(marks(load('chart-gauge-zero'))[0].primitives.find(x => x.kind === 'path' && x.paint.stroke === '#1E2D43').d, 'M496,485L221.3,485');
 });
+test('gauge bands', () => {
+    const s = load('chart-gauge-bands');
+    const g = marks(s)[0], p = g.primitives;
+    const bands = p.filter(x => x.kind === 'path' && x.paint.stroke === '#fff');
+    assert.equal(bands.length, 3);
+    assert.deepEqual(bands.map(b => b.paint.fill).slice(1), ['#f59e0b', '#dc2626']);
+    assert.equal(bands[0].paint.fill, '#AC6538');
+    assert.deepEqual(texts(g).map(r => r.text), ['0', '60', '90', '100', '62%', 'CPU']);
+});
 test('errors are shown as text', () => {
     for (const [slug, text] of [
         ['chart-pie-negative', 'Arc shares require nonnegative values and a positive total without series.'],
@@ -104,6 +113,8 @@ test('errors are shown as text', () => {
         ['chart-funnel-negative', 'Funnel requires nonnegative values without series.'],
         ['chart-gauge-range', 'Gauge requires one value and optional target in 0..100.'],
         ['chart-gauge-two', 'Gauge requires one value and optional target in 0..100.'],
+        ['chart-gauge-bands-end', 'Gauge bands must be one to eight entries whose to rises to 100.'],
+        ['chart-gauge-bands-order', 'Gauge bands must be one to eight entries whose to rises to 100.'],
     ]) assert.equal(message(load(slug)), text, slug);
 });
 

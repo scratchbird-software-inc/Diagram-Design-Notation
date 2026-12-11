@@ -12,7 +12,7 @@ single-kind chart profiles with those marks. The records, the bindings, the colo
   record is one *point* with a label (x) and a value (y).
 - **The plot** is that of the common chapter, (96, 108), 800 by 468 by default, but no axis is drawn: the marks are placed inside it.
 - **Options.** Only some options are admitted for each mark, on top of the common ones (`rendering-chart-common.md`, section 1):
-  `donut` admits `inner_radius`, `gauge` admits `target`, `pie` and `funnel` admit nothing more. Any other option is an error
+  `donut` admits `inner_radius`, `gauge` admits `target` and `bands`, `pie` and `funnel` admit nothing more. Any other option is an error
   (`Option series does not apply to pie`), so **a pie, donut, funnel or gauge never has a `series`** (the common chapter's list of
   marks that take a series does not include them; `chart-pie-series`).
 - **Duplicates.** Two records with the same label are an error for pie, donut and funnel (`Duplicate coordinates require an applicable
@@ -88,14 +88,22 @@ A gauge has **exactly one record**, whose value is between 0 and 100; the option
 record) is also between 0 and 100. Otherwise the view is an error (`Gauge requires one value and optional target in 0..100.`;
 `chart-gauge-range`, `chart-gauge-two`).
 
+**Bands.** The option `bands` is a list of one to eight entries `{to, color}`: band `i` runs from the `to` of the band before it
+(0 for the first) to its own `to`. The values of `to` must rise strictly and the last must be 100 (otherwise the view is an error:
+`Gauge bands must be one to eight entries whose to rises to 100.`; `chart-gauge-bands-end`, `chart-gauge-bands-order`). `color`
+is a whole number (a colour of the palette, taken modulo 7) or a colour in the form `#rgb` or `#rrggbb`; without it the band has
+colour `i`. Without `bands` the bands are `25, 50, 75, 100` (`chart-gauge-bands`: `60` in palette colour 2, `90` in `#f59e0b`, `100` in `#dc2626`; the ticks are 0, 60, 90, 100).
+The option is registered as `projection.options.bands` in the property codex.
+
 The dial is a half circle open at the bottom: `radius = min(plot.width / 2 − 35, plot.height − 50)`, centre
 `(plot.x + plot.width / 2, plot.y + radius + 12)` and `inner = 0.78 × radius` (default: radius 365, centre (496, 485), inner
 284.7). Angles run from 180° (the left) over the top to 360° (the right). The item is one, named `label: value`, whose bounds are the plot extended to hold its text. It is drawn in this order:
 
-1. **four bands**, band `i` from `180° + 45° × i` to `180° + 45° × (i + 1)`, each an annular sector as in section 4 (outer
-   `radius`, inner `inner`), colour `i` of the palette, stroked `#fff` 1.5;
-2. **five tick labels** `0`, `25`, `50`, `75`, `100`, size 11, centred at `(cx + (radius + 22) cos a, cy + (radius + 22) sin a + 4)`
-   with `a = 180° + 45° × i`;
+1. **the bands**, by default four: band `i` from `180° + 1.8° × from` to `180° + 1.8° × to`, each an annular sector as in
+   section 4 (outer `radius`, inner `inner`), stroked `#fff` 1.5 (the options `bands`, below, change them); band `i` is colour `i`
+   of the palette unless it has a colour of its own;
+2. **the tick labels**, one at `0` and one at the `to` of each band (by default `0`, `25`, `50`, `75`, `100`), size 11, centred at
+   `(cx + (radius + 22) cos a, cy + (radius + 22) sin a + 4)` with `a = 180° + 1.8° × tick`;
 3. the **needle**: a line from the centre to the distance `inner − 10` at the angle `180° + 1.8° × value`, `#1E2D43`, 3 wide, no
    fill; and the **hub**, a circle of radius 5, filled `#1E2D43`;
 4. the **value** `NN%` size 26, centred at `(cx, cy − 0.28 × radius)`, and the **label** of the record size 14 centred at
@@ -132,5 +140,5 @@ All come from the conformance cases named above, tested by `rendering-chart-pie.
 3. **A slice of 0 keeps a legend row and a colour but has no item**, as intended.
 4. **The funnel overflows** beyond 23 stages and its outside text can leave the view, as documented; a layout for the funnel is a separate design item.
 5. **The funnel is not sorted**, as intended: the stages are in the order given.
-6. **The gauge gets band options** (owner, 2026-12-10, a change from keeping its four fixed bands). **Not yet drawn: an authored option has to be registered in the adopted codex** (`standard/codex`, about a hundred places for one option, with hashes in the generated data), which needs the owner's decision. The four fixed quarters stay until then.
+6. **The gauge has band options** (owner, 2026-12-10, a change from keeping its four fixed bands): the option `bands`, registered in the adopted codex (section 6).
 7. **`iso` and `depth`** (extruded pies and donuts) are not specified here; an "extruded charts" chapter is on the work list.
