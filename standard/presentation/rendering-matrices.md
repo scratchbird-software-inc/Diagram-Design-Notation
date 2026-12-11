@@ -24,8 +24,10 @@ The view's options (`projection.options`) are:
 | `width`, `height` | minimum size of the surface |
 
 **Reading the relations.** A relation belongs to the matrix when its role is `relation`. Its **first endpoint** is the row and its
-**second endpoint** the column; a relation whose first endpoint is a column, or one of whose endpoints is not in the lists, is ignored
-(it is not an error). Several relations may fall in one cell.
+**second endpoint** the column; a relation whose first endpoint is not a row or whose second is not a column is ignored. It is **reported** (a warning
+`DDN-MATRIX-RELATION`, on the relation: `Relation <title> is ignored: its first endpoint must be a row and its second a column.`) when at
+least one of its endpoints is a row or a column of the matrix (a relation written column-first, or joining two rows, or a row and something outside);
+a relation none of whose endpoints is in the matrix belongs to something else and is silently left out. Several relations may fall in one cell.
 
 **The value of a relation** is read from its record merged with its `metadata.x_record` (so `value` can be at the top of the record
 or in `x_record`), by the path of `value`. A cell shows, in this order of preference: the story (section 8), the assignment code
@@ -46,12 +48,12 @@ or in `x_record`), by the path of `value`. A cell shows, in this order of prefer
 7. a heatmap in which a cell has two relations: `Encoded heatmap cells require exactly one contribution.`, or whose `encoding` is not valid (section 6).
 
 **The measures.** Let `s = font_size / 16` of the view (1 by default; every size below is multiplied by `s`), `W` the width of the
-surface (`width`, or the width of the view's content area: 896 in the conformance set), and `measure(t, 13)` the width of text `t` at
+surface (`width`, or the width of the view's content area: 896 in the conformance set; it only limits the cells, which never exceed 160, so a matrix is **left-aligned** and narrower than the view), and `measure(t, 13)` the width of text `t` at
 size 13 (`rendering-labels.md`). The text of the matrix wraps at spaces and after a slash and **never inside a word**, like a table
 cell (`rendering-tables.md`).
 
 - `rowWidth = max(230, min(390, max over the rows of measure(title, 13) + 32))`;
-- `cellWidth = max(130, (W − rowWidth) / n)` for `n` columns, so the matrix fills the width unless `n` columns of 130 cannot fit; the
+- `cellWidth = max(130, min(160, (W − rowWidth) / n))` for `n` columns: a cell is **at most 160 wide**, so a matrix of few columns is not stretched, and at least 130; the
   width of the grid is `rowWidth + n × cellWidth`;
 - `headHeight = max(75, (the number of lines of the longest column title × 19 + 30))`, each title wrapped to `cellWidth − 24` at size 13;
 - a row has `height = max(62, (the most lines among its title (wrapped to `rowWidth − 28`, size 13) and its cells (wrapped to
@@ -59,7 +61,7 @@ cell (`rendering-tables.md`).
 - the **cell size** is **17** for RACI, CRUD, the strategy matrices and the story map, and **13** for the relationship matrix and the
   heatmap.
 
-The surface is `max(grid width, W) × max(headHeight + the rows + the caption, height)`. The grid starts at the top left of the
+The surface is `max(grid width, width option) × max(headHeight + the rows + the caption, height)`. The grid starts at the top left of the
 content area `(x, y)` = (32, 58).
 
 **What is drawn**, in this order (each is one item, 1 wide stroke `#cbd5e1` on every box):
@@ -84,6 +86,11 @@ its value, section 6), with its text **centred** at `x + cellWidth / 2` (`text-a
 (the row's element when the cell is empty), the references of the row, the column and every relation in the cell as its
 contributors, and the accessible description `Row-to-column assignment; a missing cell is not zero or an implied relation.`; its
 name is `row title / column title: text`.
+
+**A failing cell is outlined.** A cell for which an error is reported (a duplicate, a code that is not allowed, a sum that cannot be made, a
+story that is not a task or is used twice, a heatmap value outside its domain, labels or boundaries) has one more primitive, drawn **last** in its item: a
+rectangle inset by 1 on every side (`x + 1, y + 1, width − 2, height − 2`), no fill, stroke `#dc2626`, 2 wide. The text is the one of the cell as written (or
+`—` for a sum that cannot be made). A warning (a RACI row with two `A`, a relation that is ignored) outlines nothing.
 
 ## 3. RACI
 
@@ -116,7 +123,7 @@ with several relations:
 | `join` | the texts joined by ` / ` (`2 / 5`) |
 | `first` | the first |
 | `last` | the last |
-| `sum` | the sum of the values, which must be finite numbers (`Summed matrix cells require finite numbers without string coercion.` otherwise: the numbers are summed, the rest ignored, so a sum of text is `0`) |
+| `sum` | the sum of the values, which must be finite numbers (`Summed matrix cells require finite numbers without string coercion.` otherwise the cell shows a dash `—` and is outlined: a sum is never made from some of the values) |
 
 (`matrix-relations-join`, `-first`, `-last`, `-sum`, `-sum-text`, `-error`.) The order of the relations in a cell is the order of the
 records.
@@ -133,8 +140,7 @@ The `encoding` is `{mode, scale, colors, domain, labels, boundaries, range}`:
 - **The ramp.** `colors` is a list of colours (`#rgb` or `#rrggbb`) of at least two; if it has fewer, the ramp of `scale` is used: `blue` (the
   default) `#E5F0FB → #225784`, `diverging` `#2166ac → #f7f7f7 → #b2182b`, and `linear`, which is the same as `blue`. A ramp of `k` steps at
   the fraction `t` (limited to 0..1) is at the position `p = t × (k − 1)`; with `i = min(k − 2, ⌊p⌋)` and `r = p − i`, each channel
-  is `round(a × (1 − r) + b × r)` between the steps `i` and `i + 1`, written `rgb(r,g,b)`. (A step that is not a hex colour cannot be mixed: the
-  nearest step, `round(p)`, is used.)
+  is `round(a × (1 − r) + b × r)` between the steps `i` and `i + 1`, written `rgb(r,g,b)`. Every entry of `colors` must be `#rgb` or `#rrggbb`; anything else (`red`, `rgb(…)`, a non-text value) is an error that replaces the matrix (`Heatmap colors must be #rgb or #rrggbb.`, `matrix-heatmap-named`), because two programs would not mix named colours alike.)
 - **numeric.** `domain` is `{min, max}` (finite, `min < max`; otherwise `Heatmap numeric domain must be finite and increasing.`); without it the domain is from
   `min(0, the lowest value)` to `max(1, the highest value)`. A value gives `t = (value − min) / (max − min)` (0.5 when `min = max`). A value that is not a finite number is an error
   (`Numeric and threshold heatmap cells require finite values.`), and with a declared `domain`, a value outside it is an error
@@ -153,7 +159,7 @@ The `encoding` is `{mode, scale, colors, domain, labels, boundaries, range}`:
 (an `rgb(…)` or `#rrggbb` colour), and dark (`#243449`) otherwise. A colour of another form is dark. (A separate rule from the chart heatmap of
 `rendering-chart-dense.md`, which switches at the middle of its ramp.)
 
-**The scale** is one item named `Heatmap scale` at `(x + rowWidth, top + 18)` below the last row, `W − rowWidth` wide, followed by the caption 30 lower than its bottom.
+**The scale** is one item named `Heatmap scale` at `(x + rowWidth, top + 18)` below the last row, `n × cellWidth` wide, followed by the caption 30 lower than its bottom.
 
 - *numeric*: **64 swatches** side by side over a width `w = min(width − 12, 360)`, each `w / 64 + 0.1` wide and 12 high, no outline, swatch `i` coloured as the value
   `min + (max − min) × i / 63`; **five ticks** at `tx = x + w × i / 4` (`i = 0..4`): a path `M tx,y+12 v5` (`#64748b`, 1.5 wide) and the value
@@ -190,31 +196,63 @@ cells show it (`matrix-storymap-twice`). The caption is `Rows are releases (top 
 
 All come from the conformance cases named, tested by `rendering-matrices.test.mjs`. The content area is (32, 58), 896 wide.
 
-1. **A RACI matrix** (`matrix-raci`; three activities, three roles): `rowWidth = 230`, `cellWidth = (896 − 230) / 3 = 222`, heading 75 high, rows 62;
-   the cell `A` of Draft the plan × Ada is the box (262, 133, 222, 62) with its text centred at x = 373 and baseline `133 + 31 + 17 × 0.35 = 169.95`; the empty cell of Publish × Grace shows `—`
-   and its item is the row's; the caption is at y = 319 (`133 + 3 × 62`), 40 high.
+1. **A RACI matrix** (`matrix-raci`; three activities, three roles): `rowWidth = 230`, `cellWidth = min(160, (896 − 230) / 3) = 160`, heading 75 high, rows 62;
+   the cell `A` of Draft the plan × Ada is the box (262, 133, 160, 62) with its text centred at x = 342 and baseline `133 + 31 + 17 × 0.35 = 169.95`; the empty cell of Publish × Grace shows `—`
+   and its item is the row's; the caption is at y = 319 (`133 + 3 × 62`), 40 high and 710 wide (`230 + 3 × 160`).
 2. **Duplicates** (`matrix-relations-join`, `-first`, `-last`, `-sum`, `-error`; values 2 and 5 in one cell): `2 / 5`, `2`, `5`, `7`, and `2 / 5` with an error.
-3. **A long title** (`matrix-relations-long`): the row title is 281.563 wide, so `rowWidth = 313.563`, `cellWidth = (896 − 313.563) / 2 = 291.219`; the column title wraps in two lines, 19 apart, and the heading stays 75 high.
-4. **A width** (`matrix-relations-width`, `width` 1200): `cellWidth = (1200 − 230) / 2 = 485`.
+3. **A long title** (`matrix-relations-long`): the row title is 281.563 wide, so `rowWidth = 313.563`, `cellWidth = min(160, (896 − 313.563) / 2) = 160`; the column title wraps in four lines (`Quarterly`, `reconciliation of`, `intercompany`, `balances`), 19 apart, so the heading is `4 × 19 + 30 = 106` high.
+4. **A width** (`matrix-relations-width`, `width` 1200): `cellWidth = min(160, (1200 − 230) / 2) = 160`: the cells keep their 160; the surface is 1200 wide and the matrix, 550 wide, is at its left.
 5. **A heatmap** (`matrix-heatmap`; 1, 4 and 9 in three cells): the domain is [0, 9], so the cells have `t = 1/9, 4/9, 1` and the colours `rgb(207,223,238)`, `rgb(142,172,198)`, `rgb(34,87,132)`; the last, darker than 145, has white text;
-   the fourth cell is `— no record`. The scale is at y = 257 + 18 = 275, its swatches `360 / 64 + 0.1 = 5.725` wide, its ticks at x = 262, 352, 442, 532, 622 and its labels `0`, `2.25`, `4.5`, `6.75`, `9`; the caption is at y = 331: the last row ends at 257, and the scale takes `18 + 44` and 30 more (the scale is 44 high and starts 18 below the grid).
+   the fourth cell is `— no record`. The scale is at y = 257 + 18 = 275, the scale is 320 wide (`2 × 160`), its swatches `308 / 64 + 0.1 = 4.913` wide (`w = min(320 − 12, 360)`), its ticks at x = 262, 339, 416, 493, 570 and its labels `0`, `2.25`, `4.5`, `6.75`, `9`; the caption is at y = 331: the last row ends at 257, and the scale takes `18 + 44` and 30 more (the scale is 44 high and starts 18 below the grid).
 6. **Other scales**: with a domain of 0..20 (`matrix-heatmap-domain`) the value 9 is `t = 0.45`; the diverging scale (`matrix-heatmap-diverging`) gives `rgb(33,102,172)` for −5, `rgb(247,247,247)` for 0 and `rgb(178,24,43)` for 5; `colors` `#fef3c7`, `#b45309` (`matrix-heatmap-colors`) gives `rgb(246,225,178)` for 1.
 7. **Categories and thresholds** (`matrix-heatmap-categorical`, labels low, mid, high): `t = 0, ½, 1`; (`matrix-heatmap-threshold`, range 3..8): the values 1, 4, 9 are in the bands low, mid and high at `t = 0, ½, 1`, and the scale reads `Below 3`, `3–8`, `8 and above`; with `boundaries` 0, 2, 5, 9 (`matrix-heatmap-boundaries`) it reads `a [0, 2)`, `b [2, 5)`, `c [5, 9]`.
-8. **Strategy and story maps** (`matrix-bcg`, `-ansoff`, `-tows`, `matrix-storymap`): the headings and captions of sections 7 and 8; `Sign up / Log in` are two stories of one cell.
+8. **Strategy and story maps** (`matrix-bcg`, `-ansoff`, `-tows`, `matrix-storymap`): the headings and captions of sections 7 and 8; `Sign up / Log in` are two stories of one cell, and `Use brand / Expand` of TOWS is two notes (wrapped after the slash in a cell 160 wide).
 9. **Errors** (`matrix-raci-join`, `matrix-bcg-three`, `matrix-heatmap-two`, `matrix-heatmap-mode`, `matrix-no-relation`, `matrix-columns-many`): each message is alone on the surface at (40, 82).
 
-## Open points for the owner's review
+## 10. What the verifier checks, and where each app shows it
 
-1. **Two kinds of failure.** The checks of section 2 and a few others replace the matrix by their message, but the failures of the
-   cells (a duplicate, a bad code, a value outside the declared domain, a story that is not a task) are reported and **the matrix is still drawn** with what was written,
-   so the error is not visible on the picture itself. Charts replace the picture by the message. Keep both, or mark the failing cell?
-2. **A sum of text is `0`.** `duplicates: sum` over text reports an error and shows `0` (the sum of no numbers). Show the joined text, or a dash?
-3. **A row with two `A`** and a row with no `R` are a *warning*, not an error. Intended, as the code says; confirm.
-4. **A relation drawn the other way** (column first) or **outside the lists** is silently ignored. Warn?
-5. **`scale: linear` is the same as `blue`.** Keep it as an alias, or remove it?
-6. **A ramp colour that is not hex** (`red`, `rgb(…)`) is not mixed: the nearest step is used. Reject it instead?
-7. **Two rules for text on a coloured cell**: the matrix heatmap uses luminance below 145, the chart heatmap the middle of its ramp (`rendering-chart-dense.md`). Unify?
-8. **The empty cell is the row's item.** Selecting an empty cell selects its row (and lists the column as a contributor). Intended?
-9. **The width is always the whole view width.** A 2-column matrix is stretched to 896; the cell width is not capped. Cap it?
-10. **Strategy matrices do not check the levels** (`x_category`: high/low, existing/new, strength/weakness…) of the rows and columns; only the shape. Check them?
-11. **The row title is measured regular and drawn at weight 600**, so the heading column can be slightly too narrow for a long bold title (the same open point as the table header).
+The verifier (the profile rules of `projection-rules.ts`, which the verifier utility and the designer run) and the drawing read a matrix **the same way**: the value of a
+relation is read from its record merged with its `metadata.x_record` (RACI and CRUD read `metadata.x_assignment.code`), and the default of `duplicates` is `join` for the
+strategy matrices and the story map, `error` for the others. They report these matrix problems:
+
+| code | severity | what is wrong | the drawing |
+| --- | --- | --- | --- |
+| `DDN-MATRIX-DUPLICATE` | error | two relations in one cell when `duplicates` is `error` (the default), or at all for RACI, CRUD and the heatmap | the cell is outlined |
+| `DDN-MATRIX-DUPLICATES` | error | RACI or CRUD with `duplicates` other than `error` (an unknown mode is refused already when the file is opened) | the message replaces the matrix |
+| `DDN-MATRIX-SUM` | error | `duplicates` `sum` over a value that is not a finite number | the cell shows `—` and is outlined |
+| `DDN-MATRIX-COLORS` | error | a heatmap colour that is not `#rgb` or `#rrggbb` | the message replaces the matrix |
+| `DDN-MATRIX-RELATION` | warning | a relation of the role with one end in the matrix and not placed as row then column (section 1) | listed; nothing is outlined |
+| `DDN-RACI-CODE`, `DDN-CRUD-CODE` | error | a code that is not allowed (section 3, 4) | the cell is outlined |
+| `DDN-MATRIX-VALUE`, `-CATEGORIES`, `-THRESHOLD`, `-DOMAIN`, `-SCALE`, `-ENCODING` | error | the heatmap values and encoding of section 6 | the cell is outlined, or the message replaces the matrix |
+| `DDN-STRATEGY-CATEGORY`, `DDN-STRATEGY-AXES` | error | the levels and the number of rows and columns of a strategy matrix | none: the matrix is drawn in the order given |
+| `DDN-STORYMAP-TASK`, `DDN-STORYMAP-DUPLICATE` | error | a story that is not a selected `analysis.task`, or is in two cells | the cell is outlined |
+| `DDN-RACI-ACCOUNTABILITY` (verifier, at the review level) and `DDN-RACI-COMPLETE` (drawing) | error / warning | a row without exactly one `A` and at least one `R` | listed; nothing is outlined |
+
+**Where it appears.** The **verifier** utility lists every row of the table with its code, severity and message. The **designer** shows the same problems under its source,
+does not apply to the drawing a source that has a verifier error, and applies one that has only warnings. The **viewer** does not verify: it draws what it is given, outlines each
+failing cell in red and says in its status line what is wrong (`Relation <title> is ignored: …`, `Summed matrix cells require finite numbers without string coercion.`). The
+test `matrix-diagnostics.test.mjs` runs the verifier and the drawing on the same source for every row of the table, and `matrix-diagnostics.browser.mjs` checks the three utilities.
+
+**Examples that use the rules** (website gallery, `examples/basics`): `129-matrix-merged-readings` (`duplicates` `sum`: readings added in a cell), `130-matrix-risk-heatmap`
+(threshold bands with declared `#rrggbb` colours and labels) and `131-matrix-latest-reading` (`duplicates` `last`). Each verifies without a problem and draws cells 160 wide.
+
+## Decisions of the owner (2026-12-11) on the open points of the first version
+
+All eleven recommendations were accepted.
+
+1. **A failing cell is marked** by the red outline of section 2: the matrix is still drawn, and the error is visible on the picture.
+2. **A sum that cannot be made shows a dash** `—` (and the cell is outlined), not `0`.
+3. **A row with two `A`, or with no `R`, stays a warning**, as the code says.
+4. **A relation that is ignored is reported** (warning `DDN-MATRIX-RELATION`) when one of its endpoints is in the matrix (section 1). *Narrowed on purpose:* a relation of
+   the same role none of whose endpoints is in the matrix is left out silently, so a model with many unrelated relations of that role does not fill the report with warnings.
+5. **`scale: linear` stays** as an alias of `blue`.
+6. **A ramp colour that is not `#rgb` or `#rrggbb` is an error** (section 6), and replaces the matrix.
+7. **The two rules for text on a coloured cell are to be unified on luminance**, but not in this change: it alters the drawing of the chart heatmap and its conformance cases, so it
+   is for its own reviewed change. Until then both rules stand as described.
+8. **The empty cell is still the row's item.**
+9. **A cell is at most 160 wide** and the matrix is left-aligned (section 2); a declared `width` widens the surface only.
+10. **The levels of the strategy matrices** (high/low, existing/new, strength/weakness, opportunity/threat) **are already checked, by the profile rules rather than by the drawing**:
+    a row or column whose `metadata.x_category` has another axis or a level outside the four, or two rows (or two columns) with the same level, is an error
+    (`DDN-STRATEGY-CATEGORY`), and more than two rows or two columns is `DDN-STRATEGY-AXES`. (The first version of this chapter said they were not checked: that was true of the drawing only.)
+    The drawing does not repeat the check; it draws the matrix in the order of `rows` and `columns`.
+11. **The row title measured regular and drawn at weight 600** is to be fixed together with the table header, in a later change that measures both at 600. Until then the heading column can be a little narrow for a long bold title.

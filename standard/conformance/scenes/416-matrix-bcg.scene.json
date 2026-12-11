@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 960,
-    "height": 359
+    "width": 614,
+    "height": 375
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 960,
-      "height": 359
+      "width": 614,
+      "height": 375
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,329H940",
+     "d": "M20,345H594",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "matrix.bcg@1",
        "x": 20,
-       "y": 347,
+       "y": 363,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -154,7 +154,7 @@
    "bounds": {
     "x": 262,
     "y": 58,
-    "width": 333,
+    "width": 160,
     "height": 75
    },
    "transform": [
@@ -171,7 +171,7 @@
      "bounds": {
       "x": 262,
       "y": 58,
-      "width": 333,
+      "width": 160,
       "height": 75
      },
      "paint": {
@@ -204,9 +204,9 @@
    "target": "conf::col2",
    "layer": "content",
    "bounds": {
-    "x": 595,
+    "x": 422,
     "y": 58,
-    "width": 333,
+    "width": 160,
     "height": 75
    },
    "transform": [
@@ -221,9 +221,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 595,
+      "x": 422,
       "y": 58,
-      "width": 333,
+      "width": 160,
       "height": 75
      },
      "paint": {
@@ -239,7 +239,7 @@
      "runs": [
       {
        "text": "Low share",
-       "x": 607,
+       "x": 434,
        "y": 86,
        "fontKey": "sans",
        "style": {
@@ -310,7 +310,7 @@
    "bounds": {
     "x": 262,
     "y": 133,
-    "width": 333,
+    "width": 160,
     "height": 62
    },
    "transform": [
@@ -327,7 +327,7 @@
      "bounds": {
       "x": 262,
       "y": 133,
-      "width": 333,
+      "width": 160,
       "height": 62
      },
      "paint": {
@@ -343,7 +343,7 @@
      "runs": [
       {
        "text": "Star product",
-       "x": 428.5,
+       "x": 342,
        "y": 169.95,
        "fontKey": "sans",
        "style": {
@@ -361,9 +361,9 @@
    "target": "conf::row1",
    "layer": "content",
    "bounds": {
-    "x": 595,
+    "x": 422,
     "y": 133,
-    "width": 333,
+    "width": 160,
     "height": 62
    },
    "transform": [
@@ -378,9 +378,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 595,
+      "x": 422,
       "y": 133,
-      "width": 333,
+      "width": 160,
       "height": 62
      },
      "paint": {
@@ -396,7 +396,7 @@
      "runs": [
       {
        "text": "—",
-       "x": 761.5,
+       "x": 502,
        "y": 169.95,
        "fontKey": "sans",
        "style": {
@@ -468,7 +468,7 @@
    "bounds": {
     "x": 262,
     "y": 195,
-    "width": 333,
+    "width": 160,
     "height": 62
    },
    "transform": [
@@ -485,7 +485,7 @@
      "bounds": {
       "x": 262,
       "y": 195,
-      "width": 333,
+      "width": 160,
       "height": 62
      },
      "paint": {
@@ -501,7 +501,7 @@
      "runs": [
       {
        "text": "Cash cow",
-       "x": 428.5,
+       "x": 342,
        "y": 231.95,
        "fontKey": "sans",
        "style": {
@@ -519,9 +519,9 @@
    "target": "conf::cell3",
    "layer": "content",
    "bounds": {
-    "x": 595,
+    "x": 422,
     "y": 195,
-    "width": 333,
+    "width": 160,
     "height": 62
    },
    "transform": [
@@ -536,9 +536,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 595,
+      "x": 422,
       "y": 195,
-      "width": 333,
+      "width": 160,
       "height": 62
      },
      "paint": {
@@ -554,7 +554,7 @@
      "runs": [
       {
        "text": "Dog",
-       "x": 761.5,
+       "x": 502,
        "y": 231.95,
        "fontKey": "sans",
        "style": {
@@ -574,8 +574,8 @@
    "bounds": {
     "x": 32,
     "y": 257,
-    "width": 896,
-    "height": 40
+    "width": 550,
+    "height": 56
    },
    "transform": [
     1,
@@ -590,9 +590,24 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Rows: market growth (high/low) · Columns: relative share (high/low) · Cells are declared items, not computed positions.",
+       "text": "Rows: market growth (high/low) · Columns: relative share (high/low) · Cells are declared",
        "x": 44,
        "y": 277,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "items, not computed positions.",
+       "x": 44,
+       "y": 293,
        "fontKey": "sans",
        "style": {
         "font-size": 11,

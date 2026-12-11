@@ -1,0 +1,154 @@
+version ddn-next-1
+
+element "row1" as "record"
+    with
+        id "row1"
+        title "Auth"
+
+element "row2" as "record"
+    with
+        id "row2"
+        title "Billing"
+
+element "col1" as "record"
+    with
+        id "col1"
+        title "EU"
+
+element "col2" as "record"
+    with
+        id "col2"
+        title "US"
+
+relation "cell1" as "assoc"
+    with
+        id "cell1"
+        title "first"
+        endpoints
+            item
+                definition
+                    id "row1"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value "2.1"
+
+relation "cell2" as "assoc"
+    with
+        id "cell2"
+        title "second"
+        endpoints
+            item
+                definition
+                    id "row1"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value "2.2"
+
+relation "cell3" as "assoc"
+    with
+        id "cell3"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "row1"
+            item
+                definition
+                    id "col2"
+        metadata
+            x_record
+                value "2.2"
+
+relation "cell4" as "assoc"
+    with
+        id "cell4"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "row2"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value "1.9"
+
+relation "cell5" as "assoc"
+    with
+        id "cell5"
+        title "b"
+        endpoints
+            item
+                definition
+                    id "row2"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value "2.0"
+
+relation "cell6" as "assoc"
+    with
+        id "cell6"
+        title "c"
+        endpoints
+            item
+                definition
+                    id "row2"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value "2.0.1"
+
+view "view" as "matrix.relations@1"
+    with
+        id "view"
+        title "Latest version of each service by region: the last reading wins"
+        selection
+            include
+                item
+                    id "row1"
+                item
+                    id "row2"
+                item
+                    id "col1"
+                item
+                    id "col2"
+                item
+                    id "cell1"
+                item
+                    id "cell2"
+                item
+                    id "cell3"
+                item
+                    id "cell4"
+                item
+                    id "cell5"
+                item
+                    id "cell6"
+        projection
+            options
+                rows
+                    item
+                        id "row1"
+                    item
+                        id "row2"
+                columns
+                    item
+                        id "col1"
+                    item
+                        id "col2"
+                relation "assoc"
+                duplicates "last"
+        background
+            color "#ffffff"
