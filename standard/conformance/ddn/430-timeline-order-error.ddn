@@ -1,0 +1,27 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Backwards"
+        metadata
+            x_record
+                label "Backwards"
+                start "2026-05-10"
+                end "2026-05-01"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "An end before the start is an error"
+        selection
+            include
+                item
+                    id "conf::t1"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+        background
+            color "#ffffff"

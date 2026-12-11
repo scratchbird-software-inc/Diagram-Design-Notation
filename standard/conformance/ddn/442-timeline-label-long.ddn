@@ -1,0 +1,41 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Quarterly reconciliation of intercompany balances across all regions"
+        metadata
+            x_record
+                label "Quarterly reconciliation of intercompany balances across all regions"
+                start "2026-01-05"
+                end "2026-01-23"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Close"
+        metadata
+            x_record
+                label "Close"
+                start "2026-01-26"
+                end "2026-01-30"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "A long label wraps in the label column"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+        background
+            color "#ffffff"

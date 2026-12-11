@@ -1,0 +1,139 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Step 1"
+        metadata
+            x_record
+                label "Step 1"
+                start "2026-02-01"
+                end "2026-02-04"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Step 2"
+        metadata
+            x_record
+                label "Step 2"
+                start "2026-02-04"
+                end "2026-02-07"
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "Step 3"
+        metadata
+            x_record
+                label "Step 3"
+                start "2026-02-07"
+                end "2026-02-10"
+
+element "conf::t4" as "record"
+    with
+        id "conf::t4"
+        title "Step 4"
+        metadata
+            x_record
+                label "Step 4"
+                start "2026-02-10"
+                end "2026-02-13"
+
+element "conf::t5" as "record"
+    with
+        id "conf::t5"
+        title "Step 5"
+        metadata
+            x_record
+                label "Step 5"
+                start "2026-02-13"
+                end "2026-02-16"
+
+element "conf::t6" as "record"
+    with
+        id "conf::t6"
+        title "Step 6"
+        metadata
+            x_record
+                label "Step 6"
+                start "2026-02-16"
+                end "2026-02-19"
+
+element "conf::t7" as "record"
+    with
+        id "conf::t7"
+        title "Step 7"
+        metadata
+            x_record
+                label "Step 7"
+                start "2026-02-19"
+                end "2026-02-22"
+
+element "conf::t8" as "record"
+    with
+        id "conf::t8"
+        title "Step 8"
+        metadata
+            x_record
+                label "Step 8"
+                start "2026-02-22"
+                end "2026-02-25"
+
+element "conf::t9" as "record"
+    with
+        id "conf::t9"
+        title "Step 9"
+        metadata
+            x_record
+                label "Step 9"
+                start "2026-02-25"
+                end "2026-02-28"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "More than seven intervals reuse the colours"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::t8"
+                item
+                    id "conf::t9"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+                    item
+                        id "conf::t4"
+                    item
+                        id "conf::t5"
+                    item
+                        id "conf::t6"
+                    item
+                        id "conf::t7"
+                    item
+                        id "conf::t8"
+                    item
+                        id "conf::t9"
+        background
+            color "#ffffff"

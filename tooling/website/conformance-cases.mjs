@@ -558,4 +558,38 @@ matrix('matrix-columns-many', 'More than 40 columns are an error', ['rendering-m
 matrix('matrix-relations-width', 'A declared width spreads the cells', ['rendering-matrices §2'], 'relations', ['Billing', 'Orders'], ['Ledger', 'Stock'], REL, { width: 1200 });
 matrix('matrix-heatmap-named', 'A colour that is not #rgb or #rrggbb is an error', ['rendering-matrices §6'], 'heatmap', ['North', 'South'], ['Q1', 'Q2'], HEAT, { value: 'value', encoding: { mode: 'numeric', colors: ['red', 'blue'] } });
 
+// 35. Timelines (rendering-timelines).
+const timeline = (slug, title, rules, rows, options = {}, extra = {}) => {
+    const { relations, view, hidden = [], ...rest } = extra;
+    return add(slug, title, rules, { profile: 'timeline.basic@1', elements: [...rows.map((r, i) => el('t' + (i + 1), 'record', r.label ?? r.name ?? 'Item ' + (i + 1), { def: { metadata: { x_record: r } } })), ...hidden], relations, view: { projection: { options: { records: rows.map((_, i) => ({ id: NS + 't' + (i + 1) })), ...options } }, ...view }, ...rest });
+};
+const D = (label, start, end) => ({ label, start, ...(end === undefined ? {} : { end }) });
+const PLAN = [D('Design', '2026-01-05', '2026-01-16'), D('Build', '2026-01-12', '2026-02-13'), D('Test', '2026-02-02', '2026-02-27')];
+timeline('timeline-basic', 'Three intervals on a date axis', ['rendering-timelines §2'], PLAN);
+timeline('timeline-single', 'One interval', ['rendering-timelines §2'], [D('Only', '2026-03-02', '2026-03-06')]);
+timeline('timeline-milestone', 'A milestone is a diamond; no end is a milestone', ['rendering-timelines §3'], [D('Kick-off', '2026-04-01', '2026-04-01'), D('Build', '2026-04-01', '2026-04-20'), D('Launch', '2026-04-20')]);
+timeline('timeline-order-error', 'An end before the start is an error', ['rendering-timelines §1'], [D('Backwards', '2026-05-10', '2026-05-01')]);
+timeline('timeline-date-error', 'A date that is not ISO is an error', ['rendering-timelines §1'], [D('Soon', 'next week', '2026-05-01')]);
+timeline('timeline-calendar-error', 'An unknown calendar is an error', ['rendering-timelines §1'], PLAN, { calendar: 'lunar' });
+timeline('timeline-zone-error', 'An unknown time zone is an error', ['rendering-timelines §1'], PLAN, { timezone: 'Mars/Olympus' });
+timeline('timeline-hours', 'Within one day the axis shows the hours', ['rendering-timelines §4'], [D('Stand-up', '2026-06-01T09:00:00Z', '2026-06-01T09:30:00Z'), D('Review', '2026-06-01T10:00:00Z', '2026-06-01T12:00:00Z'), D('Demo', '2026-06-01T15:00:00Z', '2026-06-01T16:00:00Z')]);
+timeline('timeline-newyork', 'Timestamps are shown in the chosen zone', ['rendering-timelines §4'], [D('Stand-up', '2026-06-01T13:00:00Z', '2026-06-01T13:30:00Z'), D('Review', '2026-06-01T14:00:00Z', '2026-06-01T16:00:00Z')], { timezone: 'America/New_York' });
+timeline('timeline-zone-dates', 'Dates in a zone: the start of the day in that zone', ['rendering-timelines §4'], [D('Migration', '2026-03-07', '2026-03-09'), D('Freeze', '2026-03-08', '2026-03-10')], { timezone: 'America/New_York' });
+timeline('timeline-fiscal', 'A fiscal calendar writes the fiscal year and quarter', ['rendering-timelines §6'], PLAN, { calendar: 'fiscal', fiscal_year_start: 7 });
+timeline('timeline-fiscal-view', 'A fiscal year starting in January', ['rendering-timelines §6'], [D('Plan', '2026-01-05', '2026-03-31'), D('Run', '2026-04-01', '2026-11-30')], { calendar: 'fiscal' });
+timeline('timeline-business', 'A business calendar counts only working days', ['rendering-timelines §7'], [D('Review', '2026-01-05', '2026-01-09'), D('Wait', '2026-01-09', '2026-01-19'), D('Ship', '2026-01-19', '2026-01-23')], { calendar: 'business' });
+timeline('timeline-business-holiday', 'Holidays are not working days', ['rendering-timelines §7'], [D('Review', '2026-01-05', '2026-01-09'), D('Wait', '2026-01-09', '2026-01-19'), D('Ship', '2026-01-19', '2026-01-23')], { calendar: 'business' }, { view: { calendar: { holidays: ['2026-01-12', '2026-01-13'] } } });
+timeline('timeline-business-days', 'The working weekdays can be chosen', ['rendering-timelines §7'], [D('Shift', '2026-01-05', '2026-01-12')], { calendar: 'business' }, { view: { calendar: { weekdays: [1, 2, 3] } } });
+timeline('timeline-label-long', 'A long label wraps in the label column', ['rendering-timelines §5'], [D('Quarterly reconciliation of intercompany balances across all regions', '2026-01-05', '2026-01-23'), D('Close', '2026-01-26', '2026-01-30')]);
+timeline('timeline-label-capped', 'The label column is never wider than 300', ['rendering-timelines §5'], [D('A'.repeat(1) + ' very long label that goes on and on and on and on and on and on and on and on', '2026-01-05', '2026-01-23'), D('Close', '2026-01-26', '2026-01-30')]);
+timeline('timeline-many', 'More than seven intervals reuse the colours', ['rendering-timelines §5'], Array.from({ length: 9 }, (_, i) => D('Step ' + (i + 1), `2026-02-${String(i * 3 + 1).padStart(2, '0')}`, `2026-02-${String(i * 3 + 4).padStart(2, '0')}`)));
+timeline('timeline-width', 'A declared width spreads the axis', ['rendering-timelines §5'], PLAN, { width: 1200 });
+timeline('timeline-narrow', 'The axis is never narrower than 360', ['rendering-timelines §5'], PLAN, { width: 500 });
+timeline('timeline-years', 'Several years: ticks are whole days apart', ['rendering-timelines §4'], [D('Phase 1', '2024-01-01', '2025-06-30'), D('Phase 2', '2025-07-01', '2027-12-31')]);
+timeline('timeline-keys', 'The fields can be named', ['rendering-timelines §2'], [{ name: 'Build', from: '2026-01-05', to: '2026-01-20' }, { name: 'Test', from: '2026-01-15', to: '2026-01-30' }], { start: 'from', end: 'to', label: 'name' });
+timeline('timeline-order', 'Records can be ordered', ['rendering-timelines §2'], PLAN, { order: [{ key: 'start', direction: 'desc' }] });
+timeline('timeline-filter', 'Records can be filtered', ['rendering-timelines §2'], [{ ...PLAN[0], team: 'a' }, { ...PLAN[1], team: 'b' }, { ...PLAN[2], team: 'a' }], { filter: [{ key: 'team', op: 'eq', value: 'a' }] });
+timeline('timeline-dependency', 'A dependency joins the end of one interval to the start of another', ['rendering-timelines §8'], PLAN, { dependencies: [{ id: NS + 'd1' }, { id: NS + 'd2' }] }, { relations: [rel('d1', 'depends', 't1', 't2', 'Design before build'), rel('d2', 'depends', 't2', 't3', 'Build before test')] });
+timeline('timeline-dependency-outside', 'A dependency whose end is not drawn is an error', ['rendering-timelines §8'], PLAN.slice(0, 2), { dependencies: [{ id: NS + 'd1' }] }, { relations: [rel('d1', 'depends', 't2', 't3', 'Build before test')], hidden: [el('t3', 'record', 'Test', { def: { metadata: { x_record: PLAN[2] } } })] });
+
 export default cases;

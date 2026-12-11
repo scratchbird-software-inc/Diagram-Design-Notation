@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "t1" as "analysis.task"
+    with
+        id "t1"
+        title "Plan"
+        metadata
+            x_record
+                label "Plan"
+                start "2026-07-01"
+                end "2026-09-30"
+                role "analysis.task"
+
+element "t2" as "analysis.task"
+    with
+        id "t2"
+        title "Approve"
+        metadata
+            x_record
+                label "Approve"
+                start "2026-10-01"
+                end "2026-11-15"
+                role "analysis.task"
+
+element "t3" as "analysis.task"
+    with
+        id "t3"
+        title "Spend"
+        metadata
+            x_record
+                label "Spend"
+                start "2026-11-16"
+                end "2027-04-30"
+                role "analysis.task"
+
+element "t4" as "analysis.task"
+    with
+        id "t4"
+        title "Report"
+        metadata
+            x_record
+                label "Report"
+                start "2027-05-01"
+                end "2027-06-30"
+                role "analysis.task"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Budget cycle by fiscal quarter (the year starts in July)"
+        selection
+            include
+                item
+                    id "t1"
+                item
+                    id "t2"
+                item
+                    id "t3"
+                item
+                    id "t4"
+        projection
+            options
+                records
+                    item
+                        id "t1"
+                    item
+                        id "t2"
+                    item
+                        id "t3"
+                    item
+                        id "t4"
+                calendar "fiscal"
+                fiscal_year_start 7
+        background
+            color "#ffffff"

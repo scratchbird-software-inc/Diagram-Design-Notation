@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Kick-off"
+        metadata
+            x_record
+                label "Kick-off"
+                start "2026-04-01"
+                end "2026-04-01"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Build"
+        metadata
+            x_record
+                label "Build"
+                start "2026-04-01"
+                end "2026-04-20"
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "Launch"
+        metadata
+            x_record
+                label "Launch"
+                start "2026-04-20"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "A milestone is a diamond; no end is a milestone"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+        background
+            color "#ffffff"

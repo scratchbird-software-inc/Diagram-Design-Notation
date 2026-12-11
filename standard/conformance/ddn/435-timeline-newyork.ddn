@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Stand-up"
+        metadata
+            x_record
+                label "Stand-up"
+                start "2026-06-01T13:00:00Z"
+                end "2026-06-01T13:30:00Z"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Review"
+        metadata
+            x_record
+                label "Review"
+                start "2026-06-01T14:00:00Z"
+                end "2026-06-01T16:00:00Z"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "Timestamps are shown in the chosen zone"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                timezone "America/New_York"
+        background
+            color "#ffffff"

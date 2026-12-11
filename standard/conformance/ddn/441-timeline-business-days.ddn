@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Shift"
+        metadata
+            x_record
+                label "Shift"
+                start "2026-01-05"
+                end "2026-01-12"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "The working weekdays can be chosen"
+        selection
+            include
+                item
+                    id "conf::t1"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                calendar "business"
+        calendar
+            weekdays
+                item 1
+                item 2
+                item 3
+        background
+            color "#ffffff"

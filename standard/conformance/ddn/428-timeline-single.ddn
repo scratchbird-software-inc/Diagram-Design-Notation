@@ -1,0 +1,27 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Only"
+        metadata
+            x_record
+                label "Only"
+                start "2026-03-02"
+                end "2026-03-06"
+
+view "view" as "timeline.basic@1"
+    with
+        id "view"
+        title "One interval"
+        selection
+            include
+                item
+                    id "conf::t1"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+        background
+            color "#ffffff"
