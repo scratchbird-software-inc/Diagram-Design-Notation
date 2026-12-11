@@ -1,0 +1,607 @@
+{
+ "case": "401-matrix-relations-sum",
+ "title": "duplicates sum adds the values",
+ "rules": [
+  "rendering-matrices §5"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 359
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 359
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / matrix.relations@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "duplicates sum adds the values",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,329H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "matrix.relations@1",
+       "x": 20,
+       "y": 347,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 58,
+    "width": 230,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 58,
+      "width": 230,
+      "height": 75
+     },
+     "paint": {
+      "fill": "#f5f7fb",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "RELATIONSHIP MATRIX",
+       "x": 48,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::col1",
+   "layer": "content",
+   "bounds": {
+    "x": 262,
+    "y": 58,
+    "width": 333,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 262,
+      "y": 58,
+      "width": 333,
+      "height": 75
+     },
+     "paint": {
+      "fill": "#f5f7fb",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ledger",
+       "x": 274,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::col2",
+   "layer": "content",
+   "bounds": {
+    "x": 595,
+    "y": 58,
+    "width": 333,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 595,
+      "y": 58,
+      "width": 333,
+      "height": 75
+     },
+     "paint": {
+      "fill": "#f5f7fb",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Stock",
+       "x": 607,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::row1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 133,
+    "width": 230,
+    "height": 62
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 133,
+      "width": 230,
+      "height": 62
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Billing",
+       "x": 46,
+       "y": 169,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::cell1",
+   "layer": "content",
+   "bounds": {
+    "x": 262,
+    "y": 133,
+    "width": 333,
+    "height": 62
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 262,
+      "y": 133,
+      "width": 333,
+      "height": 62
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "7",
+       "x": 428.5,
+       "y": 168.55,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::row1",
+   "layer": "content",
+   "bounds": {
+    "x": 595,
+    "y": 133,
+    "width": 333,
+    "height": 62
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 595,
+      "y": 133,
+      "width": 333,
+      "height": 62
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "—",
+       "x": 761.5,
+       "y": 168.55,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::row2",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 195,
+    "width": 230,
+    "height": 62
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 195,
+      "width": 230,
+      "height": 62
+     },
+     "paint": {
+      "fill": "#f5f7fb",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Orders",
+       "x": 46,
+       "y": 231,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::row2",
+   "layer": "content",
+   "bounds": {
+    "x": 262,
+    "y": 195,
+    "width": 333,
+    "height": 62
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 262,
+      "y": 195,
+      "width": 333,
+      "height": 62
+     },
+     "paint": {
+      "fill": "#f5f7fb",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "—",
+       "x": 428.5,
+       "y": 230.55,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::cell3",
+   "layer": "content",
+   "bounds": {
+    "x": 595,
+    "y": 195,
+    "width": 333,
+    "height": 62
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 595,
+      "y": 195,
+      "width": 333,
+      "height": 62
+     },
+     "paint": {
+      "fill": "#f5f7fb",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "4",
+       "x": 761.5,
+       "y": 230.55,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 257,
+    "width": 896,
+    "height": 40
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cells derive from declared relationships; an empty cell is not an invented relation.",
+       "x": 44,
+       "y": 277,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

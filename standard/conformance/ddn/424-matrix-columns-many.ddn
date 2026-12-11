@@ -1,0 +1,410 @@
+version ddn-next-1
+
+element "conf::row1" as "record"
+    with
+        id "conf::row1"
+        title "Billing"
+
+element "conf::col1" as "record"
+    with
+        id "conf::col1"
+        title "C1"
+
+element "conf::col2" as "record"
+    with
+        id "conf::col2"
+        title "C2"
+
+element "conf::col3" as "record"
+    with
+        id "conf::col3"
+        title "C3"
+
+element "conf::col4" as "record"
+    with
+        id "conf::col4"
+        title "C4"
+
+element "conf::col5" as "record"
+    with
+        id "conf::col5"
+        title "C5"
+
+element "conf::col6" as "record"
+    with
+        id "conf::col6"
+        title "C6"
+
+element "conf::col7" as "record"
+    with
+        id "conf::col7"
+        title "C7"
+
+element "conf::col8" as "record"
+    with
+        id "conf::col8"
+        title "C8"
+
+element "conf::col9" as "record"
+    with
+        id "conf::col9"
+        title "C9"
+
+element "conf::col10" as "record"
+    with
+        id "conf::col10"
+        title "C10"
+
+element "conf::col11" as "record"
+    with
+        id "conf::col11"
+        title "C11"
+
+element "conf::col12" as "record"
+    with
+        id "conf::col12"
+        title "C12"
+
+element "conf::col13" as "record"
+    with
+        id "conf::col13"
+        title "C13"
+
+element "conf::col14" as "record"
+    with
+        id "conf::col14"
+        title "C14"
+
+element "conf::col15" as "record"
+    with
+        id "conf::col15"
+        title "C15"
+
+element "conf::col16" as "record"
+    with
+        id "conf::col16"
+        title "C16"
+
+element "conf::col17" as "record"
+    with
+        id "conf::col17"
+        title "C17"
+
+element "conf::col18" as "record"
+    with
+        id "conf::col18"
+        title "C18"
+
+element "conf::col19" as "record"
+    with
+        id "conf::col19"
+        title "C19"
+
+element "conf::col20" as "record"
+    with
+        id "conf::col20"
+        title "C20"
+
+element "conf::col21" as "record"
+    with
+        id "conf::col21"
+        title "C21"
+
+element "conf::col22" as "record"
+    with
+        id "conf::col22"
+        title "C22"
+
+element "conf::col23" as "record"
+    with
+        id "conf::col23"
+        title "C23"
+
+element "conf::col24" as "record"
+    with
+        id "conf::col24"
+        title "C24"
+
+element "conf::col25" as "record"
+    with
+        id "conf::col25"
+        title "C25"
+
+element "conf::col26" as "record"
+    with
+        id "conf::col26"
+        title "C26"
+
+element "conf::col27" as "record"
+    with
+        id "conf::col27"
+        title "C27"
+
+element "conf::col28" as "record"
+    with
+        id "conf::col28"
+        title "C28"
+
+element "conf::col29" as "record"
+    with
+        id "conf::col29"
+        title "C29"
+
+element "conf::col30" as "record"
+    with
+        id "conf::col30"
+        title "C30"
+
+element "conf::col31" as "record"
+    with
+        id "conf::col31"
+        title "C31"
+
+element "conf::col32" as "record"
+    with
+        id "conf::col32"
+        title "C32"
+
+element "conf::col33" as "record"
+    with
+        id "conf::col33"
+        title "C33"
+
+element "conf::col34" as "record"
+    with
+        id "conf::col34"
+        title "C34"
+
+element "conf::col35" as "record"
+    with
+        id "conf::col35"
+        title "C35"
+
+element "conf::col36" as "record"
+    with
+        id "conf::col36"
+        title "C36"
+
+element "conf::col37" as "record"
+    with
+        id "conf::col37"
+        title "C37"
+
+element "conf::col38" as "record"
+    with
+        id "conf::col38"
+        title "C38"
+
+element "conf::col39" as "record"
+    with
+        id "conf::col39"
+        title "C39"
+
+element "conf::col40" as "record"
+    with
+        id "conf::col40"
+        title "C40"
+
+element "conf::col41" as "record"
+    with
+        id "conf::col41"
+        title "C41"
+
+relation "conf::cell1" as "assoc"
+    with
+        id "conf::cell1"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_record
+                value "x"
+
+view "view" as "matrix.relations@1"
+    with
+        id "view"
+        title "More than 40 columns are an error"
+        selection
+            include
+                item
+                    id "conf::row1"
+                item
+                    id "conf::col1"
+                item
+                    id "conf::col2"
+                item
+                    id "conf::col3"
+                item
+                    id "conf::col4"
+                item
+                    id "conf::col5"
+                item
+                    id "conf::col6"
+                item
+                    id "conf::col7"
+                item
+                    id "conf::col8"
+                item
+                    id "conf::col9"
+                item
+                    id "conf::col10"
+                item
+                    id "conf::col11"
+                item
+                    id "conf::col12"
+                item
+                    id "conf::col13"
+                item
+                    id "conf::col14"
+                item
+                    id "conf::col15"
+                item
+                    id "conf::col16"
+                item
+                    id "conf::col17"
+                item
+                    id "conf::col18"
+                item
+                    id "conf::col19"
+                item
+                    id "conf::col20"
+                item
+                    id "conf::col21"
+                item
+                    id "conf::col22"
+                item
+                    id "conf::col23"
+                item
+                    id "conf::col24"
+                item
+                    id "conf::col25"
+                item
+                    id "conf::col26"
+                item
+                    id "conf::col27"
+                item
+                    id "conf::col28"
+                item
+                    id "conf::col29"
+                item
+                    id "conf::col30"
+                item
+                    id "conf::col31"
+                item
+                    id "conf::col32"
+                item
+                    id "conf::col33"
+                item
+                    id "conf::col34"
+                item
+                    id "conf::col35"
+                item
+                    id "conf::col36"
+                item
+                    id "conf::col37"
+                item
+                    id "conf::col38"
+                item
+                    id "conf::col39"
+                item
+                    id "conf::col40"
+                item
+                    id "conf::col41"
+                item
+                    id "conf::cell1"
+        projection
+            options
+                rows
+                    item
+                        id "conf::row1"
+                columns
+                    item
+                        id "conf::col1"
+                    item
+                        id "conf::col2"
+                    item
+                        id "conf::col3"
+                    item
+                        id "conf::col4"
+                    item
+                        id "conf::col5"
+                    item
+                        id "conf::col6"
+                    item
+                        id "conf::col7"
+                    item
+                        id "conf::col8"
+                    item
+                        id "conf::col9"
+                    item
+                        id "conf::col10"
+                    item
+                        id "conf::col11"
+                    item
+                        id "conf::col12"
+                    item
+                        id "conf::col13"
+                    item
+                        id "conf::col14"
+                    item
+                        id "conf::col15"
+                    item
+                        id "conf::col16"
+                    item
+                        id "conf::col17"
+                    item
+                        id "conf::col18"
+                    item
+                        id "conf::col19"
+                    item
+                        id "conf::col20"
+                    item
+                        id "conf::col21"
+                    item
+                        id "conf::col22"
+                    item
+                        id "conf::col23"
+                    item
+                        id "conf::col24"
+                    item
+                        id "conf::col25"
+                    item
+                        id "conf::col26"
+                    item
+                        id "conf::col27"
+                    item
+                        id "conf::col28"
+                    item
+                        id "conf::col29"
+                    item
+                        id "conf::col30"
+                    item
+                        id "conf::col31"
+                    item
+                        id "conf::col32"
+                    item
+                        id "conf::col33"
+                    item
+                        id "conf::col34"
+                    item
+                        id "conf::col35"
+                    item
+                        id "conf::col36"
+                    item
+                        id "conf::col37"
+                    item
+                        id "conf::col38"
+                    item
+                        id "conf::col39"
+                    item
+                        id "conf::col40"
+                    item
+                        id "conf::col41"
+                relation "assoc"
+        background
+            color "#ffffff"

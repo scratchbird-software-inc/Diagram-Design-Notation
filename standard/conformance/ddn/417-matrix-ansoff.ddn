@@ -1,0 +1,135 @@
+version ddn-next-1
+
+element "conf::row1" as "record"
+    with
+        id "conf::row1"
+        title "Existing markets"
+        metadata
+            x_category
+                axis "market"
+                level "existing"
+
+element "conf::row2" as "record"
+    with
+        id "conf::row2"
+        title "New markets"
+        metadata
+            x_category
+                axis "market"
+                level "new"
+
+element "conf::col1" as "record"
+    with
+        id "conf::col1"
+        title "Existing products"
+        metadata
+            x_category
+                axis "product"
+                level "existing"
+
+element "conf::col2" as "record"
+    with
+        id "conf::col2"
+        title "New products"
+        metadata
+            x_category
+                axis "product"
+                level "new"
+
+relation "conf::cell1" as "assoc"
+    with
+        id "conf::cell1"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_record
+                value "Penetration"
+
+relation "conf::cell2" as "assoc"
+    with
+        id "conf::cell2"
+        title "b"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col2"
+        metadata
+            x_record
+                value "Development"
+
+relation "conf::cell3" as "assoc"
+    with
+        id "conf::cell3"
+        title "c"
+        endpoints
+            item
+                definition
+                    id "conf::row2"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_record
+                value "Market entry"
+
+relation "conf::cell4" as "assoc"
+    with
+        id "conf::cell4"
+        title "d"
+        endpoints
+            item
+                definition
+                    id "conf::row2"
+            item
+                definition
+                    id "conf::col2"
+        metadata
+            x_record
+                value "Diversification"
+
+view "view" as "matrix.ansoff@1"
+    with
+        id "view"
+        title "A product and market matrix"
+        selection
+            include
+                item
+                    id "conf::row1"
+                item
+                    id "conf::row2"
+                item
+                    id "conf::col1"
+                item
+                    id "conf::col2"
+                item
+                    id "conf::cell1"
+                item
+                    id "conf::cell2"
+                item
+                    id "conf::cell3"
+                item
+                    id "conf::cell4"
+        projection
+            options
+                rows
+                    item
+                        id "conf::row1"
+                    item
+                        id "conf::row2"
+                columns
+                    item
+                        id "conf::col1"
+                    item
+                        id "conf::col2"
+                relation "assoc"
+        background
+            color "#ffffff"

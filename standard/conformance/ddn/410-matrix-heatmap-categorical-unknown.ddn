@@ -1,0 +1,91 @@
+version ddn-next-1
+
+element "conf::row1" as "record"
+    with
+        id "conf::row1"
+        title "North"
+
+element "conf::row2" as "record"
+    with
+        id "conf::row2"
+        title "South"
+
+element "conf::col1" as "record"
+    with
+        id "conf::col1"
+        title "Q1"
+
+element "conf::col2" as "record"
+    with
+        id "conf::col2"
+        title "Q2"
+
+relation "conf::cell1" as "assoc"
+    with
+        id "conf::cell1"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_record
+                value "low"
+
+relation "conf::cell2" as "assoc"
+    with
+        id "conf::cell2"
+        title "b"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col2"
+        metadata
+            x_record
+                value "other"
+
+view "view" as "matrix.heatmap@1"
+    with
+        id "view"
+        title "A value outside the declared labels is an error"
+        selection
+            include
+                item
+                    id "conf::row1"
+                item
+                    id "conf::row2"
+                item
+                    id "conf::col1"
+                item
+                    id "conf::col2"
+                item
+                    id "conf::cell1"
+                item
+                    id "conf::cell2"
+        projection
+            options
+                rows
+                    item
+                        id "conf::row1"
+                    item
+                        id "conf::row2"
+                columns
+                    item
+                        id "conf::col1"
+                    item
+                        id "conf::col2"
+                relation "assoc"
+                value "value"
+                encoding
+                    mode "categorical"
+                    labels
+                        item "low"
+                        item "high"
+        background
+            color "#ffffff"
