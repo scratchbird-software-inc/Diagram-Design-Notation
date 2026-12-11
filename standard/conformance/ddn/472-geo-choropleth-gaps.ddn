@@ -1,0 +1,130 @@
+version ddn-next-1
+
+element "geography" as "record"
+    with
+        id "geography"
+        title "Geography"
+        metadata
+            x_record
+                geography
+                    type "FeatureCollection"
+                    features
+                        item
+                            type "Feature"
+                            id "A"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item -20
+                                            item 10
+                                        item
+                                            item 10
+                                            item 10
+                                        item
+                                            item 10
+                                            item 35
+                                        item
+                                            item -20
+                                            item 35
+                                        item
+                                            item -20
+                                            item 10
+                        item
+                            type "Feature"
+                            id "B"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item 20
+                                            item -20
+                                        item
+                                            item 60
+                                            item -20
+                                        item
+                                            item 60
+                                            item 10
+                                        item
+                                            item 20
+                                            item 10
+                                        item
+                                            item 20
+                                            item -20
+                        item
+                            type "Feature"
+                            id "C"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item -60
+                                            item -40
+                                        item
+                                            item -30
+                                            item -40
+                                        item
+                                            item -45
+                                            item -10
+                                        item
+                                            item -60
+                                            item -40
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "A"
+        metadata
+            x_record
+                region "A"
+                value 10
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "B"
+        metadata
+            x_record
+                region "B"
+                value 30
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Z"
+        metadata
+            x_record
+                region "Z"
+                value 5
+
+view "view" as "geo.choropleth@1"
+    with
+        id "view"
+        title "A feature without a record is neutral; a record without a feature is reported"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                geography "geography"
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                value "value"
+        background
+            color "#ffffff"

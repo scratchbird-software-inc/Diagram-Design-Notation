@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 452,
+ "count": 487,
  "cases": [
   {
    "name": "001-card-short",
@@ -3628,6 +3628,286 @@
     "rendering-timelines §8"
    ],
    "items": 5
+  },
+  {
+   "name": "453-geo-outline",
+   "title": "Outlines in the default Mercator projection",
+   "rules": [
+    "rendering-maps §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "454-geo-projection-equirectangular",
+   "title": "Outlines in the equirectangular projection",
+   "rules": [
+    "rendering-maps §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "455-geo-projection-albers",
+   "title": "Outlines in the albers projection",
+   "rules": [
+    "rendering-maps §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "456-geo-projection-orthographic",
+   "title": "Outlines in the orthographic projection",
+   "rules": [
+    "rendering-maps §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "457-geo-projection-equalearth",
+   "title": "Outlines in the equalEarth projection",
+   "rules": [
+    "rendering-maps §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "458-geo-graticule",
+   "title": "A graticule under the outlines",
+   "rules": [
+    "rendering-maps §3"
+   ],
+   "items": 6
+  },
+  {
+   "name": "459-geo-graticule-ortho",
+   "title": "A graticule on the globe stops at the horizon",
+   "rules": [
+    "rendering-maps §3"
+   ],
+   "items": 6
+  },
+  {
+   "name": "460-geo-hole",
+   "title": "A polygon with a hole is drawn with the even-odd rule",
+   "rules": [
+    "rendering-maps §3"
+   ],
+   "items": 3
+  },
+  {
+   "name": "461-geo-multi",
+   "title": "Several polygons, a line and points",
+   "rules": [
+    "rendering-maps §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "462-geo-antimeridian",
+   "title": "A polygon across the antimeridian is split",
+   "rules": [
+    "rendering-maps §4"
+   ],
+   "items": 3
+  },
+  {
+   "name": "463-geo-line-antimeridian",
+   "title": "A line across the antimeridian is split",
+   "rules": [
+    "rendering-maps §4"
+   ],
+   "items": 3
+  },
+  {
+   "name": "464-geo-hidden",
+   "title": "On the globe, the far side is not drawn",
+   "rules": [
+    "rendering-maps §4"
+   ],
+   "items": 4
+  },
+  {
+   "name": "465-geo-invisible",
+   "title": "Nothing visible in the projection is an error",
+   "rules": [
+    "rendering-maps §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "466-geo-cartesian",
+   "title": "Cartesian: plain x and y, y up",
+   "rules": [
+    "rendering-maps §2"
+   ],
+   "items": 4
+  },
+  {
+   "name": "467-geo-cartesian-large",
+   "title": "Cartesian values outside longitude and latitude",
+   "rules": [
+    "rendering-maps §2"
+   ],
+   "items": 3
+  },
+  {
+   "name": "468-geo-collection",
+   "title": "A geometry collection and a feature named by its properties",
+   "rules": [
+    "rendering-maps §5"
+   ],
+   "items": 4
+  },
+  {
+   "name": "469-geo-choropleth",
+   "title": "A choropleth: the colour follows the value",
+   "rules": [
+    "rendering-maps §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "470-geo-choropleth-unit",
+   "title": "A unit follows the legend",
+   "rules": [
+    "rendering-maps §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "471-geo-choropleth-keys",
+   "title": "The key and value fields can be named",
+   "rules": [
+    "rendering-maps §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "472-geo-choropleth-gaps",
+   "title": "A feature without a record is neutral; a record without a feature is reported",
+   "rules": [
+    "rendering-maps §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "473-geo-choropleth-one",
+   "title": "One value gives a one-colour scale",
+   "rules": [
+    "rendering-maps §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "474-geo-choropleth-duplicate",
+   "title": "Two records for a feature are an error",
+   "rules": [
+    "rendering-maps §6"
+   ],
+   "items": 2
+  },
+  {
+   "name": "475-geo-choropleth-text",
+   "title": "A value that is not a number is an error",
+   "rules": [
+    "rendering-maps §6"
+   ],
+   "items": 2
+  },
+  {
+   "name": "476-geo-symbols",
+   "title": "Symbols mark coordinates",
+   "rules": [
+    "rendering-maps §7"
+   ],
+   "items": 8
+  },
+  {
+   "name": "477-geo-symbols-size",
+   "title": "Symbol area follows a size field, with a scale",
+   "rules": [
+    "rendering-maps §7"
+   ],
+   "items": 9
+  },
+  {
+   "name": "478-geo-symbols-cartesian",
+   "title": "Cartesian symbols",
+   "rules": [
+    "rendering-maps §7"
+   ],
+   "items": 6
+  },
+  {
+   "name": "479-geo-symbols-hidden",
+   "title": "A symbol on the far side of the globe is not drawn",
+   "rules": [
+    "rendering-maps §7"
+   ],
+   "items": 6
+  },
+  {
+   "name": "480-geo-symbols-range",
+   "title": "A longitude outside the range is an error for that symbol",
+   "rules": [
+    "rendering-maps §7"
+   ],
+   "items": 6
+  },
+  {
+   "name": "481-geo-symbols-negative",
+   "title": "A negative size is an error for that symbol",
+   "rules": [
+    "rendering-maps §7"
+   ],
+   "items": 7
+  },
+  {
+   "name": "482-geo-missing",
+   "title": "A geography that is not supplied is an error",
+   "rules": [
+    "rendering-maps §1"
+   ],
+   "items": 2
+  },
+  {
+   "name": "483-geo-badjson",
+   "title": "A geography that is not valid JSON is an error",
+   "rules": [
+    "rendering-maps §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "484-geo-range",
+   "title": "A longitude outside -180 to 180 is an error",
+   "rules": [
+    "rendering-maps §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "485-geo-open-ring",
+   "title": "A ring that is not closed is an error",
+   "rules": [
+    "rendering-maps §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "486-geo-short-line",
+   "title": "A line of one coordinate is an error",
+   "rules": [
+    "rendering-maps §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "487-geo-geometry-error",
+   "title": "An unsupported geometry is an error",
+   "rules": [
+    "rendering-maps §5"
+   ],
+   "items": 2
   }
  ]
 }

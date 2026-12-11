@@ -1,0 +1,580 @@
+{
+ "case": "472-geo-choropleth-gaps",
+ "title": "A feature without a record is neutral; a record without a feature is reported",
+ "rules": [
+  "rendering-maps §6"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 734
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 734
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / geo.choropleth@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A feature without a record is neutral; a record without a feature is reported",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,704H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "geo.choropleth@1",
+       "x": 20,
+       "y": 722,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 58,
+    "width": 896,
+    "height": 590
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M361.651,254.863L539.174,254.863L539.174,93L361.651,93L361.651,254.863Z",
+     "paint": {
+      "fill": "rgb(190,209,227)",
+      "stroke": "#D5DFEB",
+      "stroke-width": 0.8,
+      "fill-rule": "evenodd"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 58,
+    "width": 896,
+    "height": 590
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M598.349,435.168L835.046,435.168L835.046,254.863L598.349,254.863L598.349,435.168Z",
+     "paint": {
+      "fill": "rgb(34,87,132)",
+      "stroke": "#D5DFEB",
+      "stroke-width": 0.8,
+      "fill-rule": "evenodd"
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 58,
+    "width": 896,
+    "height": 590
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M124.954,573L302.477,573L213.716,373.817L124.954,573Z",
+     "paint": {
+      "fill": "#FFFFFF",
+      "stroke": "#D5DFEB",
+      "stroke-width": 0.8,
+      "fill-rule": "evenodd"
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 96,
+    "y": 64,
+    "width": 166.942,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 96,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(229,240,251)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 102,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(219,232,245)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 108,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(208,224,238)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 114,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(198,216,232)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 120,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(188,208,226)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 126,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(178,200,220)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 132,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(167,192,213)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 138,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(157,184,207)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 144,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(147,176,201)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 150,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(137,168,195)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 156,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(126,159,188)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 162,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(116,151,182)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 168,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(106,143,176)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 174,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(96,135,170)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 180,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(85,127,163)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 186,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(75,119,157)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 192,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(65,111,151)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 198,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(55,103,145)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 204,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(44,95,138)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 210,
+      "y": 66,
+      "width": 6,
+      "height": 10
+     },
+     "paint": {
+      "fill": "rgb(34,87,132)",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "5 → 30",
+       "x": 226,
+       "y": 76,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 656,
+    "width": 451.827,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "mercator; 3 geographic features; color encodes value; unmatched features are neutral.",
+       "x": 48,
+       "y": 668,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#53657D"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

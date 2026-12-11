@@ -1,0 +1,20 @@
+version ddn-next-1
+
+element "geography" as "record"
+    with
+        id "geography"
+        title "Geography"
+        metadata
+            x_record
+
+view "view" as "geo.outline@1"
+    with
+        id "view"
+        title "A geography that is not supplied is an error"
+        selection
+            include
+        projection
+            options
+                geography "geography"
+        background
+            color "#ffffff"

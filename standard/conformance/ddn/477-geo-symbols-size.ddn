@@ -1,0 +1,136 @@
+version ddn-next-1
+
+element "geography" as "record"
+    with
+        id "geography"
+        title "Geography"
+        metadata
+            x_record
+                geography
+                    type "FeatureCollection"
+                    features
+                        item
+                            type "Feature"
+                            id "A"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item -20
+                                            item 10
+                                        item
+                                            item 10
+                                            item 10
+                                        item
+                                            item 10
+                                            item 35
+                                        item
+                                            item -20
+                                            item 35
+                                        item
+                                            item -20
+                                            item 10
+                        item
+                            type "Feature"
+                            id "B"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item 20
+                                            item -20
+                                        item
+                                            item 60
+                                            item -20
+                                        item
+                                            item 60
+                                            item 10
+                                        item
+                                            item 20
+                                            item 10
+                                        item
+                                            item 20
+                                            item -20
+                        item
+                            type "Feature"
+                            id "C"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item -60
+                                            item -40
+                                        item
+                                            item -30
+                                            item -40
+                                        item
+                                            item -45
+                                            item -10
+                                        item
+                                            item -60
+                                            item -40
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "North"
+        metadata
+            x_record
+                name "North"
+                longitude -10
+                latitude 25
+                size 400
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "East"
+        metadata
+            x_record
+                name "East"
+                longitude 40
+                latitude -5
+                size 100
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "South"
+        metadata
+            x_record
+                name "South"
+                longitude -45
+                latitude -30
+                size 25
+
+view "view" as "geo.symbols@1"
+    with
+        id "view"
+        title "Symbol area follows a size field, with a scale"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                geography "geography"
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                size "size"
+        background
+            color "#ffffff"

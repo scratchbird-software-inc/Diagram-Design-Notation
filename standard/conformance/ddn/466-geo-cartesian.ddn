@@ -1,0 +1,56 @@
+version ddn-next-1
+
+element "geography" as "record"
+    with
+        id "geography"
+        title "Geography"
+        metadata
+            x_record
+                geography
+                    type "FeatureCollection"
+                    features
+                        item
+                            type "Feature"
+                            id "Plan"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item 0
+                                            item 0
+                                        item
+                                            item 400
+                                            item 0
+                                        item
+                                            item 400
+                                            item 250
+                                        item
+                                            item 0
+                                            item 250
+                                        item
+                                            item 0
+                                            item 0
+                        item
+                            type "Feature"
+                            id "Door"
+                            properties
+                            geometry
+                                type "Point"
+                                coordinates
+                                    item 200
+                                    item 0
+
+view "view" as "geo.outline@1"
+    with
+        id "view"
+        title "Cartesian: plain x and y, y up"
+        selection
+            include
+        projection
+            options
+                geography "geography"
+                method "cartesian"
+        background
+            color "#ffffff"
