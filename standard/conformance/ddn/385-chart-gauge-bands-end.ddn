@@ -1,0 +1,34 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "CPU"
+        metadata
+            x_record
+                label "CPU"
+                value 62
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "Bands that do not end at 100 are an error"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                mark "gauge"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                bands
+                    item
+                        to 60
+                    item
+                        to 90
+        background
+            color "#ffffff"

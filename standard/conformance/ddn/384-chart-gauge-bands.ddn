@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "CPU"
+        metadata
+            x_record
+                label "CPU"
+                value 62
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "A gauge with three bands of its own"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                mark "gauge"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                bands
+                    item
+                        to 60
+                        color 2
+                    item
+                        to 90
+                        color "#f59e0b"
+                    item
+                        to 100
+                        color "#dc2626"
+        background
+            color "#ffffff"

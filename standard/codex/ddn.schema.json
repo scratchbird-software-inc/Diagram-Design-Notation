@@ -11777,6 +11777,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "bin_count": {
           "anyOf": [
             {
@@ -44005,6 +44034,35 @@
                     }
                   ]
                 },
+                "bands": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "to": {
+                        "$ref": "#/$defs/number"
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/count"
+                          },
+                          {
+                            "$ref": "#/$defs/color"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "to"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "x-ddn-property": "P06950",
+                  "x-ddn-storage": "authored"
+                },
                 "bin_count": {
                   "anyOf": [
                     {
@@ -53149,6 +53207,35 @@
                       "minLength": 1
                     }
                   ]
+                },
+                "bands": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "to": {
+                        "$ref": "#/$defs/number"
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/count"
+                          },
+                          {
+                            "$ref": "#/$defs/color"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "to"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "x-ddn-property": "P06950",
+                  "x-ddn-storage": "authored"
                 },
                 "bin_count": {
                   "anyOf": [
@@ -204121,6 +204208,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -204465,6 +204581,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -204799,6 +204944,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -205308,6 +205482,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -205942,6 +206145,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -206277,6 +206509,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -206611,6 +206872,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -206955,6 +207245,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -208924,6 +209243,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -209258,6 +209606,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -209594,6 +209971,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -209928,6 +210334,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -210264,6 +210699,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -210598,6 +211062,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -210934,6 +211427,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -211268,6 +211790,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -211604,6 +212155,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -211938,6 +212518,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -212274,6 +212883,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -212608,6 +213246,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -212944,6 +213611,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -213278,6 +213974,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -213614,6 +214339,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -213948,6 +214702,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -214284,6 +215067,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -214618,6 +215430,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -214954,6 +215795,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -215288,6 +216158,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"
@@ -215624,6 +216523,35 @@
             }
           ]
         },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
+        },
         "open": {
           "$ref": "#/$defs/text"
         },
@@ -215958,6 +216886,35 @@
               "minLength": 1
             }
           ]
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/number"
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/count"
+                  },
+                  {
+                    "$ref": "#/$defs/color"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "x-ddn-property": "P06950",
+          "x-ddn-storage": "authored"
         },
         "open": {
           "$ref": "#/$defs/text"

@@ -152992,6 +152992,51 @@
       "nested_of": "route",
       "settable": true,
       "defaultable": false
+    },
+    {
+      "id": "P06950",
+      "owner": "view_definition",
+      "path": "projection.options.bands",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "$ref": "#/$defs/number"
+            },
+            "color": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/count"
+                },
+                {
+                  "$ref": "#/$defs/color"
+                }
+              ]
+            }
+          },
+          "required": [
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 8
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Gauge bands: up to eight {to, color} entries; each band runs from the previous `to` (0 for the first) to its own `to`, and `to` rises to 100. Admitted by the gauge mark only.",
+      "provenance": [
+        "ddn-next-1:owner decision 2026-12-10"
+      ],
+      "version": "ddn-next-1",
+      "nested_of": "projection.options",
+      "settable": true,
+      "defaultable": false
     }
   ],
   "structured_properties": [
@@ -160607,7 +160652,7 @@
     }
   },
   "counts": {
-    "properties": 6949,
+    "properties": 6950,
     "structured_properties": 430,
     "core_elements": 55,
     "relation_patterns": 94,

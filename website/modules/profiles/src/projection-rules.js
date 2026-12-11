@@ -12,7 +12,7 @@ export function chartOptionErrors(profileId, authored) {
     const specialized = profileId.slice(6).split('@')[0], transform = str(authored.transform), operation = ['histogram', 'pareto', 'waterfall', 'boxplot'].includes(transform), mark = str(authored.mark) || (operation ? transform === 'boxplot' ? 'boxplot' : 'bar' : ['basic', 'quality'].includes(specialized) ? 'bar' : specialized), layers = arr(authored.layers).map(obj);
     const errors = [];
     const common = ['width', 'height', 'records', 'mark', 'x', 'y', 'x_type', 'unit', 'aggregate', 'filter', 'order', 'missing'];
-    const specific = { bar: ['series', 'series_missing', 'arrangement', 'baseline', 'transform', 'layers', 'error'], line: ['series', 'series_missing', 'arrangement', 'transform', 'layers', 'error', 'trend'], area: ['series', 'series_missing', 'arrangement', 'baseline', 'transform', 'layers', 'error'], point: ['series', 'series_missing', 'transform', 'layers', 'size', 'error', 'trend'], pie: [], donut: ['inner_radius'], radar: ['series'], funnel: [], gauge: ['target'], candlestick: ['open', 'high', 'low', 'close'], histogram: ['bin_count', 'bins', 'normalize', 'outside', 'step'], density: [], qq: [], quantiledot: [], dotplot: [], beeswarm: [], boxplot: ['quartiles', 'whiskers'], violin: [], topk: ['k', 'others'], treemap: ['depth'], tidytree: ['depth'], radialtree: ['depth'], circlepack: ['depth'], sunburst: ['depth'], packedbubble: ['depth'], heatmap: ['series'], densityheatmap: ['bin_count'], calendar: ['iso'], parallelcoords: ['series'], wordcloud: [], sankey: ['target'], arc: ['target'], force: ['target'], edgebundle: ['target'] };
+    const specific = { bar: ['series', 'series_missing', 'arrangement', 'baseline', 'transform', 'layers', 'error'], line: ['series', 'series_missing', 'arrangement', 'transform', 'layers', 'error', 'trend'], area: ['series', 'series_missing', 'arrangement', 'baseline', 'transform', 'layers', 'error'], point: ['series', 'series_missing', 'transform', 'layers', 'size', 'error', 'trend'], pie: [], donut: ['inner_radius'], radar: ['series'], funnel: [], gauge: ['target', 'bands'], candlestick: ['open', 'high', 'low', 'close'], histogram: ['bin_count', 'bins', 'normalize', 'outside', 'step'], density: [], qq: [], quantiledot: [], dotplot: [], beeswarm: [], boxplot: ['quartiles', 'whiskers'], violin: [], topk: ['k', 'others'], treemap: ['depth'], tidytree: ['depth'], radialtree: ['depth'], circlepack: ['depth'], sunburst: ['depth'], packedbubble: ['depth'], heatmap: ['series'], densityheatmap: ['bin_count'], calendar: ['iso'], parallelcoords: ['series'], wordcloud: [], sankey: ['target'], arc: ['target'], force: ['target'], edgebundle: ['target'] };
     const operationFields = { histogram: ['bins', 'normalize', 'outside'], pareto: [], waterfall: ['step', 'baseline'], boxplot: ['quartiles', 'whiskers'] };
     if (!Object.hasOwn(specific, mark))
         errors.push('No chart operation is registered for ' + mark);
@@ -240,6 +240,11 @@ export function projectionDiagnostics(view, records, review) {
                 incomplete('Gauge requires one value');
             if (rows.length > 1 || values.some(v => v < 0 || v > 100) || options.target !== undefined && (!num(options.target) || options.target < 0 || options.target > 100))
                 issue('DDN-GAUGE-RANGE', 'Gauge requires one value and optional target in 0..100');
+        }
+        if (mark === 'gauge' && options.bands !== undefined) {
+            const b = options.bands;
+            if (!Array.isArray(b) || !b.length || b.length > 8 || b.some((x, i) => !num(obj(x).to) || obj(x).to <= (i ? obj(b[i - 1]).to : 0) || obj(x).color !== undefined && !(Number.isInteger(obj(x).color) && obj(x).color >= 0 || typeof obj(x).color === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(obj(x).color))) || obj(b[b.length - 1]).to !== 100)
+                issue('DDN-GAUGE-BANDS', 'Gauge bands are one to eight {to, color} entries whose to rises to 100');
         }
         if (mark === 'density' && values.length > 1 && new Set(values).size < 2)
             issue('DDN-DENSITY-UNKNOWN', 'Zero-variance data has no defined density estimate', view.ref, 'warning');

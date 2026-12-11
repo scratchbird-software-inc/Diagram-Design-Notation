@@ -492,4 +492,9 @@ chart('chart-heatmap-many', 'More than 60 columns are an error with a message', 
 chart('chart-calendar-century', 'A span over 100 years is an error with a message', ['rendering-chart-dense §4'], [{ label: '1900-01-01', value: 1 }, { label: '2100-01-01', value: 2 }], { mark: 'calendar', x_type: 'date' });
 chart('chart-wordcloud-full', 'Words with no room are named in the caption', ['rendering-chart-dense §5'], rowsOf(Array.from({ length: 40 }, (_, i) => ['word' + String(i + 1).padStart(2, '0'), 5])), { mark: 'wordcloud' });
 
+// 33. Gauge bands (owner, 2026-12-10; registered in the codex as projection.options.bands).
+chart('chart-gauge-bands', 'A gauge with three bands of its own', ['rendering-chart-pie §6'], rowsOf([['CPU', 62]]), { mark: 'gauge', bands: [{ to: 60, color: 2 }, { to: 90, color: '#f59e0b' }, { to: 100, color: '#dc2626' }] });
+chart('chart-gauge-bands-end', 'Bands that do not end at 100 are an error', ['rendering-chart-pie §6'], rowsOf([['CPU', 62]]), { mark: 'gauge', bands: [{ to: 60 }, { to: 90 }] });
+chart('chart-gauge-bands-order', 'Bands that do not rise are an error', ['rendering-chart-pie §6'], rowsOf([['CPU', 62]]), { mark: 'gauge', bands: [{ to: 60 }, { to: 40 }, { to: 100 }] });
+
 export default cases;

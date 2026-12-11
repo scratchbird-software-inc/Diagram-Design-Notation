@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 383,
+ "count": 386,
  "cases": [
   {
    "name": "001-card-short",
@@ -3076,6 +3076,30 @@
     "rendering-chart-dense §5"
    ],
    "items": 15
+  },
+  {
+   "name": "384-chart-gauge-bands",
+   "title": "A gauge with three bands of its own",
+   "rules": [
+    "rendering-chart-pie §6"
+   ],
+   "items": 3
+  },
+  {
+   "name": "385-chart-gauge-bands-end",
+   "title": "Bands that do not end at 100 are an error",
+   "rules": [
+    "rendering-chart-pie §6"
+   ],
+   "items": 2
+  },
+  {
+   "name": "386-chart-gauge-bands-order",
+   "title": "Bands that do not rise are an error",
+   "rules": [
+    "rendering-chart-pie §6"
+   ],
+   "items": 2
   }
  ]
 }
