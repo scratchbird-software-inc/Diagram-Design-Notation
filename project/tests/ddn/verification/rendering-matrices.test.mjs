@@ -25,30 +25,30 @@ const ramp = (steps, t) => {
 };
 const BLUE = ['#E5F0FB', '#225784'];
 
-test('the layout of a RACI matrix: heading column 230, equal cells, rows of 62', () => {
+test('the layout of a RACI matrix: heading column 230, equal cells of 160 (the cap), rows of 62', () => {
     const s = load('matrix-raci'), all = content(s);
     const [heading, c1, c2, c3] = all;
     assert.deepEqual([heading.bounds.x, heading.bounds.y, heading.bounds.width, heading.bounds.height], [32, 58, 230, 75]);
-    assert.deepEqual([c1, c2, c3].map(c => c.bounds.x), [262, 484, 706]);
-    assert.deepEqual([c1, c2, c3].map(c => c.bounds.width), [222, 222, 222]);
-    assert.equal((896 - 230) / 3, 222);
+    assert.deepEqual([c1, c2, c3].map(c => c.bounds.x), [262, 422, 582]);
+    assert.deepEqual([c1, c2, c3].map(c => c.bounds.width), [160, 160, 160]);
+    assert.equal(Math.min(160, (896 - 230) / 3), 160);
     const rows = all.filter(i => ['conf::row1', 'conf::row2', 'conf::row3'].includes(i.target) && i.bounds.x === 32);
     assert.deepEqual(rows.map(r => [r.bounds.y, r.bounds.height]), [[133, 62], [195, 62], [257, 62]]);
     assert.deepEqual(rows.map(r => fill(r)), ['#ffffff', '#f5f7fb', '#ffffff']);
     // A cell's text is centred, with its baseline at the middle of the row + 17 × 0.35.
     const a = byTarget(s, 'conf::cell1')[0], run = text(a)[0];
     assert.equal(run.text, 'A');
-    assert.equal(run.x, 262 + 111);
+    assert.equal(run.x, 262 + 80);
     assert.equal(round(run.y), round(133 + 31 + 17 * 0.35));
     assert.equal(run.style['font-size'], 17);
     assert.equal(run.style['text-anchor'], 'middle');
     assert.equal(run.style['font-weight'], 600);
     // The empty cell belongs to its row, shows a dash, and the caption follows the last row.
-    const empty = all.filter(i => i.target === 'conf::row3' && i.bounds.x === 484);
+    const empty = all.filter(i => i.target === 'conf::row3' && i.bounds.x === 422);
     assert.equal(empty.length, 1);
     assert.equal(text(empty[0])[0].text, '—');
     const caption = all.at(-1);
-    assert.deepEqual([caption.bounds.y, caption.bounds.height], [319, 40]);
+    assert.deepEqual([caption.bounds.y, caption.bounds.width, caption.bounds.height], [319, 710, 40]);
     assert.equal(text(caption)[0].text, 'R responsible · A accountable · C consulted · I informed. One A and at least one R per row.');
     assert.equal(text(caption)[0].x, 44);
     assert.equal(text(caption)[0].y, 339);
@@ -69,8 +69,8 @@ test('duplicates: joined with a slash, first, last, sum; error draws the joined 
     assert.equal(cellText('matrix-relations-sum'), '7');
     assert.equal(cellText('matrix-relations-error'), '2 / 5');
     assert.equal(cellText('matrix-raci-duplicate'), 'A / R');
-    // A sum of text gives 0 (the numbers kept) and an error is reported.
-    assert.equal(cellText('matrix-relations-sum-text'), '0');
+    // A sum that cannot be made is a dash and an error is reported.
+    assert.equal(cellText('matrix-relations-sum-text'), '—');
     // A cell is drawn in size 13 in a relationship matrix, 17 in the others.
     assert.equal(text(byTarget(load('matrix-relations'), 'conf::cell1')[0])[0].style['font-size'], 13);
     assert.equal(text(byTarget(load('matrix-crud'), 'conf::cell1')[0])[0].text, 'CU');
@@ -81,23 +81,23 @@ test('a cell without a value shows the title of its relation; an empty cell show
     assert.deepEqual(['conf::cell1', 'conf::cell2'].map(t => text(byTarget(s, t)[0])[0].text), ['posts to', 'reads']);
 });
 
-test('a long row title widens the heading column to its width + 32 and the cells share the rest', () => {
+test('a long row title widens the heading column to its width + 32 and the cells are 160 wide at most', () => {
     const s = load('matrix-relations-long'), all = content(s);
     const heading = all[0].bounds.width;
     assert.equal(round(heading), 313.563);
-    assert.equal(round((896 - heading) / 2), 291.219);
-    assert.equal(round(all[1].bounds.width), 291.219);
-    // The long column title wraps in two lines inside the cell width less 24.
-    assert.deepEqual(text(all[1]).map(r => r.text), ['Quarterly reconciliation of intercompany', 'balances']);
+    assert.equal(Math.min(160, round((896 - heading) / 2)), 160);
+    assert.equal(all[1].bounds.width, 160);
+    // The long column title wraps in four lines inside the cell width less 24, so the heading is 106 high.
+    assert.deepEqual(text(all[1]).map(r => r.text), ['Quarterly', 'reconciliation of', 'intercompany', 'balances']);
     assert.equal(text(all[1])[1].y - text(all[1])[0].y, 19);
-    assert.equal(all[0].bounds.height, 75);
+    assert.equal(all[0].bounds.height, 106);
 });
 
-test('a declared width spreads the cells', () => {
+test('a declared width widens the surface, not the cells: they stay 160 wide', () => {
     const s = load('matrix-relations-width'), all = content(s);
-    assert.deepEqual([all[1].bounds.width, all[2].bounds.x], [485, 747]);
-    assert.equal((1200 - 230) / 2, 485);
-    assert.equal(all.at(-1).bounds.width, 1200);
+    assert.deepEqual([all[1].bounds.width, all[2].bounds.x], [160, 422]);
+    assert.equal(Math.min(160, (1200 - 230) / 2), 160);
+    assert.equal(all.at(-1).bounds.width, 550);
 });
 
 test('errors replace the matrix by their message', () => {
@@ -128,7 +128,7 @@ test('the heatmap ramp: default domain from 0 (or the lowest value) to the highe
         assert.equal(text(item)[0].style.fill, lum(fill(item)) < 145 ? '#ffffff' : '#1f2933', t);
     }
     // A missing cell is "— no record" on its row colour, in the dark text colour.
-    const missing = content(s).filter(i => i.target === 'conf::row2' && i.bounds.x === 595)[0];
+    const missing = content(s).filter(i => i.target === 'conf::row2' && i.bounds.x === 422)[0];
     assert.equal(text(missing)[0].text, '— no record');
     assert.equal(fill(missing), '#f5f7fb');
 });
@@ -137,13 +137,13 @@ test('the heatmap scale: 64 swatches, five ticks, the values to five significant
     const s = load('matrix-heatmap'), legend = content(s).find(i => i.primitives.length === 74);
     const swatches = legend.primitives.filter(p => p.kind === 'rect');
     assert.equal(swatches.length, 64);
-    assert.equal(round(swatches[0].bounds.width), round(360 / 64 + 0.1));
+    assert.equal(round(swatches[0].bounds.width), round(308 / 64 + 0.1));
     assert.equal(swatches[0].bounds.y, 275);
     assert.equal(swatches[0].paint.stroke, 'none');
     assert.deepEqual(swatches.slice(0, 2).map(p => p.paint.fill), [0, 1].map(i => ramp(BLUE, i / 63)));
     assert.equal(swatches[63].paint.fill, 'rgb(34,87,132)');
     const ticks = legend.primitives.filter(p => p.kind === 'path').map(p => p.d);
-    assert.deepEqual(ticks, [0, 1, 2, 3, 4].map(i => `M${262 + 90 * i},287v5`));
+    assert.deepEqual(ticks, [0, 1, 2, 3, 4].map(i => `M${262 + 77 * i},287v5`));
     assert.deepEqual(text(legend).map(r => r.text), ['0', '2.25', '4.5', '6.75', '9']);
     assert.deepEqual(text(legend).map(r => r.style['text-anchor']), ['start', 'middle', 'middle', 'middle', 'end']);
     // The legend is 44 high; the caption follows it by 30.
@@ -196,7 +196,7 @@ test('a categorical value outside the declared labels leaves its cell on the row
 
 test('strategy matrices: two by two, notes joined in a cell', () => {
     for (const [slug, head] of [['matrix-bcg', 'GROWTH / SHARE MATRIX'], ['matrix-ansoff', 'PRODUCT / MARKET MATRIX'], ['matrix-tows', 'TOWS STRATEGY MATRIX']]) assert.equal(text(content(load(slug))[0])[0].text, head);
-    assert.equal(text(byTarget(load('matrix-tows'), 'conf::cell1')[0])[0].text, 'Use brand / Expand');
+    assert.deepEqual(text(byTarget(load('matrix-tows'), 'conf::cell1')[0]).map(r => r.text), ['Use brand /', 'Expand']);
     assert.equal(content(load('matrix-ansoff')).filter(i => i.target.startsWith('conf::cell')).length, 4);
 });
 
@@ -207,4 +207,23 @@ test('a story map: stories by their title, joined; a story in two cells or not a
     assert.equal(text(byTarget(load('matrix-storymap-note'), 'conf::cell1')[0])[0].text, '—');
     const twice = load('matrix-storymap-twice');
     assert.deepEqual(['conf::cell1', 'conf::cell2'].map(t => text(byTarget(twice, t)[0])[0].text), ['Sign up', 'Sign up']);
+});
+
+test('a failing cell is outlined in red, inside its box; a good cell is not', () => {
+    const outline = item => item.primitives.filter(p => p.kind === 'rect' && p.paint.stroke === '#dc2626');
+    const bad = byTarget(load('matrix-raci-bad'), 'conf::cell2')[0], ok = byTarget(load('matrix-raci-bad'), 'conf::cell1')[0];
+    assert.equal(outline(ok).length, 0);
+    assert.equal(outline(bad).length, 1);
+    const box = bad.bounds, o = outline(bad)[0];
+    assert.deepEqual([o.bounds.x, o.bounds.y, o.bounds.width, o.bounds.height], [box.x + 1, box.y + 1, box.width - 2, box.height - 2]);
+    assert.equal(o.paint.fill, 'none');
+    assert.equal(o.paint['stroke-width'], 2);
+    // The other cell failures: a repeated letter, a duplicate, a sum of text, a value outside the domain, a story that is not a task.
+    for (const [slug, target] of [['matrix-crud-repeat', 'conf::cell1'], ['matrix-raci-duplicate', 'conf::cell1'], ['matrix-relations-sum-text', 'conf::cell1'], ['matrix-heatmap-outside', 'conf::cell3'], ['matrix-storymap-twice', 'conf::cell2']]) assert.equal(outline(byTarget(load(slug), target)[0]).length, 1, slug);
+});
+
+test('a heatmap colour that is not #rgb or #rrggbb replaces the matrix by its message', () => {
+    const s = load('matrix-heatmap-named');
+    assert.equal(content(s).length, 1);
+    assert.equal(message(s), 'Heatmap colors must be #rgb or #rrggbb.');
 });

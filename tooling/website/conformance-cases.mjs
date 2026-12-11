@@ -556,5 +556,6 @@ matrix('matrix-storymap-twice', 'A story in two cells is an error', ['rendering-
 matrix('matrix-no-relation', 'Without a relation role the view is an error', ['rendering-matrices §2'], 'relations', ['Billing'], ['Ledger'], [[0, 0, val('x'), 'a']], { relation: undefined });
 matrix('matrix-columns-many', 'More than 40 columns are an error', ['rendering-matrices §2'], 'relations', ['Billing'], Array.from({ length: 41 }, (_, i) => 'C' + (i + 1)), [[0, 0, val('x'), 'a']]);
 matrix('matrix-relations-width', 'A declared width spreads the cells', ['rendering-matrices §2'], 'relations', ['Billing', 'Orders'], ['Ledger', 'Stock'], REL, { width: 1200 });
+matrix('matrix-heatmap-named', 'A colour that is not #rgb or #rrggbb is an error', ['rendering-matrices §6'], 'heatmap', ['North', 'South'], ['Q1', 'Q2'], HEAT, { value: 'value', encoding: { mode: 'numeric', colors: ['red', 'blue'] } });
 
 export default cases;

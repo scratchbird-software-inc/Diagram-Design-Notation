@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 960,
-    "height": 359
+    "width": 454,
+    "height": 375
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 960,
-      "height": 359
+      "width": 454,
+      "height": 375
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,329H940",
+     "d": "M20,345H434",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "matrix.storymap@1",
        "x": 20,
-       "y": 347,
+       "y": 363,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -154,7 +154,7 @@
    "bounds": {
     "x": 262,
     "y": 58,
-    "width": 666,
+    "width": 160,
     "height": 75
    },
    "transform": [
@@ -171,7 +171,7 @@
      "bounds": {
       "x": 262,
       "y": 58,
-      "width": 666,
+      "width": 160,
       "height": 75
      },
      "paint": {
@@ -258,7 +258,7 @@
    "bounds": {
     "x": 262,
     "y": 133,
-    "width": 666,
+    "width": 160,
     "height": 62
    },
    "transform": [
@@ -275,7 +275,7 @@
      "bounds": {
       "x": 262,
       "y": 133,
-      "width": 666,
+      "width": 160,
       "height": 62
      },
      "paint": {
@@ -291,7 +291,7 @@
      "runs": [
       {
        "text": "Sign up",
-       "x": 595,
+       "x": 342,
        "y": 169.95,
        "fontKey": "sans",
        "style": {
@@ -363,7 +363,7 @@
    "bounds": {
     "x": 262,
     "y": 195,
-    "width": 666,
+    "width": 160,
     "height": 62
    },
    "transform": [
@@ -380,7 +380,7 @@
      "bounds": {
       "x": 262,
       "y": 195,
-      "width": 666,
+      "width": 160,
       "height": 62
      },
      "paint": {
@@ -396,7 +396,7 @@
      "runs": [
       {
        "text": "Sign up",
-       "x": 595,
+       "x": 342,
        "y": 231.95,
        "fontKey": "sans",
        "style": {
@@ -407,6 +407,22 @@
        }
       }
      ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 263,
+      "y": 196,
+      "width": 158,
+      "height": 60
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#dc2626",
+      "stroke-width": 2,
+      "rx": 0,
+      "ry": 0
+     }
     }
    ]
   },
@@ -416,8 +432,8 @@
    "bounds": {
     "x": 32,
     "y": 257,
-    "width": 896,
-    "height": 40
+    "width": 390,
+    "height": 56
    },
    "transform": [
     1,
@@ -432,9 +448,24 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Rows are releases (top ships first) · columns are backbone activities · cells are declared analysis.task stories.",
+       "text": "Rows are releases (top ships first) · columns are backbone",
        "x": 44,
        "y": 277,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "activities · cells are declared analysis.task stories.",
+       "x": 44,
+       "y": 293,
        "fontKey": "sans",
        "style": {
         "font-size": 11,

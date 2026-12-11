@@ -1,0 +1,247 @@
+version ddn-next-1
+
+element "row1" as "record"
+    with
+        id "row1"
+        title "Platform"
+
+element "row2" as "record"
+    with
+        id "row2"
+        title "Payments"
+
+element "row3" as "record"
+    with
+        id "row3"
+        title "Mobile"
+
+element "col1" as "record"
+    with
+        id "col1"
+        title "Q1"
+
+element "col2" as "record"
+    with
+        id "col2"
+        title "Q2"
+
+element "col3" as "record"
+    with
+        id "col3"
+        title "Q3"
+
+element "col4" as "record"
+    with
+        id "col4"
+        title "Q4"
+
+relation "cell1" as "assoc"
+    with
+        id "cell1"
+        title "r1"
+        endpoints
+            item
+                definition
+                    id "row1"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value 2
+
+relation "cell2" as "assoc"
+    with
+        id "cell2"
+        title "r2"
+        endpoints
+            item
+                definition
+                    id "row1"
+            item
+                definition
+                    id "col2"
+        metadata
+            x_record
+                value 5
+
+relation "cell3" as "assoc"
+    with
+        id "cell3"
+        title "r3"
+        endpoints
+            item
+                definition
+                    id "row1"
+            item
+                definition
+                    id "col4"
+        metadata
+            x_record
+                value 9
+
+relation "cell4" as "assoc"
+    with
+        id "cell4"
+        title "r4"
+        endpoints
+            item
+                definition
+                    id "row2"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value 7
+
+relation "cell5" as "assoc"
+    with
+        id "cell5"
+        title "r5"
+        endpoints
+            item
+                definition
+                    id "row2"
+            item
+                definition
+                    id "col2"
+        metadata
+            x_record
+                value 3
+
+relation "cell6" as "assoc"
+    with
+        id "cell6"
+        title "r6"
+        endpoints
+            item
+                definition
+                    id "row2"
+            item
+                definition
+                    id "col3"
+        metadata
+            x_record
+                value 8
+
+relation "cell7" as "assoc"
+    with
+        id "cell7"
+        title "r7"
+        endpoints
+            item
+                definition
+                    id "row3"
+            item
+                definition
+                    id "col2"
+        metadata
+            x_record
+                value 1
+
+relation "cell8" as "assoc"
+    with
+        id "cell8"
+        title "r8"
+        endpoints
+            item
+                definition
+                    id "row3"
+            item
+                definition
+                    id "col3"
+        metadata
+            x_record
+                value 6
+
+relation "cell9" as "assoc"
+    with
+        id "cell9"
+        title "r9"
+        endpoints
+            item
+                definition
+                    id "row3"
+            item
+                definition
+                    id "col4"
+        metadata
+            x_record
+                value 4
+
+view "view" as "matrix.heatmap@1"
+    with
+        id "view"
+        title "Delivery risk by team and quarter, with declared colours"
+        selection
+            include
+                item
+                    id "row1"
+                item
+                    id "row2"
+                item
+                    id "row3"
+                item
+                    id "col1"
+                item
+                    id "col2"
+                item
+                    id "col3"
+                item
+                    id "col4"
+                item
+                    id "cell1"
+                item
+                    id "cell2"
+                item
+                    id "cell3"
+                item
+                    id "cell4"
+                item
+                    id "cell5"
+                item
+                    id "cell6"
+                item
+                    id "cell7"
+                item
+                    id "cell8"
+                item
+                    id "cell9"
+        projection
+            options
+                rows
+                    item
+                        id "row1"
+                    item
+                        id "row2"
+                    item
+                        id "row3"
+                columns
+                    item
+                        id "col1"
+                    item
+                        id "col2"
+                    item
+                        id "col3"
+                    item
+                        id "col4"
+                relation "assoc"
+                value "value"
+                encoding
+                    mode "threshold"
+                    boundaries
+                        item 0
+                        item 4
+                        item 7
+                        item 10
+                    labels
+                        item "low"
+                        item "medium"
+                        item "high"
+                    colors
+                        item "#fef3c7"
+                        item "#f59e0b"
+                        item "#b91c1c"
+        background
+            color "#ffffff"
