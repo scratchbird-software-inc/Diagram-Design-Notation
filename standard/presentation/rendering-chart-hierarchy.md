@@ -21,7 +21,7 @@ A hierarchy chart draws **a tree of weights**; it has **no axes, no scale and no
 - **Depth.** `depth` (0 to 3, default 3, an integer: `Hierarchy display depth must be an integer in 0..3.`, `chart-hierarchy-depth`) cuts
   the tree: a node at the depth `depth` is drawn as a leaf with the sum of what it holds, keeping all its records as contributors. At
   **depth 0** one item `Hierarchy summary: total` is drawn, the whole allocated rectangle, filled `#eff6ff`, stroked `#cbd5e1` 1 wide,
-  with the text `Total T` size 18 centred in it (`chart-hierarchy-summary`), and nothing else, not even a caption. (`iso` set to
+  with the text `Total T` size 18 centred in it (`chart-hierarchy-summary`), and the caption `Total only (depth 0).` (owner, 2026-12-10). (`iso` set to
   `true` forces depth 3.)
 - **The area** the chart uses is `bounds = (allocated x + 24, allocated y + 24, max(80, allocated width − 48), max(80, allocated height −
   88))`: by default **(56, 82), 848 by 502**.
@@ -62,7 +62,7 @@ roots remain separate; position encodes hierarchy, not weight.` (`Radial hierarc
 
 `ring = min(bounds.width, bounds.height) / (2 × max(1, D))`, the centre the middle of the bounds. The angle is shared **clockwise from the
 top** (−90°): a node takes the share `weight / parent weight` of its parent's angle, a node of weight 0 none. The node of depth `d` is the
-sector from the radius `(d − 1) × ring` to `d × ring` (a pie slice for `d = 1`) with `arcPath` as for the pie (a sector of a whole circle, a single group, is two half arcs, `chart-sunburst-single`), filled in its colour at the
+sector from the radius `(d − 1) × ring` to `d × ring` (a pie slice for `d = 1`) with `arcPath` as for the pie (a sector of a whole circle, a single group, is two half arcs, `chart-sunburst-single`), filled in the **colour of its top-level group** (owner, 2026-12-10) at the
 opacity `0.45 + 0.5 × d / D`, stroked `#fff` 1.5 wide; its `name` is size 11, centred at the middle angle at the distance `(d − ½) × ring`, 4 below. The
 item has the bounds of the whole chart. The caption is `Sector angle encodes weight; concentric rings encode hierarchy depth.`
 
@@ -80,7 +80,7 @@ The top-level groups are laid **side by side** with a gap of 24: `factor = min((
 for `g` groups of radius `R`, the row centred horizontally in the bounds and its centres at the vertical middle; every radius is multiplied by `factor`.
 
 - **Circle packing** draws every node: a leaf in its colour at the fill opacity 0.78, outlined `#ffffff`, with its `name` size 10 centred 4 below its centre; a parent as a
-  circle with no fill (opacity 0) outlined `#C6D5E6`. The description of a parent is `Padded approximate container; area is not the sum of child areas.`,
+  circle with no fill (opacity 0) outlined `#C6D5E6`. **A node of weight 0 is not drawn** (no item and no text), as in the treemap and the sunburst (owner, 2026-12-10). The description of a parent is `Padded approximate container; area is not the sum of child areas.`,
   of a leaf `Leaf area encodes weight.`
 - **Packed bubbles** draw only the leaves, the `name` 3 above the centre and the `value` 13 below it, both size 10. When any label contains a `.`, the records are **grouped by
   the first part of the path** (with two levels below it, the name being the last part), whatever their depth.
@@ -104,15 +104,13 @@ All come from the conformance cases named above, tested by `rendering-chart-hier
 8. **Packed bubbles** (`chart-packedbubble`): the same circles with `A` at y = 330 and `30` at y = 346; grouped (`-grouped`) as circle packing of the leaves.
 9. **Errors**: `chart-hierarchy-parent`, `-deep`, `-total`, `-negative`, `-depth` show their message at (40, 82).
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **A parent's colour is that of its position among the root's children**, which can equal a leaf's colour: in the sunburst the group `B` is the same green as the leaf in
-   second place.
-2. **Depth 0 has no caption**, unlike every other state of the chart.
-3. **The treemap's rectangles alternate direction by depth only**, with no aspect-ratio balancing, so a thin slice can be 1.6 wide (`chart-treemap-small`) and lose its text.
-4. **Circle packing is not a tight packing**: one ring per parent, with a 6 % margin, so the parent circles are much larger than their children need, and the groups are scaled to fit
-   side by side (the pictures are small with many groups).
-5. **A packed-bubble chart groups only by the first part of the path** and has no outline for the group; the group is named only by its total text.
-6. **A leaf of weight 0** has no treemap rectangle or sunburst sector, but is a circle of radius 0 in the packings (an item that cannot be seen).
-7. **The tree charts do not draw the first-level edges or the root**, so a chart with several first-level nodes is a set of separate trees (the caption says so).
-8. **`iso` forces depth 3**, so `depth` is ignored for extruded charts; extrusion itself is not specified here.
+1. **The sunburst is coloured by top-level group**: every sector under the first-level node `k` has colour `k mod 7`, and the opacity ramp separates the rings (section 4). The other hierarchy charts keep their colours.
+2. **Depth 0 has a caption** (section 1).
+3. **The treemap is slice and dice**, as intended, without aspect-ratio balancing.
+4. **Circle packing is not tight**, as intended.
+5. **Packed bubbles group only by the first part of the path**, as intended.
+6. **A leaf of weight 0 is not drawn in the packings** (section 5).
+7. **The tree charts do not draw the root or the first-level edges**, as intended: the caption says so.
+8. **`iso` forces depth 3**; extrusion is for the chapter on extruded charts, still to come.

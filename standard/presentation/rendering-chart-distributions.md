@@ -31,7 +31,7 @@ the **whiskers** reach the lowest and the highest value that lies inside `[q1 �
 
 With `w = min(70, band × 0.45)` the item of a group is named `label: median M`, with the bounds `(x − 0.45 × band, plot.y, 0.9 ×
 band, plot.height)` extended by its text, the group's first record as target, all its records as contributors, and the description
-`R-7 quartiles q1, M, q3; Tukey whiskers low, high`. It holds, in this order:
+`R-7 quartiles q1, M, q3; Tukey whiskers low, high` (`Min/max whiskers` for the min/max transform, and for a violin only `R-7 quartiles q1, M, q3`). It holds, in this order:
 
 1. the **whiskers**: `M x,ys(low) V ys(q1) M x,ys(q3) V ys(high) M x − w/3,ys(low) h 2w/3 M x − w/3,ys(high) h 2w/3` in the group colour, 1.5 wide;
 2. the **box**: x `x − w/2`, y `ys(q3)`, width `w`, height `max(1, ys(q1) − ys(q3))`, filled and stroked in the colour, 2 wide, with a fill opacity of 0.22;
@@ -49,21 +49,20 @@ is a view with `transform: boxplot` **and** `mark: boxplot` (with the default ma
 linear quartiles and iqr/1.5 or minmax whiskers.`, `chart-box-bar`) and does not admit `series`, `layers`, `arrangement` or `aggregate`
 (`Boxplot transform does not admit authored series.` and so on). It draws exactly the direct box, **except that `whiskers: minmax`
 is then allowed**: the whiskers reach the lowest and the highest value of the group and there are **no outliers**
-(`chart-box-minmax`: A's upper whisker reaches 30). The caption and the description of the group are the Tukey ones even then.
+(`chart-box-minmax`: A's upper whisker reaches 30). The caption is then `R-7 quartiles; median; min/max whiskers.` (owner, 2026-12-10).
 
 ## 3. Violin
 
 A violin is drawn for each group from a **Gaussian density estimate** of its values, 61 evaluation points (`rendering-chart-samples.md`,
-section 3, with 61 points instead of 81): a group with fewer than two values or with all values equal is an error
-(`KDE is UNKNOWN with fewer than two observations.`, `KDE is UNKNOWN for zero-variance samples.`; `chart-violin-flat`), and nothing else is drawn.
+section 3, with 61 points instead of 81). A group with fewer than two values or with all values equal has no density (`KDE is UNKNOWN with fewer than two observations.`, `KDE is UNKNOWN for zero-variance samples.`): it is drawn as **its median only**, a circle of radius 4, filled white and stroked `#334155`, at its median, with its `n=` text, and a **warning** is reported (`chart-violin-flat`, `chart-violin-one`); the other groups are drawn as usual (owner, 2026-12-10).
 
-- The **y domain** is the lowest to the highest *evaluation value* over all groups (each group's values widened by 3 bandwidths).
+- The **y domain** is the lowest to the highest *evaluation value* over all groups (each group's values widened by 3 bandwidths), together with the values of the groups that have no density.
 - The **half width** at a value is `0.42 × band × f / fmax`, where `f` is the group's density there and `fmax` the **largest density of all the groups** (a
   common scale: a group with a flatter distribution is thinner).
 - The item of a group (named and bounded as for a box) holds: the **outline**, the closed path through the left edge `(x − half, ys(v))`
   from the lowest value to the highest, then the right edge `(x + half, ys(v))` back from the highest, filled and stroked in the colour, 2
   wide, fill opacity 0.2; the **interquartile bar** `M x,ys(q1) V ys(q3)`, `#334155`, 5 wide; the **median** a circle of radius 4, filled
-  white, stroked `#334155`; and the text `n=N`. The description is that of a box.
+  white, stroked `#334155`; and the text `n=N`. The description is `R-7 quartiles q1, M, q3`.
 - The caption is `Gaussian KDE; common density scale; median and interquartile range.`
 
 ## 4. Dot plot
@@ -100,14 +99,12 @@ All come from the conformance cases named above, tested by `rendering-chart-dist
    warning is reported and the dots from the eighth on lie at one place (box 344.53).
 8. **Errors**: `chart-box-series`, `-bar`, `-many`, `-whiskers` and `chart-violin-flat` show their message at (40, 82).
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **The box caption and description say "Tukey" even for `minmax`** whiskers (and for the violin, which has no whiskers at all).
-2. **`whiskers: minmax` is only available through the transform**, and a direct boxplot with it is an error: two ways to say a box plot, one of them with
-   more options.
-3. **The violin's y domain is wider than the data** (3 bandwidths each side), so the violins hang in the middle of the plot, and its common density scale
-   makes a small group thin; there is no per-group scale option.
-4. **A beeswarm that does not fit puts the dots on top of each other** after the warning, instead of stopping or spilling to a new row.
-5. **The dot plot orders its items by value**, not by record, unlike every other chart; selection order differs from reading order.
-6. **A group of one value** is an almost invisible box of 1 high with no whiskers, and a violin of one value is an error for the whole chart.
-7. **Dot radius shrinks with many groups** (`band / 8`), down to 2.5 at 40 groups, where the dots are hard to see.
+1. **The caption and the description say min/max** for min/max whiskers (section 2).
+2. **`whiskers: minmax` is available only through the transform**, as intended: the direct mark is the simple, fixed form.
+3. **The violin's y domain is wider than the data and its density scale is common**, as intended.
+4. **A beeswarm that does not fit stacks its dots after the warning**, as intended: the warning asks for a larger view.
+5. **The dot plot orders its items by value**, as intended.
+6. **A violin group with no density is drawn as its median** (section 3).
+7. **The dot radius shrinks with many groups**, as intended.

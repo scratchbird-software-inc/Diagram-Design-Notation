@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 377,
+ "count": 383,
  "cases": [
   {
    "name": "001-card-short",
@@ -2531,7 +2531,7 @@
    "rules": [
     "rendering-chart-distributions §3"
    ],
-   "items": 2
+   "items": 5
   },
   {
    "name": "316-chart-dotplot",
@@ -2619,7 +2619,7 @@
    "rules": [
     "rendering-chart-hierarchy §1"
    ],
-   "items": 2
+   "items": 3
   },
   {
    "name": "327-chart-tidytree",
@@ -3028,6 +3028,54 @@
     "rendering-chart-hierarchy §4"
    ],
    "items": 5
+  },
+  {
+   "name": "378-chart-violin-one",
+   "title": "A violin group of one value is drawn as its median",
+   "rules": [
+    "rendering-chart-distributions §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "379-chart-circlepack-zero",
+   "title": "A leaf of weight 0 is not drawn in a packing",
+   "rules": [
+    "rendering-chart-hierarchy §5"
+   ],
+   "items": 4
+  },
+  {
+   "name": "380-chart-packedbubble-zero",
+   "title": "A bubble of weight 0 is not drawn",
+   "rules": [
+    "rendering-chart-hierarchy §5"
+   ],
+   "items": 4
+  },
+  {
+   "name": "381-chart-heatmap-many",
+   "title": "More than 60 columns are an error with a message",
+   "rules": [
+    "rendering-chart-dense §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "382-chart-calendar-century",
+   "title": "A span over 100 years is an error with a message",
+   "rules": [
+    "rendering-chart-dense §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "383-chart-wordcloud-full",
+   "title": "Words with no room are named in the caption",
+   "rules": [
+    "rendering-chart-dense §5"
+   ],
+   "items": 15
   }
  ]
 }

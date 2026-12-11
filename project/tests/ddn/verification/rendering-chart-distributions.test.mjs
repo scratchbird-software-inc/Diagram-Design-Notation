@@ -79,6 +79,16 @@ test('errors are shown as text', () => {
         ['chart-box-bar', 'Boxplot transform requires boxplot mark, linear quartiles and iqr/1.5 or minmax whiskers.'],
         ['chart-box-many', 'Distribution charts are bounded to 40 categories.'],
         ['chart-box-whiskers', 'Direct boxplots use linear R7 quartiles and Tukey 1.5-IQR whiskers'],
-        ['chart-violin-flat', 'KDE is UNKNOWN for zero-variance samples.'],
     ]) assert.equal(message(load(slug)), text, slug);
+});
+
+test('a violin group that has no density is drawn as its median; the min/max caption', () => {
+    for (const slug of ['chart-violin-flat', 'chart-violin-one']) {
+        const [a, b] = marks(load(slug));
+        assert.equal(a.primitives.filter(p => p.kind === 'ellipse').length, 1, slug);
+        assert.equal(a.primitives.filter(p => p.kind === 'path').length, 0, slug);
+        assert.equal(b.primitives.filter(p => p.kind === 'path').length, 2, slug);
+        assert.deepEqual(texts(a).map(r => r.text), ['n=' + (slug === 'chart-violin-flat' ? 3 : 1)]);
+    }
+    assert.equal(caption(load('chart-box-minmax')), 'R-7 quartiles; median; min/max whiskers.');
 });

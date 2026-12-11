@@ -39,7 +39,7 @@ test('a Sankey unit, and one wide ribbon', () => {
     assert.deepEqual(dots(load('chart-sankey-unit')).map(i => texts(i)[0].text), ['A: 8 GB', 'B: 5 GB', 'C: 3 GB', 'D: 6 GB']);
     const [ribbon] = links(load('chart-sankey-one'));
     assert.equal(shape(ribbon, 'path').paint['stroke-width'], 490);
-    assert.equal(round(ribbon.bounds.width), 1206);
+    assert.deepEqual([round(ribbon.bounds.x), round(ribbon.bounds.y), round(ribbon.bounds.width), round(ribbon.bounds.height)], [122, 90, 716, 490]);
 });
 test('an arc diagram', () => {
     const s = load('chart-arc');
@@ -84,4 +84,9 @@ test('errors are shown as text', () => {
         ['chart-links-notarget', 'Weighted links require distinct nonempty endpoints and positive finite weights.'],
         ['chart-links-many', 'Link projection exceeds 200 nodes or 1000 links.'],
     ]) assert.equal(message(load(slug)), text, slug);
+});
+
+test('an arc item has the bounds of its own arc', () => {
+    const a = links(load('chart-arc'));
+    assert.deepEqual(a.slice(0, 4).map(i => [round(i.bounds.x), round(i.bounds.y), round(i.bounds.width), round(i.bounds.height)]), [[195, 287, 194, 100], [384, 100, 380, 192], [195.5, 99.5, 381, 193], [572.5, 288.5, 191, 97]]);
 });

@@ -484,4 +484,12 @@ chart('chart-bar-error-group', 'An error interval is centred on its own bar in a
 chart('chart-donut-one', 'A donut of one slice is a ring', ['rendering-chart-pie §4'], rowsOf([['A', 7]]), { mark: 'donut' });
 chart('chart-sunburst-single', 'A sunburst of one group is a full ring', ['rendering-chart-hierarchy §4'], rowsOf([['A.x', 5], ['A.y', 5]]), { mark: 'sunburst' });
 
+// 32. Decisions of the chart review, part C: distributions, hierarchies, links and dense charts (2026-12-10).
+chart('chart-violin-one', 'A violin group of one value is drawn as its median', ['rendering-chart-distributions §3'], rowsOf([...grp('A', [4]), ...grp('B', [1, 2, 3, 4, 5])]), { mark: 'violin' });
+chart('chart-circlepack-zero', 'A leaf of weight 0 is not drawn in a packing', ['rendering-chart-hierarchy §5'], rowsOf([['A', 5], ['B', 0], ['C', 5]]), { mark: 'circlepack' });
+chart('chart-packedbubble-zero', 'A bubble of weight 0 is not drawn', ['rendering-chart-hierarchy §5'], rowsOf([['A', 5], ['B', 0], ['C', 5]]), { mark: 'packedbubble' });
+chart('chart-heatmap-many', 'More than 60 columns are an error with a message', ['rendering-chart-dense §2'], rowsOf(Array.from({ length: 61 }, (_, i) => ['c' + i, i, 'S'])), { mark: 'heatmap', ...S });
+chart('chart-calendar-century', 'A span over 100 years is an error with a message', ['rendering-chart-dense §4'], [{ label: '1900-01-01', value: 1 }, { label: '2100-01-01', value: 2 }], { mark: 'calendar', x_type: 'date' });
+chart('chart-wordcloud-full', 'Words with no room are named in the caption', ['rendering-chart-dense §5'], rowsOf(Array.from({ length: 40 }, (_, i) => ['word' + String(i + 1).padStart(2, '0'), 5])), { mark: 'wordcloud' });
+
 export default cases;
