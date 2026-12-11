@@ -46,7 +46,8 @@ test('depth 0 is a summary', () => {
     assert.equal(n.length, 1);
     assert.deepEqual(box(n[0]), [32, 58, 896, 590]);
     assert.equal(texts(n[0])[0].text, 'Total 100');
-    assert.equal(content(s).length, 1);
+    assert.equal(content(s).length, 2);
+    assert.equal(caption(s), 'Total only (depth 0).');
 });
 test('a tidy tree', () => {
     const s = load('chart-tidytree');
@@ -106,4 +107,14 @@ test('errors are shown as text', () => {
 test('a sunburst of a whole circle is two half arcs', () => {
     const n = nodes(load('chart-sunburst-single'));
     assert.equal(shape(n[0], 'path').d, 'M480,207.5A125.5,125.5 0 1 1 480,458.5A125.5,125.5 0 1 1 480,207.5Z');
+});
+
+test('the sunburst is coloured by top-level group; zero leaves are not packed', () => {
+    for (const slug of ['chart-sunburst', 'chart-sunburst-three']) {
+        const fills = nodes(load(slug)).map(i => [i.target, shape(i, 'path').paint.fill]);
+        const a = new Set(fills.filter(([t]) => ['conf::r1', 'conf::r2', 'conf::r3'].includes(t) && slug === 'chart-sunburst-three' || ['conf::r1', 'conf::r2'].includes(t) && slug === 'chart-sunburst').map(([, f]) => f));
+        assert.deepEqual([...a], ['#337DB7'], slug);
+    }
+    assert.equal(nodes(load('chart-circlepack-zero')).length, 2);
+    assert.equal(nodes(load('chart-packedbubble-zero')).length, 2);
 });

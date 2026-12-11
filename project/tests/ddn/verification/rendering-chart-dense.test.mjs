@@ -79,17 +79,31 @@ test('a word cloud', () => {
     assert.equal(caption(s), 'Word size encodes weight; placement is deterministic and has no quantitative meaning.');
     assert.equal(cells(load('chart-wordcloud-one')).length, 1);
 });
-test('errors are shown as text, or not at all after the legend', () => {
+test('errors are shown as text', () => {
     for (const [slug, text] of [
         ['chart-heatmap-noseries', 'heatmap requires a series binding.'],
         ['chart-density-heatmap-flat', 'Density heatmap is UNKNOWN when either coordinate has zero range.'],
         ['chart-density-heatmap-bins', 'Density heatmap requires 2..60 bins per axis.'],
         ['chart-wordcloud-zero', 'Word clouds require at most 120 unique labels with positive weights.'],
         ['chart-wordcloud-duplicate', 'Word clouds require at most 120 unique labels with positive weights.'],
+        ['chart-heatmap-duplicate', 'Heatmap has duplicate category/series cells.'],
+        ['chart-heatmap-many', 'Heatmap is bounded to 60 by 60 cells.'],
+        ['chart-calendar-duplicate', 'Calendar has more than one value for a UTC day.'],
+        ['chart-calendar-century', 'Calendar span exceeds 100 years.'],
     ]) assert.equal(message(load(slug)), text, slug);
-    for (const slug of ['chart-heatmap-duplicate', 'chart-calendar-duplicate']) {
-        const c = content(load(slug));
-        assert.equal(c.length, 1, slug);
-        assert.equal(texts(c[0])[0].text, '1 → 2');
-    }
+});
+
+test('cell text is white on the darker half of the ramp, the ISO calendar lifts its month names, the word cloud names omitted words', () => {
+    const c = cells(load('chart-heatmap'));
+    const fills = c.map(i => texts(i)[0].style.fill);
+    assert.deepEqual(fills.map(f => f === '#ffffff'), [false, false, false, true]);
+    const v = views(load('chart-calendar-iso'));
+    assert.deepEqual(texts(v[8]).map(r => [r.text, r.y]), [['Feb 2026', 82]]);
+    assert.equal(texts(views(load('chart-calendar'))[8])[0].y, 98);
+    const w = load('chart-wordcloud-full');
+    const whole = texts(views(w).at(-1)).map(r => r.text).join(' ');
+    const omitted = whole.match(/Omitted \(no room\): (.*)\.$/)[1].split(', ');
+    assert.equal(cells(w).length + omitted.length, 40);
+    assert.ok(omitted.length > 0 && omitted.every(x => /^word\d\d$/.test(x)));
+    assert.equal(caption(load('chart-wordcloud')), 'Word size encodes weight; placement is deterministic and has no quantitative meaning.');
 });

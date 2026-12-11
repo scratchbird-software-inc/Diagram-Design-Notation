@@ -57,7 +57,9 @@ export function boundsOf(points: readonly (readonly [
     number,
     number
 ])[], padding = 0): Bounds { const xs = points.map(p => p[0]), ys = points.map(p => p[1]); const [x, right] = extent(xs), [y, bottom] = extent(ys); return { x: x - padding, y: y - padding, width: right - x + padding * 2, height: bottom - y + padding * 2 }; }
-export function colorScale(value: number, domain: readonly number[]): string { const t = Math.max(0, Math.min(1, domain[0] === domain[1] ? .5 : scale(domain, [0, 1])(value))); return `rgb(${Math.round(240 - 189 * t)},${Math.round(245 - 120 * t)},${Math.round(250 - 67 * t)})`; }
+/** The position of a value on a colour ramp, 0 to 1 (0.5 for a ramp of one value). */
+export const rampPosition = (value: number, domain: readonly number[]): number => Math.max(0, Math.min(1, domain[0] === domain[1] ? .5 : scale(domain, [0, 1])(value)));
+export function colorScale(value: number, domain: readonly number[]): string { const t = rampPosition(value, domain); return `rgb(${Math.round(240 - 189 * t)},${Math.round(245 - 120 * t)},${Math.round(250 - 67 * t)})`; }
 export function arcPath(cx: number, cy: number, radius: number, start: number, end: number, inner = 0): string {
     const p = (r: number, a: number) => `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
     if (end - start >= Math.PI * 2 - 1e-8) {

@@ -19,8 +19,8 @@ The dense charts draw **a surface of many small marks**: cells coloured by a val
   colour of `interpolate(lo, hi, i / 19)`, and the text `lo → hi` (the numbers with five significant digits, then ` unit` when `unit` is set) at `(226, 76)`, size 11.
   The domain `[lo, hi]` is the lowest and highest y (not zero-based) for the heatmap and the calendar, `[0, the fullest bin]` for the density heatmap (whose text always ends
   ` observations / bin`).
-- **Errors that arrive after the legend is drawn are not shown** (section 6, point 1): the legend is already an item, so the view's own message is not written. They are
-  diagnostics, and the chart shows only the legend.
+- **The checks come before the legend** (owner, 2026-12-10): a heatmap or a calendar that fails one (a repeated cell or day, more than 60 by 60 cells, a span over 100 years)
+  shows its message as text at (40, 82) like every other chart, and no legend.
 
 ## 2. Heatmap
 
@@ -31,7 +31,7 @@ cells.`, `chart-heatmap-duplicate`). A missing pair is simply blank (`chart-heat
 With `cw = plot.width / columns` and `rh = plot.height / rows` the items, in order, are: the **scale legend**; the **caption** `Color encodes cell value; missing category/series pairs are blank.`
 (it comes before the cells); one item for each **column**, whose text is the name at `(plot.x + (i + ½) × cw, plot.bottom + 16)`, size 11, centred; one for each **row**, the name at
 `(plot.x − 6, plot.y + (j + ½) × rh)` size 11, ending there (the rows from the top down); then one **cell** for each record, in order of the records, named `x, series: value`: the rectangle
-`(plot.x + i × cw, plot.y + j × rh, cw, rh)` filled with `colorScale(v, [lo, hi])`, outlined `#fff` 1 wide, with the value (five significant digits) centred at `(x + cw / 2, y + rh / 2 + 4)`, size 11.
+`(plot.x + i × cw, plot.y + j × rh, cw, rh)` filled with `colorScale(v, [lo, hi])`, outlined `#fff` 1 wide, with the value (five significant digits) centred at `(x + cw / 2, y + rh / 2 + 4)`, size 11, **white** when the cell's position on the ramp is above 0.5 (a tolerance of 10⁻⁹ above it) and the text colour otherwise (owner, 2026-12-10).
 
 ## 3. Density heatmap
 
@@ -55,7 +55,7 @@ The weeks start on **Monday**: `start` is the Monday on or before the earliest d
 
 1. the **scale legend**;
 2. seven **day names** `Mon` … `Sun`: the item `(plot.x − 32, plot.y + i × cell, 30, cell)`, the text at `(plot.x − 6, plot.y + (i + 0.65) × cell)`, size 10, ending there;
-3. a **month name** (`Mar 2026`, in English, UTC) for each week whose **Monday** is in a different month from that of the week before (the first week counts): the item `(plot.x + week × cell, plot.y − 24, cell, 20)`, the text at `(plot.x + week × cell, plot.y − 10)`, size 10;
+3. a **month name** (`Mar 2026`, in English, UTC) for each week whose **Monday** is in a different month from that of the week before (the first week counts): the item `(plot.x + week × cell, plot.y − 24, cell, 20)`, the text at `(plot.x + week × cell, plot.y − 10)`, size 10 (**16 higher** with `iso`, so that the week numbers do not overlap them: the item at `plot.y − 40` and the text at `plot.y − 26`);
 4. the **caption** `Monday-first calendar; UTC days; color encodes value; missing days are blank.`;
 5. with `iso` set, an item `ISO week YYYY-Www` for each week (the year and number of the **Thursday**'s ISO week) holding the text `Wn` (no leading zero) size 9, centred at `(plot.x + (week + ½) × cell, plot.y − 5)`;
 6. a **cell** for each record, in order of the records, named `YYYY-MM-DD: value`: the rectangle `(plot.x + column × cell, plot.y + row × cell, cell − 1, cell − 1)` filled with `colorScale(v, [lo, hi])`, outlined `#fff` 1 wide; it has no text.
@@ -71,7 +71,7 @@ The words are placed **largest first** (a tie by the word as text, then by the o
 with a warning (`Word w does not fit and is omitted.`, code `DDN-PJW04`).
 
 Each word is one item, in the order of placement: the box as its bounds and the text, size `size`, **bold** (weight 700), centred at `(box centre x, box y + height / 2 + 0.35 × size)`, in the colour `k mod 7` of the palette (`k` the word's position
-in the order of placement). The caption is `Word size encodes weight; placement is deterministic and has no quantitative meaning.`
+in the order of placement). The caption is `Word size encodes weight; placement is deterministic and has no quantitative meaning.`, followed by ` Omitted (no room): w, w.` naming the words that were left out when there are any (`chart-wordcloud-full`; owner, 2026-12-10).
 
 ## 6. Worked examples
 
@@ -84,14 +84,14 @@ All come from the conformance cases named above, tested by `rendering-chart-dens
 3. **A calendar** (`chart-calendar`; 27 February to 9 March 2026): `start` is Monday 23 February; there are 3 weeks (`cell` 28); 27 February (a Friday) is the cell (96, 220) 27 by 27; the month names `Feb 2026` at x = 96 and `Mar 2026` at x = 124.
    **With `iso`** (`chart-calendar-iso`) the week labels are `W9`, `W10`, `W11`; **over a year end** (`chart-calendar-year`; from Monday 29 December 2025) they are `W1`, `W2` and the month names `Dec 2025`, `Jan 2026`.
 4. **A word cloud** (`chart-wordcloud`; alpha 10, beta 6, gamma 4, delta 2, epsilon 1): `alpha` is size 58, box 157.42 by 75.4, the first at the centre of the plot; `beta` is size 48.308; the others follow the spiral.
-5. **Errors**: `chart-heatmap-noseries`, `chart-density-heatmap-flat`, `-bins`, `chart-wordcloud-zero` and `-duplicate` show their message at (40, 82); `chart-heatmap-duplicate` and `chart-calendar-duplicate` show **only the scale legend**.
+5. **Errors**: `chart-heatmap-noseries`, `chart-density-heatmap-flat`, `-bins`, `chart-wordcloud-zero` and `-duplicate` show their message at (40, 82); `chart-heatmap-duplicate`, `-many`, `chart-calendar-duplicate` and `-century` now show their message too.
 
-## Open points for the owner
+## Decisions of the owner (2026-12-10) on the open points of the first version
 
-1. **An error after the legend shows no message**: a repeated heatmap cell, a heatmap of more than 60 by 60, a calendar day repeated or a span over 100 years leaves the view with the legend alone and the reason only in the diagnostics. The legend could be drawn after the checks.
-2. **The cell text is always dark**: the value on a deep blue cell is dark grey on dark blue and is hard to read.
-3. **The calendar's week labels (`iso`) are drawn over the month names** (the week labels at 5 above the grid, the month names at 10 above it), so on the weeks where both appear they overlap.
-4. **A month is named from the Monday of its week**, so a week that starts in February and ends in March is labelled February.
-5. **The word cloud depends on the font's measure** of each word, so the placement is exact only when the same measure is used; the conformance set fixes it with its recorded widths.
-6. **The word cloud drops words silently in the picture** (a warning in the diagnostics only) when the spiral finds no room.
-7. **The heatmap has no row or column titles and no way to sort them**; they are in order of first appearance.
+1. **The checks come before the legend**, so every error shows its message (section 1).
+2. **The cell text is white on the darker half of the ramp** (section 2).
+3. **With `iso` the month names are 16 higher** (section 4).
+4. **A calendar month is named from the Monday of its week**, as intended.
+5. **The word cloud depends on the font's measure**, as intended: the conformance set records the widths.
+6. **The caption names the words that were left out** (section 5).
+7. **The heatmap has no row or column titles and no sorting**, as intended.

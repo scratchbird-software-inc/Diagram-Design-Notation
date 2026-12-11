@@ -1,0 +1,489 @@
+{
+ "case": "378-chart-violin-one",
+ "title": "A violin group of one value is drawn as its median",
+ "rules": [
+  "rendering-chart-distributions §3"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 710
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 710
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chart.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A violin group of one value is drawn as its median",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,680H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chart.basic@1",
+       "x": 20,
+       "y": 698,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 85,
+    "width": 848,
+    "height": 519
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "value",
+       "x": 96,
+       "y": 96,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,108V576H896",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M96,576H896",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "-2.2595",
+       "x": 90,
+       "y": 580,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,482.4H896",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "-0.15569",
+       "x": 90,
+       "y": 486.4,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,388.8H896",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1.9481",
+       "x": 90,
+       "y": 392.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,295.2H896",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "4.0519",
+       "x": 90,
+       "y": 299.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,201.6H896",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "6.1557",
+       "x": 90,
+       "y": 205.6,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,108H896",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "8.2595",
+       "x": 90,
+       "y": 112,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M96,475.473H896",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A",
+       "x": 296,
+       "y": 594,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "B",
+       "x": 696,
+       "y": 594,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 626,
+    "width": 364.756,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Gaussian KDE; common density scale; median and interquartile range.",
+       "x": 48,
+       "y": 638,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#53657D"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 116,
+    "y": 108,
+    "width": 360,
+    "height": 504.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 292,
+      "y": 293.509,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#fff",
+      "stroke": "#334155",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "n=1",
+       "x": 296,
+       "y": 610,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 516,
+    "y": 108,
+    "width": 360,
+    "height": 504.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M695.273,576L694.829,568.2L694.158,560.4L693.174,552.6L691.771,544.8L689.824,537L687.195,529.2L683.744,521.4L679.337,513.6L673.864,505.8L667.253,498L659.489,490.2L650.621,482.4L640.773,474.6L630.139,466.8L618.972,459L607.571,451.2L596.253,443.4L585.329,435.6L575.076,427.8L565.72,420L557.42,412.2L550.262,404.4L544.265,396.6L539.385,388.8L535.54,381L532.618,373.2L530.502,365.4L529.08,357.6L528.265,349.8L528,342L528.265,334.2L529.08,326.4L530.502,318.6L532.618,310.8L535.54,303L539.385,295.2L544.265,287.4L550.262,279.6L557.42,271.8L565.72,264L575.076,256.2L585.329,248.4L596.253,240.6L607.571,232.8L618.972,225L630.139,217.2L640.773,209.4L650.621,201.6L659.489,193.8L667.253,186L673.864,178.2L679.337,170.4L683.744,162.6L687.195,154.8L689.824,147L691.771,139.2L693.174,131.4L694.158,123.6L694.829,115.8L695.273,108L696.727,108L697.171,115.8L697.842,123.6L698.826,131.4L700.229,139.2L702.176,147L704.805,154.8L708.256,162.6L712.663,170.4L718.136,178.2L724.747,186L732.511,193.8L741.379,201.6L751.227,209.4L761.861,217.2L773.028,225L784.429,232.8L795.747,240.6L806.671,248.4L816.924,256.2L826.28,264L834.58,271.8L841.738,279.6L847.735,287.4L852.615,295.2L856.46,303L859.382,310.8L861.498,318.6L862.92,326.4L863.735,334.2L864,342L863.735,349.8L862.92,357.6L861.498,365.4L859.382,373.2L856.46,381L852.615,388.8L847.735,396.6L841.738,404.4L834.58,412.2L826.28,420L816.924,427.8L806.671,435.6L795.747,443.4L784.429,451.2L773.028,459L761.861,466.8L751.227,474.6L741.379,482.4L732.511,490.2L724.747,498L718.136,505.8L712.663,513.6L708.256,521.4L704.805,529.2L702.176,537L700.229,544.8L698.826,552.6L697.842,560.4L697.171,568.2L696.727,576Z",
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "#34976E",
+      "stroke-width": 2,
+      "fill-opacity": 0.2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M696,386.491V297.509",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 692,
+      "y": 338,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#fff",
+      "stroke": "#334155",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "n=5",
+       "x": 696,
+       "y": 610,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
