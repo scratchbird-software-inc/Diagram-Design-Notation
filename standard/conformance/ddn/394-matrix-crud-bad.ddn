@@ -1,0 +1,50 @@
+version ddn-next-1
+
+element "conf::row1" as "analysis.task"
+    with
+        id "conf::row1"
+        title "Place order"
+
+element "conf::col1" as "entity"
+    with
+        id "conf::col1"
+        title "Order"
+
+relation "conf::cell1" as "analysis.access"
+    with
+        id "conf::cell1"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_assignment
+                code "CX"
+
+view "view" as "matrix.crud@1"
+    with
+        id "view"
+        title "A letter other than C, R, U, D is an error"
+        selection
+            include
+                item
+                    id "conf::row1"
+                item
+                    id "conf::col1"
+                item
+                    id "conf::cell1"
+        projection
+            options
+                rows
+                    item
+                        id "conf::row1"
+                columns
+                    item
+                        id "conf::col1"
+                relation "analysis.access"
+                value "metadata.x_assignment.code"
+        background
+            color "#ffffff"

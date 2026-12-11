@@ -1,0 +1,86 @@
+version ddn-next-1
+
+element "conf::row1" as "activity"
+    with
+        id "conf::row1"
+        title "Release 1"
+
+element "conf::row2" as "activity"
+    with
+        id "conf::row2"
+        title "Release 2"
+
+element "conf::col1" as "object"
+    with
+        id "conf::col1"
+        title "Join"
+
+element "conf::s1" as "analysis.task"
+    with
+        id "conf::s1"
+        title "Sign up"
+
+relation "conf::cell1" as "assoc"
+    with
+        id "conf::cell1"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_story
+                task
+                    id "conf::s1"
+
+relation "conf::cell2" as "assoc"
+    with
+        id "conf::cell2"
+        title "b"
+        endpoints
+            item
+                definition
+                    id "conf::row2"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_story
+                task
+                    id "conf::s1"
+
+view "view" as "matrix.storymap@1"
+    with
+        id "view"
+        title "A story in two cells is an error"
+        selection
+            include
+                item
+                    id "conf::row1"
+                item
+                    id "conf::row2"
+                item
+                    id "conf::col1"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::cell1"
+                item
+                    id "conf::cell2"
+        projection
+            options
+                rows
+                    item
+                        id "conf::row1"
+                    item
+                        id "conf::row2"
+                columns
+                    item
+                        id "conf::col1"
+                relation "assoc"
+                value "value"
+        background
+            color "#ffffff"

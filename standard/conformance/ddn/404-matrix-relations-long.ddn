@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::row1" as "record"
+    with
+        id "conf::row1"
+        title "Customer onboarding and identity verification"
+
+element "conf::col1" as "record"
+    with
+        id "conf::col1"
+        title "Quarterly reconciliation of intercompany balances"
+
+element "conf::col2" as "record"
+    with
+        id "conf::col2"
+        title "Stock"
+
+relation "conf::cell1" as "assoc"
+    with
+        id "conf::cell1"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_record
+                value "x"
+
+view "view" as "matrix.relations@1"
+    with
+        id "view"
+        title "A long row title widens the heading column; a long column title wraps"
+        selection
+            include
+                item
+                    id "conf::row1"
+                item
+                    id "conf::col1"
+                item
+                    id "conf::col2"
+                item
+                    id "conf::cell1"
+        projection
+            options
+                rows
+                    item
+                        id "conf::row1"
+                columns
+                    item
+                        id "conf::col1"
+                    item
+                        id "conf::col2"
+                relation "assoc"
+        background
+            color "#ffffff"

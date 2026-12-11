@@ -1,0 +1,116 @@
+version ddn-next-1
+
+element "conf::row1" as "analysis.task"
+    with
+        id "conf::row1"
+        title "Draft the plan"
+
+element "conf::row2" as "analysis.task"
+    with
+        id "conf::row2"
+        title "Review the plan"
+
+element "conf::col1" as "analysis.role"
+    with
+        id "conf::col1"
+        title "Ada"
+
+element "conf::col2" as "analysis.role"
+    with
+        id "conf::col2"
+        title "Grace"
+
+relation "conf::cell1" as "analysis.assignment"
+    with
+        id "conf::cell1"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_assignment
+                code "A"
+
+relation "conf::cell2" as "analysis.assignment"
+    with
+        id "conf::cell2"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col2"
+        metadata
+            x_assignment
+                code "A"
+
+relation "conf::cell3" as "analysis.assignment"
+    with
+        id "conf::cell3"
+        endpoints
+            item
+                definition
+                    id "conf::row2"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_assignment
+                code "A"
+
+relation "conf::cell4" as "analysis.assignment"
+    with
+        id "conf::cell4"
+        endpoints
+            item
+                definition
+                    id "conf::row2"
+            item
+                definition
+                    id "conf::col2"
+        metadata
+            x_assignment
+                code "R"
+
+view "view" as "matrix.raci@1"
+    with
+        id "view"
+        title "A row with two A is a warning"
+        selection
+            include
+                item
+                    id "conf::row1"
+                item
+                    id "conf::row2"
+                item
+                    id "conf::col1"
+                item
+                    id "conf::col2"
+                item
+                    id "conf::cell1"
+                item
+                    id "conf::cell2"
+                item
+                    id "conf::cell3"
+                item
+                    id "conf::cell4"
+        projection
+            options
+                rows
+                    item
+                        id "conf::row1"
+                    item
+                        id "conf::row2"
+                columns
+                    item
+                        id "conf::col1"
+                    item
+                        id "conf::col2"
+                relation "analysis.assignment"
+                value "metadata.x_assignment.code"
+        background
+            color "#ffffff"

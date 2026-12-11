@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 386,
+ "count": 425,
  "cases": [
   {
    "name": "001-card-short",
@@ -3100,6 +3100,318 @@
     "rendering-chart-pie §6"
    ],
    "items": 2
+  },
+  {
+   "name": "387-matrix-raci",
+   "title": "A RACI matrix of three activities and three roles",
+   "rules": [
+    "rendering-matrices §3"
+   ],
+   "items": 18
+  },
+  {
+   "name": "388-matrix-raci-two-a",
+   "title": "A row with two A is a warning",
+   "rules": [
+    "rendering-matrices §3"
+   ],
+   "items": 11
+  },
+  {
+   "name": "389-matrix-raci-no-r",
+   "title": "A row with no R is a warning",
+   "rules": [
+    "rendering-matrices §3"
+   ],
+   "items": 11
+  },
+  {
+   "name": "390-matrix-raci-bad",
+   "title": "An assignment other than R, A, C or I is an error",
+   "rules": [
+    "rendering-matrices §3"
+   ],
+   "items": 11
+  },
+  {
+   "name": "391-matrix-raci-duplicate",
+   "title": "Two assignments in one cell are an error",
+   "rules": [
+    "rendering-matrices §3"
+   ],
+   "items": 11
+  },
+  {
+   "name": "392-matrix-raci-join",
+   "title": "RACI cannot join duplicates",
+   "rules": [
+    "rendering-matrices §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "393-matrix-crud",
+   "title": "A CRUD matrix",
+   "rules": [
+    "rendering-matrices §4"
+   ],
+   "items": 14
+  },
+  {
+   "name": "394-matrix-crud-bad",
+   "title": "A letter other than C, R, U, D is an error",
+   "rules": [
+    "rendering-matrices §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "395-matrix-crud-repeat",
+   "title": "A repeated letter is an error",
+   "rules": [
+    "rendering-matrices §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "396-matrix-relations",
+   "title": "A relationship matrix: values and an empty cell",
+   "rules": [
+    "rendering-matrices §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "397-matrix-relations-title",
+   "title": "A cell without a value shows the title of its relation",
+   "rules": [
+    "rendering-matrices §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "398-matrix-relations-join",
+   "title": "Two relations in a cell are joined with a slash",
+   "rules": [
+    "rendering-matrices §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "399-matrix-relations-first",
+   "title": "duplicates first keeps the first",
+   "rules": [
+    "rendering-matrices §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "400-matrix-relations-last",
+   "title": "duplicates last keeps the last",
+   "rules": [
+    "rendering-matrices §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "401-matrix-relations-sum",
+   "title": "duplicates sum adds the values",
+   "rules": [
+    "rendering-matrices §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "402-matrix-relations-sum-text",
+   "title": "duplicates sum of text is an error",
+   "rules": [
+    "rendering-matrices §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "403-matrix-relations-error",
+   "title": "duplicates error (the default) rejects two relations in a cell",
+   "rules": [
+    "rendering-matrices §5"
+   ],
+   "items": 11
+  },
+  {
+   "name": "404-matrix-relations-long",
+   "title": "A long row title widens the heading column; a long column title wraps",
+   "rules": [
+    "rendering-matrices §2"
+   ],
+   "items": 8
+  },
+  {
+   "name": "405-matrix-heatmap",
+   "title": "A heatmap matrix: numeric ramp, a missing cell and the scale",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "406-matrix-heatmap-domain",
+   "title": "A declared domain fixes the ends of the ramp",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "407-matrix-heatmap-diverging",
+   "title": "The diverging scale",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "408-matrix-heatmap-colors",
+   "title": "Declared colours replace the ramp ends",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "409-matrix-heatmap-categorical",
+   "title": "A categorical heatmap in the order of its labels",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "410-matrix-heatmap-categorical-unknown",
+   "title": "A value outside the declared labels is an error",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "411-matrix-heatmap-threshold",
+   "title": "A threshold heatmap with three bands from a range",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "412-matrix-heatmap-boundaries",
+   "title": "A threshold heatmap with declared boundaries",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "413-matrix-heatmap-outside",
+   "title": "A value outside the declared domain is an error",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 12
+  },
+  {
+   "name": "414-matrix-heatmap-two",
+   "title": "Two relations in an encoded cell are an error",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 2
+  },
+  {
+   "name": "415-matrix-heatmap-mode",
+   "title": "An unknown mode is an error",
+   "rules": [
+    "rendering-matrices §6"
+   ],
+   "items": 2
+  },
+  {
+   "name": "416-matrix-bcg",
+   "title": "A growth and share matrix",
+   "rules": [
+    "rendering-matrices §7"
+   ],
+   "items": 11
+  },
+  {
+   "name": "417-matrix-ansoff",
+   "title": "A product and market matrix",
+   "rules": [
+    "rendering-matrices §7"
+   ],
+   "items": 11
+  },
+  {
+   "name": "418-matrix-tows",
+   "title": "A TOWS strategy matrix with two notes in a cell",
+   "rules": [
+    "rendering-matrices §7"
+   ],
+   "items": 11
+  },
+  {
+   "name": "419-matrix-bcg-three",
+   "title": "A strategy matrix needs exactly two rows and two columns",
+   "rules": [
+    "rendering-matrices §7"
+   ],
+   "items": 2
+  },
+  {
+   "name": "420-matrix-storymap",
+   "title": "A story map: releases by backbone activities, two stories in one cell",
+   "rules": [
+    "rendering-matrices §8"
+   ],
+   "items": 14
+  },
+  {
+   "name": "421-matrix-storymap-note",
+   "title": "A story that is not an analysis.task is an error",
+   "rules": [
+    "rendering-matrices §8"
+   ],
+   "items": 6
+  },
+  {
+   "name": "422-matrix-storymap-twice",
+   "title": "A story in two cells is an error",
+   "rules": [
+    "rendering-matrices §8"
+   ],
+   "items": 8
+  },
+  {
+   "name": "423-matrix-no-relation",
+   "title": "Without a relation role the view is an error",
+   "rules": [
+    "rendering-matrices §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "424-matrix-columns-many",
+   "title": "More than 40 columns are an error",
+   "rules": [
+    "rendering-matrices §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "425-matrix-relations-width",
+   "title": "A declared width spreads the cells",
+   "rules": [
+    "rendering-matrices §2"
+   ],
+   "items": 11
   }
  ]
 }

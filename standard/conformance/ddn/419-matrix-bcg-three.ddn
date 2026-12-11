@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::row1" as "record"
+    with
+        id "conf::row1"
+        title "High growth"
+        metadata
+            x_category
+                axis "growth"
+                level "high"
+
+element "conf::row2" as "record"
+    with
+        id "conf::row2"
+        title "Low growth"
+        metadata
+            x_category
+                axis "growth"
+                level "low"
+
+element "conf::row3" as "record"
+    with
+        id "conf::row3"
+        title "None"
+        metadata
+            x_category
+                axis "growth"
+                level "none"
+
+element "conf::col1" as "record"
+    with
+        id "conf::col1"
+        title "High share"
+        metadata
+            x_category
+                axis "share"
+                level "high"
+
+element "conf::col2" as "record"
+    with
+        id "conf::col2"
+        title "Low share"
+        metadata
+            x_category
+                axis "share"
+                level "low"
+
+relation "conf::cell1" as "assoc"
+    with
+        id "conf::cell1"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "conf::row1"
+            item
+                definition
+                    id "conf::col1"
+        metadata
+            x_record
+                value "Star"
+
+view "view" as "matrix.bcg@1"
+    with
+        id "view"
+        title "A strategy matrix needs exactly two rows and two columns"
+        selection
+            include
+                item
+                    id "conf::row1"
+                item
+                    id "conf::row2"
+                item
+                    id "conf::row3"
+                item
+                    id "conf::col1"
+                item
+                    id "conf::col2"
+                item
+                    id "conf::cell1"
+        projection
+            options
+                rows
+                    item
+                        id "conf::row1"
+                    item
+                        id "conf::row2"
+                    item
+                        id "conf::row3"
+                columns
+                    item
+                        id "conf::col1"
+                    item
+                        id "conf::col2"
+                relation "assoc"
+        background
+            color "#ffffff"
