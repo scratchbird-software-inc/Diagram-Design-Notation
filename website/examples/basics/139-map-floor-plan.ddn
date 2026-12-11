@@ -1,0 +1,117 @@
+version ddn-next-1
+
+element "geography" as "record"
+    with
+        id "geography"
+        title "Geography"
+        metadata
+            x_record
+                geography
+                    type "FeatureCollection"
+                    features
+                        item
+                            type "Feature"
+                            id "Hall"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item 0
+                                            item 0
+                                        item
+                                            item 40
+                                            item 0
+                                        item
+                                            item 40
+                                            item 25
+                                        item
+                                            item 0
+                                            item 25
+                                        item
+                                            item 0
+                                            item 0
+                        item
+                            type "Feature"
+                            id "Store"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item 40
+                                            item 0
+                                        item
+                                            item 50
+                                            item 0
+                                        item
+                                            item 50
+                                            item 25
+                                        item
+                                            item 40
+                                            item 25
+                                        item
+                                            item 40
+                                            item 0
+                        item
+                            type "Feature"
+                            id "Door"
+                            properties
+                            geometry
+                                type "Point"
+                                coordinates
+                                    item 20
+                                    item 0
+
+element "r1" as "record"
+    with
+        id "r1"
+        title "Desk A"
+        metadata
+            x_record
+                x 8
+                y 18
+                people 4
+
+element "r2" as "record"
+    with
+        id "r2"
+        title "Desk B"
+        metadata
+            x_record
+                x 28
+                y 18
+                people 8
+
+element "r3" as "record"
+    with
+        id "r3"
+        title "Meeting corner"
+        metadata
+            x_record
+                x 30
+                y 6
+                people 12
+
+view "view" as "geo.symbols@1"
+    with
+        id "view"
+        title "A floor plan in plain coordinates (metres), with sized markers"
+        selection
+            include empty list
+        projection
+            options
+                geography "geography"
+                records
+                    item
+                        id "r1"
+                    item
+                        id "r2"
+                    item
+                        id "r3"
+                method "cartesian"
+                size "people"
+        background
+            color "#ffffff"

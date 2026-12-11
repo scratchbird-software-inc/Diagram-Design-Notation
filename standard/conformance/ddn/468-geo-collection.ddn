@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "geography" as "record"
+    with
+        id "geography"
+        title "Geography"
+        metadata
+            x_record
+                geography
+                    type "FeatureCollection"
+                    features
+                        item
+                            type "Feature"
+                            properties
+                                name "Pair"
+                            geometry
+                                type "GeometryCollection"
+                                geometries
+                                    item
+                                        type "Polygon"
+                                        coordinates
+                                            item
+                                                item
+                                                    item 0
+                                                    item 0
+                                                item
+                                                    item 10
+                                                    item 0
+                                                item
+                                                    item 10
+                                                    item 10
+                                                item
+                                                    item 0
+                                                    item 10
+                                                item
+                                                    item 0
+                                                    item 0
+                                    item
+                                        type "Point"
+                                        coordinates
+                                            item 30
+                                            item 5
+
+view "view" as "geo.outline@1"
+    with
+        id "view"
+        title "A geometry collection and a feature named by its properties"
+        selection
+            include
+        projection
+            options
+                geography "geography"
+        background
+            color "#ffffff"

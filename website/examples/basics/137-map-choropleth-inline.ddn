@@ -1,0 +1,175 @@
+version ddn-next-1
+
+element "geography" as "record"
+    with
+        id "geography"
+        title "Geography"
+        metadata
+            x_record
+                geography
+                    type "FeatureCollection"
+                    features
+                        item
+                            type "Feature"
+                            id "North"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item -20
+                                            item 10
+                                        item
+                                            item 10
+                                            item 10
+                                        item
+                                            item 10
+                                            item 35
+                                        item
+                                            item -20
+                                            item 35
+                                        item
+                                            item -20
+                                            item 10
+                        item
+                            type "Feature"
+                            id "East"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item 20
+                                            item -20
+                                        item
+                                            item 60
+                                            item -20
+                                        item
+                                            item 60
+                                            item 10
+                                        item
+                                            item 20
+                                            item 10
+                                        item
+                                            item 20
+                                            item -20
+                        item
+                            type "Feature"
+                            id "South"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item -60
+                                            item -40
+                                        item
+                                            item -30
+                                            item -40
+                                        item
+                                            item -45
+                                            item -10
+                                        item
+                                            item -60
+                                            item -40
+                        item
+                            type "Feature"
+                            id "Lagoon"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item -10
+                                            item -35
+                                        item
+                                            item 20
+                                            item -35
+                                        item
+                                            item 20
+                                            item -17
+                                        item
+                                            item -10
+                                            item -17
+                                        item
+                                            item -10
+                                            item -35
+                                    item
+                                        item
+                                            item -2
+                                            item -30
+                                        item
+                                            item 12
+                                            item -30
+                                        item
+                                            item 12
+                                            item -22
+                                        item
+                                            item -2
+                                            item -22
+                                        item
+                                            item -2
+                                            item -30
+
+element "r1" as "record"
+    with
+        id "r1"
+        title "North"
+        metadata
+            x_record
+                region "North"
+                visitors 120
+
+element "r2" as "record"
+    with
+        id "r2"
+        title "East"
+        metadata
+            x_record
+                region "East"
+                visitors 310
+
+element "r3" as "record"
+    with
+        id "r3"
+        title "South"
+        metadata
+            x_record
+                region "South"
+                visitors 45
+
+element "r4" as "record"
+    with
+        id "r4"
+        title "Lagoon"
+        metadata
+            x_record
+                region "Lagoon"
+                visitors 210
+
+view "view" as "geo.choropleth@1"
+    with
+        id "view"
+        title "Visitors by island, from GeoJSON written in the file"
+        selection
+            include empty list
+        projection
+            options
+                geography "geography"
+                records
+                    item
+                        id "r1"
+                    item
+                        id "r2"
+                    item
+                        id "r3"
+                    item
+                        id "r4"
+                value "visitors"
+                unit "thousand visitors"
+        background
+            color "#ffffff"

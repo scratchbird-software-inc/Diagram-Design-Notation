@@ -38,7 +38,8 @@ function ddnText(c, index) {
     const view = c.slug, viewId = 'view';
     const lines = ['version ddn-next-1', ''];
     for (const e of c.elements ?? []) {
-        lines.push(`element ${quote(NS + e.id)} as ${quote(e.role)}`, '    with', `        id ${quote(NS + e.id)}`);
+        const eid = e.plain ? e.id : NS + e.id; // a plain id has no namespace: a geography is named by its id, and the namespace delimiter is the delimiter of a file name
+        lines.push(`element ${quote(eid)} as ${quote(e.role)}`, '    with', `        id ${quote(eid)}`);
         if (e.title !== undefined) lines.push(`        title ${quote(e.title)}`);
         emitObject(e.def ?? {}, 2, lines); lines.push('');
     }

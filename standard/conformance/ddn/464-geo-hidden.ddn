@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "geography" as "record"
+    with
+        id "geography"
+        title "Geography"
+        metadata
+            x_record
+                geography
+                    type "FeatureCollection"
+                    features
+                        item
+                            type "Feature"
+                            id "Near"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item -20
+                                            item -10
+                                        item
+                                            item 10
+                                            item -10
+                                        item
+                                            item 10
+                                            item 10
+                                        item
+                                            item -20
+                                            item 10
+                                        item
+                                            item -20
+                                            item -10
+                        item
+                            type "Feature"
+                            id "Far"
+                            properties
+                            geometry
+                                type "Polygon"
+                                coordinates
+                                    item
+                                        item
+                                            item 150
+                                            item -10
+                                        item
+                                            item 170
+                                            item -10
+                                        item
+                                            item 170
+                                            item 10
+                                        item
+                                            item 150
+                                            item 10
+                                        item
+                                            item 150
+                                            item -10
+
+view "view" as "geo.outline@1"
+    with
+        id "view"
+        title "On the globe, the far side is not drawn"
+        selection
+            include
+        projection
+            options
+                geography "geography"
+                method "orthographic"
+        background
+            color "#ffffff"

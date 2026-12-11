@@ -592,4 +592,47 @@ timeline('timeline-filter', 'Records can be filtered', ['rendering-timelines §2
 timeline('timeline-dependency', 'A dependency joins the end of one interval to the start of another', ['rendering-timelines §8'], PLAN, { dependencies: [{ id: NS + 'd1' }, { id: NS + 'd2' }] }, { relations: [rel('d1', 'depends', 't1', 't2', 'Design before build'), rel('d2', 'depends', 't2', 't3', 'Build before test')] });
 timeline('timeline-dependency-outside', 'A dependency whose end is not drawn is an error', ['rendering-timelines §8'], PLAN.slice(0, 2), { dependencies: [{ id: NS + 'd1' }] }, { relations: [rel('d1', 'depends', 't2', 't3', 'Build before test')], hidden: [el('t3', 'record', 'Test', { def: { metadata: { x_record: PLAN[2] } } })] });
 
+// 36. Maps (rendering-maps).
+const GEO_ID = 'geography';
+const geo = (slug, title, rules, profile, geography, options = {}, rows = [], extra = {}) => add(slug, title, rules, { profile, elements: [el(GEO_ID, 'record', 'Geography', { plain: true, hidden: true, def: { metadata: { x_record: { geography } } } }), ...rows.map((r, i) => el('r' + (i + 1), 'record', String(r.region ?? r.name ?? 'Record ' + (i + 1)), { def: { metadata: { x_record: r } } }))], view: { projection: { options: { geography: GEO_ID, ...(rows.length ? { records: rows.map((_, i) => ({ id: NS + 'r' + (i + 1) })) } : {}), ...options } } }, ...extra });
+const feat = (id, geometry, properties = {}) => ({ type: 'Feature', ...(id === undefined ? {} : { id }), properties, geometry });
+const FC = (...features) => ({ type: 'FeatureCollection', features });
+const poly = (ring, ...holes) => ({ type: 'Polygon', coordinates: [ring, ...holes] });
+const sq = (x, y, w, h = w) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+const LAND = FC(feat('A', poly(sq(-20, 10, 30, 25))), feat('B', poly(sq(20, -20, 40, 30))), feat('C', poly([[-60, -40], [-30, -40], [-45, -10], [-60, -40]])));
+geo('geo-outline', 'Outlines in the default Mercator projection', ['rendering-maps §3'], 'geo.outline@1', LAND);
+for (const m of ['equirectangular', 'albers', 'orthographic', 'equalEarth']) geo('geo-projection-' + m.toLowerCase(), 'Outlines in the ' + m + ' projection', ['rendering-maps §2'], 'geo.outline@1', LAND, { method: m });
+geo('geo-graticule', 'A graticule under the outlines', ['rendering-maps §3'], 'geo.outline@1', LAND, { method: 'equirectangular', graticule: true });
+geo('geo-graticule-ortho', 'A graticule on the globe stops at the horizon', ['rendering-maps §3'], 'geo.outline@1', LAND, { method: 'orthographic', graticule: true });
+geo('geo-hole', 'A polygon with a hole is drawn with the even-odd rule', ['rendering-maps §3'], 'geo.outline@1', FC(feat('Ring', poly(sq(0, 0, 40), sq(10, 10, 20)))));
+geo('geo-multi', 'Several polygons, a line and points', ['rendering-maps §3'], 'geo.outline@1', FC(feat('Islands', { type: 'MultiPolygon', coordinates: [[sq(0, 0, 10)], [sq(20, 5, 10)]] }), feat('Road', { type: 'LineString', coordinates: [[-10, -10], [0, -5], [15, -12]] }), feat('Towns', { type: 'MultiPoint', coordinates: [[-5, 5], [5, 20]] })));
+geo('geo-antimeridian', 'A polygon across the antimeridian is split', ['rendering-maps §4'], 'geo.outline@1', FC(feat('Pacific', poly([[170, -10], [-170, -10], [-170, 10], [170, 10], [170, -10]]))), { method: 'equirectangular' });
+geo('geo-line-antimeridian', 'A line across the antimeridian is split', ['rendering-maps §4'], 'geo.outline@1', FC(feat('Flight', { type: 'LineString', coordinates: [[170, 20], [-170, 30]] })), { method: 'equirectangular' });
+geo('geo-hidden', 'On the globe, the far side is not drawn', ['rendering-maps §4'], 'geo.outline@1', FC(feat('Near', poly(sq(-20, -10, 30, 20))), feat('Far', poly(sq(150, -10, 20, 20)))), { method: 'orthographic' });
+geo('geo-invisible', 'Nothing visible in the projection is an error', ['rendering-maps §4'], 'geo.outline@1', FC(feat('Far', poly(sq(150, -10, 20, 20)))), { method: 'orthographic' });
+geo('geo-cartesian', 'Cartesian: plain x and y, y up', ['rendering-maps §2'], 'geo.outline@1', FC(feat('Plan', poly([[0, 0], [400, 0], [400, 250], [0, 250], [0, 0]])), feat('Door', { type: 'Point', coordinates: [200, 0] })), { method: 'cartesian' });
+geo('geo-cartesian-large', 'Cartesian values outside longitude and latitude', ['rendering-maps §2'], 'geo.outline@1', FC(feat('Hall', poly([[0, 0], [5000, 0], [5000, 2000], [0, 2000], [0, 0]]))), { method: 'cartesian' });
+geo('geo-collection', 'A geometry collection and a feature named by its properties', ['rendering-maps §5'], 'geo.outline@1', { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { name: 'Pair' }, geometry: { type: 'GeometryCollection', geometries: [poly(sq(0, 0, 10)), { type: 'Point', coordinates: [30, 5] }] } }] });
+const DATA = [{ region: 'A', value: 10 }, { region: 'B', value: 30 }, { region: 'C', value: 20 }];
+geo('geo-choropleth', 'A choropleth: the colour follows the value', ['rendering-maps §6'], 'geo.choropleth@1', LAND, { value: 'value' }, DATA);
+geo('geo-choropleth-unit', 'A unit follows the legend', ['rendering-maps §6'], 'geo.choropleth@1', LAND, { value: 'value', unit: 'people per km²' }, DATA);
+geo('geo-choropleth-keys', 'The key and value fields can be named', ['rendering-maps §6'], 'geo.choropleth@1', LAND, { x: 'code', y: 'score' }, [{ code: 'A', score: 1 }, { code: 'B', score: 4 }, { code: 'C', score: 2 }]);
+geo('geo-choropleth-gaps', 'A feature without a record is neutral; a record without a feature is reported', ['rendering-maps §6'], 'geo.choropleth@1', LAND, { value: 'value' }, [{ region: 'A', value: 10 }, { region: 'B', value: 30 }, { region: 'Z', value: 5 }]);
+geo('geo-choropleth-one', 'One value gives a one-colour scale', ['rendering-maps §6'], 'geo.choropleth@1', LAND, { value: 'value' }, [{ region: 'A', value: 10 }]);
+geo('geo-choropleth-duplicate', 'Two records for a feature are an error', ['rendering-maps §6'], 'geo.choropleth@1', LAND, { value: 'value' }, [{ region: 'A', value: 10 }, { region: 'A', value: 12 }]);
+geo('geo-choropleth-text', 'A value that is not a number is an error', ['rendering-maps §6'], 'geo.choropleth@1', LAND, { value: 'value' }, [{ region: 'A', value: 'high' }]);
+const CITIES = [{ name: 'North', longitude: -10, latitude: 25, size: 400 }, { name: 'East', longitude: 40, latitude: -5, size: 100 }, { name: 'South', longitude: -45, latitude: -30, size: 25 }];
+geo('geo-symbols', 'Symbols mark coordinates', ['rendering-maps §7'], 'geo.symbols@1', LAND, {}, CITIES);
+geo('geo-symbols-size', 'Symbol area follows a size field, with a scale', ['rendering-maps §7'], 'geo.symbols@1', LAND, { size: 'size' }, CITIES);
+geo('geo-symbols-cartesian', 'Cartesian symbols', ['rendering-maps §7'], 'geo.symbols@1', FC(feat('Plan', poly([[0, 0], [400, 0], [400, 250], [0, 250], [0, 0]]))), { method: 'cartesian', size: 'size' }, [{ x: 100, y: 50, size: 4 }, { x: 300, y: 200, size: 16 }]);
+geo('geo-symbols-hidden', 'A symbol on the far side of the globe is not drawn', ['rendering-maps §7'], 'geo.symbols@1', LAND, { method: 'orthographic' }, [{ longitude: 0, latitude: 0 }, { longitude: 170, latitude: 0 }]);
+geo('geo-symbols-range', 'A longitude outside the range is an error for that symbol', ['rendering-maps §7'], 'geo.symbols@1', LAND, {}, [{ longitude: 200, latitude: 0 }, { longitude: 10, latitude: 20 }]);
+geo('geo-symbols-negative', 'A negative size is an error for that symbol', ['rendering-maps §7'], 'geo.symbols@1', LAND, { size: 'size' }, [{ longitude: 0, latitude: 0, size: -4 }, { longitude: 10, latitude: 20, size: 4 }]);
+geo('geo-missing', 'A geography that is not supplied is an error', ['rendering-maps §1'], 'geo.outline@1', undefined);
+geo('geo-badjson', 'A geography that is not valid JSON is an error', ['rendering-maps §5'], 'geo.outline@1', '{not json');
+geo('geo-range', 'A longitude outside -180 to 180 is an error', ['rendering-maps §5'], 'geo.outline@1', FC(feat('Off', { type: 'Point', coordinates: [500, 0] })));
+geo('geo-open-ring', 'A ring that is not closed is an error', ['rendering-maps §5'], 'geo.outline@1', FC(feat('Open', poly([[0, 0], [10, 0], [10, 10], [0, 10]]))));
+geo('geo-short-line', 'A line of one coordinate is an error', ['rendering-maps §5'], 'geo.outline@1', FC(feat('Short', { type: 'LineString', coordinates: [[0, 0]] })));
+geo('geo-geometry-error', 'An unsupported geometry is an error', ['rendering-maps §5'], 'geo.outline@1', FC(feat('Odd', { type: 'Circle', coordinates: [0, 0] })));
+
 export default cases;

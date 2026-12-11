@@ -394,7 +394,8 @@ RENDERING = [
         ('rendering-chart-links.md', 'chart-links', 'Link charts: Sankey, arc, force and edge bundle.'),
         ('rendering-chart-dense.md', 'chart-dense', 'Dense charts: heatmap, density heatmap, calendar and word cloud.'),
         ('rendering-matrices.md', 'matrices', 'Matrices: RACI, CRUD, relationships, heatmap, strategy matrices and story maps.'),
-        ('rendering-timelines.md', 'timelines', 'Timelines: bars, milestones, time zones, fiscal and business calendars, dependencies.')]),
+        ('rendering-timelines.md', 'timelines', 'Timelines: bars, milestones, time zones, fiscal and business calendars, dependencies.'),
+        ('rendering-maps.md', 'maps', 'Maps: outlines, symbols and choropleths, projections, the antimeridian and the horizon.')]),
     ('Reference tables', [
         ('reference/shapes.md', 'reference-shapes', 'The reference geometry of every element shape, drawn by the reference code.'),
         ('reference/roles.md', 'reference-roles', 'Every element and relation role with its drawing.'),
