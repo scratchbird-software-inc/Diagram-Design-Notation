@@ -130,7 +130,7 @@ export function projectSnapshot(snapshot, options) {
         // presentation. Authored/scoped placed-paper settings override it.
         const placedPaper = Object.fromEntries((pr?.properties ?? []).filter(p => (p.path === 'style.paper' || p.path === 'background.color' || p.path === 'background.texture' || p.path.startsWith('background.texture.') || p.path === 'decorations' || p.path === 'shadow' || p.path.startsWith('shadow.')) &&
             (p.origin.startsWith('file:') || p.origin === 'css' || p.origin === 'standard:paper' && !vr.properties.some(v => v.path === 'background.color' && !v.origin.startsWith('standard:')))).map(p => [p.path, p.value]));
-        const effectiveView = withPreview(withPreview(vr.values, placedPaper), options.preview);
+        const effectiveView = withPreview(withPreview(withPreview(vr.values, placedPaper), options.preview), options.viewState?.[refKey(view.ref)]);
         const surface = fixedViewSurface(effectiveView);
         const vp = object(pv.position);
         const vs = object(pv.size);

@@ -17,6 +17,7 @@ export const groups = {
     designer: ['designer/src/messages-en.js', 'designerMessages'],
     'designer-parts': ['designer/src/messages-parts-en.js', 'designerPartMessages'],
     'designer-grid': ['designer/src/messages-grid-en.js', 'gridPanelMessages'],
+    'viewer-toggle': ['viewer/src/messages-toggle-en.js', 'toggleMessages'],
 };
 export async function sourceCatalogues() {
     const result = {};

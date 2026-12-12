@@ -747,9 +747,12 @@ export function drawTimeline(scene) {
         scene.issue(errorText(error));
         return;
     }
-    const s = fontScale(scene), collapsedIds = new Set(array(hierarchyRaw.collapsed).map(String));
+    // The groups shown closed: those the file declares, then the session's own choices (a viewer's open and close, never written to the file).
+    const session = object(settings.session), s = fontScale(scene), declaredIds = new Set(array(hierarchyRaw.collapsed).map(String)), closedIds = new Set(array(session.closed).map(String)), openedIds = new Set(array(session.open).map(String));
+    // A group is shown closed when the file declares it so or the session closed it, unless the session opened it (the person's own choice wins).
+    const isClosed = (item) => { const ids = idsOf(item); return ids.some(id => openedIds.has(id)) ? false : ids.some(id => closedIds.has(id) || declaredIds.has(id)); };
     const hidden = (item) => { for (let node = nodes.get(item)?.parent; node; node = node.parent)
-        if (idsOf(node.item).some(id => collapsedIds.has(id)))
+        if (isClosed(node.item))
             return true; return false; };
     const rows = items.filter(item => !hidden(item)), names = rows.map(item => String(valueAt(item.datum.values, labelKey) ?? titleOf(item.datum.source.record)));
     const progressKey = str(settings.progress, 'progress'), barSettings = object(settings.bar);
@@ -903,6 +906,7 @@ export function drawTimeline(scene) {
     };
     // The text of a cell, and for a ring the ring: aligned across and down in the cell, the indent of a tree before the text.
     const labelText = (index, top, height) => rowCells(index, top, height);
+    const toggles = new Map();
     const rowCells = (index, top, height) => colList.flatMap((column, c) => {
         const place = grid.positional.get(`${index}:${c}`), item = rows[index], align = place?.align ?? column.align ?? (kindOf(c) === 'percent' ? 'right' : grid.align), valign = place?.valign ?? column.valign ?? grid.valign, lineList = nameLines[index * nCols + c];
         const used = lineList.length * textLine, offset = valign === 'middle' ? (height - used) / 2 : valign === 'bottom' ? height - used - padY : padY, colour = place?.color ?? grid.font.color, weight = isGroup(item) && kindOf(c) === 'hierarchy' ? 600 : textWeight;
@@ -912,7 +916,9 @@ export function drawTimeline(scene) {
         const decoration = [];
         if (kindOf(c) === 'hierarchy' && markerSlot && isGroup(item)) {
             // A triangle, pointing down when the group is open and right when it is collapsed (drawn, so it does not depend on a font).
-            const closed = idsOf(item).some(id => collapsedIds.has(id)), mx = colLeft(c) + padX + levelOf(item) * (grid.hierarchy?.indent ?? 16) * s + 1 * s, my = top + height / 2;
+            const closed = isClosed(item), mx = colLeft(c) + padX + levelOf(item) * (grid.hierarchy?.indent ?? 16) * s + 1 * s, my = top + height / 2;
+            if (hierarchyRaw.marker !== 'none')
+                toggles.set(item, { group: idsOf(item).at(-1) ?? '', closed, bounds: { x: mx - 4 * s, y: top, width: 16 * s, height } });
             decoration.push(path(closed ? `M${mx},${my - 4 * s}L${mx + 6 * s},${my}L${mx},${my + 4 * s}Z` : `M${mx - 1 * s},${my - 3 * s}L${mx + 7 * s},${my - 3 * s}L${mx + 3 * s},${my + 4 * s}Z`, '#64748b', '#64748b'));
         }
         if (kindOf(c) === 'progress_ring') {
@@ -980,7 +986,7 @@ export function drawTimeline(scene) {
         }
         const primitives = [...rowBackground(index, rowTop, height), path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', ...(object(object(settings.grid).borders).width === undefined ? [] : [{ 'stroke-width': grid.borderWidth }])), ...labelText(index, rowTop, height), ...bar];
         const elapsed = (item.end.instant - item.start.instant) / 3600000, wall = (item.end.civil - item.start.civil) / 3600000;
-        scene.add(`${title}: ${format(item.start)}–${format(item.end)}`, b, primitives, item.datum.source, item.datum.contributors, `${elapsed} elapsed hours; ${wall} wall hours in ${zone}.` + (calendar === 'business' ? ' Business days are end-exclusive; local weekdays and holidays are excluded.' : '') + (gantt ? ` ${group ? 'Group; progress' : 'Progress'} ${Math.round(share100)}%.` : ''));
+        scene.add(`${title}: ${format(item.start)}–${format(item.end)}`, b, primitives, item.datum.source, item.datum.contributors, `${elapsed} elapsed hours; ${wall} wall hours in ${zone}.` + (calendar === 'business' ? ' Business days are end-exclusive; local weekdays and holidays are excluded.' : '') + (gantt ? ` ${group ? 'Group; progress' : 'Progress'} ${Math.round(share100)}%.` : ''), false, toggles.get(item));
         byRef.set(refKey(item.datum.source.ref), [...byRef.get(refKey(item.datum.source.ref)) ?? [], b]);
         rowSpan.set(b, { top: rowTop, height });
         rowTop += height;
