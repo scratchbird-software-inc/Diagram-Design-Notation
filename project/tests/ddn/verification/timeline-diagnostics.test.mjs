@@ -172,7 +172,10 @@ test('the scale and the declared today belong to the gantt chart; a bad today is
     const bad = await gantt(GANTT, {hierarchy: {parent: 'parent'}}, {today: 'tomorrow'});
     assert.ok(codes(bad.report.diagnostics, 'error').includes('DDN-TIMELINE-TODAY'), JSON.stringify(bad.report.diagnostics));
     assert.deepEqual(bad.drawn.diagnostics.map(d => d.message), ['The today date must be an ISO date or a zoned timestamp.']);
+    const sunday = await gantt(GANTT, {hierarchy: {parent: 'parent'}}, {week_start: 'sunday'});
+    assert.equal(sunday.report.outcome, 'valid');
+    assert.equal((await gantt(GANTT, {hierarchy: {parent: 'parent'}}, {week_start: 'someday'})).report.outcome, 'invalid');
     const scale = await gantt(GANTT, {hierarchy: {parent: 'parent'}}, {scale: 'fortnight'});
     assert.equal(scale.report.outcome, 'invalid');
-    for (const options of [{scale: 'week'}, {today: '2026-01-14'}]) assert.equal((await both({rows: PLAN, options})).report.outcome, 'invalid', JSON.stringify(options) + ' on timeline.basic@1');
+    for (const options of [{scale: 'week'}, {today: '2026-01-14'}, {week_start: 'sunday'}]) assert.equal((await both({rows: PLAN, options})).report.outcome, 'invalid', JSON.stringify(options) + ' on timeline.basic@1');
 });

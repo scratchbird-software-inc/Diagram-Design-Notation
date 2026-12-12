@@ -679,10 +679,11 @@ export function drawTimeline(scene: DataScene) {
     const tableCells = rows.flatMap((item, row) => colList.map((column, c) => ({ row, column: c, rowspan: 1, colspan: 1, text: cellText(item, row, c), size: textSize, weight: isGroup(item) && kindOf(c) === 'hierarchy' ? 600 : textWeight, lineHeight: textLine, indent: indentOf(item, c), ...(column.wrap !== undefined ? { wrap: column.wrap } : {}) })));
     const layout = layoutTable(scene, grid, { columns: nCols, rows: rows.length, cells: tableCells, specs: colList.map((column, c) => { const spec = column.width ?? grid.columnWidth, title = column.title ?? ''; if (!showHead || !title || spec.mode !== 'auto') return spec; const need = textNeeds(scene, title, grid.header.font.size ?? 12, grid.header.font.weight ?? 600).natural + padX * 2; return { ...spec, min: Math.max(spec.min, Math.min(spec.max, need)) }; }), rowSpec: row => grid.rows.get(row)?.height ?? grid.rowHeight, target: undefined, padX, padY, gapX: 0, gapY: 0 });
     const first = items.reduce((a, b) => coordinate(a.start) < coordinate(b.start) ? a : b).start, last = items.reduce((a, b) => coordinate(a.end) > coordinate(b.end) ? a : b).end;
-    // The weekly scale (gantt only): a tick at every Monday strictly inside the axis; fewer than two of them, and the chart keeps the automatic scale.
+    // The weekly scale (gantt only): a tick at every first day of a week (Monday unless `week_start` says otherwise) strictly inside the axis; fewer than two of them, and the chart keeps the automatic scale.
+    const weekStart = Math.max(0, ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].indexOf(str(settings.week_start, 'monday')));
     const scaleName = gantt ? str(settings.scale, 'week') : 'auto', weekTicks: ReturnType<typeof timelineMoment>[] = [];
     if (scaleName === 'week') for (let day = Math.floor(first.civil / 86400000); day * 86400000 <= last.civil; day++) {
-        if ((day + 3) % 7 !== 0) continue;
+        if ((day + 3) % 7 !== weekStart) continue;
         const tick = timelineMoment(new Date(day * 86400000).toISOString().slice(0, 10), zone);
         if (coordinate(tick) > minimum && coordinate(tick) < maximum && (!weekTicks.length || position(tick) > position(weekTicks[weekTicks.length - 1]!))) weekTicks.push(tick);
     }

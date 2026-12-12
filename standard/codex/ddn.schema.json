@@ -11518,6 +11518,20 @@
           "x-ddn-property": "P06954",
           "x-ddn-storage": "authored"
         },
+        "week_start": {
+          "type": "string",
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "x-ddn-property": "P06956",
+          "x-ddn-storage": "authored"
+        },
         "today": {
           "$ref": "#/$defs/text",
           "x-ddn-property": "P06955",
@@ -43762,6 +43776,20 @@
                   "x-ddn-property": "P06954",
                   "x-ddn-storage": "authored"
                 },
+                "week_start": {
+                  "type": "string",
+                  "enum": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday",
+                    "sunday"
+                  ],
+                  "x-ddn-property": "P06956",
+                  "x-ddn-storage": "authored"
+                },
                 "today": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06955",
@@ -53002,6 +53030,20 @@
                     "week"
                   ],
                   "x-ddn-property": "P06954",
+                  "x-ddn-storage": "authored"
+                },
+                "week_start": {
+                  "type": "string",
+                  "enum": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday",
+                    "sunday"
+                  ],
+                  "x-ddn-property": "P06956",
                   "x-ddn-storage": "authored"
                 },
                 "today": {
@@ -205369,6 +205411,20 @@
             "week"
           ],
           "x-ddn-property": "P06954",
+          "x-ddn-storage": "authored"
+        },
+        "week_start": {
+          "type": "string",
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "x-ddn-property": "P06956",
           "x-ddn-storage": "authored"
         },
         "today": {

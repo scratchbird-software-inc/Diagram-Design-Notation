@@ -795,6 +795,7 @@ gantt('gantt-scale-auto', 'The automatic scale, as any timeline', RELEASE, { gri
 gantt('gantt-weeks-year', 'A year of weeks: only every few Mondays are marked', YEAR, { grid: PIC });
 gantt('gantt-weeks-short', 'Fewer than two Mondays: the automatic scale', [GT('s', 'Short', '2026-10-06', '2026-10-10')], { grid: PIC });
 gantt('gantt-weeks-business', 'Weeks on the business calendar', RELEASE, { grid: PIC, calendar: 'business' });
+gantt('gantt-week-sunday', 'Weeks that start on a Sunday', RELEASE, { grid: PIC, week_start: 'sunday' });
 gantt('gantt-today', 'A line at a declared day', RELEASE, { grid: PIC, today: '2026-10-14' });
 gantt('gantt-today-timestamp', 'A declared moment in the zone of the chart', RELEASE, { grid: PIC, today: '2026-10-14T12:00:00Z', timezone: 'UTC' });
 gantt('gantt-today-outside', 'A day outside the axis draws no line', RELEASE, { grid: PIC, today: '2027-01-01' });
