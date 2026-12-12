@@ -128,7 +128,7 @@ test('unplaced narrow panel hints expand to retain readable accessible headings'
     for (const entry of result.entries) {
         assert.equal(entry.item.accessible.label, 'Unabridged heading');
         const frame = entry.item.primitives.find(primitive => primitive.kind === 'rect').bounds;
-        assert.ok(frame.width >= 230);
+        assert.ok(frame.width > fixture.bounds.width, 'the panel grows beyond a narrow available width to hold its heading (the grid is sized by its text, rendering-grid.md)');
         const runs = entry.item.primitives.filter(primitive => primitive.kind === 'text').flatMap(primitive => primitive.runs);
         assert.equal(runs.map(run => run.text).join(' '), 'Unabridged heading');
         assert.ok(runs.every(run => run.x >= frame.x && run.x + run.text.length * run.style['font-size'] * .6 <= frame.x + frame.width));

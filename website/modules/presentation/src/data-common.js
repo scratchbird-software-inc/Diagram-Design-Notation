@@ -224,7 +224,7 @@ export class DataScene {
             lines.push(current.trimEnd());
         return lines;
     }
-    measure(text, size = 12) { const actual = size * num(pathValue(this.effective, 'style.font_size'), 16) / 16; return this.options.measure?.(text, actual, str(pathValue(this.effective, 'style.font'), 'sans')) ?? text.length * actual * .6; }
+    measure(text, size = 12, weight = 400) { const actual = size * num(pathValue(this.effective, 'style.font_size'), 16) / 16; return this.options.measure?.(text, actual, str(pathValue(this.effective, 'style.font'), 'sans'), weight) ?? text.length * actual * .6 * (weight > 400 ? 1.06 : 1); }
 }
 export function mergedDatum(values, rows) { const first = rows[0]; return { ...first, values, contributors: rows.flatMap(row => row.contributors) }; }
 export function quantile(values, p) {

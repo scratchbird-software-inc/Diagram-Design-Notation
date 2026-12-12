@@ -60,7 +60,7 @@ for (const profile of ['canvas.bmc@1', 'canvas.lean@1', 'canvas.pest@1', 'canvas
             assert.ok(frame); assert.ok(entry.item.bounds.y + entry.item.bounds.height <= frame.item.bounds.y + frame.item.bounds.height);
             assert.ok(frame.item.primitives.some(p => p.kind === 'path'), 'separate heading from body');
         }
-        if (profile === 'canvas.bmc@1' || profile === 'canvas.lean@1') assert.ok(r.bounds.width >= 2400, 'ten unit columns retain readable five-column canvas');
+        if (profile === 'canvas.bmc@1' || profile === 'canvas.lean@1') assert.ok(r.bounds.width < 2400, 'ten unit columns are as wide as their text, no longer 230 each (rendering-grid.md; owner 2026-12-11)');
     });
 }
 test('composed panels allocate natural child extents before clipping', () => {

@@ -16,7 +16,7 @@ export interface DataProfileProjection {
 }
 export interface DataProjectionOptions {
     resolve?: Resolve;
-    measure?: (text: string, size: number, font: string) => number;
+    measure?: (text: string, size: number, font: string, weight?: number) => number;
     projectChild?: (view: LocatedRecord, bounds: Bounds) => DataProfileProjection;
 }
 export declare const colors: string[];
@@ -74,7 +74,7 @@ export declare class DataScene {
     selection(): LocatedRecord[];
     data(): Datum[];
     wrap(text: string, width: number, size?: number): string[];
-    measure(text: string, size?: number): number;
+    measure(text: string, size?: number, weight?: number): number;
 }
 export declare function mergedDatum(values: DataRecord, rows: readonly Datum[]): Datum;
 export declare function quantile(values: readonly number[], p: number): number;

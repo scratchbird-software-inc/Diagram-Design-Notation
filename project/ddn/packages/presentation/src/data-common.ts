@@ -17,7 +17,7 @@ export interface DataProfileProjection {
 }
 export interface DataProjectionOptions {
     resolve?: Resolve;
-    measure?: (text: string, size: number, font: string) => number;
+    measure?: (text: string, size: number, font: string, weight?: number) => number;
     projectChild?: (view: LocatedRecord, bounds: Bounds) => DataProfileProjection;
 }
 export const colors = ['#337DB7', '#34976E', '#AC6538', '#8259B1', '#967421', '#347D8E', '#AC5573'];
@@ -224,7 +224,7 @@ export class DataScene {
         if (current) lines.push(current.trimEnd());
         return lines;
     }
-    measure(text: string, size = 12): number { const actual = size * num(pathValue(this.effective, 'style.font_size'), 16) / 16; return this.options.measure?.(text, actual, str(pathValue(this.effective, 'style.font'), 'sans')) ?? text.length * actual * .6; }
+    measure(text: string, size = 12, weight = 400): number { const actual = size * num(pathValue(this.effective, 'style.font_size'), 16) / 16; return this.options.measure?.(text, actual, str(pathValue(this.effective, 'style.font'), 'sans'), weight) ?? text.length * actual * .6 * (weight > 400 ? 1.06 : 1); }
 }
 export function mergedDatum(values: DataRecord, rows: readonly Datum[]): Datum { const first = rows[0]!; return { ...first, values, contributors: rows.flatMap(row => row.contributors) }; }
 export function quantile(values: readonly number[], p: number): number {

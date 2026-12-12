@@ -1,0 +1,106 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Goals"
+        metadata
+            x_record
+                id "goals"
+                row 0
+                column 0
+                items
+                    item
+                        id "conf::c1_1"
+
+element "conf::c1_1" as "note"
+    with
+        id "conf::c1_1"
+        title "Ship the beta"
+        content
+            text "By the end of the quarter, with the two pilot customers and the new billing screen, before the holidays begin."
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Risks"
+        metadata
+            x_record
+                id "risks"
+                row 0
+                column 1
+                items
+                    item
+                        id "conf::c2_1"
+
+element "conf::c2_1" as "note"
+    with
+        id "conf::c2_1"
+        title "Staffing"
+        content
+            text "One engineer is leaving in March and the replacement has not been found."
+
+element "conf::p3" as "note"
+    with
+        id "conf::p3"
+        title "Plan"
+        metadata
+            x_record
+                id "plan"
+                row 1
+                column 0
+                colspan 2
+                items
+                    item
+                        id "conf::c3_1"
+
+element "conf::c3_1" as "note"
+    with
+        id "conf::c3_1"
+        title "Phase"
+        content
+            text "Short."
+
+view "view" as "panels.basic@1"
+    with
+        id "view"
+        title "An auto column is at most its maximum, then it wraps"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::c1_1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::c2_1"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::c3_1"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Goals"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Risks"
+                    item
+                        target
+                            id "conf::p3"
+                        kind "text"
+                        title "Plan"
+                columns 2
+                grid
+                    column_width
+                        mode "auto"
+                        max 150
+        background
+            color "#ffffff"

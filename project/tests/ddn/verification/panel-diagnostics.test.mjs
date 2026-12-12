@@ -30,11 +30,11 @@ const codes = (list, severity) => list.filter(d => !severity || d.severity === s
 const both = async spec => { const text = panelSource(spec); return {text, report: await verify(text), review: await verify(text, 'review'), drawn: await draw(text)}; };
 const A = {key: 'a', title: 'A', row: 0, column: 0, items: [{title: 'x', text: 'one'}]}, B = {key: 'b', title: 'B', row: 0, column: 1, items: [{title: 'y'}]};
 
-test('valid grids verify without a problem and draw without a diagnostic; so do the four new examples', async () => {
+test('valid grids verify without a problem and draw without a diagnostic; so do the five new examples', async () => {
     const {report, drawn} = await both({list: [A, B], options: {columns: 2}});
     assert.equal(report.outcome, 'valid', JSON.stringify(report.diagnostics));
     assert.deepEqual(drawn.diagnostics, []);
-    for (const name of ['140-panels-notes', '141-panels-composed-chart', '142-canvas-pest-notes', '143-venn-three-sets']) {
+    for (const name of ['140-panels-notes', '141-panels-composed-chart', '142-canvas-pest-notes', '143-venn-three-sets', '144-panels-grid-styled']) {
         const text = readFileSync(`website/examples/basics/${name}.ddn`, 'utf8'), r = await verify(text), rr = await verify(text, 'review'), d = await draw(text);
         assert.equal(r.outcome, 'valid', name + JSON.stringify(r.diagnostics));
         assert.equal(rr.outcome, 'valid', name + ' at review: ' + JSON.stringify(rr.diagnostics));
@@ -114,4 +114,38 @@ test('only a composed panel view may hold another view', async () => {
     assert.deepEqual(composed.drawn.diagnostics, []);
     const basic = await both({profile: 'panels.basic@1', list: [{key: 'c', title: 'Chart', view: true}], child, more});
     assert.deepEqual(basic.drawn.diagnostics.map(d => d.message), ['Only one child-view level is permitted in composed panels.']);
+});
+
+test('grid settings that are wrong are errors in both, with the same meaning', async () => {
+    const withGrid = grid => both({list: [A, B], options: {columns: 2, grid}});
+    const ok = await withGrid({column_width: {mode: 'auto', min: 60, max: 200}, header: {background: '#1e3a8a', font: {size: 16, color: '#ffffff'}}, stripes: {odd: '#ffffff', even: '#f1f5f9'}, columns: [{index: 1, align: 'right'}], cells: [{id: 'a', valign: 'middle'}]});
+    assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
+    assert.deepEqual(ok.drawn.diagnostics, []);
+    const cases = [
+        [{column_width: {mode: 'auto', min: 400, max: 100}}, 'DDN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
+        [{column_width: {mode: 'fixed', value: 0}}, 'DDN-GRID-SIZE', 'A fixed grid size needs a positive value.'],
+        [{columns: [{index: 5, width: 100}]}, 'DDN-GRID-COLUMN', 'A grid column index is beyond the last column.'],
+        [{columns: [{index: 0, width: 100}, {index: 0, width: 120}]}, 'DDN-GRID-COLUMN', 'A grid column needs a distinct index from 0.'],
+        [{rows: [{index: 0, height: 100}, {index: 0, height: 120}]}, 'DDN-GRID-ROW', 'A grid row needs a distinct index from 0.'],
+        [{cells: [{id: 'nowhere', background: '#fee2e2'}]}, 'DDN-GRID-CELL', 'A grid cell names a panel that is not in the grid.'],
+        [{cells: [{id: 'a'}, {id: 'a'}]}, 'DDN-GRID-CELL', 'A grid cell needs a distinct id.'],
+    ];
+    for (const [grid, code, message] of cases) {
+        const {report, drawn} = await withGrid(grid);
+        assert.ok(codes(report.diagnostics, 'error').includes(code), JSON.stringify(grid) + JSON.stringify(report.diagnostics));
+        assert.deepEqual(drawn.diagnostics.map(d => d.message), [message], JSON.stringify(grid));
+    }
+    // A colour that is not a colour, or a value of the wrong type, is refused when the file is opened.
+    const colour = await withGrid({stripes: {odd: 'red'}});
+    assert.equal(colour.report.outcome, 'invalid');
+    assert.equal(colour.drawn.opened, false);
+    const wrong = await withGrid({wrap: 'yes'});
+    assert.equal(wrong.drawn.opened, false);
+});
+
+test('the grid does not touch the pyramid or the Venn diagram: they keep their own layouts', async () => {
+    const band = i => ({key: 'b' + i, title: 'Band ' + i, row: i, column: 0, items: [{title: 'n' + i}]});
+    const {report, drawn} = await both({profile: 'panels.pyramid@1', list: [band(0), band(1), band(2)], options: {columns: 1, grid: {header: {background: '#1e3a8a'}}}});
+    assert.equal(report.outcome, 'valid', JSON.stringify(report.diagnostics));
+    assert.deepEqual(drawn.diagnostics, []);
 });

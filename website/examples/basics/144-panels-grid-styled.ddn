@@ -1,0 +1,176 @@
+version ddn-next-1
+
+element "p1" as "note"
+    with
+        id "p1"
+        title "To do"
+        metadata
+            x_record
+                id "todo"
+                row 0
+                column 0
+                items
+                    item
+                        id "c1_1"
+                    item
+                        id "c1_2"
+
+element "c1_1" as "note"
+    with
+        id "c1_1"
+        title "Billing screen"
+        content
+            text "Design review on Tuesday."
+
+element "c1_2" as "note"
+    with
+        id "c1_2"
+        title "Export"
+
+element "p2" as "note"
+    with
+        id "p2"
+        title "In progress"
+        metadata
+            x_record
+                id "doing"
+                row 0
+                column 1
+                items
+                    item
+                        id "c2_1"
+
+element "c2_1" as "note"
+    with
+        id "c2_1"
+        title "Import"
+        content
+            text "Waiting for the sample files from the pilot customer, then the mapping can be finished and tested."
+
+element "p3" as "note"
+    with
+        id "p3"
+        title "Done"
+        metadata
+            x_record
+                id "done"
+                row 0
+                column 2
+                items
+                    item
+                        id "c3_1"
+                    item
+                        id "c3_2"
+
+element "c3_1" as "note"
+    with
+        id "c3_1"
+        title "Login"
+
+element "c3_2" as "note"
+    with
+        id "c3_2"
+        title "Search"
+        content
+            text "Shipped."
+
+element "p4" as "note"
+    with
+        id "p4"
+        title "Notes"
+        metadata
+            x_record
+                id "notes"
+                row 1
+                column 0
+                colspan 3
+                items
+                    item
+                        id "c4_1"
+
+element "c4_1" as "note"
+    with
+        id "c4_1"
+        title "Retrospective"
+        content
+            text "The pilot customers asked for a clearer billing page and for faster imports, and the team agreed to look at both before the next sprint starts."
+
+view "view" as "panels.basic@1"
+    with
+        id "view"
+        title "Sprint board: a styled grid with stripes, fixed and filling columns"
+        selection
+            include empty list
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "p1"
+                        kind "text"
+                        title "To do"
+                    item
+                        target
+                            id "p2"
+                        kind "text"
+                        title "In progress"
+                    item
+                        target
+                            id "p3"
+                        kind "text"
+                        title "Done"
+                    item
+                        target
+                            id "p4"
+                        kind "text"
+                        title "Notes"
+                columns 3
+                grid
+                    width "fill"
+                    header
+                        font
+                            size 13
+                            weight 600
+                            color "#ffffff"
+                        background "#1e3a8a"
+                        height 34
+                        align "center"
+                        valign "middle"
+                        border
+                            color "#1e3a8a"
+                            width 2
+                    stripes
+                        odd "#ffffff"
+                        even "#f1f5f9"
+                    font
+                        size 12
+                        color "#334155"
+                    padding 12
+                    gap
+                        x 14
+                        y 14
+                    borders
+                        color "#cbd5e1"
+                        width 1
+                    wrap true
+                    columns
+                        item
+                            index 0
+                            width 160
+                        item
+                            index 1
+                            width
+                                mode "fill"
+                                weight 2
+                        item
+                            index 2
+                            width
+                                mode "fill"
+                                weight 1
+                            align "right"
+                    cells
+                        item
+                            id "notes"
+                            align "justify"
+        background
+            color "#ffffff"

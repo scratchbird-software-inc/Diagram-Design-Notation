@@ -396,7 +396,8 @@ RENDERING = [
         ('rendering-matrices.md', 'matrices', 'Matrices: RACI, CRUD, relationships, heatmap, strategy matrices and story maps.'),
         ('rendering-timelines.md', 'timelines', 'Timelines: bars, milestones, time zones, fiscal and business calendars, dependencies.'),
         ('rendering-maps.md', 'maps', 'Maps: outlines, symbols and choropleths, projections, the antimeridian and the horizon.'),
-        ('rendering-panels.md', 'panels', 'Panels and canvases: the grid, the canvases, pyramid, Venn, journey and composed panels.')]),
+        ('rendering-panels.md', 'panels', 'Panels and canvases: the grid, the canvases, pyramid, Venn, journey and composed panels.'),
+        ('rendering-grid.md', 'grid', 'The grid: sizes, wrapping, header, alignment, stripes and overrides, as set by the file.')]),
     ('Reference tables', [
         ('reference/shapes.md', 'reference-shapes', 'The reference geometry of every element shape, drawn by the reference code.'),
         ('reference/roles.md', 'reference-roles', 'Every element and relation role with its drawing.'),

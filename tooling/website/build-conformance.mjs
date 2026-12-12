@@ -90,9 +90,10 @@ async function scene(c, text, widths) {
     const input = { snapshot, scope: { kind: 'view', target: { file: 'main.ddn', id: view.id } }, resolvedProperties: {}, fontGeneration: 'f', styleGeneration: 's' };
     const list = await definition.measure(input, context), measurements = {};
     for (const r of list) { const w = widths.get(widthKey(r)); if (w === undefined) throw new Error(`no width for ${JSON.stringify(widthKey(r))} (case ${c.slug}); run with --measure`); measurements[r.id] = { width: w }; }
-    const result = await definition.project(input, { revision: snapshot.revision, versions: snapshot.versions, fingerprint: snapshot.semanticFingerprint, fontGeneration: 'f', coverage: snapshot.coverage, measurements }, context);
+    const missing = new Map();
+    const result = await definition.project(input, { revision: snapshot.revision, versions: snapshot.versions, fingerprint: snapshot.semanticFingerprint, fontGeneration: 'f', coverage: snapshot.coverage, measurements, onMissing: r => { const w = widths.get(widthKey(r)); if (w !== undefined) return w; missing.set(widthKey(r), r); } }, context);
     runtime.destroy();
-    return result.upsert.map(item => roundDeep({ target: item.target?.id ?? null, layer: item.layer, bounds: item.bounds, transform: item.transform, ...(item.clip ? { clip: item.clip } : {}), primitives: item.primitives.map(p => p.d ? { ...p, d: roundPath(p.d) } : p) }));
+    return { missing, items: result.upsert.map(item => roundDeep({ target: item.target?.id ?? null, layer: item.layer, bounds: item.bounds, transform: item.transform, ...(item.clip ? { clip: item.clip } : {}), primitives: item.primitives.map(p => p.d ? { ...p, d: roundPath(p.d) } : p) })) };
 }
 
 // ---- widths --------------------------------------------------------------------------------------------------
@@ -131,18 +132,39 @@ async function measureInBrowser(list) {
 let widths;
 const needed = new Map();
 for (let i = 0; i < cases.length; i++) for (const r of await requests(cases[i], texts[i])) needed.set(widthKey(r), { fontKey: r.fontKey, size: r.constraints?.size ?? 16, weight: r.constraints?.weight ?? 400, text: r.text });
-if (measureAgain) {
-    const list = [...needed.values()].sort((a, b) => widthKey2(a).localeCompare(widthKey2(b)));
-    const { version, flags, widths: measured } = await measureInBrowser(list);
-    const rows = list.map((r, i) => ({ ...r, width: round(measured[i]) }));
-    mkdirSync(out, { recursive: true });
-    writeFileSync(widthsFile, JSON.stringify({ format: 'ddn-conformance-widths-1', note: 'The width in logical pixels of every string the cases measure, from canvas measureText in the browser named below, with the fonts of project/ddn/assets/fonts (automatic optical size). Hinting is off: with it on, Chromium rounds widths to whole pixels, which is not the sum of the font advances the specification states.', browser: version, browserFlags: flags, fontManifestSha256: createHash('sha256').update(readFileSync(join(root, 'project/ddn/assets/fonts/manifest.json'))).digest('hex'), widths: rows }, null, 1) + '\n');
+const scenes = new Map();
+/** Draw every case with the widths known; returns the strings the drawing measured that have no width (a wrap probe that the real widths made necessary). */
+const incomplete = new Set(cases.map((_, i) => i));
+async function renderAll(lookup) {
+    const missing = new Map();
+    for (const i of [...incomplete]) { const r = await scene(cases[i], texts[i], lookup); scenes.set(i, r.items); if (r.missing.size) { for (const [k, v] of r.missing) missing.set(k, v); } else incomplete.delete(i); }
+    return missing;
 }
 function widthKey2(r) { return `${r.fontKey}|${r.size}|${r.weight}|${r.text}`; }
-if (!existsSync(widthsFile)) { console.error('widths.json is missing; run with --measure'); process.exit(1); }
-widths = new Map(JSON.parse(readFileSync(widthsFile, 'utf8')).widths.map(r => [widthKey2(r), r.width]));
-// measurement requests key on the same fields
-const lookup = new Map([...needed].map(([k, v]) => [k, widths.get(widthKey2(v))]));
+let lookup;
+if (measureAgain) {
+    // The strings of the first pass are measured, the cases are drawn with them, and the strings that this drawing measures in turn (every wrap probe of the real widths) are measured too, until there are none.
+    for (let pass = 0; ; pass++) {
+        const list = [...needed.values()].sort((a, b) => widthKey2(a).localeCompare(widthKey2(b)));
+        const { version, flags, widths: measured } = await measureInBrowser(list);
+        const rows = list.map((r, i) => ({ ...r, width: round(measured[i]) }));
+        mkdirSync(out, { recursive: true });
+    writeFileSync(widthsFile, JSON.stringify({ format: 'ddn-conformance-widths-1', note: 'The width in logical pixels of every string the cases measure, from canvas measureText in the browser named below, with the fonts of project/ddn/assets/fonts (automatic optical size). Hinting is off: with it on, Chromium rounds widths to whole pixels, which is not the sum of the font advances the specification states.', browser: version, browserFlags: flags, fontManifestSha256: createHash('sha256').update(readFileSync(join(root, 'project/ddn/assets/fonts/manifest.json'))).digest('hex'), widths: rows }, null, 1) + '\n');
+        widths = new Map(rows.map(r => [widthKey2(r), r.width]));
+        lookup = new Map([...needed].map(([k, v]) => [k, widths.get(widthKey2(v))]));
+        const missing = await renderAll(lookup);
+        if (!missing.size) break;
+        if (pass > 8) throw new Error('the measured widths do not settle after nine passes');
+        for (const [k, r] of missing) needed.set(k, { fontKey: r.fontKey, size: r.constraints?.size ?? 16, weight: r.constraints?.weight ?? 400, text: r.text });
+    }
+} else {
+    if (!existsSync(widthsFile)) { console.error('widths.json is missing; run with --measure'); process.exit(1); }
+    widths = new Map(JSON.parse(readFileSync(widthsFile, 'utf8')).widths.map(r => [widthKey2(r), r.width]));
+    lookup = new Map([...needed].map(([k, v]) => [k, widths.get(widthKey2(v))]));
+    for (const [k, v] of widths) if (!lookup.has(k)) lookup.set(k, v);
+    const missing = await renderAll(lookup);
+    if (missing.size) { console.error(`no width for ${JSON.stringify([...missing.keys()][0])} (and ${missing.size - 1} more); run with --measure`); process.exit(1); }
+}
 
 // ---- write ---------------------------------------------------------------------------------------------------
 const files = new Map();
@@ -150,7 +172,7 @@ const number = i => String(i + 1).padStart(3, '0');
 const index = [];
 for (let i = 0; i < cases.length; i++) {
     const c = cases[i], name = `${number(i)}-${c.slug}`;
-    const items = await scene(c, texts[i], lookup);
+    const items = scenes.get(i);
     files.set(`ddn/${name}.ddn`, texts[i]);
     files.set(`scenes/${name}.scene.json`, JSON.stringify({ case: name, title: c.title, rules: c.rules, items }, null, 1) + '\n');
     index.push({ name, title: c.title, rules: c.rules, items: items.length });
