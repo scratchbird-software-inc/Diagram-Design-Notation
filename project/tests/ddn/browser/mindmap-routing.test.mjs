@@ -7,6 +7,7 @@ const load=file=>import(pathToFileURL(resolve(output,'ddn/packages',file)));
 const {createRuntime,createNativeRuntimeOptions}=await load('runtime/src/native.js');
 const {resolveProperties}=await load('defaults/src/index.js');
 const {projectSnapshot}=await load('presentation/src/native.js');
+await (await load('presentation/src/role-icon-draw.js')).loadRoleIcons();
 const topic=(name,role='object',description='')=>`element ${name} as ${role}\n    with\n        title ${name}\n${description?`        description ${JSON.stringify(description)}\n`:''}`;
 const edge=(name,from,to)=>`relation ${name} as assoc\n    with\n        title ${JSON.stringify('Label '+name)}\n        endpoints\n            item\n                definition ${from}\n            item\n                definition ${to}\n`;
 function source(names,links,{legend='numbers',hints={},pins={},roles={},extra='',selected=names}={}) {

@@ -10,6 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const option = process.argv.indexOf('--compiled');
 const compiled = option >= 0 ? resolve(process.argv[option + 1]) : resolve(root, '.work/builds/ddn/ddn/packages');
 const { nodeGlyph } = await import(pathToFileURL(join(compiled, 'presentation/src/graph-glyphs.js')));
+await (await import(pathToFileURL(join(compiled, 'presentation/src/role-icon-draw.js')))).loadRoleIcons();
 const roles = JSON.parse(readFileSync(join(root, 'standard/codex/role-contracts.json'), 'utf8'));
 const profiles = JSON.parse(readFileSync(join(root, 'standard/codex/profile-contracts.json'), 'utf8'));
 const target = join(root, 'standard/presentation/reference/shapes.json');

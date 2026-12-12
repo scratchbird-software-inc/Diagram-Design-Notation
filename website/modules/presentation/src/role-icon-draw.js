@@ -1,4 +1,8 @@
-import { ICON_PATHS, ROLE_ICONS } from './role-icons.js';
+let artwork;
+export function installRoleIcons(data) { artwork = data; }
+/** Load the artwork when it is not yet installed (a separate chunk in the modular build). Await it before projecting. */
+export async function loadRoleIcons() { if (!artwork)
+    installRoleIcons(await import('./role-icons.js')); }
 const NUMBER = /[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/y;
 /** How many numbers each path command takes, and which of them (by position in the group) are coordinates of an x, a y, a radius or an arc flag. */
 const ARITY = { m: 2, l: 2, h: 1, v: 1, c: 6, s: 4, q: 4, t: 2, a: 7, z: 0 };
@@ -52,7 +56,7 @@ export function transformPath(d, s, tx, ty) {
 }
 /** The icon of an element role, drawn as an outline in the box (the 24 x 24 grid of the artwork is scaled to the shorter side of the box and centred). */
 export function roleIcon(role, b, color) {
-    const name = ROLE_ICONS[role], parts = name ? ICON_PATHS[name] : undefined;
+    const name = artwork?.ROLE_ICONS[role], parts = name ? artwork.ICON_PATHS[name] : undefined;
     if (!parts)
         return undefined;
     const size = Math.min(b.width, b.height), s = size / 24, tx = b.x + (b.width - size) / 2, ty = b.y + (b.height - size) / 2;
