@@ -614,6 +614,8 @@ export function projectionDiagnostics(view, records, review) {
                 } return false; }))
                     issue('DDN-TIMELINE-CYCLE', 'Timeline parents form a cycle');
             }
+            if (options.today !== undefined && (typeof options.today !== 'string' || !validDate(options.today)))
+                issue('DDN-TIMELINE-TODAY', 'The today value must be an ISO date or a zoned timestamp');
             const progressKey = str(options.progress) || 'progress';
             for (const row of rows) {
                 const value = row.values[progressKey];

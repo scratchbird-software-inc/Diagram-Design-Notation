@@ -52,18 +52,18 @@ test('the rows are in tree order; each level is indented; a group is bold and ha
     });
 });
 test('the columns are as wide as their widest text and header; the axis takes the rest', () => {
-    const s = load('gantt-release'), t = tree(RELEASE), f = frame(t), head = content(s).filter(i => i.bounds.y === 58 && i.bounds.height === 36 && i.bounds.x < f.L + 32 && texts(i).length);
+    const s = load('gantt-release'), t = tree(RELEASE), f = frame(t), head = content(s).filter(i => i.bounds.y === 58 && i.bounds.height === 52 && i.bounds.x < f.L + 32 && texts(i).length);
     assert.deepEqual(head.map(h => [h.bounds.x, round(h.bounds.width)]), [[32, round(f.widths[0])], [round(32 + f.widths[0]), round(f.widths[1])]]);
     assert.deepEqual(head.map(h => rects(h)[0].paint.fill), ['#f3f4f6', '#f3f4f6']);
     assert.deepEqual(head.map(h => [texts(h)[0].text, texts(h)[0].style['font-size'], texts(h)[0].style['font-weight'], texts(h)[0].style.fill]), [['RELEASE', 11, 700, '#374151'], ['Progress', 11, 700, '#374151']]);
-    const axis = content(s).find(i => i.primitives.some(p => p.kind === 'path' && /^M[\d.]+,94h/.test(p.d)));
+    const axis = content(s).find(i => i.primitives.some(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)));
     assert.equal(round(axis.bounds.x), round(32 + f.L));
     assert.equal(round(axis.bounds.width), round(896 - f.L - 16));
 });
 test('a group is a summary bar from the first start to the last end of its tasks, with a diamond at its end', () => {
     const s = load('gantt-release'), rows = rowItems(s), t = tree(RELEASE), f = frame(t), left = 32 + f.L, width = 896 - f.L - 16, t0 = utc('2026-10-05'), span = utc('2026-11-06') - t0;
     t.forEach((r, i) => {
-        const [a, b] = spanOf(RELEASE, r), x = left + (a - t0) / span * width, x2 = left + (b - t0) / span * width, top = 94 + f.tops[i], cs = rects(rows[i]).filter(p => p.paint.fill !== 'none');
+        const [a, b] = spanOf(RELEASE, r), x = left + (a - t0) / span * width, x2 = left + (b - t0) / span * width, top = 110 + f.tops[i], cs = rects(rows[i]).filter(p => p.paint.fill !== 'none');
         if (r.group) {
             const bar = cs[0];
             assert.deepEqual([round(bar.bounds.x), round(bar.bounds.width), bar.bounds.y, bar.bounds.height], [round(x), round(x2 - x), top + 11, 10], r.label);
@@ -92,7 +92,7 @@ test('the progress fill is the colour of the group, the rest lighter; a group sh
 test('the ring: a track of radius 8, the share drawn over it from the top, clockwise; a full ring is a circle', () => {
     const s = load('gantt-release'), rows = rowItems(s), t = tree(RELEASE), f = frame(t);
     t.forEach((r, i) => {
-        const share = shareOf(RELEASE, r), cx = 32 + f.widths[0] + 12 + 8, cy = 94 + f.tops[i] + 16, rings = rows[i].primitives.filter(p => p.kind === 'path' && p.paint['stroke-width'] === 2);
+        const share = shareOf(RELEASE, r), cx = 32 + f.widths[0] + 12 + 8, cy = 110 + f.tops[i] + 16, rings = rows[i].primitives.filter(p => p.kind === 'path' && p.paint['stroke-width'] === 2);
         assert.equal(rings[0].d, `M${cx - 8},${cy}a8,8 0 1,0 16,0a8,8 0 1,0 -16,0`, r.label);
         assert.equal(rings[0].paint.stroke, '#e5e7eb');
         if (share >= 99.5) assert.equal(rings[1].d, rings[0].d);
@@ -106,7 +106,7 @@ test('a collapsed group hides its tasks and keeps its summary bar; a link to a h
     const s = load('gantt-collapsed'), rows = rowItems(s);
     assert.deepEqual(rows.map(r => texts(r).find(x => !/%$/.test(x.text)).text), ['Analytics dashboard', 'Define the metrics', 'Build the charts', 'Review with the pilot team', 'Billing export']);
     const marker = row => row.primitives.find(p => p.kind === 'path' && p.paint.fill === '#64748b').d.match(/-?[\d.]+/g).map(Number);
-    const [x1, y1, x2, y2, x3, y3] = marker(rows[4]), top = 94 + 32 * 4;
+    const [x1, y1, x2, y2, x3, y3] = marker(rows[4]), top = 110 + 32 * 4;
     assert.deepEqual([x2 > x1, y2, x3 === x1, y1 < y2 && y3 > y2], [true, top + 16, true, true], 'collapsed: a triangle pointing right, centred in its row');
     const open = marker(rows[0]);
     assert.ok(open[2] > open[0] && open[3] === open[1], 'open: a flat top');
@@ -144,4 +144,68 @@ test('a gantt chart that cannot be drawn replaces itself by its message', () => 
         ['timeline-grid-error-kind', 'A column kind and a hierarchy belong to timeline.gantt@1.'],
         ['timeline-grid-error-hierarchy', 'A column kind and a hierarchy belong to timeline.gantt@1.'],
     ]) { const s = load(slug); assert.equal(content(s).length, 1, slug); assert.equal(msg(s), m, slug); }
+});
+
+// The axis, the line of today and the elbow routes (section 14.6 to 14.8 of the chapter).
+const DAYMS = 86400000, day = d => Date.parse(d) / DAYMS;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mondays = (a, b) => { const out = []; for (let d = Math.ceil(a); d <= b; d++) if ((d + 3) % 7 === 0 && d > a && d < b) out.push(d); return out; };
+function weekAxis(slug, first, last) {
+    const s = load(slug), axisItem = content(s).find(i => i.layer === 'content' && i.primitives.some(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)));
+    const left = axisItem.bounds.x, width = Number(axisItem.primitives.find(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)).d.match(/h([\d.]+)$/)[1]), a = day(first), b = day(last), at = d => left + (d - a) / (b - a) * width;
+    const body = axisItem.bounds.height - 52, ticks = mondays(a, b), spacing = 7 / (b - a) * width, every = Math.max(1, Math.ceil(40 / spacing));
+    const lines = axisItem.primitives.filter(p => p.kind === 'path' && p.paint.stroke === '#dbe3ed'), labels = axisItem.primitives.filter(p => p.kind === 'text').flatMap(p => p.runs);
+    return {s, axisItem, left, width, at, body, ticks, every, lines, labels, a, b};
+}
+test('the weekly scale: a line and a day at every Monday inside the axis, under a band of months', () => {
+    const w = weekAxis('gantt-release', '2026-10-05', '2026-11-06');
+    assert.equal(w.every, 1);
+    const marked = w.ticks.filter((_, i) => i % w.every === 0);
+    assert.deepEqual(w.lines.filter(l => /^M[\d.]+,84v/.test(l.d)).map(l => l.d), marked.map(d => `M${round(w.at(d))},84v${round(w.body + 26)}`));
+    assert.deepEqual(w.labels.filter(l => l.y === 100).map(l => [l.text, round(l.x)]), marked.map(d => [String(new Date(d * DAYMS).getUTCDate()).padStart(2, '0'), round(w.at(d) + 3)]));
+    // The band: October from the left edge, November from the first of the month, each named when it fits; a separator at the change.
+    const nov = day('2026-11-01');
+    assert.deepEqual(w.labels.filter(l => l.y === 76).map(l => [l.text, round(l.x)]), [['Oct 2026', round(w.left + 3)], ['Nov 2026', round(w.at(nov) + 3)]]);
+    assert.ok(w.lines.some(l => l.d === `M${round(w.at(nov))},58v26`), 'the separator between the months');
+});
+test('with many weeks only every k-th Monday is marked, k the least number leaving 40 between two', () => {
+    const w = weekAxis('gantt-weeks-year', '2026-01-05', '2026-12-18');
+    assert.ok(w.every > 1);
+    const marked = w.ticks.filter((_, i) => i % w.every === 0);
+    assert.deepEqual(w.labels.filter(l => l.y === 100).map(l => round(l.x)), marked.map(d => round(w.at(d) + 3)));
+    const months = w.labels.filter(l => l.y === 76).map(l => l.text);
+    assert.ok(months.includes('Mar 2026') && months.includes('Nov 2026'));
+    // A month whose segment is narrower than its name plus 6 is left unnamed: December here (17 days, about 34 wide).
+    assert.deepEqual(months, MONTHS.slice(0, 11).map(m => m + ' 2026'));
+});
+test('fewer than two Mondays, or scale auto, keep the automatic scale and its shorter header', () => {
+    for (const slug of ['gantt-weeks-short', 'gantt-scale-auto']) {
+        const s = load(slug), head = content(s).find(i => i.bounds.x === 32 && i.bounds.width > 0 && i.bounds.height < 52 + 1 && texts(i).some(x => x.text === 'RELEASE' || x.text === 'RELEASE'));
+        const bars = content(s).filter(i => /^conf::t\d+$/.test(i.target)), top = bars[0].bounds.y;
+        assert.ok(top < 110 + 32, slug);
+        assert.ok(content(s).some(i => i.primitives.some(p => p.kind === 'path' && /^M[\d.]+,94h/.test(p.d))), slug + ' has the axis at 94');
+    }
+});
+test('the line of today: where the day falls on the axis, the width of the line 1.5, a marker on the axis; none outside', () => {
+    const w = weekAxis('gantt-today', '2026-10-05', '2026-11-06'), item = content(w.s).find(i => i.target === 'Today' || i.title === 'Today' || i.primitives.some(p => p.kind === 'path' && p.paint.stroke === '#2563eb'));
+    const x = round(w.at(day('2026-10-14')));
+    assert.equal(item.primitives[0].d, `M${x},110v${round(w.body)}`);
+    assert.equal(item.primitives[0].paint.stroke, '#2563eb');
+    assert.equal(item.primitives[1].d, `M${round(x - 4)},110h8l-4,6Z`);
+    const t = weekAxis('gantt-today-timestamp', '2026-10-05', '2026-11-06'), item2 = content(t.s).find(i => i.primitives.some(p => p.kind === 'path' && p.paint.stroke === '#2563eb'));
+    assert.equal(item2.primitives[0].d, `M${round(t.at(day('2026-10-14') + 0.5))},110v${round(t.body)}`, 'noon is half a day in');
+    assert.ok(!content(load('gantt-today-outside')).some(i => i.primitives.some(p => p.kind === 'path' && p.paint.stroke === '#2563eb')), 'outside the axis');
+    assert.ok(!content(load('gantt-release')).some(i => i.primitives.some(p => p.kind === 'path' && p.paint.stroke === '#2563eb')), 'not declared, not drawn');
+});
+test('elbow dependencies: forward is right, down, right; backward goes round by the boundary of the source row', () => {
+    const s = load('gantt-elbows'), rows = rowItems(s), bar = i => rects(rows[i]).filter(p => p.paint.fill !== 'none')[0].bounds, links = content(s).filter(i => /^conf::d\d$/.test(i.target)).sort((p, q) => p.target < q.target ? -1 : 1);
+    const mid = b => b.y + b.height / 2, end = b => b.x + b.width, bottom = i => 110 + 32 * (i + 1), top = i => 110 + 32 * i;
+    const [d1, d2, d3] = links.map(l => l.primitives[0].d);
+    // t2 to t4: the target starts after the source ends by more than 8 + 6.
+    assert.equal(d1, `M${round(end(bar(1)))},${mid(bar(1))}H${round(end(bar(1)) + 8)}V${mid(bar(3))}H${round(bar(3).x)}`);
+    // t3 to t4: backward, the target below: along the bottom boundary of the source row.
+    assert.equal(d2, `M${round(end(bar(2)))},${mid(bar(2))}H${round(end(bar(2)) + 8)}V${bottom(2)}H${round(bar(3).x - 8)}V${mid(bar(3))}H${round(bar(3).x)}`);
+    // t8 to t6: backward, the target above: along the top boundary of the source row.
+    assert.equal(d3, `M${round(end(bar(7)))},${mid(bar(7))}H${round(end(bar(7)) + 8)}V${top(7)}H${round(bar(5).x - 8)}V${mid(bar(5))}H${round(bar(5).x)}`);
+    for (const l of links) assert.match(l.primitives[1].d, /^M[\d.]+,[\d.]+L[\d.]+,[\d.]+L[\d.]+,[\d.]+Z$/);
 });

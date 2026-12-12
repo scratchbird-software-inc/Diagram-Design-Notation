@@ -1,6 +1,6 @@
 # Rendering: the grid (sizes, text, header, alignment, formatting)
 
-**Status: slices 1, 2, 3a and 3b of the grid settings (`docs/DDN/GRID-SETTINGS-DESIGN.md`), written for the owner's review.** It is generated from, and checked against, the reference code (`readGrid`, `trackWidths`, `alignedLine` and `ellipsize` in `grid-layout.ts`, and `drawPanels` in `data-surfaces.ts`) and the
+**Status: slices 1, 2, 3a, 3b and 4 of the grid settings (`docs/DDN/GRID-SETTINGS-DESIGN.md`), written for the owner's review.** It is generated from, and checked against, the reference code (`readGrid`, `trackWidths`, `alignedLine` and `ellipsize` in `grid-layout.ts`, and `drawPanels` in `data-surfaces.ts`) and the
 conformance cases whose names begin `grid-`. The grid is the grid of **panels and canvases** (`panels.basic`, `composed`, `journey`, `canvas.*`; the pyramid and the Venn diagram have their own layouts and ignore it), of the **record table** (`table.records@1`) and of the **matrices** (`matrix.*`) and of the **label column of timelines** (`timeline.basic@1`, section 13). What a panel is, and the other rules of panels, are in `rendering-panels.md`.
 
 **The sizes of a grid come from its settings, not from a fixed minimum** (owner, 2026-12-11): from the size of the text, up to a maximum width, wrapping or not. The numbers named *default* below are **provisional** (a minimum column of 48, a maximum of 320, a padding of 18 and a gap of 22 for panels): they are the
@@ -157,6 +157,8 @@ The gantt chart is a timeline (`rendering-timelines.md`: the records, the dates,
 | `bar` | `{height, radius, color, progress}`: bar height, corner radius, the colour rule (`parent` or the key of a field) and the progress fill (`darker`, `lighter`, `none`) | 18, 4, `parent`, `darker` |
 | `grid.hierarchy` | `{parent, indent, marker, summary, collapsed}`: `parent` is the key of the field naming the parent record; `indent` the width of a level (16); `marker` `triangle` (the default) or `none`; `summary` (true) makes a record with children a group; `collapsed` lists the groups shown closed (by record id) | none: no tree |
 | `grid.columns` | **in the order written**: `{field, kind, title, width, min_width, max_width, wrap, align, valign, background}`; `index` only addresses a column in `rows`/`cells` | one column: the label (`labelKey`) |
+| `scale` | `week` or `auto` (14.6) | `week` |
+| `today` | the date marked by a line, written in the file (14.7) | none |
 | column `kind` | `text` (the field as text), `hierarchy` (the label with its indent, marker and bold groups; the first column when a hierarchy is set), `progress_ring` (a ring and the percentage), `percent` (the percentage, aligned right) | `text` |
 
 **Defaults of the gantt chart** (a changed default of section 13): the **header is visible** (`header.visible: false` leaves it out) and fills the band of the axis; padding `{12, 6}`; rows at least **32** high. A header title widens its column (an auto column is at least as wide as its title written on one line in the header font). The first column's `hierarchy` kind is implied when `grid.hierarchy` is set.
@@ -180,8 +182,23 @@ every leaf is of no length the mean is plain. `gantt-weighted`: 1 day at 100 and
 - **collapsed**: the records under a collapsed group are not drawn; the axis still covers them. A dependency to or from one of them joins the **summary bar of the nearest group above it that is shown**; a dependency to a group joins its summary bar.
 
 **14.5 Where it belongs.** A column `kind` and a `hierarchy` are **only** for `timeline.gantt@1`: any other grid refuses them (`A column kind and a hierarchy belong to timeline.gantt@1.`, verifier `DDN-GRID-COLUMN`); `progress` and `bar` are options of the gantt profile only. The gantt chart's columns may be named by `field` (it is the only timeline that does).
-The verifier's grid rules (section 9) apply with the columns as written, and add `DDN-GRID-HIERARCHY` (no `parent`). **Not yet** (the next slice): the weekly scale and the band over it, the today line, elbow dependencies.
-(`gantt-release`, `-default`, `-tree`, `-marker-none`, `-collapsed`, `-bar`, `-bar-none`, `-colour-field`, `-weighted`, `-milestone`, `-header-off`, `-dependency`, `-error-parent`, `-error-cycle`, `timeline-grid-error-kind`, `-hierarchy`.)
+The verifier's grid rules (section 9) apply with the columns as written, and add `DDN-GRID-HIERARCHY` (no `parent`). The scale, the line of today and the elbow routes follow (14.6 to 14.8).
+(`gantt-release`, `-default`, `-tree`, `-marker-none`, `-collapsed`, `-bar`, `-bar-none`, `-colour-field`, `-weighted`, `-milestone`, `-header-off`, `-dependency`, `-error-parent`, `-error-cycle`, `timeline-grid-error-kind`, `-hierarchy`; `gantt-scale-auto`, `-weeks-year`, `-weeks-short`, `-weeks-business`, `-today`, `-today-timestamp`, `-today-outside`, `-elbows`, `-error-today`.)
+
+**14.6 The weekly scale.** The gantt chart has `scale`: `week` (the default) or `auto` (the ticks of `rendering-timelines.md`, section 4). The axis itself is **not** changed: it still runs from the earliest start to the latest end, and only its header and its lines differ. With `week`:
+- the **marks** are the Mondays strictly inside the axis (by the weekday of the calendar date in the chart's zone, ISO weeks); on the business calendar a Monday is placed by the calendar's own position, and a Monday that falls on the position of the one before it is skipped. **Fewer than two Mondays inside the axis: the chart uses `auto`** (and its 36-high header);
+- with `n` the least whole number such that `n × spacing ≥ 40 s`, `spacing` being the width of seven days, **every n-th Monday** (the first, then each n-th after it) is marked: a line from 26 above the axis to the foot of the rows, in the light grey of the grid lines, and the **day of the month** with two digits (`05`, `12`) at `x + 3 s`, baseline 10 s above the axis, 10 high, left-aligned (the picture's weeks, without names, so that no language is chosen);
+- the **band of months** above: from the left edge of the axis, and from each first of a month inside it, a segment up to the next such point (or the right edge); a segment's name is `Mon YYYY` (English three-letter month, no locale) in 10 high, weight 600, at `x + 3 s`, baseline 34 s above the axis, **only when the segment is at least as wide as the name plus 6 s**; a short vertical line, 26 s high, in the grid grey where a month begins (not at the left edge);
+- the header is **52 s** high instead of 36 s (as for the fiscal calendar); the columns' header cells and the axis take it, and the rows start 16 s lower.
+The fiscal calendar's suffix is not added to week marks. `scale` is an option of the gantt profile only; `timeline.basic@1` keeps its automatic ticks (the verifier refuses the option there).
+
+**14.7 Today.** `today` is a date or a zoned timestamp **written in the file**, parsed like a start (a date is midnight at the start of the day in the chart's zone). The drawing never reads a clock, so a file always draws the same picture; a viewer that wants a live "now" sets the option itself. A day **inside** the axis (the first and last included) is drawn as a vertical line 1.5 s wide in `#2563eb` from the axis to the foot of the rows, over the bars, and a small filled marker on the axis `M x−4 s,axis h 8 s l −4 s,6 s Z` (a downward triangle); outside the axis, or with no `today`, nothing is drawn and nothing is reported. A value that is not a date or a timestamp is reported (`The today date must be an ISO date or a zoned timestamp.`, verifier `DDN-TIMELINE-TODAY`) and the line is left out; the rest of the chart is drawn.
+
+**14.8 Elbow dependencies.** In a gantt chart a dependency runs from the right end of the source bar `(x, y)` (`y` the middle of the bar) to the left end of the target `(x₂, y₂)`, with `g = 8 s`, as three horizontal and two vertical strokes at most:
+- **forward** when `x₂ ≥ x + g + 6 s` (room for the arrow head): `M x,y H x+g V y₂ H x₂`;
+- **backward** otherwise: along the boundary of the source's row, on the side the target is on (the bottom of the row when `y₂ ≥ y`, the top when the target is above): `M x,y H x+g V lane H x₂−g V y₂ H x₂`;
+- the arrow head is the filled triangle of `rendering-timelines.md` section 8 at `(x₂, y₂)`, and the link's box is that of its path. A dependency whose end is a group or a hidden task joins the group's summary bar as before (14.4).
+`timeline.basic@1` keeps its single route (`M x,y h8 V y₂ H x₂`).
 
 ## 15. Worked examples
 
@@ -220,3 +237,7 @@ They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mj
 15. **A group's progress is weighted by the length of its leaves**; a field named `progress` is read by default. Keep that name, or require it to be declared?
 16. **A hidden task's dependency ends on the summary bar of its group** (two links to the same bar look alike). Draw them as one?
 17. **The gantt defaults** (bar 18, radius 4, rows 32, padding 12 by 6, summary bar 10 with a diamond, mixes of 55 % and 50 %) are chosen to look like the picture; no value was specified by the owner.
+18. **The weekly scale starts on Monday and does not snap the axis** (no `week_start` option, no widening of the axis to whole weeks). Add `week_start` (Monday or Sunday)? Snap the axis to week boundaries?
+19. **Week marks are two-digit days and months are English `Mon YYYY`** (no locale). Should the band name come from the file's language?
+20. **`today` is declared, not read from a clock**; the viewer may set it live. Keep, or should the designer offer a "today" toggle that writes the date?
+21. **Elbow routes run along the row boundary** when they go backward, over the grey row lines. Draw them in a lane inside the row instead?

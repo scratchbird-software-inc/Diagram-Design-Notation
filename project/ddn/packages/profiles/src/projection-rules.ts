@@ -262,6 +262,7 @@ export function projectionDiagnostics(view: IndexedRecord, records: readonly Ind
                 if (unknown) issue('DDN-TIMELINE-PARENT', 'A timeline parent is not one of the records');
                 else if (rows.some((_, i) => { const seen = new Set<number>(); for (let at: number | undefined = i; at !== undefined; at = parents[at]) { if (seen.has(at)) return true; seen.add(at); } return false; })) issue('DDN-TIMELINE-CYCLE', 'Timeline parents form a cycle');
             }
+            if (options.today !== undefined && (typeof options.today !== 'string' || !validDate(options.today))) issue('DDN-TIMELINE-TODAY', 'The today value must be an ISO date or a zoned timestamp');
             const progressKey = str(options.progress) || 'progress';
             for (const row of rows) { const value = row.values[progressKey]; if (value !== undefined && value !== null && (typeof value !== 'number' || value < 0 || value > 100)) issue('DDN-TIMELINE-PROGRESS', 'Progress is a number from 0 to 100; a value outside it is clamped', row.source, 'warning'); }
         }

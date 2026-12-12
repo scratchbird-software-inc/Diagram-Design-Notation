@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 591,
+ "count": 600,
  "cases": [
   {
    "name": "001-card-short",
@@ -4740,6 +4740,78 @@
     "rendering-grid §13"
    ],
    "items": 2
+  },
+  {
+   "name": "592-gantt-scale-auto",
+   "title": "The automatic scale, as any timeline",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "593-gantt-weeks-year",
+   "title": "A year of weeks: only every few Mondays are marked",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 8
+  },
+  {
+   "name": "594-gantt-weeks-short",
+   "title": "Fewer than two Mondays: the automatic scale",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 6
+  },
+  {
+   "name": "595-gantt-weeks-business",
+   "title": "Weeks on the business calendar",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "596-gantt-today",
+   "title": "A line at a declared day",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 14
+  },
+  {
+   "name": "597-gantt-today-timestamp",
+   "title": "A declared moment in the zone of the chart",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 14
+  },
+  {
+   "name": "598-gantt-today-outside",
+   "title": "A day outside the axis draws no line",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "599-gantt-elbows",
+   "title": "Elbow dependencies: forward, then backward to a row below and above",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 16
+  },
+  {
+   "name": "600-gantt-error-today",
+   "title": "A today that is not a date is an error",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
   }
  ]
 }
