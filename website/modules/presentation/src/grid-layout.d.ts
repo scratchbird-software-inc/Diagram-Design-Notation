@@ -1,9 +1,12 @@
 import type { Json, Primitive } from '@ddn/types';
-import { type DataScene } from './data-common.js';
 /**
  * The shared grid: settings (`projection.options.grid`), sizes and alignment. Lengths are written at the base font size of 16 and are multiplied by the view's `font_size / 16`.
  * Specified in standard/presentation/rendering-grid.md.
  */
+/** What the grid needs of a host: the width of a text at a size and weight (a DataScene, or a plain function of the table view). */
+export interface Measurer {
+    measure(text: string, size?: number, weight?: number): number;
+}
 export type Align = 'left' | 'center' | 'right' | 'justify';
 export type VAlign = 'top' | 'middle' | 'bottom';
 export interface Size {
@@ -25,6 +28,7 @@ export interface GridColumn {
     valign?: VAlign;
     wrap?: boolean;
     background?: string;
+    title?: string;
 }
 export interface GridRow {
     height?: Size;
@@ -35,6 +39,16 @@ export interface GridCell {
     valign?: VAlign;
     background?: string;
     color?: string;
+    rowspan?: number;
+    colspan?: number;
+}
+export interface GridHead {
+    font: GridFont;
+    background?: string;
+    align: Align;
+    valign: VAlign;
+    borderColor: string;
+    borderWidth: number;
 }
 export interface Grid {
     width: Size | undefined;
@@ -45,6 +59,8 @@ export interface Grid {
     overflow: 'ellipsis' | 'clip';
     maxLines: number;
     padding: number;
+    padY: number;
+    lineHeight: number | undefined;
     gapX: number;
     gapY: number;
     font: GridFont;
@@ -54,27 +70,40 @@ export interface Grid {
     borderWidth: number;
     stripeEven?: string;
     stripeOdd?: string;
-    header: {
-        font: GridFont;
-        background?: string;
+    alignSet: boolean;
+    valignSet: boolean;
+    header: GridHead & {
         height: Size;
-        align: Align;
-        valign: VAlign;
-        borderColor: string;
-        borderWidth: number;
+        visible: boolean;
     };
+    rowHeader: GridHead;
+    rowHeaderWidth: Size;
     columns: Map<number, GridColumn>;
+    fields: Map<string, GridColumn>;
     rows: Map<number, GridRow>;
     cells: Map<string, GridCell>;
+    positional: Map<string, GridCell>;
 }
 export declare const AUTO_COLUMN: Size;
 export declare const AUTO_ROW: Size;
 /** Read `projection.options.grid` (section 2 of rendering-grid.md). Returns the grid, or the message of the first thing wrong. */
-export declare function readGrid(raw: unknown, s: number, defaults: {
-    padding: number;
+export interface GridDefaults {
+    padding: number | {
+        x: number;
+        y: number;
+    };
     gap: number;
     rowMin: number;
-}): Grid | string;
+    align?: Align;
+    valign?: VAlign;
+    lineHeight?: number;
+    headFont?: GridFont;
+    rowHeaderFont?: GridFont;
+    borderColor?: string;
+    borderWidth?: number;
+    maxLines?: number;
+}
+export declare function readGrid(raw: unknown, s: number, defaults: GridDefaults): Grid | string;
 /** One panel's need across the tracks it covers: `natural` is its widest unwrapped piece of text, `word` its widest word, each plus the padding. */
 export interface TrackNeed {
     column: number;
@@ -88,6 +117,45 @@ export interface TrackNeed {
  */
 export declare function trackWidths(specs: readonly Size[], needs: readonly TrackNeed[], gap: number, target: number | undefined, maxWidth: number): number[];
 /** Cut a line to `width` with a closing ellipsis (or, with `keepEnd`, make sure it ends with one). */
-export declare function ellipsize(scene: DataScene, text: string, width: number, size: number, keepEnd?: boolean, weight?: number): string;
+export declare function ellipsize(scene: Measurer, text: string, width: number, size: number, keepEnd?: boolean, weight?: number): string;
 /** One line of text in a box `x .. x + width`: left, centred, right or justified (the words spread so that the line fills the width; not the last line of a paragraph). */
-export declare function alignedLine(scene: DataScene, text: string, x: number, width: number, align: Align, last: boolean, baseline: number, size: number, style?: Record<string, Json>, weight?: number): Primitive[];
+export declare function alignedLine(scene: Measurer, text: string, x: number, width: number, align: Align, last: boolean, baseline: number, size: number, style?: Record<string, Json>, weight?: number, make?: (text: string, x: number, y: number, size: number, style: Record<string, Json>) => Primitive): Primitive[];
+/** The lines of a text in a cell `width` wide (rendering-grid.md, section 4): wrapped, or one line cut with an ellipsis; at most `maxLines`. A line fits when it is no wider than the cell plus a thousandth. */
+export declare function fitLines(scene: Measurer, grid: Pick<Grid, 'wrap' | 'overflow' | 'maxLines'>, text: string, space: number, size: number, weight?: number): string[];
+/** The widest line of a text written on one line per paragraph, and its widest word. */
+export declare function textNeeds(scene: Measurer, text: string, size: number, weight: number): {
+    natural: number;
+    word: number;
+};
+/** A cell of a grid of rows and columns (a table, a matrix): its place, its merge, its text and the font it is drawn in. */
+export interface TableCell {
+    row: number;
+    column: number;
+    rowspan: number;
+    colspan: number;
+    text: string;
+    size: number;
+    weight: number;
+    lineHeight: number;
+    wrap?: boolean;
+}
+export interface TableLayout {
+    widths: number[];
+    heights: number[];
+    lines: string[][];
+}
+export interface TableSpec {
+    columns: number;
+    rows: number;
+    cells: readonly TableCell[];
+    specs: readonly Size[];
+    rowSpec: (row: number) => Size;
+    target: number | undefined;
+    padX: number;
+    padY: number;
+    gapX: number;
+    gapY: number;
+    minHeight?: number;
+}
+/** Sections 3 and 5 of rendering-grid.md for a grid of cells: the width of every column and the height of every row, and the lines of every cell. */
+export declare function layoutTable(scene: Measurer, grid: Grid, spec: TableSpec): TableLayout;

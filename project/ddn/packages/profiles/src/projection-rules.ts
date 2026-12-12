@@ -1,3 +1,4 @@
+import { gridRules, type GridShape } from './grid-rules.js';
 import type { Diagnostic, Json, Ref } from '../../types/src/core.js';
 import { getProfile, type IndexedRecord } from './core.js';
 import { getPath, isRecord, stableStringify } from './schema-core.js';
@@ -46,6 +47,7 @@ export function projectionDiagnostics(view: IndexedRecord, records: readonly Ind
     const { resolve, nodes, edges, links, selected } = profileSelection(view, records);
     const issue = (code: string, message: string, target: Ref = view.ref, severity: 'error' | 'warning' = 'error') => result.push({ code, severity, message, target, rule: 'ddn.profile.' + profile.id });
     const incomplete = (message: string) => { if (review) issue('DDN-PROJECTION-INCOMPLETE', message, view.ref, 'warning'); };
+    const checkGrid = (shape: GridShape) => gridRules(options.grid, shape, issue);
     const binding = (row: ProjectionRow, name: string, fallback?: string): Json | undefined => getPath(row.values, str(options[name]) || fallback || name);
     const rows = projectionRows(view, records);
     const geoMark=str(options.mark)||(profile.id==='geo.outline@1'?'outline':profile.id==='geo.symbols@1'?'symbol':'choropleth');
@@ -152,6 +154,7 @@ export function projectionDiagnostics(view: IndexedRecord, records: readonly Ind
     }
     if (profile.projection === 'matrix') {
         const rowRefs = arr(options.rows), columnRefs = arr(options.columns), rowItems = rowRefs.map(r => resolve(r)), columnItems = columnRefs.map(r => resolve(r));
+        checkGrid({ kind: 'matrix', columns: columnRefs.length, rows: rowRefs.length });
         if (review && (!rowRefs.length || !columnRefs.length || !str(options.relation))) incomplete('Matrix needs explicit rows, columns and relation role');
         if (rowRefs.length * columnRefs.length > 5000 || columnRefs.length > 40) issue('DDN-MATRIX-SIZE', 'Matrix is bounded to 5000 cells and 40 columns');
         if (rowItems.some(r => !r) || columnItems.some(r => !r)) issue('DDN-MATRIX-REFERENCE', 'Matrix axes must resolve');
@@ -217,12 +220,7 @@ export function projectionDiagnostics(view: IndexedRecord, records: readonly Ind
             if (inclusion.kind === 'view' && arr(data.items).length) issue('DDN-PANEL-CONTENT', 'A panel holds either a view or item references', target.ref);
             if (inclusion.kind === 'view') { if (target === view) issue('DDN-PANEL-RECURSION', 'Panel cannot embed its containing view', target.ref); if (arr(getPath(target.record, 'projection.options.panels')).some(v => obj(v).kind === 'view')) issue('DDN-PANEL-DEPTH', 'Embedded panels support one child-view level', target.ref); }
         }
-        const grid = obj(options.grid), gridColumns = arr(grid.columns).map(obj), gridRows = arr(grid.rows).map(obj), gridCells = arr(grid.cells).map(obj);
-        const badSize = (value: Json | undefined) => { if (!value || typeof value !== 'object' || Array.isArray(value)) return false; const z = value as Record<string, Json>; return z.mode === 'fixed' && !(num(z.value) && z.value > 0) || num(z.min) && num(z.max) && z.min > z.max; };
-        if ([grid.column_width, grid.row_height, obj(grid.header).height, ...gridColumns.map(c => c.width), ...gridRows.map(r => r.height)].some(badSize) || gridColumns.some(c => num(c.min_width) && num(c.max_width) && c.min_width > c.max_width)) issue('DDN-GRID-SIZE', 'A grid size needs a positive value when fixed and a minimum that is not above its maximum');
-        if (gridColumns.some((c, i) => !num(c.index) || c.index >= columns || gridColumns.findIndex(d => d.index === c.index) !== i)) issue('DDN-GRID-COLUMN', 'A grid column needs a distinct index inside the grid columns');
-        if (gridRows.some((r, i) => gridRows.findIndex(d => d.index === r.index) !== i)) issue('DDN-GRID-ROW', 'A grid row needs a distinct index');
-        if (gridCells.some((c, i) => !ids.has(str(c.id)) || gridCells.findIndex(d => d.id === c.id) !== i)) issue('DDN-GRID-CELL', 'A grid cell must name one panel of the grid, once');
+        checkGrid({ kind: 'panels', columns, ids });
         const required = profile.standard_overrides['template.required_panel_ids']; if (Array.isArray(required) && review && required.some(id => !ids.has(str(id)))) issue('DDN-CANVAS-PANELS', 'Canvas is missing required named blocks');
         if (profile.id === 'panels.pyramid@1') { if (panels.length < 3) incomplete('Pyramid requires at least three bands'); if (columns !== 1 || panels.length > 5 || layouts.some((p,i) => p.row !== i || p.rowspan !== 1 || p.colspan !== 1)) issue('DDN-PYRAMID-BANDS', 'Pyramid requires one column and at most five contiguous single-row bands'); }
         if (profile.id === 'panels.venn@1') {

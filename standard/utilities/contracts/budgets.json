@@ -7,10 +7,10 @@
     "table.records@1"
   ],
   "gzip_bytes": {
-    "verifier": 196608,
-    "viewer": 327680,
+    "verifier": 204800,
+    "viewer": 344064,
     "designer_increment": 153600,
-    "designer_total": 409600
+    "designer_total": 450560
   },
   "raw_html_bytes": {
     "verifier": 1048576,
@@ -80,6 +80,62 @@
       "from": 1200000,
       "to": 1210000,
       "reason": "Owner decision: the designer carries the converter integration and measured 1,206,367 bytes raw, 6,367 over the limit. Raised by 10,000 raw bytes; the gzip limit stays 390,000 (measured 384,246). The same decision removed an accidental local-only raise of the designer limits that had been committed (native designer 440 KiB back to 400 KiB, modular designer startup gzip 520,000 back to 472,266 and bootstrap raw 1,400,000 and gzip 430,000 back to 1,210,000 and 390,000); the native designer measures 408,630 gzip, under 409,600."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "gzip_bytes.viewer",
+      "from": 327680,
+      "to": 344064,
+      "reason": "Owner decision (2026-12-11, grid settings): the shared grid (sizes, wrapping, header, stripes, alignment, merged cells) is drawn by the native record table and checked by the verifier, which took the native bundles past their ceilings (viewer 326,712 of 327,680, designer 415,720 of 409,600, verifier 195,376 of 196,608 gzip), with three more grid slices to come. The three ceilings are raised together."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "gzip_bytes.designer_total",
+      "from": 409600,
+      "to": 450560,
+      "reason": "Owner decision (2026-12-11, grid settings): the shared grid (sizes, wrapping, header, stripes, alignment, merged cells) is drawn by the native record table and checked by the verifier, which took the native bundles past their ceilings (viewer 326,712 of 327,680, designer 415,720 of 409,600, verifier 195,376 of 196,608 gzip), with three more grid slices to come. The three ceilings are raised together."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "gzip_bytes.verifier",
+      "from": 196608,
+      "to": 204800,
+      "reason": "Owner decision (2026-12-11, grid settings): the shared grid (sizes, wrapping, header, stripes, alignment, merged cells) is drawn by the native record table and checked by the verifier, which took the native bundles past their ceilings (viewer 326,712 of 327,680, designer 415,720 of 409,600, verifier 195,376 of 196,608 gzip), with three more grid slices to come. The three ceilings are raised together."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "modular build, viewer bootstrap raw bytes",
+      "from": 980000,
+      "to": 1010000,
+      "reason": "Owner decision (grid settings, option 1: raise only the failing limits with a little room). Measured: viewer bootstrap raw 996,112; designer bootstrap raw 1,226,108 and gzip 391,927; viewer startup gzip 402,921; designer startup gzip 478,674."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "modular build, designer bootstrap raw bytes",
+      "from": 1210000,
+      "to": 1240000,
+      "reason": "Owner decision (grid settings, option 1: raise only the failing limits with a little room). Measured: viewer bootstrap raw 996,112; designer bootstrap raw 1,226,108 and gzip 391,927; viewer startup gzip 402,921; designer startup gzip 478,674."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "modular build, designer bootstrap gzip bytes",
+      "from": 390000,
+      "to": 395000,
+      "reason": "Owner decision (grid settings, option 1: raise only the failing limits with a little room). Measured: viewer bootstrap raw 996,112; designer bootstrap raw 1,226,108 and gzip 391,927; viewer startup gzip 402,921; designer startup gzip 478,674."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "modular build, viewer startup gzip bytes",
+      "from": 400000,
+      "to": 405000,
+      "reason": "Owner decision (grid settings, option 1: raise only the failing limits with a little room). Measured: viewer bootstrap raw 996,112; designer bootstrap raw 1,226,108 and gzip 391,927; viewer startup gzip 402,921; designer startup gzip 478,674."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "modular build, designer startup gzip bytes",
+      "from": 472266,
+      "to": 480000,
+      "reason": "Owner decision (grid settings, option 1: raise only the failing limits with a little room). Measured: viewer bootstrap raw 996,112; designer bootstrap raw 1,226,108 and gzip 391,927; viewer startup gzip 402,921; designer startup gzip 478,674."
     }
   ]
 }

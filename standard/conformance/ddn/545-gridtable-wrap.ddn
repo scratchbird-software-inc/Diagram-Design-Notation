@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::d1" as "dataset"
+    with
+        id "conf::d1"
+        title "Data"
+        data
+            columns
+                item
+                    id "id"
+                    label "Id"
+                item
+                    id "name"
+                    label "Name"
+                item
+                    id "note"
+                    label "Note"
+            rows
+                item
+                    item "1"
+                    item "Ada"
+                    item "Wrote the first program for a machine that was never built in her lifetime, in a set of notes longer than the paper she translated"
+                item
+                    item "2"
+                    item "Grace"
+                    item "Short"
+
+view "view" as "table.records@1"
+    with
+        id "view"
+        title "A long cell wraps at the maximum width"
+        selection
+            include
+                item
+                    id "conf::d1"
+        projection
+            options
+                records
+                    item
+                        id "conf::d1"
+        background
+            color "#ffffff"

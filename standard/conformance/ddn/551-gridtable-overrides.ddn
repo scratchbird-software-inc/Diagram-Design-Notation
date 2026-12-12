@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::d1" as "dataset"
+    with
+        id "conf::d1"
+        title "Data"
+        data
+            columns
+                item
+                    id "id"
+                    label "Id"
+                item
+                    id "name"
+                    label "Name"
+                item
+                    id "note"
+                    label "Note"
+            rows
+                item
+                    item "1"
+                    item "Ada"
+                    item "Wrote the first program"
+                item
+                    item "2"
+                    item "Grace"
+                    item "Built the first compiler"
+                item
+                    item "3"
+                    item "Edsger"
+                    item "Shortest paths"
+                item
+                    item "4"
+                    item "Barbara"
+                    item "Liskov substitution"
+
+view "view" as "table.records@1"
+    with
+        id "view"
+        title "Cell, row and column colours, titles and font"
+        selection
+            include
+                item
+                    id "conf::d1"
+        projection
+            options
+                records
+                    item
+                        id "conf::d1"
+                grid
+                    font
+                        size 14
+                        color "#334155"
+                    columns
+                        item
+                            field "name"
+                            background "#fef9c3"
+                            title "Person"
+                    rows
+                        item
+                            index 1
+                            background "#dcfce7"
+                    cells
+                        item
+                            row 2
+                            column 2
+                            background "#fee2e2"
+                            color "#7f1d1d"
+        background
+            color "#ffffff"

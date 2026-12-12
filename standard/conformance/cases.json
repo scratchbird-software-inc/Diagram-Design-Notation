@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 541,
+ "count": 564,
  "cases": [
   {
    "name": "001-card-short",
@@ -4340,6 +4340,190 @@
     "rendering-panels §4"
    ],
    "items": 6
+  },
+  {
+   "name": "542-gridtable-basic",
+   "title": "A record table is as wide as its text",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "543-gridtable-header",
+   "title": "A styled header",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "544-gridtable-stripes",
+   "title": "Odd and even rows",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "545-gridtable-wrap",
+   "title": "A long cell wraps at the maximum width",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "546-gridtable-widths",
+   "title": "Fixed and filling columns across a declared width",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "547-gridtable-align",
+   "title": "Alignment across and down, with fixed rows",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "548-gridtable-merge",
+   "title": "Merged cells: across two columns and down two rows",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "549-gridtable-columns",
+   "title": "The old column settings are read as grid settings",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "550-gridtable-no-header",
+   "title": "A table without its header row",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "551-gridtable-overrides",
+   "title": "Cell, row and column colours, titles and font",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "552-gridtable-error-field",
+   "title": "A column that is not in the table is an error",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "553-gridtable-error-merge",
+   "title": "Merged cells that overlap are an error",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "554-gridtable-error-beyond",
+   "title": "A merge beyond the table is an error",
+   "rules": [
+    "rendering-grid §10"
+   ],
+   "items": 2
+  },
+  {
+   "name": "555-matrix-grid-header",
+   "title": "A styled header and row header",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 11
+  },
+  {
+   "name": "556-matrix-grid-stripes",
+   "title": "Odd and even rows",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 11
+  },
+  {
+   "name": "557-matrix-grid-widths",
+   "title": "Fixed and filling columns",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 11
+  },
+  {
+   "name": "558-matrix-grid-align",
+   "title": "Alignment of the cells",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 11
+  },
+  {
+   "name": "559-matrix-grid-no-header",
+   "title": "A matrix without its header row",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 8
+  },
+  {
+   "name": "560-matrix-grid-merge",
+   "title": "Merged cells",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 10
+  },
+  {
+   "name": "561-matrix-grid-overrides",
+   "title": "Cell, row and column colours",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 11
+  },
+  {
+   "name": "562-matrix-grid-error-merge",
+   "title": "Merged cells that overlap are an error",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 2
+  },
+  {
+   "name": "563-matrix-grid-error-beyond",
+   "title": "A merge beyond the matrix is an error",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 2
+  },
+  {
+   "name": "564-matrix-grid-error-column",
+   "title": "A column beyond the matrix is an error",
+   "rules": [
+    "rendering-grid §11"
+   ],
+   "items": 2
   }
  ]
 }

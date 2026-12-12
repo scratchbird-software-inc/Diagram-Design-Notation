@@ -165,3 +165,202 @@ test('errors replace the grid by their message', () => {
         assert.deepEqual([content(s)[0].primitives[0].runs[0].x, content(s)[0].primitives[0].runs[0].y], [40, 82], slug);
     }
 });
+
+// ---- record tables (rendering-grid.md, section 10) ----
+import {layoutCells, AUTO, size as sizeOf} from './grid-model.mjs';
+const TC = [['Id', 'id'], ['Name', 'name'], ['Note', 'note']];
+const TR = [['1', 'Ada', 'Wrote the first program'], ['2', 'Grace', 'Built the first compiler'], ['3', 'Edsger', 'Shortest paths'], ['4', 'Barbara', 'Liskov substitution']];
+/** The table drawn again: header row then body rows; every cell is a rectangle and its lines. */
+function tableModel({columns = TC, rows = TR, grid = {}, legacy = []}) {
+    const head = grid.header?.visible === false ? 0 : 1, hs = grid.header?.font?.size ?? 16, bs = grid.font?.size ?? 16, lh = grid.line_height ?? 1.3, cells = [], merges = grid.cells ?? [];
+    const covered = new Set(merges.flatMap(m => (m.rowspan ?? 1) * (m.colspan ?? 1) > 1 ? [...Array(m.rowspan ?? 1).keys()].flatMap(r => [...Array(m.colspan ?? 1).keys()].map(c => `${m.row + r}:${m.column + c}`)) : []));
+    const anchors = new Set(merges.filter(m => (m.rowspan ?? 1) * (m.colspan ?? 1) > 1).map(m => `${m.row}:${m.column}`));
+    const over = i => (grid.columns ?? []).find(c => c.index === i || c.field === columns[i][1]) ?? {};
+    if (head) columns.forEach(([label], i) => cells.push({row: 0, column: i, rowspan: 1, colspan: 1, text: over(i).title ?? label, size: hs, weight: grid.header?.font?.weight ?? 600, lineHeight: hs * lh, kind: 'head'}));
+    rows.forEach((r, ri) => columns.forEach((_, ci) => {
+        const key = `${ri}:${ci}`, m = merges.find(x => x.row === ri && x.column === ci);
+        if (covered.has(key) && !anchors.has(key)) return;
+        cells.push({row: ri + head, column: ci, rowspan: m?.rowspan ?? 1, colspan: m?.colspan ?? 1, text: r[ci], size: bs, weight: grid.font?.weight ?? 400, lineHeight: bs * lh, kind: 'body', ri, ci, ...(over(ci).wrap !== undefined ? {wrap: over(ci).wrap} : {})});
+    }));
+    const zero = measure('0', 16, 400);
+    const specs = columns.map((_, i) => {
+        const c = legacy[i] ?? {}, own = over(i).width;
+        if (own !== undefined) return sizeOf(own, sizeOf(grid.column_width, AUTO));
+        let spec = sizeOf(grid.column_width, AUTO);
+        if (c.percentage) spec = {...spec, mode: 'fill', max: Infinity, weight: c.percentage};
+        if (c.min_chars) spec = {...spec, min: Math.max(spec.min, zero * c.min_chars + 16)};
+        return spec;
+    });
+    const percent = legacy.some(c => c?.percentage), available = 896;
+    const target = grid.width === undefined || grid.width === 'auto' ? (percent ? available : undefined) : grid.width === 'fill' ? available : grid.width;
+    const rowSpec = r => r < head ? sizeOf(grid.header?.height, {mode: 'auto', min: 0, max: Infinity}) : sizeOf((grid.rows ?? []).find(x => x.index === r - head)?.height, sizeOf(grid.row_height, {mode: 'auto', min: 0, max: Infinity}));
+    const L = layoutCells({cells, columns: columns.length, rows: rows.length + head, specs, rowSpec, padX: 8, padY: 4, target, maxWidth: grid.max_width ?? Infinity});
+    const x = c => 32 + L.widths.slice(0, c).reduce((a, b) => a + b, 0), y = r => 58 + L.heights.slice(0, r).reduce((a, b) => a + b, 0);
+    return {...L, cells, head, x, y, width: L.widths.reduce((a, b) => a + b, 0), height: L.heights.reduce((a, b) => a + b, 0)};
+}
+const tableOf = slug => { const s = scene(slug); return {s, item: content(s)[0], rects: content(s)[0].primitives.filter(p => p.kind === 'rect'), runs: content(s)[0].primitives.filter(p => p.kind === 'text').flatMap(p => p.runs)}; };
+
+test('a record table is as wide as its text: columns, rows and cells follow the grid', () => {
+    const {item, rects, runs} = tableOf('gridtable-basic'), M = tableModel({});
+    assert.equal(rects.length, M.cells.length);
+    M.cells.forEach((c, k) => {
+        const w = M.widths.slice(c.column, c.column + c.colspan).reduce((a, b) => a + b, 0), h = M.heights.slice(c.row, c.row + c.rowspan).reduce((a, b) => a + b, 0);
+        assert.deepEqual(['x', 'y', 'width', 'height'].map(key => round(rects[k].bounds[key])), [M.x(c.column), M.y(c.row), w, h].map(round), `cell ${k}`);
+        assert.equal(rects[k].paint.fill, c.kind === 'head' ? '#eef2f6' : c.ri % 2 === 0 ? '#ffffff' : '#f5f7fb');
+        assert.deepEqual([rects[k].paint.stroke, rects[k].paint['stroke-width']], ['#cbd5e1', 0.6]);
+    });
+    assert.equal(round(item.bounds.width), round(M.width));
+    // The first body cell: text at the left edge + 8, the first baseline 4 below the top plus the size.
+    const first = runs.find(r => r.text === '1');
+    assert.deepEqual([round(first.x), round(first.y)], [round(M.x(0) + 8), round(M.y(1) + 4 + 16)]);
+    assert.deepEqual(runs.filter(r => r.style['font-weight'] === 600).map(r => r.text), ['Id', 'Name', 'Note'], 'the header row is bold');
+    assert.ok(M.width < 400, 'a table of short texts is narrow');
+});
+
+test('a styled header: its font, colour, background, height and alignment', () => {
+    const grid = {header: {font: {size: 16, weight: 700, color: '#ffffff'}, background: '#1e3a8a', align: 'center', valign: 'middle', height: 36}};
+    const {rects, runs} = tableOf('gridtable-header'), M = tableModel({grid});
+    assert.deepEqual(rects.slice(0, 3).map(r => [r.paint.fill, round(r.bounds.height)]), [['#1e3a8a', 36], ['#1e3a8a', 36], ['#1e3a8a', 36]]);
+    const id = runs.find(r => r.text === 'Id');
+    assert.deepEqual([id.style['text-anchor'], id.style['font-weight'], id.style.fill, round(id.x), round(id.y)], ['middle', 700, '#ffffff', round(M.x(0) + M.widths[0] / 2), round(M.y(0) + (36 - 16 * 1.3) / 2 + 16)]);
+});
+
+test('stripes colour the body rows; the first body row is odd', () => {
+    const {rects} = tableOf('gridtable-stripes');
+    assert.deepEqual(rects.slice(3).filter((_, k) => k % 3 === 0).map(r => r.paint.fill), ['#ffffff', '#e0f2fe', '#ffffff', '#e0f2fe']);
+});
+
+test('a long cell wraps at the maximum width; the other columns stay as wide as their text', () => {
+    const rows = [['1', 'Ada', 'Wrote the first program for a machine that was never built in her lifetime, in a set of notes longer than the paper she translated'], ['2', 'Grace', 'Short']];
+    const {rects, runs} = tableOf('gridtable-wrap'), M = tableModel({rows});
+    assert.equal(round(M.widths[2]), 320);
+    assert.deepEqual(M.lines[M.cells.findIndex(c => c.kind === 'body' && c.ri === 0 && c.ci === 2)], runs.filter(r => r.x === round(M.x(2) + 8) || r.x === M.x(2) + 8).map(r => r.text).filter(t => !['Note', 'Short'].includes(t)));
+    assert.equal(round(rects[0].bounds.width), round(M.widths[0]));
+});
+
+test('fixed and filling columns across a declared width', () => {
+    const grid = {width: 'fill', columns: [{field: 'id', width: 60}, {field: 'name', width: {mode: 'fill', weight: 1}}, {field: 'note', width: {mode: 'fill', weight: 2}}]};
+    const {rects} = tableOf('gridtable-widths'), M = tableModel({grid});
+    assert.deepEqual(M.widths.map(round), [60, round((896 - 60) / 3), round((896 - 60) * 2 / 3)]);
+    assert.deepEqual(rects.slice(0, 3).map(r => round(r.bounds.width)), M.widths.map(round));
+});
+
+test('alignment across and down, fixed rows, justified text', () => {
+    const grid = {row_height: 56, columns: [{field: 'id', align: 'right', valign: 'middle'}, {field: 'name', align: 'center', valign: 'bottom'}, {field: 'note', align: 'justify'}]};
+    const {runs} = tableOf('gridtable-align'), M = tableModel({grid});
+    const one = runs.find(r => r.text === '1'), ada = runs.find(r => r.text === 'Ada');
+    assert.deepEqual([one.style['text-anchor'], round(one.x)], ['end', round(M.x(0) + M.widths[0] - 8)]);
+    assert.equal(round(one.y), round(M.y(1) + (56 - 16 * 1.3) / 2 + 16), 'middle');
+    assert.deepEqual([ada.style['text-anchor'], round(ada.x), round(ada.y)], ['middle', round(M.x(1) + M.widths[1] / 2), round(M.y(1) + 56 - 16 * 1.3 - 4 + 16)]);
+    assert.deepEqual(M.heights.slice(1), [56, 56, 56, 56]);
+});
+
+test('merged cells are one cell of the size of the cells they cover; the covered cells are not drawn', () => {
+    const grid = {cells: [{row: 0, column: 1, colspan: 2}, {row: 2, column: 0, rowspan: 2}]};
+    const {rects, runs} = tableOf('gridtable-merge'), M = tableModel({grid});
+    assert.equal(rects.length, 3 + 12 - 1 - 1, 'the header, and 12 body cells less the two covered by the first merge and one by the second');
+    const wide = rects.find(r => round(r.bounds.x) === round(M.x(1)) && round(r.bounds.y) === round(M.y(1)));
+    assert.equal(round(wide.bounds.width), round(M.widths[1] + M.widths[2]));
+    const tall = rects.find(r => round(r.bounds.x) === round(M.x(0)) && round(r.bounds.y) === round(M.y(3)));
+    assert.equal(round(tall.bounds.height), round(M.heights[3] + M.heights[4]));
+    assert.ok(runs.some(r => r.text === 'Ada') && !runs.some(r => r.text === 'Wrote the first program'), 'the text of the top left cell stays; the covered one is gone');
+    assert.ok(runs.some(r => r.text === '3') && !runs.some(r => r.text === '4'), 'a merge down: the text above stays, the one under it is gone');
+});
+
+test('the old column settings are read as grid settings: percentage, min_chars, max_lines, alignment', () => {
+    const legacy = [{percentage: 10}, {percentage: 30, min_chars: 12}, {percentage: 60}];
+    const {rects} = tableOf('gridtable-columns'), M = tableModel({legacy});
+    assert.equal(round(M.width), 896, 'a percentage makes the table fill the width');
+    assert.deepEqual(rects.slice(0, 3).map(r => round(r.bounds.width)), M.widths.map(round));
+    const {runs} = tableOf('gridtable-columns');
+    assert.ok(runs.filter(r => r.text === '1').every(r => r.style['text-anchor'] === 'end'), 'alignment rt: right, top');
+});
+
+test('without a header row, and with overrides for a column, a row and a cell', () => {
+    const {rects} = tableOf('gridtable-no-header'), M = tableModel({grid: {header: {visible: false}}});
+    assert.equal(rects.length, 12);
+    assert.equal(round(rects[0].bounds.y), round(M.y(0)));
+    const o = tableOf('gridtable-overrides'), fills = o.rects.map(r => r.paint.fill);
+    assert.ok(fills.includes('#fef9c3') && fills.includes('#dcfce7') && fills.includes('#fee2e2'));
+    assert.ok(o.runs.some(r => r.text === 'Person'), 'a column title');
+    assert.equal(o.runs.find(r => r.text === 'Edsger' || r.text === 'Shortest paths' && false).style.fill, '#334155');
+    assert.equal(o.runs.find(r => r.text === 'Shortest paths').style.fill, '#7f1d1d', 'the colour of a cell');
+});
+
+test('errors replace the table by their message', () => {
+    for (const [slug, m] of [['gridtable-error-field', 'A grid column names a field that is not a column of the table.'], ['gridtable-error-merge', 'Merged cells overlap.'], ['gridtable-error-beyond', 'A merged cell goes beyond the grid.']]) {
+        const {runs} = tableOf(slug);
+        assert.equal(runs[0].text, m, slug);
+    }
+});
+
+// ---- matrices (rendering-grid.md, section 11) ----
+import {matrixModel} from './grid-model.mjs';
+const MR = ['Billing', 'Orders'], MC = ['Ledger', 'Stock'], MT = [['uses', '3'], ['—', 'feeds']];
+const matrixOf = (slug, grid, texts = MT) => ({s: scene(slug), M: matrixModel({heading: 'RELATIONSHIP MATRIX', rows: MR, columns: MC, texts, cellSize: 13, grid})});
+const runsOf = item => item.primitives.filter(p => p.kind === 'text').flatMap(p => p.runs);
+
+test('a matrix header and row header: font, colour, background and alignment', () => {
+    const grid = {header: {font: {size: 15, weight: 700, color: '#ffffff'}, background: '#1e3a8a', align: 'center'}, row_header: {background: '#e2e8f0', font: {weight: 700}}};
+    const {s, M} = matrixOf('matrix-grid-header', grid), items = content(s);
+    const [corner, c1, c2] = items, r1 = byTarget(s, 'conf::row1')[0];
+    assert.deepEqual([corner, c1, c2].map(i => i.primitives[0].paint.fill), ['#1e3a8a', '#1e3a8a', '#1e3a8a']);
+    assert.deepEqual([c1, c2].map(i => round(i.bounds.width)), [1, 2].map(k => round(M.widths[k])));
+    const run = runsOf(c1)[0];
+    assert.deepEqual([run.text, run.style['font-size'], run.style['font-weight'], run.style.fill, run.style['text-anchor']], ['Ledger', 15, 700, '#ffffff', 'middle']);
+    assert.equal(r1.primitives[0].paint.fill, '#e2e8f0');
+    assert.equal(runsOf(r1)[0].style['font-weight'], 700);
+    assert.deepEqual([round(r1.bounds.width), round(corner.bounds.height)], [round(M.widths[0]), round(M.heights[0])]);
+});
+
+test('matrix stripes colour the rows, their headings and their cells', () => {
+    const {s} = matrixOf('matrix-grid-stripes', {stripes: {odd: '#f8fafc', even: '#fef9c3'}});
+    assert.deepEqual(['conf::row1', 'conf::row2', 'conf::cell1', 'conf::cell3'].map(t => byTarget(s, t)[0].primitives[0].paint.fill), ['#f8fafc', '#fef9c3', '#f8fafc', '#fef9c3']);
+});
+
+test('matrix widths: the row heading, fixed and filling columns across a width', () => {
+    const grid = {width: 'fill', row_header: {width: 120}, columns: [{index: 0, width: 200}, {index: 1, width: 'fill'}]};
+    const {s, M} = matrixOf('matrix-grid-widths', grid);
+    assert.deepEqual(M.widths.map(round), [120, 200, round(896 - 320)]);
+    assert.deepEqual([byTarget(s, 'conf::row1')[0], byTarget(s, 'conf::col1')[0], byTarget(s, 'conf::col2')[0]].map(i => round(i.bounds.width)), M.widths.map(round));
+});
+
+test('matrix alignment: the cells of a column on the right and at the bottom', () => {
+    const grid = {row_height: 80, align: 'left', valign: 'top', columns: [{index: 1, align: 'right', valign: 'bottom'}]};
+    const {s, M} = matrixOf('matrix-grid-align', grid), lh = 13 * 1.4, left = runsOf(byTarget(s, 'conf::cell1')[0])[0], right = runsOf(byTarget(s, 'conf::cell2')[0])[0];
+    assert.deepEqual([left.style['text-anchor'], round(left.x), round(left.y)], [undefined, round(M.x(1) + 12), round(M.y(1) + 12 + lh / 2 + 13 * 0.35)]);
+    assert.deepEqual([right.style['text-anchor'], round(right.x), round(right.y)], ['end', round(M.x(2) + M.widths[2] - 12), round(M.y(1) + 80 - 12 - lh + lh / 2 + 13 * 0.35)]);
+    assert.deepEqual(M.heights.slice(1), [80, 80]);
+});
+
+test('a matrix without its header row has no corner and no column headings', () => {
+    const {s, M} = matrixOf('matrix-grid-no-header', {header: {visible: false}}), items = content(s);
+    assert.equal(M.head, 0);
+    assert.ok(!items.some(i => i.target === 'view' && runsOf(i)[0]?.text === 'RELATIONSHIP MATRIX') && !items.some(i => i.target === 'conf::col1'));
+    assert.equal(round(byTarget(s, 'conf::row1')[0].bounds.y), 58);
+});
+
+test('merged matrix cells: one cell across the cells it covers, the text of the top left one', () => {
+    const texts = [['both', '—'], ['x', 'y']], {s, M} = matrixOf('matrix-grid-merge', {}, texts), cell1 = byTarget(s, 'conf::cell1')[0];
+    assert.equal(round(cell1.bounds.width), round(M.widths[1] + M.widths[2]));
+    assert.equal(runsOf(cell1)[0].text, 'both');
+    assert.equal(content(s).filter(i => i.target === 'conf::row1' && i.bounds.x > 100).length, 0, 'the covered cell of the first row is not drawn');
+    assert.equal(content(s).filter(i => /^conf::cell/.test(i.target)).length, 3);
+});
+
+test('matrix overrides: a column, a row and a cell', () => {
+    const {s} = matrixOf('matrix-grid-overrides', {});
+    const f = t => byTarget(s, t)[0].primitives[0].paint.fill;
+    assert.equal(f('conf::cell1'), '#fef9c3', 'the column beats the stripe');
+    assert.equal(f('conf::cell3'), '#dcfce7', 'the row beats the stripe');
+    assert.equal(f('conf::cell2'), '#fee2e2', 'the cell beats them all');
+    assert.equal(runsOf(byTarget(s, 'conf::cell2')[0])[0].style.fill, '#7f1d1d');
+});
+
+test('matrix grid errors replace the matrix by their message', () => {
+    for (const [slug, m] of [['matrix-grid-error-merge', 'Merged cells overlap.'], ['matrix-grid-error-beyond', 'A merged cell goes beyond the grid.'], ['matrix-grid-error-column', 'A grid column index is beyond the last column.']]) {
+        const s = scene(slug);
+        assert.equal(content(s).length, 1, slug);
+        assert.equal(message(s), m, slug);
+    }
+});

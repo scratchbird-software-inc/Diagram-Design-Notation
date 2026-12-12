@@ -3,7 +3,7 @@ import { array, object, num, str, pathValue, resolveRecord, refKey, titleOf, typ
 import { DataScene, type Datum, box, label, path, ellipse, pointsPath, finite, valueAt, sum, unique, numericDate, colors, errorText } from './data-common.js';
 import { matrixEncoding } from './data-encoding.js';
 import { wrapCell } from './table.js';
-import { readGrid, trackWidths, ellipsize, alignedLine, type Align, type VAlign } from './grid-layout.js';
+import { readGrid, trackWidths, fitLines, alignedLine, layoutTable, type Align, type VAlign, type Size, type TableCell } from './grid-layout.js';
 import { analyzeProfile } from '../../profiles/src/analysis-profile.js';
 function lookup(scene: DataScene, reference: unknown): LocatedRecord | undefined { return typeof reference === 'string' ? scene.all.find(r => r.file === scene.view.file && (r.record.name === reference || r.ref.id === reference)) : resolveRecord(scene.all, reference, scene.view.file); }
 /** Layout dimensions are measured from content; explicitly supplied projection sizes remain minima. */
@@ -133,33 +133,80 @@ export function drawMatrix(scene: DataScene) {
         if (profile === 'matrix.raci@1' && (accountable !== 1 || responsible < 1)) scene.issue(`RACI row ${titleOf(row!.record)} needs exactly one A and at least one R.`, 'DDN-RACI-COMPLETE', 'warning', row!.ref);
         return cells;
     });
-    const s = fontScale(scene), rowWidth = Math.max(230 * s, Math.min(390 * s, Math.max(...rows.map(row => scene.measure(titleOf(row!.record), 13))) + 32 * s));
-    const cellWidth = Math.max(130 * s, Math.min(160 * s, (num(settings.width, scene.bounds.width) - rowWidth) / columns.length)), width = rowWidth + cellWidth * columns.length;
-    const headingLines = columns.map(column => lines(scene, titleOf(column!.record), cellWidth - 24 * s, 13)), headHeight = Math.max(75 * s, ...headingLines.map(text => (text.length * 19 + 30) * s));
-    const size = profile === 'matrix.relations@1' || heatmap ? 13 : 17, rowLines = rows.map(row => lines(scene, titleOf(row!.record), rowWidth - 28 * s, 13));
-    const cellLines = texts.map(row => row.map(text => lines(scene, text, cellWidth - 24 * s, size)));
-    const rowHeights = rows.map((_row, ri) => Math.max(62 * s, (Math.max(rowLines[ri]!.length, ...cellLines[ri]!.map(text => text.length)) * 23 + 25) * s));
+    const s = fontScale(scene), cellSize = profile === 'matrix.relations@1' || heatmap ? 13 : 17;
+    const read = readGrid(settings.grid, s, { padding: { x: 12, y: 12 }, gap: 0, rowMin: 0, align: 'center', valign: 'middle', lineHeight: 1.4, headFont: { size: 13, weight: 600 }, rowHeaderFont: { size: 13, weight: 600 }, borderColor: '#cbd5e1' });
+    if (typeof read === 'string') { scene.issue(read); return; }
+    const grid = read, padX = grid.padding, padY = grid.padY, bodySize = grid.font.size ?? cellSize, bodyWeight = grid.font.weight ?? 600, bodyLine = bodySize * (grid.lineHeight ?? 1.4);
+    const headFont = grid.header.font, headSize = headFont.size ?? 13, headWeight = headFont.weight ?? 600, rowFont = grid.rowHeader.font, rowSize = rowFont.size ?? 13, rowWeight = rowFont.weight ?? 600, cornerSize = Math.max(8, headSize - 2);
+    for (const index of grid.columns.keys()) if (index >= columns.length) { scene.issue('A grid column index is beyond the last column.'); return; }
+    if (grid.fields.size) { scene.issue('The columns of a matrix are named by their index.'); return; }
+    // Merged cells: a declared span of body cells; the cell shows the text of its top left cell.
+    const merges = new Map<string, { rowspan: number; colspan: number }>(), covered = new Set<string>();
+    for (const [place, cell] of grid.positional) {
+        const [r, c] = place.split(':').map(Number) as [number, number], rowspan = cell.rowspan ?? 1, colspan = cell.colspan ?? 1;
+        if (r >= rows.length || c >= columns.length) { scene.issue('A grid cell is outside the grid.'); return; }
+        if (rowspan === 1 && colspan === 1) continue;
+        if (r + rowspan > rows.length || c + colspan > columns.length) { scene.issue('A merged cell goes beyond the grid.'); return; }
+        for (let rr = r; rr < r + rowspan; rr++) for (let cc = c; cc < c + colspan; cc++) { const key = `${rr}:${cc}`; if (covered.has(key)) { scene.issue('Merged cells overlap.'); return; } covered.add(key); }
+        merges.set(place, { rowspan, colspan });
+    }
+    const head = grid.header.visible ? 1 : 0, heading = matrixHeadings[profile] ?? 'MATRIX', tableCells: TableCell[] = [];
+    const cellList: { ri: number; ci: number; rowspan: number; colspan: number; index: number }[] = [];
+    if (head) {
+        tableCells.push({ row: 0, column: 0, rowspan: 1, colspan: 1, text: heading, size: cornerSize, weight: 600, lineHeight: cornerSize + 6 });
+        columns.forEach((column, ci) => tableCells.push({ row: 0, column: ci + 1, rowspan: 1, colspan: 1, text: grid.columns.get(ci)?.title ?? titleOf(column!.record), size: headSize, weight: headWeight, lineHeight: headSize + 6 }));
+    }
+    rows.forEach((row, ri) => tableCells.push({ row: ri + head, column: 0, rowspan: 1, colspan: 1, text: titleOf(row!.record), size: rowSize, weight: rowWeight, lineHeight: rowSize + 6 }));
+    rows.forEach((_row, ri) => columns.forEach((_column, ci) => {
+        const key = `${ri}:${ci}`, merge = merges.get(key);
+        if (covered.has(key) && !merge) return;
+        cellList.push({ ri, ci, rowspan: merge?.rowspan ?? 1, colspan: merge?.colspan ?? 1, index: tableCells.length });
+        tableCells.push({ row: ri + head, column: ci + 1, rowspan: merge?.rowspan ?? 1, colspan: merge?.colspan ?? 1, text: texts[ri]![ci]!, size: bodySize, weight: bodyWeight, lineHeight: bodyLine, ...(grid.columns.get(ci)?.wrap !== undefined ? { wrap: grid.columns.get(ci)!.wrap! } : {}) });
+    }));
+    const available = num(settings.width, scene.bounds.width), rowHeaderSpec = grid.rowHeaderWidth;
+    const specs: Size[] = [rowHeaderSpec, ...columns.map((_c, i) => grid.columns.get(i)?.width ?? grid.columnWidth)];
+    const rowSpec = (row: number): Size => row < head ? grid.header.height : grid.rows.get(row - head)?.height ?? grid.rowHeight;
+    const target = grid.width === undefined ? undefined : grid.width.mode === 'fixed' ? grid.width.value : available;
+    const layout = layoutTable(scene, grid, { columns: columns.length + 1, rows: rows.length + head, cells: tableCells, specs, rowSpec, target, padX, padY, gapX: grid.gapX, gapY: grid.gapY, minHeight: num(settings.height) });
+    const colX = (c: number) => scene.bounds.x + layout.widths.slice(0, c).reduce((a, b) => a + b, 0) + grid.gapX * c, rowY = (r: number) => scene.bounds.y + layout.heights.slice(0, r).reduce((a, b) => a + b, 0) + grid.gapY * r;
+    const spanWidth = (c: number, n: number) => layout.widths.slice(c, c + n).reduce((a, b) => a + b, 0) + grid.gapX * (n - 1), spanHeight = (r: number, n: number) => layout.heights.slice(r, r + n).reduce((a, b) => a + b, 0) + grid.gapY * (n - 1);
+    const width = spanWidth(0, columns.length + 1);
     const caption = lines(scene, matrixCaptions[profile] ?? '', width - 24 * s, 11);
-    surfaceBounds(scene, width, headHeight + sum(rowHeights) + (caption.length * 16 + 24) * s);
-    const x = scene.bounds.x, y = scene.bounds.y;
-    scene.add('Matrix heading', { x, y, width: rowWidth, height: headHeight }, [box({ x, y, width: rowWidth, height: headHeight }, '#f5f7fb'), ...block(lines(scene, matrixHeadings[profile] ?? 'MATRIX', rowWidth - 32 * s, 11), x + 16 * s, y + 28 * s, 11, 16 * s, { 'font-weight': 600 })]);
-    columns.forEach((column, ci) => { const b = { x: x + rowWidth + ci * cellWidth, y, width: cellWidth, height: headHeight }; scene.add(titleOf(column!.record), b, [box(b, '#f5f7fb'), ...block(headingLines[ci]!, b.x + 12 * s, y + 28 * s, 13, 19 * s, { 'font-weight': 600 })], column!); });
-    let top = y + headHeight;
-    rows.forEach((row, ri) => {
-        const height = rowHeights[ri]!, fill = ri % 2 ? '#f5f7fb' : '#ffffff', head = { x, y: top, width: rowWidth, height };
-        scene.add(titleOf(row!.record), head, [box(head, fill), ...block(rowLines[ri]!, x + 14 * s, top + height / 2 - (rowLines[ri]!.length - 1) * 19 * s / 2 + 5 * s, 13, 19 * s, { 'font-weight': 600 })], row!);
+    const gridBottom = scene.bounds.y + layout.heights.reduce((a, b) => a + b, 0) + grid.gapY * Math.max(0, rows.length + head - 1);
+    surfaceBounds(scene, width, gridBottom - scene.bounds.y + (caption.length * 16 + 24) * s);
+    // The lines of a cell in its box: aligned across and down, the baseline a third of a size below the middle of its line.
+    const textOf = (box: Bounds, lineList: readonly string[], size: number, weight: number, lineHeight: number, align: Align, valign: VAlign, style: Record<string, Json>): Primitive[] => {
+        const block = lineList.length * lineHeight, offset = valign === 'middle' ? (box.height - block) / 2 : valign === 'bottom' ? box.height - block - padY : padY;
+        return lineList.flatMap((line, k) => alignedLine(scene, line, box.x + padX, box.width - padX * 2, align, k === lineList.length - 1, box.y + Math.max(0, offset) + k * lineHeight + lineHeight / 2 + size * .35, size, style, weight));
+    };
+    const outline = { 'stroke-width': grid.borderWidth };
+    const stripe = (ri: number) => ri % 2 === 0 ? grid.stripeOdd ?? '#ffffff' : grid.stripeEven ?? '#f5f7fb';
+    if (head) {
+        const b = { x: colX(0), y: rowY(0), width: layout.widths[0]!, height: layout.heights[0]! };
+        scene.add('Matrix heading', b, [box(b, grid.header.background ?? '#f5f7fb', grid.borderColor, outline), ...textOf(b, layout.lines[0]!, cornerSize, 600, cornerSize + 6, grid.header.align, grid.header.valign, { ...(headFont.color ? { fill: headFont.color } : {}), 'font-weight': 600 })]);
         columns.forEach((column, ci) => {
-            const contributors = map.get(`${ri}:${ci}`) ?? [], b = { x: x + rowWidth + ci * cellWidth, y: top, width: cellWidth, height };
-            let background = fill;
-            if (heatmap && contributors.length) { try { background = heatColor(rawValue(contributors[0]!)); } catch (error) { failed.add(`${ri}:${ci}`); scene.issue(errorText(error)); } }
-            const content = cellLines[ri]![ci]!;
-            scene.add(`${titleOf(row!.record)} / ${titleOf(column!.record)}: ${texts[ri]![ci]}`, b, [box(b, background), ...block(content, b.x + b.width / 2, b.y + b.height / 2 - (content.length - 1) * 23 * s / 2 + size * s * .35, size, 23 * s, { 'text-anchor': 'middle', 'font-weight': 600, fill: heatmap && contributors.length ? contrast(background) : '#243449' }), ...failed.has(`${ri}:${ci}`) ? [box({ x: b.x + 1, y: b.y + 1, width: b.width - 2, height: b.height - 2 }, 'none', '#dc2626', { 'stroke-width': 2 })] : []], contributors[0] ?? row!, [row!.ref, column!.ref, ...contributors.map(r => r.ref)], 'Row-to-column assignment; a missing cell is not zero or an implied relation.');
+            const cb = { x: colX(ci + 1), y: rowY(0), width: layout.widths[ci + 1]!, height: layout.heights[0]! };
+            scene.add(grid.columns.get(ci)?.title ?? titleOf(column!.record), cb, [box(cb, grid.header.background ?? '#f5f7fb', grid.borderColor, outline), ...textOf(cb, layout.lines[ci + 1]!, headSize, headWeight, headSize + 6, grid.header.align, grid.header.valign, { 'font-weight': headWeight, ...(headFont.color ? { fill: headFont.color } : {}) })], column!);
         });
-        top += height;
+    }
+    rows.forEach((row, ri) => {
+        const rb = { x: colX(0), y: rowY(ri + head), width: layout.widths[0]!, height: layout.heights[ri + head]! }, indexOfRow = tableCells.findIndex(c => c.row === ri + head && c.column === 0);
+        const rowFill = grid.rows.get(ri)?.background ?? grid.rowHeader.background ?? stripe(ri);
+        scene.add(titleOf(row!.record), rb, [box(rb, rowFill, grid.borderColor, outline), ...textOf(rb, layout.lines[indexOfRow]!, rowSize, rowWeight, rowSize + 6, grid.rowHeader.align, grid.rowHeader.valign, { 'font-weight': rowWeight, ...(rowFont.color ? { fill: rowFont.color } : {}) })], row!);
     });
-    const legendHeight = heatmap ? drawMatrixLegend(scene, encoding, values, heatColor, x + rowWidth, top + 18 * s, width - rowWidth) + 30 * s : 0;
-    const footer = { x, y: top + legendHeight, width, height: (caption.length * 16 + 24) * s };
-    scene.add('Matrix interpretation', footer, block(caption, x + 12 * s, footer.y + 20 * s, 11, 16 * s));
+    for (const { ri, ci, rowspan, colspan, index } of cellList) {
+        const contributors = [...Array(rowspan).keys()].flatMap(dr => [...Array(colspan).keys()].flatMap(dc => map.get(`${ri + dr}:${ci + dc}`) ?? [])), anchor = map.get(`${ri}:${ci}`) ?? [];
+        const b = { x: colX(ci + 1), y: rowY(ri + head), width: spanWidth(ci + 1, colspan), height: spanHeight(ri + head, rowspan) };
+        const place = grid.positional.get(`${ri}:${ci}`), column = grid.columns.get(ci), rowOverride = grid.rows.get(ri);
+        let background = place?.background ?? rowOverride?.background ?? column?.background ?? stripe(ri);
+        if (heatmap && anchor.length) { try { background = heatColor(rawValue(anchor[0]!)); } catch (error) { failed.add(`${ri}:${ci}`); scene.issue(errorText(error)); } }
+        const align = place?.align ?? column?.align ?? grid.align, valign = place?.valign ?? column?.valign ?? grid.valign, fill = heatmap && anchor.length ? contrast(background) : place?.color ?? grid.font.color ?? '#243449';
+        const failedCell = failed.has(`${ri}:${ci}`);
+        scene.add(`${titleOf(rows[ri]!.record)} / ${titleOf(columns[ci]!.record)}: ${texts[ri]![ci]}`, b, [box(b, background, grid.borderColor, outline), ...textOf(b, layout.lines[index]!, bodySize, bodyWeight, bodyLine, align, valign, { fill, 'font-weight': bodyWeight }), ...failedCell ? [box({ x: b.x + 1, y: b.y + 1, width: b.width - 2, height: b.height - 2 }, 'none', '#dc2626', { 'stroke-width': 2 })] : []], anchor[0] ?? rows[ri]!, [rows[ri]!.ref, columns[ci]!.ref, ...contributors.map(r => r.ref)], 'Row-to-column assignment; a missing cell is not zero or an implied relation.');
+    }
+    const legendHeight = heatmap ? drawMatrixLegend(scene, encoding, values, heatColor, colX(1), gridBottom + 18 * s, width - layout.widths[0]!) + 30 * s : 0;
+    const footer = { x: scene.bounds.x, y: gridBottom + legendHeight, width, height: (caption.length * 16 + 24) * s };
+    scene.add('Matrix interpretation', footer, block(caption, scene.bounds.x + 12 * s, footer.y + 20 * s, 11, 16 * s));
 }
 function drawMatrixLegend(scene: DataScene, encoding: DataRecord, values: unknown[], color: (value: unknown) => string, x: number, y: number, width: number) {
     const s = fontScale(scene), mode = str(encoding.mode, 'numeric'), numeric = values.filter(finite), domain = object(encoding.domain), min = num(domain.min, Math.min(...numeric, 0)), max = num(domain.max, Math.max(...numeric, 1));
@@ -283,6 +330,8 @@ export function drawPanels(scene: DataScene) {
     const grid = read, padding = grid.padding, gapX = grid.gapX, gapY = grid.gapY, rowCount = Math.max(1, ...panels.map(p => p.row + p.rowspan));
     for (const index of [...grid.columns.keys()]) if (index >= columns) { scene.issue('A grid column index is beyond the last column.'); return; }
     for (const id of grid.cells.keys()) if (!panels.some(p => p.id === id)) { scene.issue('A grid cell names a panel that is not in the grid.'); return; }
+    if (grid.fields.size) { scene.issue('The columns of a panel grid are named by their index.'); return; }
+    if (grid.positional.size) { scene.issue('A grid cell of a panel grid names its panel by its id.'); return; }
     const childSizes = new Map<Panel, Bounds>();
     for (const panel of panels.filter(p => p.child)) {
         if (profile !== 'panels.composed@1' || panel.child!.record.profile === 'panels.composed@1' || refKey(panel.child!.ref) === refKey(scene.view.ref)) { scene.issue('Only one child-view level is permitted in composed panels.'); continue; }
@@ -292,13 +341,7 @@ export function drawPanels(scene: DataScene) {
         childSizes.set(panel, child.bounds);
     }
     const headSize = grid.header.font.size ?? 14, headWeight = grid.header.font.weight ?? 700, bodySize = grid.font.size ?? 12, titleSize = bodySize + 2, bodyLine = bodySize * 1.5, titleLine = titleSize + 6, headLine = headSize + 6;
-    // A line fits when it is no wider than the cell plus a thousandth: the widths are measured to three decimals and the cell is a sum of such widths, so an exact fit must not depend on rounding.
-    const wrapped = (text: string, space: number, size: number, weight = 400): string[] => {
-        const width = space + .001, body = grid.wrap ? lines(scene, text, width, size, weight) : text.split(/\r?\n/);
-        const fitted = grid.wrap || grid.overflow === 'clip' ? body : body.map(line => ellipsize(scene, line, width, size, false, weight));
-        if (fitted.length > grid.maxLines) { const kept = fitted.slice(0, grid.maxLines); kept[kept.length - 1] = ellipsize(scene, kept.at(-1)! + ' …', width, size, true, weight); return kept; }
-        return fitted;
-    };
+    const wrapped = (text: string, space: number, size: number, weight = 400): string[] => fitLines(scene, grid, text, space, size, weight);
     // The one-line and the widest-word widths of a panel's text, for sizing the tracks (section 3 of rendering-grid.md).
     const words = (text: string) => text.split(/[\s]+/).flatMap(word => word.split(/(?<=\/)/)).filter(Boolean);
     const measured = (panel: Panel) => {

@@ -118,3 +118,46 @@ export function layout(spec) {
     for (const p of panels) frames[p.id] = {x: 32 + left(p.column), y: top(p.row), width: wide(p), height: rows.slice(p.row, p.row + p.rowspan).reduce((a, b) => a + b, 0) + gy * (p.rowspan - 1)};
     return {tracks: cols, rows, frames, header, items, padding};
 }
+
+/**
+ * Sections 3 and 5 of rendering-grid.md for a grid of cells (a table, a matrix): cells [{row, column, rowspan, colspan, text, size, weight, lineHeight, wrap?}],
+ * specs: the size of every column, rowSpec(r): the size of a row. Returns {widths, heights, lines} with lines in the order of the cells.
+ */
+export function layoutCells({cells, columns, rows, specs, rowSpec, padX, padY, target, maxWidth = Infinity, wrapOn = true, minHeight = 0}) {
+    const needs = cells.map(c => {
+        const natural = Math.max(0, ...c.text.split(/\r?\n/).map(l => measure(l, c.size, c.weight))), word = Math.max(0, ...words(c.text).map(w => measure(w, c.size, c.weight)));
+        return {column: c.column, colspan: c.colspan, natural: natural + padX * 2, word: ((c.wrap ?? wrapOn) ? word : natural) + padX * 2};
+    });
+    const widths = tracks(specs, needs, 0, target, maxWidth);
+    const lines = cells.map(c => {
+        const wide = widths.slice(c.column, c.column + c.colspan).reduce((a, b) => a + b, 0) - padX * 2 + 0.001;
+        return (c.wrap ?? wrapOn) ? wrap(c.text, wide, c.size, c.weight) : c.text.split(/\r?\n/);
+    });
+    const heights = Array.from({length: rows}, (_, r) => { const s = rowSpec(r); return s.mode === 'fixed' ? s.value : s.min ?? 0; });
+    const order = cells.map((_, i) => i).sort((a, b) => cells[a].rowspan - cells[b].rowspan || a - b);
+    for (const i of order) {
+        const c = cells[i], covered = [...Array(c.rowspan).keys()].map(k => c.row + k), flex = covered.filter(r => rowSpec(r).mode !== 'fixed');
+        const needed = Math.max(1, lines[i].length) * c.lineHeight + padY * 2, existing = covered.reduce((a, r) => a + heights[r], 0);
+        if (flex.length) for (const r of flex) heights[r] += Math.max(0, needed - existing) / flex.length;
+    }
+    heights.forEach((h, r) => { const s = rowSpec(r); if (s.mode === 'auto' && h > (s.max ?? Infinity)) heights[r] = s.max; });
+    const total = heights.reduce((a, b) => a + b, 0), flexRows = heights.map((_, r) => r).filter(r => rowSpec(r).mode !== 'fixed');
+    if (minHeight > total && flexRows.length) for (const r of flexRows) heights[r] += (minHeight - total) / flexRows.length;
+    return {widths, heights, lines};
+}
+
+// The matrix laid out again from rendering-grid.md, section 11: the heading cell and the column headings in row 0, the row headings in column 0, the cells after them.
+export function matrixModel({heading, rows, columns, texts, cellSize = 17, grid = {}}) {
+    const head = grid.header?.visible === false ? 0 : 1, hs = grid.header?.font?.size ?? 13, rs = grid.row_header?.font?.size ?? 13, bs = grid.font?.size ?? cellSize, lh = grid.line_height ?? 1.4, cs = Math.max(8, hs - 2);
+    const cells = [];
+    if (head) { cells.push({row: 0, column: 0, rowspan: 1, colspan: 1, text: heading, size: cs, weight: 600, lineHeight: cs + 6}); columns.forEach((c, i) => cells.push({row: 0, column: i + 1, rowspan: 1, colspan: 1, text: c, size: hs, weight: grid.header?.font?.weight ?? 600, lineHeight: hs + 6})); }
+    rows.forEach((r, i) => cells.push({row: i + head, column: 0, rowspan: 1, colspan: 1, text: r, size: rs, weight: grid.row_header?.font?.weight ?? 600, lineHeight: rs + 6}));
+    rows.forEach((_, i) => columns.forEach((_c, j) => cells.push({row: i + head, column: j + 1, rowspan: 1, colspan: 1, text: texts[i][j], size: bs, weight: grid.font?.weight ?? 600, lineHeight: bs * lh})));
+    const specs = [size(grid.row_header?.width, size(grid.column_width, AUTO)), ...columns.map((_, j) => size((grid.columns ?? []).find(c => c.index === j)?.width, size(grid.column_width, AUTO)))];
+    const rowSpec = r => r < head ? size(grid.header?.height, {mode: 'auto', min: 0, max: Infinity}) : size((grid.rows ?? []).find(x => x.index === r - head)?.height, size(grid.row_height, {mode: 'auto', min: 0, max: Infinity}));
+    const target = grid.width === undefined || grid.width === 'auto' ? undefined : grid.width === 'fill' ? 896 : grid.width;
+    const L = layoutCells({cells, columns: columns.length + 1, rows: rows.length + head, specs, rowSpec, padX: 12, padY: 12, target, maxWidth: grid.max_width ?? Infinity});
+    const x = c => 32 + L.widths.slice(0, c).reduce((a, b) => a + b, 0), y = r => 58 + L.heights.slice(0, r).reduce((a, b) => a + b, 0);
+    return {...L, head, cells, x, y, width: L.widths.reduce((a, b) => a + b, 0), bottom: y(rows.length + head)};
+}
+
