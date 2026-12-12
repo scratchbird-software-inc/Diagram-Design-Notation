@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Vision"
+        metadata
+            x_record
+                id "top"
+                row 0
+                column 0
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Strategy"
+        metadata
+            x_record
+                id "mid"
+                row 1
+                column 0
+
+view "view" as "panels.pyramid@1"
+    with
+        id "view"
+        title "A pyramid needs three to five bands"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Vision"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Strategy"
+                columns 1
+        background
+            color "#ffffff"

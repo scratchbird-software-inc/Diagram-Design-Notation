@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Designers"
+        metadata
+            x_record
+                id "a"
+                row 0
+                column 0
+                items
+                    item
+                        id "conf::c1_1"
+
+element "conf::c1_1" as "note"
+    with
+        id "conf::c1_1"
+        title "Ada"
+        metadata
+            x_sets
+                item "a"
+                item "z"
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Engineers"
+        metadata
+            x_record
+                id "b"
+                row 0
+                column 1
+                items
+                    item
+                        id "conf::c2_1"
+
+element "conf::c2_1" as "note"
+    with
+        id "conf::c2_1"
+        title "Edsger"
+        metadata
+            x_sets
+                item "b"
+
+view "view" as "panels.venn@1"
+    with
+        id "view"
+        title "A member of a set that does not exist is an error"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::c1_1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::c2_1"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Designers"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Engineers"
+                columns 2
+        background
+            color "#ffffff"

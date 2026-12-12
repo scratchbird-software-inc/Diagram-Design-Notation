@@ -1,0 +1,57 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Designers"
+        metadata
+            x_record
+                id "a"
+                row 0
+                column 0
+                items
+                    item
+                        id "conf::s_ada"
+                    item
+                        id "conf::s_grace"
+
+element "conf::s_ada" as "note"
+    with
+        id "conf::s_ada"
+        title "Ada"
+        metadata
+            x_sets
+                item "a"
+
+element "conf::s_grace" as "note"
+    with
+        id "conf::s_grace"
+        title "Grace"
+        metadata
+            x_sets
+                item "a"
+                item "b"
+
+view "view" as "panels.venn@1"
+    with
+        id "view"
+        title "A Venn diagram needs two or three sets"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::s_ada"
+                item
+                    id "conf::s_grace"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Designers"
+                columns 1
+        background
+            color "#ffffff"

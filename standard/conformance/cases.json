@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 487,
+ "count": 517,
  "cases": [
   {
    "name": "001-card-short",
@@ -3908,6 +3908,246 @@
     "rendering-maps §5"
    ],
    "items": 2
+  },
+  {
+   "name": "488-panels-basic",
+   "title": "Three panels on a grid of two columns",
+   "rules": [
+    "rendering-panels §2"
+   ],
+   "items": 9
+  },
+  {
+   "name": "489-panels-one-column",
+   "title": "One column",
+   "rules": [
+    "rendering-panels §2"
+   ],
+   "items": 6
+  },
+  {
+   "name": "490-panels-rowspan",
+   "title": "A panel spans two rows",
+   "rules": [
+    "rendering-panels §2"
+   ],
+   "items": 7
+  },
+  {
+   "name": "491-panels-placed",
+   "title": "Panels without a place are put in order",
+   "rules": [
+    "rendering-panels §2"
+   ],
+   "items": 7
+  },
+  {
+   "name": "492-panels-long",
+   "title": "A long title and a long text make the panel taller",
+   "rules": [
+    "rendering-panels §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "493-panels-width",
+   "title": "A declared width and height are minimums",
+   "rules": [
+    "rendering-panels §3"
+   ],
+   "items": 9
+  },
+  {
+   "name": "494-panels-columns",
+   "title": "Four narrow columns",
+   "rules": [
+    "rendering-panels §2"
+   ],
+   "items": 9
+  },
+  {
+   "name": "495-panels-condition",
+   "title": "A panel whose condition is false is left out",
+   "rules": [
+    "rendering-panels §2"
+   ],
+   "items": 5
+  },
+  {
+   "name": "496-panels-overlap",
+   "title": "Two panels in one cell are an error",
+   "rules": [
+    "rendering-panels §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "497-panels-outside",
+   "title": "A panel beyond the last column is an error",
+   "rules": [
+    "rendering-panels §2"
+   ],
+   "items": 2
+  },
+  {
+   "name": "498-canvas-bmc",
+   "title": "The bmc canvas: its blocks without content",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 10
+  },
+  {
+   "name": "499-canvas-lean",
+   "title": "The lean canvas: its blocks without content",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 10
+  },
+  {
+   "name": "500-canvas-pest",
+   "title": "The pest canvas: its blocks without content",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "501-canvas-pestle",
+   "title": "The pestle canvas: its blocks without content",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 7
+  },
+  {
+   "name": "502-canvas-empathy",
+   "title": "The empathy canvas: its blocks without content",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 6
+  },
+  {
+   "name": "503-canvas-scorecard",
+   "title": "The scorecard canvas: its blocks without content",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 5
+  },
+  {
+   "name": "504-canvas-bmc-filled",
+   "title": "A business model canvas with content and a renamed block",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 13
+  },
+  {
+   "name": "505-canvas-missing",
+   "title": "A canvas without all its blocks is an error",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 2
+  },
+  {
+   "name": "506-canvas-scorecard-filled",
+   "title": "A scorecard with a note in each perspective",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 9
+  },
+  {
+   "name": "507-pyramid-three",
+   "title": "A pyramid of three bands, with notes beside them",
+   "rules": [
+    "rendering-panels §5"
+   ],
+   "items": 7
+  },
+  {
+   "name": "508-pyramid-five",
+   "title": "A pyramid of five bands",
+   "rules": [
+    "rendering-panels §5"
+   ],
+   "items": 9
+  },
+  {
+   "name": "509-pyramid-two",
+   "title": "A pyramid needs three to five bands",
+   "rules": [
+    "rendering-panels §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "510-pyramid-gap",
+   "title": "Bands must follow one another",
+   "rules": [
+    "rendering-panels §5"
+   ],
+   "items": 2
+  },
+  {
+   "name": "511-venn-two",
+   "title": "A Venn diagram of two sets",
+   "rules": [
+    "rendering-panels §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "512-venn-three",
+   "title": "A Venn diagram of three sets",
+   "rules": [
+    "rendering-panels §6"
+   ],
+   "items": 11
+  },
+  {
+   "name": "513-venn-one",
+   "title": "A Venn diagram needs two or three sets",
+   "rules": [
+    "rendering-panels §6"
+   ],
+   "items": 2
+  },
+  {
+   "name": "514-venn-unknown",
+   "title": "A member of a set that does not exist is an error",
+   "rules": [
+    "rendering-panels §6"
+   ],
+   "items": 6
+  },
+  {
+   "name": "515-journey-basic",
+   "title": "A journey map with three phases and an emotion curve",
+   "rules": [
+    "rendering-panels §7"
+   ],
+   "items": 24
+  },
+  {
+   "name": "516-journey-bad",
+   "title": "An emotion that is not 1 to 5 is an error",
+   "rules": [
+    "rendering-panels §7"
+   ],
+   "items": 23
+  },
+  {
+   "name": "517-panels-composed",
+   "title": "A panel that holds another view",
+   "rules": [
+    "rendering-panels §8"
+   ],
+   "items": 9
   }
  ]
 }

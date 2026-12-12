@@ -1,0 +1,121 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Financial"
+        metadata
+            x_record
+                id "financial"
+                items
+                    item
+                        id "conf::c1_1"
+
+element "conf::c1_1" as "note"
+    with
+        id "conf::c1_1"
+        title "Goal"
+        content
+            text "A measure and a target."
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Customer"
+        metadata
+            x_record
+                id "customer"
+                items
+                    item
+                        id "conf::c2_1"
+
+element "conf::c2_1" as "note"
+    with
+        id "conf::c2_1"
+        title "Goal"
+        content
+            text "A measure and a target."
+
+element "conf::p3" as "note"
+    with
+        id "conf::p3"
+        title "Internal"
+        metadata
+            x_record
+                id "internal"
+                items
+                    item
+                        id "conf::c3_1"
+
+element "conf::c3_1" as "note"
+    with
+        id "conf::c3_1"
+        title "Goal"
+        content
+            text "A measure and a target."
+
+element "conf::p4" as "note"
+    with
+        id "conf::p4"
+        title "Learning"
+        metadata
+            x_record
+                id "learning"
+                items
+                    item
+                        id "conf::c4_1"
+
+element "conf::c4_1" as "note"
+    with
+        id "conf::c4_1"
+        title "Goal"
+        content
+            text "A measure and a target."
+
+view "view" as "canvas.scorecard@1"
+    with
+        id "view"
+        title "A scorecard with a note in each perspective"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::c1_1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::c2_1"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::c3_1"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::c4_1"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Financial"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Customer"
+                    item
+                        target
+                            id "conf::p3"
+                        kind "text"
+                        title "Internal"
+                    item
+                        target
+                            id "conf::p4"
+                        kind "text"
+                        title "Learning"
+        background
+            color "#ffffff"

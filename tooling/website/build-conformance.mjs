@@ -55,6 +55,8 @@ function ddnText(c, index) {
     emitObject({ layout: c.layout, ...(c.view ?? {}), regions: c.regions?.map(r => ({ ...r, members: r.members.map(m => ({ id: NS + m })) })) }, 2, lines);
     lines.push('        background', '            color "#ffffff"');
     for (const x of [...(c.elements ?? []), ...(c.relations ?? [])]) if (x.app) { lines.push('', `    use ${quote(NS + x.id)} named ${quote('appearance:' + x.id)}`, '        with', `            id ${quote('appearance:' + x.id)}`); emitObject(x.app, 3, lines); }
+    // A second view that a panel of the first can embed (composed panels).
+    if (c.child) { lines.push('', `view "child" as ${quote(c.child.profile)}`, '    with', '        id "child"', `        title ${quote(c.child.title ?? 'Child')}`, '        selection', '            include empty list'); emitObject({ projection: c.child.projection }, 2, lines); lines.push('        background', '            color "#ffffff"'); }
     return lines.join('\n') + '\n';
 }
 

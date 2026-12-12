@@ -1,0 +1,124 @@
+version ddn-next-1
+
+element "p1" as "note"
+    with
+        id "p1"
+        title "Design"
+        metadata
+            x_record
+                id "design"
+                row 0
+                column 0
+                items
+                    item
+                        id "s_barbara"
+                    item
+                        id "s_grace"
+                    item
+                        id "s_ada"
+
+element "s_barbara" as "note"
+    with
+        id "s_barbara"
+        title "Barbara"
+        metadata
+            x_sets
+                item "design"
+
+element "s_grace" as "note"
+    with
+        id "s_grace"
+        title "Grace"
+        metadata
+            x_sets
+                item "design"
+                item "build"
+
+element "s_ada" as "note"
+    with
+        id "s_ada"
+        title "Ada"
+        metadata
+            x_sets
+                item "design"
+                item "build"
+                item "test"
+
+element "p2" as "note"
+    with
+        id "p2"
+        title "Build"
+        metadata
+            x_record
+                id "build"
+                row 0
+                column 1
+                items
+                    item
+                        id "s_grace"
+                    item
+                        id "s_ada"
+                    item
+                        id "s_edsger"
+
+element "s_edsger" as "note"
+    with
+        id "s_edsger"
+        title "Edsger"
+        metadata
+            x_sets
+                item "build"
+                item "test"
+
+element "p3" as "note"
+    with
+        id "p3"
+        title "Test"
+        metadata
+            x_record
+                id "test"
+                row 0
+                column 2
+                items
+                    item
+                        id "s_ada"
+                    item
+                        id "s_edsger"
+                    item
+                        id "s_linus"
+
+element "s_linus" as "note"
+    with
+        id "s_linus"
+        title "Linus"
+        metadata
+            x_sets
+                item "test"
+
+view "view" as "panels.venn@1"
+    with
+        id "view"
+        title "Who works on what: design, build and test"
+        selection
+            include empty list
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "p1"
+                        kind "text"
+                        title "Design"
+                    item
+                        target
+                            id "p2"
+                        kind "text"
+                        title "Build"
+                    item
+                        target
+                            id "p3"
+                        kind "text"
+                        title "Test"
+                columns 3
+        background
+            color "#ffffff"

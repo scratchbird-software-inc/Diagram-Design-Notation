@@ -1,0 +1,114 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Orders"
+        metadata
+            x_record
+                id "chart"
+                row 0
+                column 0
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Notes"
+        metadata
+            x_record
+                id "note"
+                row 0
+                column 1
+                items
+                    item
+                        id "conf::c2_1"
+
+element "conf::c2_1" as "note"
+    with
+        id "conf::c2_1"
+        title "Reading"
+        content
+            text "Tuesday is the peak."
+
+element "conf::q1" as "record"
+    with
+        id "conf::q1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 3
+
+element "conf::q2" as "record"
+    with
+        id "conf::q2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 7
+
+element "conf::q3" as "record"
+    with
+        id "conf::q3"
+        title "Wed"
+        metadata
+            x_record
+                label "Wed"
+                value 5
+
+view "view" as "panels.composed@1"
+    with
+        id "view"
+        title "A panel that holds another view"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::c2_1"
+                item
+                    id "conf::q1"
+                item
+                    id "conf::q2"
+                item
+                    id "conf::q3"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "child"
+                        kind "view"
+                        title "Orders"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Notes"
+                columns 2
+        background
+            color "#ffffff"
+
+view "child" as "chart.basic@1"
+    with
+        id "child"
+        title "Orders"
+        selection
+            include empty list
+        projection
+            options
+                records
+                    item
+                        id "conf::q1"
+                    item
+                        id "conf::q2"
+                    item
+                        id "conf::q3"
+                mark "bar"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+        background
+            color "#ffffff"
