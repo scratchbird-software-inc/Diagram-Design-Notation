@@ -1,8 +1,7 @@
 # Rendering: the grid (sizes, text, header, alignment, formatting)
 
-**Status: slices 1 and 2 of the grid settings (`docs/DDN/GRID-SETTINGS-DESIGN.md`), written for the owner's review.** It is generated from, and checked against, the reference code (`readGrid`, `trackWidths`, `alignedLine` and `ellipsize` in `grid-layout.ts`, and `drawPanels` in `data-surfaces.ts`) and the
-conformance cases whose names begin `grid-`. The grid is the grid of **panels and canvases** (`panels.basic`, `composed`, `journey`, `canvas.*`; the pyramid and the Venn diagram have their own layouts and ignore it), of the **record table** (`table.records@1`) and of the **matrices** (`matrix.*`); the label columns
-of timelines take it up in the next slice. What a panel is, and the other rules of panels, are in `rendering-panels.md`.
+**Status: slices 1, 2 and 3a of the grid settings (`docs/DDN/GRID-SETTINGS-DESIGN.md`), written for the owner's review.** It is generated from, and checked against, the reference code (`readGrid`, `trackWidths`, `alignedLine` and `ellipsize` in `grid-layout.ts`, and `drawPanels` in `data-surfaces.ts`) and the
+conformance cases whose names begin `grid-`. The grid is the grid of **panels and canvases** (`panels.basic`, `composed`, `journey`, `canvas.*`; the pyramid and the Venn diagram have their own layouts and ignore it), of the **record table** (`table.records@1`) and of the **matrices** (`matrix.*`) and of the **label column of timelines** (`timeline.basic@1`, section 13). What a panel is, and the other rules of panels, are in `rendering-panels.md`.
 
 **The sizes of a grid come from its settings, not from a fixed minimum** (owner, 2026-12-11): from the size of the text, up to a maximum width, wrapping or not. The numbers named *default* below are **provisional** (a minimum column of 48, a maximum of 320, a padding of 18 and a gap of 22 for panels): they are the
 owner's to confirm or change in review.
@@ -136,7 +135,19 @@ A cell of a table or a matrix is **merged** by giving a `cells` entry `rowspan` 
 are lost (in a matrix the relations of the covered cells are still **contributors** of the merged item). The widths and heights it needs are shared as for a panel across several columns and rows (sections 3 and 5). **Un-merging** is removing the entry. A merge that goes beyond the table, or that overlaps another merge, is an error (`A merged cell goes beyond the grid.`,
 `Merged cells overlap.`); so is a cell outside the grid (`A grid cell is outside the grid.`) or named twice (`A grid cell needs a distinct id.`). Merging does not apply to the header row, nor to a panel grid, whose panels declare their own spans.
 
-## 13. Worked examples
+## 13. The label column of a timeline (`timeline.basic@1`)
+
+The labels of a timeline are a grid of **one column** (index 0) and one row for each record, drawn beside the bars (`rendering-timelines.md`, section 5). It is sized like the others, with these defaults: **auto width, 48 to 320; padding `{12, 9}`; line height `1.5 × 12 = 18`; rows at least 40 high** (the bar and its padding: the chart is the
+"other column" of every row, so the rows of the grid and of the chart are the same rows); left, middle; no header; no stripes; the row line `#e2e8f0`. What can be set, and how it is drawn:
+
+- `columns[0]`: `width` (fixed, auto, with `min_width`, `max_width`), `wrap`, `align`, `valign`, `background` and `title` (the heading, section 6); a column with another `index`, or any `field`, is an error (`A grid column index is beyond the last column.`, `The columns of a timeline are named by their index.`);
+- `rows[i]`: `height` (fixed or auto) and `background` (the whole row); `row_height` for every row; `stripes` (`odd` for the first, third, … row, `even` for the others: the whole row); `font`, `align`, `valign`, `padding`, `line_height`, `borders` (the colour and width of the row line);
+- `cells`: only by place, `{row, column: 0, align, valign, background, color}` (the label cell); a row beyond the rows is an error (`A grid cell is outside the grid.`), and **a span above 1 is an error** (`The rows of a timeline cannot be merged.`): a row of the chart is one record;
+- `header`: `visible: true` draws a header over the label column in the band of the axis (`rendering-timelines.md`, section 5); it is **not drawn by default**.
+(`timeline-grid-wrap`, `-stripes`, `-header`, `-widths`, `-max`, `-align`, `-overrides`, `-error-merge`, `-error-column`, `-error-field`, `-error-cell`.) The label's weight is part of the measure: `grid.font.weight` widens the column as it widens the text.
+**Not yet in the timeline grid** (the next slice): more columns than the label, with fields and kinds (the progress ring), hierarchy, and a separate `timeline.gantt@1`; `timeline.basic@1` keeps the settings it has.
+
+## 14. Worked examples
 
 They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mjs`, which writes the algorithm out again from this chapter and the measured widths of `standard/conformance/widths.json`. The content area is (32, 58), 896 wide; the two-column grid is that of `panels-basic` (Goals, Risks, Plan across both).
 
@@ -166,3 +177,4 @@ They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mj
 10. **The caption of a matrix wraps to the width of the matrix**, so a narrow matrix has a tall caption (`matrix-raci`: two lines). Let the caption be as wide as the longest of the matrix and its text up to 320?
 11. **A table's text is measured and drawn at weight 400, its header at 600** (the first slice measured at the right weight in panels; the matrix and table now do too, which also resolves open point 11 of `rendering-matrices.md`).
 12. **Merging applies to the body only** (not the header row); a merged cell keeps the text of its top left cell and loses the others'. Should the texts of the covered cells be joined instead?
+13. **The label column of `timeline.basic@1` is a grid with auto sizing**: 48 to 320 wide (was 180 to 300), rows 40 high (was 42), text 12 from the left (was 3). Every timeline picture changed. Keep these, or a larger minimum for the label column?

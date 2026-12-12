@@ -607,8 +607,21 @@ export function drawTimeline(scene: DataScene) {
         return;
     }
     const s = fontScale(scene), names = items.map(item => String(valueAt(item.datum.values, labelKey) ?? titleOf(item.datum.source.record)));
-    const labelWidth = Math.max(180 * s, Math.min(300 * s, Math.max(...names.map(name => scene.measure(name, 12))) + 24 * s)), width = Math.max(360 * s, num(settings.width, scene.bounds.width) - labelWidth - 16 * s), left = scene.bounds.x + labelWidth, axis = scene.bounds.y + (calendar === 'fiscal' ? 52 : 36) * s;
-    const nameLines = names.map(name => lines(scene, name, labelWidth - 24 * s, 12)), rowHeights = nameLines.map(text => Math.max(42 * s, (text.length * 18 + 18) * s)), bodyHeight = sum(rowHeights);
+    // The label column is a grid (rendering-grid.md, section 13): auto width from the widest label, rows as tall as their lines and the bar, stripes, alignment and overrides.
+    const read = readGrid(settings.grid, s, { padding: { x: 12, y: 9 }, gap: 0, rowMin: 40, align: 'left', valign: 'middle', lineHeight: 1.5, borderColor: '#e2e8f0', headFont: { size: 12, weight: 600 } });
+    if (typeof read === 'string') { scene.issue(read); return; }
+    const grid = read, padX = grid.padding, padY = grid.padY, textSize = grid.font.size ?? 12, textWeight = grid.font.weight ?? 400, textLine = textSize * (grid.lineHeight ?? 1.5), showHead = object(object(settings.grid).header).visible === true;
+    if (grid.fields.size) { scene.issue('The columns of a timeline are named by their index.'); return; }
+    if ([...grid.columns.keys()].some(index => index > 0)) { scene.issue('A grid column index is beyond the last column.'); return; }
+    if (grid.cells.size) { scene.issue('A grid cell of a timeline names its row by its place.'); return; }
+    for (const [place, cell] of grid.positional) {
+        const [r, c] = place.split(':').map(Number) as [number, number];
+        if (r >= items.length || c > 0) { scene.issue('A grid cell is outside the grid.'); return; }
+        if ((cell.rowspan ?? 1) > 1 || (cell.colspan ?? 1) > 1) { scene.issue('The rows of a timeline cannot be merged.'); return; }
+    }
+    const layout = layoutTable(scene, grid, { columns: 1, rows: items.length, cells: names.map((text, row) => ({ row, column: 0, rowspan: 1, colspan: 1, text, size: textSize, weight: textWeight, lineHeight: textLine, ...(grid.columns.get(0)?.wrap !== undefined ? { wrap: grid.columns.get(0)!.wrap! } : {}) })), specs: [grid.columns.get(0)?.width ?? grid.columnWidth], rowSpec: row => grid.rows.get(row)?.height ?? grid.rowHeight, target: undefined, padX, padY, gapX: 0, gapY: 0 });
+    const labelWidth = layout.widths[0]!, width = Math.max(360 * s, num(settings.width, scene.bounds.width) - labelWidth - 16 * s), left = scene.bounds.x + labelWidth, axis = scene.bounds.y + (calendar === 'fiscal' ? 52 : 36) * s;
+    const nameLines = layout.lines, rowHeights = layout.heights, bodyHeight = sum(rowHeights);
     const caption = lines(scene, `${calendar[0]!.toUpperCase() + calendar.slice(1)} calendar · ${zone} · Intervals are end-exclusive; diamonds are milestones.` + (calendar === 'business' ? ' Non-working weekdays and holidays are excluded.' : ''), labelWidth + width, 11);
     surfaceBounds(scene, labelWidth + width + 16 * s, axis - scene.bounds.y + bodyHeight + (caption.length * 16 + 30) * s);
     const format = (moment: ReturnType<typeof timelineMoment>) => {
@@ -639,11 +652,26 @@ export function drawTimeline(scene: DataScene) {
         axisPrimitives.push(label(text, x, axis - 10 * s, 10, { 'text-anchor': anchor })); previous = textLeft + textWidth;
     });
     scene.add('Timeline axis', { x: left, y: scene.bounds.y, width, height: axis - scene.bounds.y + bodyHeight }, axisPrimitives);
+    const stripe = (index: number) => index % 2 === 0 ? grid.stripeOdd : grid.stripeEven;
+    const rowBackground = (index: number, top: number, height: number): Primitive[] => {
+        const place = grid.positional.get(`${index}:0`), column = grid.columns.get(0), whole = grid.rows.get(index)?.background ?? stripe(index), label = place?.background ?? column?.background;
+        return [...whole ? [box({ x: scene.bounds.x, y: top, width: labelWidth + width, height }, whole, 'none')] : [], ...label ? [box({ x: scene.bounds.x, y: top, width: labelWidth, height }, label, 'none')] : []];
+    };
+    const labelText = (index: number, top: number, height: number): Primitive[] => {
+        const place = grid.positional.get(`${index}:0`), column = grid.columns.get(0), align = place?.align ?? column?.align ?? grid.align, valign = place?.valign ?? column?.valign ?? grid.valign, lineList = nameLines[index]!;
+        const used = lineList.length * textLine, offset = valign === 'middle' ? (height - used) / 2 : valign === 'bottom' ? height - used - padY : padY, colour = place?.color ?? grid.font.color;
+        return lineList.flatMap((line, k) => alignedLine(scene, line, scene.bounds.x + padX, labelWidth - padX * 2, align, k === lineList.length - 1, top + Math.max(0, offset) + k * textLine + textLine / 2 + textSize * .35, textSize, { ...colour ? { fill: colour } : {}, ...textWeight === 400 ? {} : { 'font-weight': textWeight } }, textWeight));
+    };
+    if (showHead) {
+        const hb = { x: scene.bounds.x, y: scene.bounds.y, width: labelWidth, height: axis - scene.bounds.y }, headSize = grid.header.font.size ?? 12, headWeight = grid.header.font.weight ?? 600, title = grid.columns.get(0)?.title ?? '';
+        const headLines = title ? fitLines(scene, grid, title, labelWidth - padX * 2, headSize, headWeight) : [], used = headLines.length * (headSize + 6), offset = grid.header.valign === 'middle' ? (hb.height - used) / 2 : grid.header.valign === 'bottom' ? hb.height - used - padY : padY;
+        scene.add(title || 'Timeline heading', hb, [...grid.header.background ? [box(hb, grid.header.background, 'none')] : [], ...headLines.flatMap((line, k) => alignedLine(scene, line, hb.x + padX, hb.width - padX * 2, grid.header.align, k === headLines.length - 1, hb.y + Math.max(0, offset) + k * (headSize + 6) + (headSize + 6) / 2 + headSize * .35, headSize, { 'font-weight': headWeight, ...grid.header.font.color ? { fill: grid.header.font.color } : {} }, headWeight))]);
+    }
     const byRef = new Map<string, Bounds[]>();
     let rowTop = axis;
     items.forEach((item, index) => {
         const x = left + position(item.start) / span * width, end = left + position(item.end) / span * width, height = rowHeights[index]!, y = rowTop + (height - 22 * s) / 2, b = { x, y, width: Math.max(4 * s, end - x), height: 22 * s }, title = names[index]!, color = colors[index % colors.length]!;
-        const primitives = [path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, '#e2e8f0'), ...block(nameLines[index]!, scene.bounds.x + 3 * s, rowTop + height / 2 - (nameLines[index]!.length - 1) * 18 * s / 2 + 4 * s, 12, 18 * s), item.start.instant === item.end.instant ? path(pointsPath([[x, y], [x + 7 * s, y + 11 * s], [x, y + 22 * s], [x - 7 * s, y + 11 * s]], true), color, color) : box(b, color, 'none')];
+        const primitives = [...rowBackground(index, rowTop, height), path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', ...(object(object(settings.grid).borders).width === undefined ? [] : [{ 'stroke-width': grid.borderWidth }])), ...labelText(index, rowTop, height), item.start.instant === item.end.instant ? path(pointsPath([[x, y], [x + 7 * s, y + 11 * s], [x, y + 22 * s], [x - 7 * s, y + 11 * s]], true), color, color) : box(b, color, 'none')];
         const elapsed = (item.end.instant - item.start.instant) / 3600000, wall = (item.end.civil - item.start.civil) / 3600000;
         scene.add(`${title}: ${format(item.start)}–${format(item.end)}`, b, primitives, item.datum.source, item.datum.contributors, `${elapsed} elapsed hours; ${wall} wall hours in ${zone}.` + (calendar === 'business' ? ' Business days are end-exclusive; local weekdays and holidays are excluded.' : ''));
         byRef.set(refKey(item.datum.source.ref), [...byRef.get(refKey(item.datum.source.ref)) ?? [], b]); rowTop += height;

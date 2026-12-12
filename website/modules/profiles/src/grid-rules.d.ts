@@ -3,7 +3,7 @@
  * `shape` says what the grid is and what is known of it (the number of columns and rows, the fields of a table, the panel ids of a panel grid).
  */
 export interface GridShape {
-    kind: 'panels' | 'table' | 'matrix';
+    kind: 'panels' | 'table' | 'matrix' | 'timeline';
     columns?: number;
     rows?: number;
     ids?: Set<string>;

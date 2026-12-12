@@ -205176,6 +205176,11 @@
         },
         "timezone": {
           "$ref": "#/$defs/text"
+        },
+        "grid": {
+          "$ref": "#/$defs/grid_settings",
+          "x-ddn-property": "P06951",
+          "x-ddn-storage": "authored"
         }
       },
       "required": [],

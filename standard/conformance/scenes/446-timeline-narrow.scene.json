@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 620,
-    "height": 328
+    "width": 760,
+    "height": 296
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 620,
-      "height": 328
+      "width": 760,
+      "height": 296
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,298H600",
+     "d": "M20,266H740",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "timeline.basic@1",
        "x": 20,
-       "y": 316,
+       "y": 284,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -100,10 +100,10 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 212,
+    "x": 352,
     "y": 58,
     "width": 360,
-    "height": 162
+    "height": 130
    },
    "transform": [
     1,
@@ -116,7 +116,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M212,94h360",
+     "d": "M352,94h360",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -125,7 +125,7 @@
     },
     {
      "kind": "path",
-     "d": "M212,94v126",
+     "d": "M352,94v94",
      "paint": {
       "fill": "none",
       "stroke": "#dbe3ed",
@@ -137,7 +137,7 @@
      "runs": [
       {
        "text": "2026-01-05",
-       "x": 212,
+       "x": 352,
        "y": 84,
        "fontKey": "sans",
        "style": {
@@ -150,7 +150,32 @@
     },
     {
      "kind": "path",
-     "d": "M334.264,94v126",
+     "d": "M481.6,94v94",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-01-14",
+       "x": 481.6,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M611.2,94v94",
      "paint": {
       "fill": "none",
       "stroke": "#dbe3ed",
@@ -162,7 +187,7 @@
      "runs": [
       {
        "text": "2026-01-23",
-       "x": 334.264,
+       "x": 611.2,
        "y": 84,
        "fontKey": "sans",
        "style": {
@@ -175,7 +200,7 @@
     },
     {
      "kind": "path",
-     "d": "M456.528,94v126",
+     "d": "M712,94v94",
      "paint": {
       "fill": "none",
       "stroke": "#dbe3ed",
@@ -186,33 +211,8 @@
      "kind": "text",
      "runs": [
       {
-       "text": "2026-02-10",
-       "x": 456.528,
-       "y": 84,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 10,
-        "fill": "#1f2933",
-        "text-anchor": "middle"
-       }
-      }
-     ]
-    },
-    {
-     "kind": "path",
-     "d": "M572,94v126",
-     "paint": {
-      "fill": "none",
-      "stroke": "#dbe3ed",
-      "stroke-width": 1.5
-     }
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "2026-02-27",
-       "x": 572,
+       "text": "2026-01-30",
+       "x": 712,
        "y": 84,
        "fontKey": "sans",
        "style": {
@@ -229,10 +229,10 @@
    "target": "conf::t1",
    "layer": "content",
    "bounds": {
-    "x": 35,
-    "y": 104,
-    "width": 251.717,
-    "height": 22
+    "x": 44,
+    "y": 104.2,
+    "width": 567.2,
+    "height": 33
    },
    "transform": [
     1,
@@ -245,7 +245,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M32,136H572",
+     "d": "M32,148H712",
      "paint": {
       "fill": "none",
       "stroke": "#e2e8f0",
@@ -256,9 +256,24 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Design",
-       "x": 35,
-       "y": 119,
+       "text": "A very long label that goes on and on and on and on",
+       "x": 44,
+       "y": 116.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "and on and on and on and on",
+       "x": 44,
+       "y": 134.2,
        "fontKey": "sans",
        "style": {
         "font-size": 12,
@@ -270,9 +285,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 212,
-      "y": 104,
-      "width": 74.717,
+      "x": 352,
+      "y": 110,
+      "width": 259.2,
       "height": 22
      },
      "paint": {
@@ -289,9 +304,9 @@
    "target": "conf::t2",
    "layer": "content",
    "bounds": {
-    "x": 35,
-    "y": 146,
-    "width": 441.906,
+    "x": 44,
+    "y": 157,
+    "width": 668,
     "height": 22
    },
    "transform": [
@@ -305,7 +320,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M32,178H572",
+     "d": "M32,188H712",
      "paint": {
       "fill": "none",
       "stroke": "#e2e8f0",
@@ -316,9 +331,9 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Build",
-       "x": 35,
-       "y": 161,
+       "text": "Close",
+       "x": 44,
+       "y": 172.2,
        "fontKey": "sans",
        "style": {
         "font-size": 12,
@@ -330,9 +345,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 259.547,
-      "y": 146,
-      "width": 217.358,
+      "x": 654.4,
+      "y": 157,
+      "width": 57.6,
       "height": 22
      },
      "paint": {
@@ -346,72 +361,12 @@
    ]
   },
   {
-   "target": "conf::t3",
-   "layer": "content",
-   "bounds": {
-    "x": 35,
-    "y": 188,
-    "width": 537,
-    "height": 22
-   },
-   "transform": [
-    1,
-    0,
-    0,
-    1,
-    0,
-    0
-   ],
-   "primitives": [
-    {
-     "kind": "path",
-     "d": "M32,220H572",
-     "paint": {
-      "fill": "none",
-      "stroke": "#e2e8f0",
-      "stroke-width": 1.5
-     }
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "Test",
-       "x": 35,
-       "y": 203,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 12,
-        "fill": "#1f2933"
-       }
-      }
-     ]
-    },
-    {
-     "kind": "rect",
-     "bounds": {
-      "x": 402.189,
-      "y": 188,
-      "width": 169.811,
-      "height": 22
-     },
-     "paint": {
-      "fill": "#AC6538",
-      "stroke": "none",
-      "stroke-width": 1,
-      "rx": 0,
-      "ry": 0
-     }
-    }
-   ]
-  },
-  {
    "target": "view",
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 230,
-    "width": 540,
+    "y": 198,
+    "width": 680,
     "height": 36
    },
    "transform": [
@@ -429,7 +384,7 @@
       {
        "text": "Gregorian calendar · UTC · Intervals are end-exclusive; diamonds are milestones.",
        "x": 32,
-       "y": 248,
+       "y": 216,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
