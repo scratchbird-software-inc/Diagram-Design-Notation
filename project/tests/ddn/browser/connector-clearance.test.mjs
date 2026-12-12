@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
 const {decorateEdge,cleanRoute,routeIntersects}=await import(pathToFileURL(resolve(output,'ddn/packages/presentation/src/graph-common.js')));
 const {nodeGlyph}=await import(pathToFileURL(resolve(output,'ddn/packages/presentation/src/graph-glyphs.js')));
+await (await import(pathToFileURL(resolve(output,'ddn/packages/presentation/src/role-icon-draw.js')))).loadRoleIcons();
 const ref=id=>({file:'main.ddn',id});
 const view={file:'main.ddn',ref:ref('view'),owner:'view',record:{id:'view',profile:'dfd.yourdon@1'}};
 function node(id,bounds,ellipse=false){

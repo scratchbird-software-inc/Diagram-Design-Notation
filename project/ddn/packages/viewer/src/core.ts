@@ -10,6 +10,7 @@ import { createRuntime } from '../../runtime/src/native.js';
 import { t, label, relabel, onLocaleChange } from './i18n.js';
 import './messages-en.js';
 import { resolveProperties, themeInfo, validatePreview, parseStylesheet, type StyleRule } from '../../defaults/src/index.js';
+import { loadRoleIcons } from '../../presentation/src/role-icon-draw.js';
 import { publicationScene, resolveRecord, projectSnapshot, availableProjectionProfiles, recordTableData, findRecord, refKey, nameOf as titleOf, records, tableData, object, str, num, pathValue, unionBounds, type Projection, type ProjectedRecord } from '../../presentation/src/native.js';
 import {installUITheme} from './ui-theme.js';
 import {uiIcon} from './ui-icons.js';
@@ -970,6 +971,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             stage.style.backgroundColor = cssPaint(workareaBackground);
         }
         diagnostics = [...runtimeDiagnostics, ...(report?.diagnostics ?? [])];
+        await loadRoleIcons();
         const geographyProblems=await loadGeography(snapshot,current);
         if(!current())return;
         diagnostics.push(...geographyProblems);

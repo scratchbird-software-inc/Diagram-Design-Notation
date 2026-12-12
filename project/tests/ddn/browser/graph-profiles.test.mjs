@@ -10,6 +10,7 @@ const { graphProfileIds, projectGraphProfile } = await import(pathToFileURL(join
 const { validateSchema } = await import(pathToFileURL(join(output, 'ddn/packages/profiles/src/schema.js')));
 const { decodeSources } = await import(pathToFileURL(join(output, 'ddn/packages/language/src/index.js')));
 const { nodeGlyph, arrowMarker } = await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/graph-glyphs.js')));
+await (await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/role-icon-draw.js')))).loadRoleIcons();
 function render(fixture, options = {}) {
     const all = records(fixture.snapshot), view = all.find(item => item.owner === 'view' && item.ref.id === fixture.view.id);
     const selected = new Set(fixture.view.selection.include.map(ref => ref.id));

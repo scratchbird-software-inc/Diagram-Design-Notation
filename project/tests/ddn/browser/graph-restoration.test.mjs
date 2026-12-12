@@ -9,6 +9,7 @@ const {records}=await load('presentation/src/model.js');
 const {projectGraphProfile}=await load('presentation/src/graph-profiles.js');
 const {graphLayout}=await load('presentation/src/graph-layouts.js');
 const {nodeGlyph}=await load('presentation/src/graph-glyphs.js');
+await (await load('presentation/src/role-icon-draw.js')).loadRoleIcons();
 const {isometricGraph}=await load('presentation/src/graph-isometric.js');
 const {roleDescriptor}=await load('profiles/src/index.js');
 const texts=entry=>entry.item.primitives.filter(p=>p.kind==='text').flatMap(p=>p.runs.map(r=>r.text));

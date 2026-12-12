@@ -10,6 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const option = process.argv.indexOf('--compiled');
 const compiled = option >= 0 ? resolve(process.argv[option + 1]) : resolve(root, '.work/builds/ddn/ddn/packages');
 const { arrowMarker } = await import(pathToFileURL(join(compiled, 'presentation/src/graph-glyphs.js')));
+await (await import(pathToFileURL(join(compiled, 'presentation/src/role-icon-draw.js')))).loadRoleIcons();
 const { roleDescriptor } = await import(pathToFileURL(join(compiled, 'profiles/src/core.js')));
 const contracts = Object.values(JSON.parse(readFileSync(join(root, 'standard/codex/role-contracts.json'), 'utf8'))).filter(c => c.category === 'relation');
 const roles = Object.fromEntries(contracts.map(c => { const render = roleDescriptor(c.role, 'relation')?.render ?? {}; return [c.role, { start: render.start, end: render.end }]; }));
