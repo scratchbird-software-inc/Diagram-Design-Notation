@@ -350,6 +350,9 @@ export function createViewer(element, options) {
     };
     const on = (target, type, listener, settings) => { target.addEventListener(type, listener, settings); cleanups.push(() => target.removeEventListener(type, listener, settings)); };
     const announce = (message) => { status.textContent = message; };
+    // What a person opened or closed in a gantt chart this session (a `viewState` for the projection): kept here, never written to the file; the control that changes it loads on demand.
+    const groupState = {};
+    const groupControl = () => import('./group-toggle.js');
     function viewBox() { return { x: viewport.bounds.x, y: viewport.bounds.y, width: viewport.bounds.width / viewport.zoom, height: viewport.bounds.height / viewport.zoom }; }
     function screenScale(view = viewport) {
         const rect = svg.getBoundingClientRect();
@@ -435,6 +438,8 @@ export function createViewer(element, options) {
             title.textContent = item.accessible.label + (item.accessible.description ? ` — ${item.accessible.description}` : '');
             group.append(title);
             appendItem(document, group, item, assets, clipPrefix);
+            if (item.hitTargets.some(hit => hit.id.includes(':toggle:')))
+                void groupControl().then(module => module.controls(svg, group, item, groupState, () => { styleGeneration++; schedule(); }));
             const record = entry?.definition.record;
             for (const dot of group.querySelectorAll('[data-status-dot]')) {
                 dot.setAttribute('tabindex', '0');
@@ -993,7 +998,7 @@ export function createViewer(element, options) {
         diagnostics.push(...geographyProblems);
         if (!current())
             return;
-        const project = () => projectSnapshot(snapshot, { ...(onlyView ? { onlyView } : {}), resolve: (target, context) => styledResolve(snapshot, target, context), measure, geography, assetSizes: assetSizes(), ...(preview ? { preview } : {}), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
+        const project = () => projectSnapshot(snapshot, { ...(onlyView ? { onlyView } : {}), ...(Object.keys(groupState).length ? { viewState: groupState } : {}), resolve: (target, context) => styledResolve(snapshot, target, context), measure, geography, assetSizes: assetSizes(), ...(preview ? { preview } : {}), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
         let nextProjection = project();
         const fontRequests = nextProjection.items.flatMap(item => item.primitives.flatMap(primitive => primitive.kind === 'text' ? primitive.runs.map(run => ({ family: run.fontKey, style: (run.style?.['font-style'] === 'italic' ? 'italic' : 'normal') })) : []));
         if (await ensureFontResources(document, fontRequests)) {
@@ -1021,6 +1026,8 @@ export function createViewer(element, options) {
             historyIndex = -1;
             restored = undefined;
             expandedView = undefined;
+            for (const view in groupState)
+                delete groupState[view];
         }
         if (standalone) {
             expandedView = projection.views[0]?.ref;

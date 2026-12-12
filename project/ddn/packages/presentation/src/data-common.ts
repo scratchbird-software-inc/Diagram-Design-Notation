@@ -88,7 +88,7 @@ export class DataScene {
         if (severity === 'error')
             this.result.unavailable.push(`${code}:${refKey(target)}`);
     }
-    add(name: string, bounds: Bounds, primitives: Primitive[], source: LocatedRecord = this.view, contributors: readonly Ref[] = [source.ref], description = '', paperSurface = false) {
+    add(name: string, bounds: Bounds, primitives: Primitive[], source: LocatedRecord = this.view, contributors: readonly Ref[] = [source.ref], description = '', paperSurface = false, toggle?: { group: string; closed: boolean; bounds: Bounds }) {
         const validBounds = (value: Bounds) => Object.values(value).every(finite) && value.width >= 0 && value.height >= 0;
         const invalid = !validBounds(bounds) || primitives.some(primitive => primitive.kind === 'path' ? /NaN|Infinity/.test(primitive.d) : primitive.kind === 'text' ? primitive.runs.some(run => !finite(run.x) || !finite(run.y)) : !validBounds(primitive.bounds));
         if (invalid) {
@@ -109,6 +109,8 @@ export class DataScene {
                     string,
                     string
                 ] })).map(hit => ({ id: hit.id, target: { file: hit.target[0], id: hit.target[1] }, bounds })), accessible: { role: 'graphics-symbol', label: name, description }, evidence: 'current' as const };
+        // A group a viewer may open or close: a hit target whose id says so (`…:toggle:open|closed:<group>`); it is not part of what is drawn.
+        if (toggle) item.hitTargets.push({ id: `${occurrence}:toggle:${toggle.closed ? 'closed' : 'open'}:${encodeURIComponent(toggle.group)}`, target: source.ref, bounds: toggle.bounds });
         const resolved = paperSurface && this.options.resolve ? this.options.resolve(source.ref, { view: this.view.ref }) : undefined;
         const effective = resolved?.values ?? this.effective;
         const background = resolved?.properties.find(p => p.path === 'background.color');

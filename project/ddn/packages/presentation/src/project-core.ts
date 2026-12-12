@@ -70,6 +70,8 @@ export interface ProjectionOptions {
     /** The width of a text; `weight` (standard 400) is the font weight it will be drawn in. */
     readonly measure?: (text: string, size: number, font: string, weight?: number) => number;
     readonly preview?: Readonly<Record<string, Json>>;
+    /** A viewer's own state of a view, by the view's `refKey`: values at paths, applied to that view as a preview is but never written to the file (the groups a person has opened or closed in a gantt chart). */
+    readonly viewState?: Readonly<Record<string, Readonly<Record<string, Json>>>>;
     readonly supports?: (profile: string) => boolean;
     readonly geography?: ReadonlyMap<string, unknown>;
     readonly assetSizes?: ReadonlyMap<string, AssetSize>;
@@ -198,7 +200,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
             (p.path === 'style.paper' || p.path === 'background.color' || p.path === 'background.texture' || p.path.startsWith('background.texture.') || p.path === 'decorations' || p.path === 'shadow' || p.path.startsWith('shadow.')) &&
             (p.origin.startsWith('file:') || p.origin === 'css' || p.origin === 'standard:paper' && !vr.properties.some(v => v.path === 'background.color' && !v.origin.startsWith('standard:')))
         ).map(p => [p.path, p.value]));
-        const effectiveView = withPreview(withPreview(vr.values as DataRecord, placedPaper), options.preview);
+        const effectiveView = withPreview(withPreview(withPreview(vr.values as DataRecord, placedPaper), options.preview), options.viewState?.[refKey(view.ref)]);
         const surface = fixedViewSurface(effectiveView);
         const vp = object(pv.position);
         const vs = object(pv.size);

@@ -365,6 +365,9 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     };
     const on = <K extends keyof HTMLElementEventMap>(target: EventTarget, type: K, listener: (event: HTMLElementEventMap[K]) => void, settings?: AddEventListenerOptions) => { target.addEventListener(type, listener as EventListener, settings); cleanups.push(() => target.removeEventListener(type, listener as EventListener, settings)); };
     const announce = (message: string) => { status.textContent = message; };
+    // What a person opened or closed in a gantt chart this session (a `viewState` for the projection): kept here, never written to the file; the control that changes it loads on demand.
+    const groupState: Record<string, Record<string, Json>> = {};
+    const groupControl = () => import('./group-toggle.js');
     function viewBox(): Bounds { return { x: viewport.bounds.x, y: viewport.bounds.y, width: viewport.bounds.width / viewport.zoom, height: viewport.bounds.height / viewport.zoom }; }
     function screenScale(view: Viewport = viewport): number {
         const rect = svg.getBoundingClientRect();
@@ -449,6 +452,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             title.textContent = item.accessible.label + (item.accessible.description ? ` — ${item.accessible.description}` : '');
             group.append(title);
             appendItem(document, group, item, assets, clipPrefix);
+            if (item.hitTargets.some(hit => hit.id.includes(':toggle:'))) void groupControl().then(module => module.controls(svg, group, item, groupState, () => { styleGeneration++; schedule(); }));
             const record = entry?.definition.record;
             for (const dot of group.querySelectorAll('[data-status-dot]')) {
                 dot.setAttribute('tabindex', '0');
@@ -977,7 +981,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         diagnostics.push(...geographyProblems);
         if (!current())
             return;
-        const project = () => projectSnapshot(snapshot, { ...(onlyView ? { onlyView } : {}), resolve: (target, context) => styledResolve(snapshot, target, context), measure, geography, assetSizes: assetSizes(), ...(preview ? { preview } : {}), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
+        const project = () => projectSnapshot(snapshot, { ...(onlyView ? { onlyView } : {}), ...(Object.keys(groupState).length ? { viewState: groupState } : {}), resolve: (target, context) => styledResolve(snapshot, target, context), measure, geography, assetSizes: assetSizes(), ...(preview ? { preview } : {}), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
         let nextProjection = project();
         const fontRequests=nextProjection.items.flatMap(item=>item.primitives.flatMap(primitive=>primitive.kind==='text'?primitive.runs.map(run=>({family:run.fontKey,style:(run.style?.['font-style']==='italic'?'italic':'normal') as 'italic'|'normal'})):[]));
         if(await ensureFontResources(document,fontRequests)) {
@@ -999,7 +1003,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         container.dataset.ddnDocumentMode = standalone ? 'standalone' : 'workarea';
         svg.setAttribute('aria-label', t(standalone ? 'viewer.standalone' : 'viewer.workarea'));
         if (modeChanged || viewChanged) {
-            history.length = 0; historyIndex = -1; restored = undefined; expandedView = undefined;
+            history.length = 0; historyIndex = -1; restored = undefined; expandedView = undefined; for (const view in groupState) delete groupState[view];
         }
         if (standalone) {
             expandedView = projection.views[0]?.ref;

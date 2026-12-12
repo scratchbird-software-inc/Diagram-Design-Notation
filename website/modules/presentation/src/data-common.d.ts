@@ -62,7 +62,11 @@ export declare class DataScene {
     readonly extrusionDepths: Map<string, number>;
     constructor(snapshot: ModelSnapshot, view: LocatedRecord, bounds: Bounds, effective: DataRecord, options: DataProjectionOptions);
     issue(message: string, code?: string, severity?: 'error' | 'warning', target?: Ref): void;
-    add(name: string, bounds: Bounds, primitives: Primitive[], source?: LocatedRecord, contributors?: readonly Ref[], description?: string, paperSurface?: boolean): void;
+    add(name: string, bounds: Bounds, primitives: Primitive[], source?: LocatedRecord, contributors?: readonly Ref[], description?: string, paperSurface?: boolean, toggle?: {
+        group: string;
+        closed: boolean;
+        bounds: Bounds;
+    }): void;
     finish(): DataProfileProjection;
     /** Legend/caption entries belong to the view, never to measured records. */
     legend(items: readonly {
