@@ -149,11 +149,11 @@ test('a gantt chart that cannot be drawn replaces itself by its message', () => 
 // The axis, the line of today and the elbow routes (section 14.6 to 14.8 of the chapter).
 const DAYMS = 86400000, day = d => Date.parse(d) / DAYMS;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const mondays = (a, b) => { const out = []; for (let d = Math.ceil(a); d <= b; d++) if ((d + 3) % 7 === 0 && d > a && d < b) out.push(d); return out; };
-function weekAxis(slug, first, last) {
+const mondays = (a, b, start = 0) => { const out = []; for (let d = Math.ceil(a); d <= b; d++) if ((d + 3) % 7 === start && d > a && d < b) out.push(d); return out; };
+function weekAxis(slug, first, last, start = 0) {
     const s = load(slug), axisItem = content(s).find(i => i.layer === 'content' && i.primitives.some(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)));
     const left = axisItem.bounds.x, width = Number(axisItem.primitives.find(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)).d.match(/h([\d.]+)$/)[1]), a = day(first), b = day(last), at = d => left + (d - a) / (b - a) * width;
-    const body = axisItem.bounds.height - 52, ticks = mondays(a, b), spacing = 7 / (b - a) * width, every = Math.max(1, Math.ceil(40 / spacing));
+    const body = axisItem.bounds.height - 52, ticks = mondays(a, b, start), spacing = 7 / (b - a) * width, every = Math.max(1, Math.ceil(40 / spacing));
     const lines = axisItem.primitives.filter(p => p.kind === 'path' && p.paint.stroke === '#dbe3ed'), labels = axisItem.primitives.filter(p => p.kind === 'text').flatMap(p => p.runs);
     return {s, axisItem, left, width, at, body, ticks, every, lines, labels, a, b};
 }
@@ -208,4 +208,10 @@ test('elbow dependencies: forward is right, down, right; backward goes round by 
     // t8 to t6: backward, the target above: along the top boundary of the source row.
     assert.equal(d3, `M${round(end(bar(7)))},${mid(bar(7))}H${round(end(bar(7)) + 8)}V${top(7)}H${round(bar(5).x - 8)}V${mid(bar(5))}H${round(bar(5).x)}`);
     for (const l of links) assert.match(l.primitives[1].d, /^M[\d.]+,[\d.]+L[\d.]+,[\d.]+L[\d.]+,[\d.]+Z$/);
+});
+test('the first day of the week is a parameter: Sunday puts the marks one day earlier than Monday', () => {
+    const w = weekAxis('gantt-week-sunday', '2026-10-05', '2026-11-06', 6);
+    assert.deepEqual(w.ticks.map(d => new Date(d * DAYMS).getUTCDay()), [0, 0, 0, 0]);
+    assert.deepEqual(w.labels.filter(l => l.y === 100).map(l => [l.text, round(l.x)]), w.ticks.map(d => [String(new Date(d * DAYMS).getUTCDate()).padStart(2, '0'), round(w.at(d) + 3)]));
+    assert.deepEqual(w.labels.filter(l => l.y === 100).map(l => l.text), ['11', '18', '25', '01']);
 });

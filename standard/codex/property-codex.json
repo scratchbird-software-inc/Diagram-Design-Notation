@@ -153901,6 +153901,29 @@
       "css": false,
       "storage": "authored",
       "meaning": "The date or zoned timestamp a gantt chart marks with a line. It is declared, never read from a clock; outside the axis, or absent, no line is drawn."
+    },
+    {
+      "id": "P06956",
+      "owner": "view_definition",
+      "path": "projection.options.week_start",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The day a week starts on in the weekly scale of a gantt chart: one of the seven days, monday by default."
     }
   ],
   "structured_properties": [
@@ -161517,7 +161540,7 @@
     }
   },
   "counts": {
-    "properties": 6955,
+    "properties": 6956,
     "structured_properties": 430,
     "core_elements": 55,
     "relation_patterns": 94,

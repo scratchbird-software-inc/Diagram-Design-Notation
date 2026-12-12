@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 600,
+ "count": 601,
  "cases": [
   {
    "name": "001-card-short",
@@ -4774,7 +4774,15 @@
    "items": 13
   },
   {
-   "name": "596-gantt-today",
+   "name": "596-gantt-week-sunday",
+   "title": "Weeks that start on a Sunday",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "597-gantt-today",
    "title": "A line at a declared day",
    "rules": [
     "rendering-grid §14"
@@ -4782,7 +4790,7 @@
    "items": 14
   },
   {
-   "name": "597-gantt-today-timestamp",
+   "name": "598-gantt-today-timestamp",
    "title": "A declared moment in the zone of the chart",
    "rules": [
     "rendering-grid §14"
@@ -4790,7 +4798,7 @@
    "items": 14
   },
   {
-   "name": "598-gantt-today-outside",
+   "name": "599-gantt-today-outside",
    "title": "A day outside the axis draws no line",
    "rules": [
     "rendering-grid §14"
@@ -4798,7 +4806,7 @@
    "items": 13
   },
   {
-   "name": "599-gantt-elbows",
+   "name": "600-gantt-elbows",
    "title": "Elbow dependencies: forward, then backward to a row below and above",
    "rules": [
     "rendering-grid §14"
@@ -4806,7 +4814,7 @@
    "items": 16
   },
   {
-   "name": "600-gantt-error-today",
+   "name": "601-gantt-error-today",
    "title": "A today that is not a date is an error",
    "rules": [
     "rendering-grid §14"
