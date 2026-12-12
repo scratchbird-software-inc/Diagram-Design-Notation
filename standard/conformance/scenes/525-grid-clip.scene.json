@@ -1,0 +1,502 @@
+{
+ "case": "525-grid-clip",
+ "title": "Without wrapping a long line can be clipped instead",
+ "rules": [
+  "rendering-grid §4"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 696.438,
+    "height": 420
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 696.438,
+      "height": 420
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / panels.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Without wrapping a long line can be clipped instead",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,390H676.438",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "panels.basic@1",
+       "x": 20,
+       "y": 408,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 58,
+    "width": 170,
+    "height": 127
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "clip": {
+    "x": 31,
+    "y": 57,
+    "width": 172,
+    "height": 129
+   },
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 58,
+      "width": 170,
+      "height": 127
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Goals",
+       "x": 50,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,102h170",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c1_1",
+   "layer": "content",
+   "bounds": {
+    "x": 50,
+    "y": 112,
+    "width": 613.898,
+    "height": 51
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 50,
+      "y": 112,
+      "width": 134,
+      "height": 51
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ship the beta",
+       "x": 50,
+       "y": 128,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "By the end of the quarter, with the two pilot customers and the new billing screen, before the holidays begin.",
+       "x": 50,
+       "y": 148,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p2",
+   "layer": "content",
+   "bounds": {
+    "x": 224,
+    "y": 58,
+    "width": 170,
+    "height": 127
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "clip": {
+    "x": 223,
+    "y": 57,
+    "width": 172,
+    "height": 129
+   },
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 224,
+      "y": 58,
+      "width": 170,
+      "height": 127
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Risks",
+       "x": 242,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M224,102h170",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c2_1",
+   "layer": "content",
+   "bounds": {
+    "x": 242,
+    "y": 112,
+    "width": 422.438,
+    "height": 51
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 242,
+      "y": 112,
+      "width": 134,
+      "height": 51
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Staffing",
+       "x": 242,
+       "y": 128,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "One engineer is leaving in March and the replacement has not been found.",
+       "x": 242,
+       "y": 148,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p3",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 207,
+    "width": 362,
+    "height": 127
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "clip": {
+    "x": 31,
+    "y": 206,
+    "width": 364,
+    "height": 129
+   },
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 207,
+      "width": 362,
+      "height": 127
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Plan",
+       "x": 50,
+       "y": 235,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,251h362",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c3_1",
+   "layer": "content",
+   "bounds": {
+    "x": 50,
+    "y": 261,
+    "width": 326,
+    "height": 51
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 50,
+      "y": 261,
+      "width": 326,
+      "height": 51
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Phase",
+       "x": 50,
+       "y": 277,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Short.",
+       "x": 50,
+       "y": 297,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

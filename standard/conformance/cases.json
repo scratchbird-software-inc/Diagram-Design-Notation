@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 517,
+ "count": 541,
  "cases": [
   {
    "name": "001-card-short",
@@ -4148,6 +4148,198 @@
     "rendering-panels §8"
    ],
    "items": 9
+  },
+  {
+   "name": "518-grid-fixed",
+   "title": "Fixed column widths",
+   "rules": [
+    "rendering-grid §3"
+   ],
+   "items": 9
+  },
+  {
+   "name": "519-grid-fill",
+   "title": "Fill columns share the width by weight",
+   "rules": [
+    "rendering-grid §3"
+   ],
+   "items": 9
+  },
+  {
+   "name": "520-grid-max",
+   "title": "An auto column is at most its maximum, then it wraps",
+   "rules": [
+    "rendering-grid §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "521-grid-min",
+   "title": "An auto column is at least its minimum",
+   "rules": [
+    "rendering-grid §3"
+   ],
+   "items": 9
+  },
+  {
+   "name": "522-grid-shrink",
+   "title": "A grid wider than its width shrinks its auto columns down to the longest word",
+   "rules": [
+    "rendering-grid §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "523-grid-max-width",
+   "title": "The grid is never wider than max_width",
+   "rules": [
+    "rendering-grid §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "524-grid-no-wrap",
+   "title": "Without wrapping a long line ends with an ellipsis",
+   "rules": [
+    "rendering-grid §4"
+   ],
+   "items": 7
+  },
+  {
+   "name": "525-grid-clip",
+   "title": "Without wrapping a long line can be clipped instead",
+   "rules": [
+    "rendering-grid §4"
+   ],
+   "items": 7
+  },
+  {
+   "name": "526-grid-max-lines",
+   "title": "At most so many lines, the last ending with an ellipsis",
+   "rules": [
+    "rendering-grid §4"
+   ],
+   "items": 7
+  },
+  {
+   "name": "527-grid-rows-fixed",
+   "title": "Fixed row heights and a row of its own",
+   "rules": [
+    "rendering-grid §5"
+   ],
+   "items": 9
+  },
+  {
+   "name": "528-grid-rows-limits",
+   "title": "An auto row between a minimum and a maximum",
+   "rules": [
+    "rendering-grid §5"
+   ],
+   "items": 7
+  },
+  {
+   "name": "529-grid-padding-gap",
+   "title": "Padding and gaps",
+   "rules": [
+    "rendering-grid §2"
+   ],
+   "items": 9
+  },
+  {
+   "name": "530-grid-header",
+   "title": "A styled header",
+   "rules": [
+    "rendering-grid §6"
+   ],
+   "items": 9
+  },
+  {
+   "name": "531-grid-font",
+   "title": "The font of the items",
+   "rules": [
+    "rendering-grid §6"
+   ],
+   "items": 9
+  },
+  {
+   "name": "532-grid-align",
+   "title": "Alignment of the items: left, centre, right, justified; top, middle, bottom",
+   "rules": [
+    "rendering-grid §7"
+   ],
+   "items": 7
+  },
+  {
+   "name": "533-grid-align-columns",
+   "title": "Alignment set for a column",
+   "rules": [
+    "rendering-grid §7"
+   ],
+   "items": 9
+  },
+  {
+   "name": "534-grid-stripes",
+   "title": "Odd and even rows",
+   "rules": [
+    "rendering-grid §6"
+   ],
+   "items": 7
+  },
+  {
+   "name": "535-grid-borders",
+   "title": "The border of the panels",
+   "rules": [
+    "rendering-grid §6"
+   ],
+   "items": 9
+  },
+  {
+   "name": "536-grid-overrides",
+   "title": "A column, a row and a cell have the last word",
+   "rules": [
+    "rendering-grid §8"
+   ],
+   "items": 9
+  },
+  {
+   "name": "537-grid-span",
+   "title": "A panel across two columns can widen both",
+   "rules": [
+    "rendering-grid §3"
+   ],
+   "items": 7
+  },
+  {
+   "name": "538-grid-error-size",
+   "title": "A minimum above the maximum is an error",
+   "rules": [
+    "rendering-grid §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "539-grid-error-column",
+   "title": "A column index beyond the grid is an error",
+   "rules": [
+    "rendering-grid §8"
+   ],
+   "items": 2
+  },
+  {
+   "name": "540-grid-error-cell",
+   "title": "A cell that names no panel is an error",
+   "rules": [
+    "rendering-grid §8"
+   ],
+   "items": 2
+  },
+  {
+   "name": "541-canvas-porter5",
+   "title": "The five forces canvas: its blocks without content",
+   "rules": [
+    "rendering-panels §4"
+   ],
+   "items": 6
   }
  ]
 }

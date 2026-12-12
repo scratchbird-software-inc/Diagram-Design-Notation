@@ -1,0 +1,636 @@
+{
+ "case": "529-grid-padding-gap",
+ "title": "Padding and gaps",
+ "rules": [
+  "rendering-grid §2"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 595.311,
+    "height": 564
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 595.311,
+      "height": 564
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / panels.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Padding and gaps",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,534H575.311",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "panels.basic@1",
+       "x": 20,
+       "y": 552,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 58,
+    "width": 320,
+    "height": 208
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "clip": {
+    "x": 31,
+    "y": 57,
+    "width": 322,
+    "height": 210
+   },
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 58,
+      "width": 320,
+      "height": 208
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Goals",
+       "x": 38,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,102h320",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c1_1",
+   "layer": "content",
+   "bounds": {
+    "x": 38,
+    "y": 112,
+    "width": 308,
+    "height": 69
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 38,
+      "y": 112,
+      "width": 308,
+      "height": 69
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ship the beta",
+       "x": 38,
+       "y": 128,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "By the end of the quarter, with the two pilot",
+       "x": 38,
+       "y": 148,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "customers.",
+       "x": 38,
+       "y": 166,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c1_2",
+   "layer": "content",
+   "bounds": {
+    "x": 38,
+    "y": 193,
+    "width": 308,
+    "height": 51
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 38,
+      "y": 193,
+      "width": 308,
+      "height": 51
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cut costs",
+       "x": 38,
+       "y": 209,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ten percent.",
+       "x": 38,
+       "y": 229,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p2",
+   "layer": "content",
+   "bounds": {
+    "x": 362,
+    "y": 58,
+    "width": 201.311,
+    "height": 208
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "clip": {
+    "x": 361,
+    "y": 57,
+    "width": 203.311,
+    "height": 210
+   },
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 362,
+      "y": 58,
+      "width": 201.311,
+      "height": 208
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Risks",
+       "x": 368,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M362,102h201.311",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c2_1",
+   "layer": "content",
+   "bounds": {
+    "x": 368,
+    "y": 112,
+    "width": 189.311,
+    "height": 51
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 368,
+      "y": 112,
+      "width": 189.311,
+      "height": 51
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Staffing",
+       "x": 368,
+       "y": 128,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "One engineer is leaving in March.",
+       "x": 368,
+       "y": 148,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p3",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 306,
+    "width": 531.311,
+    "height": 172
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "clip": {
+    "x": 31,
+    "y": 305,
+    "width": 533.311,
+    "height": 174
+   },
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 306,
+      "width": 531.311,
+      "height": 172
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Plan",
+       "x": 38,
+       "y": 334,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,350h531.311",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c3_1",
+   "layer": "content",
+   "bounds": {
+    "x": 38,
+    "y": 360,
+    "width": 519.311,
+    "height": 33
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 38,
+      "y": 360,
+      "width": 519.311,
+      "height": 33
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Phase 1",
+       "x": 38,
+       "y": 376,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c3_2",
+   "layer": "content",
+   "bounds": {
+    "x": 38,
+    "y": 405,
+    "width": 519.311,
+    "height": 51
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 38,
+      "y": 405,
+      "width": 519.311,
+      "height": 51
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Phase 2",
+       "x": 38,
+       "y": 421,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Starts after the review.",
+       "x": 38,
+       "y": 441,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

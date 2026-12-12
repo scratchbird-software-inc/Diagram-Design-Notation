@@ -490,6 +490,17 @@ export function projectionDiagnostics(view, records, review) {
                     issue('DDN-PANEL-DEPTH', 'Embedded panels support one child-view level', target.ref);
             }
         }
+        const grid = obj(options.grid), gridColumns = arr(grid.columns).map(obj), gridRows = arr(grid.rows).map(obj), gridCells = arr(grid.cells).map(obj);
+        const badSize = (value) => { if (!value || typeof value !== 'object' || Array.isArray(value))
+            return false; const z = value; return z.mode === 'fixed' && !(num(z.value) && z.value > 0) || num(z.min) && num(z.max) && z.min > z.max; };
+        if ([grid.column_width, grid.row_height, obj(grid.header).height, ...gridColumns.map(c => c.width), ...gridRows.map(r => r.height)].some(badSize) || gridColumns.some(c => num(c.min_width) && num(c.max_width) && c.min_width > c.max_width))
+            issue('DDN-GRID-SIZE', 'A grid size needs a positive value when fixed and a minimum that is not above its maximum');
+        if (gridColumns.some((c, i) => !num(c.index) || c.index >= columns || gridColumns.findIndex(d => d.index === c.index) !== i))
+            issue('DDN-GRID-COLUMN', 'A grid column needs a distinct index inside the grid columns');
+        if (gridRows.some((r, i) => gridRows.findIndex(d => d.index === r.index) !== i))
+            issue('DDN-GRID-ROW', 'A grid row needs a distinct index');
+        if (gridCells.some((c, i) => !ids.has(str(c.id)) || gridCells.findIndex(d => d.id === c.id) !== i))
+            issue('DDN-GRID-CELL', 'A grid cell must name one panel of the grid, once');
         const required = profile.standard_overrides['template.required_panel_ids'];
         if (Array.isArray(required) && review && required.some(id => !ids.has(str(id))))
             issue('DDN-CANVAS-PANELS', 'Canvas is missing required named blocks');

@@ -683,4 +683,32 @@ panels('journey-bad', 'An emotion that is not 1 to 5 is an error', ['rendering-p
 const COMPOSED_ROWS = [{ label: 'Mon', value: 3 }, { label: 'Tue', value: 7 }, { label: 'Wed', value: 5 }];
 panels('panels-composed', 'A panel that holds another view', ['rendering-panels §8'], 'panels.composed@1', [{ key: 'chart', title: 'Orders', view: true, row: 0, column: 0 }, { key: 'note', title: 'Notes', row: 0, column: 1, items: [{ title: 'Reading', text: 'Tuesday is the peak.' }] }], { columns: 2 }, { child: { profile: 'chart.basic@1', title: 'Orders', projection: { options: { records: COMPOSED_ROWS.map((_, i) => ({ id: NS + 'q' + (i + 1) })), mark: 'bar', x: 'metadata.x_record.label', y: 'metadata.x_record.value' } } }, more: COMPOSED_ROWS.map((r, i) => el('q' + (i + 1), 'record', r.label, { def: { metadata: { x_record: r } } })) });
 
+// 38. The grid settings of panels and canvases (rendering-grid).
+const grid = (slug, title, rules, settings, list = G, options = { columns: 2 }) => panels(slug, title, rules, 'panels.basic@1', list, { ...options, grid: settings });
+const LONG = [{ key: 'goals', title: 'Goals', row: 0, column: 0, items: [{ title: 'Ship the beta', text: 'By the end of the quarter, with the two pilot customers and the new billing screen, before the holidays begin.' }] }, { key: 'risks', title: 'Risks', row: 0, column: 1, items: [{ title: 'Staffing', text: 'One engineer is leaving in March and the replacement has not been found.' }] }, { key: 'plan', title: 'Plan', row: 1, column: 0, colspan: 2, items: [{ title: 'Phase', text: 'Short.' }] }];
+grid('grid-fixed', 'Fixed column widths', ['rendering-grid §3'], { column_width: 200 });
+grid('grid-fill', 'Fill columns share the width by weight', ['rendering-grid §3'], { width: 'fill', columns: [{ index: 0, width: { mode: 'fill', weight: 2 } }, { index: 1, width: 'fill' }] });
+grid('grid-max', 'An auto column is at most its maximum, then it wraps', ['rendering-grid §3'], { column_width: { mode: 'auto', max: 150 } }, LONG);
+grid('grid-min', 'An auto column is at least its minimum', ['rendering-grid §3'], { column_width: { mode: 'auto', min: 300 } });
+grid('grid-shrink', 'A grid wider than its width shrinks its auto columns down to the longest word', ['rendering-grid §3'], { width: 500 }, LONG);
+grid('grid-max-width', 'The grid is never wider than max_width', ['rendering-grid §3'], { max_width: 420 }, LONG);
+grid('grid-no-wrap', 'Without wrapping a long line ends with an ellipsis', ['rendering-grid §4'], { wrap: false, column_width: 170 }, LONG);
+grid('grid-clip', 'Without wrapping a long line can be clipped instead', ['rendering-grid §4'], { wrap: false, overflow: 'clip', column_width: 170 }, LONG);
+grid('grid-max-lines', 'At most so many lines, the last ending with an ellipsis', ['rendering-grid §4'], { column_width: 190, max_lines: 2 }, LONG);
+grid('grid-rows-fixed', 'Fixed row heights and a row of its own', ['rendering-grid §5'], { row_height: 120, rows: [{ index: 1, height: 90 }] });
+grid('grid-rows-limits', 'An auto row between a minimum and a maximum', ['rendering-grid §5'], { row_height: { mode: 'auto', min: 100, max: 150 } }, LONG);
+grid('grid-padding-gap', 'Padding and gaps', ['rendering-grid §2'], { padding: 6, gap: { x: 10, y: 40 } });
+grid('grid-header', 'A styled header', ['rendering-grid §6'], { header: { font: { size: 18, weight: 400, color: '#ffffff' }, background: '#1e3a8a', height: 40, align: 'center', valign: 'middle', border: { color: '#1e3a8a', width: 3 } } });
+grid('grid-font', 'The font of the items', ['rendering-grid §6'], { font: { size: 14, color: '#334155' } });
+grid('grid-align', 'Alignment of the items: left, centre, right, justified; top, middle, bottom', ['rendering-grid §7'], { row_height: 200, cells: [{ id: 'goals', align: 'center', valign: 'middle' }, { id: 'risks', align: 'right', valign: 'bottom' }, { id: 'plan', align: 'justify' }] }, LONG);
+grid('grid-align-columns', 'Alignment set for a column', ['rendering-grid §7'], { columns: [{ index: 1, align: 'right', valign: 'middle', background: '#f1f5f9' }], row_height: 140 });
+grid('grid-stripes', 'Odd and even rows', ['rendering-grid §6'], { stripes: { odd: '#f8fafc', even: '#e2e8f0' } }, [{ key: 'a', title: 'First', row: 0, column: 0, items: ['one'] }, { key: 'b', title: 'Second', row: 1, column: 0, items: ['two'] }, { key: 'c', title: 'Third', row: 2, column: 0, items: ['three'] }], { columns: 1 });
+grid('grid-borders', 'The border of the panels', ['rendering-grid §6'], { borders: { color: '#b91c1c', width: 3 } });
+grid('grid-overrides', 'A column, a row and a cell have the last word', ['rendering-grid §8'], { stripes: { odd: '#f8fafc', even: '#e2e8f0' }, columns: [{ index: 0, width: 140, background: '#fef9c3' }], rows: [{ index: 1, background: '#dcfce7' }], cells: [{ id: 'risks', background: '#fee2e2', color: '#7f1d1d' }] });
+grid('grid-span', 'A panel across two columns can widen both', ['rendering-grid §3'], {}, [{ key: 'a', title: 'A short heading', row: 0, column: 0, items: ['x'] }, { key: 'b', title: 'Short', row: 0, column: 1, items: ['y'] }, { key: 'c', title: 'A heading across two columns that is much longer than the two above it', row: 1, column: 0, colspan: 2, items: ['z'] }]);
+grid('grid-error-size', 'A minimum above the maximum is an error', ['rendering-grid §3'], { column_width: { mode: 'auto', min: 400, max: 100 } });
+grid('grid-error-column', 'A column index beyond the grid is an error', ['rendering-grid §8'], { columns: [{ index: 5, width: 100 }] });
+grid('grid-error-cell', 'A cell that names no panel is an error', ['rendering-grid §8'], { cells: [{ id: 'nowhere', background: '#fee2e2' }] });
+panels('canvas-porter5', 'The five forces canvas: its blocks without content', ['rendering-panels §4'], 'canvas.porter5@1', []);
+
 export default cases;

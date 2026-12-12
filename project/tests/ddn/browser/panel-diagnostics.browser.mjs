@@ -29,7 +29,9 @@ const OUTSIDE = panelSource({list: [{...A, column: 1, colspan: 2}], options: {co
 const MISSING = panelSource({profile: 'canvas.lean@1', list: [{key: 'problem', title: 'Problem', items: [{title: 'a'}]}, {key: 'solution', title: 'Solution', items: [{title: 'b'}]}]});
 const PYRAMID = panelSource({profile: 'panels.pyramid@1', options: {columns: 1}, list: [0, 1].map(i => ({key: 'b' + i, title: 'Band ' + i, row: i, column: 0}))});
 const example = name => readFile(join(root, `website/examples/basics/${name}.ddn`), 'utf8');
-const EXAMPLES = ['140-panels-notes', '141-panels-composed-chart', '142-canvas-pest-notes', '143-venn-three-sets'];
+const EXAMPLES = ['140-panels-notes', '141-panels-composed-chart', '142-canvas-pest-notes', '143-venn-three-sets', '144-panels-grid-styled'];
+const BAD_GRID = panelSource({list: [A, B], options: {columns: 2, grid: {column_width: {mode: 'auto', min: 400, max: 100}}}});
+const BAD_CELL = panelSource({list: [A, B], options: {columns: 2, grid: {cells: [{id: 'nowhere', background: '#fee2e2'}]}}});
 const status = page => page.locator('.ddn-viewer-status');
 async function verifyText(t, text, level) {
     const page = await app(t, 'ddn-verifier');
@@ -48,9 +50,11 @@ test('the verifier lists the panel rules with their code and severity', async t 
     assert.match(await verifyText(t, OVERLAP), /^error\tDDN-PANEL-OVERLAP\t/m);
     assert.match(await verifyText(t, OUTSIDE), /^error\tDDN-PANEL-BOUNDS\t/m);
     assert.match(await verifyText(t, MISSING), /^valid/, 'a missing block is found at the review level');
+    assert.match(await verifyText(t, BAD_GRID), /^error\tDDN-GRID-SIZE\t/m);
+    assert.match(await verifyText(t, BAD_CELL), /^error\tDDN-GRID-CELL\t/m);
 });
 
-test('the verifier accepts the four new examples', async t => {
+test('the verifier accepts the five new examples', async t => {
     for (const name of EXAMPLES) {
         const report = await verifyText(t, await example(name));
         assert.match(report, /^valid/, name);
@@ -73,11 +77,15 @@ test('the viewer draws the examples: panels, a pest canvas, a chart inside a pan
     const venn = await app(t, 'ddn-viewer');
     await view(venn, await example('143-venn-three-sets'));
     assert.ok(await stage(venn).locator('[data-ref] ellipse').count() >= 3, 'three circles');
-    for (const page of [notes, composed, pest, venn]) assert.doesNotMatch(await status(page).innerText(), /error|cannot|must|require/i);
+    const styled = await app(t, 'ddn-viewer');
+    await view(styled, await example('144-panels-grid-styled'));
+    assert.ok(await stage(styled).locator('[data-ref] rect[fill="#1e3a8a"]').count() >= 3, 'the three headers have their band');
+    assert.ok(await stage(styled).locator('[data-ref] rect[fill="#f1f5f9"]').count() >= 1, 'the second row is striped');
+    for (const page of [notes, composed, pest, venn, styled]) assert.doesNotMatch(await status(page).innerText(), /error|cannot|must|require/i);
 });
 
 test('the viewer says what is wrong with a panel view', async t => {
-    for (const [text, message] of [[OVERLAP, /Panel grid cells overlap\./], [OUTSIDE, /Panel bounds or spans are outside the declared grid\./], [MISSING, /Required canvas panels are missing\./], [PYRAMID, /Pyramid requires three to five contiguous one-column bands\./]]) {
+    for (const [text, message] of [[OVERLAP, /Panel grid cells overlap\./], [OUTSIDE, /Panel bounds or spans are outside the declared grid\./], [MISSING, /Required canvas panels are missing\./], [PYRAMID, /Pyramid requires three to five contiguous one-column bands\./], [BAD_GRID, /A grid size has its minimum above its maximum\./], [BAD_CELL, /A grid cell names a panel that is not in the grid\./]]) {
         const page = await app(t, 'ddn-viewer');
         await view(page, text);
         await page.waitForFunction(() => /Partial display/.test(document.querySelector('.ddn-viewer-status')?.textContent ?? ''));

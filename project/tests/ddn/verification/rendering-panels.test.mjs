@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {layout} from './grid-model.mjs';
 
 // Recomputes the worked examples of standard/presentation/rendering-panels.md from the conformance scenes. The grid is laid out here from the words of the
 // chapter; only the number of lines each text wraps to is read from the scene (the wrapping itself is the text measure of rendering-tables.md).
@@ -15,89 +16,69 @@ const texts = item => item.primitives.filter(p => p.kind === 'text').flatMap(p =
 const message = scene => content(scene)[0].primitives[0].runs[0].text;
 const byTarget = (scene, target) => content(scene).filter(i => i.target === target);
 const GAP = 22, PAD = 18;
+const model = (slug, spec, ids) => {
+    const sc = load(slug), L = layout(spec);
+    spec.panels.forEach((p, k) => assert.deepEqual(['x', 'y', 'width', 'height'].map(key => round(byTarget(sc, ids[k])[0].bounds[key])), ['x', 'y', 'width', 'height'].map(key => round(L.frames[p.id][key])), `${slug} ${p.id}`));
+    return {sc, L};
+};
+const BASIC = [
+    {id: 'goals', title: 'Goals', row: 0, column: 0, items: [{title: 'Ship the beta', text: 'By the end of the quarter, with the two pilot customers.'}, {title: 'Cut costs', text: 'Ten percent.'}]},
+    {id: 'risks', title: 'Risks', row: 0, column: 1, items: [{title: 'Staffing', text: 'One engineer is leaving in March.'}]},
+    {id: 'plan', title: 'Plan', row: 1, column: 0, colspan: 2, items: [{title: 'Phase 1'}, {title: 'Phase 2', text: 'Starts after the review.'}]},
+];
 
-// A panel is {id, row, column, colspan, rowspan, heading: lines, items: [[titleLines, textLines]]}; returns the frames of section 2.
-function layout(panels, columns, W = 896, minimum = 0) {
-    const unit = Math.max(230, (W - GAP * (columns - 1)) / columns), rowCount = Math.max(...panels.map(p => p.row + p.rowspan));
-    const rows = Array(rowCount).fill(160), header = p => p.heading * 20 + 24;
-    for (const p of [...panels].sort((a, b) => a.rowspan - b.rowspan)) {
-        const needed = header(p) + (p.fixed ?? 20 + p.items.reduce((n, [t, b]) => n + t * 20 + b * 18 + 25, 0));
-        const existing = rows.slice(p.row, p.row + p.rowspan).reduce((a, b) => a + b, 0) + GAP * (p.rowspan - 1), extra = Math.max(0, needed - existing) / p.rowspan;
-        for (let r = p.row; r < p.row + p.rowspan; r++) rows[r] += extra;
-    }
-    const total = rows.reduce((a, b) => a + b, 0) + GAP * (rowCount - 1);
-    if (minimum > total) for (let r = 0; r < rowCount; r++) rows[r] += (minimum - total) / rowCount;
-    const top = r => 58 + rows.slice(0, r).reduce((a, b) => a + b, 0) + r * GAP;
-    return {unit, rows, frame: p => ({x: 32 + p.column * (unit + GAP), y: top(p.row), width: unit * p.colspan + GAP * (p.colspan - 1), height: rows.slice(p.row, p.row + p.rowspan).reduce((a, b) => a + b, 0) + GAP * (p.rowspan - 1)}), header};
-}
-const lineCount = (item, first) => texts(item).filter(r => r.style['font-size'] === first).length;
-
-test('a grid of two columns: unit 437, rows as tall as their panels need, the items under the header', () => {
-    const s = load('panels-basic'), L = layout([
-        {id: 'p1', row: 0, column: 0, colspan: 1, rowspan: 1, heading: 1, items: [[1, 1], [1, 1]]},
-        {id: 'p2', row: 0, column: 1, colspan: 1, rowspan: 1, heading: 1, items: [[1, 1]]},
-        {id: 'p3', row: 1, column: 0, colspan: 2, rowspan: 1, heading: 1, items: [[1, 0], [1, 1]]}], 2);
-    assert.equal(L.unit, 437);
-    assert.deepEqual(L.rows, [190, 172]);
-    const panels = [['conf::p1', 0], ['conf::p2', 1], ['conf::p3', 2]];
-    const defs = [{row: 0, column: 0, colspan: 1, rowspan: 1}, {row: 0, column: 1, colspan: 1, rowspan: 1}, {row: 1, column: 0, colspan: 2, rowspan: 1}];
-    panels.forEach(([target, i]) => {
-        const item = byTarget(s, target)[0], f = L.frame(defs[i]);
-        assert.deepEqual(item.bounds, f, target);
-        assert.deepEqual(item.clip, {x: f.x - 1, y: f.y - 1, width: f.width + 2, height: f.height + 2}, 'the clip is the frame grown by 1');
+test('a grid of two columns: columns as wide as their text up to 320, rows as tall as their panels need, the items under the header', () => {
+    const {sc, L} = model('panels-basic', {columns: 2, panels: BASIC}, ['conf::p1', 'conf::p2', 'conf::p3']);
+    assert.equal(round(L.tracks[0]), 320, 'Goals: its text is wider than the maximum and wraps');
+    assert.ok(L.tracks[1] < 320, 'Risks: as wide as its text');
+    assert.deepEqual(L.rows.map(round), [208, 172]);
+    for (const [target, panel] of [['conf::p1', 'goals'], ['conf::p2', 'risks'], ['conf::p3', 'plan']]) {
+        const item = byTarget(sc, target)[0], f = L.frames[panel];
+        assert.deepEqual(item.clip, {x: round(f.x - 1), y: round(f.y - 1), width: round(f.width + 2), height: round(f.height + 2)}, 'the clip is the frame grown by 1');
         assert.deepEqual(item.primitives[0].paint, {fill: '#ffffff', stroke: '#94a3b8', 'stroke-width': 1, rx: 0, ry: 0});
         assert.deepEqual([texts(item)[0].x, texts(item)[0].y, texts(item)[0].style['font-size'], texts(item)[0].style['font-weight']], [f.x + 18, f.y + 28, 14, 700]);
-        assert.equal(item.primitives[2].d, `M${f.x},${f.y + 44}h${f.width}`);
+        assert.equal(item.primitives[2].d, `M${round(f.x)},${round(f.y + 44)}h${round(f.width)}`);
         assert.deepEqual([item.primitives[2].paint.stroke, item.primitives[2].paint['stroke-width']], ['#cbd5e1', 1.5]);
-    });
-    // The items of Goals: 63 and 63 high, the first box at y = 58 + 44 + 26 - 16 = 112, 12 less than its height.
-    const [a, b] = [byTarget(s, 'conf::c1_1')[0], byTarget(s, 'conf::c1_2')[0]];
-    assert.deepEqual(a.bounds, {x: 50, y: 112, width: 401, height: 51});
-    assert.deepEqual(b.bounds, {x: 50, y: 175, width: 401, height: 51});
-    assert.deepEqual(texts(a).map(r => [r.text, r.x, r.y, r.style['font-size'], r.style['font-weight']]), [['Ship the beta', 50, 128, 14, 600], ['By the end of the quarter, with the two pilot customers.', 50, 148, 12, undefined]]);
-    assert.deepEqual(byTarget(s, 'conf::c3_1')[0].bounds, {x: 50, y: 324, width: 860, height: 33}, 'an item without a text is 45 - 12 high');
+    }
+    const a = byTarget(sc, 'conf::c1_1')[0];
+    assert.deepEqual([a.bounds.x, a.bounds.y, a.bounds.width], [50, 112, round(320 - 36)]);
+    assert.deepEqual(texts(a).slice(0, 2).map(r => [r.text, r.x, r.y, r.style['font-size'], r.style['font-weight']]), [['Ship the beta', 50, 128, 14, 600], ['By the end of the quarter, with the two pilot', 50, 148, 12, undefined]]);
+    assert.equal(byTarget(sc, 'conf::c3_1')[0].bounds.height, 33, 'an item without a text is 45 - 12 high');
 });
 
 test('a panel across two rows takes the height of both; the others are as the rows need', () => {
-    const s = load('panels-rowspan'), tall = byTarget(s, 'conf::p1')[0], top = byTarget(s, 'conf::p2')[0], bottom = byTarget(s, 'conf::p3')[0];
-    const needed = 44 + 20 + (20 + 2 * 18 + 25);
-    assert.equal(needed, 145);
-    assert.equal(texts(byTarget(s, 'conf::c1_1')[0]).length, 3, 'a title and two lines');
-    assert.deepEqual([tall.bounds.height, top.bounds.height, bottom.bounds.height], [160 + 22 + 160, 160, 160]);
-    assert.deepEqual([top.bounds.y, bottom.bounds.y], [58, 58 + 160 + 22]);
+    const panels = [{id: 'tall', title: 'Tall', row: 0, column: 0, rowspan: 2, items: [{title: 'Notes', text: 'Several lines of text that make this panel taller than its neighbours would need.'}]}, {id: 'a', title: 'Top', row: 0, column: 1, items: [{title: 'One'}]}, {id: 'b', title: 'Bottom', row: 1, column: 1, items: [{title: 'Two'}]}];
+    const {L} = model('panels-rowspan', {columns: 2, panels}, ['conf::p1', 'conf::p2', 'conf::p3']);
+    assert.equal(L.frames.tall.height, L.rows[0] + 22 + L.rows[1]);
+    assert.equal(L.frames.a.height, L.rows[0]);
 });
 
 test('without a place a panel goes by its index; a panel left out leaves its cell empty', () => {
-    const p = load('panels-placed');
-    assert.deepEqual(['conf::p1', 'conf::p2', 'conf::p3'].map(t => [byTarget(p, t)[0].bounds.x, byTarget(p, t)[0].bounds.y]), [[32, 58], [491, 58], [32, 240]]);
+    const p = load('panels-placed'), cell = (t) => [byTarget(p, t)[0].bounds.x, byTarget(p, t)[0].bounds.y];
+    const L = layout({columns: 2, panels: [{id: 'a', title: 'First', row: 0, column: 0, items: [{title: 'a'}]}, {id: 'b', title: 'Second', row: 0, column: 1, items: [{title: 'b'}]}, {id: 'c', title: 'Third', row: 1, column: 0, items: [{title: 'c'}]}]});
+    assert.deepEqual(['conf::p1', 'conf::p2', 'conf::p3'].map(cell), [[L.frames.a.x, L.frames.a.y], [L.frames.b.x, L.frames.b.y], [L.frames.c.x, L.frames.c.y]].map(a => a.map(round)));
     const c = load('panels-condition');
     assert.equal(byTarget(c, 'conf::p2').length, 0);
-    assert.deepEqual([byTarget(c, 'conf::p3')[0].bounds.x, byTarget(c, 'conf::p3')[0].bounds.y], [32, 240], 'the third inclusion is index 2: row 1, column 0');
+    assert.equal(byTarget(c, 'conf::p3')[0].bounds.x, 32, 'the third inclusion is index 2: row 1, column 0');
+    assert.ok(byTarget(c, 'conf::p3')[0].bounds.y > byTarget(c, 'conf::p1')[0].bounds.y, 'below the first panel');
 });
 
-test('a long heading and text make the row taller; a declared width and height are minimums', () => {
-    const s = load('panels-long'), long = byTarget(s, 'conf::p1')[0], lines = texts(long).length;
-    assert.equal(lines, 2, 'the heading wraps in two lines');
-    const itemLines = texts(byTarget(s, 'conf::c1_1')[0]).length - 1;
-    const header = lines * 20 + 24, needed = header + 20 + (20 + itemLines * 18 + 25);
-    assert.equal(long.bounds.height, needed);
-    assert.equal(byTarget(s, 'conf::p2')[0].bounds.height, needed, 'the neighbour is as tall (one row)');
-    const w = load('panels-width'), L = layout([
-        {row: 0, column: 0, colspan: 1, rowspan: 1, heading: 1, items: [[1, 1], [1, 1]]}, {row: 0, column: 1, colspan: 1, rowspan: 1, heading: 1, items: [[1, 1]]}, {row: 1, column: 0, colspan: 2, rowspan: 1, heading: 1, items: [[1, 0], [1, 1]]}], 2, 1400, 800);
-    assert.equal(L.unit, 689);
-    assert.deepEqual(L.rows.map(round), [398, 380], '800 - (190 + 22 + 172) = 416 shared: 208 each');
-    assert.deepEqual(byTarget(w, 'conf::p3')[0].bounds, {x: 32, y: 478, width: 1400, height: 380});
-    assert.deepEqual([w.items[0].bounds.width, w.items[0].bounds.height], [1464, 944]);
+test('a long heading and text make the row taller; the option width is the width available, not a minimum of the columns', () => {
+    const long = [{id: 'long', title: 'A heading that is long enough to need more than one line in a panel', row: 0, column: 0, items: [{title: 'Item', text: 'A body text that runs on and on, with many words, so that it wraps over several lines inside the panel and the row has to grow to hold all of it.'}]}, {id: 'short', title: 'Short', row: 0, column: 1, items: [{title: 'x'}]}];
+    const {L} = model('panels-long', {columns: 2, panels: long}, ['conf::p1', 'conf::p2']);
+    assert.ok(L.header.long > 44, 'the heading wraps');
+    assert.equal(L.frames.short.height, L.frames.long.height, 'the neighbour is as tall (one row)');
+    const {sc} = model('panels-width', {columns: 2, panels: BASIC, width: 1400, height: 800}, ['conf::p1', 'conf::p2', 'conf::p3']);
+    assert.ok(sc.items[0].bounds.width >= 1464, 'the surface is at least as wide as the option width');
 });
 
-test('a grid is never narrower than 230 per column', () => {
-    const s = load('panels-columns'), frames = ['conf::p1', 'conf::p2', 'conf::p3', 'conf::p4'].map(t => byTarget(s, t)[0].bounds);
-    assert.deepEqual(frames.map(f => [f.x, f.width]), [[32, 230], [284, 230], [536, 230], [788, 230]]);
-    assert.equal((896 - GAP * 3) / 4 < 230, true);
-    assert.equal(s.items[0].bounds.width, 4 * 230 + 3 * GAP + 64);
+test('four columns are as wide as their text, not 230', () => {
+    const panels = ['One', 'Two', 'Three', 'Four'].map((title, i) => ({id: 'p' + i, title, row: 0, column: i, items: [{title: 'abcd'[i]}]}));
+    const {L} = model('panels-columns', {columns: 4, panels}, ['conf::p1', 'conf::p2', 'conf::p3', 'conf::p4']);
+    assert.ok(L.tracks.every(t => t < 230), 'short texts make narrow columns');
 });
 
-// Each canvas template: [id, title, row, column, colspan, rowspan] as the chapter lists them.
+// Each canvas template: [title, row, column, colspan, rowspan] as rendering-panels.md lists them.
 const TEMPLATES = {
     'canvas-bmc': [10, [['Key partners', 0, 0, 2, 2], ['Key activities', 0, 2, 2, 1], ['Key resources', 1, 2, 2, 1], ['Value proposition', 0, 4, 2, 2], ['Customer relationships', 0, 6, 2, 1], ['Channels', 1, 6, 2, 1], ['Customer segments', 0, 8, 2, 2], ['Cost structure', 2, 0, 5, 1], ['Revenue streams', 2, 5, 5, 1]]],
     'canvas-lean': [10, [['Problem', 0, 0, 2, 2], ['Solution', 0, 2, 2, 1], ['Key metrics', 1, 2, 2, 1], ['Unique value proposition', 0, 4, 2, 2], ['Unfair advantage', 0, 6, 2, 1], ['Channels', 1, 6, 2, 1], ['Customer segments', 0, 8, 2, 2], ['Cost structure', 2, 0, 5, 1], ['Revenue streams', 2, 5, 5, 1]]],
@@ -105,19 +86,22 @@ const TEMPLATES = {
     'canvas-pestle': [3, ['political', 'economic', 'social', 'technological', 'legal', 'environmental'].map((t, i) => [t, Math.floor(i / 3), i % 3, 1, 1])],
     'canvas-empathy': [3, [['Says', 0, 0, 1, 1], ['Thinks', 0, 2, 1, 1], ['Persona', 0, 1, 1, 2], ['Does', 1, 0, 1, 1], ['Feels', 1, 2, 1, 1]]],
     'canvas-scorecard': [1, ['financial', 'customer', 'internal', 'learning'].map((t, i) => [t, i, 0, 1, 1])],
+    'canvas-porter5': [3, [['New entrants', 0, 1, 1, 1], ['Supplier power', 1, 0, 1, 1], ['Competitive rivalry', 1, 1, 1, 1], ['Buyer power', 1, 2, 1, 1], ['Substitutes', 2, 1, 1, 1]]],
 };
-test('the six canvases draw their template blocks, titled by the template, in a grid of 230 columns', () => {
+test('the seven canvases draw their template blocks, titled by the template, sized by their titles', () => {
     for (const [slug, [columns, blocks]] of Object.entries(TEMPLATES)) {
-        const s = load(slug), items = content(s), L = layout(blocks.map(([, row, column, colspan, rowspan]) => ({row, column, colspan, rowspan, heading: 1, items: []})), columns);
+        const sc = load(slug), items = content(sc), L = layout({columns, panels: blocks.map(([title, row, column, colspan, rowspan], i) => ({id: 'b' + i, title, row, column, colspan, rowspan, items: []}))});
         assert.equal(items.length, blocks.length, slug);
-        blocks.forEach(([title, row, column, colspan, rowspan], i) => {
-            assert.deepEqual(items[i].bounds, L.frame({row, column, colspan, rowspan}), slug + ' ' + title);
-            assert.equal(texts(items[i])[0].text, title, slug);
+        // The order of the items is the order of the template (not of the rows).
+        blocks.forEach(([title], i) => {
+            const got = items.find(item => texts(item)[0].text === title);
+            assert.ok(got, slug + ' ' + title);
+            assert.deepEqual(['x', 'y', 'width', 'height'].map(k => round(got.bounds[k])), ['x', 'y', 'width', 'height'].map(k => round(L.frames['b' + i][k])), slug + ' ' + title);
         });
         assert.equal(items[0].target, 'view', 'the template panels belong to the view');
     }
-    assert.deepEqual(content(load('canvas-bmc')).map(i => i.bounds.width).slice(0, 2), [482, 482]);
-    assert.equal(content(load('canvas-bmc')).at(-1).bounds.width, 1238);
+    const widest = content(load('canvas-bmc')).map(i => i.bounds.x + i.bounds.width);
+    assert.ok(Math.max(...widest) < 1100, 'a business model canvas is no longer 2,498 wide');
 });
 
 test('a canvas with its blocks declared: their own titles and notes; a missing block is an error', () => {
@@ -162,23 +146,27 @@ test('a Venn diagram: circles of 0.3 of the smaller side, a count in each region
 });
 
 test('a journey: the grid, no notes for the emotions, and the curve at the heights of the values', () => {
-    const s = load('journey-basic'), emotions = byTarget(s, 'conf::p13')[0];
-    assert.deepEqual(emotions.bounds, {x: 32, y: 786, width: 896, height: 264});
+    const s = load('journey-basic'), emotions = byTarget(s, 'conf::p13')[0], b = emotions.bounds;
+    assert.equal(b.height, 44 + 220, 'the emotions panel is its header and 220 high');
     assert.equal(emotions.primitives.length, 3, 'only the frame, the heading and the rule: no note cards');
-    const curve = content(s).filter(i => i.target === 'conf::p13').at(-1), top = 786 + 44 + 34, bottom = 786 + 264 - 30, at = v => bottom - (v - 1) / 4 * (bottom - top);
-    assert.equal(curve.primitives[0].d, `M174,${at(4)}L480,${at(2)}L786,${at(5)}`);
+    const curve = content(s).filter(i => i.target === 'conf::p13').at(-1), top = b.y + 44 + 34, bottom = b.y + b.height - 30, at = v => bottom - (v - 1) / 4 * (bottom - top);
+    const centre = t => { const f = byTarget(s, t)[0].bounds; return f.x + f.width / 2; };
+    const xs = ['conf::p1', 'conf::p5', 'conf::p9'].map(centre), values = [4, 2, 5];
+    assert.deepEqual(nums(curve.primitives[0].d).map(round), xs.flatMap((x, k) => [x, at(values[k])]).map(round));
     assert.deepEqual([curve.primitives[0].paint.stroke, curve.primitives[0].paint['stroke-width']], ['#337DB7', 2.5]);
-    assert.deepEqual(curve.primitives.filter(p => p.kind === 'path').slice(1).map(p => p.d), [1, 2, 3, 4, 5].map(v => `M66,${at(v)}H910`));
-    assert.deepEqual(curve.primitives.filter(p => p.kind === 'ellipse').map(p => [p.bounds.x + p.bounds.width / 2, p.bounds.y + p.bounds.height / 2, p.bounds.width / 2]), [[174, at(4), 5], [480, at(2), 5], [786, at(5), 5]]);
+    assert.deepEqual(curve.primitives.filter(p => p.kind === 'path').slice(1).map(p => p.d), [1, 2, 3, 4, 5].map(v => `M${b.x + 34},${round(at(v))}H${round(b.x + b.width - 18)}`));
+    assert.deepEqual(curve.primitives.filter(p => p.kind === 'ellipse').map(p => [round(p.bounds.x + p.bounds.width / 2), round(p.bounds.y + p.bounds.height / 2), p.bounds.width / 2]), xs.map((x, k) => [round(x), round(at(values[k])), 5]));
     const bad = load('journey-bad');
     assert.equal(content(bad).filter(i => i.target === 'conf::p13').length, 1, 'no curve');
     assert.ok(content(bad).filter(i => i.target.startsWith('conf::p')).length >= 13, 'the grid is still drawn');
 });
+const nums = d => d.match(/-?\d+(?:\.\d+)?/g).map(Number);
 
-test('a panel can hold another view, moved into it by a translation', () => {
+test('a panel can hold another view, moved into it by a translation; each column is as wide as its own content', () => {
     const s = load('panels-composed'), frame = byTarget(s, 'conf::p2')[0], panel = content(s).find(i => i.target === 'child' && i.primitives.some(p => p.kind === 'text' && p.runs[0].text === 'Orders'));
     assert.deepEqual(panel.bounds, {x: 32, y: 58, width: 996, height: 790});
-    assert.deepEqual([frame.bounds.x, frame.bounds.width], [32 + 996 + GAP, 996], 'every column is as wide as the child needs');
+    assert.equal(round(frame.bounds.x), 32 + 996 + GAP);
+    assert.ok(frame.bounds.width < 996, 'the second column is as wide as its text, not as wide as the first');
     const moved = s.items.filter(i => JSON.stringify(i.transform) === '[1,0,0,1,50,120]');
     assert.ok(moved.length >= 4, 'the child frame and its items are translated by (50, 120)');
     assert.deepEqual(moved[0].clip, {x: 50, y: 120, width: 960, height: 710});

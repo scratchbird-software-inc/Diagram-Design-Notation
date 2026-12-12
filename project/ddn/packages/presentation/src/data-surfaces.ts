@@ -3,12 +3,13 @@ import { array, object, num, str, pathValue, resolveRecord, refKey, titleOf, typ
 import { DataScene, type Datum, box, label, path, ellipse, pointsPath, finite, valueAt, sum, unique, numericDate, colors, errorText } from './data-common.js';
 import { matrixEncoding } from './data-encoding.js';
 import { wrapCell } from './table.js';
+import { readGrid, trackWidths, ellipsize, alignedLine, type Align, type VAlign } from './grid-layout.js';
 import { analyzeProfile } from '../../profiles/src/analysis-profile.js';
 function lookup(scene: DataScene, reference: unknown): LocatedRecord | undefined { return typeof reference === 'string' ? scene.all.find(r => r.file === scene.view.file && (r.record.name === reference || r.ref.id === reference)) : resolveRecord(scene.all, reference, scene.view.file); }
 /** Layout dimensions are measured from content; explicitly supplied projection sizes remain minima. */
 function fontScale(scene: DataScene): number { return num(pathValue(scene.effective, 'style.font_size'), 16) / 16; }
-function lines(scene: DataScene, text: string, width: number, size: number): string[] {
-    return text.split(/\r?\n/).flatMap(paragraph => paragraph ? wrapCell(paragraph, Math.max(1, width), value => scene.measure(value, size), 500).lines : ['']);
+function lines(scene: DataScene, text: string, width: number, size: number, weight = 400): string[] {
+    return text.split(/\r?\n/).flatMap(paragraph => paragraph ? wrapCell(paragraph, Math.max(1, width), value => scene.measure(value, size, weight), 500).lines : ['']);
 }
 function block(text: readonly string[], x: number, baseline: number, size: number, lineHeight: number, paint: Record<string, Json> = {}): Primitive[] {
     return text.map((value, index) => label(value, x, baseline + index * lineHeight, size, paint));
@@ -277,8 +278,11 @@ export function drawPanels(scene: DataScene) {
         }
         drawPyramid(scene, panels); return;
     }
-    const s = fontScale(scene), gap = 22 * s, padding = 18 * s, rowCount = Math.max(1, ...panels.map(p => p.row + p.rowspan));
-    let unitWidth = Math.max(230 * s, (num(settings.width, scene.bounds.width) - gap * (columns - 1)) / columns);
+    const s = fontScale(scene), read = readGrid(settings.grid, s, { padding: 18, gap: 22, rowMin: 0 });
+    if (typeof read === 'string') { scene.issue(read); return; }
+    const grid = read, padding = grid.padding, gapX = grid.gapX, gapY = grid.gapY, rowCount = Math.max(1, ...panels.map(p => p.row + p.rowspan));
+    for (const index of [...grid.columns.keys()]) if (index >= columns) { scene.issue('A grid column index is beyond the last column.'); return; }
+    for (const id of grid.cells.keys()) if (!panels.some(p => p.id === id)) { scene.issue('A grid cell names a panel that is not in the grid.'); return; }
     const childSizes = new Map<Panel, Bounds>();
     for (const panel of panels.filter(p => p.child)) {
         if (profile !== 'panels.composed@1' || panel.child!.record.profile === 'panels.composed@1' || refKey(panel.child!.ref) === refKey(scene.view.ref)) { scene.issue('Only one child-view level is permitted in composed panels.'); continue; }
@@ -286,29 +290,62 @@ export function drawPanels(scene: DataScene) {
         // Ask the same new-IR adapter for natural child geometry before allocating its panel.
         const child = scene.options.projectChild(panel.child!, { x: scene.bounds.x, y: scene.bounds.y, width: 1050 * s, height: 650 * s });
         childSizes.set(panel, child.bounds);
-        unitWidth = Math.max(unitWidth, (child.bounds.width + padding * 2 - gap * (panel.colspan - 1)) / panel.colspan);
     }
-    const width = unitWidth * columns + gap * (columns - 1), rowHeights = Array.from({ length: rowCount }, () => 160 * s);
-    const panelWidth = (panel: Panel) => unitWidth * panel.colspan + gap * (panel.colspan - 1);
-    const headings = new Map(panels.map(panel => [panel, lines(scene, panel.title, panelWidth(panel) - padding * 2, 14)]));
-    const headerHeight = (panel: Panel) => (headings.get(panel)!.length * 20 + 24) * s;
-    const content = new Map(panels.map(panel => [panel, panel.items.map(item => ({ item, title: lines(scene, titleOf(item.record), panelWidth(panel) - padding * 2, 14), body: lines(scene, str(pathValue(item.record, 'content.text')), panelWidth(panel) - padding * 2, 12) }))]));
+    const headSize = grid.header.font.size ?? 14, headWeight = grid.header.font.weight ?? 700, bodySize = grid.font.size ?? 12, titleSize = bodySize + 2, bodyLine = bodySize * 1.5, titleLine = titleSize + 6, headLine = headSize + 6;
+    // A line fits when it is no wider than the cell plus a thousandth: the widths are measured to three decimals and the cell is a sum of such widths, so an exact fit must not depend on rounding.
+    const wrapped = (text: string, space: number, size: number, weight = 400): string[] => {
+        const width = space + .001, body = grid.wrap ? lines(scene, text, width, size, weight) : text.split(/\r?\n/);
+        const fitted = grid.wrap || grid.overflow === 'clip' ? body : body.map(line => ellipsize(scene, line, width, size, false, weight));
+        if (fitted.length > grid.maxLines) { const kept = fitted.slice(0, grid.maxLines); kept[kept.length - 1] = ellipsize(scene, kept.at(-1)! + ' …', width, size, true, weight); return kept; }
+        return fitted;
+    };
+    // The one-line and the widest-word widths of a panel's text, for sizing the tracks (section 3 of rendering-grid.md).
+    const words = (text: string) => text.split(/[\s]+/).flatMap(word => word.split(/(?<=\/)/)).filter(Boolean);
+    const measured = (panel: Panel) => {
+        const pieces: [string, number, number][] = ([[panel.title, headSize, headWeight], ...panel.items.flatMap((item): [string, number, number][] => [[titleOf(item.record), titleSize, 600], [str(pathValue(item.record, 'content.text')), bodySize, 400]])] as [string, number, number][]).filter(([text]) => text);
+        const child = childSizes.get(panel)?.width;
+        const natural = child !== undefined ? child : Math.max(0, ...pieces.map(([text, size, weight]) => Math.max(0, ...text.split(/\r?\n/).map(line => scene.measure(line, size, weight))))), word = child !== undefined ? child : grid.wrap ? Math.max(0, ...pieces.map(([text, size, weight]) => Math.max(0, ...words(text).map(w => scene.measure(w, size, weight))))) : natural;
+        return { natural: natural + padding * 2, word: word + padding * 2 };
+    };
+    const specs = Array.from({ length: columns }, (_, i) => grid.columns.get(i)?.width ?? grid.columnWidth);
+    const available = num(settings.width, scene.bounds.width);
+    const target = grid.width === undefined ? undefined : grid.width.mode === 'fixed' ? grid.width.value : available;
+    const tracks = trackWidths(specs, panels.map(panel => ({ column: panel.column, colspan: panel.colspan, ...measured(panel) })), gapX, target, grid.maxWidth);
+    const width = sum(tracks) + gapX * (columns - 1), trackLeft = (column: number) => sum(tracks.slice(0, column)) + gapX * column;
+    const panelWidth = (panel: Panel) => sum(tracks.slice(panel.column, panel.column + panel.colspan)) + gapX * (panel.colspan - 1);
+    const alignOf = (panel: Panel): Align => grid.cells.get(panel.id)?.align ?? grid.columns.get(panel.column)?.align ?? grid.align;
+    const valignOf = (panel: Panel): VAlign => grid.cells.get(panel.id)?.valign ?? grid.columns.get(panel.column)?.valign ?? grid.valign;
+    const headings = new Map(panels.map(panel => [panel, wrapped(panel.title, panelWidth(panel) - padding * 2, headSize, headWeight)]));
+    const headerSpec = grid.header.height, headerHeight = (panel: Panel) => headerSpec.mode === 'fixed' ? headerSpec.value : Math.max(headerSpec.min, headings.get(panel)!.length * headLine + 24 * s);
+    const content = new Map(panels.map(panel => [panel, panel.items.map(item => ({ item, title: wrapped(titleOf(item.record), panelWidth(panel) - padding * 2, titleSize, 600), body: wrapped(str(pathValue(item.record, 'content.text')), panelWidth(panel) - padding * 2, bodySize) }))]));
+    const itemHeight = (item: { title: string[]; body: string[] }) => item.title.length * titleLine + (item.body.some(Boolean) ? item.body.length * bodyLine : 0) + 25 * s;
+    const rowSpec = (row: number) => grid.rows.get(row)?.height ?? grid.rowHeight;
+    const rowHeights = Array.from({ length: rowCount }, (_, row) => { const spec = rowSpec(row); return spec.mode === 'fixed' ? spec.value : spec.min; });
     for (const panel of [...panels].sort((a, b) => a.rowspan - b.rowspan)) {
         const emotion = profile === 'panels.journey@1' && panel.id === 'emotions';
         const childHeight = childSizes.get(panel)?.height;
-        const needed = headerHeight(panel) + (emotion ? 220 * s : childHeight !== undefined ? childHeight + padding * 2 : 20 * s + sum(content.get(panel)!.map(item => (item.title.length * 20 + (item.body.some(Boolean) ? item.body.length * 18 : 0) + 25) * s)));
-        const existing = sum(rowHeights.slice(panel.row, panel.row + panel.rowspan)) + gap * (panel.rowspan - 1), extra = Math.max(0, needed - existing) / panel.rowspan;
-        for (let row = panel.row; row < panel.row + panel.rowspan; row++) rowHeights[row]! += extra;
+        const needed = headerHeight(panel) + (emotion ? 220 * s : childHeight !== undefined ? childHeight + padding * 2 : 20 * s + sum(content.get(panel)!.map(itemHeight)));
+        const rowsOf = Array.from({ length: panel.rowspan }, (_, k) => panel.row + k), flexible = rowsOf.filter(row => rowSpec(row).mode !== 'fixed');
+        const existing = sum(rowsOf.map(row => rowHeights[row]!)) + gapY * (panel.rowspan - 1), extra = Math.max(0, needed - existing);
+        if (flexible.length) for (const row of flexible) rowHeights[row]! += extra / flexible.length;
     }
-    const minimum = num(settings.height), current = sum(rowHeights) + gap * (rowCount - 1);
-    if (minimum > current) for (let row = 0; row < rowCount; row++) rowHeights[row]! += (minimum - current) / rowCount;
-    const rowTop = (row: number) => scene.bounds.y + sum(rowHeights.slice(0, row)) + row * gap;
-    surfaceBounds(scene, width, sum(rowHeights) + gap * (rowCount - 1) + 24 * s);
+    rowHeights.forEach((height, row) => { const spec = rowSpec(row); if (spec.mode === 'auto' && height > spec.max) rowHeights[row] = spec.max; });
+    const minimum = num(settings.height), current = sum(rowHeights) + gapY * (rowCount - 1), flexibleRows = rowHeights.map((_, row) => row).filter(row => rowSpec(row).mode !== 'fixed');
+    if (minimum > current && flexibleRows.length) for (const row of flexibleRows) rowHeights[row]! += (minimum - current) / flexibleRows.length;
+    const rowTop = (row: number) => scene.bounds.y + sum(rowHeights.slice(0, row)) + row * gapY;
+    surfaceBounds(scene, width, sum(rowHeights) + gapY * (rowCount - 1) + 24 * s);
     const frames = new Map<Panel, Bounds>();
     for (const panel of panels) {
-        const b = { x: scene.bounds.x + panel.column * (unitWidth + gap), y: rowTop(panel.row), width: panelWidth(panel), height: sum(rowHeights.slice(panel.row, panel.row + panel.rowspan)) + gap * (panel.rowspan - 1) }, header = headerHeight(panel);
+        const cell = grid.cells.get(panel.id), column = grid.columns.get(panel.column), row = grid.rows.get(panel.row), parity = panel.row % 2 === 0 ? grid.stripeOdd : grid.stripeEven;
+        const fill = cell?.background ?? row?.background ?? column?.background ?? parity ?? '#ffffff';
+        const b = { x: scene.bounds.x + trackLeft(panel.column), y: rowTop(panel.row), width: panelWidth(panel), height: sum(rowHeights.slice(panel.row, panel.row + panel.rowspan)) + gapY * (panel.rowspan - 1) }, header = headerHeight(panel);
         frames.set(panel, b);
-        scene.add(panel.title, b, [box(b, '#ffffff', '#94a3b8'), ...block(headings.get(panel)!, b.x + padding, b.y + 28 * s, 14, 20 * s, { 'font-weight': 700 }), path(`M${b.x},${b.y + header}h${b.width}`, '#cbd5e1')], panel.source, [panel.source.ref], '', true);
+        const head = headings.get(panel)!, headAlign = grid.header.align, textColor = cell?.color;
+        const headerFill: Primitive[] = grid.header.background ? [box({ x: b.x, y: b.y, width: b.width, height: header }, grid.header.background, 'none')] : [];
+        const headerStyle: Record<string, Json> = { 'font-weight': headWeight, ...(grid.header.font.color ? { fill: grid.header.font.color } : {}) };
+        const block = head.length * headLine, topOffset = grid.header.valign === 'middle' ? (header - block) / 2 : grid.header.valign === 'bottom' ? header - block - 10 * s : 14 * s;
+        const headerText = head.flatMap((line, k) => alignedLine(scene, line, b.x + padding, b.width - padding * 2, headAlign, k === head.length - 1, b.y + Math.max(0, topOffset) + headSize + k * headLine, headSize, headerStyle, headWeight));
+        scene.add(panel.title, b, [box(b, fill, grid.borderColor, { 'stroke-width': grid.borderWidth }), ...headerFill, ...headerText, path(`M${b.x},${b.y + header}h${b.width}`, grid.header.borderColor, 'none', { 'stroke-width': grid.header.borderWidth })], panel.source, [panel.source.ref], '', true);
         const headingEntry = scene.result.entries.at(-1)!;
         scene.result.entries[scene.result.entries.length - 1] = { ...headingEntry, item: { ...headingEntry.item, clip: { x: b.x - 1, y: b.y - 1, width: b.width + 2, height: b.height + 2 } } };
         if (panel.child && childSizes.has(panel) && scene.options.projectChild) {
@@ -320,11 +357,15 @@ export function drawPanels(scene: DataScene) {
         }
         // Emotion records are measurements on the curve, not duplicate note cards.
         if (profile === 'panels.journey@1' && panel.id === 'emotions') continue;
-        let y = b.y + header + 26 * s;
-        for (const item of content.get(panel)!) {
-            const body = item.body.some(Boolean) ? item.body : [], h = (item.title.length * 20 + body.length * 18 + 25) * s;
-            const contentBounds = { x: b.x + padding, y: y - 16 * s, width: b.width - padding * 2, height: h - 12 * s };
-            scene.add([titleOf(item.item.record), str(pathValue(item.item.record, 'content.text'))].filter(Boolean).join(': '), contentBounds, [box(contentBounds, 'none', 'none'), ...block(item.title, contentBounds.x, y, 14, 20 * s, { 'font-weight': 600 }), ...block(body, contentBounds.x, y + item.title.length * 20 * s, 12, 18 * s)], item.item, [item.item.ref], '', true);
+        const list = content.get(panel)!, extent = sum(list.map(itemHeight)) - 12 * s, free = Math.max(0, b.height - header - 20 * s - extent), valign = valignOf(panel);
+        const shift = valign === 'middle' ? free / 2 : valign === 'bottom' ? free : 0, align = alignOf(panel);
+        let y = b.y + header + 26 * s + shift;
+        for (const item of list) {
+            const body = item.body.some(Boolean) ? item.body : [], h = itemHeight({ title: item.title, body }), contentBounds = { x: b.x + padding, y: y - 16 * s, width: b.width - padding * 2, height: h - 12 * s };
+            const colour: Record<string, Json> = textColor ? { fill: textColor } : grid.font.color ? { fill: grid.font.color } : {};
+            const titleRuns = item.title.flatMap((line, k) => alignedLine(scene, line, contentBounds.x, contentBounds.width, align, k === item.title.length - 1, y + k * titleLine, titleSize, { 'font-weight': 600, ...colour }, 600));
+            const bodyRuns = body.flatMap((line, k) => alignedLine(scene, line, contentBounds.x, contentBounds.width, align, k === body.length - 1, y + item.title.length * titleLine + k * bodyLine, bodySize, colour));
+            scene.add([titleOf(item.item.record), str(pathValue(item.item.record, 'content.text'))].filter(Boolean).join(': '), contentBounds, [box(contentBounds, 'none', 'none'), ...titleRuns, ...bodyRuns], item.item, [item.item.ref], '', true);
             y += h;
         }
     }

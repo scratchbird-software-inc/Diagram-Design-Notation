@@ -14,7 +14,8 @@ A **panel** is a box with a heading and, below it, the **items** it holds. A vie
 | --- | --- | --- |
 | `panels` | the list of **inclusions**: `{target, kind, title, condition, layout}` (below) | the template of a canvas; nothing for the others |
 | `columns` | the number of grid columns, a whole number 1 to 12 | the template's (section 4), else 1 |
-| `width`, `height` | minimum size of the grid | none |
+| `grid` | the sizes, text, header, alignment and colours of the grid: **`rendering-grid.md`** | its defaults |
+| `width`, `height` | `width`: the width **available** to `fill` columns and the least width of the surface; `height`: the least height of the grid, shared by the rows that are not fixed | none |
 
 **An inclusion.** `target` is a reference to the element that **is** the panel (or, with `kind` `view`, to another view); `kind` is `text` or `view`; `title` is the heading (default: the target's title); `condition` is a true or false (false: the panel is left out);
 `layout` is a `{row, column, rowspan, colspan}` that overrides the target's own. The **target element** carries the panel's data in its `metadata.x_record`: `id` (the panel's name, default the element's name, else its id), `row`, `column`, `rowspan`, `colspan` and `items`, a list of references to
@@ -32,29 +33,28 @@ the elements that are the panel's **items**. An item has a title (its title) and
 
 ## 2. The grid
 
-`s = font_size / 16`; `W` is `width` if given, else the width of the content area (896); `(x₀, y₀)` is (32, 58). `gap = 22 s`, `padding = 18 s`.
+**The sizes of a grid come from its settings** (`rendering-grid.md`), not from a fixed minimum (owner, 2026-12-11): a column is as wide as the text of its panels (their headings and items written on one line), at least 48 and at most 320, and the text wraps at that width; a row is as tall as its panels need. With `s = font_size / 16`
+`(x₀, y₀)` is (32, 58), the gap between the panels 22 s and the padding inside a panel 18 s (both settings). The widths of the columns are found by `rendering-grid.md`, section 3; the rows are as in section 5 of that chapter, taking the panels **in order of rising `rowspan`**.
 
-- the **unit** (the width of one column) is `unit = max(230 s, (W − gap × (columns − 1)) / columns)`; a panel of `colspan` columns is `unit × colspan + gap × (colspan − 1)` wide; the grid is `unit × columns + gap × (columns − 1)` wide. So **a grid is never narrower than 230 per column**: four columns are 986 wide, ten columns 2,498 (`canvas-bmc`);
-- a **heading** wraps to the panel's width less `2 × padding`, size 14, and is `lines × 20 + 24` high (the **header**);
-- an **item** has its title wrapped (size 14) and its text wrapped (size 12) to the same width; with a text it is `titleLines × 20 + textLines × 18 + 25` high, without one `titleLines × 20 + 25` (an empty text counts as none);
-- **row heights.** There are as many rows as the last row any panel reaches. Each starts at `160 s`. Taking the panels **in order of rising `rowspan`**: a panel *needs* `header + 20 s + the heights of its items` (an item list is empty for the panel of a child view or of the journey's emotions, section 7 and 8); if the rows it covers, with the gaps between them, are
-  less, the **missing height is added in equal shares to each of its rows**. Then, if `height` is more than the whole (rows and gaps), the missing height is shared equally by **all** the rows (`panels-width`);
-- the **surface** is the width of the grid by `Σ rows + gap × (rows − 1) + 24 s`, and the frame of the view takes it plus the usual margins (`panels-width`: the frame is 1,464 by 944).
+- a **heading** wraps to the panel's width less `2 × padding`, size 14, weight 700, and is `lines × 20 + 24` high (the **header**);
+- an **item** has its title wrapped (size 14, weight 600) and its text wrapped (size 12) to the same width; with a text it is `titleLines × 20 + textLines × 18 + 25` high, without one `titleLines × 20 + 25` (an empty text counts as none);
+- a panel *needs* `header + 20 s + the heights of its items`; **the rows start at 0**, so an empty panel is 64 high (open point 3);
+- the **surface** is the width of the grid by `Σ rows + gap × (rows − 1) + 24 s`, and the frame of the view takes it plus the usual margins.
 
-**A panel's item** (named after its title, `panels-basic`) is placed at `x = x₀ + column × (unit + gap)`, `y = y₀ + Σ(the rows above) + row × gap`, with the size of section 2, and draws in this order:
+**A panel's item** (named after its title, `panels-basic`) is placed at `x = x₀ + (the columns before it and their gaps)`, `y = y₀ + Σ(the rows above) + row × gap`, with the size of the grid, and draws in this order:
 
-1. the **frame**: a rectangle filled `#ffffff`, outlined `#94a3b8` 1 wide;
-2. the **heading** at `(x + padding, y + 28)`, size 14, weight 700, line height 20;
+1. the **frame**: a rectangle filled `#ffffff` (or the colour of `stripes`, a row, a column or a cell: `rendering-grid.md`, section 8), outlined `#94a3b8` 1 wide;
+2. the **header band** when `grid.header.background` is set, and the **heading** (size 14, weight 700 unless the grid says otherwise) at `(x + padding, y + 28)`, line height 20;
 3. the **header rule** `M x,y + header h width`, `#cbd5e1` 1.5 wide.
 
 The item has the panel's element as target and contributor and a **clip** of the frame grown by 1 on every side. (A paper style of the view, `style.paper`, would add shadow or paper to the frame; with the default `plain` paper nothing is added and this chapter does not specify the others.)
 
 Below the header, the panel's **items** follow, each one item of the scene, in order, with `y` starting at `y_panel + header + 26 s`: the item is the rectangle `(x + padding, y − 16 s, width − 2 × padding, h − 12 s)` (no fill, no outline: an invisible box), its title at `(x + padding, y)` size 14 weight 600 line height 20,
-then its text at `y + titleLines × 20`, size 12, line height 18; its name is `title: text` (without the colon when it has no text); then `y` grows by `h`. The target of the item is the item's element (`panels-basic`).
+then its text at `y + titleLines × 20`, size 12, line height 18 (left aligned unless the grid says otherwise); its name is `title: text` (without the colon when it has no text); then `y` grows by `h`. The target of the item is the item's element (`panels-basic`).
 
 ## 3. Long text and tall panels
 
-The rule is that **nothing is clipped or cut**: a longer heading or text wraps (at spaces and after a slash, never inside a word) and makes the row taller (`panels-long`: the heading wraps in two lines, the row is 183 high), a longer list of items makes the row taller, a `rowspan` shares the extra height between its rows (`panels-rowspan`).
+The rule is that **nothing is clipped or cut** (unless the grid asks for it: `wrap`, `overflow`, `max_lines`): a longer heading or text wraps (at spaces and after a slash, never inside a word) and makes the row taller (`panels-long`), a longer list of items makes the row taller, a `rowspan` shares the extra height between its rows (`panels-rowspan`).
 
 ## 4. Canvases
 
@@ -67,10 +67,11 @@ the inclusion or the element gives another, and the **ids of the template must a
 | `canvas.lean@1` | 10 | `problem` Problem (0, 0, 2, 2); `solution` Solution (0, 2, 2, 1); `keymetrics` Key metrics (1, 2, 2, 1); `uvp` Unique value proposition (0, 4, 2, 2); `unfair` Unfair advantage (0, 6, 2, 1); `channels` Channels (1, 6, 2, 1); `segments` Customer segments (0, 8, 2, 2); `cost` Cost structure (2, 0, 5, 1); `revenue` Revenue streams (2, 5, 5, 1) |
 | `canvas.pest@1` | 4 | `political`, `economic`, `social`, `technological`, in one row, **their titles being their ids** (`political`, …) |
 | `canvas.pestle@1` | 3 | the same four and `legal`, `environmental`, in two rows of three |
+| `canvas.porter5@1` | 3 | `entrants` New entrants (0, 1, 1, 1); `supplier` Supplier power (1, 0, 1, 1); `rivalry` Competitive rivalry (1, 1, 1, 1); `buyer` Buyer power (1, 2, 1, 1); `substitutes` Substitutes (2, 1, 1, 1) |
 | `canvas.empathy@1` | 3 | `says` Says (0, 0, 1, 1); `thinks` Thinks (0, 2, 1, 1); `persona` Persona (0, 1, 1, 2); `does` Does (1, 0, 1, 1); `feels` Feels (1, 2, 1, 1) |
 | `canvas.scorecard@1` | 1 | `financial`, `customer`, `internal`, `learning`, one under another, titles being their ids |
 
-The tuple is (row, column, colspan, rowspan). A canvas is drawn exactly like the grid of section 2: with an empty panel the row is 160 high, so the 10-column canvases are `10 × 230 + 9 × 22 = 2,498` wide and `3 × 160 + 2 × 22 = 524` high (`canvas-bmc`).
+The tuple is (row, column, colspan, rowspan). A canvas is drawn exactly like the grid of section 2: a column is as wide as the text of its panels, so with no content the ten-column canvases are about 870 wide, and an empty block is 64 high (`canvas-bmc`, `canvas-pest`). Give `grid.row_height` a minimum to give the blocks room to write in.
 
 ## 5. The pyramid (`panels.pyramid@1`)
 
@@ -124,27 +125,28 @@ its phases and panels. So **at the semantic level** a canvas that lacks a block,
 
 ## 10. Worked examples
 
-All come from the conformance cases named, tested by `rendering-panels.test.mjs`. The content area is (32, 58), 896 wide.
+All come from the conformance cases named, tested by `rendering-panels.test.mjs` (and `rendering-grid.test.mjs` for the sizes). The content area is (32, 58), 896 wide.
 
-1. **A grid** (`panels-basic`; two columns, Goals (0, 0), Risks (0, 1), Plan across both columns of row 1): `unit = (896 − 22) / 2 = 437`; row 0 needs `44 + 20 + 63 + 63 = 190` (Goals holds two items of 63: title 20 + text 18 + 25), row 1 needs `44 + 20 + 45 + 63 = 172`, so the frames are (32, 58, 437, 190), (491, 58, 437, 190)
-   and (32, 270, 896, 172) (`58 + 190 + 22 = 270`). The first item of Goals is the box (50, 112, 401, 51) (`58 + 44 + 26 − 16 = 112`; `63 − 12 = 51`) with `Ship the beta` at (50, 128) and the text at (50, 148); the heading `Goals` is at (50, 86) and its rule `M32,102 h437`.
-2. **A tall panel** (`panels-rowspan`): Tall spans rows 0 and 1; its need (`44 + 20 + 81`: its text wraps in two lines) is below the two rows of 160 and the gap, so it is `160 + 22 + 160 = 342` high and its neighbours 160, at y = 58 and 240.
-3. **No place given** (`panels-placed`): First, Second at (32, 58) and (491, 58), Third at (32, 240). **A condition** (`panels-condition`): the second panel is left out, and the third **stays in its place** (row 1, column 0; the cell next to the first is empty).
-4. **A canvas** (`canvas-bmc`): ten columns of 230, the key partners panel is `482 × 342` at (32, 58), the cost structure panel `1,238 × 160` at (32, 422); `canvas-pest` has four panels of 230 titled `political`, `economic`, `social`, `technological`.
+1. **A grid** (`panels-basic`; two columns, Goals (0, 0), Risks (0, 1), Plan across both columns of row 1): the text of Goals is wider than the maximum, so its column is 320 and its first text wraps to `By the end of the quarter, with the two pilot` / `customers.`; Risks is as wide as its text, 225.311; row 0 needs
+   `44 + 20 + (20 + 2 × 18 + 25) + (20 + 18 + 25) = 208`: the frames are (32, 58, 320, 208), (374, 58, 225.311, 208) and (32, 288, 567.311, 172) (Plan spans `320 + 22 + 225.311`). The first item of Goals is the box (50, 112, 284, 81), `Ship the beta` at (50, 128) and the text at (50, 148) and (50, 166); the heading `Goals` is at (50, 86) and its rule `M32,102 h320`.
+2. **A tall panel** (`panels-rowspan`): Tall spans rows 0 and 1; its need is more than the two rows of 64 and the gap, so the two rows grow equally; Top and Bottom are as wide as their text (85.18).
+3. **No place given** (`panels-placed`): First, Second at row 0, Third at row 1. **A condition** (`panels-condition`): the second panel is left out, and the third **stays in its place** (row 1, column 0; the cell next to the first is empty).
+4. **A canvas** (`canvas-bmc`): the key partners block is `124.134 × 150` at (32, 58) (two rows of 64 and a gap), the cost structure block `369.076 × 64` at (32, 230); `canvas-pest` has four blocks 76 to 129 wide titled `political`, `economic`, `social`, `technological`.
 5. **A pyramid** (`pyramid-three`): `width = 896`, `cx = 480`; band 0 is the trapezoid `M368,58 L592,58 L704,208 L256,208 Z` (top 224, bottom 448, 150 high), band 1 `M256,218 L704,218 L816,368 L144,368 Z`, band 2 `M144,378 L816,378 L928,528 L32,528 Z`; the notes are at x = 722, 834 and 946, 240 wide.
 6. **Venn** (`venn-two`, 896 by 600): `radius = 0.3 × 600 = 180`, `cx = 480`, `cy = 58 + 300 + 10 = 368`; the circles are centred at (390, 368) and (570, 368); the counts (1 Ada, 1 Grace in both, 1 Edsger) are written at (318, 372), (642, 372) and (480, 372), `0.9 × radius = 162` from the centre for the two single regions.
-7. **A journey** (`journey-basic`): three phase columns of 284; the emotions panel is 896 wide and `header + 220 = 264` high at y = 786; the curve is `M174,903 L480,981 L786,864`, with the values 4, 2 and 5 on the lines 1 to 5 at 1,020, 981, 942, 903 and 864.
-8. **A chart in a panel** (`panels-composed`): the chart's natural frame is 960 by 710, so the first column is `960 + 36 = 996` wide, and the second panel too; the child is moved by `translate(50, 120)`.
+7. **A journey** (`journey-basic`): the emotions panel spans the three phase columns and is `header + 220 = 264` high; the curve joins the middle of the three phase panels at the heights of 4, 2 and 5 on the lines 1 to 5.
+8. **A chart in a panel** (`panels-composed`): the chart's natural frame is 960 by 710, so the first column is `960 + 36 = 996` wide; the second panel is as wide as its own text; the child is moved by `translate(50, 120)`.
 
-## Open points for the owner's review
+## Decisions and open points for the owner's review
 
-1. **A grid is never narrower than 230 per column**, whatever the view width: a 10-column canvas is 2,498 wide (2,562 with the margins), much wider than the page. Make the canvases fit the width (smaller columns), or keep and let the viewer scale?
+1. **Decided (2026-12-11): a grid is sized by its settings** (`rendering-grid.md`); the fixed 230 per column, 160 per row and the equal columns of a composed panel are gone. The pictures of every panel, canvas, journey and composed panel changed.
 2. **A panel left out by `condition` leaves a hole**, because the place of a panel without one counts every inclusion (`panels-condition`). Count only the panels that are kept?
-3. **The title of a `pest`, `pestle` or `scorecard` panel is its id in lower case** (`political`, `technological`) when no panel is declared; the others have proper titles. Give them capitalised titles?
-4. **A Venn diagram shows only counts**, not the names of the members. Name them (the diagram is called "declared membership")?
-5. **An unknown set in a Venn diagram is reported but the diagram is drawn** (with the member left out), while other errors of the grid replace the whole view. Make them alike?
-6. **In a composed panel the child's own frame** (its title bar and footer) is drawn inside the panel, so its title appears twice, and **every column is as wide as the widest child**. Draw only the child's content, and size the columns separately?
-7. **The emotions of a journey draw no note cards**, only the curve; the curve joins the points with straight lines. Intended; and should the value 3 (neutral) be marked?
-8. **The journey needs `phase-`, `actions-`, … ids and the exact grid**; the verifier checks this, the drawing only looks for `phase-` and `emotions`. Intended?
-9. **Paper styles** (`style.paper`: note, pad) and the decorations of a view apply to the panel frames (and are not in this chapter, nor in the conformance set). Specify them in the chapter on appearance?
-10. **The conformance cases include one composed panel** (`panels-composed`); the other nesting rules (a child that is composed, or the view itself) are checked by the verifier only, because the drawing refuses them only when it can project the child.
+3. **An empty canvas block is only 64 high and as wide as its title**, so the empty canvases are small; the rows have no minimum (`rendering-grid.md`, open point 2). Should the canvases default to a minimum row height?
+4. **The title of a `pest`, `pestle` or `scorecard` panel is its id in lower case** (`political`, `technological`) when no panel is declared; the others have proper titles. Give them capitalised titles?
+5. **A Venn diagram shows only counts**, not the names of the members. Name them (the diagram is called "declared membership")?
+6. **An unknown set in a Venn diagram is reported but the diagram is drawn** (with the member left out), while other errors of the grid replace the whole view. Make them alike?
+7. **In a composed panel the child's own frame** (its title bar and footer) is drawn inside the panel, so its title appears twice. Draw only the child's content?
+8. **The emotions of a journey draw no note cards**, only the curve; the curve joins the points with straight lines. Intended; and should the value 3 (neutral) be marked?
+9. **The journey needs `phase-`, `actions-`, … ids and the exact grid**; the verifier checks this, the drawing only looks for `phase-` and `emotions`. Intended?
+10. **Paper styles** (`style.paper`: note, pad) and the decorations of a view apply to the panel frames (and are not in this chapter, nor in the conformance set). Specify them in the chapter on appearance?
+11. **The conformance cases include one composed panel** (`panels-composed`); the other nesting rules (a child that is composed, or the view itself) are checked by the verifier only, because the drawing refuses them only when it can project the child.

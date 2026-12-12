@@ -47,7 +47,10 @@ export function createCompletePresentationPack(): Pack {
                 measure(text, size, fontKey, weight = 400) {
                     const value = measurements[metricId(text, size, fontKey, weight)];
                     const width = typeof value === 'number' ? value : object(value).width;
-                    return typeof width === 'number' && Number.isFinite(width) && width >= 0 ? width : text.length * size * .58;
+                    if (typeof width === 'number' && Number.isFinite(width) && width >= 0) return width;
+                    // A string that the first pass did not ask for (a wrap probe the real widths made necessary) is offered to the host, which may know its width or report it as missing.
+                    const supplied = (metrics as { onMissing?: (request: { id: string; text: string; fontKey: string; constraints: Json }) => number | undefined }).onMissing?.({ id: metricId(text, size, fontKey, weight), text, fontKey, constraints: { size, weight } });
+                    return typeof supplied === 'number' && Number.isFinite(supplied) && supplied >= 0 ? supplied : text.length * size * .58;
                 },
                 ...(input.scope.kind === 'view' ? { onlyView: input.scope.target } : {}),
             });
