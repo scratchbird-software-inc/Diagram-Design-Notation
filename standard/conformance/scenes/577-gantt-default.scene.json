@@ -1,0 +1,883 @@
+{
+ "case": "577-gantt-default",
+ "title": "Without grid settings the first column is the label; no tree is drawn",
+ "rules": [
+  "rendering-grid §14"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 458
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 458
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / timeline.gantt@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Without grid settings the first column is the label; no tree is drawn",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,428H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "timeline.gantt@1",
+       "x": 20,
+       "y": 446,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 204.277,
+    "y": 58,
+    "width": 707.723,
+    "height": 292
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M204.277,94h707.723",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M204.277,94v256",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-10-05",
+       "x": 204.277,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "start"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M336.975,94v256",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-10-11",
+       "x": 336.975,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M469.673,94v256",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-10-17",
+       "x": 469.673,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M602.371,94v256",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-10-23",
+       "x": 602.371,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M735.069,94v256",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-10-29",
+       "x": 735.069,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M867.767,94v256",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M912,94v256",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-11-06",
+       "x": 912,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::t1",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 101,
+    "width": 713.186,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,126H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Analytics dashboard",
+       "x": 44,
+       "y": 114.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 204.277,
+      "y": 101,
+      "width": 552.909,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#a3c5df",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t2",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 133,
+    "width": 248.742,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,158H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Define the metrics",
+       "x": 44,
+       "y": 146.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 204.277,
+      "y": 133,
+      "width": 88.465,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#a4d0be",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 204.277,
+      "y": 133,
+      "width": 88.465,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t3",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 165,
+    "width": 558.371,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,190H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Build the charts",
+       "x": 44,
+       "y": 178.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 270.626,
+      "y": 165,
+      "width": 331.745,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#dabaa5",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 270.626,
+      "y": 165,
+      "width": 199.047,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#AC6538",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t4",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 197,
+    "width": 713.186,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,222H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Review with the pilot team",
+       "x": 44,
+       "y": 210.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 558.139,
+      "y": 197,
+      "width": 199.047,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#c7b4dc",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t5",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 229,
+    "width": 868,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,254H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Billing export",
+       "x": 44,
+       "y": 242.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 359.091,
+      "y": 229,
+      "width": 552.909,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#d0c09b",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t6",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 261,
+    "width": 403.557,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,286H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Design the file format",
+       "x": 44,
+       "y": 274.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 359.091,
+      "y": 261,
+      "width": 88.465,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#a4c5cc",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 359.091,
+      "y": 261,
+      "width": 88.465,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#347D8E",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t7",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 293,
+    "width": 713.186,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,318H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Write the exporter",
+       "x": 44,
+       "y": 306.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 425.44,
+      "y": 293,
+      "width": 331.745,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#dab3c0",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 425.44,
+      "y": 293,
+      "width": 149.285,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#AC5573",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t8",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 325,
+    "width": 868,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,350H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ledger tests",
+       "x": 44,
+       "y": 338.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 712.953,
+      "y": 325,
+      "width": 199.047,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#a3c5df",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 712.953,
+      "y": 325,
+      "width": 19.905,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 4,
+      "ry": 4
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 360,
+    "width": 880,
+    "height": 36
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Gregorian calendar · UTC · Intervals are end-exclusive; diamonds are milestones.",
+       "x": 32,
+       "y": 378,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

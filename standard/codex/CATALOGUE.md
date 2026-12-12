@@ -184,7 +184,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C138 | Treemaps and sunbursts | GO | chart.treemap@1, chart.tidytree@1, chart.radialtree@1, chart.circlepack@1, chart.sunburst@1 | 28 / 22 |
 | C139 | Network and adjacency views | GO | chart.arc@1, chart.force@1, chart.edgebundle@1 | 29 / 23 |
 | C140 | Geographic views | GO | geo.choropleth@1, geo.symbols@1, geo.outline@1 | 29 / 24 |
-| C141 | Timelines and calendar views | GO | timeline.basic@1, chart.calendar@1 | 32 / 24 |
+| C141 | Timelines and calendar views | GO | timeline.basic@1, timeline.gantt@1, chart.calendar@1 | 32 / 24 |
 | C142 | Parallel coordinates | GO | chart.parallelcoords@1 | 27 / 21 |
 | C143 | Radar and radial views | GO | chart.radar@1 | 27 / 21 |
 | C144 | Sankey flows | GO | chart.sankey@1 | 28 / 22 |

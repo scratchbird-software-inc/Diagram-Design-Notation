@@ -1,6 +1,6 @@
 # Rendering: the grid (sizes, text, header, alignment, formatting)
 
-**Status: slices 1, 2 and 3a of the grid settings (`docs/DDN/GRID-SETTINGS-DESIGN.md`), written for the owner's review.** It is generated from, and checked against, the reference code (`readGrid`, `trackWidths`, `alignedLine` and `ellipsize` in `grid-layout.ts`, and `drawPanels` in `data-surfaces.ts`) and the
+**Status: slices 1, 2, 3a and 3b of the grid settings (`docs/DDN/GRID-SETTINGS-DESIGN.md`), written for the owner's review.** It is generated from, and checked against, the reference code (`readGrid`, `trackWidths`, `alignedLine` and `ellipsize` in `grid-layout.ts`, and `drawPanels` in `data-surfaces.ts`) and the
 conformance cases whose names begin `grid-`. The grid is the grid of **panels and canvases** (`panels.basic`, `composed`, `journey`, `canvas.*`; the pyramid and the Venn diagram have their own layouts and ignore it), of the **record table** (`table.records@1`) and of the **matrices** (`matrix.*`) and of the **label column of timelines** (`timeline.basic@1`, section 13). What a panel is, and the other rules of panels, are in `rendering-panels.md`.
 
 **The sizes of a grid come from its settings, not from a fixed minimum** (owner, 2026-12-11): from the size of the text, up to a maximum width, wrapping or not. The numbers named *default* below are **provisional** (a minimum column of 48, a maximum of 320, a padding of 18 and a gap of 22 for panels): they are the
@@ -145,9 +145,45 @@ The labels of a timeline are a grid of **one column** (index 0) and one row for 
 - `cells`: only by place, `{row, column: 0, align, valign, background, color}` (the label cell); a row beyond the rows is an error (`A grid cell is outside the grid.`), and **a span above 1 is an error** (`The rows of a timeline cannot be merged.`): a row of the chart is one record;
 - `header`: `visible: true` draws a header over the label column in the band of the axis (`rendering-timelines.md`, section 5); it is **not drawn by default**.
 (`timeline-grid-wrap`, `-stripes`, `-header`, `-widths`, `-max`, `-align`, `-overrides`, `-error-merge`, `-error-column`, `-error-field`, `-error-cell`.) The label's weight is part of the measure: `grid.font.weight` widens the column as it widens the text.
-**Not yet in the timeline grid** (the next slice): more columns than the label, with fields and kinds (the progress ring), hierarchy, and a separate `timeline.gantt@1`; `timeline.basic@1` keeps the settings it has.
+More columns, kinds and a hierarchy belong to `timeline.gantt@1` (section 14); `timeline.basic@1` keeps the settings it has.
 
-## 14. Worked examples
+## 14. The gantt chart (`timeline.gantt@1`)
+
+The gantt chart is a timeline (`rendering-timelines.md`: the records, the dates, the axis, the calendars, the dependencies) whose label grid has **several columns** and a **tree**. `timeline.basic@1` is unchanged except for section 13. The chart's settings, besides those of the timeline:
+
+| setting | meaning | default |
+| --- | --- | --- |
+| `progress` | the key of the field holding the share done, 0 to 100 | `progress` |
+| `bar` | `{height, radius, color, progress}`: bar height, corner radius, the colour rule (`parent` or the key of a field) and the progress fill (`darker`, `lighter`, `none`) | 18, 4, `parent`, `darker` |
+| `grid.hierarchy` | `{parent, indent, marker, summary, collapsed}`: `parent` is the key of the field naming the parent record; `indent` the width of a level (16); `marker` `triangle` (the default) or `none`; `summary` (true) makes a record with children a group; `collapsed` lists the groups shown closed (by record id) | none: no tree |
+| `grid.columns` | **in the order written**: `{field, kind, title, width, min_width, max_width, wrap, align, valign, background}`; `index` only addresses a column in `rows`/`cells` | one column: the label (`labelKey`) |
+| column `kind` | `text` (the field as text), `hierarchy` (the label with its indent, marker and bold groups; the first column when a hierarchy is set), `progress_ring` (a ring and the percentage), `percent` (the percentage, aligned right) | `text` |
+
+**Defaults of the gantt chart** (a changed default of section 13): the **header is visible** (`header.visible: false` leaves it out) and fills the band of the axis; padding `{12, 6}`; rows at least **32** high. A header title widens its column (an auto column is at least as wide as its title written on one line in the header font). The first column's `hierarchy` kind is implied when `grid.hierarchy` is set.
+
+**14.1 The tree.** A record's parent is the record whose **element id or `id` field** equals the value of its `parent` field (a record without the field, or with an empty one, is at level 0). A value that names no record, or the record itself, is the error
+`A timeline parent is not one of the records.`; parents that lead back to themselves are `Timeline parents form a cycle.` (both replace the chart; the verifier reports `DDN-TIMELINE-PARENT` and `DDN-TIMELINE-CYCLE`). The **rows are in tree order**: a record, then its children, each in the order of the records (after `filter` and `order`), then the next record at its level
+(`order` therefore orders siblings, and the plan "not sorted by date" of `rendering-timelines.md` section 2 holds within a level). A record with children is a **group**; its dates are **those of its descendants** (the earliest start, the latest end, by the axis coordinate): the dates written on a group are not read, so the axis is the span of the leaves.
+
+**14.2 Progress.** A leaf's share is its `progress` field clamped to 0 to 100 (missing or not a number: 0; the verifier warns `DDN-TIMELINE-PROGRESS`, the drawing clamps). A group's share is the mean of the shares of **all the leaves under it, weighted by their length** on the axis (the elapsed time, or the working days of the business calendar); a leaf of no length weighs nothing, and if
+every leaf is of no length the mean is plain. `gantt-weighted`: 1 day at 100 and 24 days at 0 give 4 %.
+
+**14.3 Bars.** With `s = font_size / 16` and the bar `b` of the row, centred in it (`y = top + (height − h) / 2`):
+- a **task** is a rounded rectangle `(x, y, max(4, width), h)` with `rx = ry = radius`, `h = bar.height` (18); a milestone (no length) is the diamond of `rendering-timelines.md` section 3, as high as the bar;
+- the **progress fill** (`darker`, the default): the bar is the group's colour **mixed 55 % towards white**, and over it a rectangle of the colour itself as wide as `share × width` (at least `min(width, 2 × radius)` when the share is above 0), the same corners; `lighter` draws the bar in the colour and the fill mixed 50 % towards white; `none` draws the bar alone;
+- a **group** is a **summary bar**: a flat rectangle 10 high, corners 2, from its first start to its last end, filled in the same way, and a **diamond** at its end of half-width 5 and 2 more above and below than the bar (`M x,y−2 L x+5,y+5 L x,y+12 L x−5,y+5 Z` for a bar at y);
+- the **colour** of a row is the palette colour (`rendering-chart-common.md`, section 5) of its **group**: the top record of its branch, the colours given in the order the groups are met; with `bar.color` naming a field, one colour for each value of the field, in the order met.
+
+**14.4 The columns.** Each row has one cell for each column: `hierarchy` and `text` show the field (the label for the first column), `progress_ring` and `percent` the percentage of its share, rounded. Their need adds to the text: a `hierarchy` cell `level × indent + 14` (the marker slot, with `marker: triangle`), a `progress_ring` cell 22 (the ring). A group's text is bold (600) in a `hierarchy` cell.
+- **marker**: a filled triangle `#64748b` at `x = column left + padding + level × indent`, vertically centred: **open** `M x−1,y−3 L x+7,y−3 L x+3,y+4 Z`, **closed** (a group of `collapsed`) `M x,y−4 L x+6,y L x,y+4 Z`;
+- **ring**: centre `(column left + padding + 8, the middle of the row)`, radius 8, a track circle `#e5e7eb` 2 wide, then the share over it in the row's colour, 2 wide, from the top, clockwise: `M cx,cy−8 A 8,8 0 (1 if the share is above 50) ,1 cx+8 sin a, cy−8 cos a` with `a = share × 2π / 100`, or the whole circle for 99.5 % or more; the percentage follows 22 from the padding; `percent` aligns right.
+- **collapsed**: the records under a collapsed group are not drawn; the axis still covers them. A dependency to or from one of them joins the **summary bar of the nearest group above it that is shown**; a dependency to a group joins its summary bar.
+
+**14.5 Where it belongs.** A column `kind` and a `hierarchy` are **only** for `timeline.gantt@1`: any other grid refuses them (`A column kind and a hierarchy belong to timeline.gantt@1.`, verifier `DDN-GRID-COLUMN`); `progress` and `bar` are options of the gantt profile only. The gantt chart's columns may be named by `field` (it is the only timeline that does).
+The verifier's grid rules (section 9) apply with the columns as written, and add `DDN-GRID-HIERARCHY` (no `parent`). **Not yet** (the next slice): the weekly scale and the band over it, the today line, elbow dependencies.
+(`gantt-release`, `-default`, `-tree`, `-marker-none`, `-collapsed`, `-bar`, `-bar-none`, `-colour-field`, `-weighted`, `-milestone`, `-header-off`, `-dependency`, `-error-parent`, `-error-cycle`, `timeline-grid-error-kind`, `-hierarchy`.)
+
+## 15. Worked examples
 
 They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mjs`, which writes the algorithm out again from this chapter and the measured widths of `standard/conformance/widths.json`. The content area is (32, 58), 896 wide; the two-column grid is that of `panels-basic` (Goals, Risks, Plan across both).
 
@@ -162,6 +198,8 @@ They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mj
 9. **A record table** (`gridtable-basic`; Id, Name, Note, four rows): columns of 48 (the minimum, for the short Id), 75.051 and 190.306 (their text and 16), the header row `1 × 20.8 + 8 = 28.8` high and each row the same, the table 313.357 wide; the first cell is the rectangle (32, 58, 48, 28.8) on `#eef2f6` with `Id` at (40, 78) in bold.
 10. **Merging** (`gridtable-merge`, `cells: [{row: 0, column: 1, colspan: 2}, {row: 2, column: 0, rowspan: 2}]`): `Ada` takes the rectangle of the Name and Note columns, and `Wrote the first program` (the cell it covers) is not drawn; `3` stands across its row and the row of `4`, which is gone.
 11. **A matrix** (`matrix-raci`): see `rendering-matrices.md`, section 9, example 1; `matrix-grid-merge` merges the two cells of the first row into one of the width of both.
+12. **A gantt chart** (`gantt-release`; 8 records, 2 groups): the columns are 202.277 and 77.805 wide (the widest label `Review with the pilot team` with 74 of indent and padding, the header `Progress`; the ring column 22 + `100%` + 24), so the axis starts at 312.082 and is 599.918 wide; the rows are 32 high from 94; `Analytics dashboard` is a summary bar
+   (312.082, 105, 468.686, 10) with its progress `46 %` (`(4 × 100 + 15 × 60 + 9 × 0) / 28`) over it and a diamond at 780.768; `Build the charts` is the rounded bar (368.324, 165, 281.212, 18) with a fill of 168.727 (60 %), its ring centred at (254.277, 174); `Billing export` and its tasks are in the second colour.
 
 ## Decisions and open points for the owner's review
 
@@ -178,3 +216,7 @@ They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mj
 11. **A table's text is measured and drawn at weight 400, its header at 600** (the first slice measured at the right weight in panels; the matrix and table now do too, which also resolves open point 11 of `rendering-matrices.md`).
 12. **Merging applies to the body only** (not the header row); a merged cell keeps the text of its top left cell and loses the others'. Should the texts of the covered cells be joined instead?
 13. **The label column of `timeline.basic@1` is a grid with auto sizing**: 48 to 320 wide (was 180 to 300), rows 40 high (was 42), text 12 from the left (was 3). Every timeline picture changed. Keep these, or a larger minimum for the label column?
+14. **The gantt chart's group takes the dates of its leaves**, and the dates written on a group are not read. Alternatively a group could keep its own dates when it has them. Keep?
+15. **A group's progress is weighted by the length of its leaves**; a field named `progress` is read by default. Keep that name, or require it to be declared?
+16. **A hidden task's dependency ends on the summary bar of its group** (two links to the same bar look alike). Draw them as one?
+17. **The gantt defaults** (bar 18, radius 4, rows 32, padding 12 by 6, summary bar 10 with a diamond, mixes of 55 % and 50 %) are chosen to look like the picture; no value was specified by the owner.

@@ -1,0 +1,83 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Group"
+        metadata
+            x_record
+                id "g"
+                label "Group"
+                start "2026-01-05"
+                end "2026-01-30"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Short"
+        metadata
+            x_record
+                id "t1"
+                label "Short"
+                start "2026-01-05"
+                end "2026-01-06"
+                parent "g"
+                progress 100
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "Long"
+        metadata
+            x_record
+                id "t2"
+                label "Long"
+                start "2026-01-06"
+                end "2026-01-30"
+                parent "g"
+                progress 0
+
+view "view" as "timeline.gantt@1"
+    with
+        id "view"
+        title "A group shows the mean progress of its tasks weighted by their length"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+                progress "progress"
+                grid
+                    header
+                        background "#f3f4f6"
+                        font
+                            size 11
+                            weight 700
+                            color "#374151"
+                        valign "middle"
+                    columns
+                        item
+                            field "label"
+                            title "RELEASE"
+                            kind "hierarchy"
+                            max_width 260
+                        item
+                            field "progress"
+                            title "Progress"
+                            kind "progress_ring"
+                    hierarchy
+                        parent "parent"
+        background
+            color "#ffffff"

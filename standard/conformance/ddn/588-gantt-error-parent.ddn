@@ -1,0 +1,50 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "A"
+        metadata
+            x_record
+                id "a"
+                label "A"
+                start "2026-01-05"
+                end "2026-01-09"
+                parent "nowhere"
+
+view "view" as "timeline.gantt@1"
+    with
+        id "view"
+        title "A parent that is not one of the records is an error"
+        selection
+            include
+                item
+                    id "conf::t1"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                progress "progress"
+                grid
+                    header
+                        background "#f3f4f6"
+                        font
+                            size 11
+                            weight 700
+                            color "#374151"
+                        valign "middle"
+                    columns
+                        item
+                            field "label"
+                            title "RELEASE"
+                            kind "hierarchy"
+                            max_width 260
+                        item
+                            field "progress"
+                            title "Progress"
+                            kind "progress_ring"
+                    hierarchy
+                        parent "parent"
+        background
+            color "#ffffff"

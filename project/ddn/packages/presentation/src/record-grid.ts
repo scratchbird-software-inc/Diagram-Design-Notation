@@ -1,7 +1,7 @@
 import type { Json, Primitive } from '@ddn/types';
 import { str, num, pathValue, type DataRecord } from './model.js';
 import type { TableColumn } from './table.js';
-import { readGrid, layoutTable, alignedLine, type Align, type VAlign, type Size, type TableCell, type Measurer } from './grid-layout.js';
+import { readGrid, layoutTable, alignedLine, ganttOnly, GANTT_ONLY, type Align, type VAlign, type Size, type TableCell, type Measurer } from './grid-layout.js';
 
 /** The two primitives the table view draws with (the view's own font): a rectangle and a text. */
 export interface TableDraw {
@@ -25,6 +25,7 @@ export function recordTableGrid(columns: readonly TableColumn[], rows: readonly 
     const bodySize = grid.font.size ?? size, headSize = grid.header.font.size ?? size, headWeight = grid.header.font.weight ?? 600, bodyWeight = grid.font.weight ?? 400, head = showHeader ? 1 : 0;
     for (const index of grid.columns.keys()) if (index >= columns.length) return { primitives: [], width: 0, height: 0, error: 'A grid column index is beyond the last column.' };
     for (const field of grid.fields.keys()) if (!columns.some(c => c.id === field)) return { primitives: [], width: 0, height: 0, error: 'A grid column names a field that is not a column of the table.' };
+    if (ganttOnly(grid)) return { primitives: [], width: 0, height: 0, error: GANTT_ONLY };
     const override = (i: number) => ({ ...grid.fields.get(columns[i]!.id), ...grid.columns.get(i) });
     const merges = new Map<string, { rowspan: number; colspan: number }>(), covered = new Set<string>();
     for (const [place, cell] of grid.positional) {

@@ -8,7 +8,7 @@ function emit(key, value, indent, lines) {
     else lines.push(pad(indent) + key + ' ' + (typeof value === 'string' ? quote(value) : String(value)));
 }
 /** rows: [{label, start, end?, ...}]; links: [[from, to, title]] with 1-based row numbers (a row number beyond the rows is an element that is not drawn); a row may carry its own `role`. */
-export function timelineSource({ title = 'Timeline', rows, options = {}, calendar, links = [], hidden = 0, role = 'record' }) {
+export function timelineSource({ profile = 'timeline.basic@1', title = 'Timeline', rows, options = {}, calendar, links = [], hidden = 0, role = 'record' }) {
     const lines = ['version ddn-next-1', ''];
     [...rows, ...Array.from({ length: hidden }, (_, i) => ({ label: 'Hidden ' + (i + 1), start: '2026-01-01' }))].forEach((row, i) => {
         lines.push(`element ${quote('t' + (i + 1))} as ${quote(row.role ?? role)}`, '    with', `        id ${quote('t' + (i + 1))}`, `        title ${quote(row.label ?? row.name ?? 'Row ' + (i + 1))}`);
@@ -20,7 +20,7 @@ export function timelineSource({ title = 'Timeline', rows, options = {}, calenda
         lines.push('');
     });
     const ids = [...rows.map((_, i) => 't' + (i + 1)), ...Array.from({ length: hidden }, (_, i) => 't' + (rows.length + i + 1)), ...links.map((_, i) => 'd' + (i + 1))];
-    lines.push('view "view" as "timeline.basic@1"', '    with', '        id "view"', `        title ${quote(title)}`, '        selection', '            include');
+    lines.push(`view "view" as ${quote(profile)}`, '    with', '        id "view"', `        title ${quote(title)}`, '        selection', '            include');
     for (const id of ids) lines.push('                item', `                    id ${quote(id)}`);
     emit('projection', { options: { records: rows.map((_, i) => ({ id: 't' + (i + 1) })), ...(links.length ? { dependencies: links.map((_, i) => ({ id: 'd' + (i + 1) })) } : {}), ...options } }, 2, lines);
     if (calendar) emit('calendar', calendar, 2, lines);

@@ -251,7 +251,20 @@ export function projectionDiagnostics(view: IndexedRecord, records: readonly Ind
         if(options.calendar==='business'&&instants.length&&(Math.max(...instants)-Math.min(...instants))/86400000>366000)issue('DDN-TIMELINE-RANGE','Business counting is bounded to 366000 days');
         for(const reference of arr(options.dependencies)){const dependency=resolve(reference);if(!dependency||dependency.record.category!=='relation')issue('DDN-TIMELINE-DEPENDENCY','Timeline dependencies must resolve to relations');else for(const endpoint of arr(dependency.record.endpoints)){const target=resolve(obj(endpoint).definition,dependency);if(!target||!rows.some(row=>key(target)===row.source.file+'\0'+row.source.id))issue('DDN-TIMELINE-DEPENDENCY','Dependency endpoints must be included timeline records',dependency.ref);}}
         if (options.timezone !== undefined) try { new Intl.DateTimeFormat('en', { timeZone: str(options.timezone) }).format(0); } catch { issue('DDN-TIMEZONE-UNKNOWN', 'Named timezone is unavailable in this host', view.ref, 'warning'); }
-        checkGrid({ kind: 'timeline', columns: 1 });
+        checkGrid({ kind: 'timeline', columns: 1, gantt: profile.id === 'timeline.gantt@1' });
+        if (profile.id === 'timeline.gantt@1') {
+            // The tree of a gantt chart: every parent is one of the records (by its id, or its `id` field), and no chain of parents comes back to itself.
+            const parentKey = str(obj(obj(options.grid).hierarchy).parent), ids = new Map<string, number>(), parents: (number | undefined)[] = [];
+            if (parentKey) {
+                rows.forEach((row, i) => { for (const id of [row.source.id, row.values.id]) if (id !== undefined && id !== null && id !== '') ids.set(String(id), i); });
+                let unknown = false;
+                rows.forEach((row, i) => { const raw = row.values[parentKey]; if (raw === undefined || raw === null || raw === '') { parents[i] = undefined; return; } const at = ids.get(String(raw)); if (at === undefined || at === i) { unknown = true; parents[i] = undefined; } else parents[i] = at; });
+                if (unknown) issue('DDN-TIMELINE-PARENT', 'A timeline parent is not one of the records');
+                else if (rows.some((_, i) => { const seen = new Set<number>(); for (let at: number | undefined = i; at !== undefined; at = parents[at]) { if (seen.has(at)) return true; seen.add(at); } return false; })) issue('DDN-TIMELINE-CYCLE', 'Timeline parents form a cycle');
+            }
+            const progressKey = str(options.progress) || 'progress';
+            for (const row of rows) { const value = row.values[progressKey]; if (value !== undefined && value !== null && (typeof value !== 'number' || value < 0 || value > 100)) issue('DDN-TIMELINE-PROGRESS', 'Progress is a number from 0 to 100; a value outside it is clamped', row.source, 'warning'); }
+        }
         if (options.calendar !== undefined && !['gregorian','fiscal','business'].includes(str(options.calendar))) issue('DDN-TIMELINE-CALENDAR', 'Calendar must be gregorian, fiscal or business');
     }
     if (profile.projection === 'fishbone') {

@@ -22,6 +22,7 @@ export interface GridFont {
     color?: string;
     family?: string;
 }
+export type ColumnKind = 'text' | 'hierarchy' | 'progress_ring' | 'percent';
 export interface GridColumn {
     width?: Size;
     align?: Align;
@@ -29,6 +30,15 @@ export interface GridColumn {
     wrap?: boolean;
     background?: string;
     title?: string;
+    kind?: ColumnKind;
+    field?: string;
+}
+export interface Hierarchy {
+    parent: string;
+    indent: number;
+    marker: 'triangle' | 'none';
+    summary: boolean;
+    collapsed: string[];
 }
 export interface GridRow {
     height?: Size;
@@ -79,6 +89,9 @@ export interface Grid {
     rowHeader: GridHead;
     rowHeaderWidth: Size;
     columns: Map<number, GridColumn>;
+    /** The columns as written, in order (a gantt chart shows them in this order, binding each to its `field`). */
+    ordered: GridColumn[];
+    hierarchy?: Hierarchy;
     fields: Map<string, GridColumn>;
     rows: Map<number, GridRow>;
     cells: Map<string, GridCell>;
@@ -138,6 +151,7 @@ export interface TableCell {
     weight: number;
     lineHeight: number;
     wrap?: boolean;
+    indent?: number;
 }
 export interface TableLayout {
     widths: number[];
@@ -159,3 +173,6 @@ export interface TableSpec {
 }
 /** Sections 3 and 5 of rendering-grid.md for a grid of cells: the width of every column and the height of every row, and the lines of every cell. */
 export declare function layoutTable(scene: Measurer, grid: Grid, spec: TableSpec): TableLayout;
+/** What belongs to the gantt chart alone: a column kind or a hierarchy (rendering-grid.md, section 14). */
+export declare const ganttOnly: (grid: Pick<Grid, "ordered" | "hierarchy">) => boolean;
+export declare const GANTT_ONLY = "A column kind and a hierarchy belong to timeline.gantt@1.";

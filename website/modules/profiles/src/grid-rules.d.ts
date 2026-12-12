@@ -4,6 +4,7 @@
  */
 export interface GridShape {
     kind: 'panels' | 'table' | 'matrix' | 'timeline';
+    gantt?: boolean;
     columns?: number;
     rows?: number;
     ids?: Set<string>;

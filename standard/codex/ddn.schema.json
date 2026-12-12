@@ -11499,6 +11499,16 @@
           "x-ddn-property": "P06951",
           "x-ddn-storage": "authored"
         },
+        "progress": {
+          "$ref": "#/$defs/text",
+          "x-ddn-property": "P06952",
+          "x-ddn-storage": "authored"
+        },
+        "bar": {
+          "$ref": "#/$defs/bar_settings",
+          "x-ddn-property": "P06953",
+          "x-ddn-storage": "authored"
+        },
         "records": {
           "anyOf": [
             {
@@ -12401,6 +12411,7 @@
             "chart.radar@1",
             "chart.funnel@1",
             "timeline.basic@1",
+            "timeline.gantt@1",
             "fishbone.basic@1",
             "matrix.heatmap@1",
             "chart.quality@1",
@@ -43298,6 +43309,7 @@
             "chart.radar@1",
             "chart.funnel@1",
             "timeline.basic@1",
+            "timeline.gantt@1",
             "fishbone.basic@1",
             "matrix.heatmap@1",
             "chart.quality@1",
@@ -43715,6 +43727,16 @@
                 "grid": {
                   "$ref": "#/$defs/grid_settings",
                   "x-ddn-property": "P06951",
+                  "x-ddn-storage": "authored"
+                },
+                "progress": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06952",
+                  "x-ddn-storage": "authored"
+                },
+                "bar": {
+                  "$ref": "#/$defs/bar_settings",
+                  "x-ddn-property": "P06953",
                   "x-ddn-storage": "authored"
                 },
                 "records": {
@@ -46723,6 +46745,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_timeline.basic@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "$ref": "#/$defs/positive"
+                      },
+                      "height": {
+                        "$ref": "#/$defs/positive"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "timeline.gantt@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_timeline.gantt@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -52894,6 +52955,16 @@
                 "grid": {
                   "$ref": "#/$defs/grid_settings",
                   "x-ddn-property": "P06951",
+                  "x-ddn-storage": "authored"
+                },
+                "progress": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06952",
+                  "x-ddn-storage": "authored"
+                },
+                "bar": {
+                  "$ref": "#/$defs/bar_settings",
+                  "x-ddn-property": "P06953",
                   "x-ddn-storage": "authored"
                 },
                 "records": {
@@ -205186,6 +205257,73 @@
       "required": [],
       "additionalProperties": false
     },
+    "profile_timeline.gantt@1": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "$ref": "#/$defs/positive"
+        },
+        "height": {
+          "$ref": "#/$defs/positive"
+        },
+        "records": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "$ref": "#/$defs/refs"
+            }
+          ]
+        },
+        "start": {
+          "$ref": "#/$defs/text"
+        },
+        "end": {
+          "$ref": "#/$defs/text"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/refs"
+        },
+        "filter": {
+          "$ref": "#/$defs/filters"
+        },
+        "order": {
+          "$ref": "#/$defs/ordering"
+        },
+        "fiscal_year_start": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "calendar": {
+          "$ref": "#/$defs/text"
+        },
+        "timezone": {
+          "$ref": "#/$defs/text"
+        },
+        "grid": {
+          "$ref": "#/$defs/grid_settings",
+          "x-ddn-property": "P06951",
+          "x-ddn-storage": "authored"
+        },
+        "progress": {
+          "$ref": "#/$defs/text",
+          "x-ddn-property": "P06952",
+          "x-ddn-storage": "authored"
+        },
+        "bar": {
+          "$ref": "#/$defs/bar_settings",
+          "x-ddn-property": "P06953",
+          "x-ddn-storage": "authored"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
     "profile_fishbone.basic@1": {
       "type": "object",
       "properties": {
@@ -227936,6 +228074,14 @@
               },
               "background": {
                 "$ref": "#/$defs/color"
+              },
+              "kind": {
+                "enum": [
+                  "text",
+                  "hierarchy",
+                  "progress_ring",
+                  "percent"
+                ]
               }
             },
             "anyOf": [
@@ -228089,6 +228235,67 @@
             ],
             "additionalProperties": false
           }
+        },
+        "hierarchy": {
+          "type": "object",
+          "properties": {
+            "parent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "indent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "marker": {
+              "enum": [
+                "triangle",
+                "none"
+              ]
+            },
+            "summary": {
+              "type": "boolean"
+            },
+            "collapsed": {
+              "type": "array",
+              "maxItems": 5000,
+              "items": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "bar_settings": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "progress": {
+          "enum": [
+            "darker",
+            "lighter",
+            "none"
+          ]
         }
       },
       "additionalProperties": false

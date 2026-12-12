@@ -153612,6 +153612,14 @@
                 },
                 "background": {
                   "$ref": "#/$defs/color"
+                },
+                "kind": {
+                  "enum": [
+                    "text",
+                    "hierarchy",
+                    "progress_ring",
+                    "percent"
+                  ]
                 }
               },
               "anyOf": [
@@ -153765,6 +153773,39 @@
               ],
               "additionalProperties": false
             }
+          },
+          "hierarchy": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "indent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "marker": {
+                "enum": [
+                  "triangle",
+                  "none"
+                ]
+              },
+              "summary": {
+                "type": "boolean"
+              },
+              "collapsed": {
+                "type": "array",
+                "maxItems": 5000,
+                "items": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
@@ -153775,6 +153816,59 @@
       "css": false,
       "storage": "authored",
       "meaning": "Grid settings for panels, canvases, record tables and matrices: sizes (fixed, auto, fill) of columns, rows and the grid, wrapping, line height, padding, gap, fonts, header and row header, stripes, borders, alignment, merged cells, and overrides for columns, rows and cells. Sizes and lengths are at the base font size and scale with it."
+    },
+    {
+      "id": "P06952",
+      "owner": "view_definition",
+      "path": "projection.options.progress",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The key of the field holding the share done, 0 to 100, of a gantt record; a group shows the mean of its descendants weighted by their length."
+    },
+    {
+      "id": "P06953",
+      "owner": "view_definition",
+      "path": "projection.options.bar",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000
+          },
+          "radius": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "color": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "progress": {
+            "enum": [
+              "darker",
+              "lighter",
+              "none"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The shape of the bars of a gantt chart: height, corner radius, the colour rule (`parent` for one colour by group, or the key of a field) and the progress fill (darker, lighter or none)."
     }
   ],
   "structured_properties": [
@@ -155643,6 +155737,7 @@
           "chart.radar@1",
           "chart.funnel@1",
           "timeline.basic@1",
+          "timeline.gantt@1",
           "fishbone.basic@1",
           "matrix.heatmap@1",
           "chart.quality@1",
@@ -161390,7 +161485,7 @@
     }
   },
   "counts": {
-    "properties": 6951,
+    "properties": 6953,
     "structured_properties": 430,
     "core_elements": 55,
     "relation_patterns": 94,

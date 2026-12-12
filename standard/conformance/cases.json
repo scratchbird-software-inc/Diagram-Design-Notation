@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 575,
+ "count": 591,
  "cases": [
   {
    "name": "001-card-short",
@@ -4608,6 +4608,134 @@
   {
    "name": "575-timeline-grid-error-cell",
    "title": "A cell outside the rows is an error",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 2
+  },
+  {
+   "name": "576-gantt-release",
+   "title": "A release plan: groups, tasks, progress rings, bars coloured by group",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "577-gantt-default",
+   "title": "Without grid settings the first column is the label; no tree is drawn",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 11
+  },
+  {
+   "name": "578-gantt-tree",
+   "title": "A tree with the default columns: the label column shows the hierarchy",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 11
+  },
+  {
+   "name": "579-gantt-marker-none",
+   "title": "No marker, a deeper indent",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "580-gantt-collapsed",
+   "title": "A collapsed group hides its children; its summary bar stays",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 10
+  },
+  {
+   "name": "581-gantt-bar",
+   "title": "The shape of the bars: taller, square, progress lighter",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "582-gantt-bar-none",
+   "title": "No progress fill",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "583-gantt-colour-field",
+   "title": "Bars coloured by a field",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "584-gantt-weighted",
+   "title": "A group shows the mean progress of its tasks weighted by their length",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 8
+  },
+  {
+   "name": "585-gantt-milestone",
+   "title": "A milestone in a group is a diamond",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 14
+  },
+  {
+   "name": "586-gantt-header-off",
+   "title": "The header can be left out",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 11
+  },
+  {
+   "name": "587-gantt-dependency",
+   "title": "A dependency to a group or to a hidden task ends on the group summary bar",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 12
+  },
+  {
+   "name": "588-gantt-error-parent",
+   "title": "A parent that is not one of the records is an error",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 2
+  },
+  {
+   "name": "589-gantt-error-cycle",
+   "title": "Parents that form a cycle are an error",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 2
+  },
+  {
+   "name": "590-timeline-grid-error-kind",
+   "title": "A column kind belongs to the gantt chart",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 2
+  },
+  {
+   "name": "591-timeline-grid-error-hierarchy",
+   "title": "A hierarchy belongs to the gantt chart",
    "rules": [
     "rendering-grid §13"
    ],

@@ -31,6 +31,7 @@
 | chart.radar@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"radar"},"projection.options.x_type":{"kind":"literal","value":"category"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal", |
 | chart.funnel@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"funnel"},"projection.options.x_type":{"kind":"literal","value":"category"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal" |
 | timeline.basic@1 | timeline | MT01 | {"projection.options.timezone":{"kind":"literal","value":"UTC"},"projection.options.calendar":{"kind":"literal","value":"gregorian"},"calendar.fiscal_start_month":{"kind":"literal","value":1},"calendar.weekdays":{"kind":"literal","value":[1 |
+| timeline.gantt@1 | timeline | MT01 | {"projection.options.timezone":{"kind":"literal","value":"UTC"},"projection.options.calendar":{"kind":"literal","value":"gregorian"},"calendar.fiscal_start_month":{"kind":"literal","value":1},"calendar.weekdays":{"kind":"literal","value":[1 |
 | fishbone.basic@1 | fishbone | MT01 | {"projection.options.relation":{"kind":"literal","value":"quality.cause"}} |
 | matrix.heatmap@1 | matrix | MT01 | {"projection.options.duplicates":{"kind":"literal","value":"error"}} |
 | chart.quality@1 | chart | MT01 | {"projection.options.mark":{"kind":"literal","value":"bar"},"projection.options.x_type":{"kind":"literal","value":"category"},"projection.options.aggregate":{"kind":"literal","value":"none"},"projection.options.missing":{"kind":"literal","v |
@@ -202,6 +203,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | chart.radar@1 | Radar chart | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
 | chart.funnel@1 | Funnel chart | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
 | timeline.basic@1 | Timeline | DDN (MT01) | Timeline and calendar (VW09) | — |
+| timeline.gantt@1 | Timeline | DDN (MT01) | Timeline and calendar (VW09) | — |
 | fishbone.basic@1 | Fishbone | DDN (MT01) | Cause, risk and assurance (VW16) | — |
 | matrix.heatmap@1 | Matrix heatmap | DDN (MT01) | Matrix (VW06) | matrix.relations@1 |
 | chart.quality@1 | Quality / control chart | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
