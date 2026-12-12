@@ -16,6 +16,7 @@ export const groups = {
     diagnostics: ['standalone/src/messages-diagnostics-en.js', 'diagnosticMessages'],
     designer: ['designer/src/messages-en.js', 'designerMessages'],
     'designer-parts': ['designer/src/messages-parts-en.js', 'designerPartMessages'],
+    'designer-grid': ['designer/src/messages-grid-en.js', 'gridPanelMessages'],
 };
 export async function sourceCatalogues() {
     const result = {};

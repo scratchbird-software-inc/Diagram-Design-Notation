@@ -1,3 +1,4 @@
+import {timelineSource} from '../verification/timeline-fixtures.mjs';
 import {chooseViewLayout, chooseNewDocument, chooseDiagramMethod, selectDiagramProfile, diagramMethodIds, diagramProfileIds} from './ux-test-helpers.mjs';
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
@@ -165,6 +166,31 @@ test('a chart selection exposes data and projection setup instead of unrelated e
         await page.screenshot({path: join(reports, 'chart-data-controls.png')});
         await palette(page).getByRole('button', {name: 'Projection settings…', exact: true}).click();
         await page.getByRole('dialog', {name: 'Projection settings', exact: true}).waitFor();
+    } finally {await s.close();}
+});
+
+test('the grid panel of a gantt chart writes its settings into the DDN text and is undoable', async () => {
+    const s = await session(); const {page} = s;
+    try {
+        await create(page, 'timeline.gantt@1', 'Plan');
+        const original = await view(page, 'Plan'), before = await source(page).inputValue();
+        assert.equal(original.record.projection?.options?.grid, undefined);
+        await palette(page).getByRole('button', {name: 'Grid settings…', exact: true}).click();
+        const dialog = page.getByRole('dialog', {name: 'Grid settings', exact: true}); await dialog.waitFor();
+        await dialog.getByRole('group', {name: 'Header', exact: true}).getByRole('textbox', {name: 'Background colour', exact: true}).fill('#e0f2fe');
+        await dialog.getByRole('button', {name: 'Add column', exact: true}).click();
+        const column = dialog.getByRole('group', {name: 'Column 1', exact: true});
+        await column.getByRole('textbox', {name: 'Field', exact: true}).fill('label');
+        await column.getByRole('textbox', {name: 'Title', exact: true}).fill('Release');
+        await column.getByRole('combobox', {name: 'Kind', exact: true}).selectOption('hierarchy');
+        await dialog.getByRole('button', {name: 'Apply', exact: true}).click(); await dialog.waitFor({state: 'detached'});
+        const written = await source(page).inputValue();
+        assert.match(written, /#e0f2fe/); assert.match(written, /title "Release"/); assert.match(written, /kind "hierarchy"/);
+        const changed = await view(page, 'Plan');
+        assert.deepEqual(changed.record.projection.options.grid.columns, [{field: 'label', title: 'Release', kind: 'hierarchy'}]);
+        assert.equal(changed.record.projection.options.grid.header.background, '#e0f2fe');
+        await page.getByRole('button', {name: 'Undo', exact: true}).click();
+        await page.waitForFunction(value => document.querySelector('#ddn-source').value === value, before);
     } finally {await s.close();}
 });
 
