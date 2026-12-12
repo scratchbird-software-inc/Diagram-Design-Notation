@@ -11509,6 +11509,20 @@
           "x-ddn-property": "P06953",
           "x-ddn-storage": "authored"
         },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "week"
+          ],
+          "x-ddn-property": "P06954",
+          "x-ddn-storage": "authored"
+        },
+        "today": {
+          "$ref": "#/$defs/text",
+          "x-ddn-property": "P06955",
+          "x-ddn-storage": "authored"
+        },
         "records": {
           "anyOf": [
             {
@@ -43739,6 +43753,20 @@
                   "x-ddn-property": "P06953",
                   "x-ddn-storage": "authored"
                 },
+                "scale": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "week"
+                  ],
+                  "x-ddn-property": "P06954",
+                  "x-ddn-storage": "authored"
+                },
+                "today": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06955",
+                  "x-ddn-storage": "authored"
+                },
                 "records": {
                   "anyOf": [
                     {
@@ -52965,6 +52993,20 @@
                 "bar": {
                   "$ref": "#/$defs/bar_settings",
                   "x-ddn-property": "P06953",
+                  "x-ddn-storage": "authored"
+                },
+                "scale": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "week"
+                  ],
+                  "x-ddn-property": "P06954",
+                  "x-ddn-storage": "authored"
+                },
+                "today": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06955",
                   "x-ddn-storage": "authored"
                 },
                 "records": {
@@ -205318,6 +205360,20 @@
         "bar": {
           "$ref": "#/$defs/bar_settings",
           "x-ddn-property": "P06953",
+          "x-ddn-storage": "authored"
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "week"
+          ],
+          "x-ddn-property": "P06954",
+          "x-ddn-storage": "authored"
+        },
+        "today": {
+          "$ref": "#/$defs/text",
+          "x-ddn-property": "P06955",
           "x-ddn-storage": "authored"
         }
       },

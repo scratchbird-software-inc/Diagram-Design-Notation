@@ -153869,6 +153869,38 @@
       "css": false,
       "storage": "authored",
       "meaning": "The shape of the bars of a gantt chart: height, corner radius, the colour rule (`parent` for one colour by group, or the key of a field) and the progress fill (darker, lighter or none)."
+    },
+    {
+      "id": "P06954",
+      "owner": "view_definition",
+      "path": "projection.options.scale",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "week"
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The scale of the axis of a gantt chart: week (the default) puts a tick at every Monday under a band of months, and falls back to auto when fewer than two Mondays lie inside the axis; auto is the automatic ticks of any timeline."
+    },
+    {
+      "id": "P06955",
+      "owner": "view_definition",
+      "path": "projection.options.today",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The date or zoned timestamp a gantt chart marks with a line. It is declared, never read from a clock; outside the axis, or absent, no line is drawn."
     }
   ],
   "structured_properties": [
@@ -161485,7 +161517,7 @@
     }
   },
   "counts": {
-    "properties": 6953,
+    "properties": 6955,
     "structured_properties": 430,
     "core_elements": 55,
     "relation_patterns": 94,

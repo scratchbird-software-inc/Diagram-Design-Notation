@@ -787,4 +787,18 @@ gantt('gantt-error-cycle', 'Parents that form a cycle are an error', [GT('a', 'A
 timelineGrid('timeline-grid-error-kind', 'A column kind belongs to the gantt chart', { columns: [{ index: 0, kind: 'hierarchy' }] });
 timelineGrid('timeline-grid-error-hierarchy', 'A hierarchy belongs to the gantt chart', { hierarchy: { parent: 'parent' } });
 
+// 42. The gantt axis: weeks under a band of months, the declared today, and elbow dependencies (rendering-grid §14.6-14.8).
+const YEAR = [GT('y1', 'Foundations', '2026-01-05', '2026-04-10'), GT('y2', 'Build', '2026-03-02', '2026-09-18'), GT('y3', 'Launch', '2026-09-21', '2026-12-18')];
+const ELBOW = { dependencies: [{ id: NS + 'd1' }, { id: NS + 'd2' }, { id: NS + 'd3' }] };
+const ELBOWS = { relations: [rel('d1', 'depends', 't2', 't4', 'Forward'), rel('d2', 'depends', 't3', 't4', 'Backward, below'), rel('d3', 'depends', 't8', 't6', 'Backward, above')] };
+gantt('gantt-scale-auto', 'The automatic scale, as any timeline', RELEASE, { grid: PIC, scale: 'auto' });
+gantt('gantt-weeks-year', 'A year of weeks: only every few Mondays are marked', YEAR, { grid: PIC });
+gantt('gantt-weeks-short', 'Fewer than two Mondays: the automatic scale', [GT('s', 'Short', '2026-10-06', '2026-10-10')], { grid: PIC });
+gantt('gantt-weeks-business', 'Weeks on the business calendar', RELEASE, { grid: PIC, calendar: 'business' });
+gantt('gantt-today', 'A line at a declared day', RELEASE, { grid: PIC, today: '2026-10-14' });
+gantt('gantt-today-timestamp', 'A declared moment in the zone of the chart', RELEASE, { grid: PIC, today: '2026-10-14T12:00:00Z', timezone: 'UTC' });
+gantt('gantt-today-outside', 'A day outside the axis draws no line', RELEASE, { grid: PIC, today: '2027-01-01' });
+gantt('gantt-elbows', 'Elbow dependencies: forward, then backward to a row below and above', RELEASE, { grid: PIC, ...ELBOW }, ELBOWS);
+gantt('gantt-error-today', 'A today that is not a date is an error', RELEASE, { grid: PIC, today: 'tomorrow' });
+
 export default cases;

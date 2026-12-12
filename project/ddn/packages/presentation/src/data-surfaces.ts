@@ -678,7 +678,16 @@ export function drawTimeline(scene: DataScene) {
     const indentOf = (item: Item, c: number): number => kindOf(c) === 'hierarchy' ? levelOf(item) * (grid.hierarchy?.indent ?? 16) * s + markerSlot : kindOf(c) === 'progress_ring' ? 22 * s : 0;
     const tableCells = rows.flatMap((item, row) => colList.map((column, c) => ({ row, column: c, rowspan: 1, colspan: 1, text: cellText(item, row, c), size: textSize, weight: isGroup(item) && kindOf(c) === 'hierarchy' ? 600 : textWeight, lineHeight: textLine, indent: indentOf(item, c), ...(column.wrap !== undefined ? { wrap: column.wrap } : {}) })));
     const layout = layoutTable(scene, grid, { columns: nCols, rows: rows.length, cells: tableCells, specs: colList.map((column, c) => { const spec = column.width ?? grid.columnWidth, title = column.title ?? ''; if (!showHead || !title || spec.mode !== 'auto') return spec; const need = textNeeds(scene, title, grid.header.font.size ?? 12, grid.header.font.weight ?? 600).natural + padX * 2; return { ...spec, min: Math.max(spec.min, Math.min(spec.max, need)) }; }), rowSpec: row => grid.rows.get(row)?.height ?? grid.rowHeight, target: undefined, padX, padY, gapX: 0, gapY: 0 });
-    const colLeft = (c: number) => scene.bounds.x + sum(layout.widths.slice(0, c)), labelWidth = sum(layout.widths), width = Math.max(360 * s, num(settings.width, scene.bounds.width) - labelWidth - 16 * s), left = scene.bounds.x + labelWidth, axis = scene.bounds.y + (calendar === 'fiscal' ? 52 : 36) * s;
+    const first = items.reduce((a, b) => coordinate(a.start) < coordinate(b.start) ? a : b).start, last = items.reduce((a, b) => coordinate(a.end) > coordinate(b.end) ? a : b).end;
+    // The weekly scale (gantt only): a tick at every Monday strictly inside the axis; fewer than two of them, and the chart keeps the automatic scale.
+    const scaleName = gantt ? str(settings.scale, 'week') : 'auto', weekTicks: ReturnType<typeof timelineMoment>[] = [];
+    if (scaleName === 'week') for (let day = Math.floor(first.civil / 86400000); day * 86400000 <= last.civil; day++) {
+        if ((day + 3) % 7 !== 0) continue;
+        const tick = timelineMoment(new Date(day * 86400000).toISOString().slice(0, 10), zone);
+        if (coordinate(tick) > minimum && coordinate(tick) < maximum && (!weekTicks.length || position(tick) > position(weekTicks[weekTicks.length - 1]!))) weekTicks.push(tick);
+    }
+    const weekly = weekTicks.length >= 2;
+    const colLeft = (c: number) => scene.bounds.x + sum(layout.widths.slice(0, c)), labelWidth = sum(layout.widths), width = Math.max(360 * s, num(settings.width, scene.bounds.width) - labelWidth - 16 * s), left = scene.bounds.x + labelWidth, axis = scene.bounds.y + (calendar === 'fiscal' || weekly ? 52 : 36) * s;
     const nameLines = layout.lines, rowHeights = layout.heights, bodyHeight = sum(rowHeights);
     const caption = lines(scene, `${calendar[0]!.toUpperCase() + calendar.slice(1)} calendar · ${zone} · Intervals are end-exclusive; diamonds are milestones.` + (calendar === 'business' ? ' Non-working weekdays and holidays are excluded.' : ''), labelWidth + width, 11);
     surfaceBounds(scene, labelWidth + width + 16 * s, axis - scene.bounds.y + bodyHeight + (caption.length * 16 + 30) * s);
@@ -687,7 +696,6 @@ export function drawTimeline(scene: DataScene) {
         const month = date.getUTCMonth() + 1, fiscalYear = date.getUTCFullYear() + (fiscal > 1 && month >= fiscal ? 1 : 0), quarter = Math.floor((month - fiscal + 12) % 12 / 3) + 1;
         return base + (calendar === 'fiscal' ? ` · FY${fiscalYear} Q${quarter}` : '');
     };
-    const first = items.reduce((a, b) => coordinate(a.start) < coordinate(b.start) ? a : b).start, last = items.reduce((a, b) => coordinate(a.end) > coordinate(b.end) ? a : b).end;
     const ticks = [first], tickCount = Math.max(2, Math.min(7, Math.floor(width / ((calendar === 'fiscal' ? 200 : 110) * s)))), days = (last.civil - first.civil) / 86400000;
     if (days >= 1) {
         const step = Math.max(1, Math.ceil(days / tickCount));
@@ -702,7 +710,25 @@ export function drawTimeline(scene: DataScene) {
     const tickText = (moment: ReturnType<typeof timelineMoment>) => days < 1 && !moment.dateOnly ? new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(moment.instant) : format(moment);
     const axisPrimitives: Primitive[] = [path(`M${left},${axis}h${width}`)];
     let previous = -Infinity;
-    ticks.forEach((tick, i) => {
+    if (weekly) {
+        // Every k-th Monday, k the least whole number that leaves 40 units between two of them; the band above names the months.
+        const spacing = (position(weekTicks[1]!) - position(weekTicks[0]!)) / span * width, every = Math.max(1, Math.ceil(40 * s / Math.max(spacing, 1e-6))), months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        weekTicks.forEach((tick, i) => {
+            if (i % every !== 0) return;
+            const x = left + position(tick) / span * width, text = String(new Date(tick.civil).getUTCDate()).padStart(2, '0');
+            axisPrimitives.push(path(`M${x},${axis - 26 * s}v${bodyHeight + 26 * s}`, '#dbe3ed'), label(text, x + 3 * s, axis - 10 * s, 10));
+        });
+        const spans: ReturnType<typeof timelineMoment>[] = [first];
+        for (let cursor = Date.UTC(new Date(first.civil).getUTCFullYear(), new Date(first.civil).getUTCMonth() + 1, 1); cursor < last.civil; cursor = Date.UTC(new Date(cursor).getUTCFullYear(), new Date(cursor).getUTCMonth() + 1, 1)) {
+            const at = timelineMoment(new Date(cursor).toISOString().slice(0, 10), zone);
+            if (coordinate(at) > minimum && coordinate(at) < maximum) spans.push(at);
+        }
+        spans.forEach((moment, i) => {
+            const x = left + position(moment) / span * width, next = i + 1 < spans.length ? left + position(spans[i + 1]!) / span * width : left + width, date = new Date(moment.civil), text = `${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+            if (i > 0) axisPrimitives.push(path(`M${x},${axis - 52 * s}v${26 * s}`, '#dbe3ed'));
+            if (next - x >= scene.measure(text, 10) + 6 * s) axisPrimitives.push(label(text, x + 3 * s, axis - 34 * s, 10, { 'font-weight': 600 }));
+        });
+    } else ticks.forEach((tick, i) => {
         const x = left + position(tick) / span * width, text = tickText(tick), anchor = i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle', textWidth = scene.measure(text, 10), textLeft = x - (anchor === 'middle' ? textWidth / 2 : anchor === 'end' ? textWidth : 0);
         axisPrimitives.push(path(`M${x},${axis}v${bodyHeight}`, '#dbe3ed'));
         // Always retain both endpoints; omit an intermediate label when it would collide.
@@ -754,7 +780,7 @@ export function drawTimeline(scene: DataScene) {
         const headLines = title ? fitLines(scene, grid, title, hb.width - padX * 2, headSize, headWeight) : [], used = headLines.length * (headSize + 6), offset = grid.header.valign === 'middle' ? (hb.height - used) / 2 : grid.header.valign === 'bottom' ? hb.height - used - padY : padY;
         scene.add(title || 'Timeline heading', hb, [...grid.header.background ? [box(hb, grid.header.background, 'none')] : [], ...headLines.flatMap((line, k) => alignedLine(scene, line, hb.x + padX, hb.width - padX * 2, grid.header.align, k === headLines.length - 1, hb.y + Math.max(0, offset) + k * (headSize + 6) + (headSize + 6) / 2 + headSize * .35, headSize, { 'font-weight': headWeight, ...grid.header.font.color ? { fill: grid.header.font.color } : {} }, headWeight))]);
     });
-    const byRef = new Map<string, Bounds[]>();
+    const byRef = new Map<string, Bounds[]>(), rowSpan = new Map<Bounds, { top: number; height: number }>();
     let rowTop = axis;
     const barHeight = (gantt ? num(barSettings.height, 18) : 22) * s, radius = (gantt ? num(barSettings.radius, 4) : 0) * s, fillMode = str(barSettings.progress, 'darker');
     rows.forEach((item, index) => {
@@ -776,7 +802,7 @@ export function drawTimeline(scene: DataScene) {
         const primitives = [...rowBackground(index, rowTop, height), path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', ...(object(object(settings.grid).borders).width === undefined ? [] : [{ 'stroke-width': grid.borderWidth }])), ...labelText(index, rowTop, height), ...bar];
         const elapsed = (item.end.instant - item.start.instant) / 3600000, wall = (item.end.civil - item.start.civil) / 3600000;
         scene.add(`${title}: ${format(item.start)}–${format(item.end)}`, b, primitives, item.datum.source, item.datum.contributors, `${elapsed} elapsed hours; ${wall} wall hours in ${zone}.` + (calendar === 'business' ? ' Business days are end-exclusive; local weekdays and holidays are excluded.' : '') + (gantt ? ` ${group ? 'Group; progress' : 'Progress'} ${Math.round(share100)}%.` : ''));
-        byRef.set(refKey(item.datum.source.ref), [...byRef.get(refKey(item.datum.source.ref)) ?? [], b]); rowTop += height;
+        byRef.set(refKey(item.datum.source.ref), [...byRef.get(refKey(item.datum.source.ref)) ?? [], b]); rowSpan.set(b, { top: rowTop, height }); rowTop += height;
     });
     // A record hidden by a collapsed group is reached through the summary bar of the nearest visible group above it.
     for (const item of items) {
@@ -787,6 +813,15 @@ export function drawTimeline(scene: DataScene) {
         if (target) byRef.set(refKey(item.datum.source.ref), target);
     }
     scene.add('Timeline calendar', { x: scene.bounds.x, y: rowTop + 10 * s, width: labelWidth + width, height: (caption.length * 16 + 20) * s }, block(caption, scene.bounds.x, rowTop + 28 * s, 11, 16 * s));
+    if (gantt && settings.today !== undefined) {
+        // The day to mark is declared, never read from a clock, so the same file always draws the same picture. Outside the axis: no line.
+        let moment: ReturnType<typeof timelineMoment> | undefined;
+        try { moment = timelineMoment(settings.today, zone); } catch { scene.issue('The today date must be an ISO date or a zoned timestamp.'); }
+        if (moment && coordinate(moment) >= minimum && coordinate(moment) <= maximum) {
+            const x = left + position(moment) / span * width;
+            scene.add('Today', { x: x - 1, y: axis, width: 2, height: bodyHeight }, [path(`M${x},${axis}v${bodyHeight}`, '#2563eb', 'none', { 'stroke-width': 1.5 * s }), path(`M${x - 4 * s},${axis}h${8 * s}l${-4 * s},${6 * s}Z`, '#2563eb', '#2563eb')]);
+        }
+    }
     for (const ref of array(settings.dependencies)) {
         const relation = resolveRecord(scene.all, ref, scene.view.file);
         if (!relation) {
@@ -799,7 +834,14 @@ export function drawTimeline(scene: DataScene) {
             continue;
         }
         const x = a.x + a.width, y = a.y + a.height / 2, x2 = b.x, y2 = b.y + b.height / 2;
-        scene.add(titleOf(relation.record), { x: Math.min(x, x2), y: Math.min(y, y2), width: Math.max(1, Math.abs(x - x2)), height: Math.max(1, Math.abs(y - y2)) }, [path(`M${x},${y}h8V${y2}H${x2}`), path(`M${x2 - 6 * s},${y2 - 4 * s}L${x2},${y2}L${x2 - 6 * s},${y2 + 4 * s}Z`, '#64748b', '#64748b')], relation);
+        let route = `M${x},${y}h8V${y2}H${x2}`, box = { x: Math.min(x, x2), y: Math.min(y, y2), width: Math.max(1, Math.abs(x - x2)), height: Math.max(1, Math.abs(y - y2)) };
+        if (gantt) {
+            // An elbow: right 8, down (or up) to the target's row, right into it; when the target starts too close to the source's end, go round by the row boundary.
+            const gap = 8 * s, home = rowSpan.get(a)!, lane = y2 >= y ? home.top + home.height : home.top;
+            if (x2 >= x + gap + 6 * s) route = `M${x},${y}H${x + gap}V${y2}H${x2}`;
+            else { route = `M${x},${y}H${x + gap}V${lane}H${x2 - gap}V${y2}H${x2}`; const left0 = Math.min(x2 - gap, x), right0 = Math.max(x + gap, x2), top0 = Math.min(y, y2, lane), bottom0 = Math.max(y, y2, lane); box = { x: left0, y: top0, width: Math.max(1, right0 - left0), height: Math.max(1, bottom0 - top0) }; }
+        }
+        scene.add(titleOf(relation.record), box, [path(route), path(`M${x2 - 6 * s},${y2 - 4 * s}L${x2},${y2}L${x2 - 6 * s},${y2 + 4 * s}Z`, '#64748b', '#64748b')], relation);
     }
 }
 function scalar(value: unknown): string { return typeof value === 'string' ? JSON.stringify(value) : value === undefined ? 'missing' : JSON.stringify(value); }
