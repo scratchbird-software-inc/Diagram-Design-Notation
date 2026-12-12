@@ -584,7 +584,7 @@ timeline('timeline-label-long', 'A long label wraps in the label column', ['rend
 timeline('timeline-label-capped', 'The label column is never wider than 300', ['rendering-timelines §5'], [D('A'.repeat(1) + ' very long label that goes on and on and on and on and on and on and on and on', '2026-01-05', '2026-01-23'), D('Close', '2026-01-26', '2026-01-30')]);
 timeline('timeline-many', 'More than seven intervals reuse the colours', ['rendering-timelines §5'], Array.from({ length: 9 }, (_, i) => D('Step ' + (i + 1), `2026-02-${String(i * 3 + 1).padStart(2, '0')}`, `2026-02-${String(i * 3 + 4).padStart(2, '0')}`)));
 timeline('timeline-width', 'A declared width spreads the axis', ['rendering-timelines §5'], PLAN, { width: 1200 });
-timeline('timeline-narrow', 'The axis is never narrower than 360', ['rendering-timelines §5'], PLAN, { width: 500 });
+timeline('timeline-narrow', 'The axis is never narrower than 360', ['rendering-timelines §5'], [D('A very long label that goes on and on and on and on and on and on and on and on', '2026-01-05', '2026-01-23'), D('Close', '2026-01-26', '2026-01-30')], { width: 500 });
 timeline('timeline-years', 'Several years: ticks are whole days apart', ['rendering-timelines §4'], [D('Phase 1', '2024-01-01', '2025-06-30'), D('Phase 2', '2025-07-01', '2027-12-31')]);
 timeline('timeline-keys', 'The fields can be named', ['rendering-timelines §2'], [{ name: 'Build', from: '2026-01-05', to: '2026-01-20' }, { name: 'Test', from: '2026-01-15', to: '2026-01-30' }], { start: 'from', end: 'to', label: 'name' });
 timeline('timeline-order', 'Records can be ordered', ['rendering-timelines §2'], PLAN, { order: [{ key: 'start', direction: 'desc' }] });
@@ -740,5 +740,20 @@ gridMatrix('matrix-grid-overrides', 'Cell, row and column colours', { columns: [
 gridMatrix('matrix-grid-error-merge', 'Merged cells that overlap are an error', { cells: [{ row: 0, column: 0, colspan: 2 }, { row: 0, column: 1, rowspan: 2 }] });
 gridMatrix('matrix-grid-error-beyond', 'A merge beyond the matrix is an error', { cells: [{ row: 1, column: 1, colspan: 2 }] });
 gridMatrix('matrix-grid-error-column', 'A column beyond the matrix is an error', { columns: [{ index: 7, width: 100 }] });
+
+// 40. The label column of a timeline is a grid (rendering-grid §13).
+const LONGPLAN = [D('Design the billing screen and its export to the ledger, with the review of the pilot customers', '2026-01-05', '2026-01-16'), D('Build', '2026-01-12', '2026-02-13'), D('Test', '2026-02-02', '2026-02-27')];
+const timelineGrid = (slug, title, grid, rows = PLAN, options = {}) => timeline(slug, title, ['rendering-grid §13'], rows, { grid, ...options });
+timelineGrid('timeline-grid-wrap', 'A long label wraps at the maximum width, rows as tall as their lines', {}, LONGPLAN);
+timelineGrid('timeline-grid-stripes', 'Odd and even rows', { stripes: { odd: '#f8fafc', even: '#e0f2fe' } });
+timelineGrid('timeline-grid-header', 'A header over the label column', { header: { visible: true, font: { size: 11, weight: 700, color: '#334155' }, background: '#f3f4f6', valign: 'middle' }, columns: [{ index: 0, title: 'TASK' }] });
+timelineGrid('timeline-grid-widths', 'A fixed label column and fixed rows', { row_height: 56, columns: [{ index: 0, width: 140 }] }, LONGPLAN);
+timelineGrid('timeline-grid-max', 'A maximum width for the label column', { columns: [{ index: 0, max_width: 120 }] }, LONGPLAN);
+timelineGrid('timeline-grid-align', 'Alignment of the labels', { align: 'right', valign: 'top', row_height: 60 });
+timelineGrid('timeline-grid-overrides', 'Colours of a column, a row and a cell, and the font', { font: { size: 14, weight: 600, color: '#1e3a8a' }, columns: [{ index: 0, background: '#fef9c3' }], rows: [{ index: 1, background: '#dcfce7' }], cells: [{ row: 2, column: 0, background: '#fee2e2', color: '#7f1d1d', align: 'center' }] });
+timelineGrid('timeline-grid-error-merge', 'A merged row is an error', { cells: [{ row: 0, column: 0, rowspan: 2 }] });
+timelineGrid('timeline-grid-error-column', 'A column beyond the label column is an error', { columns: [{ index: 1, width: 100 }] });
+timelineGrid('timeline-grid-error-field', 'A column named by a field is an error', { columns: [{ field: 'label', width: 100 }] });
+timelineGrid('timeline-grid-error-cell', 'A cell outside the rows is an error', { cells: [{ row: 9, column: 0 }] });
 
 export default cases;

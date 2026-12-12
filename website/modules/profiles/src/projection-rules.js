@@ -587,6 +587,7 @@ export function projectionDiagnostics(view, records, review) {
             catch {
                 issue('DDN-TIMEZONE-UNKNOWN', 'Named timezone is unavailable in this host', view.ref, 'warning');
             }
+        checkGrid({ kind: 'timeline', columns: 1 });
         if (options.calendar !== undefined && !['gregorian', 'fiscal', 'business'].includes(str(options.calendar)))
             issue('DDN-TIMELINE-CALENDAR', 'Calendar must be gregorian, fiscal or business');
     }

@@ -11,7 +11,7 @@ export function gridRules(raw, shape, issue) {
         issue('DDN-GRID-SIZE', 'A grid size needs a positive value when fixed and a minimum that is not above its maximum');
     const byIndex = gridColumns.filter(c => c.index !== undefined), byField = gridColumns.filter(c => c.field !== undefined);
     if (shape.kind !== 'table' && byField.length || gridColumns.some(c => c.index === undefined && c.field === undefined))
-        issue('DDN-GRID-COLUMN', 'The columns of a panel grid and of a matrix are named by their index, those of a table by an index or a field');
+        issue('DDN-GRID-COLUMN', 'The columns of a panel grid, a matrix and a timeline are named by their index, those of a table by an index or a field');
     else if (byIndex.some((c, i) => !num(c.index) || shape.columns !== undefined && c.index >= shape.columns || byIndex.findIndex(d => d.index === c.index) !== i) || byField.some((c, i) => byField.findIndex(d => d.field === c.field) !== i || shape.fields !== undefined && !shape.fields.includes(str(c.field))))
         issue('DDN-GRID-COLUMN', 'A grid column needs a distinct index inside the grid columns, or a distinct field that is a column of the table');
     if (gridRows.some((r, i) => gridRows.findIndex(d => d.index === r.index) !== i || shape.rows !== undefined && num(r.index) && r.index >= shape.rows))
@@ -21,6 +21,8 @@ export function gridRules(raw, shape, issue) {
             issue('DDN-GRID-CELL', 'A grid cell must name one panel of the grid by its id, once');
         return;
     }
+    if (shape.kind === 'timeline' && gridCells.some(c => num(c.rowspan) && c.rowspan > 1 || num(c.colspan) && c.colspan > 1))
+        issue('DDN-GRID-MERGE', 'The rows of a timeline cannot be merged');
     if (gridCells.some(c => !num(c.row) || !num(c.column) || c.id !== undefined || shape.rows !== undefined && c.row >= shape.rows || shape.columns !== undefined && c.column >= shape.columns) || gridCells.some((c, i) => gridCells.findIndex(d => d.row === c.row && d.column === c.column) !== i))
         issue('DDN-GRID-CELL', 'A grid cell is named by a row and a column inside the grid, once');
     const taken = new Set();

@@ -53,7 +53,7 @@ the business calendar (section 7).
 summer); a timestamp keeps its instant. What is *written* is the wall clock of the zone: a date alone as `YYYY-MM-DD`, a timestamp as `YYYY-MM-DD` in the
 zone (`en-CA` format) on the items and as `hh:mm` (24 hours, zone time) on the axis when the whole timeline lies within one day. A date that has no single midnight in the zone
 is the error `The date has no unambiguous midnight in the selected timezone.` Because positions follow elapsed time, the day of a change to summer time
-is a tick narrower than the others (`timeline-zone-dates`: 03-07 to 03-08 spans 236.62, 03-08 to 03-09 spans 226.76).
+is a tick narrower than the others (`timeline-zone-dates`: 03-07 to 03-08 spans 271.275, 03-08 to 03-09 spans 259.971).
 
 ## 3. Milestones and bars
 
@@ -74,8 +74,8 @@ The ticks are the **first** moment (the earliest start), some **intermediate** o
 
 - `n = max(2, min(7, ⌊width / 110⌋))` (`⌊width / 200⌋` for the fiscal calendar), `days = (the last − the first) / 1 day` on the wall clock.
 - When `days ≥ 1`: `step = max(1, ⌈days / n⌉)` days; the intermediate ticks are the dates `first date + step, + 2 × step, …` that lie before the last, each read as a date alone (the start of the day in the zone), kept
-  when its coordinate lies strictly between the lowest and the highest (`timeline-basic`: 53 days, `n = 6`, `step = 9`: 01-14, 01-23, 02-01, 02-10, 02-19; `timeline-years` ticks are 244 days apart).
-- When `days < 1`: `n − 1` instants evenly spaced between the first and the last (`timeline-hours`: 09:00, 10:10, 11:20, 12:30, 13:40, 14:50, 16:00). **The ticks are equal parts of the
+  when its coordinate lies strictly between the lowest and the highest (`timeline-basic`: 53 days, `n = 7` on the 816.654 wide axis, `step = 8`: 01-13, 01-21, 01-29, 02-06, 02-14 and 02-22, whose text is left out; `timeline-years` ticks are 209 days apart).
+- When `days < 1`: `n − 1` instants evenly spaced between the first and the last (`timeline-hours`, seven hours: 09:00, 10:00, … 16:00; `timeline-newyork`, three hours in 7 parts: 09:00, 09:25, 09:51, 10:17, …). **The ticks are equal parts of the
   time, not tidy hours or months.**
 
 **A tick's text** is `hh:mm` in the zone when `days < 1` and the moment is a timestamp; otherwise the date as in section 2, followed for the fiscal calendar by ` · FY<year> Q<quarter>` (section 6).
@@ -90,12 +90,13 @@ doubled at one `x` (the business calendar, section 7) and a line can have no tex
 
 `s = font_size / 16`; `W` is `width` if given, else the width of the content area (896 in the conformance set); `(x₀, y₀)` is the top left of the content area, (32, 58).
 
-- the **label column** is `labelWidth = max(180, min(300, the widest label measured at size 12 + 24))`; a label wraps (at spaces and after a slash, never inside a word) to `labelWidth − 24`
-  at size 12 (`timeline-label-long`, `timeline-label-capped`);
-- the **axis** is `width = max(360, W − labelWidth − 16)` wide, starting at `left = x₀ + labelWidth` (so `width: 500` still gives 360 at least, `timeline-narrow`; `width: 1200`, `timeline-width`);
+- the **label column** is a grid (`rendering-grid.md`, section 13): one auto column, as wide as the widest label written on one line (size 12, regular) plus the padding (12 each side), **at least 48 and at most 320**; a label wraps (at spaces and after a slash, never inside a word) to `labelWidth − 24`
+  at size 12 (`timeline-label-long`, `timeline-label-capped`); `projection.options.grid` sets its width, padding, fonts, alignment, colours, stripes and row heights;
+- the **axis** is `width = max(360, W − labelWidth − 16)` wide, starting at `left = x₀ + labelWidth` (so `width: 500` with a label column of 320 still gives 360, `timeline-narrow`; `width: 1200`, `timeline-width`);
 - the **axis line** is at `y₀ + 36` (`y₀ + 52` for the fiscal calendar, which has room for its longer labels);
-- a **row** is `max(42, lines × 18 + 18)` high, its text at `x₀ + 3`, the first baseline at `top + height / 2 − (lines − 1) × 9 + 4`, size 12, line height 18, and under it a **row line**
-  `M x₀,top+height H left+width` (`#e2e8f0`, 1.5 wide); the first row's top is the axis line;
+- a **row** is as tall as its lines and its bar: `max(40, lines × 18 + 18)` (the bar's 22 and 9 of padding each side; the grid's `row_height` replaces it), its text at `x₀ + 12` (left; the alignment of the grid otherwise), the first baseline at `top + (height − lines × 18) / 2 + 9 + 12 × 0.35` for `middle` (the default), size 12, line height 18,
+  and under it a **row line** `M x₀,top+height H left+width` (`#e2e8f0`, 1.5 wide); the first row's top is the axis line. The **bar** is centred in the row: `y = top + (height − 22) / 2`. When the grid has stripes or a row, column or cell background, a rectangle of it is the **first** primitive of the row's item (the whole row for stripes and rows, the label cell for columns and cells);
+- a **header** over the label column is drawn only when `grid.header.visible` is `true`: a box of the label column and the band of the axis (from `y₀` to the axis line), filled with `header.background` (none if not given), the column's `title` in the header's font (size 12, weight 600 by default) and alignment, as one item named after the title (`timeline-grid-header`);
 - the **caption** item, named `Timeline calendar`, is at `(x₀, rows end + 10)`, `labelWidth + width` wide and `lines × 16 + 20` high, its text at `x₀`, the first baseline 28 below the rows, size 11, line height 16, wrapped to `labelWidth + width`.
   Its text is `<Calendar> calendar · <zone> · Intervals are end-exclusive; diamonds are milestones.`, and for the business calendar the sentence ` Non-working weekdays and holidays are excluded.` is added.
 - the **surface** is `labelWidth + width + 16` wide and `(axis − y₀) + rows + (caption lines × 16 + 30)` high.
@@ -131,7 +132,7 @@ drawn). A reference that does not resolve is the error `Timeline dependency does
 The verifier (the timeline rules of `projection-rules.ts`) reports: `DDN-TIMELINE-DATE` (a start that is not an ISO date or zoned timestamp, or an end that is neither
 absent nor one), `DDN-TIMELINE-ORDER` (end before start, compared with `Date.parse`), `DDN-TIMELINE-HOLIDAYS`, `DDN-TIMELINE-RANGE` (a business span over 366,000 days),
 `DDN-TIMELINE-DEPENDENCY` (a reference that is not a relation, or an endpoint that is not one of the records), `DDN-TIMELINE-CALENDAR` (an unknown calendar) and, as a **warning only**,
-`DDN-TIMEZONE-UNKNOWN` (a zone the host does not know). The drawing refuses all of these, including the unknown zone.
+`DDN-TIMEZONE-UNKNOWN` (a zone the host does not know). The drawing refuses all of these, including the unknown zone. The grid settings of the label column are checked as in `rendering-grid.md`, section 9: `DDN-GRID-SIZE`, `DDN-GRID-COLUMN` (only index 0, no field), `DDN-GRID-ROW`, `DDN-GRID-CELL` and, for a span above 1, `DDN-GRID-MERGE` (`The rows of a timeline cannot be merged.`); a cell row beyond the rows is found only by the drawing (the verifier does not count the rows after `filter`).
 
 **Examples in the gallery** (`examples/basics`): `132-timeline-releases` (bars, a milestone and `depends` links that point forward), `133-timeline-zones` (dates and timestamps in `America/New_York` across the change to summer time),
 `134-timeline-business` (the business calendar with two holidays) and `135-timeline-fiscal` (a fiscal year starting in July). Each verifies without a problem. The test `timeline-diagnostics.test.mjs` runs the verifier and the
@@ -141,21 +142,21 @@ drawing on the same source for each rule above.
 
 All come from the conformance cases `timeline-*`, tested by `rendering-timelines.test.mjs`. The content area is (32, 58), 896 wide; the cases have no `style`.
 
-1. **Three intervals** (`timeline-basic`; Design 01-05 to 01-16, Build 01-12 to 02-13, Test 02-02 to 02-27): the labels are short, so `labelWidth = 180`, `left = 212`, `width = 896 − 180 − 16 = 700`,
-   the axis line is at `y = 94`, the rows 42 high at 94, 136, 178 (their bars at y = 104, 146, 188), the span 53 days. Design is the rectangle (212, 104, 145.283, 22) (11 days: `11 / 53 × 700`), Build starts at
-   `212 + 7 / 53 × 700 = 304.453` and Test at `581.811`. The ticks (`n = 6`, `step = 9`) are at 212, 330.868, 449.736, 568.604, 687.472, 806.34 and 912; the caption is at y = 230, 36 high, its text at 248.
-2. **Milestones** (`timeline-milestone`): Kick-off (04-01) is the diamond at x = 212 (points (212,104), (219,115), (212,126), (205,115)); Launch has no end and is the diamond at x = 912.
-3. **Within one day** (`timeline-hours`): the axis reads 09:00 to 16:00 in seven equal parts of 1 h 10 min; Stand-up (09:00–09:30) is 50 wide (`30 / 420 × 700`).
-4. **A zone** (`timeline-newyork`): the same instants as 13:00Z are written 09:00, and the caption names the zone. **A date across summer time** (`timeline-zone-dates`): the ticks 03-07, 03-08, 03-09, 03-10 are at 212, 448.62, 675.38 and 912.
-5. **Fiscal** (`timeline-fiscal`, `fiscal_year_start` 7): every tick text ends ` · FY2026 Q3`; four ticks only (200 each); the axis line is at 110.
-6. **Business** (`timeline-business`; Review 01-05–01-09, Wait 01-09–01-19, Ship 01-19–01-23): 14 working days across 700, so 50 per day: Review 212 to 412, Wait 412 to 712, Ship 712 to 912. With the
-   holidays 01-12 and 01-13 (`timeline-business-holiday`) there are 12 working days, 58.333 per day.
-7. **Dependencies** (`timeline-dependency`): Design to Build is `M357.283,115 h8 V157 H304.453`, and its arrowhead `M298.453,153 L304.453,157 L298.453,161 Z`; the link runs **back** over the bars because Build starts before Design ends.
+1. **Three intervals** (`timeline-basic`; Design 01-05 to 01-16, Build 01-12 to 02-13, Test 02-02 to 02-27): the widest label, `Design`, is 39.346 wide, so `labelWidth = 39.346 + 24 = 63.346`, `left = 95.346`, `width = 896 − 63.346 − 16 = 816.654`,
+   the axis line is at `y = 94`, the rows 40 high at 94, 134, 174 (their bars at y = 103, 143, 183, 22 high), the span 53 days. Design is the rectangle (95.346, 103, 169.494, 22) (11 days: `11 / 53 × 816.654`), Build starts at
+   `95.346 + 7 / 53 × 816.654 = 203.206` and Test at `526.786`; the label `Design` is at x = 44, baseline `94 + 11 + 9 + 4.2 = 118.2`. The ticks (`n = 7`, `step = ⌈53 / 7⌉ = 8`) are at 95.346, 218.615, 341.883, … ; the caption is at y = 224, 36 high, its text at 242.
+2. **Milestones** (`timeline-milestone`): Kick-off (04-01) is the diamond at x = 101.182 (points (101.182,103), (108.182,114), (101.182,125), (94.182,114)); Launch has no end and is the diamond at x = 912.
+3. **Within one day** (`timeline-hours`): the axis reads 09:00 to 16:00 in seven equal parts of one hour (n = 7); Stand-up (09:00–09:30) is `30 / 420 × 803.178 = 57.37` wide.
+4. **A zone** (`timeline-newyork`): the same instants as 13:00Z are written 09:00, and the caption names the zone. **A date across summer time** (`timeline-zone-dates`): the ticks 03-07, 03-08, 03-09, 03-10 are at 109.479, 380.754, 640.725 and 912 (the day of the change is the shortest).
+5. **Fiscal** (`timeline-fiscal`, `fiscal_year_start` 7): every tick text ends ` · FY2026 Q3`; `n = ⌊816.654 / 200⌋ = 4`, `step = 14`: ticks at 01-05, 01-19, 02-02, 02-16 and 02-27 (the text of 02-16 is left out, it would touch the last); the axis line is at 110.
+6. **Business** (`timeline-business`; Review 01-05–01-09, Wait 01-09–01-19, Ship 01-19–01-23): 14 working days across 815.441, so 58.246 per day: Review 96.559 to 329.542, Wait 329.542 to 679.017, Ship 679.017 to 912. With the
+   holidays 01-12 and 01-13 (`timeline-business-holiday`) there are 12 working days.
+7. **Dependencies** (`timeline-dependency`): Design to Build is `M264.84,114 h8 V154 H203.206`, and its arrowhead `M197.206,150 L203.206,154 L197.206,158 Z`; the link runs **back** over the bars because Build starts before Design ends.
 8. **Errors** (`timeline-order-error`, `-date-error`, `-calendar-error`, `-zone-error`): the message alone, as in the other chapters.
 
 ## Open points for the owner's review
 
-1. **The axis ticks are equal parts of the time**, not tidy (every Monday, the 1st of each month, whole hours): `10:10`, `2024-09-01`, `2025-05-03`. The chart date axis was decided the same way (`rendering-chart-line.md`); keep it here too, or choose tidy ticks?
+1. **The axis ticks are equal parts of the time**, not tidy (every Monday, the 1st of each month, whole hours): `09:25`, `2024-07-28`, `2025-02-22`. The chart date axis was decided the same way (`rendering-chart-line.md`); keep it here too, or choose tidy ticks?
 2. **A dependency link runs backward through the bars** when the second bar starts before the first ends (as in the example), and the arrowhead points right even when the line arrives from the right. Route it around, or keep it?
 3. **Positions follow elapsed time**, so the day of a change to summer time is a tick narrower (23 hours). Keep, or draw the wall clock (all days equal)?
 4. **In the business calendar, ticks on non-working days coincide**, so grid lines are doubled at one position and the text of one of them is dropped. Draw ticks only on working days?
@@ -163,4 +164,5 @@ All come from the conformance cases `timeline-*`, tested by `rendering-timelines
 6. **Rows are in the order of the records**, not sorted by start; there is no grouping into lanes, no "today" line and no progress shown. Confirm.
 7. **An unknown time zone is a warning in the verifier but an error in the drawing**, and the drawing's reason is the host's text. Make the verifier an error and fix the text?
 8. **A bar of less than 4 wide is drawn 4 wide**, so a very short interval and a milestone differ (rectangle against diamond). Intended?
-9. **The label column measures at regular weight 12** and draws the same: nothing to fix, but the column is capped at 300 (a longer label wraps). Intended.
+9. **The label column measures at regular weight 12** and draws the same: nothing to fix, but the column is capped at 320 (a longer label wraps). Intended.
+10. **The label column is now a grid with auto sizing** (owner, 2026-12-11): the fixed 180 to 300 width and the 42 high rows are gone, so every timeline picture changed (rows 40 high, the label column as wide as its text). Settings: `rendering-grid.md`, section 13.

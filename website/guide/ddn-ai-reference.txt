@@ -1824,7 +1824,7 @@ opts_matrix.bcg@1=opts_chen.nary@3+{write_data:bool;rows:(refs|strings);columns:
 opts_packet.layout@1=opts_ddn@1+{row_bits:int>=1<=128;bit_origin:"left"|"right"}
 opts_quadrant.chart@1=opts_ddn@1+{x_low:label;x_high:label;y_low:label;y_high:label;q1:label;q2:label;q3:label;q4:label}
 opts_table.records@1=opts_chen.nary@3+{records:(reference|refs);columns:(positive_integer|columns|refs);filter:filters;order:ordering;missing:"error"|"skip"|"gap";grid:grid_settings}
-opts_timeline.basic@1=opts_chen.nary@3+{records:(reference|refs);start:text;end:text;label:text;dependencies:refs;filter:filters;order:ordering;fiscal_year_start:int>=1<=12;calendar:text;timezone:text}
+opts_timeline.basic@1=opts_chen.nary@3+{records:(reference|refs);start:text;end:text;label:text;dependencies:refs;filter:filters;order:ordering;fiscal_year_start:int>=1<=12;calendar:text;timezone:text;grid:grid_settings}
 order_direction="asc"|"desc"
 ordering=list<{key!:id;direction!:"asc"|"desc"}>(0..8)
 ordering_policy={scope:ref_or_text;fields:refs;direction:order_direction}

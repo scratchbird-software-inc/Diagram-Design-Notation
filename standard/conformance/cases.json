@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 564,
+ "count": 575,
  "cases": [
   {
    "name": "001-card-short",
@@ -3579,7 +3579,7 @@
    "rules": [
     "rendering-timelines §5"
    ],
-   "items": 6
+   "items": 5
   },
   {
    "name": "447-timeline-years",
@@ -4522,6 +4522,94 @@
    "title": "A column beyond the matrix is an error",
    "rules": [
     "rendering-grid §11"
+   ],
+   "items": 2
+  },
+  {
+   "name": "565-timeline-grid-wrap",
+   "title": "A long label wraps at the maximum width, rows as tall as their lines",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 6
+  },
+  {
+   "name": "566-timeline-grid-stripes",
+   "title": "Odd and even rows",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 6
+  },
+  {
+   "name": "567-timeline-grid-header",
+   "title": "A header over the label column",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 7
+  },
+  {
+   "name": "568-timeline-grid-widths",
+   "title": "A fixed label column and fixed rows",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 6
+  },
+  {
+   "name": "569-timeline-grid-max",
+   "title": "A maximum width for the label column",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 6
+  },
+  {
+   "name": "570-timeline-grid-align",
+   "title": "Alignment of the labels",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 6
+  },
+  {
+   "name": "571-timeline-grid-overrides",
+   "title": "Colours of a column, a row and a cell, and the font",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 6
+  },
+  {
+   "name": "572-timeline-grid-error-merge",
+   "title": "A merged row is an error",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 2
+  },
+  {
+   "name": "573-timeline-grid-error-column",
+   "title": "A column beyond the label column is an error",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 2
+  },
+  {
+   "name": "574-timeline-grid-error-field",
+   "title": "A column named by a field is an error",
+   "rules": [
+    "rendering-grid §13"
+   ],
+   "items": 2
+  },
+  {
+   "name": "575-timeline-grid-error-cell",
+   "title": "A cell outside the rows is an error",
+   "rules": [
+    "rendering-grid §13"
    ],
    "items": 2
   }

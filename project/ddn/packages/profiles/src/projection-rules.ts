@@ -251,6 +251,7 @@ export function projectionDiagnostics(view: IndexedRecord, records: readonly Ind
         if(options.calendar==='business'&&instants.length&&(Math.max(...instants)-Math.min(...instants))/86400000>366000)issue('DDN-TIMELINE-RANGE','Business counting is bounded to 366000 days');
         for(const reference of arr(options.dependencies)){const dependency=resolve(reference);if(!dependency||dependency.record.category!=='relation')issue('DDN-TIMELINE-DEPENDENCY','Timeline dependencies must resolve to relations');else for(const endpoint of arr(dependency.record.endpoints)){const target=resolve(obj(endpoint).definition,dependency);if(!target||!rows.some(row=>key(target)===row.source.file+'\0'+row.source.id))issue('DDN-TIMELINE-DEPENDENCY','Dependency endpoints must be included timeline records',dependency.ref);}}
         if (options.timezone !== undefined) try { new Intl.DateTimeFormat('en', { timeZone: str(options.timezone) }).format(0); } catch { issue('DDN-TIMEZONE-UNKNOWN', 'Named timezone is unavailable in this host', view.ref, 'warning'); }
+        checkGrid({ kind: 'timeline', columns: 1 });
         if (options.calendar !== undefined && !['gregorian','fiscal','business'].includes(str(options.calendar))) issue('DDN-TIMELINE-CALENDAR', 'Calendar must be gregorian, fiscal or business');
     }
     if (profile.projection === 'fishbone') {

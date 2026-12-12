@@ -109,3 +109,20 @@ test('fiscal and business calendars and the fiscal start verify', async () => {
     assert.equal(bad.report.outcome, 'invalid');
     assert.equal(bad.drawn.opened, false);
 });
+
+test('the grid settings of the label column: the verifier and the drawing find the same faults, and a good grid is accepted', async () => {
+    const ok = await both({rows: PLAN, options: {grid: {stripes: {odd: '#f8fafc'}, header: {visible: true}, columns: [{index: 0, title: 'TASK', width: 140}], cells: [{row: 0, column: 0, align: 'right'}]}}});
+    assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
+    assert.deepEqual(ok.drawn.diagnostics, []);
+    for (const [grid, code, message] of [
+        [{cells: [{row: 0, column: 0, rowspan: 2}]}, 'DDN-GRID-MERGE', 'The rows of a timeline cannot be merged.'],
+        [{columns: [{index: 1, width: 100}]}, 'DDN-GRID-COLUMN', 'A grid column index is beyond the last column.'],
+        [{columns: [{field: 'label', width: 100}]}, 'DDN-GRID-COLUMN', 'The columns of a timeline are named by their index.'],
+        [{cells: [{row: 9, column: 0}]}, undefined, 'A grid cell is outside the grid.'],
+        [{column_width: {mode: 'auto', min: 300, max: 100}}, 'DDN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
+    ]) {
+        const r = await both({rows: PLAN, options: {grid}});
+        if (code) assert.ok(codes(r.report.diagnostics, 'error').includes(code), JSON.stringify(grid) + JSON.stringify(r.report.diagnostics));
+        assert.deepEqual(r.drawn.diagnostics.map(d => d.message), [message], JSON.stringify(grid));
+    }
+});
