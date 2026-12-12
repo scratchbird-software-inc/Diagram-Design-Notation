@@ -1,0 +1,140 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Fast"
+        metadata
+            x_record
+                id "a"
+                row 0
+                column 0
+                items
+                    item
+                        id "conf::s_x"
+                    item
+                        id "conf::s_xy"
+                    item
+                        id "conf::s_xyz"
+
+element "conf::s_x" as "note"
+    with
+        id "conf::s_x"
+        title "X"
+        metadata
+            x_sets
+                item "a"
+
+element "conf::s_xy" as "note"
+    with
+        id "conf::s_xy"
+        title "XY"
+        metadata
+            x_sets
+                item "a"
+                item "b"
+
+element "conf::s_xyz" as "note"
+    with
+        id "conf::s_xyz"
+        title "XYZ"
+        metadata
+            x_sets
+                item "a"
+                item "b"
+                item "c"
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Cheap"
+        metadata
+            x_record
+                id "b"
+                row 0
+                column 1
+                items
+                    item
+                        id "conf::s_xy"
+                    item
+                        id "conf::s_xyz"
+                    item
+                        id "conf::s_yz"
+
+element "conf::s_yz" as "note"
+    with
+        id "conf::s_yz"
+        title "YZ"
+        metadata
+            x_sets
+                item "b"
+                item "c"
+
+element "conf::p3" as "note"
+    with
+        id "conf::p3"
+        title "Good"
+        metadata
+            x_record
+                id "c"
+                row 0
+                column 2
+                items
+                    item
+                        id "conf::s_xyz"
+                    item
+                        id "conf::s_yz"
+                    item
+                        id "conf::s_z"
+
+element "conf::s_z" as "note"
+    with
+        id "conf::s_z"
+        title "Z"
+        metadata
+            x_sets
+                item "c"
+
+view "view" as "panels.venn@1"
+    with
+        id "view"
+        title "A Venn diagram of three sets"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::s_x"
+                item
+                    id "conf::s_xy"
+                item
+                    id "conf::s_xyz"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::s_yz"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::s_z"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Fast"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Cheap"
+                    item
+                        target
+                            id "conf::p3"
+                        kind "text"
+                        title "Good"
+                columns 3
+        background
+            color "#ffffff"

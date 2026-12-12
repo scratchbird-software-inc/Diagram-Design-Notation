@@ -1,0 +1,68 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "A"
+        metadata
+            x_record
+                id "a"
+                row 0
+                column 0
+                items
+                    item
+                        id "conf::c1_1"
+
+element "conf::c1_1" as "note"
+    with
+        id "conf::c1_1"
+        title "a"
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "B"
+        metadata
+            x_record
+                id "b"
+                row 0
+                column 0
+                items
+                    item
+                        id "conf::c2_1"
+
+element "conf::c2_1" as "note"
+    with
+        id "conf::c2_1"
+        title "b"
+
+view "view" as "panels.basic@1"
+    with
+        id "view"
+        title "Two panels in one cell are an error"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::c1_1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::c2_1"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "A"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "B"
+                columns 2
+        background
+            color "#ffffff"

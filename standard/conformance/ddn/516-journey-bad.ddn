@@ -1,0 +1,384 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Order"
+        metadata
+            x_record
+                id "phase-order"
+                row 0
+                column 0
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Actions / order"
+        metadata
+            x_record
+                id "actions-order"
+                row 1
+                column 0
+                items
+                    item
+                        id "conf::c2_1"
+
+element "conf::c2_1" as "note"
+    with
+        id "conf::c2_1"
+        title "actions order"
+        content
+            text "A note."
+
+element "conf::p3" as "note"
+    with
+        id "conf::p3"
+        title "Touchpoints / order"
+        metadata
+            x_record
+                id "touchpoints-order"
+                row 2
+                column 0
+                items
+                    item
+                        id "conf::c3_1"
+
+element "conf::c3_1" as "note"
+    with
+        id "conf::c3_1"
+        title "touchpoints order"
+        content
+            text "A note."
+
+element "conf::p4" as "note"
+    with
+        id "conf::p4"
+        title "Opportunities / order"
+        metadata
+            x_record
+                id "opportunities-order"
+                row 3
+                column 0
+                items
+                    item
+                        id "conf::c4_1"
+
+element "conf::c4_1" as "note"
+    with
+        id "conf::c4_1"
+        title "opportunities order"
+        content
+            text "A note."
+
+element "conf::p5" as "note"
+    with
+        id "conf::p5"
+        title "Ship"
+        metadata
+            x_record
+                id "phase-ship"
+                row 0
+                column 1
+
+element "conf::p6" as "note"
+    with
+        id "conf::p6"
+        title "Actions / ship"
+        metadata
+            x_record
+                id "actions-ship"
+                row 1
+                column 1
+                items
+                    item
+                        id "conf::c6_1"
+
+element "conf::c6_1" as "note"
+    with
+        id "conf::c6_1"
+        title "actions ship"
+        content
+            text "A note."
+
+element "conf::p7" as "note"
+    with
+        id "conf::p7"
+        title "Touchpoints / ship"
+        metadata
+            x_record
+                id "touchpoints-ship"
+                row 2
+                column 1
+                items
+                    item
+                        id "conf::c7_1"
+
+element "conf::c7_1" as "note"
+    with
+        id "conf::c7_1"
+        title "touchpoints ship"
+        content
+            text "A note."
+
+element "conf::p8" as "note"
+    with
+        id "conf::p8"
+        title "Opportunities / ship"
+        metadata
+            x_record
+                id "opportunities-ship"
+                row 3
+                column 1
+                items
+                    item
+                        id "conf::c8_1"
+
+element "conf::c8_1" as "note"
+    with
+        id "conf::c8_1"
+        title "opportunities ship"
+        content
+            text "A note."
+
+element "conf::p9" as "note"
+    with
+        id "conf::p9"
+        title "Receive"
+        metadata
+            x_record
+                id "phase-receive"
+                row 0
+                column 2
+
+element "conf::p10" as "note"
+    with
+        id "conf::p10"
+        title "Actions / receive"
+        metadata
+            x_record
+                id "actions-receive"
+                row 1
+                column 2
+                items
+                    item
+                        id "conf::c10_1"
+
+element "conf::c10_1" as "note"
+    with
+        id "conf::c10_1"
+        title "actions receive"
+        content
+            text "A note."
+
+element "conf::p11" as "note"
+    with
+        id "conf::p11"
+        title "Touchpoints / receive"
+        metadata
+            x_record
+                id "touchpoints-receive"
+                row 2
+                column 2
+                items
+                    item
+                        id "conf::c11_1"
+
+element "conf::c11_1" as "note"
+    with
+        id "conf::c11_1"
+        title "touchpoints receive"
+        content
+            text "A note."
+
+element "conf::p12" as "note"
+    with
+        id "conf::p12"
+        title "Opportunities / receive"
+        metadata
+            x_record
+                id "opportunities-receive"
+                row 3
+                column 2
+                items
+                    item
+                        id "conf::c12_1"
+
+element "conf::c12_1" as "note"
+    with
+        id "conf::c12_1"
+        title "opportunities receive"
+        content
+            text "A note."
+
+element "conf::p13" as "note"
+    with
+        id "conf::p13"
+        title "Emotions"
+        metadata
+            x_record
+                id "emotions"
+                row 4
+                column 0
+                colspan 3
+                items
+                    item
+                        id "conf::c13_1"
+                    item
+                        id "conf::c13_2"
+                    item
+                        id "conf::c13_3"
+
+element "conf::c13_1" as "note"
+    with
+        id "conf::c13_1"
+        title "Mood order"
+        metadata
+            x_record
+                phase "order"
+                value 4
+
+element "conf::c13_2" as "note"
+    with
+        id "conf::c13_2"
+        title "Mood ship"
+        metadata
+            x_record
+                phase "ship"
+                value 9
+
+element "conf::c13_3" as "note"
+    with
+        id "conf::c13_3"
+        title "Mood receive"
+        metadata
+            x_record
+                phase "receive"
+                value 5
+
+view "view" as "panels.journey@1"
+    with
+        id "view"
+        title "An emotion that is not 1 to 5 is an error"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::c2_1"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::c3_1"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::c4_1"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::c6_1"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::c7_1"
+                item
+                    id "conf::p8"
+                item
+                    id "conf::c8_1"
+                item
+                    id "conf::p9"
+                item
+                    id "conf::p10"
+                item
+                    id "conf::c10_1"
+                item
+                    id "conf::p11"
+                item
+                    id "conf::c11_1"
+                item
+                    id "conf::p12"
+                item
+                    id "conf::c12_1"
+                item
+                    id "conf::p13"
+                item
+                    id "conf::c13_1"
+                item
+                    id "conf::c13_2"
+                item
+                    id "conf::c13_3"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Order"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Actions / order"
+                    item
+                        target
+                            id "conf::p3"
+                        kind "text"
+                        title "Touchpoints / order"
+                    item
+                        target
+                            id "conf::p4"
+                        kind "text"
+                        title "Opportunities / order"
+                    item
+                        target
+                            id "conf::p5"
+                        kind "text"
+                        title "Ship"
+                    item
+                        target
+                            id "conf::p6"
+                        kind "text"
+                        title "Actions / ship"
+                    item
+                        target
+                            id "conf::p7"
+                        kind "text"
+                        title "Touchpoints / ship"
+                    item
+                        target
+                            id "conf::p8"
+                        kind "text"
+                        title "Opportunities / ship"
+                    item
+                        target
+                            id "conf::p9"
+                        kind "text"
+                        title "Receive"
+                    item
+                        target
+                            id "conf::p10"
+                        kind "text"
+                        title "Actions / receive"
+                    item
+                        target
+                            id "conf::p11"
+                        kind "text"
+                        title "Touchpoints / receive"
+                    item
+                        target
+                            id "conf::p12"
+                        kind "text"
+                        title "Opportunities / receive"
+                    item
+                        target
+                            id "conf::p13"
+                        kind "text"
+                        title "Emotions"
+                columns 3
+        background
+            color "#ffffff"

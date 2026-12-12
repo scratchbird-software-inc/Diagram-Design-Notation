@@ -1,0 +1,105 @@
+version ddn-next-1
+
+element "p1" as "note"
+    with
+        id "p1"
+        title "Political"
+        metadata
+            x_record
+                id "political"
+                items
+                    item
+                        id "c1_1"
+
+element "c1_1" as "note"
+    with
+        id "c1_1"
+        title "Permits"
+        content
+            text "A street permit is renewed every spring."
+
+element "p2" as "note"
+    with
+        id "p2"
+        title "Economic"
+        metadata
+            x_record
+                id "economic"
+                items
+                    item
+                        id "c2_1"
+
+element "c2_1" as "note"
+    with
+        id "c2_1"
+        title "Prices"
+        content
+            text "Beans cost more each year."
+
+element "p3" as "note"
+    with
+        id "p3"
+        title "Social"
+        metadata
+            x_record
+                id "social"
+                items
+                    item
+                        id "c3_1"
+
+element "c3_1" as "note"
+    with
+        id "c3_1"
+        title "Habits"
+        content
+            text "More people work from cafes."
+
+element "p4" as "note"
+    with
+        id "p4"
+        title "Technological"
+        metadata
+            x_record
+                id "technological"
+                items
+                    item
+                        id "c4_1"
+
+element "c4_1" as "note"
+    with
+        id "c4_1"
+        title "Payments"
+        content
+            text "Most customers pay by phone."
+
+view "view" as "canvas.pest@1"
+    with
+        id "view"
+        title "Market forces for a coffee cart (PEST)"
+        selection
+            include empty list
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "p1"
+                        kind "text"
+                        title "Political"
+                    item
+                        target
+                            id "p2"
+                        kind "text"
+                        title "Economic"
+                    item
+                        target
+                            id "p3"
+                        kind "text"
+                        title "Social"
+                    item
+                        target
+                            id "p4"
+                        kind "text"
+                        title "Technological"
+        background
+            color "#ffffff"

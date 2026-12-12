@@ -1,0 +1,184 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Key partners"
+        metadata
+            x_record
+                id "kp"
+                items
+                    item
+                        id "conf::c1_1"
+
+element "conf::c1_1" as "note"
+    with
+        id "conf::c1_1"
+        title "Note 1"
+        content
+            text "Something to remember here."
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Key activities"
+        metadata
+            x_record
+                id "ka"
+
+element "conf::p3" as "note"
+    with
+        id "conf::p3"
+        title "Key resources"
+        metadata
+            x_record
+                id "kr"
+
+element "conf::p4" as "note"
+    with
+        id "conf::p4"
+        title "Value proposition"
+        metadata
+            x_record
+                id "vp"
+                items
+                    item
+                        id "conf::c4_1"
+
+element "conf::c4_1" as "note"
+    with
+        id "conf::c4_1"
+        title "Note 4"
+        content
+            text "Something to remember here."
+
+element "conf::p5" as "note"
+    with
+        id "conf::p5"
+        title "Customer relationships"
+        metadata
+            x_record
+                id "cr"
+
+element "conf::p6" as "note"
+    with
+        id "conf::p6"
+        title "Channels"
+        metadata
+            x_record
+                id "ch"
+
+element "conf::p7" as "note"
+    with
+        id "conf::p7"
+        title "Customer segments"
+        metadata
+            x_record
+                id "cs"
+                items
+                    item
+                        id "conf::c7_1"
+
+element "conf::c7_1" as "note"
+    with
+        id "conf::c7_1"
+        title "Note 7"
+        content
+            text "Something to remember here."
+
+element "conf::p8" as "note"
+    with
+        id "conf::p8"
+        title "Cost structure"
+        metadata
+            x_record
+                id "cost"
+
+element "conf::p9" as "note"
+    with
+        id "conf::p9"
+        title "Revenue streams"
+        metadata
+            x_record
+                id "rev"
+
+view "view" as "canvas.bmc@1"
+    with
+        id "view"
+        title "A business model canvas with content and a renamed block"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::c1_1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::c4_1"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::c7_1"
+                item
+                    id "conf::p8"
+                item
+                    id "conf::p9"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Key partners"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Key activities"
+                    item
+                        target
+                            id "conf::p3"
+                        kind "text"
+                        title "Key resources"
+                    item
+                        target
+                            id "conf::p4"
+                        kind "text"
+                        title "WHY US"
+                    item
+                        target
+                            id "conf::p5"
+                        kind "text"
+                        title "Customer relationships"
+                    item
+                        target
+                            id "conf::p6"
+                        kind "text"
+                        title "Channels"
+                    item
+                        target
+                            id "conf::p7"
+                        kind "text"
+                        title "Customer segments"
+                    item
+                        target
+                            id "conf::p8"
+                        kind "text"
+                        title "Cost structure"
+                    item
+                        target
+                            id "conf::p9"
+                        kind "text"
+                        title "Revenue streams"
+        background
+            color "#ffffff"

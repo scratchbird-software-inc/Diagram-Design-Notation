@@ -1,0 +1,141 @@
+version ddn-next-1
+
+element "p1" as "note"
+    with
+        id "p1"
+        title "Goals"
+        metadata
+            x_record
+                id "goals"
+                row 0
+                column 0
+                rowspan 2
+                items
+                    item
+                        id "c1_1"
+                    item
+                        id "c1_2"
+
+element "c1_1" as "note"
+    with
+        id "c1_1"
+        title "Ship the beta"
+        content
+            text "By the end of the quarter, with the two pilot customers."
+
+element "c1_2" as "note"
+    with
+        id "c1_2"
+        title "Cut costs"
+        content
+            text "Ten percent, mostly hosting."
+
+element "p2" as "note"
+    with
+        id "p2"
+        title "Risks"
+        metadata
+            x_record
+                id "risks"
+                row 0
+                column 1
+                items
+                    item
+                        id "c2_1"
+
+element "c2_1" as "note"
+    with
+        id "c2_1"
+        title "Staffing"
+        content
+            text "One engineer leaves in March."
+
+element "p3" as "note"
+    with
+        id "p3"
+        title "Dependencies"
+        metadata
+            x_record
+                id "deps"
+                row 1
+                column 1
+                items
+                    item
+                        id "c3_1"
+                    item
+                        id "c3_2"
+
+element "c3_1" as "note"
+    with
+        id "c3_1"
+        title "Billing API"
+
+element "c3_2" as "note"
+    with
+        id "c3_2"
+        title "Legal review"
+        content
+            text "Needed before the pilot."
+
+element "p4" as "note"
+    with
+        id "p4"
+        title "Plan"
+        metadata
+            x_record
+                id "plan"
+                row 2
+                column 0
+                colspan 2
+                items
+                    item
+                        id "c4_1"
+                    item
+                        id "c4_2"
+
+element "c4_1" as "note"
+    with
+        id "c4_1"
+        title "Phase 1"
+        content
+            text "Build."
+
+element "c4_2" as "note"
+    with
+        id "c4_2"
+        title "Phase 2"
+        content
+            text "Pilot, then review."
+
+view "view" as "panels.basic@1"
+    with
+        id "view"
+        title "Quarter plan: goals, risks and the work, in a grid"
+        selection
+            include empty list
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "p1"
+                        kind "text"
+                        title "Goals"
+                    item
+                        target
+                            id "p2"
+                        kind "text"
+                        title "Risks"
+                    item
+                        target
+                            id "p3"
+                        kind "text"
+                        title "Dependencies"
+                    item
+                        target
+                            id "p4"
+                        kind "text"
+                        title "Plan"
+                columns 2
+        background
+            color "#ffffff"

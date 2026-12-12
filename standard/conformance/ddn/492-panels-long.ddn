@@ -1,0 +1,66 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "A heading that is long enough to need more than one line in a panel"
+        metadata
+            x_record
+                id "long"
+                items
+                    item
+                        id "conf::c1_1"
+
+element "conf::c1_1" as "note"
+    with
+        id "conf::c1_1"
+        title "Item"
+        content
+            text "A body text that runs on and on, with many words, so that it wraps over several lines inside the panel and the row has to grow to hold all of it."
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Short"
+        metadata
+            x_record
+                id "short"
+                items
+                    item
+                        id "conf::c2_1"
+
+element "conf::c2_1" as "note"
+    with
+        id "conf::c2_1"
+        title "x"
+
+view "view" as "panels.basic@1"
+    with
+        id "view"
+        title "A long title and a long text make the panel taller"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::c1_1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::c2_1"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "A heading that is long enough to need more than one line in a panel"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Short"
+                columns 2
+        background
+            color "#ffffff"

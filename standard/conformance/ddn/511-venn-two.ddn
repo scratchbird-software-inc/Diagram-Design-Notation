@@ -1,0 +1,89 @@
+version ddn-next-1
+
+element "conf::p1" as "note"
+    with
+        id "conf::p1"
+        title "Designers"
+        metadata
+            x_record
+                id "a"
+                row 0
+                column 0
+                items
+                    item
+                        id "conf::s_ada"
+                    item
+                        id "conf::s_grace"
+
+element "conf::s_ada" as "note"
+    with
+        id "conf::s_ada"
+        title "Ada"
+        metadata
+            x_sets
+                item "a"
+
+element "conf::s_grace" as "note"
+    with
+        id "conf::s_grace"
+        title "Grace"
+        metadata
+            x_sets
+                item "a"
+                item "b"
+
+element "conf::p2" as "note"
+    with
+        id "conf::p2"
+        title "Engineers"
+        metadata
+            x_record
+                id "b"
+                row 0
+                column 1
+                items
+                    item
+                        id "conf::s_grace"
+                    item
+                        id "conf::s_edsger"
+
+element "conf::s_edsger" as "note"
+    with
+        id "conf::s_edsger"
+        title "Edsger"
+        metadata
+            x_sets
+                item "b"
+
+view "view" as "panels.venn@1"
+    with
+        id "view"
+        title "A Venn diagram of two sets"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::s_ada"
+                item
+                    id "conf::s_grace"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::s_edsger"
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "conf::p1"
+                        kind "text"
+                        title "Designers"
+                    item
+                        target
+                            id "conf::p2"
+                        kind "text"
+                        title "Engineers"
+                columns 2
+        background
+            color "#ffffff"

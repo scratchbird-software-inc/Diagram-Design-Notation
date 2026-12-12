@@ -1,0 +1,122 @@
+version ddn-next-1
+
+element "p1" as "note"
+    with
+        id "p1"
+        title "Orders per day"
+        metadata
+            x_record
+                id "chart"
+                row 0
+                column 0
+
+element "p2" as "note"
+    with
+        id "p2"
+        title "Reading"
+        metadata
+            x_record
+                id "reading"
+                row 0
+                column 1
+                items
+                    item
+                        id "c2_1"
+                    item
+                        id "c2_2"
+
+element "c2_1" as "note"
+    with
+        id "c2_1"
+        title "Peak"
+        content
+            text "Tuesday is the busiest day."
+
+element "c2_2" as "note"
+    with
+        id "c2_2"
+        title "Quiet"
+        content
+            text "Monday is the quietest."
+
+element "q1" as "note"
+    with
+        id "q1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 3
+
+element "q2" as "note"
+    with
+        id "q2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 7
+
+element "q3" as "note"
+    with
+        id "q3"
+        title "Wed"
+        metadata
+            x_record
+                label "Wed"
+                value 5
+
+element "q4" as "note"
+    with
+        id "q4"
+        title "Thu"
+        metadata
+            x_record
+                label "Thu"
+                value 6
+
+view "view" as "panels.composed@1"
+    with
+        id "view"
+        title "A chart beside its reading"
+        selection
+            include empty list
+        projection
+            options
+                panels
+                    item
+                        target
+                            id "child"
+                        kind "view"
+                        title "Orders per day"
+                    item
+                        target
+                            id "p2"
+                        kind "text"
+                        title "Reading"
+                columns 2
+        background
+            color "#ffffff"
+
+view "child" as "chart.basic@1"
+    with
+        id "child"
+        title "Orders"
+        selection
+            include empty list
+        projection
+            options
+                records
+                    item
+                        id "q1"
+                    item
+                        id "q2"
+                    item
+                        id "q3"
+                    item
+                        id "q4"
+                mark "bar"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+        background
+            color "#ffffff"
