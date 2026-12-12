@@ -1,0 +1,33 @@
+import type { Json } from '../../types/src/core.js';
+import { isRecord } from './schema-core.js';
+/**
+ * The rules of the grid settings (rendering-grid.md): sizes, columns, rows, cells and merges, for a panel grid, a record table or a matrix. `issue` reports one problem;
+ * `shape` says what the grid is and what is known of it (the number of columns and rows, the fields of a table, the panel ids of a panel grid).
+ */
+export interface GridShape { kind: 'panels' | 'table' | 'matrix'; columns?: number; rows?: number; ids?: Set<string>; fields?: readonly string[] }
+const obj = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
+const arr = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
+const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const str = (v: unknown): string => typeof v === 'string' ? v : '';
+export function gridRules(raw: unknown, shape: GridShape, issue: (code: string, message: string) => void): void {
+    const grid = obj(raw), gridColumns = arr(grid.columns).map(obj), gridRows = arr(grid.rows).map(obj), gridCells = arr(grid.cells).map(obj);
+    const badSize = (value: Json | undefined) => { if (!value || typeof value !== 'object' || Array.isArray(value)) return false; const z = value as Record<string, Json>; return z.mode === 'fixed' && !(num(z.value) && z.value > 0) || num(z.min) && num(z.max) && z.min > z.max; };
+    if ([grid.column_width, grid.row_height, obj(grid.header).height, obj(grid.row_header).width, ...gridColumns.map(c => c.width), ...gridRows.map(r => r.height)].some(badSize) || gridColumns.some(c => num(c.min_width) && num(c.max_width) && c.min_width > c.max_width)) issue('DDN-GRID-SIZE', 'A grid size needs a positive value when fixed and a minimum that is not above its maximum');
+    const byIndex = gridColumns.filter(c => c.index !== undefined), byField = gridColumns.filter(c => c.field !== undefined);
+    if (shape.kind !== 'table' && byField.length || gridColumns.some(c => c.index === undefined && c.field === undefined)) issue('DDN-GRID-COLUMN', 'The columns of a panel grid and of a matrix are named by their index, those of a table by an index or a field');
+    else if (byIndex.some((c, i) => !num(c.index) || shape.columns !== undefined && c.index >= shape.columns || byIndex.findIndex(d => d.index === c.index) !== i) || byField.some((c, i) => byField.findIndex(d => d.field === c.field) !== i || shape.fields !== undefined && !shape.fields.includes(str(c.field)))) issue('DDN-GRID-COLUMN', 'A grid column needs a distinct index inside the grid columns, or a distinct field that is a column of the table');
+    if (gridRows.some((r, i) => gridRows.findIndex(d => d.index === r.index) !== i || shape.rows !== undefined && num(r.index) && r.index >= shape.rows)) issue('DDN-GRID-ROW', 'A grid row needs a distinct index inside the rows');
+    if (shape.kind === 'panels') {
+        if (gridCells.some((c, i) => !(shape.ids ?? new Set<string>()).has(str(c.id)) || c.row !== undefined || c.column !== undefined || gridCells.findIndex(d => d.id === c.id) !== i)) issue('DDN-GRID-CELL', 'A grid cell must name one panel of the grid by its id, once');
+        return;
+    }
+    if (gridCells.some(c => !num(c.row) || !num(c.column) || c.id !== undefined || shape.rows !== undefined && c.row >= shape.rows || shape.columns !== undefined && c.column >= shape.columns) || gridCells.some((c, i) => gridCells.findIndex(d => d.row === c.row && d.column === c.column) !== i)) issue('DDN-GRID-CELL', 'A grid cell is named by a row and a column inside the grid, once');
+    const taken = new Set<string>();
+    for (const c of gridCells) {
+        if (!num(c.row) || !num(c.column)) continue;
+        const rowspan = num(c.rowspan) ? c.rowspan : 1, colspan = num(c.colspan) ? c.colspan : 1;
+        if (rowspan === 1 && colspan === 1) continue;
+        if (shape.rows !== undefined && c.row + rowspan > shape.rows || shape.columns !== undefined && c.column + colspan > shape.columns) { issue('DDN-GRID-MERGE', 'A merged cell goes beyond the grid'); continue; }
+        for (let r = c.row; r < c.row + rowspan; r++) for (let k = c.column; k < c.column + colspan; k++) { const place = r + ':' + k; if (taken.has(place)) issue('DDN-GRID-MERGE', 'Merged cells overlap'); taken.add(place); }
+    }
+}

@@ -1,0 +1,98 @@
+version ddn-next-1
+
+element "plan" as "dataset"
+    with
+        id "plan"
+        title "Sprint plan"
+        data
+            columns
+                item
+                    id "task"
+                    label "Task"
+                item
+                    id "owner"
+                    label "Owner"
+                item
+                    id "status"
+                    label "Status"
+                item
+                    id "hours"
+                    label "Hours"
+                    alignment "rt"
+                item
+                    id "notes"
+                    label "Notes"
+            rows
+                item
+                    item "Design the billing screen"
+                    item "Ada"
+                    item "Done"
+                    item "12"
+                    item "Reviewed with the pilot customers."
+                item
+                    item "Build the import"
+                    item "Grace"
+                    item "In progress"
+                    item "30"
+                    item "Waiting for the sample files."
+                item
+                    item "Write the export"
+                    item "Edsger"
+                    item "To do"
+                    item "8"
+                    item "Depends on the import."
+                item
+                    item "Test the release"
+                    item "Barbara"
+                    item "To do"
+                    item "16"
+                    item "Two people, one week."
+
+view "view" as "table.records@1"
+    with
+        id "view"
+        title "Sprint plan as a styled table with a merged cell"
+        selection
+            include empty list
+        projection
+            options
+                records
+                    item
+                        id "plan"
+                grid
+                    header
+                        font
+                            size 15
+                            weight 700
+                            color "#ffffff"
+                        background "#1e3a8a"
+                        valign "middle"
+                        height 34
+                    stripes
+                        odd "#ffffff"
+                        even "#eff6ff"
+                    borders
+                        color "#bfdbfe"
+                        width 1
+                    columns
+                        item
+                            field "task"
+                            width
+                                mode "auto"
+                                max 200
+                        item
+                            field "status"
+                            align "center"
+                        item
+                            field "hours"
+                            align "right"
+                    cells
+                        item
+                            row 0
+                            column 4
+                            rowspan 2
+                            valign "middle"
+                    font
+                        color "#1e293b"
+        background
+            color "#ffffff"

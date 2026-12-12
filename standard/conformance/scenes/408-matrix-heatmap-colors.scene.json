@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 614,
-    "height": 433
+    "width": 471.611,
+    "height": 379
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 614,
-      "height": 433
+      "width": 471.611,
+      "height": 379
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,403H594",
+     "d": "M20,349H451.611",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "matrix.heatmap@1",
        "x": 20,
-       "y": 421,
+       "y": 367,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -102,8 +102,8 @@
    "bounds": {
     "x": 32,
     "y": 58,
-    "width": 230,
-    "height": 75
+    "width": 174.611,
+    "height": 43
    },
    "transform": [
     1,
@@ -119,8 +119,8 @@
      "bounds": {
       "x": 32,
       "y": 58,
-      "width": 230,
-      "height": 75
+      "width": 174.611,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -135,8 +135,8 @@
      "runs": [
       {
        "text": "DECLARED CELL ENCODING",
-       "x": 48,
-       "y": 86,
+       "x": 44,
+       "y": 82.35,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -152,10 +152,10 @@
    "target": "conf::col1",
    "layer": "content",
    "bounds": {
-    "x": 262,
+    "x": 206.611,
     "y": 58,
-    "width": 160,
-    "height": 75
+    "width": 48,
+    "height": 43
    },
    "transform": [
     1,
@@ -169,10 +169,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 262,
+      "x": 206.611,
       "y": 58,
-      "width": 160,
-      "height": 75
+      "width": 48,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -187,8 +187,8 @@
      "runs": [
       {
        "text": "Q1",
-       "x": 274,
-       "y": 86,
+       "x": 218.611,
+       "y": 84.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
@@ -204,10 +204,10 @@
    "target": "conf::col2",
    "layer": "content",
    "bounds": {
-    "x": 422,
+    "x": 254.611,
     "y": 58,
-    "width": 160,
-    "height": 75
+    "width": 100.46,
+    "height": 43
    },
    "transform": [
     1,
@@ -221,10 +221,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 422,
+      "x": 254.611,
       "y": 58,
-      "width": 160,
-      "height": 75
+      "width": 100.46,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -239,8 +239,8 @@
      "runs": [
       {
        "text": "Q2",
-       "x": 434,
-       "y": 86,
+       "x": 266.611,
+       "y": 84.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
@@ -257,9 +257,9 @@
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 133,
-    "width": 230,
-    "height": 62
+    "y": 101,
+    "width": 174.611,
+    "height": 43
    },
    "transform": [
     1,
@@ -274,9 +274,9 @@
      "kind": "rect",
      "bounds": {
       "x": 32,
-      "y": 133,
-      "width": 230,
-      "height": 62
+      "y": 101,
+      "width": 174.611,
+      "height": 43
      },
      "paint": {
       "fill": "#ffffff",
@@ -291,8 +291,60 @@
      "runs": [
       {
        "text": "North",
-       "x": 46,
-       "y": 169,
+       "x": 44,
+       "y": 127.05,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::row2",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 144,
+    "width": 174.611,
+    "height": 43
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 144,
+      "width": 174.611,
+      "height": 43
+     },
+     "paint": {
+      "fill": "#f5f7fb",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "South",
+       "x": 44,
+       "y": 170.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
@@ -308,10 +360,10 @@
    "target": "conf::cell1",
    "layer": "content",
    "bounds": {
-    "x": 262,
-    "y": 133,
-    "width": 160,
-    "height": 62
+    "x": 206.611,
+    "y": 101,
+    "width": 48,
+    "height": 43
    },
    "transform": [
     1,
@@ -325,10 +377,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 262,
-      "y": 133,
-      "width": 160,
-      "height": 62
+      "x": 206.611,
+      "y": 101,
+      "width": 48,
+      "height": 43
      },
      "paint": {
       "fill": "rgb(246,225,178)",
@@ -343,14 +395,14 @@
      "runs": [
       {
        "text": "1",
-       "x": 342,
-       "y": 168.55,
+       "x": 230.611,
+       "y": 127.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
         "fill": "#1f2933",
-        "text-anchor": "middle",
-        "font-weight": 600
+        "font-weight": 600,
+        "text-anchor": "middle"
        }
       }
      ]
@@ -361,10 +413,10 @@
    "target": "conf::cell2",
    "layer": "content",
    "bounds": {
-    "x": 422,
-    "y": 133,
-    "width": 160,
-    "height": 62
+    "x": 254.611,
+    "y": 101,
+    "width": 100.46,
+    "height": 43
    },
    "transform": [
     1,
@@ -378,10 +430,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 422,
-      "y": 133,
-      "width": 160,
-      "height": 62
+      "x": 254.611,
+      "y": 101,
+      "width": 100.46,
+      "height": 43
      },
      "paint": {
       "fill": "rgb(221,172,115)",
@@ -396,66 +448,14 @@
      "runs": [
       {
        "text": "4",
-       "x": 502,
-       "y": 168.55,
+       "x": 304.841,
+       "y": 127.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
         "fill": "#1f2933",
-        "text-anchor": "middle",
-        "font-weight": 600
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "target": "conf::row2",
-   "layer": "content",
-   "bounds": {
-    "x": 32,
-    "y": 195,
-    "width": 230,
-    "height": 62
-   },
-   "transform": [
-    1,
-    0,
-    0,
-    1,
-    0,
-    0
-   ],
-   "primitives": [
-    {
-     "kind": "rect",
-     "bounds": {
-      "x": 32,
-      "y": 195,
-      "width": 230,
-      "height": 62
-     },
-     "paint": {
-      "fill": "#f5f7fb",
-      "stroke": "#cbd5e1",
-      "stroke-width": 1,
-      "rx": 0,
-      "ry": 0
-     }
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "South",
-       "x": 46,
-       "y": 231,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 13,
-        "fill": "#1f2933",
-        "font-weight": 600
+        "font-weight": 600,
+        "text-anchor": "middle"
        }
       }
      ]
@@ -466,10 +466,10 @@
    "target": "conf::cell3",
    "layer": "content",
    "bounds": {
-    "x": 262,
-    "y": 195,
-    "width": 160,
-    "height": 62
+    "x": 206.611,
+    "y": 144,
+    "width": 48,
+    "height": 43
    },
    "transform": [
     1,
@@ -483,10 +483,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 262,
-      "y": 195,
-      "width": 160,
-      "height": 62
+      "x": 206.611,
+      "y": 144,
+      "width": 48,
+      "height": 43
      },
      "paint": {
       "fill": "rgb(180,83,9)",
@@ -501,14 +501,14 @@
      "runs": [
       {
        "text": "9",
-       "x": 342,
-       "y": 230.55,
+       "x": 230.611,
+       "y": 170.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
         "fill": "#ffffff",
-        "text-anchor": "middle",
-        "font-weight": 600
+        "font-weight": 600,
+        "text-anchor": "middle"
        }
       }
      ]
@@ -519,10 +519,10 @@
    "target": "conf::row2",
    "layer": "content",
    "bounds": {
-    "x": 422,
-    "y": 195,
-    "width": 160,
-    "height": 62
+    "x": 254.611,
+    "y": 144,
+    "width": 100.46,
+    "height": 43
    },
    "transform": [
     1,
@@ -536,10 +536,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 422,
-      "y": 195,
-      "width": 160,
-      "height": 62
+      "x": 254.611,
+      "y": 144,
+      "width": 100.46,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -554,14 +554,14 @@
      "runs": [
       {
        "text": "— no record",
-       "x": 502,
-       "y": 230.55,
+       "x": 304.841,
+       "y": 170.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
         "fill": "#1f2933",
-        "text-anchor": "middle",
-        "font-weight": 600
+        "font-weight": 600,
+        "text-anchor": "middle"
        }
       }
      ]
@@ -572,9 +572,9 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 262,
-    "y": 275,
-    "width": 320,
+    "x": 206.611,
+    "y": 205,
+    "width": 148.46,
     "height": 44
    },
    "transform": [
@@ -589,9 +589,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 262,
-      "y": 275,
-      "width": 4.913,
+      "x": 206.611,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -605,9 +605,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 266.813,
-      "y": 275,
-      "width": 4.913,
+      "x": 208.743,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -621,9 +621,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 271.625,
-      "y": 275,
-      "width": 4.913,
+      "x": 210.875,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -637,9 +637,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 276.438,
-      "y": 275,
-      "width": 4.913,
+      "x": 213.008,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -653,9 +653,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 281.25,
-      "y": 275,
-      "width": 4.913,
+      "x": 215.14,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -669,9 +669,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 286.063,
-      "y": 275,
-      "width": 4.913,
+      "x": 217.272,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -685,9 +685,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 290.875,
-      "y": 275,
-      "width": 4.913,
+      "x": 219.404,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -701,9 +701,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 295.688,
-      "y": 275,
-      "width": 4.913,
+      "x": 221.536,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -717,9 +717,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 300.5,
-      "y": 275,
-      "width": 4.913,
+      "x": 223.669,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -733,9 +733,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 305.313,
-      "y": 275,
-      "width": 4.913,
+      "x": 225.801,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -749,9 +749,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 310.125,
-      "y": 275,
-      "width": 4.913,
+      "x": 227.933,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -765,9 +765,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 314.938,
-      "y": 275,
-      "width": 4.913,
+      "x": 230.065,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -781,9 +781,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 319.75,
-      "y": 275,
-      "width": 4.913,
+      "x": 232.197,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -797,9 +797,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 324.563,
-      "y": 275,
-      "width": 4.913,
+      "x": 234.329,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -813,9 +813,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 329.375,
-      "y": 275,
-      "width": 4.913,
+      "x": 236.462,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -829,9 +829,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 334.188,
-      "y": 275,
-      "width": 4.913,
+      "x": 238.594,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -845,9 +845,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 339,
-      "y": 275,
-      "width": 4.913,
+      "x": 240.726,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -861,9 +861,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 343.813,
-      "y": 275,
-      "width": 4.913,
+      "x": 242.858,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -877,9 +877,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 348.625,
-      "y": 275,
-      "width": 4.913,
+      "x": 244.99,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -893,9 +893,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 353.438,
-      "y": 275,
-      "width": 4.913,
+      "x": 247.123,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -909,9 +909,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 358.25,
-      "y": 275,
-      "width": 4.913,
+      "x": 249.255,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -925,9 +925,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 363.063,
-      "y": 275,
-      "width": 4.913,
+      "x": 251.387,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -941,9 +941,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 367.875,
-      "y": 275,
-      "width": 4.913,
+      "x": 253.519,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -957,9 +957,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 372.688,
-      "y": 275,
-      "width": 4.913,
+      "x": 255.651,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -973,9 +973,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 377.5,
-      "y": 275,
-      "width": 4.913,
+      "x": 257.784,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -989,9 +989,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 382.313,
-      "y": 275,
-      "width": 4.913,
+      "x": 259.916,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1005,9 +1005,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 387.125,
-      "y": 275,
-      "width": 4.913,
+      "x": 262.048,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1021,9 +1021,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 391.938,
-      "y": 275,
-      "width": 4.913,
+      "x": 264.18,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1037,9 +1037,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 396.75,
-      "y": 275,
-      "width": 4.913,
+      "x": 266.312,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1053,9 +1053,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 401.563,
-      "y": 275,
-      "width": 4.913,
+      "x": 268.444,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1069,9 +1069,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 406.375,
-      "y": 275,
-      "width": 4.913,
+      "x": 270.577,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1085,9 +1085,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 411.188,
-      "y": 275,
-      "width": 4.913,
+      "x": 272.709,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1101,9 +1101,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 416,
-      "y": 275,
-      "width": 4.913,
+      "x": 274.841,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1117,9 +1117,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 420.813,
-      "y": 275,
-      "width": 4.913,
+      "x": 276.973,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1133,9 +1133,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 425.625,
-      "y": 275,
-      "width": 4.913,
+      "x": 279.105,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1149,9 +1149,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 430.438,
-      "y": 275,
-      "width": 4.913,
+      "x": 281.238,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1165,9 +1165,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 435.25,
-      "y": 275,
-      "width": 4.913,
+      "x": 283.37,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1181,9 +1181,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 440.063,
-      "y": 275,
-      "width": 4.913,
+      "x": 285.502,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1197,9 +1197,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 444.875,
-      "y": 275,
-      "width": 4.913,
+      "x": 287.634,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1213,9 +1213,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 449.688,
-      "y": 275,
-      "width": 4.913,
+      "x": 289.766,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1229,9 +1229,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 454.5,
-      "y": 275,
-      "width": 4.913,
+      "x": 291.899,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1245,9 +1245,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 459.313,
-      "y": 275,
-      "width": 4.913,
+      "x": 294.031,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1261,9 +1261,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 464.125,
-      "y": 275,
-      "width": 4.913,
+      "x": 296.163,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1277,9 +1277,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 468.938,
-      "y": 275,
-      "width": 4.913,
+      "x": 298.295,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1293,9 +1293,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 473.75,
-      "y": 275,
-      "width": 4.913,
+      "x": 300.427,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1309,9 +1309,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 478.563,
-      "y": 275,
-      "width": 4.913,
+      "x": 302.559,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1325,9 +1325,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 483.375,
-      "y": 275,
-      "width": 4.913,
+      "x": 304.692,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1341,9 +1341,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 488.188,
-      "y": 275,
-      "width": 4.913,
+      "x": 306.824,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1357,9 +1357,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 493,
-      "y": 275,
-      "width": 4.913,
+      "x": 308.956,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1373,9 +1373,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 497.813,
-      "y": 275,
-      "width": 4.913,
+      "x": 311.088,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1389,9 +1389,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 502.625,
-      "y": 275,
-      "width": 4.913,
+      "x": 313.22,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1405,9 +1405,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 507.438,
-      "y": 275,
-      "width": 4.913,
+      "x": 315.353,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1421,9 +1421,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 512.25,
-      "y": 275,
-      "width": 4.913,
+      "x": 317.485,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1437,9 +1437,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 517.063,
-      "y": 275,
-      "width": 4.913,
+      "x": 319.617,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1453,9 +1453,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 521.875,
-      "y": 275,
-      "width": 4.913,
+      "x": 321.749,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1469,9 +1469,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 526.688,
-      "y": 275,
-      "width": 4.913,
+      "x": 323.881,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1485,9 +1485,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 531.5,
-      "y": 275,
-      "width": 4.913,
+      "x": 326.013,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1501,9 +1501,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 536.313,
-      "y": 275,
-      "width": 4.913,
+      "x": 328.146,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1517,9 +1517,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 541.125,
-      "y": 275,
-      "width": 4.913,
+      "x": 330.278,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1533,9 +1533,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 545.938,
-      "y": 275,
-      "width": 4.913,
+      "x": 332.41,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1549,9 +1549,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 550.75,
-      "y": 275,
-      "width": 4.913,
+      "x": 334.542,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1565,9 +1565,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 555.563,
-      "y": 275,
-      "width": 4.913,
+      "x": 336.674,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1581,9 +1581,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 560.375,
-      "y": 275,
-      "width": 4.913,
+      "x": 338.807,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1597,9 +1597,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 565.188,
-      "y": 275,
-      "width": 4.913,
+      "x": 340.939,
+      "y": 205,
+      "width": 2.232,
       "height": 12
      },
      "paint": {
@@ -1612,7 +1612,7 @@
     },
     {
      "kind": "path",
-     "d": "M262,287v5",
+     "d": "M206.611,217v5",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -1624,8 +1624,8 @@
      "runs": [
       {
        "text": "0",
-       "x": 262,
-       "y": 306,
+       "x": 206.611,
+       "y": 236,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -1637,7 +1637,7 @@
     },
     {
      "kind": "path",
-     "d": "M339,287v5",
+     "d": "M240.726,217v5",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -1649,8 +1649,8 @@
      "runs": [
       {
        "text": "2.25",
-       "x": 339,
-       "y": 306,
+       "x": 240.726,
+       "y": 236,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -1662,7 +1662,7 @@
     },
     {
      "kind": "path",
-     "d": "M416,287v5",
+     "d": "M274.841,217v5",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -1674,8 +1674,8 @@
      "runs": [
       {
        "text": "4.5",
-       "x": 416,
-       "y": 306,
+       "x": 274.841,
+       "y": 236,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -1687,7 +1687,7 @@
     },
     {
      "kind": "path",
-     "d": "M493,287v5",
+     "d": "M308.956,217v5",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -1699,8 +1699,8 @@
      "runs": [
       {
        "text": "6.75",
-       "x": 493,
-       "y": 306,
+       "x": 308.956,
+       "y": 236,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -1712,7 +1712,7 @@
     },
     {
      "kind": "path",
-     "d": "M570,287v5",
+     "d": "M343.071,217v5",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -1724,8 +1724,8 @@
      "runs": [
       {
        "text": "9",
-       "x": 570,
-       "y": 306,
+       "x": 343.071,
+       "y": 236,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -1742,9 +1742,9 @@
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 331,
-    "width": 550,
-    "height": 40
+    "y": 261,
+    "width": 323.071,
+    "height": 56
    },
    "transform": [
     1,
@@ -1759,9 +1759,24 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Colours encode declared values; a missing cell is no record, not zero.",
+       "text": "Colours encode declared values; a missing cell is no",
        "x": 44,
-       "y": 351,
+       "y": 281,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "record, not zero.",
+       "x": 44,
+       "y": 297,
        "fontKey": "sans",
        "style": {
         "font-size": 11,

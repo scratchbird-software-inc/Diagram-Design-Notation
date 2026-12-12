@@ -711,4 +711,34 @@ grid('grid-error-column', 'A column index beyond the grid is an error', ['render
 grid('grid-error-cell', 'A cell that names no panel is an error', ['rendering-grid §8'], { cells: [{ id: 'nowhere', background: '#fee2e2' }] });
 panels('canvas-porter5', 'The five forces canvas: its blocks without content', ['rendering-panels §4'], 'canvas.porter5@1', []);
 
+// 39. Tables and matrices on the grid (rendering-grid, sections 10 and 11).
+const gridTable = (slug, title, rules, columns, rows, grid = {}, extra = {}) => add(slug, title, rules, { profile: 'table.records@1', elements: [el('d1', 'dataset', 'Data', { def: { data: { columns, rows } } })], view: { projection: { options: { records: [{ id: NS + 'd1' }], ...(Object.keys(grid).length ? { grid } : {}), ...extra } } } });
+const TC = [{ id: 'id', label: 'Id' }, { id: 'name', label: 'Name' }, { id: 'note', label: 'Note' }];
+const TR = [['1', 'Ada', 'Wrote the first program'], ['2', 'Grace', 'Built the first compiler'], ['3', 'Edsger', 'Shortest paths'], ['4', 'Barbara', 'Liskov substitution']];
+gridTable('gridtable-basic', 'A record table is as wide as its text', ['rendering-grid §10'], TC, TR);
+gridTable('gridtable-header', 'A styled header', ['rendering-grid §10'], TC, TR, { header: { font: { size: 16, weight: 700, color: '#ffffff' }, background: '#1e3a8a', align: 'center', valign: 'middle', height: 36 } });
+gridTable('gridtable-stripes', 'Odd and even rows', ['rendering-grid §10'], TC, TR, { stripes: { odd: '#ffffff', even: '#e0f2fe' }, borders: { color: '#94a3b8', width: 1 } });
+gridTable('gridtable-wrap', 'A long cell wraps at the maximum width', ['rendering-grid §10'], TC, [['1', 'Ada', 'Wrote the first program for a machine that was never built in her lifetime, in a set of notes longer than the paper she translated'], ['2', 'Grace', 'Short']]);
+gridTable('gridtable-widths', 'Fixed and filling columns across a declared width', ['rendering-grid §10'], TC, TR, { width: 'fill', columns: [{ field: 'id', width: 60 }, { field: 'name', width: { mode: 'fill', weight: 1 } }, { field: 'note', width: { mode: 'fill', weight: 2 } }] });
+gridTable('gridtable-align', 'Alignment across and down, with fixed rows', ['rendering-grid §10'], TC, TR, { row_height: 56, columns: [{ field: 'id', align: 'right', valign: 'middle' }, { field: 'name', align: 'center', valign: 'bottom' }, { field: 'note', align: 'justify' }] });
+gridTable('gridtable-merge', 'Merged cells: across two columns and down two rows', ['rendering-grid §10'], TC, TR, { cells: [{ row: 0, column: 1, colspan: 2 }, { row: 2, column: 0, rowspan: 2 }] });
+gridTable('gridtable-columns', 'The old column settings are read as grid settings', ['rendering-grid §10'], [{ id: 'id', label: 'Id', percentage: 10, alignment: 'rt' }, { id: 'name', label: 'Name', percentage: 30, min_chars: 12 }, { id: 'note', label: 'Note', percentage: 60, max_lines: 1 }], TR);
+gridTable('gridtable-no-header', 'A table without its header row', ['rendering-grid §10'], TC, TR, { header: { visible: false } });
+gridTable('gridtable-overrides', 'Cell, row and column colours, titles and font', ['rendering-grid §10'], TC, TR, { font: { size: 14, color: '#334155' }, columns: [{ field: 'name', background: '#fef9c3', title: 'Person' }], rows: [{ index: 1, background: '#dcfce7' }], cells: [{ row: 2, column: 2, background: '#fee2e2', color: '#7f1d1d' }] });
+gridTable('gridtable-error-field', 'A column that is not in the table is an error', ['rendering-grid §10'], TC, TR, { columns: [{ field: 'nowhere', width: 100 }] });
+gridTable('gridtable-error-merge', 'Merged cells that overlap are an error', ['rendering-grid §10'], TC, TR, { cells: [{ row: 0, column: 0, colspan: 2 }, { row: 0, column: 1, rowspan: 2 }] });
+gridTable('gridtable-error-beyond', 'A merge beyond the table is an error', ['rendering-grid §10'], TC, TR, { cells: [{ row: 3, column: 0, rowspan: 2 }] });
+const GRID_REL = [[0, 0, val('uses'), 'a'], [0, 1, val(3), 'b'], [1, 1, val('feeds'), 'c']];
+const gridMatrix = (slug, title, grid, cells = GRID_REL, kind = 'relations') => matrix(slug, title, ['rendering-grid §11'], kind, ['Billing', 'Orders'], ['Ledger', 'Stock'], cells, { grid });
+gridMatrix('matrix-grid-header', 'A styled header and row header', { header: { font: { size: 15, weight: 700, color: '#ffffff' }, background: '#1e3a8a', align: 'center' }, row_header: { background: '#e2e8f0', font: { weight: 700 } } });
+gridMatrix('matrix-grid-stripes', 'Odd and even rows', { stripes: { odd: '#f8fafc', even: '#fef9c3' } });
+gridMatrix('matrix-grid-widths', 'Fixed and filling columns', { width: 'fill', row_header: { width: 120 }, columns: [{ index: 0, width: 200 }, { index: 1, width: 'fill' }] });
+gridMatrix('matrix-grid-align', 'Alignment of the cells', { row_height: 80, align: 'left', valign: 'top', columns: [{ index: 1, align: 'right', valign: 'bottom' }] });
+gridMatrix('matrix-grid-no-header', 'A matrix without its header row', { header: { visible: false } });
+gridMatrix('matrix-grid-merge', 'Merged cells', { cells: [{ row: 0, column: 0, colspan: 2 }] }, [[0, 0, val('both'), 'a'], [1, 0, val('x'), 'b'], [1, 1, val('y'), 'c']]);
+gridMatrix('matrix-grid-overrides', 'Cell, row and column colours', { columns: [{ index: 0, background: '#fef9c3' }], rows: [{ index: 1, background: '#dcfce7' }], cells: [{ row: 0, column: 1, background: '#fee2e2', color: '#7f1d1d' }] });
+gridMatrix('matrix-grid-error-merge', 'Merged cells that overlap are an error', { cells: [{ row: 0, column: 0, colspan: 2 }, { row: 0, column: 1, rowspan: 2 }] });
+gridMatrix('matrix-grid-error-beyond', 'A merge beyond the matrix is an error', { cells: [{ row: 1, column: 1, colspan: 2 }] });
+gridMatrix('matrix-grid-error-column', 'A column beyond the matrix is an error', { columns: [{ index: 7, width: 100 }] });
+
 export default cases;

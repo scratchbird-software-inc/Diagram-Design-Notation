@@ -47,43 +47,38 @@ or in `x_record`), by the path of `value`. A cell shows, in this order of prefer
 6. a strategy matrix (BCG, Ansoff, TOWS) that does not have exactly two rows and two columns: `Strategy matrices require exactly two rows and two columns.`;
 7. a heatmap in which a cell has two relations: `Encoded heatmap cells require exactly one contribution.`, or whose `encoding` is not valid (section 6).
 
-**The measures.** Let `s = font_size / 16` of the view (1 by default; every size below is multiplied by `s`), `W` the width of the
-surface (`width`, or the width of the view's content area: 896 in the conformance set; it only limits the cells, which never exceed 160, so a matrix is **left-aligned** and narrower than the view), and `measure(t, 13)` the width of text `t` at
-size 13 (`rendering-labels.md`). The text of the matrix wraps at spaces and after a slash and **never inside a word**, like a table
-cell (`rendering-tables.md`).
+**The grid.** A matrix is a grid of `rows + 1` rows and `columns + 1` columns: row 0 holds the **heading cell** and the **column headings**, column 0 the **row headings**, the rest the **cells**. **It is sized by the settings of `projection.options.grid`**
+(`rendering-grid.md`, sections 1 to 3, 5 and 11), not by fixed minimums (owner, 2026-12-11): a column is as wide as the text of its cells, its heading and its row headings, written on one line, plus the padding, at least 48 and at most 320, and the text
+wraps at the maximum; a row is as tall as its lines. With `s = font_size / 16` (every length is multiplied by `s`) these are the defaults of a matrix:
 
-- `rowWidth = max(230, min(390, max over the rows of measure(title, 13) + 32))`;
-- `cellWidth = max(130, min(160, (W − rowWidth) / n))` for `n` columns: a cell is **at most 160 wide**, so a matrix of few columns is not stretched, and at least 130; the
-  width of the grid is `rowWidth + n × cellWidth`;
-- `headHeight = max(75, (the number of lines of the longest column title × 19 + 30))`, each title wrapped to `cellWidth − 24` at size 13;
-- a row has `height = max(62, (the most lines among its title (wrapped to `rowWidth − 28`, size 13) and its cells (wrapped to
-  `cellWidth − 24`, at the cell's size) × 23 + 25))`;
-- the **cell size** is **17** for RACI, CRUD, the strategy matrices and the story map, and **13** for the relationship matrix and the
-  heatmap.
+| setting | default |
+| --- | --- |
+| `padding` | 12 across and 12 down |
+| `line_height` | 1.4 × the font size (cells); `size + 6` (headings) |
+| font of the cells | size 17 (RACI, CRUD, the strategy matrices, the story map) or 13 (the relationship matrix and the heatmap), weight 600 |
+| `header` | font size 13, weight 600, background `#f5f7fb`, left, top |
+| `row_header` | font size 13, weight 600, left, middle; its background is the stripe of its row |
+| `stripes` | odd rows `#ffffff`, even rows `#f5f7fb` (the first row is odd) |
+| cells | centred, in the middle |
+| `borders` | `#cbd5e1`, 1 wide |
 
-The surface is `max(grid width, width option) × max(headHeight + the rows + the caption, height)`. The grid starts at the top left of the
-content area `(x, y)` = (32, 58).
+The **heading cell** shows the heading of the profile in size 11 (two less than the header), weight 600: `ACTIVITY / RESPONSIBILITY` (RACI), `PROCESS / DATA ACCESS` (CRUD), `RELATIONSHIP MATRIX`, `DECLARED CELL ENCODING` (heatmap), `GROWTH / SHARE MATRIX` (BCG),
+`PRODUCT / MARKET MATRIX` (Ansoff), `TOWS STRATEGY MATRIX`, `RELEASE / BACKBONE STORY MAP`. The text of a cell is placed in its box by its alignment: the first baseline of a line is `top + (box height − lines × line height) / 2 + line height / 2 + 0.35 × size` for `middle`
+(the other alignments are in `rendering-grid.md`, section 7). `grid.header.visible: false` leaves out the heading cell and the column headings. The option `width` is, as for the panels, only the width available to `fill` and the least width of the surface.
 
-**What is drawn**, in this order (each is one item, 1 wide stroke `#cbd5e1` on every box):
+The surface is `grid width × (the rows + the caption)`, the grid starting at the top left of the content area `(x, y)` = (32, 58).
 
-1. the **heading cell**, at `(x, y)`, `rowWidth × headHeight`, filled `#f5f7fb`, with the heading of the profile in size 11, weight 600,
-   baseline `y + 28`, at `x + 16`, line height 16: `ACTIVITY / RESPONSIBILITY` (RACI), `PROCESS / DATA ACCESS` (CRUD),
-   `RELATIONSHIP MATRIX`, `DECLARED CELL ENCODING` (heatmap), `GROWTH / SHARE MATRIX` (BCG), `PRODUCT / MARKET MATRIX` (Ansoff),
-   `TOWS STRATEGY MATRIX`, `RELEASE / BACKBONE STORY MAP`;
-2. the **column headings**, in order, each a box `cellWidth × headHeight` at `x + rowWidth + i × cellWidth`, filled `#f5f7fb`, the title
-   in size 13, weight 600, at `x + 12`, first baseline `y + 28`, line height 19; the item is the column's element;
-3. for each row in order: its **heading** (box `rowWidth × height`, filled `#f5f7fb` for odd rows (the second, the fourth, …) and
-   `#ffffff` for the others; the title in size 13, weight 600, at `x + 14`, the first baseline at `top + height / 2 − (lines − 1) × 9.5 + 5`,
-   line height 19; the item is the row's element), then its **cells** from left to right;
-4. the **scale** of a heatmap (section 6);
-5. the **caption** (the interpretation) at the bottom: the box `grid width × (lines × 16 + 24)`, the text in size 11 at `x + 12`, the
-   first baseline 20 below its top, line height 16, wrapped to `grid width − 24`.
+**What is drawn**, in this order (each is one item, with an outline `grid.borders`, `#cbd5e1` 1 wide, on every box):
 
-**A cell** is a box `cellWidth × height` filled with the colour of its row (`#f5f7fb` or `#ffffff`; for a heatmap the colour of
-its value, section 6), with its text **centred** at `x + cellWidth / 2` (`text-anchor: middle`), weight 600, in the dark text colour
-(`#243449` in the code; the scene shows the view's text colour, `#1f2933`); the first baseline is
-`top + height / 2 − (lines − 1) × 11.5 + 0.35 × size`, with line height 23. Its **item** has the **first relation** as its target
-(the row's element when the cell is empty), the references of the row, the column and every relation in the cell as its
+1. the **heading cell**, filled with `header.background` (`#f5f7fb`);
+2. the **column headings**, in order, each a box of its column and of the header row, filled likewise, the title in the header's font; the item is the column's element;
+3. for each row in order: its **heading** (a box of column 0 and the row, filled with its row's stripe unless `row_header.background`, a row or a cell says otherwise; the item is the row's element), then its **cells** from left to right;
+4. the **scale** of a heatmap (section 6), `18` below the grid, as wide as the cells;
+5. the **caption** (the interpretation) at the bottom: the box `grid width × (lines × 16 + 24)`, the text in size 11 at `x + 12`, the first baseline 20 below its top, line height 16, wrapped to `grid width − 24`.
+
+**A cell** is a box of its column and row (or, **merged**, of the columns and rows it covers: `rendering-grid.md`, section 12) filled with the colour of its row (the stripe, a cell, row or column setting, or for a heatmap the colour of its value, section 6),
+with its text aligned in it (centred by default), weight 600, in the dark text colour (`#243449` in the code; the scene shows the view's text colour, `#1f2933`). Its **item** has the **first relation** as its target
+(the row's element when the cell is empty), the references of the row, the column and every relation in the cells it covers as its
 contributors, and the accessible description `Row-to-column assignment; a missing cell is not zero or an implied relation.`; its
 name is `row title / column title: text`.
 
@@ -196,14 +191,14 @@ cells show it (`matrix-storymap-twice`). The caption is `Rows are releases (top 
 
 All come from the conformance cases named, tested by `rendering-matrices.test.mjs`. The content area is (32, 58), 896 wide.
 
-1. **A RACI matrix** (`matrix-raci`; three activities, three roles): `rowWidth = 230`, `cellWidth = min(160, (896 − 230) / 3) = 160`, heading 75 high, rows 62;
-   the cell `A` of Draft the plan × Ada is the box (262, 133, 160, 62) with its text centred at x = 342 and baseline `133 + 31 + 17 × 0.35 = 169.95`; the empty cell of Publish × Grace shows `—`
-   and its item is the row's; the caption is at y = 319 (`133 + 3 × 62`), 40 high and 710 wide (`230 + 3 × 160`).
+1. **A RACI matrix** (`matrix-raci`; three activities, three roles): the heading column is as wide as its widest text, `ACTIVITY / RESPONSIBILITY` at size 11 (175.886 with the padding), the three columns as wide as `Ada`, `Grace` and `Edsger` in bold 13 plus 24 (48.836 is the
+   minimum of 48 and a little more; 61.504, 68.104); the header row is `1 × 19 + 24 = 43` high, each of the rows `1 × 23.8 + 24 = 47.8`; the cell `A` of Draft the plan × Ada is the box (207.886, 101, 48.836, 47.8) with its text centred at x = 232.304 and baseline
+   `101 + (47.8 − 23.8) / 2 + 11.9 + 17 × 0.35 = 130.85`; the empty cell of Publish × Grace shows `—` and its item is the row's; the caption wraps to the 354.33 of the matrix less 24 in two lines, at y = 244.4, 56 high. `matrix-raci` is recomputed by the test from the measured widths.
 2. **Duplicates** (`matrix-relations-join`, `-first`, `-last`, `-sum`, `-error`; values 2 and 5 in one cell): `2 / 5`, `2`, `5`, `7`, and `2 / 5` with an error.
-3. **A long title** (`matrix-relations-long`): the row title is 281.563 wide, so `rowWidth = 313.563`, `cellWidth = min(160, (896 − 313.563) / 2) = 160`; the column title wraps in four lines (`Quarterly`, `reconciliation of`, `intercompany`, `balances`), 19 apart, so the heading is `4 × 19 + 30 = 106` high.
-4. **A width** (`matrix-relations-width`, `width` 1200): `cellWidth = min(160, (1200 − 230) / 2) = 160`: the cells keep their 160; the surface is 1200 wide and the matrix, 550 wide, is at its left.
+3. **A long title** (`matrix-relations-long`): the row title is wider than the maximum, so the heading column is 320 wide (the text of the title is not wrapped there only when it fits) and the column title wraps in several lines, the header row being as tall as they need.
+4. **A width** (`matrix-relations-width`, `width` 1200): the cells keep the width of their text; the frame of the view is 1200 wide at least.
 5. **A heatmap** (`matrix-heatmap`; 1, 4 and 9 in three cells): the domain is [0, 9], so the cells have `t = 1/9, 4/9, 1` and the colours `rgb(207,223,238)`, `rgb(142,172,198)`, `rgb(34,87,132)`; the last, darker than 145, has white text;
-   the fourth cell is `— no record`. The scale is at y = 257 + 18 = 275, the scale is 320 wide (`2 × 160`), its swatches `308 / 64 + 0.1 = 4.913` wide (`w = min(320 − 12, 360)`), its ticks at x = 262, 339, 416, 493, 570 and its labels `0`, `2.25`, `4.5`, `6.75`, `9`; the caption is at y = 331: the last row ends at 257, and the scale takes `18 + 44` and 30 more (the scale is 44 high and starts 18 below the grid).
+   the fourth cell is `— no record`. The scale is 18 below the last row, as wide as the cells (`w = min(that width − 12, 360)`, its swatches `w / 64 + 0.1` wide, its ticks at `w × i / 4`); the caption is 56 below the scale's y (the scale is 44 high and the caption 30 below its bottom).
 6. **Other scales**: with a domain of 0..20 (`matrix-heatmap-domain`) the value 9 is `t = 0.45`; the diverging scale (`matrix-heatmap-diverging`) gives `rgb(33,102,172)` for −5, `rgb(247,247,247)` for 0 and `rgb(178,24,43)` for 5; `colors` `#fef3c7`, `#b45309` (`matrix-heatmap-colors`) gives `rgb(246,225,178)` for 1.
 7. **Categories and thresholds** (`matrix-heatmap-categorical`, labels low, mid, high): `t = 0, ½, 1`; (`matrix-heatmap-threshold`, range 3..8): the values 1, 4, 9 are in the bands low, mid and high at `t = 0, ½, 1`, and the scale reads `Below 3`, `3–8`, `8 and above`; with `boundaries` 0, 2, 5, 9 (`matrix-heatmap-boundaries`) it reads `a [0, 2)`, `b [2, 5)`, `c [5, 9]`.
 8. **Strategy and story maps** (`matrix-bcg`, `-ansoff`, `-tows`, `matrix-storymap`): the headings and captions of sections 7 and 8; `Sign up / Log in` are two stories of one cell, and `Use brand / Expand` of TOWS is two notes (wrapped after the slash in a cell 160 wide).
@@ -250,9 +245,11 @@ All eleven recommendations were accepted.
 7. **The two rules for text on a coloured cell are to be unified on luminance**, but not in this change: it alters the drawing of the chart heatmap and its conformance cases, so it
    is for its own reviewed change. Until then both rules stand as described.
 8. **The empty cell is still the row's item.**
-9. **A cell is at most 160 wide** and the matrix is left-aligned (section 2); a declared `width` widens the surface only.
+9. **A cell was at most 160 wide**; the **grid** (slice 2) replaced that: cells are as wide as their text, 48 to 320 (section 2, and `rendering-grid.md`).
 10. **The levels of the strategy matrices** (high/low, existing/new, strength/weakness, opportunity/threat) **are already checked, by the profile rules rather than by the drawing**:
     a row or column whose `metadata.x_category` has another axis or a level outside the four, or two rows (or two columns) with the same level, is an error
     (`DDN-STRATEGY-CATEGORY`), and more than two rows or two columns is `DDN-STRATEGY-AXES`. (The first version of this chapter said they were not checked: that was true of the drawing only.)
     The drawing does not repeat the check; it draws the matrix in the order of `rows` and `columns`.
-11. **The row title measured regular and drawn at weight 600** is to be fixed together with the table header, in a later change that measures both at 600. Until then the heading column can be a little narrow for a long bold title.
+11. **The row title measured regular and drawn at weight 600** is to be fixed together with the table header, in a later change that measures both at 600. Until then the heading column can be a little narrow for a long bold title. **Resolved by the grid (slice 2): every text is measured at the weight it is drawn in.**
+
+12. **Decided (2026-12-11): the matrix is sized by the grid settings** (header, row header, stripes, widths, alignment, merged cells), with auto sizing as the default; the pictures of every matrix changed.

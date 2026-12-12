@@ -1,8 +1,8 @@
 # Rendering: the grid (sizes, text, header, alignment, formatting)
 
-**Status: slice 1 of the grid settings (`docs/DDN/GRID-SETTINGS-DESIGN.md`), written for the owner's review.** It is generated from, and checked against, the reference code (`readGrid`, `trackWidths`, `alignedLine` and `ellipsize` in `grid-layout.ts`, and `drawPanels` in `data-surfaces.ts`) and the
-conformance cases whose names begin `grid-`. In this slice the grid is **the grid of panels and canvases** (`panels.basic`, `composed`, `journey`, `canvas.*`; the pyramid and the Venn diagram have their own layouts and ignore it). The same settings will be taken up by tables, matrices and the
-label columns of timelines in the slices that follow. What a panel is, and the other rules of panels, are in `rendering-panels.md`.
+**Status: slices 1 and 2 of the grid settings (`docs/DDN/GRID-SETTINGS-DESIGN.md`), written for the owner's review.** It is generated from, and checked against, the reference code (`readGrid`, `trackWidths`, `alignedLine` and `ellipsize` in `grid-layout.ts`, and `drawPanels` in `data-surfaces.ts`) and the
+conformance cases whose names begin `grid-`. The grid is the grid of **panels and canvases** (`panels.basic`, `composed`, `journey`, `canvas.*`; the pyramid and the Venn diagram have their own layouts and ignore it), of the **record table** (`table.records@1`) and of the **matrices** (`matrix.*`); the label columns
+of timelines take it up in the next slice. What a panel is, and the other rules of panels, are in `rendering-panels.md`.
 
 **The sizes of a grid come from its settings, not from a fixed minimum** (owner, 2026-12-11): from the size of the text, up to a maximum width, wrapping or not. The numbers named *default* below are **provisional** (a minimum column of 48, a maximum of 320, a padding of 18 and a gap of 22 for panels): they are the
 owner's to confirm or change in review.
@@ -20,18 +20,20 @@ They are in `projection.options.grid` (an object), beside `columns` (the number 
 | `wrap` | true, false | true | text wraps inside its cell (section 4) |
 | `overflow` | `ellipsis`, `clip` | `ellipsis` | with `wrap` false: a line that does not fit ends with `…`, or is left to the clip of the panel |
 | `max_lines` | a whole number from 1 | none | a cell shows at most so many lines, the last ending with `…` |
-| `padding` | a number | 18 | between a panel's edge and its text |
+| `padding` | a number, or `{x, y}` | panels 18; tables `{8, 4}`; matrices `{12, 12}` | between a cell's edge and its text, across and down |
+| `line_height` | a number from 1 to 5 | tables 1.3, matrices 1.4 | the height of a line of a table or matrix cell, as a multiple of its font size (a panel's lines are fixed: section 4) |
 | `gap` | a number, or `{x, y}` | 22 | between the panels, across and down |
 | `font` | `{size, weight, color, family}` | size 12, the view's colour | the text of the items (their titles are 2 larger, weight 600) |
 | `align`, `valign` | section 7 | `left`, `top` | where the items stand in a panel |
 | `borders` | `{color, width}` | `#94a3b8`, 1 | the outline of a panel |
 | `stripes` | `{even, odd}` | none | the background of the panels of the even and the odd rows (the first row is **odd**) |
-| `header` | `{font, background, height, align, valign, border}` | font size 14 weight 700, the view's colour; no background; height auto; `left`, `top`; border `#cbd5e1` 1.5 | the heading of a panel (section 6) |
-| `columns` | a list of `{index, width, min_width, max_width, wrap, align, valign, background}` | none | settings of one column (from 0) |
+| `header` | `{font, background, height, align, valign, border, visible}` | font size 14 weight 700, the view's colour; no background; height auto; `left`, `top`; border `#cbd5e1` 1.5 | the heading of a panel (section 6) |
+| `row_header` | `{font, background, align, valign, border, width}` | matrices: size 13 weight 600, left, middle | the heading column of a matrix |
+| `columns` | a list of `{index or field, title, width, min_width, max_width, wrap, align, valign, background}` | none | settings of one column: `index` from 0 (panels, matrices: the columns of the matrix, not its heading column), or `field` (a table's column id); `title` replaces the heading of a table or matrix column |
 | `rows` | a list of `{index, height, background}` | none | settings of one row |
-| `cells` | a list of `{id, align, valign, background, color}` | none | settings of one panel, by its id |
+| `cells` | a list of `{id, align, valign, background, color}` for panels; `{row, column, rowspan, colspan, align, valign, background, color}` for tables and matrices | none | settings of one panel by its id, or of one body cell by its place (row and column from 0, the header row not counted); `rowspan` and `colspan` **merge** (section 12) |
 
-`borders.style` and `dash`, `header.wrap`, a `padding` in two parts and the merging of cells are **not in this slice**: a panel already spans columns and rows (`rendering-panels.md`, section 2), and the other tables and grids take their merges and the rest in the next slices.
+`borders.style` and `dash` and `header.wrap` are **not yet in the grid**; a panel already spans columns and rows (`rendering-panels.md`, section 2), and tables and matrices merge cells (section 12).
 
 The option **`width`** is no longer a minimum for the columns: it is the width **available** to `fill` (section 3) and the least width of the surface. The option **`height`** is, as before, the least total height, shared by the rows that are not fixed.
 
@@ -105,9 +107,36 @@ the colour of its text is its cell's, else `font.color`. A column's `width`, `mi
 ## 9. What is checked
 
 The drawing refuses (a message replacing the grid): the errors of section 2; a `columns[]` entry whose `index` is missing, repeated or not below the number of grid columns (`A grid column needs a distinct index from 0.`, `A grid column index is beyond the last column.`); a `rows[]` entry with a repeated or missing `index`;
-a `cells[]` entry without an `id`, or repeated, or that names no panel of the grid (`A grid cell names a panel that is not in the grid.`). The verifier reports the same, as `DDN-GRID-SIZE`, `DDN-GRID-COLUMN`, `DDN-GRID-ROW` and `DDN-GRID-CELL`; the schema refuses the wrong types and colours at the opening.
+a `cells[]` entry without an `id`, or repeated, or that names no panel of the grid (`A grid cell names a panel that is not in the grid.`). The verifier reports the same, as `DDN-GRID-SIZE`, `DDN-GRID-COLUMN`, `DDN-GRID-ROW`, `DDN-GRID-CELL` and `DDN-GRID-MERGE`; the schema refuses the wrong types and colours at the opening. For a **table** the verifier reads the columns and the rows of the data, so it also finds a `field` that is not a column and a merge or a cell beyond the rows; it counts the rows before `filter` is applied.
+A panel grid refuses a `field` and a cell named by a place (`The columns of a panel grid are named by their index.`, `A grid cell of a panel grid names its panel by its id.`); a matrix refuses a `field` (`The columns of a matrix are named by their index.`).
 
-## 10. Worked examples
+## 10. Record tables (`table.records@1`)
+
+A record table is a grid of the columns of its data and one row for each record, drawn as **one item** (the whole table) with a rectangle and the text lines of every cell, then the caption `Source-bound table · no expression or decision-rule execution is implied.`. It is sized by the grid like the others
+(the font size of the view is the size of the text; `s = size / 16`): **auto columns, 48 to 320, wrapping**; the header row is the first row.
+
+- the **old column settings** are read as grid settings, so existing tables keep their meaning: a column's `percentage` is the **weight of a `fill` column** and makes the table as wide as the width available (the option `width`, else 896); `min_chars` is a minimum of `0`-width × `min_chars` + the padding;
+  `max_chars` a maximum of the same; `max_lines` (default 6, or `table.max_lines`) the most lines of a cell; `alignment` the alignment of the column (`l`, `c`, `r`, then `t`, `m`, `b`), which `grid.align` or a column's `align` replaces; `table.header` false removes the header row, like `grid.header.visible`;
+- the **padding** is `{8, 4}` and the line height `1.3 × size`; the outline is `#cbd5e1` 0.6 wide; the header cells are weight 600 on `#eef2f6`; the body rows are striped `#ffffff` (the first), `#f5f7fb` (the second), …;
+- a cell is a rectangle of its column and row (or of the cells it covers), its text left at `x + 8` (or aligned as set), the first baseline `top + (offset) + size` where `offset` is the padding down for `top`, `(height − lines × line height) / 2` for `middle`, and `height − lines × line height − padding` for `bottom`; a header cell is drawn in the header's font and alignment;
+- `grid.columns` names a column by its `field` (the id of the column) or its `index`; `title` replaces its heading. A field that is not a column of the table, an index beyond the columns, a cell beyond the rows, a merge beyond or overlapping, are errors that replace the table by their message (the verifier finds them too, section 9).
+(`gridtable-basic`, `-header`, `-stripes`, `-wrap`, `-widths`, `-align`, `-merge`, `-columns`, `-no-header`, `-overrides`.)
+
+**The card's table keeps its own rules** (`table.*`, `rendering-tables.md`): a table in the body of an element is not a view and has no `grid`.
+
+## 11. Matrices (`matrix.*`)
+
+A matrix is the grid of `rendering-matrices.md`: row 0 the heading cell and the column headings, column 0 the row headings, the cells after them. `grid.columns[].index` counts the **matrix columns** (0 is the first column after the heading column); `grid.rows[].index` and the places of `grid.cells` count the **matrix rows** (0 is the first row
+after the header); `row_header` has the width, font and colours of the heading column; `header` those of the heading cell and the column headings (the heading cell's text is two sizes smaller). The defaults, the drawing order and the items are in `rendering-matrices.md`, section 2.
+The row and column headings, the heading cell and the cells are all measured and drawn at their weight. (`matrix-grid-header`, `-stripes`, `-widths`, `-align`, `-no-header`, `-merge`, `-overrides`.)
+
+## 12. Merged cells
+
+A cell of a table or a matrix is **merged** by giving a `cells` entry `rowspan` and `colspan` (from 1) at its place: the **top left** cell, at `row` and `column`, becomes one cell as wide and as tall as the cells it covers and the gaps between them (none, for tables and matrices), with **its text and its style**; the covered cells are not drawn and their texts
+are lost (in a matrix the relations of the covered cells are still **contributors** of the merged item). The widths and heights it needs are shared as for a panel across several columns and rows (sections 3 and 5). **Un-merging** is removing the entry. A merge that goes beyond the table, or that overlaps another merge, is an error (`A merged cell goes beyond the grid.`,
+`Merged cells overlap.`); so is a cell outside the grid (`A grid cell is outside the grid.`) or named twice (`A grid cell needs a distinct id.`). Merging does not apply to the header row, nor to a panel grid, whose panels declare their own spans.
+
+## 13. Worked examples
 
 They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mjs`, which writes the algorithm out again from this chapter and the measured widths of `standard/conformance/widths.json`. The content area is (32, 58), 896 wide; the two-column grid is that of `panels-basic` (Goals, Risks, Plan across both).
 
@@ -119,6 +148,9 @@ They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mj
 6. **A styled header** (`grid-header`, size 18, weight 400, white on `#1e3a8a`, height 40, centred, middle): a rectangle (x, y, width, 40) under the heading, the heading centred at `x + width / 2` with its baseline at `58 + (40 − 24) / 2 + 18 = 84`, the rule at y = 98 in the header's border colour 3 wide.
 7. **Alignment** (`grid-align`, rows of 200): Goals centred and in the middle, Risks right and at the bottom, Plan justified; the title of Goals is centred at `32 + 160 = 192`, that of Risks ends at `374 + 320 − 18 = 676`.
 8. **Stripes** (`grid-stripes`): the first, third rows `#f8fafc`; the second `#e2e8f0`.
+9. **A record table** (`gridtable-basic`; Id, Name, Note, four rows): columns of 48 (the minimum, for the short Id), 75.051 and 190.306 (their text and 16), the header row `1 × 20.8 + 8 = 28.8` high and each row the same, the table 313.357 wide; the first cell is the rectangle (32, 58, 48, 28.8) on `#eef2f6` with `Id` at (40, 78) in bold.
+10. **Merging** (`gridtable-merge`, `cells: [{row: 0, column: 1, colspan: 2}, {row: 2, column: 0, rowspan: 2}]`): `Ada` takes the rectangle of the Name and Note columns, and `Wrote the first program` (the cell it covers) is not drawn; `3` stands across its row and the row of `4`, which is gone.
+11. **A matrix** (`matrix-raci`): see `rendering-matrices.md`, section 9, example 1; `matrix-grid-merge` merges the two cells of the first row into one of the width of both.
 
 ## Decisions and open points for the owner's review
 
@@ -129,3 +161,8 @@ They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mj
 5. **A fixed column narrower than its widest word keeps its width**; the word is not broken and runs past the panel (and is cut by the clip of the frame). Intended?
 6. **The width of a text is measured at the weight it is drawn in** (700 for a heading, 600 for a title), unlike the other chapters, so a bold heading no longer overflows its auto column.
 7. **Justified text** draws each word as its own text run; a viewer that selects text will select words, not lines.
+8. **Record tables now use auto sizing too** (slice 2): a table is as wide as its text unless a column has a `percentage` (then it fills the width) or `grid.width` says so; before, it always filled the width. The old column settings keep their meaning (section 10). Keep, or should a table fill the width unless told otherwise?
+9. **Matrix cells are small** (a RACI matrix of short codes is 386 wide): the columns have no larger minimum than 48. Give matrix cells a larger minimum (for example 80)?
+10. **The caption of a matrix wraps to the width of the matrix**, so a narrow matrix has a tall caption (`matrix-raci`: two lines). Let the caption be as wide as the longest of the matrix and its text up to 320?
+11. **A table's text is measured and drawn at weight 400, its header at 600** (the first slice measured at the right weight in panels; the matrix and table now do too, which also resolves open point 11 of `rendering-matrices.md`).
+12. **Merging applies to the body only** (not the header row); a merged cell keeps the text of its top left cell and loses the others'. Should the texts of the covered cells be joined instead?

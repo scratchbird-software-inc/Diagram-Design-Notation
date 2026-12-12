@@ -1,0 +1,212 @@
+version ddn-next-1
+
+element "row1" as "record"
+    with
+        id "row1"
+        title "Billing"
+
+element "row2" as "record"
+    with
+        id "row2"
+        title "Search"
+
+element "row3" as "record"
+    with
+        id "row3"
+        title "Checkout"
+
+element "col1" as "record"
+    with
+        id "col1"
+        title "EU"
+
+element "col2" as "record"
+    with
+        id "col2"
+        title "US"
+
+element "col3" as "record"
+    with
+        id "col3"
+        title "Asia"
+
+relation "cell1" as "assoc"
+    with
+        id "cell1"
+        title "a"
+        endpoints
+            item
+                definition
+                    id "row1"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value "live"
+
+relation "cell2" as "assoc"
+    with
+        id "cell2"
+        title "b"
+        endpoints
+            item
+                definition
+                    id "row1"
+            item
+                definition
+                    id "col2"
+        metadata
+            x_record
+                value "live"
+
+relation "cell3" as "assoc"
+    with
+        id "cell3"
+        title "c"
+        endpoints
+            item
+                definition
+                    id "row2"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value "beta"
+
+relation "cell4" as "assoc"
+    with
+        id "cell4"
+        title "d"
+        endpoints
+            item
+                definition
+                    id "row2"
+            item
+                definition
+                    id "col3"
+        metadata
+            x_record
+                value "planned"
+
+relation "cell5" as "assoc"
+    with
+        id "cell5"
+        title "e"
+        endpoints
+            item
+                definition
+                    id "row3"
+            item
+                definition
+                    id "col1"
+        metadata
+            x_record
+                value "live"
+
+relation "cell6" as "assoc"
+    with
+        id "cell6"
+        title "f"
+        endpoints
+            item
+                definition
+                    id "row3"
+            item
+                definition
+                    id "col2"
+        metadata
+            x_record
+                value "live"
+
+relation "cell7" as "assoc"
+    with
+        id "cell7"
+        title "g"
+        endpoints
+            item
+                definition
+                    id "row3"
+            item
+                definition
+                    id "col3"
+        metadata
+            x_record
+                value "live"
+
+view "view" as "matrix.relations@1"
+    with
+        id "view"
+        title "Services by region: a styled matrix with a merged cell"
+        selection
+            include
+                item
+                    id "row1"
+                item
+                    id "row2"
+                item
+                    id "row3"
+                item
+                    id "col1"
+                item
+                    id "col2"
+                item
+                    id "col3"
+                item
+                    id "cell1"
+                item
+                    id "cell2"
+                item
+                    id "cell3"
+                item
+                    id "cell4"
+                item
+                    id "cell5"
+                item
+                    id "cell6"
+                item
+                    id "cell7"
+        projection
+            options
+                rows
+                    item
+                        id "row1"
+                    item
+                        id "row2"
+                    item
+                        id "row3"
+                columns
+                    item
+                        id "col1"
+                    item
+                        id "col2"
+                    item
+                        id "col3"
+                relation "assoc"
+                grid
+                    header
+                        font
+                            size 14
+                            weight 700
+                            color "#ffffff"
+                        background "#1e3a8a"
+                        align "center"
+                    row_header
+                        background "#dbeafe"
+                        font
+                            weight 700
+                    stripes
+                        odd "#ffffff"
+                        even "#f1f5f9"
+                    row_height
+                        mode "auto"
+                        min 44
+                    cells
+                        item
+                            row 0
+                            column 0
+                            colspan 2
+                            background "#dcfce7"
+        background
+            color "#ffffff"

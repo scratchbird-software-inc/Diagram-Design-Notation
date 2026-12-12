@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 614,
-    "height": 359
+    "width": 541.477,
+    "height": 305
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 614,
-      "height": 359
+      "width": 541.477,
+      "height": 305
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,329H594",
+     "d": "M20,275H521.477",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "matrix.relations@1",
        "x": 20,
-       "y": 347,
+       "y": 293,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -102,8 +102,8 @@
    "bounds": {
     "x": 32,
     "y": 58,
-    "width": 230,
-    "height": 75
+    "width": 149.062,
+    "height": 43
    },
    "transform": [
     1,
@@ -119,8 +119,8 @@
      "bounds": {
       "x": 32,
       "y": 58,
-      "width": 230,
-      "height": 75
+      "width": 149.062,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -135,8 +135,8 @@
      "runs": [
       {
        "text": "RELATIONSHIP MATRIX",
-       "x": 48,
-       "y": 86,
+       "x": 44,
+       "y": 82.35,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -152,10 +152,10 @@
    "target": "conf::col1",
    "layer": "content",
    "bounds": {
-    "x": 262,
+    "x": 181.062,
     "y": 58,
-    "width": 160,
-    "height": 75
+    "width": 68.129,
+    "height": 43
    },
    "transform": [
     1,
@@ -169,10 +169,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 262,
+      "x": 181.062,
       "y": 58,
-      "width": 160,
-      "height": 75
+      "width": 68.129,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -187,8 +187,8 @@
      "runs": [
       {
        "text": "Ledger",
-       "x": 274,
-       "y": 86,
+       "x": 193.062,
+       "y": 84.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
@@ -204,10 +204,10 @@
    "target": "conf::col2",
    "layer": "content",
    "bounds": {
-    "x": 422,
+    "x": 249.191,
     "y": 58,
-    "width": 160,
-    "height": 75
+    "width": 59.807,
+    "height": 43
    },
    "transform": [
     1,
@@ -221,10 +221,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 422,
+      "x": 249.191,
       "y": 58,
-      "width": 160,
-      "height": 75
+      "width": 59.807,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -239,8 +239,8 @@
      "runs": [
       {
        "text": "Stock",
-       "x": 434,
-       "y": 86,
+       "x": 261.191,
+       "y": 84.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
@@ -257,9 +257,9 @@
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 133,
-    "width": 230,
-    "height": 62
+    "y": 101,
+    "width": 149.062,
+    "height": 43
    },
    "transform": [
     1,
@@ -274,9 +274,9 @@
      "kind": "rect",
      "bounds": {
       "x": 32,
-      "y": 133,
-      "width": 230,
-      "height": 62
+      "y": 101,
+      "width": 149.062,
+      "height": 43
      },
      "paint": {
       "fill": "#ffffff",
@@ -291,8 +291,60 @@
      "runs": [
       {
        "text": "Billing",
-       "x": 46,
-       "y": 169,
+       "x": 44,
+       "y": 127.05,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::row2",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 144,
+    "width": 149.062,
+    "height": 43
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 144,
+      "width": 149.062,
+      "height": 43
+     },
+     "paint": {
+      "fill": "#f5f7fb",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Orders",
+       "x": 44,
+       "y": 170.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
@@ -308,10 +360,10 @@
    "target": "conf::cell1",
    "layer": "content",
    "bounds": {
-    "x": 262,
-    "y": 133,
-    "width": 160,
-    "height": 62
+    "x": 181.062,
+    "y": 101,
+    "width": 68.129,
+    "height": 43
    },
    "transform": [
     1,
@@ -325,10 +377,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 262,
-      "y": 133,
-      "width": 160,
-      "height": 62
+      "x": 181.062,
+      "y": 101,
+      "width": 68.129,
+      "height": 43
      },
      "paint": {
       "fill": "#ffffff",
@@ -343,14 +395,14 @@
      "runs": [
       {
        "text": "uses",
-       "x": 342,
-       "y": 168.55,
+       "x": 215.127,
+       "y": 127.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
         "fill": "#1f2933",
-        "text-anchor": "middle",
-        "font-weight": 600
+        "font-weight": 600,
+        "text-anchor": "middle"
        }
       }
      ]
@@ -361,10 +413,10 @@
    "target": "conf::cell2",
    "layer": "content",
    "bounds": {
-    "x": 422,
-    "y": 133,
-    "width": 160,
-    "height": 62
+    "x": 249.191,
+    "y": 101,
+    "width": 59.807,
+    "height": 43
    },
    "transform": [
     1,
@@ -378,10 +430,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 422,
-      "y": 133,
-      "width": 160,
-      "height": 62
+      "x": 249.191,
+      "y": 101,
+      "width": 59.807,
+      "height": 43
      },
      "paint": {
       "fill": "#ffffff",
@@ -396,14 +448,14 @@
      "runs": [
       {
        "text": "3",
-       "x": 502,
-       "y": 168.55,
+       "x": 279.095,
+       "y": 127.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
         "fill": "#1f2933",
-        "text-anchor": "middle",
-        "font-weight": 600
+        "font-weight": 600,
+        "text-anchor": "middle"
        }
       }
      ]
@@ -414,10 +466,10 @@
    "target": "conf::row2",
    "layer": "content",
    "bounds": {
-    "x": 32,
-    "y": 195,
-    "width": 230,
-    "height": 62
+    "x": 181.062,
+    "y": 144,
+    "width": 68.129,
+    "height": 43
    },
    "transform": [
     1,
@@ -431,62 +483,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 32,
-      "y": 195,
-      "width": 230,
-      "height": 62
-     },
-     "paint": {
-      "fill": "#f5f7fb",
-      "stroke": "#cbd5e1",
-      "stroke-width": 1,
-      "rx": 0,
-      "ry": 0
-     }
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "Orders",
-       "x": 46,
-       "y": 231,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 13,
-        "fill": "#1f2933",
-        "font-weight": 600
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "target": "conf::row2",
-   "layer": "content",
-   "bounds": {
-    "x": 262,
-    "y": 195,
-    "width": 160,
-    "height": 62
-   },
-   "transform": [
-    1,
-    0,
-    0,
-    1,
-    0,
-    0
-   ],
-   "primitives": [
-    {
-     "kind": "rect",
-     "bounds": {
-      "x": 262,
-      "y": 195,
-      "width": 160,
-      "height": 62
+      "x": 181.062,
+      "y": 144,
+      "width": 68.129,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -501,14 +501,14 @@
      "runs": [
       {
        "text": "—",
-       "x": 342,
-       "y": 230.55,
+       "x": 215.127,
+       "y": 170.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
         "fill": "#1f2933",
-        "text-anchor": "middle",
-        "font-weight": 600
+        "font-weight": 600,
+        "text-anchor": "middle"
        }
       }
      ]
@@ -519,10 +519,10 @@
    "target": "conf::cell3",
    "layer": "content",
    "bounds": {
-    "x": 422,
-    "y": 195,
-    "width": 160,
-    "height": 62
+    "x": 249.191,
+    "y": 144,
+    "width": 59.807,
+    "height": 43
    },
    "transform": [
     1,
@@ -536,10 +536,10 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 422,
-      "y": 195,
-      "width": 160,
-      "height": 62
+      "x": 249.191,
+      "y": 144,
+      "width": 59.807,
+      "height": 43
      },
      "paint": {
       "fill": "#f5f7fb",
@@ -554,14 +554,14 @@
      "runs": [
       {
        "text": "feeds",
-       "x": 502,
-       "y": 230.55,
+       "x": 279.095,
+       "y": 170.05,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
         "fill": "#1f2933",
-        "text-anchor": "middle",
-        "font-weight": 600
+        "font-weight": 600,
+        "text-anchor": "middle"
        }
       }
      ]
@@ -573,9 +573,9 @@
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 257,
-    "width": 550,
-    "height": 40
+    "y": 187,
+    "width": 276.998,
+    "height": 56
    },
    "transform": [
     1,
@@ -590,9 +590,24 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Cells derive from declared relationships; an empty cell is not an invented relation.",
+       "text": "Cells derive from declared relationships; an",
        "x": 44,
-       "y": 277,
+       "y": 207,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "empty cell is not an invented relation.",
+       "x": 44,
+       "y": 223,
        "fontKey": "sans",
        "style": {
         "font-size": 11,

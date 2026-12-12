@@ -3,6 +3,7 @@ import {fixedViewSurface, fitSurfaceContent} from './view-surface.js';
 import type { Bounds, Matrix, SceneItem, Primitive, ModelSnapshot, Ref, Json, Diagnostic, Coverage } from '@ddn/types';
 import { withMotion } from './motion.js';
 import { array, object, pathValue, num, str, records, resolveRecord, refKey, titleOf, nameOf, displayTitle, tableData, type DataRecord, type LocatedRecord } from './model.js';
+import { recordTableGrid } from './record-grid.js';
 import { layoutTable, longestWord, wrapCell, type TableColumn } from './table.js';
 import { standaloneNode, notePrimitives, type StandalonePresentation, type AssetSize } from './symbol-presentation.js';
 import { recordTableData } from './records.js';
@@ -165,34 +166,17 @@ function mindmapLocations(nodes: readonly LocatedRecord[], all: readonly Located
         }
     return positions;
 }
-function recordTablePrimitives(columns: readonly TableColumn[], rows: readonly unknown[][], x: number, y: number, width: number, effective: DataRecord, measure: (value: string, size: number, font: string) => number): {
+function recordTablePrimitives(columns: readonly TableColumn[], rows: readonly unknown[][], x: number, y: number, available: number, effective: DataRecord, measure: (value: string, size: number, font: string, weight?: number) => number, grid?: unknown): {
     primitives: Primitive[];
     height: number;
+    width: number;
+    error?: string;
 } {
     const size = num(pathValue(effective, 'style.font_size'), 16), font = str(pathValue(effective, 'style.font'), 'sans'), color = str(pathValue(effective, 'text.color'), '#1f2933');
-    const header = pathValue(effective, 'table.header') !== false;
-    const table = layoutTable(columns, rows, width, value => measure(value, size, font), { header, minChars: num(pathValue(effective, 'table.min_chars'), 1), maxLines: num(pathValue(effective, 'table.max_lines'), 6), lineHeight: size * 1.3 });
-    const primitives: Primitive[] = [];
-    if (!table.fits)
-        return { primitives: [rect({ x, y, width: 24, height: 24 }, '#9ca3af', '#4b5563'), text('Table cannot fit', x + 32, y + 18, size, color)], height: 32 };
-    let top = y;
-    for (const [rowIndex, row] of table.rows.entries()) {
-        let left = x;
-        for (const [index, cell] of row.cells.entries()) {
-            const width = table.widths[index] ?? 0, alignment = columns[index]?.alignment ?? 'lt';
-            primitives.push(rect({ x: left, y: top, width, height: row.height }, header && rowIndex === 0 ? '#eef2f6' : rowIndex % 2 ? '#ffffff' : '#f5f7fb', '#cbd5e1', .6));
-            const tx = alignment[0] === 'r' ? left + width - 8 : alignment[0] === 'c' ? left + width / 2 : left + 8;
-            const anchor = alignment[0] === 'r' ? 'end' : alignment[0] === 'c' ? 'middle' : 'start';
-            const offset = alignment[1] === 'b' ? row.height - cell.lines.length * size * 1.3 - 4 : alignment[1] === 'm' ? (row.height - cell.lines.length * size * 1.3) / 2 : 4;
-            for (const [lineIndex, line] of cell.lines.entries())
-                primitives.push(text(line, tx, top + offset + size + lineIndex * size * 1.3, size, color, { 'text-anchor': anchor, ...(header && rowIndex === 0 ? { 'font-weight': 600 } : {}) }, font));
-            left += width;
-        }
-        top += row.height;
-    }
-    const caption=notePrimitives('Source-bound table · no expression or decision-rule execution is implied.',x+8,y+table.height+22,width-16,11,color,value=>measure(value,11,font),false,4,font);
-    primitives.push(...caption.primitives);
-    return { primitives, height: table.height+caption.height+26 };
+    const table = recordTableGrid(columns, rows, x, y, available, effective, measure, grid, { rect: (bounds, fill, stroke, width) => rect(bounds, fill, stroke, width), text: (value, px, py, fontSize, ink, extra) => text(value, px, py, fontSize, ink, extra, font) });
+    if (table.error) return { primitives: [text(table.error, x + 8, y + 24, size, color, {}, font)], height: 40, width: available, error: table.error };
+    const caption = notePrimitives('Source-bound table · no expression or decision-rule execution is implied.', x + 8, y + table.height + 22, Math.max(120, table.width) - 16, 11, color, value => measure(value, 11, font), false, 4, font);
+    return { primitives: [...table.primitives, ...caption.primitives], height: table.height + caption.height + 26, width: table.width };
 }
 export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOptions): Projection {
     const all = records(snapshot), views = all.filter(r => r.owner === 'view' && (!options.onlyView || refKey(r.ref) === refKey(options.onlyView)) && (!options.profiles || options.profiles.includes(str(r.record.profile))));
@@ -271,9 +255,11 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
             if (data.diagnostics.length)
                 unavailable.push('table:' + refKey(view.ref));
             const settings = object(pathValue(view.record, 'projection.options'));
-            const width = num(settings.width, Math.max(32, viewWidth - 64));
+            const available = num(settings.width, Math.max(32, viewWidth - 64));
             const effective = withPreview(effectiveView, options.preview);
-            const table = recordTablePrimitives(data.columns as unknown as TableColumn[], data.rows, viewX + 32, viewY + 58, width, effective, measure);
+            const table = recordTablePrimitives(data.columns as unknown as TableColumn[], data.rows, viewX + 32, viewY + 58, available, effective, measure, settings.grid);
+            if (table.error) { diagnostics.push({ code: 'DDN-GRID', severity: 'error', message: table.error, target: view.ref }); unavailable.push('table:' + refKey(view.ref)); }
+            const width = Math.max(table.width, 120);
             const bounds = { x: viewX + 32, y: viewY + 58, width, height: table.height };
             const occurrence = 'records:' + refKey(view.ref);
             const item: SceneItem = { occurrence, target: view.ref, view: view.ref, layer: 'content', bounds, transform: identity, primitives: table.primitives, hitTargets: [{ id: occurrence, target: view.ref, bounds }], accessible: { role: 'graphics-object', label: title + ' table', description: `${data.rows.length} records, ${data.columns.length} columns` }, evidence: data.diagnostics.length ? 'partial' : 'current' };

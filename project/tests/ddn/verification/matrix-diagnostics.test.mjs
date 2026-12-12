@@ -149,9 +149,29 @@ test('the levels of a strategy matrix are checked by the verifier, not by the dr
     assert.deepEqual(bad.drawn.diagnostics, [], 'the matrix is drawn in the order of rows and columns');
 });
 
-test('a matrix cell is at most 160 wide, in the verified examples too', async () => {
+test('a matrix cell is as wide as its text, at most 320: the verified example draws narrow cells', async () => {
     const drawn = await draw(readFileSync('website/examples/basics/131-matrix-latest-reading.ddn', 'utf8'));
     const widths = drawn.items.filter(i => i.target?.id?.startsWith('cell') || i.target?.id?.startsWith('row') || i.target?.id?.startsWith('col')).map(i => Math.round(i.bounds.width));
-    assert.ok(widths.length > 0 && widths.every(w => w <= 230), JSON.stringify(widths));
-    assert.ok(widths.filter(w => w === 160).length >= 4, JSON.stringify(widths));
+    assert.ok(widths.length > 0 && widths.every(w => w <= 320), JSON.stringify(widths));
+    assert.ok(widths.some(w => w < 160), 'a cell of a short text is narrow: ' + JSON.stringify(widths));
+});
+
+test('grid settings of a matrix: the verifier and the drawing agree on what is wrong', async () => {
+    const cells = [[0, 0, val('uses'), 'a'], [0, 1, val(3), 'b'], [1, 1, val('feeds'), 'c']], withGrid = grid => both({...REL, cells, options: {grid}});
+    const ok = await withGrid({header: {background: '#1e3a8a', font: {color: '#ffffff'}}, stripes: {odd: '#fff', even: '#eee'}, columns: [{index: 1, align: 'right', width: 120}], cells: [{row: 0, column: 0, colspan: 2}], row_header: {width: 100}});
+    assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
+    assert.deepEqual(ok.drawn.diagnostics, []);
+    const cases = [
+        [{column_width: {mode: 'auto', min: 400, max: 100}}, 'DDN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
+        [{columns: [{index: 7, width: 100}]}, 'DDN-GRID-COLUMN', 'A grid column index is beyond the last column.'],
+        [{columns: [{field: 'a', width: 100}]}, 'DDN-GRID-COLUMN', 'The columns of a matrix are named by their index.'],
+        [{cells: [{row: 0, column: 0, colspan: 2}, {row: 0, column: 1, rowspan: 2}]}, 'DDN-GRID-MERGE', 'Merged cells overlap.'],
+        [{cells: [{row: 1, column: 1, colspan: 2}]}, 'DDN-GRID-MERGE', 'A merged cell goes beyond the grid.'],
+        [{cells: [{row: 5, column: 0, background: '#fee2e2'}]}, 'DDN-GRID-CELL', 'A grid cell is outside the grid.'],
+    ];
+    for (const [grid, code, message] of cases) {
+        const {report, drawn} = await withGrid(grid);
+        assert.ok(codes(report.diagnostics, 'error').includes(code), JSON.stringify(grid) + JSON.stringify(report.diagnostics));
+        assert.deepEqual(drawn.diagnostics.map(d => d.message), [message], JSON.stringify(grid));
+    }
 });

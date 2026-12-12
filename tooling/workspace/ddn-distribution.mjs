@@ -43,10 +43,11 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     // Viewer gzip ceiling raised from 250 KiB to 256 KiB, then to 288 KiB, on 2026-12-03 (owner decisions); see standard/utilities/contracts/budgets.json.
     // Raised from 288 KiB to 300 KiB on 2026-12-05 (owner decision, interface languages: the English message catalogues).
     // Raised from 300 KiB to 320 KiB on 2026-12-07 (owner decision: the Tabler icon artwork, one icon per element role, about 14 KB gzipped).
-    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 320 * 1024],
-    ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 400 * 1024],
+        // Raised from 320 KiB to 336 KiB, the designer from 400 KiB to 440 KiB and the verifier from 192 KiB to 200 KiB on 2026-12-11 (owner decision, grid settings: the shared grid, which the native record table now draws and the verifier checks).
+    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 336 * 1024],
+    ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 440 * 1024],
     // Verifier gzip ceiling raised from 100 KiB to 192 KiB on 2026-12-03 (owner decision, item V2); now enforced.
-    ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 192 * 1024],
+    ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 200 * 1024],
 ]) {
     const script = ddnScriptNotice + bundle(join(built, 'standalone/src', (edition === 'complete' ? 'complete-' : '') + entry + '.js'), edition, { built, ts }).replace(/<\/script/gi, '<\\/script');
     const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDN</title>'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'<script src="ddn-languages.js"></script>'+(moduleEntry==='designer'?'<script src="ddn-convert.js"></script>':'')+'</head><body><noscript>This local DDN utility needs JavaScript enabled.</noscript><script>\n' + script + '\n</script></body></html>\n';

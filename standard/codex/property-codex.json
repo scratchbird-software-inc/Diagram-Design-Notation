@@ -153175,10 +153175,35 @@
             "minimum": 1,
             "maximum": 1000
           },
-          "padding": {
+          "line_height": {
             "type": "number",
-            "minimum": 0,
-            "maximum": 1000000
+            "minimum": 1,
+            "maximum": 5
+          },
+          "padding": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
           },
           "gap": {
             "anyOf": [
@@ -153298,6 +153323,35 @@
               "background": {
                 "$ref": "#/$defs/color"
               },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right",
+                  "justify"
+                ]
+              },
+              "valign": {
+                "enum": [
+                  "top",
+                  "middle",
+                  "bottom"
+                ]
+              },
+              "border": {
+                "type": "object",
+                "properties": {
+                  "color": {
+                    "$ref": "#/$defs/color"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "additionalProperties": false
+              },
               "height": {
                 "anyOf": [
                   {
@@ -153346,6 +153400,41 @@
                   }
                 ]
               },
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "row_header": {
+            "type": "object",
+            "properties": {
+              "font": {
+                "type": "object",
+                "properties": {
+                  "family": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000
+                  },
+                  "weight": {
+                    "type": "number",
+                    "minimum": 100,
+                    "maximum": 900
+                  },
+                  "color": {
+                    "$ref": "#/$defs/color"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "background": {
+                "$ref": "#/$defs/color"
+              },
               "align": {
                 "enum": [
                   "left",
@@ -153374,20 +153463,76 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "enum": [
+                      "auto",
+                      "fill"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "fixed",
+                          "auto",
+                          "fill"
+                        ]
+                      },
+                      "value": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "min": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "max": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "weight": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1000
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
               }
             },
             "additionalProperties": false
           },
           "columns": {
             "type": "array",
-            "maxItems": 12,
+            "maxItems": 200,
             "items": {
               "type": "object",
               "properties": {
                 "index": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000
+                  "maximum": 10000
+                },
+                "field": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 500
                 },
                 "width": {
                   "anyOf": [
@@ -153469,22 +153614,31 @@
                   "$ref": "#/$defs/color"
                 }
               },
-              "required": [
-                "index"
+              "anyOf": [
+                {
+                  "required": [
+                    "index"
+                  ]
+                },
+                {
+                  "required": [
+                    "field"
+                  ]
+                }
               ],
               "additionalProperties": false
             }
           },
           "rows": {
             "type": "array",
-            "maxItems": 101,
+            "maxItems": 5000,
             "items": {
               "type": "object",
               "properties": {
                 "index": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000
+                  "maximum": 10000
                 },
                 "height": {
                   "anyOf": [
@@ -153546,13 +153700,33 @@
           },
           "cells": {
             "type": "array",
-            "maxItems": 80,
+            "maxItems": 5000,
             "items": {
               "type": "object",
               "properties": {
                 "id": {
                   "type": "string",
                   "maxLength": 500
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "column": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "rowspan": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "colspan": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
                 },
                 "align": {
                   "enum": [
@@ -153576,8 +153750,18 @@
                   "$ref": "#/$defs/color"
                 }
               },
-              "required": [
-                "id"
+              "anyOf": [
+                {
+                  "required": [
+                    "id"
+                  ]
+                },
+                {
+                  "required": [
+                    "row",
+                    "column"
+                  ]
+                }
               ],
               "additionalProperties": false
             }
@@ -153590,7 +153774,7 @@
       },
       "css": false,
       "storage": "authored",
-      "meaning": "Grid settings for panels and canvases: sizes (fixed, auto, fill) of columns, rows and the grid, wrapping, padding, gap, fonts, header, stripes, borders, alignment, and overrides for columns, rows and cells. Sizes and lengths are at the base font size and scale with it."
+      "meaning": "Grid settings for panels, canvases, record tables and matrices: sizes (fixed, auto, fill) of columns, rows and the grid, wrapping, line height, padding, gap, fonts, header and row header, stripes, borders, alignment, merged cells, and overrides for columns, rows and cells. Sizes and lengths are at the base font size and scale with it."
     }
   ],
   "structured_properties": [
