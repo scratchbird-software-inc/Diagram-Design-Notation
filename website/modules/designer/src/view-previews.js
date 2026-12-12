@@ -34,6 +34,7 @@ const profiles = {
     'chart.radar@1': ['radar'],
     'chart.funnel@1': ['funnel'],
     'timeline.basic@1': ['timeline'],
+    'timeline.gantt@1': ['timeline'],
     'fishbone.basic@1': ['fishbone'],
     'matrix.heatmap@1': ['heatmap', 1],
     'chart.quality@1': ['quality'],

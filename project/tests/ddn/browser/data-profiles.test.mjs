@@ -16,8 +16,8 @@ function project(fixture){return projectDataProfile(fixture.snapshot,fixture.vie
 test('every data-profile witness satisfies the complete reconciled file schema',()=>{
  for(const id of fixtureProfiles){const f=dataProfileFixture(id);assert.deepEqual(validateSchema('bundle',f.snapshot.normalized),[],id);}
 });
-test('all 55 non-graph profiles have nonempty authored-data witnesses',()=>{
- assert.equal(dataProfileIds.length,55);assert.deepEqual([...dataProfileIds].sort(),[...fixtureProfiles].sort());
+test('all 56 non-graph profiles have nonempty authored-data witnesses',()=>{
+ assert.equal(dataProfileIds.length,56);assert.deepEqual([...dataProfileIds].sort(),[...fixtureProfiles].sort());
  for(const id of dataProfileIds){const fixture=dataProfileFixture(id),result=project(fixture);assert.ok(result,id);assert.deepEqual(result.unavailable,[],`${id}: ${result.diagnostics.map(d=>d.message).join('; ')}`);assert.ok(result.entries.some(e=>e.definition.owner!=='view'||e.item.primitives.some(p=>p.kind!=='text')),`${id} needs actual marks`);for(const entry of result.entries){assert.ok(entry.item.primitives.length,id);assert.ok(Object.values(entry.item.bounds).every(Number.isFinite),id);assert.ok(!JSON.stringify(entry.item.primitives).includes('NaN'),id);}}
 });
 test('histogram uses final upper-inclusive bin and retains contributor indices',()=>{const bins=histogramBins([0,1,2,3,4],2,[0,4]);assert.deepEqual(bins.map(b=>b.indices),[[0,1],[2,3,4]]);assert.deepEqual(bins.map(b=>b.count),[2,3]);});

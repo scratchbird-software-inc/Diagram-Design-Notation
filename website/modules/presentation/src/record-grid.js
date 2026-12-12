@@ -1,5 +1,5 @@
 import { str, num, pathValue } from './model.js';
-import { readGrid, layoutTable, alignedLine } from './grid-layout.js';
+import { readGrid, layoutTable, alignedLine, ganttOnly, GANTT_ONLY } from './grid-layout.js';
 const legacyAlign = (code) => ({ align: code[0] === 'r' ? 'right' : code[0] === 'c' ? 'center' : 'left', valign: code[1] === 'b' ? 'bottom' : code[1] === 'm' ? 'middle' : 'top' });
 /**
  * A record table drawn as a grid (rendering-grid.md, section 10): the columns of the data, the header row, the rows, sized by the settings of `projection.options.grid`
@@ -21,6 +21,8 @@ export function recordTableGrid(columns, rows, x, y, available, effective, measu
     for (const field of grid.fields.keys())
         if (!columns.some(c => c.id === field))
             return { primitives: [], width: 0, height: 0, error: 'A grid column names a field that is not a column of the table.' };
+    if (ganttOnly(grid))
+        return { primitives: [], width: 0, height: 0, error: GANTT_ONLY };
     const override = (i) => ({ ...grid.fields.get(columns[i].id), ...grid.columns.get(i) });
     const merges = new Map(), covered = new Set();
     for (const [place, cell] of grid.positional) {

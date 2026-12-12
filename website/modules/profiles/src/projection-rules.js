@@ -587,7 +587,40 @@ export function projectionDiagnostics(view, records, review) {
             catch {
                 issue('DDN-TIMEZONE-UNKNOWN', 'Named timezone is unavailable in this host', view.ref, 'warning');
             }
-        checkGrid({ kind: 'timeline', columns: 1 });
+        checkGrid({ kind: 'timeline', columns: 1, gantt: profile.id === 'timeline.gantt@1' });
+        if (profile.id === 'timeline.gantt@1') {
+            // The tree of a gantt chart: every parent is one of the records (by its id, or its `id` field), and no chain of parents comes back to itself.
+            const parentKey = str(obj(obj(options.grid).hierarchy).parent), ids = new Map(), parents = [];
+            if (parentKey) {
+                rows.forEach((row, i) => { for (const id of [row.source.id, row.values.id])
+                    if (id !== undefined && id !== null && id !== '')
+                        ids.set(String(id), i); });
+                let unknown = false;
+                rows.forEach((row, i) => { const raw = row.values[parentKey]; if (raw === undefined || raw === null || raw === '') {
+                    parents[i] = undefined;
+                    return;
+                } const at = ids.get(String(raw)); if (at === undefined || at === i) {
+                    unknown = true;
+                    parents[i] = undefined;
+                }
+                else
+                    parents[i] = at; });
+                if (unknown)
+                    issue('DDN-TIMELINE-PARENT', 'A timeline parent is not one of the records');
+                else if (rows.some((_, i) => { const seen = new Set(); for (let at = i; at !== undefined; at = parents[at]) {
+                    if (seen.has(at))
+                        return true;
+                    seen.add(at);
+                } return false; }))
+                    issue('DDN-TIMELINE-CYCLE', 'Timeline parents form a cycle');
+            }
+            const progressKey = str(options.progress) || 'progress';
+            for (const row of rows) {
+                const value = row.values[progressKey];
+                if (value !== undefined && value !== null && (typeof value !== 'number' || value < 0 || value > 100))
+                    issue('DDN-TIMELINE-PROGRESS', 'Progress is a number from 0 to 100; a value outside it is clamped', row.source, 'warning');
+            }
+        }
         if (options.calendar !== undefined && !['gregorian', 'fiscal', 'business'].includes(str(options.calendar)))
             issue('DDN-TIMELINE-CALENDAR', 'Calendar must be gregorian, fiscal or business');
     }

@@ -13,7 +13,9 @@ export type Align = 'left' | 'center' | 'right' | 'justify';
 export type VAlign = 'top' | 'middle' | 'bottom';
 export interface Size { mode: 'fixed' | 'auto' | 'fill'; value: number; min: number; max: number; weight: number }
 export interface GridFont { size?: number; weight?: number; color?: string; family?: string }
-export interface GridColumn { width?: Size; align?: Align; valign?: VAlign; wrap?: boolean; background?: string; title?: string }
+export type ColumnKind = 'text' | 'hierarchy' | 'progress_ring' | 'percent';
+export interface GridColumn { width?: Size; align?: Align; valign?: VAlign; wrap?: boolean; background?: string; title?: string; kind?: ColumnKind; field?: string }
+export interface Hierarchy { parent: string; indent: number; marker: 'triangle' | 'none'; summary: boolean; collapsed: string[] }
 export interface GridRow { height?: Size; background?: string }
 export interface GridCell { align?: Align; valign?: VAlign; background?: string; color?: string; rowspan?: number; colspan?: number }
 export interface GridHead { font: GridFont; background?: string; align: Align; valign: VAlign; borderColor: string; borderWidth: number }
@@ -43,6 +45,9 @@ export interface Grid {
     rowHeader: GridHead;
     rowHeaderWidth: Size;
     columns: Map<number, GridColumn>;
+    /** The columns as written, in order (a gantt chart shows them in this order, binding each to its `field`). */
+    ordered: GridColumn[];
+    hierarchy?: Hierarchy;
     fields: Map<string, GridColumn>;
     rows: Map<number, GridRow>;
     cells: Map<string, GridCell>;
@@ -107,7 +112,7 @@ function parse(raw: unknown, s: number, defaults: GridDefaults): Grid {
     const gap = typeof o.gap === 'number' ? { x: o.gap, y: o.gap } : object(o.gap), baseAlign = defaults.align ?? 'left', baseValign = defaults.valign ?? 'top';
     const align = o.align === undefined ? baseAlign : across(o.align), valign = o.valign === undefined ? baseValign : down(o.valign);
     const pad = typeof defaults.padding === 'number' ? { x: defaults.padding, y: defaults.padding } : defaults.padding, given = typeof o.padding === 'number' ? { x: o.padding, y: o.padding } : object(o.padding);
-    const columns = new Map<number, GridColumn>(), fields = new Map<string, GridColumn>(), rows = new Map<number, GridRow>(), cells = new Map<string, GridCell>(), positional = new Map<string, GridCell>();
+    const ordered: GridColumn[] = [], columns = new Map<number, GridColumn>(), fields = new Map<string, GridColumn>(), rows = new Map<number, GridRow>(), cells = new Map<string, GridCell>(), positional = new Map<string, GridCell>();
     for (const item of array(o.columns)) {
         const c = object(item), index = c.index, field = c.field;
         if (index === undefined && field === undefined) bad('A grid column needs an index or a field.');
@@ -126,6 +131,9 @@ function parse(raw: unknown, s: number, defaults: GridDefaults): Grid {
         if (typeof c.wrap === 'boolean') entry.wrap = c.wrap;
         if (c.background !== undefined) entry.background = colour(c.background);
         if (typeof c.title === 'string') entry.title = c.title;
+        if (c.kind !== undefined) entry.kind = ['text', 'hierarchy', 'progress_ring', 'percent'].includes(c.kind as string) ? c.kind as ColumnKind : bad('A grid column kind must be text, hierarchy, progress_ring or percent.');
+        if (typeof field === 'string') entry.field = field;
+        ordered.push(entry);
         if (index !== undefined) columns.set(index as number, entry);
         if (field !== undefined) fields.set(field as string, entry);
     }
@@ -156,8 +164,13 @@ function parse(raw: unknown, s: number, defaults: GridDefaults): Grid {
         font: font(o.font, {}), align, valign, alignSet: o.align !== undefined, valignSet: o.valign !== undefined, borderColor: borders.color === undefined ? defaults.borderColor ?? '#94a3b8' : colour(borders.color), borderWidth: borders.width === undefined ? defaults.borderWidth ?? 1 : length(borders.width, 'border width', 1),
         header: { ...head(header, defaults.headFont ?? { size: 14, weight: 700 }, { align: 'left', valign: 'top' }), height: size(header.height, AUTO_ROW, s), visible: header.visible !== false },
         rowHeader: head(o.row_header, defaults.rowHeaderFont ?? { size: 13, weight: 600 }, { align: 'left', valign: 'middle' }), rowHeaderWidth: size(object(o.row_header).width, columnWidth, s),
-        columns, fields, rows, cells, positional,
+        columns, ordered, fields, rows, cells, positional,
     };
+    if (o.hierarchy !== undefined) {
+        const h = object(o.hierarchy);
+        if (typeof h.parent !== 'string' || !h.parent) bad('A grid hierarchy needs the field that names the parent.');
+        result.hierarchy = { parent: h.parent as string, indent: h.indent === undefined ? 16 : length(h.indent, 'indent', 1), marker: h.marker === 'none' ? 'none' : 'triangle', summary: h.summary !== false, collapsed: array(h.collapsed).map(String) };
+    }
     if (stripes.even !== undefined) result.stripeEven = colour(stripes.even);
     if (stripes.odd !== undefined) result.stripeOdd = colour(stripes.odd);
     return result;
@@ -257,16 +270,16 @@ export function textNeeds(scene: Measurer, text: string, size: number, weight: n
     return { natural: Math.max(0, ...text.split(/\r?\n/).map(line => scene.measure(line, size, weight))), word: Math.max(0, ...words(text).map(word => scene.measure(word, size, weight))) };
 }
 /** A cell of a grid of rows and columns (a table, a matrix): its place, its merge, its text and the font it is drawn in. */
-export interface TableCell { row: number; column: number; rowspan: number; colspan: number; text: string; size: number; weight: number; lineHeight: number; wrap?: boolean }
+export interface TableCell { row: number; column: number; rowspan: number; colspan: number; text: string; size: number; weight: number; lineHeight: number; wrap?: boolean; indent?: number }
 export interface TableLayout { widths: number[]; heights: number[]; lines: string[][] }
 export interface TableSpec { columns: number; rows: number; cells: readonly TableCell[]; specs: readonly Size[]; rowSpec: (row: number) => Size; target: number | undefined; padX: number; padY: number; gapX: number; gapY: number; minHeight?: number }
 /** Sections 3 and 5 of rendering-grid.md for a grid of cells: the width of every column and the height of every row, and the lines of every cell. */
 export function layoutTable(scene: Measurer, grid: Grid, spec: TableSpec): TableLayout {
-    const needs: TrackNeed[] = spec.cells.map(cell => { const own = textNeeds(scene, cell.text, cell.size, cell.weight), wrap = cell.wrap ?? grid.wrap; return { column: cell.column, colspan: cell.colspan, natural: own.natural + spec.padX * 2, word: (wrap ? own.word : own.natural) + spec.padX * 2 }; });
+    const needs: TrackNeed[] = spec.cells.map(cell => { const own = textNeeds(scene, cell.text, cell.size, cell.weight), wrap = cell.wrap ?? grid.wrap; return { column: cell.column, colspan: cell.colspan, natural: own.natural + (cell.indent ?? 0) + spec.padX * 2, word: (wrap ? own.word : own.natural) + (cell.indent ?? 0) + spec.padX * 2 }; });
     const widths = trackWidths(spec.specs, needs, spec.gapX, spec.target, grid.maxWidth);
     const lines = spec.cells.map(cell => {
         const wide = widths.slice(cell.column, cell.column + cell.colspan).reduce((a, b) => a + b, 0) + spec.gapX * (cell.colspan - 1);
-        return fitLines(scene, cell.wrap === undefined ? grid : { ...grid, wrap: cell.wrap }, cell.text, wide - spec.padX * 2, cell.size, cell.weight);
+        return fitLines(scene, cell.wrap === undefined ? grid : { ...grid, wrap: cell.wrap }, cell.text, wide - spec.padX * 2 - (cell.indent ?? 0), cell.size, cell.weight);
     });
     const heights = Array.from({ length: spec.rows }, (_, row) => { const size = spec.rowSpec(row); return size.mode === 'fixed' ? size.value : size.min; });
     const order = spec.cells.map((_, i) => i).sort((a, b) => spec.cells[a]!.rowspan - spec.cells[b]!.rowspan || a - b);
@@ -280,3 +293,7 @@ export function layoutTable(scene: Measurer, grid: Grid, spec: TableSpec): Table
     if ((spec.minHeight ?? 0) > total && flexibleRows.length) for (const row of flexibleRows) heights[row]! += ((spec.minHeight ?? 0) - total) / flexibleRows.length;
     return { widths, heights, lines };
 }
+
+/** What belongs to the gantt chart alone: a column kind or a hierarchy (rendering-grid.md, section 14). */
+export const ganttOnly = (grid: Pick<Grid, 'ordered' | 'hierarchy'>): boolean => grid.hierarchy !== undefined || grid.ordered.some(column => column.kind !== undefined);
+export const GANTT_ONLY = 'A column kind and a hierarchy belong to timeline.gantt@1.';

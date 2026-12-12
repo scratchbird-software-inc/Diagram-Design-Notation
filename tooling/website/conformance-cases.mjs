@@ -560,8 +560,8 @@ matrix('matrix-heatmap-named', 'A colour that is not #rgb or #rrggbb is an error
 
 // 35. Timelines (rendering-timelines).
 const timeline = (slug, title, rules, rows, options = {}, extra = {}) => {
-    const { relations, view, hidden = [], ...rest } = extra;
-    return add(slug, title, rules, { profile: 'timeline.basic@1', elements: [...rows.map((r, i) => el('t' + (i + 1), 'record', r.label ?? r.name ?? 'Item ' + (i + 1), { def: { metadata: { x_record: r } } })), ...hidden], relations, view: { projection: { options: { records: rows.map((_, i) => ({ id: NS + 't' + (i + 1) })), ...options } }, ...view }, ...rest });
+    const { relations, view, hidden = [], profile = 'timeline.basic@1', ...rest } = extra;
+    return add(slug, title, rules, { profile, elements: [...rows.map((r, i) => el('t' + (i + 1), 'record', r.label ?? r.name ?? 'Item ' + (i + 1), { def: { metadata: { x_record: r } } })), ...hidden], relations, view: { projection: { options: { records: rows.map((_, i) => ({ id: NS + 't' + (i + 1) })), ...options } }, ...view }, ...rest });
 };
 const D = (label, start, end) => ({ label, start, ...(end === undefined ? {} : { end }) });
 const PLAN = [D('Design', '2026-01-05', '2026-01-16'), D('Build', '2026-01-12', '2026-02-13'), D('Test', '2026-02-02', '2026-02-27')];
@@ -755,5 +755,36 @@ timelineGrid('timeline-grid-error-merge', 'A merged row is an error', { cells: [
 timelineGrid('timeline-grid-error-column', 'A column beyond the label column is an error', { columns: [{ index: 1, width: 100 }] });
 timelineGrid('timeline-grid-error-field', 'A column named by a field is an error', { columns: [{ field: 'label', width: 100 }] });
 timelineGrid('timeline-grid-error-cell', 'A cell outside the rows is an error', { cells: [{ row: 9, column: 0 }] });
+
+// 41. The gantt chart: a tree of records on a grid beside the bars (rendering-grid §14).
+const GT = (id, label, start, end, parent, progress, more = {}) => ({ id, label, start, ...(end === undefined ? {} : { end }), ...(parent ? { parent } : {}), ...(progress === undefined ? {} : { progress }), ...more });
+const RELEASE = [
+    GT('g1', 'Analytics dashboard', '2026-10-05', '2026-10-30'),
+    GT('a1', 'Define the metrics', '2026-10-05', '2026-10-09', 'g1', 100),
+    GT('a2', 'Build the charts', '2026-10-08', '2026-10-23', 'g1', 60),
+    GT('a3', 'Review with the pilot team', '2026-10-21', '2026-10-30', 'g1', 0),
+    GT('g2', 'Billing export', '2026-10-12', '2026-11-06'),
+    GT('b1', 'Design the file format', '2026-10-12', '2026-10-16', 'g2', 100),
+    GT('b2', 'Write the exporter', '2026-10-15', '2026-10-30', 'g2', 45),
+    GT('b3', 'Ledger tests', '2026-10-28', '2026-11-06', 'g2', 10),
+];
+const PIC = { header: { background: '#f3f4f6', font: { size: 11, weight: 700, color: '#374151' }, valign: 'middle' }, columns: [{ field: 'label', title: 'RELEASE', kind: 'hierarchy', max_width: 260 }, { field: 'progress', title: 'Progress', kind: 'progress_ring' }], hierarchy: { parent: 'parent' } };
+const gantt = (slug, title, rows = RELEASE, options = {}, extra = {}) => timeline(slug, title, ['rendering-grid §14'], rows, { progress: 'progress', ...options }, { profile: 'timeline.gantt@1', ...extra });
+gantt('gantt-release', 'A release plan: groups, tasks, progress rings, bars coloured by group', RELEASE, { grid: PIC });
+gantt('gantt-default', 'Without grid settings the first column is the label; no tree is drawn', RELEASE, {});
+gantt('gantt-tree', 'A tree with the default columns: the label column shows the hierarchy', RELEASE, { grid: { hierarchy: { parent: 'parent' } } });
+gantt('gantt-marker-none', 'No marker, a deeper indent', RELEASE, { grid: { ...PIC, hierarchy: { parent: 'parent', marker: 'none', indent: 24 } } });
+gantt('gantt-collapsed', 'A collapsed group hides its children; its summary bar stays', RELEASE, { grid: { ...PIC, hierarchy: { parent: 'parent', collapsed: ['g2'] } } });
+gantt('gantt-bar', 'The shape of the bars: taller, square, progress lighter', RELEASE, { grid: PIC, bar: { height: 24, radius: 0, progress: 'lighter' } });
+gantt('gantt-bar-none', 'No progress fill', RELEASE, { grid: PIC, bar: { progress: 'none' } });
+gantt('gantt-colour-field', 'Bars coloured by a field', [...RELEASE.map((r, i) => ({ ...r, team: ['north', 'south'][i % 2] }))], { grid: PIC, bar: { color: 'team' } });
+gantt('gantt-weighted', 'A group shows the mean progress of its tasks weighted by their length', [GT('g', 'Group', '2026-01-05', '2026-01-30'), GT('t1', 'Short', '2026-01-05', '2026-01-06', 'g', 100), GT('t2', 'Long', '2026-01-06', '2026-01-30', 'g', 0)], { grid: PIC });
+gantt('gantt-milestone', 'A milestone in a group is a diamond', RELEASE.concat([GT('m', 'Go live', '2026-11-09', undefined, 'g2', 0)]), { grid: PIC });
+gantt('gantt-header-off', 'The header can be left out', RELEASE, { grid: { ...PIC, header: { visible: false } } });
+gantt('gantt-dependency', 'A dependency to a group or to a hidden task ends on the group summary bar', RELEASE, { grid: { ...PIC, hierarchy: { parent: 'parent', collapsed: ['g2'] } }, dependencies: [{ id: NS + 'd1' }, { id: NS + 'd2' }] }, { relations: [rel('d1', 'depends', 't3', 't5', 'Charts before export'), rel('d2', 'depends', 't3', 't7', 'Charts before the exporter')] });
+gantt('gantt-error-parent', 'A parent that is not one of the records is an error', [GT('a', 'A', '2026-01-05', '2026-01-09', 'nowhere')], { grid: PIC });
+gantt('gantt-error-cycle', 'Parents that form a cycle are an error', [GT('a', 'A', '2026-01-05', '2026-01-09', 'b'), GT('b', 'B', '2026-01-05', '2026-01-09', 'a')], { grid: PIC });
+timelineGrid('timeline-grid-error-kind', 'A column kind belongs to the gantt chart', { columns: [{ index: 0, kind: 'hierarchy' }] });
+timelineGrid('timeline-grid-error-hierarchy', 'A hierarchy belongs to the gantt chart', { hierarchy: { parent: 'parent' } });
 
 export default cases;

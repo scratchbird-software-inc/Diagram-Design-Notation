@@ -2,7 +2,7 @@ import { array, object, num, str, pathValue, resolveRecord, refKey, titleOf } fr
 import { DataScene, box, label, path, ellipse, pointsPath, finite, valueAt, sum, unique, numericDate, colors, errorText } from './data-common.js';
 import { matrixEncoding } from './data-encoding.js';
 import { wrapCell } from './table.js';
-import { readGrid, trackWidths, fitLines, alignedLine, layoutTable } from './grid-layout.js';
+import { readGrid, trackWidths, fitLines, alignedLine, layoutTable, ganttOnly, GANTT_ONLY, textNeeds } from './grid-layout.js';
 import { analyzeProfile } from '../../profiles/src/analysis-profile.js';
 function lookup(scene, reference) { return typeof reference === 'string' ? scene.all.find(r => r.file === scene.view.file && (r.record.name === reference || r.ref.id === reference)) : resolveRecord(scene.all, reference, scene.view.file); }
 /** Layout dimensions are measured from content; explicitly supplied projection sizes remain minima. */
@@ -181,6 +181,10 @@ export function drawMatrix(scene) {
         }
     if (grid.fields.size) {
         scene.issue('The columns of a matrix are named by their index.');
+        return;
+    }
+    if (ganttOnly(grid)) {
+        scene.issue(GANTT_ONLY);
         return;
     }
     // Merged cells: a declared span of body cells; the cell shows the text of its top left cell.
@@ -407,6 +411,10 @@ export function drawPanels(scene) {
     }
     if (grid.positional.size) {
         scene.issue('A grid cell of a panel grid names its panel by its id.');
+        return;
+    }
+    if (ganttOnly(grid)) {
+        scene.issue(GANTT_ONLY);
         return;
     }
     const childSizes = new Map();
@@ -686,6 +694,46 @@ export function drawTimeline(scene) {
         return;
     }
     const coordinate = (moment) => calendar === 'business' ? moment.civil : moment.instant;
+    const gantt = str(scene.view.record.profile) === 'timeline.gantt@1', hierarchyRaw = object(object(settings.grid).hierarchy), parentKey = gantt && typeof hierarchyRaw.parent === 'string' ? hierarchyRaw.parent : '';
+    const nodes = new Map(), idsOf = (item) => [item.datum.source.ref.id, valueAt(item.datum.values, 'id')].filter(id => id !== undefined && id !== null && id !== '').map(String);
+    if (parentKey) {
+        const byId = new Map(), roots = [], ordered = [];
+        for (const item of items) {
+            nodes.set(item, { item, level: 0, children: [] });
+            for (const id of idsOf(item))
+                byId.set(id, item);
+        }
+        for (const item of items) {
+            const raw = valueAt(item.datum.values, parentKey), node = nodes.get(item);
+            if (raw === undefined || raw === null || raw === '') {
+                roots.push(node);
+                continue;
+            }
+            const parent = byId.get(String(raw));
+            if (!parent || parent === item) {
+                scene.issue('A timeline parent is not one of the records.');
+                return;
+            }
+            node.parent = nodes.get(parent);
+            node.parent.children.push(node);
+        }
+        const visit = (node, level) => { node.level = level; ordered.push(node.item); node.children.forEach(child => visit(child, level + 1)); };
+        roots.forEach(root => visit(root, 0));
+        if (ordered.length !== items.length) {
+            scene.issue('Timeline parents form a cycle.');
+            return;
+        }
+        items = ordered;
+        const summarise = (node) => {
+            if (!node.children.length)
+                return;
+            node.children.forEach(summarise);
+            const kids = node.children.map(child => child.item);
+            node.item.start = kids.reduce((a, b) => coordinate(a.start) <= coordinate(b.start) ? a : b).start;
+            node.item.end = kids.reduce((a, b) => coordinate(a.end) >= coordinate(b.end) ? a : b).end;
+        };
+        roots.forEach(summarise);
+    }
     const minimum = Math.min(...items.map(item => coordinate(item.start))), maximum = Math.max(...items.map(item => coordinate(item.end))), position = (moment) => calendar === 'business' ? businessPosition(moment.civil) : moment.instant - minimum;
     let businessPosition = time => time - minimum;
     let span;
@@ -699,19 +747,28 @@ export function drawTimeline(scene) {
         scene.issue(errorText(error));
         return;
     }
-    const s = fontScale(scene), names = items.map(item => String(valueAt(item.datum.values, labelKey) ?? titleOf(item.datum.source.record)));
-    // The label column is a grid (rendering-grid.md, section 13): auto width from the widest label, rows as tall as their lines and the bar, stripes, alignment and overrides.
-    const read = readGrid(settings.grid, s, { padding: { x: 12, y: 9 }, gap: 0, rowMin: 40, align: 'left', valign: 'middle', lineHeight: 1.5, borderColor: '#e2e8f0', headFont: { size: 12, weight: 600 } });
+    const s = fontScale(scene), collapsedIds = new Set(array(hierarchyRaw.collapsed).map(String));
+    const hidden = (item) => { for (let node = nodes.get(item)?.parent; node; node = node.parent)
+        if (idsOf(node.item).some(id => collapsedIds.has(id)))
+            return true; return false; };
+    const rows = items.filter(item => !hidden(item)), names = rows.map(item => String(valueAt(item.datum.values, labelKey) ?? titleOf(item.datum.source.record)));
+    const progressKey = str(settings.progress, 'progress'), barSettings = object(settings.bar);
+    // The label columns are a grid (rendering-grid.md, sections 13 and 14): auto width from the widest text, rows as tall as their lines and the bar, stripes, alignment and overrides.
+    const read = readGrid(settings.grid, s, { padding: { x: 12, y: gantt ? 6 : 9 }, gap: 0, rowMin: gantt ? 32 : 40, align: 'left', valign: 'middle', lineHeight: 1.5, borderColor: '#e2e8f0', headFont: { size: 12, weight: 600 } });
     if (typeof read === 'string') {
         scene.issue(read);
         return;
     }
-    const grid = read, padX = grid.padding, padY = grid.padY, textSize = grid.font.size ?? 12, textWeight = grid.font.weight ?? 400, textLine = textSize * (grid.lineHeight ?? 1.5), showHead = object(object(settings.grid).header).visible === true;
-    if (grid.fields.size) {
+    const grid = read, padX = grid.padding, padY = grid.padY, textSize = grid.font.size ?? 12, textWeight = grid.font.weight ?? 400, textLine = textSize * (grid.lineHeight ?? 1.5), headWanted = object(object(settings.grid).header).visible, showHead = gantt ? headWanted !== false : headWanted === true;
+    if (!gantt && grid.fields.size) {
         scene.issue('The columns of a timeline are named by their index.');
         return;
     }
-    if ([...grid.columns.keys()].some(index => index > 0)) {
+    if (!gantt && ganttOnly(grid)) {
+        scene.issue(GANTT_ONLY);
+        return;
+    }
+    if (!gantt && [...grid.columns.keys()].some(index => index > 0)) {
         scene.issue('A grid column index is beyond the last column.');
         return;
     }
@@ -719,9 +776,10 @@ export function drawTimeline(scene) {
         scene.issue('A grid cell of a timeline names its row by its place.');
         return;
     }
+    const colList = gantt ? (grid.ordered.length ? grid.ordered : [{ field: labelKey }]) : [grid.columns.get(0) ?? {}], nCols = colList.length;
     for (const [place, cell] of grid.positional) {
         const [r, c] = place.split(':').map(Number);
-        if (r >= items.length || c > 0) {
+        if (r >= rows.length || c >= nCols) {
             scene.issue('A grid cell is outside the grid.');
             return;
         }
@@ -730,8 +788,39 @@ export function drawTimeline(scene) {
             return;
         }
     }
-    const layout = layoutTable(scene, grid, { columns: 1, rows: items.length, cells: names.map((text, row) => ({ row, column: 0, rowspan: 1, colspan: 1, text, size: textSize, weight: textWeight, lineHeight: textLine, ...(grid.columns.get(0)?.wrap !== undefined ? { wrap: grid.columns.get(0).wrap } : {}) })), specs: [grid.columns.get(0)?.width ?? grid.columnWidth], rowSpec: row => grid.rows.get(row)?.height ?? grid.rowHeight, target: undefined, padX, padY, gapX: 0, gapY: 0 });
-    const labelWidth = layout.widths[0], width = Math.max(360 * s, num(settings.width, scene.bounds.width) - labelWidth - 16 * s), left = scene.bounds.x + labelWidth, axis = scene.bounds.y + (calendar === 'fiscal' ? 52 : 36) * s;
+    // The share done of every record: a leaf's own field, a group's mean of the leaves under it weighted by their length (rendering-grid.md, section 14).
+    const clampShare = (value) => typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
+    const progress = new Map();
+    const share = (item) => {
+        const node = nodes.get(item);
+        if (!node || !node.children.length) {
+            const own = clampShare(valueAt(item.datum.values, progressKey));
+            progress.set(item, own);
+            return own;
+        }
+        const leaves = [], collect = (n) => n.children.length ? n.children.forEach(collect) : leaves.push(n.item);
+        collect(node);
+        const weights = leaves.map(leaf => Math.max(0, position(leaf.end) - position(leaf.start))), total = sum(weights), values = leaves.map(leaf => clampShare(valueAt(leaf.datum.values, progressKey)));
+        const mean = total > 0 ? sum(values.map((v, k) => v * weights[k])) / total : sum(values) / values.length;
+        progress.set(item, mean);
+        return mean;
+    };
+    if (gantt)
+        items.forEach(share);
+    const kindOf = (c) => colList[c]?.kind ?? (gantt && c === 0 && grid.hierarchy ? 'hierarchy' : 'text');
+    const markerSlot = (grid.hierarchy?.marker ?? 'none') === 'triangle' ? 14 * s : 0, levelOf = (item) => nodes.get(item)?.level ?? 0, isGroup = (item) => (grid.hierarchy?.summary ?? true) && (nodes.get(item)?.children.length ?? 0) > 0;
+    const cellText = (item, row, c) => {
+        const kind = kindOf(c), field = colList[c]?.field ?? (c === 0 ? labelKey : '');
+        if (kind === 'progress_ring' || kind === 'percent')
+            return `${Math.round(field === progressKey || !field ? progress.get(item) ?? 0 : clampShare(valueAt(item.datum.values, field)))}%`;
+        const value = field === labelKey || !field ? names[row] : valueAt(item.datum.values, field);
+        return value === undefined || value === null ? '' : String(value);
+    };
+    const indentOf = (item, c) => kindOf(c) === 'hierarchy' ? levelOf(item) * (grid.hierarchy?.indent ?? 16) * s + markerSlot : kindOf(c) === 'progress_ring' ? 22 * s : 0;
+    const tableCells = rows.flatMap((item, row) => colList.map((column, c) => ({ row, column: c, rowspan: 1, colspan: 1, text: cellText(item, row, c), size: textSize, weight: isGroup(item) && kindOf(c) === 'hierarchy' ? 600 : textWeight, lineHeight: textLine, indent: indentOf(item, c), ...(column.wrap !== undefined ? { wrap: column.wrap } : {}) })));
+    const layout = layoutTable(scene, grid, { columns: nCols, rows: rows.length, cells: tableCells, specs: colList.map((column, c) => { const spec = column.width ?? grid.columnWidth, title = column.title ?? ''; if (!showHead || !title || spec.mode !== 'auto')
+            return spec; const need = textNeeds(scene, title, grid.header.font.size ?? 12, grid.header.font.weight ?? 600).natural + padX * 2; return { ...spec, min: Math.max(spec.min, Math.min(spec.max, need)) }; }), rowSpec: row => grid.rows.get(row)?.height ?? grid.rowHeight, target: undefined, padX, padY, gapX: 0, gapY: 0 });
+    const colLeft = (c) => scene.bounds.x + sum(layout.widths.slice(0, c)), labelWidth = sum(layout.widths), width = Math.max(360 * s, num(settings.width, scene.bounds.width) - labelWidth - 16 * s), left = scene.bounds.x + labelWidth, axis = scene.bounds.y + (calendar === 'fiscal' ? 52 : 36) * s;
     const nameLines = layout.lines, rowHeights = layout.heights, bodyHeight = sum(rowHeights);
     const caption = lines(scene, `${calendar[0].toUpperCase() + calendar.slice(1)} calendar · ${zone} · Intervals are end-exclusive; diamonds are milestones.` + (calendar === 'business' ? ' Non-working weekdays and holidays are excluded.' : ''), labelWidth + width, 11);
     surfaceBounds(scene, labelWidth + width + 16 * s, axis - scene.bounds.y + bodyHeight + (caption.length * 16 + 30) * s);
@@ -773,29 +862,103 @@ export function drawTimeline(scene) {
     scene.add('Timeline axis', { x: left, y: scene.bounds.y, width, height: axis - scene.bounds.y + bodyHeight }, axisPrimitives);
     const stripe = (index) => index % 2 === 0 ? grid.stripeOdd : grid.stripeEven;
     const rowBackground = (index, top, height) => {
-        const place = grid.positional.get(`${index}:0`), column = grid.columns.get(0), whole = grid.rows.get(index)?.background ?? stripe(index), label = place?.background ?? column?.background;
-        return [...whole ? [box({ x: scene.bounds.x, y: top, width: labelWidth + width, height }, whole, 'none')] : [], ...label ? [box({ x: scene.bounds.x, y: top, width: labelWidth, height }, label, 'none')] : []];
+        const whole = grid.rows.get(index)?.background ?? stripe(index);
+        return [...whole ? [box({ x: scene.bounds.x, y: top, width: labelWidth + width, height }, whole, 'none')] : [], ...colList.flatMap((column, c) => { const label = grid.positional.get(`${index}:${c}`)?.background ?? column.background; return label ? [box({ x: colLeft(c), y: top, width: layout.widths[c], height }, label, 'none')] : []; })];
     };
-    const labelText = (index, top, height) => {
-        const place = grid.positional.get(`${index}:0`), column = grid.columns.get(0), align = place?.align ?? column?.align ?? grid.align, valign = place?.valign ?? column?.valign ?? grid.valign, lineList = nameLines[index];
-        const used = lineList.length * textLine, offset = valign === 'middle' ? (height - used) / 2 : valign === 'bottom' ? height - used - padY : padY, colour = place?.color ?? grid.font.color;
-        return lineList.flatMap((line, k) => alignedLine(scene, line, scene.bounds.x + padX, labelWidth - padX * 2, align, k === lineList.length - 1, top + Math.max(0, offset) + k * textLine + textLine / 2 + textSize * .35, textSize, { ...colour ? { fill: colour } : {}, ...textWeight === 400 ? {} : { 'font-weight': textWeight } }, textWeight));
+    // The text of a cell, and for a ring the ring: aligned across and down in the cell, the indent of a tree before the text.
+    const labelText = (index, top, height) => rowCells(index, top, height);
+    const rowCells = (index, top, height) => colList.flatMap((column, c) => {
+        const place = grid.positional.get(`${index}:${c}`), item = rows[index], align = place?.align ?? column.align ?? (kindOf(c) === 'percent' ? 'right' : grid.align), valign = place?.valign ?? column.valign ?? grid.valign, lineList = nameLines[index * nCols + c];
+        const used = lineList.length * textLine, offset = valign === 'middle' ? (height - used) / 2 : valign === 'bottom' ? height - used - padY : padY, colour = place?.color ?? grid.font.color, weight = isGroup(item) && kindOf(c) === 'hierarchy' ? 600 : textWeight;
+        const x0 = colLeft(c) + padX + indentOf(item, c), room = layout.widths[c] - padX * 2 - indentOf(item, c), first = top + Math.max(0, offset) + textLine / 2 + textSize * .35;
+        const style = { ...colour ? { fill: colour } : {}, ...weight === 400 ? {} : { 'font-weight': weight } };
+        const text = lineList.flatMap((line, k) => alignedLine(scene, line, x0, room, align, k === lineList.length - 1, first + k * textLine, textSize, style, weight));
+        const decoration = [];
+        if (kindOf(c) === 'hierarchy' && markerSlot && isGroup(item)) {
+            // A triangle, pointing down when the group is open and right when it is collapsed (drawn, so it does not depend on a font).
+            const closed = idsOf(item).some(id => collapsedIds.has(id)), mx = colLeft(c) + padX + levelOf(item) * (grid.hierarchy?.indent ?? 16) * s + 1 * s, my = top + height / 2;
+            decoration.push(path(closed ? `M${mx},${my - 4 * s}L${mx + 6 * s},${my}L${mx},${my + 4 * s}Z` : `M${mx - 1 * s},${my - 3 * s}L${mx + 7 * s},${my - 3 * s}L${mx + 3 * s},${my + 4 * s}Z`, '#64748b', '#64748b'));
+        }
+        if (kindOf(c) === 'progress_ring') {
+            const cx = colLeft(c) + padX + 8 * s, cy = top + height / 2, share100 = progress.get(item) ?? clampShare(valueAt(item.datum.values, colList[c]?.field ?? progressKey)), r = 8 * s;
+            decoration.push(path(`M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`, '#e5e7eb', 'none', { 'stroke-width': 2 * s }));
+            if (share100 >= 99.5)
+                decoration.push(path(`M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`, rowColor(item), 'none', { 'stroke-width': 2 * s }));
+            else if (share100 > 0) {
+                const angle = share100 / 100 * 2 * Math.PI, ex = cx + r * Math.sin(angle), ey = cy - r * Math.cos(angle);
+                decoration.push(path(`M${cx},${cy - r}A${r},${r} 0 ${share100 > 50 ? 1 : 0},1 ${ex},${ey}`, rowColor(item), 'none', { 'stroke-width': 2 * s }));
+            }
+        }
+        return [...decoration, ...text];
+    });
+    // The colour of a row: one for each group (the top record of its branch) or for each value of a field; a plain timeline colours by row.
+    const colourKey = str(barSettings.color), groupOrder = new Map();
+    const rowColor = (item) => {
+        if (!gantt)
+            return colors[rows.indexOf(item) % colors.length];
+        let key = item;
+        if (colourKey && colourKey !== 'parent')
+            key = valueAt(item.datum.values, colourKey);
+        else {
+            let node = nodes.get(item);
+            while (node?.parent)
+                node = node.parent;
+            key = node?.item ?? item;
+        }
+        if (!groupOrder.has(key))
+            groupOrder.set(key, groupOrder.size);
+        return colors[groupOrder.get(key) % colors.length];
     };
-    if (showHead) {
-        const hb = { x: scene.bounds.x, y: scene.bounds.y, width: labelWidth, height: axis - scene.bounds.y }, headSize = grid.header.font.size ?? 12, headWeight = grid.header.font.weight ?? 600, title = grid.columns.get(0)?.title ?? '';
-        const headLines = title ? fitLines(scene, grid, title, labelWidth - padX * 2, headSize, headWeight) : [], used = headLines.length * (headSize + 6), offset = grid.header.valign === 'middle' ? (hb.height - used) / 2 : grid.header.valign === 'bottom' ? hb.height - used - padY : padY;
-        scene.add(title || 'Timeline heading', hb, [...grid.header.background ? [box(hb, grid.header.background, 'none')] : [], ...headLines.flatMap((line, k) => alignedLine(scene, line, hb.x + padX, hb.width - padX * 2, grid.header.align, k === headLines.length - 1, hb.y + Math.max(0, offset) + k * (headSize + 6) + (headSize + 6) / 2 + headSize * .35, headSize, { 'font-weight': headWeight, ...grid.header.font.color ? { fill: grid.header.font.color } : {} }, headWeight))]);
-    }
+    const mix = (hex, amount) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => Math.round(v + (255 - v) * amount)); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
+    if (showHead)
+        colList.forEach((column, c) => {
+            if (!column.title && !grid.header.background)
+                return; // nothing to draw: no title and no band
+            const hb = { x: colLeft(c), y: scene.bounds.y, width: layout.widths[c], height: axis - scene.bounds.y }, headSize = grid.header.font.size ?? 12, headWeight = grid.header.font.weight ?? 600, title = column.title ?? '';
+            const headLines = title ? fitLines(scene, grid, title, hb.width - padX * 2, headSize, headWeight) : [], used = headLines.length * (headSize + 6), offset = grid.header.valign === 'middle' ? (hb.height - used) / 2 : grid.header.valign === 'bottom' ? hb.height - used - padY : padY;
+            scene.add(title || 'Timeline heading', hb, [...grid.header.background ? [box(hb, grid.header.background, 'none')] : [], ...headLines.flatMap((line, k) => alignedLine(scene, line, hb.x + padX, hb.width - padX * 2, grid.header.align, k === headLines.length - 1, hb.y + Math.max(0, offset) + k * (headSize + 6) + (headSize + 6) / 2 + headSize * .35, headSize, { 'font-weight': headWeight, ...grid.header.font.color ? { fill: grid.header.font.color } : {} }, headWeight))]);
+        });
     const byRef = new Map();
     let rowTop = axis;
-    items.forEach((item, index) => {
-        const x = left + position(item.start) / span * width, end = left + position(item.end) / span * width, height = rowHeights[index], y = rowTop + (height - 22 * s) / 2, b = { x, y, width: Math.max(4 * s, end - x), height: 22 * s }, title = names[index], color = colors[index % colors.length];
-        const primitives = [...rowBackground(index, rowTop, height), path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', ...(object(object(settings.grid).borders).width === undefined ? [] : [{ 'stroke-width': grid.borderWidth }])), ...labelText(index, rowTop, height), item.start.instant === item.end.instant ? path(pointsPath([[x, y], [x + 7 * s, y + 11 * s], [x, y + 22 * s], [x - 7 * s, y + 11 * s]], true), color, color) : box(b, color, 'none')];
+    const barHeight = (gantt ? num(barSettings.height, 18) : 22) * s, radius = (gantt ? num(barSettings.radius, 4) : 0) * s, fillMode = str(barSettings.progress, 'darker');
+    rows.forEach((item, index) => {
+        const x = left + position(item.start) / span * width, end = left + position(item.end) / span * width, height = rowHeights[index], group = gantt && isGroup(item), thick = group ? 10 * s : barHeight, y = rowTop + (height - thick) / 2, b = { x, y, width: Math.max(4 * s, end - x), height: thick }, title = names[index], color = rowColor(item), milestone = item.start.instant === item.end.instant;
+        const share100 = progress.get(item) ?? 0, bar = [];
+        if (milestone)
+            bar.push(path(pointsPath([[x, y], [x + 7 * s, y + thick / 2], [x, y + thick], [x - 7 * s, y + thick / 2]], true), color, color));
+        else if (!gantt)
+            bar.push(box(b, color, 'none'));
+        else if (group) {
+            // A summary bar: a flat bar from the first start to the last end, its progress darker, and a diamond at its end.
+            const base = fillMode === 'none' ? color : fillMode === 'lighter' ? color : mix(color, .55), over = fillMode === 'lighter' ? mix(color, .5) : color;
+            bar.push(box(b, base, 'none', { rx: 2 * s, ry: 2 * s }));
+            if (fillMode !== 'none' && share100 > 0)
+                bar.push(box({ ...b, width: b.width * share100 / 100 }, over, 'none', { rx: 2 * s, ry: 2 * s }));
+            bar.push(path(pointsPath([[b.x + b.width, y - 2 * s], [b.x + b.width + 5 * s, y + thick / 2], [b.x + b.width, y + thick + 2 * s], [b.x + b.width - 5 * s, y + thick / 2]], true), color, color));
+        }
+        else {
+            const base = fillMode === 'none' ? color : fillMode === 'lighter' ? color : mix(color, .55), over = fillMode === 'lighter' ? mix(color, .5) : color;
+            bar.push(box(b, base, 'none', { rx: radius, ry: radius }));
+            if (fillMode !== 'none' && share100 > 0)
+                bar.push(box({ ...b, width: Math.max(Math.min(b.width, 2 * radius), b.width * share100 / 100) }, over, 'none', { rx: radius, ry: radius }));
+        }
+        const primitives = [...rowBackground(index, rowTop, height), path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', ...(object(object(settings.grid).borders).width === undefined ? [] : [{ 'stroke-width': grid.borderWidth }])), ...labelText(index, rowTop, height), ...bar];
         const elapsed = (item.end.instant - item.start.instant) / 3600000, wall = (item.end.civil - item.start.civil) / 3600000;
-        scene.add(`${title}: ${format(item.start)}–${format(item.end)}`, b, primitives, item.datum.source, item.datum.contributors, `${elapsed} elapsed hours; ${wall} wall hours in ${zone}.` + (calendar === 'business' ? ' Business days are end-exclusive; local weekdays and holidays are excluded.' : ''));
+        scene.add(`${title}: ${format(item.start)}–${format(item.end)}`, b, primitives, item.datum.source, item.datum.contributors, `${elapsed} elapsed hours; ${wall} wall hours in ${zone}.` + (calendar === 'business' ? ' Business days are end-exclusive; local weekdays and holidays are excluded.' : '') + (gantt ? ` ${group ? 'Group; progress' : 'Progress'} ${Math.round(share100)}%.` : ''));
         byRef.set(refKey(item.datum.source.ref), [...byRef.get(refKey(item.datum.source.ref)) ?? [], b]);
         rowTop += height;
     });
+    // A record hidden by a collapsed group is reached through the summary bar of the nearest visible group above it.
+    for (const item of items) {
+        if (!hidden(item))
+            continue;
+        let node = nodes.get(item)?.parent;
+        while (node && hidden(node.item))
+            node = node.parent;
+        const target = node ? byRef.get(refKey(node.item.datum.source.ref)) : undefined;
+        if (target)
+            byRef.set(refKey(item.datum.source.ref), target);
+    }
     scene.add('Timeline calendar', { x: scene.bounds.x, y: rowTop + 10 * s, width: labelWidth + width, height: (caption.length * 16 + 20) * s }, block(caption, scene.bounds.x, rowTop + 28 * s, 11, 16 * s));
     for (const ref of array(settings.dependencies)) {
         const relation = resolveRecord(scene.all, ref, scene.view.file);

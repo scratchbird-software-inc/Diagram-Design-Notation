@@ -1,6 +1,6 @@
 # Complete DDN profile coverage
 
-The complete distribution contains all 164 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
+The complete distribution contains all 165 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
 
 Every row is exercised by maintained tests for new-dialect source decoding, structural and semantic verification, defaults and finite projection geometry; every row is also exercised in Chromium with real worker transport and offline SVG capture. A separate authoring test creates an empty draft, adds its first primary item, and checks undo/redo. Family-specific tests cover notation, transformations, calculations and invalid inputs beyond these per-profile smoke checks.
 

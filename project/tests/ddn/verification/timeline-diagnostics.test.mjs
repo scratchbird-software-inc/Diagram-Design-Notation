@@ -126,3 +126,40 @@ test('the grid settings of the label column: the verifier and the drawing find t
         assert.deepEqual(r.drawn.diagnostics.map(d => d.message), [message], JSON.stringify(grid));
     }
 });
+
+const GANTT = [
+    {id: 'g', label: 'Group', start: '2026-01-05', end: '2026-01-30'},
+    {id: 'a', label: 'First', start: '2026-01-05', end: '2026-01-16', parent: 'g', progress: 50},
+    {id: 'b', label: 'Second', start: '2026-01-12', end: '2026-01-30', parent: 'g', progress: 10},
+];
+const gantt = (rows, grid = {hierarchy: {parent: 'parent'}, columns: [{field: 'label', kind: 'hierarchy'}, {field: 'progress', kind: 'progress_ring', title: 'Progress'}]}, options = {}) => both({profile: 'timeline.gantt@1', rows, options: {progress: 'progress', grid, ...options}});
+test('a gantt chart: the verifier and the drawing accept a tree, and find the same faults', async () => {
+    const ok = await gantt(GANTT);
+    assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
+    assert.deepEqual(ok.drawn.diagnostics, []);
+    const parent = await gantt([{...GANTT[0]}, {...GANTT[1], parent: 'nowhere'}]);
+    assert.ok(codes(parent.report.diagnostics, 'error').includes('DDN-TIMELINE-PARENT'), JSON.stringify(parent.report.diagnostics));
+    assert.deepEqual(parent.drawn.diagnostics.map(d => d.message), ['A timeline parent is not one of the records.']);
+    const cycle = await gantt([{...GANTT[0], parent: 'a'}, {...GANTT[1]}]);
+    assert.ok(codes(cycle.report.diagnostics, 'error').includes('DDN-TIMELINE-CYCLE'));
+    assert.deepEqual(cycle.drawn.diagnostics.map(d => d.message), ['Timeline parents form a cycle.']);
+    const self = await gantt([{...GANTT[0], parent: 'g'}]);
+    assert.ok(codes(self.report.diagnostics, 'error').includes('DDN-TIMELINE-PARENT'), 'a record cannot be its own parent');
+    // A progress outside 0..100 is a warning (the drawing clamps it); a field that is not a number is one too.
+    const range = await gantt([GANTT[0], {...GANTT[1], progress: 140}, {...GANTT[2], progress: 'half'}]);
+    assert.equal(range.report.outcome, 'valid');
+    assert.equal(codes(range.report.diagnostics, 'warning').filter(c => c === 'DDN-TIMELINE-PROGRESS').length, 2);
+    // A hierarchy without its parent field, and a column kind that is not one of the four.
+    const bare = await gantt(GANTT, {hierarchy: {}});
+    assert.equal(bare.report.outcome, 'invalid');
+});
+test('a column kind and a hierarchy belong to the gantt chart alone', async () => {
+    for (const grid of [{columns: [{index: 0, kind: 'hierarchy'}]}, {hierarchy: {parent: 'parent'}}]) {
+        const r = await both({rows: PLAN, options: {grid}});
+        assert.ok(codes(r.report.diagnostics, 'error').includes('DDN-GRID-COLUMN'), JSON.stringify(grid));
+        assert.deepEqual(r.drawn.diagnostics.map(d => d.message), ['A column kind and a hierarchy belong to timeline.gantt@1.']);
+    }
+    // `progress` and `bar` are options of the gantt chart too.
+    const basic = await both({rows: PLAN, options: {progress: 'progress'}});
+    assert.equal(basic.report.outcome, 'invalid');
+});

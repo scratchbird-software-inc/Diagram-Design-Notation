@@ -666,6 +666,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/timeline.gantt@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "timeline.gantt@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/fishbone.basic@1",
       "dependencies": [
         "rules-common"
@@ -2139,6 +2149,7 @@
     "chart.radar@1",
     "chart.funnel@1",
     "timeline.basic@1",
+    "timeline.gantt@1",
     "fishbone.basic@1",
     "matrix.heatmap@1",
     "chart.quality@1",
