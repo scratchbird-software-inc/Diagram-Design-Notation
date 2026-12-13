@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 376.121,
-    "height": 278
+    "width": 408,
+    "height": 262
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 376.121,
-      "height": 278
+      "width": 408,
+      "height": 262
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,248H356.121",
+     "d": "M20,232H388",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "matrix.relations@1",
        "x": 20,
-       "y": 266,
+       "y": 250,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -102,7 +102,7 @@
    "bounds": {
     "x": 32,
     "y": 58,
-    "width": 66.969,
+    "width": 80,
     "height": 43
    },
    "transform": [
@@ -119,7 +119,7 @@
      "bounds": {
       "x": 32,
       "y": 58,
-      "width": 66.969,
+      "width": 80,
       "height": 43
      },
      "paint": {
@@ -154,7 +154,7 @@
    "bounds": {
     "x": 32,
     "y": 101,
-    "width": 66.969,
+    "width": 80,
     "height": 43
    },
    "transform": [
@@ -171,7 +171,7 @@
      "bounds": {
       "x": 32,
       "y": 101,
-      "width": 66.969,
+      "width": 80,
       "height": 43
      },
      "paint": {
@@ -204,9 +204,9 @@
    "target": "conf::cell1",
    "layer": "content",
    "bounds": {
-    "x": 98.969,
+    "x": 112,
     "y": 58,
-    "width": 53.929,
+    "width": 80,
     "height": 43
    },
    "transform": [
@@ -221,9 +221,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 98.969,
+      "x": 112,
       "y": 58,
-      "width": 53.929,
+      "width": 80,
       "height": 43
      },
      "paint": {
@@ -239,7 +239,7 @@
      "runs": [
       {
        "text": "uses",
-       "x": 125.934,
+       "x": 152,
        "y": 84.05,
        "fontKey": "sans",
        "style": {
@@ -257,9 +257,9 @@
    "target": "conf::cell2",
    "layer": "content",
    "bounds": {
-    "x": 152.898,
+    "x": 192,
     "y": 58,
-    "width": 59.368,
+    "width": 80,
     "height": 43
    },
    "transform": [
@@ -274,9 +274,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 152.898,
+      "x": 192,
       "y": 58,
-      "width": 59.368,
+      "width": 80,
       "height": 43
      },
      "paint": {
@@ -292,7 +292,7 @@
      "runs": [
       {
        "text": "3",
-       "x": 182.582,
+       "x": 232,
        "y": 84.05,
        "fontKey": "sans",
        "style": {
@@ -310,9 +310,9 @@
    "target": "conf::row2",
    "layer": "content",
    "bounds": {
-    "x": 98.969,
+    "x": 112,
     "y": 101,
-    "width": 53.929,
+    "width": 80,
     "height": 43
    },
    "transform": [
@@ -327,9 +327,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 98.969,
+      "x": 112,
       "y": 101,
-      "width": 53.929,
+      "width": 80,
       "height": 43
      },
      "paint": {
@@ -345,7 +345,7 @@
      "runs": [
       {
        "text": "—",
-       "x": 125.934,
+       "x": 152,
        "y": 127.05,
        "fontKey": "sans",
        "style": {
@@ -363,9 +363,9 @@
    "target": "conf::cell3",
    "layer": "content",
    "bounds": {
-    "x": 152.898,
+    "x": 192,
     "y": 101,
-    "width": 59.368,
+    "width": 80,
     "height": 43
    },
    "transform": [
@@ -380,9 +380,9 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 152.898,
+      "x": 192,
       "y": 101,
-      "width": 59.368,
+      "width": 80,
       "height": 43
      },
      "paint": {
@@ -398,7 +398,7 @@
      "runs": [
       {
        "text": "feeds",
-       "x": 182.582,
+       "x": 232,
        "y": 127.05,
        "fontKey": "sans",
        "style": {
@@ -418,8 +418,8 @@
    "bounds": {
     "x": 32,
     "y": 144,
-    "width": 180.266,
-    "height": 72
+    "width": 344,
+    "height": 56
    },
    "transform": [
     1,
@@ -434,7 +434,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Cells derive from declared",
+       "text": "Cells derive from declared relationships; an empty cell is not",
        "x": 44,
        "y": 164,
        "fontKey": "sans",
@@ -449,24 +449,9 @@
      "kind": "text",
      "runs": [
       {
-       "text": "relationships; an empty cell is",
+       "text": "an invented relation.",
        "x": 44,
        "y": 180,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 11,
-        "fill": "#1f2933"
-       }
-      }
-     ]
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "not an invented relation.",
-       "x": 44,
-       "y": 196,
        "fontKey": "sans",
        "style": {
         "font-size": 11,

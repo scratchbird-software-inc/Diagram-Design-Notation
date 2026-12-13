@@ -75,7 +75,7 @@ function spans(c) {
 }
 function parse(raw, s, defaults) {
     const o = object(raw), header = object(o.header), borders = object(o.borders), stripes = object(o.stripes);
-    const columnWidth = size(o.column_width, AUTO_COLUMN, s), rowHeight = size(o.row_height, { ...AUTO_ROW, min: defaults.rowMin * s }, s);
+    const columnWidth = size(o.column_width, defaults.colMin === undefined ? AUTO_COLUMN : { ...AUTO_COLUMN, min: defaults.colMin * s }, s), rowHeight = size(o.row_height, { ...AUTO_ROW, min: defaults.rowMin * s }, s);
     const width = o.width === undefined || o.width === 'auto' ? undefined : size(o.width, AUTO_ROW, s);
     const gap = typeof o.gap === 'number' ? { x: o.gap, y: o.gap } : object(o.gap), baseAlign = defaults.align ?? 'left', baseValign = defaults.valign ?? 'top';
     const align = o.align === undefined ? baseAlign : across(o.align), valign = o.valign === undefined ? baseValign : down(o.valign);

@@ -28,6 +28,8 @@ export function wrap(text, width, size, weight = 400) {
 }
 const words = text => text.split(/\s+/).flatMap(w => w.split(/(?<=\/)/)).filter(Boolean);
 export const AUTO = {mode: 'auto', min: 48, max: 320, weight: 1};
+/** The matrix cell minimum is 80 (rendering-grid.md, section 11). */
+export const MATRIX_AUTO = {...AUTO, min: 80};
 /** Section 2: a size from its written form. */
 export function size(raw, base) {
     if (raw === undefined) return base;
@@ -97,7 +99,7 @@ export function layout(spec) {
     const cols = tracks(specs, panels.map(p => ({column: p.column, colspan: p.colspan, natural: natural(p), word: word(p)})), gx, target, g.max_width ?? Infinity);
     const left = c => cols.slice(0, c).reduce((a, b) => a + b, 0) + gx * c, wide = p => cols.slice(p.column, p.column + p.colspan).reduce((a, b) => a + b, 0) + gx * (p.colspan - 1);
     const fit = (t, space, s, wt) => { const width = space + 0.001, ls = wrapText ? wrap(t, width, s, wt) : t.split(/\r?\n/); return ls.length > maxLines ? ls.slice(0, maxLines) : ls; };
-    const rowCount = Math.max(...panels.map(p => p.row + p.rowspan)), rowSpec = r => size((g.rows ?? []).find(x => x.index === r)?.height, size(g.row_height, {mode: 'auto', min: 0, max: Infinity, weight: 1}));
+    const rowCount = Math.max(...panels.map(p => p.row + p.rowspan)), rowSpec = r => size((g.rows ?? []).find(x => x.index === r)?.height, size(g.row_height, {mode: 'auto', min: spec.rowMin ?? 0, max: Infinity, weight: 1}));
     const headerSize = size(g.header?.height, {mode: 'auto', min: 0, max: Infinity});
     const rows = Array.from({length: rowCount}, (_, r) => rowSpec(r).mode === 'fixed' ? rowSpec(r).value : rowSpec(r).min ?? 0);
     const header = {}, items = {};
@@ -153,7 +155,7 @@ export function matrixModel({heading, rows, columns, texts, cellSize = 17, grid 
     if (head) { cells.push({row: 0, column: 0, rowspan: 1, colspan: 1, text: heading, size: cs, weight: 600, lineHeight: cs + 6}); columns.forEach((c, i) => cells.push({row: 0, column: i + 1, rowspan: 1, colspan: 1, text: c, size: hs, weight: grid.header?.font?.weight ?? 600, lineHeight: hs + 6})); }
     rows.forEach((r, i) => cells.push({row: i + head, column: 0, rowspan: 1, colspan: 1, text: r, size: rs, weight: grid.row_header?.font?.weight ?? 600, lineHeight: rs + 6}));
     rows.forEach((_, i) => columns.forEach((_c, j) => cells.push({row: i + head, column: j + 1, rowspan: 1, colspan: 1, text: texts[i][j], size: bs, weight: grid.font?.weight ?? 600, lineHeight: bs * lh})));
-    const specs = [size(grid.row_header?.width, size(grid.column_width, AUTO)), ...columns.map((_, j) => size((grid.columns ?? []).find(c => c.index === j)?.width, size(grid.column_width, AUTO)))];
+    const specs = [size(grid.row_header?.width, size(grid.column_width, MATRIX_AUTO)), ...columns.map((_, j) => size((grid.columns ?? []).find(c => c.index === j)?.width, size(grid.column_width, MATRIX_AUTO)))];
     const rowSpec = r => r < head ? size(grid.header?.height, {mode: 'auto', min: 0, max: Infinity}) : size((grid.rows ?? []).find(x => x.index === r - head)?.height, size(grid.row_height, {mode: 'auto', min: 0, max: Infinity}));
     const target = grid.width === undefined || grid.width === 'auto' ? undefined : grid.width === 'fill' ? 896 : grid.width;
     const L = layoutCells({cells, columns: columns.length + 1, rows: rows.length + head, specs, rowSpec, padX: 12, padY: 12, target, maxWidth: grid.max_width ?? Infinity});

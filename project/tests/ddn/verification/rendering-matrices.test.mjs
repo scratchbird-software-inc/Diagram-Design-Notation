@@ -167,8 +167,9 @@ test('categorical heatmaps: the colour of a label is spread over the ramp in the
     assert.deepEqual(text(legend).map(r => r.text), ['low', 'mid', 'high']);
     const step = t => measure(t, 11, 400) + 30;
     const squares = legend.primitives.filter(p => p.kind === 'rect');
-    assert.deepEqual(squares.map(p => round(p.bounds.x)), [0, step('low'), 0].map(d => round(legend.bounds.x + d)), 'one entry after another, the text and 30 wide; the third does not fit and starts a line');
-    assert.ok(squares[2].bounds.y > squares[0].bounds.y);
+    // The cells are at least 80 wide (rendering-grid.md, section 11), so the three entries fit in the width of the legend.
+    assert.deepEqual(squares.map(p => round(p.bounds.x)), [0, step('low'), step('low') + step('mid')].map(d => round(legend.bounds.x + d)), 'one entry after another, the text and 30 wide');
+    assert.equal(squares[2].bounds.y, squares[0].bounds.y);
 });
 
 test('threshold heatmaps: lower-inclusive bands, the last includes its upper edge', () => {

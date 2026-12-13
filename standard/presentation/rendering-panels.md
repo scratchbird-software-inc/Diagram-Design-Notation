@@ -38,7 +38,7 @@ the elements that are the panel's **items**. An item has a title (its title) and
 
 - a **heading** wraps to the panel's width less `2 × padding`, size 14, weight 700, and is `lines × 20 + 24` high (the **header**);
 - an **item** has its title wrapped (size 14, weight 600) and its text wrapped (size 12) to the same width; with a text it is `titleLines × 20 + textLines × 18 + 25` high, without one `titleLines × 20 + 25` (an empty text counts as none);
-- a panel *needs* `header + 20 s + the heights of its items`; **the rows start at 0**, so an empty panel is 64 high (open point 3);
+- a panel *needs* `header + 20 s + the heights of its items`; **the rows start at 0**, so an empty panel is 64 high (open point 3), except in a **canvas**, whose rows are at least **120** high unless `row_height` says otherwise (rendering-grid.md, open point 2);
 - the **surface** is the width of the grid by `Σ rows + gap × (rows − 1) + 24 s`, and the frame of the view takes it plus the usual margins.
 
 **A panel's item** (named after its title, `panels-basic`) is placed at `x = x₀ + (the columns before it and their gaps)`, `y = y₀ + Σ(the rows above) + row × gap`, with the size of the grid, and draws in this order:

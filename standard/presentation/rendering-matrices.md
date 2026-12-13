@@ -48,7 +48,7 @@ or in `x_record`), by the path of `value`. A cell shows, in this order of prefer
 7. a heatmap in which a cell has two relations: `Encoded heatmap cells require exactly one contribution.`, or whose `encoding` is not valid (section 6).
 
 **The grid.** A matrix is a grid of `rows + 1` rows and `columns + 1` columns: row 0 holds the **heading cell** and the **column headings**, column 0 the **row headings**, the rest the **cells**. **It is sized by the settings of `projection.options.grid`**
-(`rendering-grid.md`, sections 1 to 3, 5 and 11), not by fixed minimums (owner, 2026-12-11): a column is as wide as the text of its cells, its heading and its row headings, written on one line, plus the padding, at least 48 and at most 320, and the text
+(`rendering-grid.md`, sections 1 to 3, 5 and 11), not by fixed minimums (owner, 2026-12-11): a column is as wide as the text of its cells, its heading and its row headings, written on one line, plus the padding, **at least 80** (a matrix cell is not narrower) and at most 320, and the text
 wraps at the maximum; a row is as tall as its lines. With `s = font_size / 16` (every length is multiplied by `s`) these are the defaults of a matrix:
 
 | setting | default |
@@ -191,9 +191,8 @@ cells show it (`matrix-storymap-twice`). The caption is `Rows are releases (top 
 
 All come from the conformance cases named, tested by `rendering-matrices.test.mjs`. The content area is (32, 58), 896 wide.
 
-1. **A RACI matrix** (`matrix-raci`; three activities, three roles): the heading column is as wide as its widest text, `ACTIVITY / RESPONSIBILITY` at size 11 (175.886 with the padding), the three columns as wide as `Ada`, `Grace` and `Edsger` in bold 13 plus 24 (48.836 is the
-   minimum of 48 and a little more; 61.504, 68.104); the header row is `1 × 19 + 24 = 43` high, each of the rows `1 × 23.8 + 24 = 47.8`; the cell `A` of Draft the plan × Ada is the box (207.886, 101, 48.836, 47.8) with its text centred at x = 232.304 and baseline
-   `101 + (47.8 − 23.8) / 2 + 11.9 + 17 × 0.35 = 130.85`; the empty cell of Publish × Grace shows `—` and its item is the row's; the caption wraps to the 354.33 of the matrix less 24 in two lines, at y = 244.4, 56 high. `matrix-raci` is recomputed by the test from the measured widths.
+1. **A RACI matrix** (`matrix-raci`; three activities, three roles): the heading column is as wide as its widest text, `ACTIVITY / RESPONSIBILITY` at size 11 (175.886 with the padding), the three columns as wide as `Ada`, `Grace` and `Edsger` in bold 13 plus 24 (48.836, 61.504, 68.104), each raised to the minimum of 80; the header row is `1 × 19 + 24 = 43` high, each of the rows `1 × 23.8 + 24 = 47.8`; the cell `A` of Draft the plan × Ada is the box (207.886, 101, 80, 47.8) with its text centred at x = 247.886 and baseline
+   `101 + (47.8 − 23.8) / 2 + 11.9 + 17 × 0.35 = 130.85`; the empty cell of Publish × Grace shows `—` and its item is the row's; the caption wraps to the 415.886 of the matrix less 24 in two lines (the caption is as wide as the longer of the matrix and its text up to 320, plus 24), at y = 244.4, 56 high. `matrix-raci` is recomputed by the test from the measured widths.
 2. **Duplicates** (`matrix-relations-join`, `-first`, `-last`, `-sum`, `-error`; values 2 and 5 in one cell): `2 / 5`, `2`, `5`, `7`, and `2 / 5` with an error.
 3. **A long title** (`matrix-relations-long`): the row title is wider than the maximum, so the heading column is 320 wide (the text of the title is not wrapped there only when it fits) and the column title wraps in several lines, the header row being as tall as they need.
 4. **A width** (`matrix-relations-width`, `width` 1200): the cells keep the width of their text; the frame of the view is 1200 wide at least.
@@ -245,7 +244,7 @@ All eleven recommendations were accepted.
 7. **The two rules for text on a coloured cell are to be unified on luminance**, but not in this change: it alters the drawing of the chart heatmap and its conformance cases, so it
    is for its own reviewed change. Until then both rules stand as described.
 8. **The empty cell is still the row's item.**
-9. **A cell was at most 160 wide**; the **grid** (slice 2) replaced that: cells are as wide as their text, 48 to 320 (section 2, and `rendering-grid.md`).
+9. **A cell was at most 160 wide**; the **grid** (slice 2) replaced that: cells are as wide as their text, 48 to 320 (section 2, and `rendering-grid.md`); **since then (owner, 2026-12-12) at least 80**, and the caption is as wide as the longer of the matrix and its text.
 10. **The levels of the strategy matrices** (high/low, existing/new, strength/weakness, opportunity/threat) **are already checked, by the profile rules rather than by the drawing**:
     a row or column whose `metadata.x_category` has another axis or a level outside the four, or two rows (or two columns) with the same level, is an error
     (`DDN-STRATEGY-CATEGORY`), and more than two rows or two columns is `DDN-STRATEGY-AXES`. (The first version of this chapter said they were not checked: that was true of the drawing only.)
