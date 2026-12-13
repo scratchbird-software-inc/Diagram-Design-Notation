@@ -83,7 +83,7 @@ export function tracks(specs, panels, gap, target, maxWidth = Infinity) {
  * Returns {tracks, rows, frames: {id: {x, y, width, height}}, header: {id: height}, items: {id: [{y, height, title, body}]}}.
  */
 export function layout(spec) {
-    const g = spec.grid ?? {}, padding = g.padding ?? 18, gx = typeof g.gap === 'object' ? g.gap.x ?? 22 : g.gap ?? 22, gy = typeof g.gap === 'object' ? g.gap.y ?? 22 : g.gap ?? 22;
+    const g = spec.grid ?? {}, side = (key, along) => typeof g.padding === 'object' ? g.padding[key] ?? g.padding[along] ?? 18 : g.padding ?? 18, padLeft = side('left', 'x'), padRight = side('right', 'x'), padding = (padLeft + padRight) / 2, gx = typeof g.gap === 'object' ? g.gap.x ?? 22 : g.gap ?? 22, gy = typeof g.gap === 'object' ? g.gap.y ?? 22 : g.gap ?? 22;
     const head = g.header?.font ?? {}, hs = head.size ?? 14, hw = head.weight ?? 700, bs = g.font?.size ?? 12, ts = bs + 2, hl = hs + 6, tl = ts + 6, bl = bs * 1.5, wrapText = g.wrap !== false, maxLines = g.max_lines ?? Infinity, clip = g.overflow === 'clip';
     const panels = spec.panels.map(p => ({colspan: 1, rowspan: 1, ...p, items: p.items ?? []}));
     const specs = Array.from({length: spec.columns}, (_, i) => {
@@ -93,8 +93,8 @@ export function layout(spec) {
         if (c.max_width !== undefined) s = {...s, max: c.max_width};
         return s;
     });
-    const natural = p => Math.max(0, ...[[p.title, hs, hw], ...p.items.flatMap(i => [[i.title, ts, 600], [i.text ?? '', bs, 400]])].filter(([t]) => t).map(([t, s, wt]) => Math.max(...t.split(/\r?\n/).map(l => measure(l, s, wt))))) + padding * 2;
-    const word = p => wrapText ? Math.max(0, ...[[p.title, hs, hw], ...p.items.flatMap(i => [[i.title, ts, 600], [i.text ?? '', bs, 400]])].filter(([t]) => t).flatMap(([t, s, wt]) => words(t).map(x => measure(x, s, wt)))) + padding * 2 : natural(p);
+    const natural = p => Math.max(0, ...[[p.title, hs, hw], ...p.items.flatMap(i => [[i.title, ts, 600], [i.text ?? '', bs, 400]])].filter(([t]) => t).map(([t, s, wt]) => Math.max(...t.split(/\r?\n/).map(l => measure(l, s, wt))))) + padLeft + padRight;
+    const word = p => wrapText ? Math.max(0, ...[[p.title, hs, hw], ...p.items.flatMap(i => [[i.title, ts, 600], [i.text ?? '', bs, 400]])].filter(([t]) => t).flatMap(([t, s, wt]) => words(t).map(x => measure(x, s, wt)))) + padLeft + padRight : natural(p);
     const available = spec.width ?? 896, target = g.width === undefined || g.width === 'auto' ? undefined : g.width === 'fill' ? available : g.width;
     const cols = tracks(specs, panels.map(p => ({column: p.column, colspan: p.colspan, natural: natural(p), word: word(p)})), gx, target, g.max_width ?? Infinity);
     const left = c => cols.slice(0, c).reduce((a, b) => a + b, 0) + gx * c, wide = p => cols.slice(p.column, p.column + p.colspan).reduce((a, b) => a + b, 0) + gx * (p.colspan - 1);
@@ -104,7 +104,7 @@ export function layout(spec) {
     const rows = Array.from({length: rowCount}, (_, r) => rowSpec(r).mode === 'fixed' ? rowSpec(r).value : rowSpec(r).min ?? 0);
     const header = {}, items = {};
     for (const p of panels) {
-        const inner = wide(p) - padding * 2, headLines = fit(p.title, inner, hs, hw);
+        const inner = wide(p) - padLeft - padRight, headLines = fit(p.title, inner, hs, hw);
         header[p.id] = headerSize.mode === 'fixed' ? headerSize.value : Math.max(headerSize.min ?? 0, headLines.length * hl + 24);
         items[p.id] = p.items.map(i => { const t = fit(i.title, inner, ts, 600), b = i.text ? fit(i.text, inner, bs, 400) : []; return {title: t, body: b, height: t.length * tl + b.length * bl + 25}; });
     }

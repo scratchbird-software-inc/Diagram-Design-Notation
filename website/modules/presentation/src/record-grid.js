@@ -1,5 +1,5 @@
 import { str, num, pathValue } from './model.js';
-import { readGrid, layoutTable, alignedLine, ganttOnly, GANTT_ONLY } from './grid-layout.js';
+import { readGrid, outlineColour, layoutTable, alignedLine, ganttOnly, GANTT_ONLY } from './grid-layout.js';
 const legacyAlign = (code) => ({ align: code[0] === 'r' ? 'right' : code[0] === 'c' ? 'center' : 'left', valign: code[1] === 'b' ? 'bottom' : code[1] === 'm' ? 'middle' : 'top' });
 /**
  * A record table drawn as a grid (rendering-grid.md, section 10): the columns of the data, the header row, the rows, sized by the settings of `projection.options.grid`
@@ -11,7 +11,7 @@ export function recordTableGrid(columns, rows, x, y, available, effective, measu
     const read = readGrid(raw, s, { padding: { x: 8, y: 4 }, gap: 0, rowMin: 0, lineHeight: 1.3, headFont: { weight: 600 }, borderColor: '#cbd5e1', borderWidth: .6, maxLines: num(pathValue(effective, 'table.max_lines'), 6) });
     if (typeof read === 'string')
         return { primitives: [], width: 0, height: 0, error: read };
-    const grid = read, padX = grid.padding, padY = grid.padY, showHeader = pathValue(effective, 'table.header') !== false && grid.header.visible;
+    const grid = read, padL = grid.padL, padR = grid.padR, padT = grid.padT, padB = grid.padB, showHeader = pathValue(effective, 'table.header') !== false && grid.header.visible;
     const meter = { measure: (value, fontSize = size, weight = 400) => measure(value, fontSize, font, weight) };
     const zero = meter.measure('0', size);
     const bodySize = grid.font.size ?? size, headSize = grid.header.font.size ?? size, headWeight = grid.header.font.weight ?? 600, bodyWeight = grid.font.weight ?? 400, head = showHeader ? 1 : 0;
@@ -62,21 +62,21 @@ export function recordTableGrid(columns, rows, x, y, available, effective, measu
         if (typeof column.percentage === 'number' && column.percentage > 0)
             spec = { ...spec, mode: 'fill', max: Infinity, weight: column.percentage };
         if (typeof column.min_chars === 'number' && column.min_chars > 0)
-            spec = { ...spec, min: Math.max(spec.min, zero * column.min_chars + padX * 2) };
+            spec = { ...spec, min: Math.max(spec.min, zero * column.min_chars + (padL + padR)) };
         if (typeof column.max_chars === 'number' && column.max_chars > 0 && spec.mode === 'auto')
-            spec = { ...spec, max: Math.max(spec.min, zero * column.max_chars + padX * 2) };
+            spec = { ...spec, max: Math.max(spec.min, zero * column.max_chars + (padL + padR)) };
         return spec;
     });
     const rowSpec = (row) => row < head ? grid.header.height : grid.rows.get(row - head)?.height ?? grid.rowHeight;
     const target = grid.width === undefined ? (percentages ? available : undefined) : grid.width.mode === 'fixed' ? grid.width.value : available;
-    const layout = layoutTable(meter, grid, { columns: columns.length, rows: rows.length + head, cells, specs, rowSpec, target, padX, padY, gapX: 0, gapY: 0 });
+    const layout = layoutTable(meter, grid, { columns: columns.length, rows: rows.length + head, cells, specs, rowSpec, target, padL, padR, padT, padB, gapX: 0, gapY: 0 });
     const colX = (c) => x + layout.widths.slice(0, c).reduce((a, b) => a + b, 0), rowY = (r) => y + layout.heights.slice(0, r).reduce((a, b) => a + b, 0);
     const spanW = (c, n) => layout.widths.slice(c, c + n).reduce((a, b) => a + b, 0), spanH = (r, n) => layout.heights.slice(r, r + n).reduce((a, b) => a + b, 0);
     const primitives = [], make = (value, px, py, fontSize, style) => draw.text(value, px, py, fontSize, str(style.fill, color), Object.fromEntries(Object.entries(style).filter(([key]) => key !== 'fill')));
     const place = (box, lineList, fontSize, weight, lineHeight, align, valign, fill, ink) => {
-        primitives.push(draw.rect(box, fill, grid.borderColor, grid.borderWidth));
-        const block = lineList.length * lineHeight, offset = valign === 'middle' ? (box.height - block) / 2 : valign === 'bottom' ? box.height - block - padY : padY;
-        lineList.forEach((line, k) => primitives.push(...alignedLine(meter, line, box.x + padX, box.width - padX * 2, align, k === lineList.length - 1, box.y + Math.max(0, offset) + k * lineHeight + fontSize, fontSize, { fill: ink, ...(weight !== 400 ? { 'font-weight': weight } : {}) }, weight, make)));
+        primitives.push(draw.rect(box, fill, outlineColour(grid), grid.borderWidth, grid.borderDash));
+        const block = lineList.length * lineHeight, offset = valign === 'middle' ? (box.height - block) / 2 : valign === 'bottom' ? box.height - block - padB : padT;
+        lineList.forEach((line, k) => primitives.push(...alignedLine(meter, line, box.x + padL, box.width - padL - padR, align, k === lineList.length - 1, box.y + Math.max(0, offset) + k * lineHeight + fontSize, fontSize, { fill: ink, ...(weight !== 400 ? { 'font-weight': weight } : {}) }, weight, make)));
     };
     if (head)
         columns.forEach((_c, ci) => place({ x: colX(ci), y: rowY(0), width: layout.widths[ci], height: layout.heights[0] }, layout.lines[ci], headSize, headWeight, headSize * (grid.lineHeight ?? 1.3), grid.header.align, grid.header.valign, grid.header.background ?? '#eef2f6', grid.header.font.color ?? color));

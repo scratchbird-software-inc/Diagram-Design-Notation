@@ -364,3 +364,48 @@ test('matrix grid errors replace the matrix by their message', () => {
         assert.equal(message(s), m, slug);
     }
 });
+
+// Section 1, border style and dash; and padding on each side (examples 13 and 14).
+const paint = p => p.paint ?? {};
+const rects = item => item.primitives.filter(p => p.kind === 'rect'), paths = item => item.primitives.filter(p => p.kind === 'path');
+test('a border style is a dash: solid has none, dashed is 6 3, dotted 1 3, a dash of two lengths replaces them, none draws no stroke and no rule', () => {
+    const solid = byTarget(scene('grid-padding-gap'), 'conf::p1')[0];
+    assert.equal(paint(rects(solid)[0])['stroke-dasharray'], undefined, 'solid: no dash');
+    assert.equal(paint(paths(solid)[0])['stroke-dasharray'], undefined);
+    const dashed = byTarget(scene('grid-border-dashed'), 'conf::p1')[0];
+    assert.deepEqual([paint(rects(dashed)[0]).stroke, paint(rects(dashed)[0])['stroke-width'], paint(rects(dashed)[0])['stroke-dasharray']], ['#1e3a8a', 2, '6 3']);
+    assert.deepEqual([paths(dashed)[0].d, paint(paths(dashed)[0]).stroke, paint(paths(dashed)[0])['stroke-width'], paint(paths(dashed)[0])['stroke-dasharray']], ['M32,102h320', '#1e3a8a', 2, '1 3'], 'the rule under the heading is dotted');
+    const own = byTarget(scene('grid-border-dash'), 'conf::p1')[0];
+    assert.equal(paint(rects(own)[0])['stroke-dasharray'], '2 6');
+    const none = byTarget(scene('grid-border-none'), 'conf::p1')[0];
+    assert.equal(paint(rects(none)[0]).stroke, 'none');
+    assert.equal(paths(none).length, 0, 'no rule under the heading');
+    assert.equal(texts(none)[0].x, 50, 'the text does not move');
+    assert.equal(message(scene('grid-error-dash')), 'A grid border dash must be two numbers from 0, the length drawn and the length left.');
+});
+test('the dash of the outline reaches the cells of tables and matrices and the row lines of a timeline', () => {
+    const table = scene('gridtable-border-dashed'), cells = content(table).flatMap(i => rects(i)).filter(r => paint(r).stroke === '#475569');
+    assert.ok(cells.length >= 12 && cells.every(r => paint(r)['stroke-dasharray'] === '6 3'));
+    const matrix = scene('matrix-grid-border-dashed'), boxes = content(matrix).flatMap(i => rects(i)).filter(r => paint(r).stroke === '#475569');
+    assert.ok(boxes.length >= 9 && boxes.every(r => paint(r)['stroke-dasharray'] === '1 3' && paint(r)['stroke-width'] === 1.5));
+    const lines = content(scene('timeline-grid-border-dashed')).flatMap(i => paths(i)).filter(p => paint(p).stroke === '#475569');
+    assert.equal(lines.length, 3);
+    assert.ok(lines.every(p => paint(p)['stroke-dasharray'] === '6 3'));
+});
+test('a padding of four sides: the text starts at the left and is as wide as the cell less the left and the right', () => {
+    const spec = {columns: 2, panels: G, grid: {padding: {left: 30, right: 6, top: 4, bottom: 20}}};
+    const {s, L} = check('grid-padding-sides', spec);
+    const goals = byTarget(s, 'conf::p1')[0], first = byTarget(s, 'conf::c1_1')[0];
+    assert.equal(round(first.bounds.x), round(L.frames.goals.x + 30));
+    assert.equal(round(first.bounds.width), round(L.frames.goals.width - 30 - 6));
+    assert.equal(texts(goals)[0].x, L.frames.goals.x + 30, 'the heading starts at the left padding');
+    // x and y still work, and a side beats x for its own side.
+    const mixed = layout({columns: 2, panels: G, grid: {padding: {x: 10, left: 30}}});
+    assert.equal(round(layout({columns: 2, panels: G, grid: {padding: {left: 30, right: 10}}}).frames.goals.width), round(mixed.frames.goals.width));
+    const table = scene('gridtable-border-dashed'), id = content(table).find(i => texts(i).some(r => r.text === 'Id'));
+    assert.equal(texts(id)[0].x, 32 + 16, 'a table: the left padding is 16');
+    const cell = content(scene('matrix-grid-padding-sides')).find(i => i.target === 'conf::row1');
+    assert.equal(texts(cell)[0].x, 32 + 24, 'a matrix: the left padding is 24');
+    const label = content(scene('timeline-grid-padding-sides')).find(i => i.target === 'conf::t1');
+    assert.equal(texts(label)[0].x, 32 + 24, 'the label of a timeline starts at the left padding');
+});

@@ -1,11 +1,11 @@
 import type { Json, Primitive } from '@ddn/types';
 import { str, num, pathValue, type DataRecord } from './model.js';
 import type { TableColumn } from './table.js';
-import { readGrid, layoutTable, alignedLine, ganttOnly, GANTT_ONLY, type Align, type VAlign, type Size, type TableCell, type Measurer } from './grid-layout.js';
+import { readGrid, outlineColour, layoutTable, alignedLine, ganttOnly, GANTT_ONLY, type Align, type VAlign, type Size, type TableCell, type Measurer } from './grid-layout.js';
 
 /** The two primitives the table view draws with (the view's own font): a rectangle and a text. */
 export interface TableDraw {
-    rect(bounds: { x: number; y: number; width: number; height: number }, fill: string, stroke: string, width: number): Primitive;
+    rect(bounds: { x: number; y: number; width: number; height: number }, fill: string, stroke: string, width: number, dash?: string): Primitive;
     text(value: string, x: number, y: number, size: number, color: string, extra: Record<string, Json>): Primitive;
 }
 export interface RecordGrid { primitives: Primitive[]; width: number; height: number; error?: string }
@@ -19,7 +19,7 @@ export function recordTableGrid(columns: readonly TableColumn[], rows: readonly 
     const size = num(pathValue(effective, 'style.font_size'), 16), font = str(pathValue(effective, 'style.font'), 'sans'), color = str(pathValue(effective, 'text.color'), '#1f2933'), s = size / 16;
     const read = readGrid(raw, s, { padding: { x: 8, y: 4 }, gap: 0, rowMin: 0, lineHeight: 1.3, headFont: { weight: 600 }, borderColor: '#cbd5e1', borderWidth: .6, maxLines: num(pathValue(effective, 'table.max_lines'), 6) });
     if (typeof read === 'string') return { primitives: [], width: 0, height: 0, error: read };
-    const grid = read, padX = grid.padding, padY = grid.padY, showHeader = pathValue(effective, 'table.header') !== false && grid.header.visible;
+    const grid = read, padL = grid.padL, padR = grid.padR, padT = grid.padT, padB = grid.padB, showHeader = pathValue(effective, 'table.header') !== false && grid.header.visible;
     const meter: Measurer = { measure: (value, fontSize = size, weight = 400) => measure(value, fontSize, font, weight) };
     const zero = meter.measure('0', size);
     const bodySize = grid.font.size ?? size, headSize = grid.header.font.size ?? size, headWeight = grid.header.font.weight ?? 600, bodyWeight = grid.font.weight ?? 400, head = showHeader ? 1 : 0;
@@ -51,20 +51,20 @@ export function recordTableGrid(columns: readonly TableColumn[], rows: readonly 
         if (own) return own;
         let spec = grid.columnWidth;
         if (typeof column.percentage === 'number' && column.percentage > 0) spec = { ...spec, mode: 'fill', max: Infinity, weight: column.percentage };
-        if (typeof column.min_chars === 'number' && column.min_chars > 0) spec = { ...spec, min: Math.max(spec.min, zero * column.min_chars + padX * 2) };
-        if (typeof column.max_chars === 'number' && column.max_chars > 0 && spec.mode === 'auto') spec = { ...spec, max: Math.max(spec.min, zero * column.max_chars + padX * 2) };
+        if (typeof column.min_chars === 'number' && column.min_chars > 0) spec = { ...spec, min: Math.max(spec.min, zero * column.min_chars + (padL + padR)) };
+        if (typeof column.max_chars === 'number' && column.max_chars > 0 && spec.mode === 'auto') spec = { ...spec, max: Math.max(spec.min, zero * column.max_chars + (padL + padR)) };
         return spec;
     });
     const rowSpec = (row: number): Size => row < head ? grid.header.height : grid.rows.get(row - head)?.height ?? grid.rowHeight;
     const target = grid.width === undefined ? (percentages ? available : undefined) : grid.width.mode === 'fixed' ? grid.width.value : available;
-    const layout = layoutTable(meter, grid, { columns: columns.length, rows: rows.length + head, cells, specs, rowSpec, target, padX, padY, gapX: 0, gapY: 0 });
+    const layout = layoutTable(meter, grid, { columns: columns.length, rows: rows.length + head, cells, specs, rowSpec, target, padL, padR, padT, padB, gapX: 0, gapY: 0 });
     const colX = (c: number) => x + layout.widths.slice(0, c).reduce((a, b) => a + b, 0), rowY = (r: number) => y + layout.heights.slice(0, r).reduce((a, b) => a + b, 0);
     const spanW = (c: number, n: number) => layout.widths.slice(c, c + n).reduce((a, b) => a + b, 0), spanH = (r: number, n: number) => layout.heights.slice(r, r + n).reduce((a, b) => a + b, 0);
     const primitives: Primitive[] = [], make = (value: string, px: number, py: number, fontSize: number, style: Record<string, Json>) => draw.text(value, px, py, fontSize, str(style.fill, color), Object.fromEntries(Object.entries(style).filter(([key]) => key !== 'fill')));
     const place = (box: { x: number; y: number; width: number; height: number }, lineList: readonly string[], fontSize: number, weight: number, lineHeight: number, align: Align, valign: VAlign, fill: string, ink: string) => {
-        primitives.push(draw.rect(box, fill, grid.borderColor, grid.borderWidth));
-        const block = lineList.length * lineHeight, offset = valign === 'middle' ? (box.height - block) / 2 : valign === 'bottom' ? box.height - block - padY : padY;
-        lineList.forEach((line, k) => primitives.push(...alignedLine(meter, line, box.x + padX, box.width - padX * 2, align, k === lineList.length - 1, box.y + Math.max(0, offset) + k * lineHeight + fontSize, fontSize, { fill: ink, ...(weight !== 400 ? { 'font-weight': weight } : {}) }, weight, make)));
+        primitives.push(draw.rect(box, fill, outlineColour(grid), grid.borderWidth, grid.borderDash));
+        const block = lineList.length * lineHeight, offset = valign === 'middle' ? (box.height - block) / 2 : valign === 'bottom' ? box.height - block - padB : padT;
+        lineList.forEach((line, k) => primitives.push(...alignedLine(meter, line, box.x + padL, box.width - padL - padR, align, k === lineList.length - 1, box.y + Math.max(0, offset) + k * lineHeight + fontSize, fontSize, { fill: ink, ...(weight !== 400 ? { 'font-weight': weight } : {}) }, weight, make)));
     };
     if (head) columns.forEach((_c, ci) => place({ x: colX(ci), y: rowY(0), width: layout.widths[ci]!, height: layout.heights[0]! }, layout.lines[ci]!, headSize, headWeight, headSize * (grid.lineHeight ?? 1.3), grid.header.align, grid.header.valign, grid.header.background ?? '#eef2f6', grid.header.font.color ?? color));
     for (const { ri, ci, rowspan, colspan, index } of bodyCells) {

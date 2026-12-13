@@ -8,7 +8,7 @@ export interface TableDraw {
         y: number;
         width: number;
         height: number;
-    }, fill: string, stroke: string, width: number): Primitive;
+    }, fill: string, stroke: string, width: number, dash?: string): Primitive;
     text(value: string, x: number, y: number, size: number, color: string, extra: Record<string, Json>): Primitive;
 }
 export interface RecordGrid {
