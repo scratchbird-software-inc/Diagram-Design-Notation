@@ -82,6 +82,7 @@
         const url = new URL(value, location.href);
         if (url.origin !== location.origin || !/\/tools\/(?:index\.html|(?:viewer|designer|verifier|studio)\/index\.html)$/.test(url.pathname)) return value;
         if (force || !url.searchParams.has('theme')) url.searchParams.set('theme', theme);
+        if (!url.searchParams.has('lang')) { let chosen = null; try { chosen = localStorage.getItem(languageKey); } catch { /* optional */ } if (chosen && chosen !== 'en') url.searchParams.set('lang', chosen); }
         return url.href;
     };
     function applyTheme(name, save = false) {
