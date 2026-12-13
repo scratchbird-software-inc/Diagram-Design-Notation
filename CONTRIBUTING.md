@@ -2,7 +2,7 @@
 
 Use the current `ddn-next-1` language and utility API 1.0. The retired 0.8 implementation is available in Git history and is not a compatibility target. Read the [project guide](README.md), [adopted contracts](standard/README.md) and [implementation limits](docs/DDN/IMPLEMENTATION.md).
 
-The standalone packages under `project/ddn` must not import commercial Weaver code, Node APIs or services. Core language/model/rules remain browser-neutral; DOM and worker adapters are explicit. Preserve GPL and third-party notices.
+The standalone packages under `project/ddn` must not import commercial Weaver code, Node APIs or services. Core language/model/rules remain browser-neutral; DOM and worker adapters are explicit. Preserve licence and third-party notices. Files in `standard/` are under the PostgreSQL License (`standard/LICENSE`); everything else is GPL-2.0-or-later. By contributing you agree your change is licensed that way.
 
 Run the bootstrap and commands in the README. `check` verifies declaration fidelity and the compiler-resolved dependency boundary. `test:ddn` runs maintained unit/integration suites, including all-profile and type-boundary checks. Browser suites exercise real Chromium. Website checks cover offline tools, local assets, links, converted examples and exact semantic expectations; a website build captures every gallery view before updating previews.
 
