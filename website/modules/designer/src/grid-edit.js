@@ -86,4 +86,43 @@ export function setPath(grid, path, value) {
 }
 /** How a column width is written: `auto` (also when absent), `fill`, a number (`fixed`), or an object the form leaves as it is (`custom`). */
 export function widthMode(width) { return width === undefined || width === 'auto' ? 'auto' : width === 'fill' ? 'fill' : typeof width === 'number' ? 'fixed' : 'custom'; }
+/** The four sides of a padding (rendering-grid.md, section 1). */
+export const SIDES = ['top', 'right', 'bottom', 'left'];
+/** The padding of a side as the drawing reads it: the side itself, else `x` (left, right) or `y` (top, bottom), else the number the padding is. */
+export function paddingSide(grid, side) {
+    const padding = grid.padding;
+    if (typeof padding === 'number')
+        return padding;
+    if (!isObject(padding))
+        return undefined;
+    const own = padding[side], along = padding[side === 'top' || side === 'bottom' ? 'y' : 'x'];
+    return typeof own === 'number' ? own : typeof along === 'number' ? along : undefined;
+}
+/** Set (or with `undefined` remove) the padding of one side. A padding that is a number is first written as `{x, y}` so that the other sides keep their value. */
+export function setPaddingSide(grid, side, value) {
+    const padding = grid.padding, base = typeof padding === 'number' ? { x: padding, y: padding } : isObject(padding) ? { ...padding } : {};
+    if (value === undefined)
+        delete base[side];
+    else
+        base[side] = value;
+    const next = { ...grid };
+    if (Object.keys(base).length)
+        next.padding = base;
+    else
+        delete next.padding;
+    return next;
+}
+/** One of the two lengths of the dash written at `path` (`[drawn, left]`). */
+export function dashPart(grid, path, index) {
+    const dash = path.reduce((v, k) => isObject(v) ? v[k] : undefined, grid), part = Array.isArray(dash) ? dash[index] : undefined;
+    return typeof part === 'number' ? part : undefined;
+}
+/** Set one length of the dash at `path`. The dash is written whole: the length not yet given is 6 (drawn) or 3 (left); clearing either length removes the dash, a half dash being nothing. */
+export function setDash(grid, path, index, value) {
+    if (value === undefined)
+        return setPath(grid, path, undefined);
+    const parts = [dashPart(grid, path, 0) ?? 6, dashPart(grid, path, 1) ?? 3];
+    parts[index] = value;
+    return setPath(grid, path, parts);
+}
 //# sourceMappingURL=grid-edit.js.map

@@ -1,6 +1,6 @@
 import { t } from '../../viewer/src/i18n.js';
 import './messages-grid-en.js';
-import { addColumn, columns, mergeCells, merges, moveColumn, removeColumn, setColumn, setPath, unmergeCells, widthMode } from './grid-edit.js';
+import { addColumn, columns, dashPart, mergeCells, merges, moveColumn, paddingSide, removeColumn, setColumn, setDash, setPaddingSide, setPath, SIDES, unmergeCells, widthMode } from './grid-edit.js';
 const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 export const gridProfiles = (profile) => ({ gantt: profile === 'timeline.gantt@1', merging: /^(?:table|matrix)\./.test(profile) });
 export function openGridPanel(input) {
@@ -29,7 +29,7 @@ export function openGridPanel(input) {
         const section = (title) => { const fieldset = make('fieldset', '', root), legend = make('legend', title, fieldset); legend.className = 'ddn-grid-legend'; return fieldset; };
         const at = (...path) => path.reduce((v, k) => isObject(v) ? v[k] : undefined, grid);
         const setAt = (path) => (v) => update(setPath(grid, path, v));
-        const align = ['left', 'center', 'right', 'justify'], valign = ['top', 'middle', 'bottom'];
+        const align = ['left', 'center', 'right', 'justify'], valign = ['top', 'middle', 'bottom'], styles = ['solid', 'dashed', 'dotted', 'none'];
         function render() {
             root.replaceChildren();
             const header = section(t('designer.grid.header'));
@@ -46,6 +46,17 @@ export function openGridPanel(input) {
             labelled(rows, t('designer.grid.valign'), choice(at('valign'), valign, setAt(['valign'])));
             labelled(rows, t('designer.grid.wrap'), flag(at('wrap'), setAt(['wrap'])));
             labelled(rows, t('designer.grid.fontSize'), num(at('font', 'size'), setAt(['font', 'size'])));
+            const lines = section(t('designer.grid.lines'));
+            labelled(lines, t('designer.grid.borderStyle'), choice(at('borders', 'style'), styles, setAt(['borders', 'style'])));
+            labelled(lines, t('designer.grid.borderColor'), text(at('borders', 'color'), setAt(['borders', 'color'])));
+            labelled(lines, t('designer.grid.borderWidth'), num(at('borders', 'width'), setAt(['borders', 'width'])));
+            labelled(lines, t('designer.grid.dashDrawn'), num(dashPart(grid, ['borders', 'dash'], 0), v => update(setDash(grid, ['borders', 'dash'], 0, v))));
+            labelled(lines, t('designer.grid.dashLeft'), num(dashPart(grid, ['borders', 'dash'], 1), v => update(setDash(grid, ['borders', 'dash'], 1, v))));
+            labelled(lines, t('designer.grid.ruleStyle'), choice(at('header', 'border', 'style'), styles, setAt(['header', 'border', 'style'])));
+            labelled(lines, t('designer.grid.ruleDashDrawn'), num(dashPart(grid, ['header', 'border', 'dash'], 0), v => update(setDash(grid, ['header', 'border', 'dash'], 0, v))));
+            labelled(lines, t('designer.grid.ruleDashLeft'), num(dashPart(grid, ['header', 'border', 'dash'], 1), v => update(setDash(grid, ['header', 'border', 'dash'], 1, v))));
+            for (const side of SIDES)
+                labelled(lines, t('designer.grid.padding.' + side), num(paddingSide(grid, side), v => update(setPaddingSide(grid, side, v))));
             const cols = section(t('designer.grid.columns'));
             columns(grid).forEach((column, i) => {
                 const row = make('div', '', cols);
