@@ -141,4 +141,4 @@ All come from the conformance cases named above, tested by `rendering-chart-pie.
 4. **The funnel overflows** beyond 23 stages and its outside text can leave the view, as documented; a layout for the funnel is a separate design item.
 5. **The funnel is not sorted**, as intended: the stages are in the order given.
 6. **The gauge has band options** (owner, 2026-12-10, a change from keeping its four fixed bands): the option `bands`, registered in the adopted codex (section 6).
-7. **`iso` and `depth`** (extruded pies and donuts) are not specified here; an "extruded charts" chapter is on the work list.
+7. **`iso` and `depth`** (extruded pies and donuts) are not specified here; an "extruded charts" chapter is on the work list. **Taken up:** they are specified in `rendering-chart-extruded.md`.

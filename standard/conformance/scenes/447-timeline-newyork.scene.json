@@ -1,0 +1,459 @@
+{
+ "case": "447-timeline-newyork",
+ "title": "Timestamps are shown in the chosen zone",
+ "rules": [
+  "rendering-timelines §4"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 282
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 282
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / timeline.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Timestamps are shown in the chosen zone",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,252H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "timeline.basic@1",
+       "x": 20,
+       "y": 270,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 152,
+    "y": 58,
+    "width": 760,
+    "height": 116
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M152,94h760",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M152,94v80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "09:00",
+       "x": 152,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "start"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M278.667,94v80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "09:30",
+       "x": 278.667,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M405.333,94v80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "10:00",
+       "x": 405.333,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M532,94v80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "10:30",
+       "x": 532,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M658.667,94v80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "11:00",
+       "x": 658.667,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M785.333,94v80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "11:30",
+       "x": 785.333,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M912,94v80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#dbe3ed",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "12:00",
+       "x": 912,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::t1",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 103,
+    "width": 234.667,
+    "height": 22
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,134H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Stand-up",
+       "x": 44,
+       "y": 118.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 152,
+      "y": 103,
+      "width": 126.667,
+      "height": 22
+     },
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::t2",
+   "layer": "content",
+   "bounds": {
+    "x": 44,
+    "y": 143,
+    "width": 868,
+    "height": 22
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,174H912",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Review",
+       "x": 44,
+       "y": 158.2,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 405.333,
+      "y": 143,
+      "width": 506.667,
+      "height": 22
+     },
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 0,
+      "ry": 0
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 184,
+    "width": 880,
+    "height": 36
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Gregorian calendar · America/New_York · Intervals are end-exclusive; diamonds are milestones.",
+       "x": 32,
+       "y": 202,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

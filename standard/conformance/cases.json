@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 612,
+ "count": 624,
  "cases": [
   {
    "name": "001-card-short",
@@ -3102,7 +3102,103 @@
    "items": 2
   },
   {
-   "name": "387-matrix-raci",
+   "name": "387-chart-iso-bar",
+   "title": "Extruded bars: a depth of 18 behind each",
+   "rules": [
+    "rendering-chart-extruded §2"
+   ],
+   "items": 9
+  },
+  {
+   "name": "388-chart-iso-bar-depth",
+   "title": "Extruded bars with a declared depth of 40",
+   "rules": [
+    "rendering-chart-extruded §2"
+   ],
+   "items": 9
+  },
+  {
+   "name": "389-chart-iso-bar-channel",
+   "title": "The depth of each bar from a field; a depth of 0 draws no wall",
+   "rules": [
+    "rendering-chart-extruded §3"
+   ],
+   "items": 8
+  },
+  {
+   "name": "390-chart-iso-bar-negative",
+   "title": "A bar below zero is extruded from its own rectangle",
+   "rules": [
+    "rendering-chart-extruded §4"
+   ],
+   "items": 9
+  },
+  {
+   "name": "391-chart-iso-bar-group",
+   "title": "Two series side by side, each bar with its wall",
+   "rules": [
+    "rendering-chart-extruded §4"
+   ],
+   "items": 12
+  },
+  {
+   "name": "392-chart-iso-area",
+   "title": "An extruded area: a ribbon along the upper edge",
+   "rules": [
+    "rendering-chart-extruded §5"
+   ],
+   "items": 5
+  },
+  {
+   "name": "393-chart-iso-area-stack",
+   "title": "Two stacked areas, a ribbon for each",
+   "rules": [
+    "rendering-chart-extruded §5"
+   ],
+   "items": 8
+  },
+  {
+   "name": "394-chart-iso-pie",
+   "title": "An extruded pie: twelve copies of the slices behind it",
+   "rules": [
+    "rendering-chart-extruded §6"
+   ],
+   "items": 42
+  },
+  {
+   "name": "395-chart-iso-donut",
+   "title": "An extruded donut keeps its hole",
+   "rules": [
+    "rendering-chart-extruded §6"
+   ],
+   "items": 42
+  },
+  {
+   "name": "396-chart-iso-treemap",
+   "title": "An extruded treemap: a wall behind each tile",
+   "rules": [
+    "rendering-chart-extruded §4"
+   ],
+   "items": 14
+  },
+  {
+   "name": "397-chart-iso-zero",
+   "title": "A depth of 0 is the flat chart with a caption",
+   "rules": [
+    "rendering-chart-extruded §3"
+   ],
+   "items": 5
+  },
+  {
+   "name": "398-chart-iso-error-depth",
+   "title": "A depth above 2000 in a field is an error",
+   "rules": [
+    "rendering-chart-extruded §3"
+   ],
+   "items": 2
+  },
+  {
+   "name": "399-matrix-raci",
    "title": "A RACI matrix of three activities and three roles",
    "rules": [
     "rendering-matrices §3"
@@ -3110,7 +3206,7 @@
    "items": 18
   },
   {
-   "name": "388-matrix-raci-two-a",
+   "name": "400-matrix-raci-two-a",
    "title": "A row with two A is a warning",
    "rules": [
     "rendering-matrices §3"
@@ -3118,7 +3214,7 @@
    "items": 11
   },
   {
-   "name": "389-matrix-raci-no-r",
+   "name": "401-matrix-raci-no-r",
    "title": "A row with no R is a warning",
    "rules": [
     "rendering-matrices §3"
@@ -3126,7 +3222,7 @@
    "items": 11
   },
   {
-   "name": "390-matrix-raci-bad",
+   "name": "402-matrix-raci-bad",
    "title": "An assignment other than R, A, C or I is an error",
    "rules": [
     "rendering-matrices §3"
@@ -3134,7 +3230,7 @@
    "items": 11
   },
   {
-   "name": "391-matrix-raci-duplicate",
+   "name": "403-matrix-raci-duplicate",
    "title": "Two assignments in one cell are an error",
    "rules": [
     "rendering-matrices §3"
@@ -3142,7 +3238,7 @@
    "items": 11
   },
   {
-   "name": "392-matrix-raci-join",
+   "name": "404-matrix-raci-join",
    "title": "RACI cannot join duplicates",
    "rules": [
     "rendering-matrices §3"
@@ -3150,7 +3246,7 @@
    "items": 2
   },
   {
-   "name": "393-matrix-crud",
+   "name": "405-matrix-crud",
    "title": "A CRUD matrix",
    "rules": [
     "rendering-matrices §4"
@@ -3158,7 +3254,7 @@
    "items": 14
   },
   {
-   "name": "394-matrix-crud-bad",
+   "name": "406-matrix-crud-bad",
    "title": "A letter other than C, R, U, D is an error",
    "rules": [
     "rendering-matrices §4"
@@ -3166,7 +3262,7 @@
    "items": 6
   },
   {
-   "name": "395-matrix-crud-repeat",
+   "name": "407-matrix-crud-repeat",
    "title": "A repeated letter is an error",
    "rules": [
     "rendering-matrices §4"
@@ -3174,7 +3270,7 @@
    "items": 6
   },
   {
-   "name": "396-matrix-relations",
+   "name": "408-matrix-relations",
    "title": "A relationship matrix: values and an empty cell",
    "rules": [
     "rendering-matrices §5"
@@ -3182,7 +3278,7 @@
    "items": 11
   },
   {
-   "name": "397-matrix-relations-title",
+   "name": "409-matrix-relations-title",
    "title": "A cell without a value shows the title of its relation",
    "rules": [
     "rendering-matrices §5"
@@ -3190,7 +3286,7 @@
    "items": 11
   },
   {
-   "name": "398-matrix-relations-join",
+   "name": "410-matrix-relations-join",
    "title": "Two relations in a cell are joined with a slash",
    "rules": [
     "rendering-matrices §5"
@@ -3198,7 +3294,7 @@
    "items": 11
   },
   {
-   "name": "399-matrix-relations-first",
+   "name": "411-matrix-relations-first",
    "title": "duplicates first keeps the first",
    "rules": [
     "rendering-matrices §5"
@@ -3206,7 +3302,7 @@
    "items": 11
   },
   {
-   "name": "400-matrix-relations-last",
+   "name": "412-matrix-relations-last",
    "title": "duplicates last keeps the last",
    "rules": [
     "rendering-matrices §5"
@@ -3214,7 +3310,7 @@
    "items": 11
   },
   {
-   "name": "401-matrix-relations-sum",
+   "name": "413-matrix-relations-sum",
    "title": "duplicates sum adds the values",
    "rules": [
     "rendering-matrices §5"
@@ -3222,7 +3318,7 @@
    "items": 11
   },
   {
-   "name": "402-matrix-relations-sum-text",
+   "name": "414-matrix-relations-sum-text",
    "title": "duplicates sum of text is an error",
    "rules": [
     "rendering-matrices §5"
@@ -3230,7 +3326,7 @@
    "items": 11
   },
   {
-   "name": "403-matrix-relations-error",
+   "name": "415-matrix-relations-error",
    "title": "duplicates error (the default) rejects two relations in a cell",
    "rules": [
     "rendering-matrices §5"
@@ -3238,7 +3334,7 @@
    "items": 11
   },
   {
-   "name": "404-matrix-relations-long",
+   "name": "416-matrix-relations-long",
    "title": "A long row title widens the heading column; a long column title wraps",
    "rules": [
     "rendering-matrices §2"
@@ -3246,7 +3342,7 @@
    "items": 8
   },
   {
-   "name": "405-matrix-heatmap",
+   "name": "417-matrix-heatmap",
    "title": "A heatmap matrix: numeric ramp, a missing cell and the scale",
    "rules": [
     "rendering-matrices §6"
@@ -3254,7 +3350,7 @@
    "items": 12
   },
   {
-   "name": "406-matrix-heatmap-domain",
+   "name": "418-matrix-heatmap-domain",
    "title": "A declared domain fixes the ends of the ramp",
    "rules": [
     "rendering-matrices §6"
@@ -3262,7 +3358,7 @@
    "items": 12
   },
   {
-   "name": "407-matrix-heatmap-diverging",
+   "name": "419-matrix-heatmap-diverging",
    "title": "The diverging scale",
    "rules": [
     "rendering-matrices §6"
@@ -3270,7 +3366,7 @@
    "items": 12
   },
   {
-   "name": "408-matrix-heatmap-colors",
+   "name": "420-matrix-heatmap-colors",
    "title": "Declared colours replace the ramp ends",
    "rules": [
     "rendering-matrices §6"
@@ -3278,7 +3374,7 @@
    "items": 12
   },
   {
-   "name": "409-matrix-heatmap-categorical",
+   "name": "421-matrix-heatmap-categorical",
    "title": "A categorical heatmap in the order of its labels",
    "rules": [
     "rendering-matrices §6"
@@ -3286,7 +3382,7 @@
    "items": 12
   },
   {
-   "name": "410-matrix-heatmap-categorical-unknown",
+   "name": "422-matrix-heatmap-categorical-unknown",
    "title": "A value outside the declared labels is an error",
    "rules": [
     "rendering-matrices §6"
@@ -3294,7 +3390,7 @@
    "items": 12
   },
   {
-   "name": "411-matrix-heatmap-threshold",
+   "name": "423-matrix-heatmap-threshold",
    "title": "A threshold heatmap with three bands from a range",
    "rules": [
     "rendering-matrices §6"
@@ -3302,7 +3398,7 @@
    "items": 12
   },
   {
-   "name": "412-matrix-heatmap-boundaries",
+   "name": "424-matrix-heatmap-boundaries",
    "title": "A threshold heatmap with declared boundaries",
    "rules": [
     "rendering-matrices §6"
@@ -3310,7 +3406,7 @@
    "items": 12
   },
   {
-   "name": "413-matrix-heatmap-outside",
+   "name": "425-matrix-heatmap-outside",
    "title": "A value outside the declared domain is an error",
    "rules": [
     "rendering-matrices §6"
@@ -3318,7 +3414,7 @@
    "items": 12
   },
   {
-   "name": "414-matrix-heatmap-two",
+   "name": "426-matrix-heatmap-two",
    "title": "Two relations in an encoded cell are an error",
    "rules": [
     "rendering-matrices §6"
@@ -3326,7 +3422,7 @@
    "items": 2
   },
   {
-   "name": "415-matrix-heatmap-mode",
+   "name": "427-matrix-heatmap-mode",
    "title": "An unknown mode is an error",
    "rules": [
     "rendering-matrices §6"
@@ -3334,7 +3430,7 @@
    "items": 2
   },
   {
-   "name": "416-matrix-bcg",
+   "name": "428-matrix-bcg",
    "title": "A growth and share matrix",
    "rules": [
     "rendering-matrices §7"
@@ -3342,7 +3438,7 @@
    "items": 11
   },
   {
-   "name": "417-matrix-ansoff",
+   "name": "429-matrix-ansoff",
    "title": "A product and market matrix",
    "rules": [
     "rendering-matrices §7"
@@ -3350,7 +3446,7 @@
    "items": 11
   },
   {
-   "name": "418-matrix-tows",
+   "name": "430-matrix-tows",
    "title": "A TOWS strategy matrix with two notes in a cell",
    "rules": [
     "rendering-matrices §7"
@@ -3358,7 +3454,7 @@
    "items": 11
   },
   {
-   "name": "419-matrix-bcg-three",
+   "name": "431-matrix-bcg-three",
    "title": "A strategy matrix needs exactly two rows and two columns",
    "rules": [
     "rendering-matrices §7"
@@ -3366,7 +3462,7 @@
    "items": 2
   },
   {
-   "name": "420-matrix-storymap",
+   "name": "432-matrix-storymap",
    "title": "A story map: releases by backbone activities, two stories in one cell",
    "rules": [
     "rendering-matrices §8"
@@ -3374,7 +3470,7 @@
    "items": 14
   },
   {
-   "name": "421-matrix-storymap-note",
+   "name": "433-matrix-storymap-note",
    "title": "A story that is not an analysis.task is an error",
    "rules": [
     "rendering-matrices §8"
@@ -3382,7 +3478,7 @@
    "items": 6
   },
   {
-   "name": "422-matrix-storymap-twice",
+   "name": "434-matrix-storymap-twice",
    "title": "A story in two cells is an error",
    "rules": [
     "rendering-matrices §8"
@@ -3390,7 +3486,7 @@
    "items": 8
   },
   {
-   "name": "423-matrix-no-relation",
+   "name": "435-matrix-no-relation",
    "title": "Without a relation role the view is an error",
    "rules": [
     "rendering-matrices §2"
@@ -3398,7 +3494,7 @@
    "items": 2
   },
   {
-   "name": "424-matrix-columns-many",
+   "name": "436-matrix-columns-many",
    "title": "More than 40 columns are an error",
    "rules": [
     "rendering-matrices §2"
@@ -3406,7 +3502,7 @@
    "items": 2
   },
   {
-   "name": "425-matrix-relations-width",
+   "name": "437-matrix-relations-width",
    "title": "A declared width spreads the cells",
    "rules": [
     "rendering-matrices §2"
@@ -3414,7 +3510,7 @@
    "items": 11
   },
   {
-   "name": "426-matrix-heatmap-named",
+   "name": "438-matrix-heatmap-named",
    "title": "A colour that is not #rgb or #rrggbb is an error",
    "rules": [
     "rendering-matrices §6"
@@ -3422,7 +3518,7 @@
    "items": 2
   },
   {
-   "name": "427-timeline-basic",
+   "name": "439-timeline-basic",
    "title": "Three intervals on a date axis",
    "rules": [
     "rendering-timelines §2"
@@ -3430,7 +3526,7 @@
    "items": 6
   },
   {
-   "name": "428-timeline-single",
+   "name": "440-timeline-single",
    "title": "One interval",
    "rules": [
     "rendering-timelines §2"
@@ -3438,7 +3534,7 @@
    "items": 4
   },
   {
-   "name": "429-timeline-milestone",
+   "name": "441-timeline-milestone",
    "title": "A milestone is a diamond; no end is a milestone",
    "rules": [
     "rendering-timelines §3"
@@ -3446,7 +3542,7 @@
    "items": 6
   },
   {
-   "name": "430-timeline-order-error",
+   "name": "442-timeline-order-error",
    "title": "An end before the start is an error",
    "rules": [
     "rendering-timelines §1"
@@ -3454,7 +3550,7 @@
    "items": 2
   },
   {
-   "name": "431-timeline-date-error",
+   "name": "443-timeline-date-error",
    "title": "A date that is not ISO is an error",
    "rules": [
     "rendering-timelines §1"
@@ -3462,7 +3558,7 @@
    "items": 2
   },
   {
-   "name": "432-timeline-calendar-error",
+   "name": "444-timeline-calendar-error",
    "title": "An unknown calendar is an error",
    "rules": [
     "rendering-timelines §1"
@@ -3470,7 +3566,7 @@
    "items": 2
   },
   {
-   "name": "433-timeline-zone-error",
+   "name": "445-timeline-zone-error",
    "title": "An unknown time zone is an error",
    "rules": [
     "rendering-timelines §1"
@@ -3478,7 +3574,7 @@
    "items": 2
   },
   {
-   "name": "434-timeline-hours",
+   "name": "446-timeline-hours",
    "title": "Within one day the axis shows the hours",
    "rules": [
     "rendering-timelines §4"
@@ -3486,7 +3582,7 @@
    "items": 6
   },
   {
-   "name": "435-timeline-newyork",
+   "name": "447-timeline-newyork",
    "title": "Timestamps are shown in the chosen zone",
    "rules": [
     "rendering-timelines §4"
@@ -3494,7 +3590,7 @@
    "items": 5
   },
   {
-   "name": "436-timeline-zone-dates",
+   "name": "448-timeline-zone-dates",
    "title": "Dates in a zone: the start of the day in that zone",
    "rules": [
     "rendering-timelines §4"
@@ -3502,7 +3598,7 @@
    "items": 5
   },
   {
-   "name": "437-timeline-fiscal",
+   "name": "449-timeline-fiscal",
    "title": "A fiscal calendar writes the fiscal year and quarter",
    "rules": [
     "rendering-timelines §6"
@@ -3510,7 +3606,7 @@
    "items": 6
   },
   {
-   "name": "438-timeline-fiscal-view",
+   "name": "450-timeline-fiscal-view",
    "title": "A fiscal year starting in January",
    "rules": [
     "rendering-timelines §6"
@@ -3518,7 +3614,7 @@
    "items": 5
   },
   {
-   "name": "439-timeline-business",
+   "name": "451-timeline-business",
    "title": "A business calendar counts only working days",
    "rules": [
     "rendering-timelines §7"
@@ -3526,7 +3622,7 @@
    "items": 6
   },
   {
-   "name": "440-timeline-business-holiday",
+   "name": "452-timeline-business-holiday",
    "title": "Holidays are not working days",
    "rules": [
     "rendering-timelines §7"
@@ -3534,7 +3630,7 @@
    "items": 6
   },
   {
-   "name": "441-timeline-business-days",
+   "name": "453-timeline-business-days",
    "title": "The working weekdays can be chosen",
    "rules": [
     "rendering-timelines §7"
@@ -3542,7 +3638,7 @@
    "items": 4
   },
   {
-   "name": "442-timeline-label-long",
+   "name": "454-timeline-label-long",
    "title": "A long label wraps in the label column",
    "rules": [
     "rendering-timelines §5"
@@ -3550,7 +3646,7 @@
    "items": 5
   },
   {
-   "name": "443-timeline-label-capped",
+   "name": "455-timeline-label-capped",
    "title": "The label column is never wider than 300",
    "rules": [
     "rendering-timelines §5"
@@ -3558,7 +3654,7 @@
    "items": 5
   },
   {
-   "name": "444-timeline-many",
+   "name": "456-timeline-many",
    "title": "More than seven intervals reuse the colours",
    "rules": [
     "rendering-timelines §5"
@@ -3566,7 +3662,7 @@
    "items": 12
   },
   {
-   "name": "445-timeline-width",
+   "name": "457-timeline-width",
    "title": "A declared width spreads the axis",
    "rules": [
     "rendering-timelines §5"
@@ -3574,7 +3670,7 @@
    "items": 6
   },
   {
-   "name": "446-timeline-narrow",
+   "name": "458-timeline-narrow",
    "title": "The axis is never narrower than 360",
    "rules": [
     "rendering-timelines §5"
@@ -3582,7 +3678,7 @@
    "items": 5
   },
   {
-   "name": "447-timeline-years",
+   "name": "459-timeline-years",
    "title": "Several years: ticks are whole days apart",
    "rules": [
     "rendering-timelines §4"
@@ -3590,7 +3686,7 @@
    "items": 5
   },
   {
-   "name": "448-timeline-keys",
+   "name": "460-timeline-keys",
    "title": "The fields can be named",
    "rules": [
     "rendering-timelines §2"
@@ -3598,7 +3694,7 @@
    "items": 5
   },
   {
-   "name": "449-timeline-order",
+   "name": "461-timeline-order",
    "title": "Records can be ordered",
    "rules": [
     "rendering-timelines §2"
@@ -3606,7 +3702,7 @@
    "items": 6
   },
   {
-   "name": "450-timeline-filter",
+   "name": "462-timeline-filter",
    "title": "Records can be filtered",
    "rules": [
     "rendering-timelines §2"
@@ -3614,7 +3710,7 @@
    "items": 5
   },
   {
-   "name": "451-timeline-dependency",
+   "name": "463-timeline-dependency",
    "title": "A dependency joins the end of one interval to the start of another",
    "rules": [
     "rendering-timelines §8"
@@ -3622,7 +3718,7 @@
    "items": 8
   },
   {
-   "name": "452-timeline-dependency-outside",
+   "name": "464-timeline-dependency-outside",
    "title": "A dependency whose end is not drawn is an error",
    "rules": [
     "rendering-timelines §8"
@@ -3630,7 +3726,7 @@
    "items": 5
   },
   {
-   "name": "453-geo-outline",
+   "name": "465-geo-outline",
    "title": "Outlines in the default Mercator projection",
    "rules": [
     "rendering-maps §3"
@@ -3638,7 +3734,7 @@
    "items": 5
   },
   {
-   "name": "454-geo-projection-equirectangular",
+   "name": "466-geo-projection-equirectangular",
    "title": "Outlines in the equirectangular projection",
    "rules": [
     "rendering-maps §2"
@@ -3646,7 +3742,7 @@
    "items": 5
   },
   {
-   "name": "455-geo-projection-albers",
+   "name": "467-geo-projection-albers",
    "title": "Outlines in the albers projection",
    "rules": [
     "rendering-maps §2"
@@ -3654,7 +3750,7 @@
    "items": 5
   },
   {
-   "name": "456-geo-projection-orthographic",
+   "name": "468-geo-projection-orthographic",
    "title": "Outlines in the orthographic projection",
    "rules": [
     "rendering-maps §2"
@@ -3662,7 +3758,7 @@
    "items": 5
   },
   {
-   "name": "457-geo-projection-equalearth",
+   "name": "469-geo-projection-equalearth",
    "title": "Outlines in the equalEarth projection",
    "rules": [
     "rendering-maps §2"
@@ -3670,7 +3766,7 @@
    "items": 5
   },
   {
-   "name": "458-geo-graticule",
+   "name": "470-geo-graticule",
    "title": "A graticule under the outlines",
    "rules": [
     "rendering-maps §3"
@@ -3678,7 +3774,7 @@
    "items": 6
   },
   {
-   "name": "459-geo-graticule-ortho",
+   "name": "471-geo-graticule-ortho",
    "title": "A graticule on the globe stops at the horizon",
    "rules": [
     "rendering-maps §3"
@@ -3686,7 +3782,7 @@
    "items": 6
   },
   {
-   "name": "460-geo-hole",
+   "name": "472-geo-hole",
    "title": "A polygon with a hole is drawn with the even-odd rule",
    "rules": [
     "rendering-maps §3"
@@ -3694,7 +3790,7 @@
    "items": 3
   },
   {
-   "name": "461-geo-multi",
+   "name": "473-geo-multi",
    "title": "Several polygons, a line and points",
    "rules": [
     "rendering-maps §3"
@@ -3702,7 +3798,7 @@
    "items": 5
   },
   {
-   "name": "462-geo-antimeridian",
+   "name": "474-geo-antimeridian",
    "title": "A polygon across the antimeridian is split",
    "rules": [
     "rendering-maps §4"
@@ -3710,7 +3806,7 @@
    "items": 3
   },
   {
-   "name": "463-geo-line-antimeridian",
+   "name": "475-geo-line-antimeridian",
    "title": "A line across the antimeridian is split",
    "rules": [
     "rendering-maps §4"
@@ -3718,7 +3814,7 @@
    "items": 3
   },
   {
-   "name": "464-geo-hidden",
+   "name": "476-geo-hidden",
    "title": "On the globe, the far side is not drawn",
    "rules": [
     "rendering-maps §4"
@@ -3726,7 +3822,7 @@
    "items": 4
   },
   {
-   "name": "465-geo-invisible",
+   "name": "477-geo-invisible",
    "title": "Nothing visible in the projection is an error",
    "rules": [
     "rendering-maps §4"
@@ -3734,7 +3830,7 @@
    "items": 2
   },
   {
-   "name": "466-geo-cartesian",
+   "name": "478-geo-cartesian",
    "title": "Cartesian: plain x and y, y up",
    "rules": [
     "rendering-maps §2"
@@ -3742,7 +3838,7 @@
    "items": 4
   },
   {
-   "name": "467-geo-cartesian-large",
+   "name": "479-geo-cartesian-large",
    "title": "Cartesian values outside longitude and latitude",
    "rules": [
     "rendering-maps §2"
@@ -3750,7 +3846,7 @@
    "items": 3
   },
   {
-   "name": "468-geo-collection",
+   "name": "480-geo-collection",
    "title": "A geometry collection and a feature named by its properties",
    "rules": [
     "rendering-maps §5"
@@ -3758,7 +3854,7 @@
    "items": 4
   },
   {
-   "name": "469-geo-choropleth",
+   "name": "481-geo-choropleth",
    "title": "A choropleth: the colour follows the value",
    "rules": [
     "rendering-maps §6"
@@ -3766,7 +3862,7 @@
    "items": 6
   },
   {
-   "name": "470-geo-choropleth-unit",
+   "name": "482-geo-choropleth-unit",
    "title": "A unit follows the legend",
    "rules": [
     "rendering-maps §6"
@@ -3774,7 +3870,7 @@
    "items": 6
   },
   {
-   "name": "471-geo-choropleth-keys",
+   "name": "483-geo-choropleth-keys",
    "title": "The key and value fields can be named",
    "rules": [
     "rendering-maps §6"
@@ -3782,7 +3878,7 @@
    "items": 6
   },
   {
-   "name": "472-geo-choropleth-gaps",
+   "name": "484-geo-choropleth-gaps",
    "title": "A feature without a record is neutral; a record without a feature is reported",
    "rules": [
     "rendering-maps §6"
@@ -3790,7 +3886,7 @@
    "items": 6
   },
   {
-   "name": "473-geo-choropleth-one",
+   "name": "485-geo-choropleth-one",
    "title": "One value gives a one-colour scale",
    "rules": [
     "rendering-maps §6"
@@ -3798,7 +3894,7 @@
    "items": 6
   },
   {
-   "name": "474-geo-choropleth-duplicate",
+   "name": "486-geo-choropleth-duplicate",
    "title": "Two records for a feature are an error",
    "rules": [
     "rendering-maps §6"
@@ -3806,7 +3902,7 @@
    "items": 2
   },
   {
-   "name": "475-geo-choropleth-text",
+   "name": "487-geo-choropleth-text",
    "title": "A value that is not a number is an error",
    "rules": [
     "rendering-maps §6"
@@ -3814,7 +3910,7 @@
    "items": 2
   },
   {
-   "name": "476-geo-symbols",
+   "name": "488-geo-symbols",
    "title": "Symbols mark coordinates",
    "rules": [
     "rendering-maps §7"
@@ -3822,7 +3918,7 @@
    "items": 8
   },
   {
-   "name": "477-geo-symbols-size",
+   "name": "489-geo-symbols-size",
    "title": "Symbol area follows a size field, with a scale",
    "rules": [
     "rendering-maps §7"
@@ -3830,7 +3926,7 @@
    "items": 9
   },
   {
-   "name": "478-geo-symbols-cartesian",
+   "name": "490-geo-symbols-cartesian",
    "title": "Cartesian symbols",
    "rules": [
     "rendering-maps §7"
@@ -3838,7 +3934,7 @@
    "items": 6
   },
   {
-   "name": "479-geo-symbols-hidden",
+   "name": "491-geo-symbols-hidden",
    "title": "A symbol on the far side of the globe is not drawn",
    "rules": [
     "rendering-maps §7"
@@ -3846,7 +3942,7 @@
    "items": 6
   },
   {
-   "name": "480-geo-symbols-range",
+   "name": "492-geo-symbols-range",
    "title": "A longitude outside the range is an error for that symbol",
    "rules": [
     "rendering-maps §7"
@@ -3854,7 +3950,7 @@
    "items": 6
   },
   {
-   "name": "481-geo-symbols-negative",
+   "name": "493-geo-symbols-negative",
    "title": "A negative size is an error for that symbol",
    "rules": [
     "rendering-maps §7"
@@ -3862,7 +3958,7 @@
    "items": 7
   },
   {
-   "name": "482-geo-missing",
+   "name": "494-geo-missing",
    "title": "A geography that is not supplied is an error",
    "rules": [
     "rendering-maps §1"
@@ -3870,7 +3966,7 @@
    "items": 2
   },
   {
-   "name": "483-geo-badjson",
+   "name": "495-geo-badjson",
    "title": "A geography that is not valid JSON is an error",
    "rules": [
     "rendering-maps §5"
@@ -3878,7 +3974,7 @@
    "items": 2
   },
   {
-   "name": "484-geo-range",
+   "name": "496-geo-range",
    "title": "A longitude outside -180 to 180 is an error",
    "rules": [
     "rendering-maps §5"
@@ -3886,7 +3982,7 @@
    "items": 2
   },
   {
-   "name": "485-geo-open-ring",
+   "name": "497-geo-open-ring",
    "title": "A ring that is not closed is an error",
    "rules": [
     "rendering-maps §5"
@@ -3894,7 +3990,7 @@
    "items": 2
   },
   {
-   "name": "486-geo-short-line",
+   "name": "498-geo-short-line",
    "title": "A line of one coordinate is an error",
    "rules": [
     "rendering-maps §5"
@@ -3902,7 +3998,7 @@
    "items": 2
   },
   {
-   "name": "487-geo-geometry-error",
+   "name": "499-geo-geometry-error",
    "title": "An unsupported geometry is an error",
    "rules": [
     "rendering-maps §5"
@@ -3910,7 +4006,7 @@
    "items": 2
   },
   {
-   "name": "488-panels-basic",
+   "name": "500-panels-basic",
    "title": "Three panels on a grid of two columns",
    "rules": [
     "rendering-panels §2"
@@ -3918,7 +4014,7 @@
    "items": 9
   },
   {
-   "name": "489-panels-one-column",
+   "name": "501-panels-one-column",
    "title": "One column",
    "rules": [
     "rendering-panels §2"
@@ -3926,7 +4022,7 @@
    "items": 6
   },
   {
-   "name": "490-panels-rowspan",
+   "name": "502-panels-rowspan",
    "title": "A panel spans two rows",
    "rules": [
     "rendering-panels §2"
@@ -3934,7 +4030,7 @@
    "items": 7
   },
   {
-   "name": "491-panels-placed",
+   "name": "503-panels-placed",
    "title": "Panels without a place are put in order",
    "rules": [
     "rendering-panels §2"
@@ -3942,7 +4038,7 @@
    "items": 7
   },
   {
-   "name": "492-panels-long",
+   "name": "504-panels-long",
    "title": "A long title and a long text make the panel taller",
    "rules": [
     "rendering-panels §3"
@@ -3950,7 +4046,7 @@
    "items": 5
   },
   {
-   "name": "493-panels-width",
+   "name": "505-panels-width",
    "title": "A declared width and height are minimums",
    "rules": [
     "rendering-panels §3"
@@ -3958,7 +4054,7 @@
    "items": 9
   },
   {
-   "name": "494-panels-columns",
+   "name": "506-panels-columns",
    "title": "Four narrow columns",
    "rules": [
     "rendering-panels §2"
@@ -3966,7 +4062,7 @@
    "items": 9
   },
   {
-   "name": "495-panels-condition",
+   "name": "507-panels-condition",
    "title": "A panel whose condition is false is left out",
    "rules": [
     "rendering-panels §2"
@@ -3974,7 +4070,7 @@
    "items": 5
   },
   {
-   "name": "496-panels-overlap",
+   "name": "508-panels-overlap",
    "title": "Two panels in one cell are an error",
    "rules": [
     "rendering-panels §2"
@@ -3982,7 +4078,7 @@
    "items": 2
   },
   {
-   "name": "497-panels-outside",
+   "name": "509-panels-outside",
    "title": "A panel beyond the last column is an error",
    "rules": [
     "rendering-panels §2"
@@ -3990,7 +4086,7 @@
    "items": 2
   },
   {
-   "name": "498-canvas-bmc",
+   "name": "510-canvas-bmc",
    "title": "The bmc canvas: its blocks without content",
    "rules": [
     "rendering-panels §4"
@@ -3998,7 +4094,7 @@
    "items": 10
   },
   {
-   "name": "499-canvas-lean",
+   "name": "511-canvas-lean",
    "title": "The lean canvas: its blocks without content",
    "rules": [
     "rendering-panels §4"
@@ -4006,7 +4102,7 @@
    "items": 10
   },
   {
-   "name": "500-canvas-pest",
+   "name": "512-canvas-pest",
    "title": "The pest canvas: its blocks without content",
    "rules": [
     "rendering-panels §4"
@@ -4014,7 +4110,7 @@
    "items": 5
   },
   {
-   "name": "501-canvas-pestle",
+   "name": "513-canvas-pestle",
    "title": "The pestle canvas: its blocks without content",
    "rules": [
     "rendering-panels §4"
@@ -4022,7 +4118,7 @@
    "items": 7
   },
   {
-   "name": "502-canvas-empathy",
+   "name": "514-canvas-empathy",
    "title": "The empathy canvas: its blocks without content",
    "rules": [
     "rendering-panels §4"
@@ -4030,7 +4126,7 @@
    "items": 6
   },
   {
-   "name": "503-canvas-scorecard",
+   "name": "515-canvas-scorecard",
    "title": "The scorecard canvas: its blocks without content",
    "rules": [
     "rendering-panels §4"
@@ -4038,7 +4134,7 @@
    "items": 5
   },
   {
-   "name": "504-canvas-bmc-filled",
+   "name": "516-canvas-bmc-filled",
    "title": "A business model canvas with content and a renamed block",
    "rules": [
     "rendering-panels §4"
@@ -4046,7 +4142,7 @@
    "items": 13
   },
   {
-   "name": "505-canvas-missing",
+   "name": "517-canvas-missing",
    "title": "A canvas without all its blocks is an error",
    "rules": [
     "rendering-panels §4"
@@ -4054,7 +4150,7 @@
    "items": 2
   },
   {
-   "name": "506-canvas-scorecard-filled",
+   "name": "518-canvas-scorecard-filled",
    "title": "A scorecard with a note in each perspective",
    "rules": [
     "rendering-panels §4"
@@ -4062,7 +4158,7 @@
    "items": 9
   },
   {
-   "name": "507-pyramid-three",
+   "name": "519-pyramid-three",
    "title": "A pyramid of three bands, with notes beside them",
    "rules": [
     "rendering-panels §5"
@@ -4070,7 +4166,7 @@
    "items": 7
   },
   {
-   "name": "508-pyramid-five",
+   "name": "520-pyramid-five",
    "title": "A pyramid of five bands",
    "rules": [
     "rendering-panels §5"
@@ -4078,7 +4174,7 @@
    "items": 9
   },
   {
-   "name": "509-pyramid-two",
+   "name": "521-pyramid-two",
    "title": "A pyramid needs three to five bands",
    "rules": [
     "rendering-panels §5"
@@ -4086,7 +4182,7 @@
    "items": 2
   },
   {
-   "name": "510-pyramid-gap",
+   "name": "522-pyramid-gap",
    "title": "Bands must follow one another",
    "rules": [
     "rendering-panels §5"
@@ -4094,7 +4190,7 @@
    "items": 2
   },
   {
-   "name": "511-venn-two",
+   "name": "523-venn-two",
    "title": "A Venn diagram of two sets",
    "rules": [
     "rendering-panels §6"
@@ -4102,7 +4198,7 @@
    "items": 6
   },
   {
-   "name": "512-venn-three",
+   "name": "524-venn-three",
    "title": "A Venn diagram of three sets",
    "rules": [
     "rendering-panels §6"
@@ -4110,7 +4206,7 @@
    "items": 11
   },
   {
-   "name": "513-venn-one",
+   "name": "525-venn-one",
    "title": "A Venn diagram needs two or three sets",
    "rules": [
     "rendering-panels §6"
@@ -4118,7 +4214,7 @@
    "items": 2
   },
   {
-   "name": "514-venn-unknown",
+   "name": "526-venn-unknown",
    "title": "A member of a set that does not exist is an error",
    "rules": [
     "rendering-panels §6"
@@ -4126,7 +4222,7 @@
    "items": 6
   },
   {
-   "name": "515-journey-basic",
+   "name": "527-journey-basic",
    "title": "A journey map with three phases and an emotion curve",
    "rules": [
     "rendering-panels §7"
@@ -4134,7 +4230,7 @@
    "items": 24
   },
   {
-   "name": "516-journey-bad",
+   "name": "528-journey-bad",
    "title": "An emotion that is not 1 to 5 is an error",
    "rules": [
     "rendering-panels §7"
@@ -4142,7 +4238,7 @@
    "items": 23
   },
   {
-   "name": "517-panels-composed",
+   "name": "529-panels-composed",
    "title": "A panel that holds another view",
    "rules": [
     "rendering-panels §8"
@@ -4150,7 +4246,7 @@
    "items": 9
   },
   {
-   "name": "518-grid-fixed",
+   "name": "530-grid-fixed",
    "title": "Fixed column widths",
    "rules": [
     "rendering-grid §3"
@@ -4158,7 +4254,7 @@
    "items": 9
   },
   {
-   "name": "519-grid-fill",
+   "name": "531-grid-fill",
    "title": "Fill columns share the width by weight",
    "rules": [
     "rendering-grid §3"
@@ -4166,7 +4262,7 @@
    "items": 9
   },
   {
-   "name": "520-grid-max",
+   "name": "532-grid-max",
    "title": "An auto column is at most its maximum, then it wraps",
    "rules": [
     "rendering-grid §3"
@@ -4174,7 +4270,7 @@
    "items": 7
   },
   {
-   "name": "521-grid-min",
+   "name": "533-grid-min",
    "title": "An auto column is at least its minimum",
    "rules": [
     "rendering-grid §3"
@@ -4182,7 +4278,7 @@
    "items": 9
   },
   {
-   "name": "522-grid-shrink",
+   "name": "534-grid-shrink",
    "title": "A grid wider than its width shrinks its auto columns down to the longest word",
    "rules": [
     "rendering-grid §3"
@@ -4190,7 +4286,7 @@
    "items": 7
   },
   {
-   "name": "523-grid-max-width",
+   "name": "535-grid-max-width",
    "title": "The grid is never wider than max_width",
    "rules": [
     "rendering-grid §3"
@@ -4198,7 +4294,7 @@
    "items": 7
   },
   {
-   "name": "524-grid-no-wrap",
+   "name": "536-grid-no-wrap",
    "title": "Without wrapping a long line ends with an ellipsis",
    "rules": [
     "rendering-grid §4"
@@ -4206,7 +4302,7 @@
    "items": 7
   },
   {
-   "name": "525-grid-clip",
+   "name": "537-grid-clip",
    "title": "Without wrapping a long line can be clipped instead",
    "rules": [
     "rendering-grid §4"
@@ -4214,7 +4310,7 @@
    "items": 7
   },
   {
-   "name": "526-grid-max-lines",
+   "name": "538-grid-max-lines",
    "title": "At most so many lines, the last ending with an ellipsis",
    "rules": [
     "rendering-grid §4"
@@ -4222,7 +4318,7 @@
    "items": 7
   },
   {
-   "name": "527-grid-rows-fixed",
+   "name": "539-grid-rows-fixed",
    "title": "Fixed row heights and a row of its own",
    "rules": [
     "rendering-grid §5"
@@ -4230,7 +4326,7 @@
    "items": 9
   },
   {
-   "name": "528-grid-rows-limits",
+   "name": "540-grid-rows-limits",
    "title": "An auto row between a minimum and a maximum",
    "rules": [
     "rendering-grid §5"
@@ -4238,7 +4334,7 @@
    "items": 7
   },
   {
-   "name": "529-grid-padding-gap",
+   "name": "541-grid-padding-gap",
    "title": "Padding and gaps",
    "rules": [
     "rendering-grid §2"
@@ -4246,7 +4342,7 @@
    "items": 9
   },
   {
-   "name": "530-grid-padding-sides",
+   "name": "542-grid-padding-sides",
    "title": "Padding on each side: more at the left and the bottom",
    "rules": [
     "rendering-grid §5"
@@ -4254,7 +4350,7 @@
    "items": 9
   },
   {
-   "name": "531-grid-border-dashed",
+   "name": "543-grid-border-dashed",
    "title": "A dashed outline and a dotted rule under the heading",
    "rules": [
     "rendering-grid §5"
@@ -4262,7 +4358,7 @@
    "items": 9
   },
   {
-   "name": "532-grid-border-dash",
+   "name": "544-grid-border-dash",
    "title": "A dash of two lengths replaces the dash of the style",
    "rules": [
     "rendering-grid §5"
@@ -4270,7 +4366,7 @@
    "items": 9
   },
   {
-   "name": "533-grid-border-none",
+   "name": "545-grid-border-none",
    "title": "No outline and no rule",
    "rules": [
     "rendering-grid §5"
@@ -4278,7 +4374,7 @@
    "items": 9
   },
   {
-   "name": "534-grid-error-dash",
+   "name": "546-grid-error-dash",
    "title": "A dash of no length is an error",
    "rules": [
     "rendering-grid §5"
@@ -4286,7 +4382,7 @@
    "items": 2
   },
   {
-   "name": "535-grid-header",
+   "name": "547-grid-header",
    "title": "A styled header",
    "rules": [
     "rendering-grid §6"
@@ -4294,7 +4390,7 @@
    "items": 9
   },
   {
-   "name": "536-grid-font",
+   "name": "548-grid-font",
    "title": "The font of the items",
    "rules": [
     "rendering-grid §6"
@@ -4302,7 +4398,7 @@
    "items": 9
   },
   {
-   "name": "537-grid-align",
+   "name": "549-grid-align",
    "title": "Alignment of the items: left, centre, right, justified; top, middle, bottom",
    "rules": [
     "rendering-grid §7"
@@ -4310,7 +4406,7 @@
    "items": 7
   },
   {
-   "name": "538-grid-align-columns",
+   "name": "550-grid-align-columns",
    "title": "Alignment set for a column",
    "rules": [
     "rendering-grid §7"
@@ -4318,7 +4414,7 @@
    "items": 9
   },
   {
-   "name": "539-grid-stripes",
+   "name": "551-grid-stripes",
    "title": "Odd and even rows",
    "rules": [
     "rendering-grid §6"
@@ -4326,7 +4422,7 @@
    "items": 7
   },
   {
-   "name": "540-grid-borders",
+   "name": "552-grid-borders",
    "title": "The border of the panels",
    "rules": [
     "rendering-grid §6"
@@ -4334,7 +4430,7 @@
    "items": 9
   },
   {
-   "name": "541-grid-overrides",
+   "name": "553-grid-overrides",
    "title": "A column, a row and a cell have the last word",
    "rules": [
     "rendering-grid §8"
@@ -4342,7 +4438,7 @@
    "items": 9
   },
   {
-   "name": "542-grid-span",
+   "name": "554-grid-span",
    "title": "A panel across two columns can widen both",
    "rules": [
     "rendering-grid §3"
@@ -4350,7 +4446,7 @@
    "items": 7
   },
   {
-   "name": "543-grid-error-size",
+   "name": "555-grid-error-size",
    "title": "A minimum above the maximum is an error",
    "rules": [
     "rendering-grid §3"
@@ -4358,7 +4454,7 @@
    "items": 2
   },
   {
-   "name": "544-grid-error-column",
+   "name": "556-grid-error-column",
    "title": "A column index beyond the grid is an error",
    "rules": [
     "rendering-grid §8"
@@ -4366,7 +4462,7 @@
    "items": 2
   },
   {
-   "name": "545-grid-error-cell",
+   "name": "557-grid-error-cell",
    "title": "A cell that names no panel is an error",
    "rules": [
     "rendering-grid §8"
@@ -4374,7 +4470,7 @@
    "items": 2
   },
   {
-   "name": "546-canvas-porter5",
+   "name": "558-canvas-porter5",
    "title": "The five forces canvas: its blocks without content",
    "rules": [
     "rendering-panels §4"
@@ -4382,7 +4478,7 @@
    "items": 6
   },
   {
-   "name": "547-gridtable-basic",
+   "name": "559-gridtable-basic",
    "title": "A record table is as wide as its text",
    "rules": [
     "rendering-grid §10"
@@ -4390,7 +4486,7 @@
    "items": 2
   },
   {
-   "name": "548-gridtable-header",
+   "name": "560-gridtable-header",
    "title": "A styled header",
    "rules": [
     "rendering-grid §10"
@@ -4398,7 +4494,7 @@
    "items": 2
   },
   {
-   "name": "549-gridtable-stripes",
+   "name": "561-gridtable-stripes",
    "title": "Odd and even rows",
    "rules": [
     "rendering-grid §10"
@@ -4406,7 +4502,7 @@
    "items": 2
   },
   {
-   "name": "550-gridtable-border-dashed",
+   "name": "562-gridtable-border-dashed",
    "title": "A dashed outline of the cells",
    "rules": [
     "rendering-grid §10"
@@ -4414,7 +4510,7 @@
    "items": 2
   },
   {
-   "name": "551-gridtable-wrap",
+   "name": "563-gridtable-wrap",
    "title": "A long cell wraps at the maximum width",
    "rules": [
     "rendering-grid §10"
@@ -4422,7 +4518,7 @@
    "items": 2
   },
   {
-   "name": "552-gridtable-widths",
+   "name": "564-gridtable-widths",
    "title": "Fixed and filling columns across a declared width",
    "rules": [
     "rendering-grid §10"
@@ -4430,7 +4526,7 @@
    "items": 2
   },
   {
-   "name": "553-gridtable-align",
+   "name": "565-gridtable-align",
    "title": "Alignment across and down, with fixed rows",
    "rules": [
     "rendering-grid §10"
@@ -4438,7 +4534,7 @@
    "items": 2
   },
   {
-   "name": "554-gridtable-merge",
+   "name": "566-gridtable-merge",
    "title": "Merged cells: across two columns and down two rows",
    "rules": [
     "rendering-grid §10"
@@ -4446,7 +4542,7 @@
    "items": 2
   },
   {
-   "name": "555-gridtable-columns",
+   "name": "567-gridtable-columns",
    "title": "The old column settings are read as grid settings",
    "rules": [
     "rendering-grid §10"
@@ -4454,7 +4550,7 @@
    "items": 2
   },
   {
-   "name": "556-gridtable-no-header",
+   "name": "568-gridtable-no-header",
    "title": "A table without its header row",
    "rules": [
     "rendering-grid §10"
@@ -4462,7 +4558,7 @@
    "items": 2
   },
   {
-   "name": "557-gridtable-overrides",
+   "name": "569-gridtable-overrides",
    "title": "Cell, row and column colours, titles and font",
    "rules": [
     "rendering-grid §10"
@@ -4470,7 +4566,7 @@
    "items": 2
   },
   {
-   "name": "558-gridtable-error-field",
+   "name": "570-gridtable-error-field",
    "title": "A column that is not in the table is an error",
    "rules": [
     "rendering-grid §10"
@@ -4478,7 +4574,7 @@
    "items": 2
   },
   {
-   "name": "559-gridtable-error-merge",
+   "name": "571-gridtable-error-merge",
    "title": "Merged cells that overlap are an error",
    "rules": [
     "rendering-grid §10"
@@ -4486,7 +4582,7 @@
    "items": 2
   },
   {
-   "name": "560-gridtable-error-beyond",
+   "name": "572-gridtable-error-beyond",
    "title": "A merge beyond the table is an error",
    "rules": [
     "rendering-grid §10"
@@ -4494,7 +4590,7 @@
    "items": 2
   },
   {
-   "name": "561-matrix-grid-header",
+   "name": "573-matrix-grid-header",
    "title": "A styled header and row header",
    "rules": [
     "rendering-grid §11"
@@ -4502,7 +4598,7 @@
    "items": 11
   },
   {
-   "name": "562-matrix-grid-stripes",
+   "name": "574-matrix-grid-stripes",
    "title": "Odd and even rows",
    "rules": [
     "rendering-grid §11"
@@ -4510,7 +4606,7 @@
    "items": 11
   },
   {
-   "name": "563-matrix-grid-border-dashed",
+   "name": "575-matrix-grid-border-dashed",
    "title": "A dotted outline of the cells",
    "rules": [
     "rendering-grid §11"
@@ -4518,7 +4614,7 @@
    "items": 11
   },
   {
-   "name": "564-matrix-grid-padding-sides",
+   "name": "576-matrix-grid-padding-sides",
    "title": "Padding on each side",
    "rules": [
     "rendering-grid §11"
@@ -4526,7 +4622,7 @@
    "items": 11
   },
   {
-   "name": "565-matrix-grid-widths",
+   "name": "577-matrix-grid-widths",
    "title": "Fixed and filling columns",
    "rules": [
     "rendering-grid §11"
@@ -4534,7 +4630,7 @@
    "items": 11
   },
   {
-   "name": "566-matrix-grid-align",
+   "name": "578-matrix-grid-align",
    "title": "Alignment of the cells",
    "rules": [
     "rendering-grid §11"
@@ -4542,7 +4638,7 @@
    "items": 11
   },
   {
-   "name": "567-matrix-grid-no-header",
+   "name": "579-matrix-grid-no-header",
    "title": "A matrix without its header row",
    "rules": [
     "rendering-grid §11"
@@ -4550,7 +4646,7 @@
    "items": 8
   },
   {
-   "name": "568-matrix-grid-merge",
+   "name": "580-matrix-grid-merge",
    "title": "Merged cells",
    "rules": [
     "rendering-grid §11"
@@ -4558,7 +4654,7 @@
    "items": 10
   },
   {
-   "name": "569-matrix-grid-overrides",
+   "name": "581-matrix-grid-overrides",
    "title": "Cell, row and column colours",
    "rules": [
     "rendering-grid §11"
@@ -4566,7 +4662,7 @@
    "items": 11
   },
   {
-   "name": "570-matrix-grid-error-merge",
+   "name": "582-matrix-grid-error-merge",
    "title": "Merged cells that overlap are an error",
    "rules": [
     "rendering-grid §11"
@@ -4574,7 +4670,7 @@
    "items": 2
   },
   {
-   "name": "571-matrix-grid-error-beyond",
+   "name": "583-matrix-grid-error-beyond",
    "title": "A merge beyond the matrix is an error",
    "rules": [
     "rendering-grid §11"
@@ -4582,7 +4678,7 @@
    "items": 2
   },
   {
-   "name": "572-matrix-grid-error-column",
+   "name": "584-matrix-grid-error-column",
    "title": "A column beyond the matrix is an error",
    "rules": [
     "rendering-grid §11"
@@ -4590,7 +4686,7 @@
    "items": 2
   },
   {
-   "name": "573-timeline-grid-wrap",
+   "name": "585-timeline-grid-wrap",
    "title": "A long label wraps at the maximum width, rows as tall as their lines",
    "rules": [
     "rendering-grid §13"
@@ -4598,7 +4694,7 @@
    "items": 6
   },
   {
-   "name": "574-timeline-grid-stripes",
+   "name": "586-timeline-grid-stripes",
    "title": "Odd and even rows",
    "rules": [
     "rendering-grid §13"
@@ -4606,7 +4702,7 @@
    "items": 6
   },
   {
-   "name": "575-timeline-grid-header",
+   "name": "587-timeline-grid-header",
    "title": "A header over the label column",
    "rules": [
     "rendering-grid §13"
@@ -4614,7 +4710,7 @@
    "items": 7
   },
   {
-   "name": "576-timeline-grid-widths",
+   "name": "588-timeline-grid-widths",
    "title": "A fixed label column and fixed rows",
    "rules": [
     "rendering-grid §13"
@@ -4622,7 +4718,7 @@
    "items": 6
   },
   {
-   "name": "577-timeline-grid-max",
+   "name": "589-timeline-grid-max",
    "title": "A maximum width for the label column",
    "rules": [
     "rendering-grid §13"
@@ -4630,7 +4726,7 @@
    "items": 6
   },
   {
-   "name": "578-timeline-grid-align",
+   "name": "590-timeline-grid-align",
    "title": "Alignment of the labels",
    "rules": [
     "rendering-grid §13"
@@ -4638,7 +4734,7 @@
    "items": 6
   },
   {
-   "name": "579-timeline-grid-border-dashed",
+   "name": "591-timeline-grid-border-dashed",
    "title": "Dashed row lines",
    "rules": [
     "rendering-grid §13"
@@ -4646,7 +4742,7 @@
    "items": 6
   },
   {
-   "name": "580-timeline-grid-padding-sides",
+   "name": "592-timeline-grid-padding-sides",
    "title": "Padding on each side of the labels",
    "rules": [
     "rendering-grid §13"
@@ -4654,7 +4750,7 @@
    "items": 6
   },
   {
-   "name": "581-timeline-grid-overrides",
+   "name": "593-timeline-grid-overrides",
    "title": "Colours of a column, a row and a cell, and the font",
    "rules": [
     "rendering-grid §13"
@@ -4662,7 +4758,7 @@
    "items": 6
   },
   {
-   "name": "582-timeline-grid-error-merge",
+   "name": "594-timeline-grid-error-merge",
    "title": "A merged row is an error",
    "rules": [
     "rendering-grid §13"
@@ -4670,7 +4766,7 @@
    "items": 2
   },
   {
-   "name": "583-timeline-grid-error-column",
+   "name": "595-timeline-grid-error-column",
    "title": "A column beyond the label column is an error",
    "rules": [
     "rendering-grid §13"
@@ -4678,7 +4774,7 @@
    "items": 2
   },
   {
-   "name": "584-timeline-grid-error-field",
+   "name": "596-timeline-grid-error-field",
    "title": "A column named by a field is an error",
    "rules": [
     "rendering-grid §13"
@@ -4686,7 +4782,7 @@
    "items": 2
   },
   {
-   "name": "585-timeline-grid-error-cell",
+   "name": "597-timeline-grid-error-cell",
    "title": "A cell outside the rows is an error",
    "rules": [
     "rendering-grid §13"
@@ -4694,7 +4790,7 @@
    "items": 2
   },
   {
-   "name": "586-gantt-release",
+   "name": "598-gantt-release",
    "title": "A release plan: groups, tasks, progress rings, bars coloured by group",
    "rules": [
     "rendering-grid §14"
@@ -4702,7 +4798,7 @@
    "items": 13
   },
   {
-   "name": "587-gantt-default",
+   "name": "599-gantt-default",
    "title": "Without grid settings the first column is the label; no tree is drawn",
    "rules": [
     "rendering-grid §14"
@@ -4710,7 +4806,7 @@
    "items": 11
   },
   {
-   "name": "588-gantt-tree",
+   "name": "600-gantt-tree",
    "title": "A tree with the default columns: the label column shows the hierarchy",
    "rules": [
     "rendering-grid §14"
@@ -4718,7 +4814,7 @@
    "items": 11
   },
   {
-   "name": "589-gantt-marker-none",
+   "name": "601-gantt-marker-none",
    "title": "No marker, a deeper indent",
    "rules": [
     "rendering-grid §14"
@@ -4726,7 +4822,7 @@
    "items": 13
   },
   {
-   "name": "590-gantt-collapsed",
+   "name": "602-gantt-collapsed",
    "title": "A collapsed group hides its children; its summary bar stays",
    "rules": [
     "rendering-grid §14"
@@ -4734,7 +4830,7 @@
    "items": 10
   },
   {
-   "name": "591-gantt-bar",
+   "name": "603-gantt-bar",
    "title": "The shape of the bars: taller, square, progress lighter",
    "rules": [
     "rendering-grid §14"
@@ -4742,7 +4838,7 @@
    "items": 13
   },
   {
-   "name": "592-gantt-bar-none",
+   "name": "604-gantt-bar-none",
    "title": "No progress fill",
    "rules": [
     "rendering-grid §14"
@@ -4750,7 +4846,7 @@
    "items": 13
   },
   {
-   "name": "593-gantt-colour-field",
+   "name": "605-gantt-colour-field",
    "title": "Bars coloured by a field",
    "rules": [
     "rendering-grid §14"
@@ -4758,7 +4854,7 @@
    "items": 13
   },
   {
-   "name": "594-gantt-weighted",
+   "name": "606-gantt-weighted",
    "title": "A group shows the mean progress of its tasks weighted by their length",
    "rules": [
     "rendering-grid §14"
@@ -4766,7 +4862,7 @@
    "items": 8
   },
   {
-   "name": "595-gantt-milestone",
+   "name": "607-gantt-milestone",
    "title": "A milestone in a group is a diamond",
    "rules": [
     "rendering-grid §14"
@@ -4774,7 +4870,7 @@
    "items": 14
   },
   {
-   "name": "596-gantt-header-off",
+   "name": "608-gantt-header-off",
    "title": "The header can be left out",
    "rules": [
     "rendering-grid §14"
@@ -4782,7 +4878,7 @@
    "items": 11
   },
   {
-   "name": "597-gantt-dependency",
+   "name": "609-gantt-dependency",
    "title": "A dependency to a group or to a hidden task ends on the group summary bar",
    "rules": [
     "rendering-grid §14"
@@ -4790,7 +4886,7 @@
    "items": 12
   },
   {
-   "name": "598-gantt-error-parent",
+   "name": "610-gantt-error-parent",
    "title": "A parent that is not one of the records is an error",
    "rules": [
     "rendering-grid §14"
@@ -4798,7 +4894,7 @@
    "items": 2
   },
   {
-   "name": "599-gantt-error-cycle",
+   "name": "611-gantt-error-cycle",
    "title": "Parents that form a cycle are an error",
    "rules": [
     "rendering-grid §14"
@@ -4806,7 +4902,7 @@
    "items": 2
   },
   {
-   "name": "600-timeline-grid-error-kind",
+   "name": "612-timeline-grid-error-kind",
    "title": "A column kind belongs to the gantt chart",
    "rules": [
     "rendering-grid §13"
@@ -4814,7 +4910,7 @@
    "items": 2
   },
   {
-   "name": "601-timeline-grid-error-hierarchy",
+   "name": "613-timeline-grid-error-hierarchy",
    "title": "A hierarchy belongs to the gantt chart",
    "rules": [
     "rendering-grid §13"
@@ -4822,7 +4918,7 @@
    "items": 2
   },
   {
-   "name": "602-gantt-scale-auto",
+   "name": "614-gantt-scale-auto",
    "title": "The automatic scale, as any timeline",
    "rules": [
     "rendering-grid §14"
@@ -4830,7 +4926,7 @@
    "items": 13
   },
   {
-   "name": "603-gantt-weeks-year",
+   "name": "615-gantt-weeks-year",
    "title": "A year of weeks: only every few Mondays are marked",
    "rules": [
     "rendering-grid §14"
@@ -4838,7 +4934,7 @@
    "items": 8
   },
   {
-   "name": "604-gantt-weeks-short",
+   "name": "616-gantt-weeks-short",
    "title": "Fewer than two Mondays: the automatic scale",
    "rules": [
     "rendering-grid §14"
@@ -4846,7 +4942,7 @@
    "items": 6
   },
   {
-   "name": "605-gantt-weeks-business",
+   "name": "617-gantt-weeks-business",
    "title": "Weeks on the business calendar",
    "rules": [
     "rendering-grid §14"
@@ -4854,7 +4950,7 @@
    "items": 13
   },
   {
-   "name": "606-gantt-week-sunday",
+   "name": "618-gantt-week-sunday",
    "title": "Weeks that start on a Sunday",
    "rules": [
     "rendering-grid §14"
@@ -4862,7 +4958,7 @@
    "items": 13
   },
   {
-   "name": "607-gantt-today",
+   "name": "619-gantt-today",
    "title": "A line at a declared day",
    "rules": [
     "rendering-grid §14"
@@ -4870,7 +4966,7 @@
    "items": 14
   },
   {
-   "name": "608-gantt-today-timestamp",
+   "name": "620-gantt-today-timestamp",
    "title": "A declared moment in the zone of the chart",
    "rules": [
     "rendering-grid §14"
@@ -4878,7 +4974,7 @@
    "items": 14
   },
   {
-   "name": "609-gantt-today-outside",
+   "name": "621-gantt-today-outside",
    "title": "A day outside the axis draws no line",
    "rules": [
     "rendering-grid §14"
@@ -4886,7 +4982,7 @@
    "items": 13
   },
   {
-   "name": "610-gantt-elbows",
+   "name": "622-gantt-elbows",
    "title": "Elbow dependencies: forward, then backward to a row below and above",
    "rules": [
     "rendering-grid §14"
@@ -4894,7 +4990,7 @@
    "items": 16
   },
   {
-   "name": "611-gantt-error-today",
+   "name": "623-gantt-error-today",
    "title": "A today that is not a date is an error",
    "rules": [
     "rendering-grid §14"
@@ -4902,7 +4998,7 @@
    "items": 13
   },
   {
-   "name": "612-gantt-language-de",
+   "name": "624-gantt-language-de",
    "title": "Month names in German",
    "rules": [
     "rendering-grid §14"

@@ -496,6 +496,21 @@ chart('chart-wordcloud-full', 'Words with no room are named in the caption', ['r
 chart('chart-gauge-bands', 'A gauge with three bands of its own', ['rendering-chart-pie §6'], rowsOf([['CPU', 62]]), { mark: 'gauge', bands: [{ to: 60, color: 2 }, { to: 90, color: '#f59e0b' }, { to: 100, color: '#dc2626' }] });
 chart('chart-gauge-bands-end', 'Bands that do not end at 100 are an error', ['rendering-chart-pie §6'], rowsOf([['CPU', 62]]), { mark: 'gauge', bands: [{ to: 60 }, { to: 90 }] });
 chart('chart-gauge-bands-order', 'Bands that do not rise are an error', ['rendering-chart-pie §6'], rowsOf([['CPU', 62]]), { mark: 'gauge', bands: [{ to: 60 }, { to: 40 }, { to: 100 }] });
+// Extruded charts (rendering-chart-extruded.md): iso adds depth faces behind the marks; the top faces keep the geometry of the flat chart.
+const withDepth = (rows, depths) => rows.map((r, i) => ({ ...r, d: depths[i] }));
+const DEPTH = { depth: 'metadata.x_record.d' };
+chart('chart-iso-bar', 'Extruded bars: a depth of 18 behind each', ['rendering-chart-extruded §2'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]), { iso: true });
+chart('chart-iso-bar-depth', 'Extruded bars with a declared depth of 40', ['rendering-chart-extruded §2'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]), { iso: true, depth: 40 });
+chart('chart-iso-bar-channel', 'The depth of each bar from a field; a depth of 0 draws no wall', ['rendering-chart-extruded §3'], withDepth(rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]), [10, 0, 30]), { iso: true, ...DEPTH });
+chart('chart-iso-bar-negative', 'A bar below zero is extruded from its own rectangle', ['rendering-chart-extruded §4'], rowsOf([['Mon', 3], ['Tue', -2], ['Wed', 5]]), { iso: true });
+chart('chart-iso-bar-group', 'Two series side by side, each bar with its wall', ['rendering-chart-extruded §4'], rowsOf([['Mon', 3, 'A'], ['Mon', 4, 'B'], ['Tue', 6, 'A'], ['Tue', 2, 'B']]), { series: 'metadata.x_record.series', iso: true });
+chart('chart-iso-area', 'An extruded area: a ribbon along the upper edge', ['rendering-chart-extruded §5'], rowsOf([['Mon', 3], ['Tue', 7], ['Wed', 5]]), { mark: 'area', iso: true });
+chart('chart-iso-area-stack', 'Two stacked areas, a ribbon for each', ['rendering-chart-extruded §5'], rowsOf([['Mon', 3, 'A'], ['Tue', 6, 'A'], ['Mon', 4, 'B'], ['Tue', 2, 'B']]), { mark: 'area', ...S, arrangement: 'stack', iso: true });
+chart('chart-iso-pie', 'An extruded pie: twelve copies of the slices behind it', ['rendering-chart-extruded §6'], ABC, { mark: 'pie', iso: true });
+chart('chart-iso-donut', 'An extruded donut keeps its hole', ['rendering-chart-extruded §6'], ABC, { mark: 'donut', iso: true });
+chart('chart-iso-treemap', 'An extruded treemap: a wall behind each tile', ['rendering-chart-extruded §4'], HH, { mark: 'treemap', iso: true });
+chart('chart-iso-zero', 'A depth of 0 is the flat chart with a caption', ['rendering-chart-extruded §3'], rowsOf([['Mon', 3], ['Tue', 7]]), { iso: true, depth: 0 });
+chart('chart-iso-error-depth', 'A depth above 2000 in a field is an error', ['rendering-chart-extruded §3'], withDepth(rowsOf([['Mon', 3], ['Tue', 7]]), [10, 5000]), { iso: true, ...DEPTH });
 
 // 34. Matrices (rendering-matrices): the eight matrix profiles.
 const MATRIX_ROLES = { raci: ['analysis.task', 'analysis.role', 'analysis.assignment'], crud: ['analysis.task', 'entity', 'analysis.access'], storymap: ['activity', 'object', 'assoc'] };

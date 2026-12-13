@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::r1" as "record"
+    with
+        id "conf::r1"
+        title "Mon"
+        metadata
+            x_record
+                label "Mon"
+                value 3
+                d 10
+
+element "conf::r2" as "record"
+    with
+        id "conf::r2"
+        title "Tue"
+        metadata
+            x_record
+                label "Tue"
+                value 7
+                d 0
+
+element "conf::r3" as "record"
+    with
+        id "conf::r3"
+        title "Wed"
+        metadata
+            x_record
+                label "Wed"
+                value 5
+                d 30
+
+view "view" as "chart.basic@1"
+    with
+        id "view"
+        title "The depth of each bar from a field; a depth of 0 draws no wall"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                records
+                    item
+                        id "conf::r1"
+                    item
+                        id "conf::r2"
+                    item
+                        id "conf::r3"
+                mark "bar"
+                x "metadata.x_record.label"
+                y "metadata.x_record.value"
+                iso true
+                depth "metadata.x_record.d"
+        background
+            color "#ffffff"
