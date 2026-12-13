@@ -393,6 +393,7 @@ RENDERING = [
         ('rendering-chart-hierarchy.md', 'chart-hierarchy', 'Hierarchy charts: treemap, trees, sunburst, circle packing and packed bubbles.'),
         ('rendering-chart-links.md', 'chart-links', 'Link charts: Sankey, arc, force and edge bundle.'),
         ('rendering-chart-dense.md', 'chart-dense', 'Dense charts: heatmap, density heatmap, calendar and word cloud.'),
+        ('rendering-chart-extruded.md', 'chart-extruded', 'Extruded charts: the depth of bars, areas, pies, donuts and treemaps.'),
         ('rendering-matrices.md', 'matrices', 'Matrices: RACI, CRUD, relationships, heatmap, strategy matrices and story maps.'),
         ('rendering-timelines.md', 'timelines', 'Timelines: bars, milestones, time zones, fiscal and business calendars, dependencies.'),
         ('rendering-maps.md', 'maps', 'Maps: outlines, symbols and choropleths, projections, the antimeridian and the horizon.'),

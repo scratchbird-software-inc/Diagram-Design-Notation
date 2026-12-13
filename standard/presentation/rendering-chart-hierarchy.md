@@ -113,4 +113,4 @@ All come from the conformance cases named above, tested by `rendering-chart-hier
 5. **Packed bubbles group only by the first part of the path**, as intended.
 6. **A leaf of weight 0 is not drawn in the packings** (section 5).
 7. **The tree charts do not draw the root or the first-level edges**, as intended: the caption says so.
-8. **`iso` forces depth 3**; extrusion is for the chapter on extruded charts, still to come.
+8. **`iso` forces depth 3**; extrusion (of a treemap) is in `rendering-chart-extruded.md`.
