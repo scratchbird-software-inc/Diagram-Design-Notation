@@ -35,4 +35,15 @@ export declare function setPath(grid: Grid, path: readonly string[], value: Json
 export type WidthMode = 'auto' | 'fill' | 'fixed' | 'custom';
 /** How a column width is written: `auto` (also when absent), `fill`, a number (`fixed`), or an object the form leaves as it is (`custom`). */
 export declare function widthMode(width: Json | undefined): WidthMode;
+/** The four sides of a padding (rendering-grid.md, section 1). */
+export declare const SIDES: readonly ["top", "right", "bottom", "left"];
+export type Side = typeof SIDES[number];
+/** The padding of a side as the drawing reads it: the side itself, else `x` (left, right) or `y` (top, bottom), else the number the padding is. */
+export declare function paddingSide(grid: Grid, side: Side): number | undefined;
+/** Set (or with `undefined` remove) the padding of one side. A padding that is a number is first written as `{x, y}` so that the other sides keep their value. */
+export declare function setPaddingSide(grid: Grid, side: Side, value: number | undefined): Grid;
+/** One of the two lengths of the dash written at `path` (`[drawn, left]`). */
+export declare function dashPart(grid: Grid, path: readonly string[], index: 0 | 1): number | undefined;
+/** Set one length of the dash at `path`. The dash is written whole: the length not yet given is 6 (drawn) or 3 (left); clearing either length removes the dash, a half dash being nothing. */
+export declare function setDash(grid: Grid, path: readonly string[], index: 0 | 1, value: number | undefined): Grid;
 export {};

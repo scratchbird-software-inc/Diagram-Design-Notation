@@ -95,3 +95,39 @@ test('what the panel writes is what the verifier and the drawing accept: a merge
     const outside = await verify(tableSource(ok(edit.mergeCells(grid, 0, 3, 1, 5))));
     assert.ok(codes(outside.diagnostics, 'error').includes('DDN-GRID-MERGE'), JSON.stringify(outside.diagnostics));
 });
+
+test('the padding of one side: a number or x and y stay what they mean for the other sides; an empty padding goes away', () => {
+    assert.deepEqual(edit.SIDES, ['top', 'right', 'bottom', 'left']);
+    // A padding of 12 on every side, left changed: the others keep 12 (written as x and y).
+    const left = edit.setPaddingSide({padding: 12}, 'left', 30);
+    assert.deepEqual(left, {padding: {x: 12, y: 12, left: 30}});
+    assert.deepEqual(edit.SIDES.map(s => edit.paddingSide(left, s)), [12, 12, 12, 30]);
+    assert.deepEqual(edit.SIDES.map(s => edit.paddingSide({padding: {x: 8, bottom: 2}}, s)), [undefined, 8, 2, 8]);
+    assert.equal(edit.paddingSide({}, 'top'), undefined);
+    assert.deepEqual(edit.setPaddingSide({padding: {left: 5}}, 'left', undefined), {});
+    assert.deepEqual(edit.setPaddingSide({header: {visible: true}}, 'top', 4), {header: {visible: true}, padding: {top: 4}});
+});
+test('a dash is written whole: one length given writes both, with 6 drawn and 3 left for the one not given; clearing either removes it', () => {
+    const path = ['borders', 'dash'];
+    const one = edit.setDash({}, path, 0, 2);
+    assert.deepEqual(one, {borders: {dash: [2, 3]}});
+    const both = edit.setDash(one, path, 1, 8);
+    assert.deepEqual([edit.dashPart(both, path, 0), edit.dashPart(both, path, 1)], [2, 8]);
+    assert.deepEqual(edit.setDash({borders: {color: '#000', dash: [2, 8]}}, path, 0, undefined), {borders: {color: '#000'}});
+    assert.deepEqual(edit.setDash(both, path, 1, undefined), {});
+    assert.deepEqual(edit.setDash({}, ['header', 'border', 'dash'], 1, 4), {header: {border: {dash: [6, 4]}}});
+});
+test('what the panel writes for borders and padding is what the verifier and the drawing accept', async () => {
+    let grid = {};
+    grid = edit.setPath(grid, ['borders', 'style'], 'dashed'); grid = edit.setPath(grid, ['borders', 'color'], '#1e3a8a');
+    grid = edit.setDash(grid, ['borders', 'dash'], 0, 4); grid = edit.setDash(grid, ['borders', 'dash'], 1, 2);
+    grid = edit.setPath(grid, ['header', 'border', 'style'], 'dotted');
+    for (const [side, value] of [['left', 20], ['top', 6]]) grid = edit.setPaddingSide(grid, side, value);
+    const text = tableSource(grid), report = await verify(text), drawn = await draw(text);
+    assert.equal(report.outcome, 'valid', JSON.stringify(report.diagnostics));
+    assert.deepEqual(drawn.diagnostics, []);
+    assert.ok(drawn.items.some(i => JSON.stringify(i).includes('"stroke-dasharray":"4 2"')), 'the outline is dashed with the dash written');
+    // A style the schema does not know is refused by the verifier, not drawn.
+    const bad = await verify(tableSource({borders: {style: 'wavy'}}));
+    assert.notEqual(bad.outcome, 'valid');
+});
