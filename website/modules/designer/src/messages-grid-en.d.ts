@@ -1,5 +1,13 @@
 export declare const gridPanelMessages: {
     readonly 'designer.grid.title': "Grid settings";
+    readonly 'designer.grid.groups': "Groups";
+    readonly 'designer.grid.useSession': "Use the groups opened and closed in the viewer";
+    readonly 'designer.grid.sessionNone': "No group has been opened or closed in the viewer.";
+    readonly 'designer.grid.sessionUsed': "Groups to write as collapsed: {count}.";
+    readonly 'designer.grid.axis': "Axis";
+    readonly 'designer.grid.today': "Today (date)";
+    readonly 'designer.grid.todayNow': "Use today's date";
+    readonly 'designer.grid.language': "Language of the month names";
     readonly 'designer.grid.default': "(default)";
     readonly 'designer.grid.yes': "yes";
     readonly 'designer.grid.no': "no";

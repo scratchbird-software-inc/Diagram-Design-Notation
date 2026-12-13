@@ -541,7 +541,7 @@ export function createDesigner(viewer: Viewer, options: DesignerOptions): Design
     function gridPanel(entry = requireSelection()) {
         if (!hasGrid(entry)) { handle.announce(t('designer.grid.none')); return; }
         const options = pathValue(entry.view.record, 'projection.options');
-        openGridPanel({ document, panel, profile: str(entry.view.record.profile), options: options && typeof options === 'object' && !Array.isArray(options) ? JSON.parse(JSON.stringify(options)) as { [key: string]: Json } : {}, commit: async next => { await set(entry.view.ref, 'projection.options', next); } });
+        openGridPanel({ document, panel, profile: str(entry.view.record.profile), options: options && typeof options === 'object' && !Array.isArray(options) ? JSON.parse(JSON.stringify(options)) as { [key: string]: Json } : {}, commit: async next => { await set(entry.view.ref, 'projection.options', next); }, session: () => handle.groupSession(entry.view.ref), forget: () => handle.resetGroupSession(entry.view.ref) });
     }
     function profileEditor(projection = false, entry = requireSelection()) {
         const snapshot = handle.runtime.snapshot();

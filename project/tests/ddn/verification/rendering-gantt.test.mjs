@@ -197,15 +197,15 @@ test('the line of today: where the day falls on the axis, the width of the line 
     assert.ok(!content(load('gantt-today-outside')).some(i => i.primitives.some(p => p.kind === 'path' && p.paint.stroke === '#2563eb')), 'outside the axis');
     assert.ok(!content(load('gantt-release')).some(i => i.primitives.some(p => p.kind === 'path' && p.paint.stroke === '#2563eb')), 'not declared, not drawn');
 });
-test('elbow dependencies: forward is right, down, right; backward goes round by the boundary of the source row', () => {
+test('elbow dependencies: forward is right, down, right; backward goes round by a lane inside the source row', () => {
     const s = load('gantt-elbows'), rows = rowItems(s), bar = i => rects(rows[i]).filter(p => p.paint.fill !== 'none')[0].bounds, links = content(s).filter(i => /^conf::d\d$/.test(i.target)).sort((p, q) => p.target < q.target ? -1 : 1);
-    const mid = b => b.y + b.height / 2, end = b => b.x + b.width, bottom = i => 110 + 32 * (i + 1), top = i => 110 + 32 * i;
+    const mid = b => b.y + b.height / 2, end = b => b.x + b.width, bottom = i => (bar(i).y + bar(i).height + 110 + 32 * (i + 1)) / 2, top = i => (110 + 32 * i + bar(i).y) / 2;
     const [d1, d2, d3] = links.map(l => l.primitives[0].d);
     // t2 to t4: the target starts after the source ends by more than 8 + 6.
     assert.equal(d1, `M${round(end(bar(1)))},${mid(bar(1))}H${round(end(bar(1)) + 8)}V${mid(bar(3))}H${round(bar(3).x)}`);
-    // t3 to t4: backward, the target below: along the bottom boundary of the source row.
+    // t3 to t4: backward, the target below: in the lane between the bar and the bottom of the source row.
     assert.equal(d2, `M${round(end(bar(2)))},${mid(bar(2))}H${round(end(bar(2)) + 8)}V${bottom(2)}H${round(bar(3).x - 8)}V${mid(bar(3))}H${round(bar(3).x)}`);
-    // t8 to t6: backward, the target above: along the top boundary of the source row.
+    // t8 to t6: backward, the target above: in the lane between the top of the source row and the bar.
     assert.equal(d3, `M${round(end(bar(7)))},${mid(bar(7))}H${round(end(bar(7)) + 8)}V${top(7)}H${round(bar(5).x - 8)}V${mid(bar(5))}H${round(bar(5).x)}`);
     for (const l of links) assert.match(l.primitives[1].d, /^M[\d.]+,[\d.]+L[\d.]+,[\d.]+L[\d.]+,[\d.]+Z$/);
 });
@@ -214,4 +214,9 @@ test('the first day of the week is a parameter: Sunday puts the marks one day ea
     assert.deepEqual(w.ticks.map(d => new Date(d * DAYMS).getUTCDay()), [0, 0, 0, 0]);
     assert.deepEqual(w.labels.filter(l => l.y === 100).map(l => [l.text, round(l.x)]), w.ticks.map(d => [String(new Date(d * DAYMS).getUTCDate()).padStart(2, '0'), round(w.at(d) + 3)]));
     assert.deepEqual(w.labels.filter(l => l.y === 100).map(l => l.text), ['11', '18', '25', '01']);
+});
+test('the month names come from a table of the language option; English is the default and an unknown language is English', () => {
+    const texts = slug => content(load(slug)).flatMap(i => i.primitives.flatMap(p => p.kind === 'text' ? p.runs.map(r => r.text) : []));
+    assert.ok(texts('gantt-week-sunday').includes('Oct 2026'));
+    assert.ok(texts('gantt-language-de').includes('Okt 2026') && !texts('gantt-language-de').includes('Oct 2026'));
 });

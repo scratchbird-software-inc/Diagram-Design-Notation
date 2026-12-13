@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 601,
+ "count": 602,
  "cases": [
   {
    "name": "001-card-short",
@@ -4816,6 +4816,14 @@
   {
    "name": "601-gantt-error-today",
    "title": "A today that is not a date is an error",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "602-gantt-language-de",
+   "title": "Month names in German",
    "rules": [
     "rendering-grid §14"
    ],

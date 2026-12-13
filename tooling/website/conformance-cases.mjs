@@ -801,5 +801,6 @@ gantt('gantt-today-timestamp', 'A declared moment in the zone of the chart', REL
 gantt('gantt-today-outside', 'A day outside the axis draws no line', RELEASE, { grid: PIC, today: '2027-01-01' });
 gantt('gantt-elbows', 'Elbow dependencies: forward, then backward to a row below and above', RELEASE, { grid: PIC, ...ELBOW }, ELBOWS);
 gantt('gantt-error-today', 'A today that is not a date is an error', RELEASE, { grid: PIC, today: 'tomorrow' });
+gantt('gantt-language-de', 'Month names in German', RELEASE, { grid: PIC, language: 'de' });
 
 export default cases;

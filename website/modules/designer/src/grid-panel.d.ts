@@ -13,6 +13,12 @@ export interface GridPanelInput {
     readonly commit: (options: {
         [key: string]: Json;
     }) => Promise<void>;
+    /** The groups opened and closed in the viewer this session, and a way to forget them after they are written to the file. */
+    readonly session?: () => {
+        readonly open: readonly string[];
+        readonly closed: readonly string[];
+    };
+    readonly forget?: () => void;
 }
 export declare const gridProfiles: (profile: string) => {
     gantt: boolean;
