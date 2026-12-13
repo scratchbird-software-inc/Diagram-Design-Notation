@@ -24,7 +24,8 @@
     const profiles = Array.isArray(catalogue.profiles) ? catalogue.profiles : Object.entries(catalogue.profiles || {}).map(([id, value]) => ({ id, ...value }));
     const sheets = Array.isArray(catalogue.sheets) ? catalogue.sheets : Object.entries(catalogue.sheets || {}).map(([id, value]) => ({ id, ...value }));
     const corpus = catalogue.corpus || [];
-    let tab = 'profiles';
+    const audiences = Array.isArray(catalogue.audiences) ? catalogue.audiences : [];
+    let tab = audiences.length ? 'audience' : 'profiles';
     let page = 0;
     const pageSize = 36;
     const families = [...new Set(profiles.map(item => item.id.split(/[.@]/)[0]))].sort();
@@ -40,6 +41,8 @@
     };
     document.querySelector('#profile-total').textContent = String(profiles.length);
     document.querySelector('#sheet-total').textContent = String(sheets.length);
+    const audienceTotal = document.querySelector('#audience-total');
+    if (audienceTotal) audienceTotal.textContent = String(audiences.length);
     document.querySelector('#corpus-total').textContent = String(corpus.length);
     status.textContent = 'Previews and source use the new DDN implementation. Open a view to inspect it, edit a copy, or run verification.';
     function card(item) {
@@ -56,8 +59,9 @@
             picture.append(img);
         } else picture.append(element('span', 'Open live preview', 'muted'));
         const caption = element('figcaption');
-        caption.append(element('span', item.profile || item.group || 'DDN example', 'profile-id'), element('h3', item.title || item.id || item.entry));
-        if (item.description) caption.append(element('p', item.description, 'description'));
+        caption.append(element('h3', item.name || item.title || item.id || item.entry));
+        if (item.summary || item.description) caption.append(element('p', item.summary || item.description, 'description'));
+        caption.append(element('span', item.profile || item.group || 'DDN example', 'profile-id'));
         if (item.views?.length > 1) {
             const label = element('label', 'View ');
             label.className = 'count';
@@ -91,16 +95,58 @@
         figure.append(picture, caption);
         return figure;
     }
+    function thumb(id) {
+        const item = all.profiles.find(entry => entry.profile === id);
+        const link = element('a', undefined, 'thumb');
+        link.href = '#' + item.key;
+        link.setAttribute('aria-label', item.name || item.title);
+        const img = document.createElement('img');
+        img.src = root + item.svg;
+        img.alt = '';
+        img.loading = 'lazy';
+        link.append(img);
+        return link;
+    }
+    function renderAudiences() {
+        const nav = element('nav', undefined, 'audience-nav');
+        nav.setAttribute('aria-label', 'Who the diagrams are for');
+        for (const group of audiences) {
+            const link = element('a', group.title);
+            link.href = '#audience-' + group.id;
+            nav.append(link);
+        }
+        host.append(nav);
+        for (const group of audiences) {
+            const section = element('section', undefined, 'audience-section');
+            section.id = 'audience-' + group.id;
+            const members = all.profiles.filter(item => item.audience === group.id);
+            const strip = element('div', undefined, 'thumb-strip');
+            strip.append(...group.thumbs.map(thumb));
+            section.append(element('h2', group.title), element('p', group.blurb, 'lede'), strip, element('p', `${members.length} diagram types`, 'count'));
+            const grid = element('div', undefined, 'gallery-grid');
+            grid.append(...members.map(card));
+            section.append(grid);
+            host.append(section);
+        }
+    }
     function render(scroll) {
+        if (tab === 'audience' && !search.value.trim() && !family.value) {
+            host.replaceChildren();
+            renderAudiences();
+            count.textContent = `${all.profiles.length} diagram types in ${audiences.length} groups`;
+            if (scroll) document.querySelector('#gallery-count').scrollIntoView({ block: 'start' });
+            return;
+        }
+        const source = tab === 'audience' ? 'profiles' : tab;
         const query = search.value.trim().toLocaleLowerCase();
-        const items = all[tab].filter(item => (!family.value || String(item.profile).split(/[.@]/)[0] === family.value) && [item.id, item.title, item.profile, item.description, item.entry, item.group].join(' ').toLocaleLowerCase().includes(query));
+        const items = all[source].filter(item => (!family.value || String(item.profile).split(/[.@]/)[0] === family.value) && [item.id, item.name, item.summary, item.title, item.profile, item.description, item.entry, item.group].join(' ').toLocaleLowerCase().includes(query));
         page = Math.max(0, Math.min(page, Math.ceil(items.length / pageSize) - 1));
         host.replaceChildren();
         if (!items.length) host.append(element('p', 'No examples match these filters.', 'empty-state'));
         const grid = element('div', undefined, 'gallery-grid');
         grid.append(...items.slice(page * pageSize, (page + 1) * pageSize).map(card));
         host.append(grid);
-        count.textContent = `${items.length} matching ${tab === 'profiles' ? 'profiles' : tab === 'sheets' ? 'variations' : 'examples'}${items.length > pageSize ? ` · showing ${page * pageSize + 1}–${Math.min(items.length, (page + 1) * pageSize)}` : ''}`;
+        count.textContent = `${items.length} matching ${source === 'profiles' ? 'diagram types' : source === 'sheets' ? 'variations' : 'examples'}${items.length > pageSize ? ` · showing ${page * pageSize + 1}–${Math.min(items.length, (page + 1) * pageSize)}` : ''}`;
         if (items.length > pageSize) {
             const paging = element('nav', undefined, 'pagination');
             paging.setAttribute('aria-label', 'Gallery pages');
@@ -128,6 +174,11 @@
     function fromHash() {
         const key = decodeURIComponent(location.hash.slice(1));
         const match = all.profiles.find(item => item.key === key);
+        if (match && tab === 'audience' && !search.value.trim() && !family.value) {
+            render(false);
+            document.getElementById(match.key)?.scrollIntoView({ block: 'center' });
+            return;
+        }
         if (match) {
             tab = 'profiles';
             search.value = match.profile;

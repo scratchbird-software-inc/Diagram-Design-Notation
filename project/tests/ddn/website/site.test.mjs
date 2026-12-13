@@ -9,7 +9,7 @@ const root=fileURLToPath(new URL('../../../../',import.meta.url)),site=join(root
 const catalogue=JSON.parse(readFileSync(join(site,'gallery/catalogue.json'))),manifest=JSON.parse(readFileSync(join(site,'gallery/conversion-manifest.json')));
 const all=(dir)=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?all(join(dir,e.name)):[join(dir,e.name)]);
 test('DDN website preserves original profiles, variation sheets and every inventoried view',()=>{
- assert.equal(catalogue.profiles.length,162);assert.equal(new Set(catalogue.profiles.map(p=>p.id)).size,162);assert.equal(manifest.examples.length,163);assert.equal(catalogue.sheets.length,9);assert.equal(catalogue.corpus.length,203);assert.equal(catalogue.corpus.reduce((n,e)=>n+e.views.length,0),515);assert.deepEqual(manifest.conflicts,[]);
+ assert.equal(catalogue.profiles.length,163);assert.equal(new Set(catalogue.profiles.map(p=>p.id)).size,163);assert.equal(manifest.examples.length,163);assert.equal(catalogue.sheets.length,9);assert.equal(catalogue.corpus.length,203);assert.equal(catalogue.corpus.reduce((n,e)=>n+e.views.length,0),515);assert.deepEqual(manifest.conflicts,[]);
  for(const original of manifest.examples)assert.ok(catalogue.corpus.some(e=>e.entry===original.entry&&e.views.length===original.views.length));
  for(const item of [...catalogue.profiles,...catalogue.sheets.flatMap(s=>s.items),...catalogue.corpus]){assert.ok(existsSync(join(site,item.entry)),item.entry);assert.ok(existsSync(join(site,item.svg)),item.svg);assert.match(readFileSync(join(site,item.svg),'utf8'),/<svg/);}
 });
@@ -32,4 +32,31 @@ test('offline payloads exactly match downloadable DDN sources',()=>{
 test('approved public gallery capture retains its safe relation without private fields or identifiers',()=>{
  const svg=readFileSync(join(site,'gallery/views/examples-basics-14-authorized-export.ddn--public.svg'),'utf8');
  assert.doesNotMatch(svg,/SALARY_SECRET_CANARY|salary|ddn\.examples\.export::model/);assert.match(svg,/approved projection/);assert.match(svg,/staff_id/);assert.match(svg,/display_name/);assert.match(svg,/>ref<|>references<|>refers to</);
+});
+
+test('the gallery groups every diagram type by audience, in plain words, and its counts are computed',()=>{
+ const contracts=JSON.parse(readFileSync(join(root,'standard/codex/profile-contracts.json'),'utf8'));
+ // Two profiles have no example yet; the gap is named here so it cannot grow unnoticed.
+ const gap=Object.keys(contracts).filter(id=>!catalogue.profiles.some(p=>p.id===id));
+ assert.deepEqual(gap,['chebotko.conceptual@1','chebotko.logical@1']);
+ assert.deepEqual(catalogue.counts,{profiles:catalogue.profiles.length,sheets:catalogue.sheets.length,entries:catalogue.corpus.length,views:catalogue.corpus.reduce((n,e)=>n+e.views.length,0),audiences:catalogue.audiences.length});
+ const groups=new Map(catalogue.audiences.map(a=>[a.id,a]));
+ assert.equal(groups.size,7);
+ const banned=/\b(?:profile|projection|notation|leverage|seamless|robust|comprehensive|streamline)\b/i;
+ for(const group of catalogue.audiences){
+  assert.ok(group.title&&group.blurb.split(/\s+/).length<=14,group.id);assert.doesNotMatch(group.title+' '+group.blurb,banned,group.id);
+  assert.equal(group.thumbs.length,4);
+  for(const id of group.thumbs)assert.equal(catalogue.profiles.find(p=>p.id===id)?.audience,group.id,id+' stands for '+group.id);
+  assert.ok(catalogue.profiles.some(p=>p.audience===group.id),group.id+' has cards');
+ }
+ for(const p of catalogue.profiles){
+  assert.ok(groups.has(p.audience),p.id);
+  assert.ok(p.name&&p.name.split(/\s+/).length<=6,p.id+' name: '+p.name);
+  assert.ok(p.summary&&p.summary.split(/\s+/).length<=17&&/[.]$/.test(p.summary),p.id+' summary: '+p.summary);
+  assert.doesNotMatch(p.name+' '+p.summary,banned,p.id);
+ }
+ // Readers without JavaScript get the same groups and every card as plain links.
+ const page=readFileSync(join(site,'gallery/index.html'),'utf8');
+ for(const p of catalogue.profiles)assert.ok(page.includes('<span class="profile-id">'+p.id+'</span>'),p.id+' is in the static gallery');
+ for(const g of catalogue.audiences)assert.ok(page.includes('<h2>'+g.title.replace(/&/g,'&amp;')+'</h2>'),g.id);
 });

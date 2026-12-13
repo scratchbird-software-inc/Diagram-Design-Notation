@@ -30,3 +30,14 @@ main,.site-main{max-width:1320px;margin:auto;padding:3.2rem 1.5rem 4rem}.page-ti
 /* The language selector joins the theme selector and the menu button in the header: on a phone, the selectors shrink so
    the page does not scroll sideways. */
 @media(max-width:700px){.header-controls{min-width:0;gap:.3rem}.site-theme select,.site-language select{max-width:5.6rem;text-overflow:ellipsis}}
+
+/* Gallery by audience: a jump bar, a strip of small pictures for each group, then its cards. */
+.audience-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 2rem}
+.audience-nav a{padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:inherit;text-decoration:none;font-weight:600}
+.audience-nav a:hover,.audience-nav a:focus-visible{border-color:var(--accent,currentColor)}
+.audience-section{margin:0 0 3.5rem;scroll-margin-top:5rem}
+.audience-section h2{margin:0 0 .25rem}
+.thumb-strip{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0 .5rem}
+.thumb-strip .thumb{display:block;width:9rem;height:6rem;border:1px solid var(--line);border-radius:.6rem;background:var(--panel);overflow:hidden}
+.thumb-strip .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.gallery-card .profile-id{display:block;margin-top:.5rem;font-size:.75rem;opacity:.7}
