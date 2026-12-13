@@ -1,3 +1,4 @@
+import { monthLabel } from './month-names.js';
 import { array, object, num, str, pathValue, resolveRecord, refKey, titleOf } from './model.js';
 import { DataScene, box, label, path, ellipse, pointsPath, finite, valueAt, sum, unique, numericDate, colors, errorText } from './data-common.js';
 import { matrixEncoding } from './data-encoding.js';
@@ -867,7 +868,7 @@ export function drawTimeline(scene) {
     let previous = -Infinity;
     if (weekly) {
         // Every k-th Monday, k the least whole number that leaves 40 units between two of them; the band above names the months.
-        const spacing = (position(weekTicks[1]) - position(weekTicks[0])) / span * width, every = Math.max(1, Math.ceil(40 * s / Math.max(spacing, 1e-6))), months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const spacing = (position(weekTicks[1]) - position(weekTicks[0])) / span * width, every = Math.max(1, Math.ceil(40 * s / Math.max(spacing, 1e-6)));
         weekTicks.forEach((tick, i) => {
             if (i % every !== 0)
                 return;
@@ -881,7 +882,7 @@ export function drawTimeline(scene) {
                 spans.push(at);
         }
         spans.forEach((moment, i) => {
-            const x = left + position(moment) / span * width, next = i + 1 < spans.length ? left + position(spans[i + 1]) / span * width : left + width, date = new Date(moment.civil), text = `${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+            const x = left + position(moment) / span * width, next = i + 1 < spans.length ? left + position(spans[i + 1]) / span * width : left + width, date = new Date(moment.civil), text = monthLabel(str(settings.language, 'en'), date.getUTCMonth(), date.getUTCFullYear());
             if (i > 0)
                 axisPrimitives.push(path(`M${x},${axis - 52 * s}v${26 * s}`, '#dbe3ed'));
             if (next - x >= scene.measure(text, 10) + 6 * s)
@@ -1031,8 +1032,8 @@ export function drawTimeline(scene) {
         const x = a.x + a.width, y = a.y + a.height / 2, x2 = b.x, y2 = b.y + b.height / 2;
         let route = `M${x},${y}h8V${y2}H${x2}`, box = { x: Math.min(x, x2), y: Math.min(y, y2), width: Math.max(1, Math.abs(x - x2)), height: Math.max(1, Math.abs(y - y2)) };
         if (gantt) {
-            // An elbow: right 8, down (or up) to the target's row, right into it; when the target starts too close to the source's end, go round by the row boundary.
-            const gap = 8 * s, home = rowSpan.get(a), lane = y2 >= y ? home.top + home.height : home.top;
+            // An elbow: right 8, down (or up) to the target's row, right into it; when the target starts too close to the source's end, go round by a lane inside the source's row (halfway between the bar and the row's edge).
+            const gap = 8 * s, home = rowSpan.get(a), lane = y2 >= y ? (a.y + a.height + home.top + home.height) / 2 : (home.top + a.y) / 2;
             if (x2 >= x + gap + 6 * s)
                 route = `M${x},${y}H${x + gap}V${y2}H${x2}`;
             else {

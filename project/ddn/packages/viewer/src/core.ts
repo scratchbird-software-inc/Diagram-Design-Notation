@@ -55,6 +55,9 @@ export interface ViewerHandle {
         y: number;
     };
     announce(message: string): void;
+    /** The groups a person opened and closed in a gantt chart this session (never written to the file), and a way to forget them once the file says the same. */
+    groupSession(view: Ref): { readonly open: readonly string[]; readonly closed: readonly string[] };
+    resetGroupSession(view: Ref): void;
 }
 const handles = new WeakMap<Viewer, ViewerHandle>();
 export function getViewerHandle(viewer: Viewer): ViewerHandle {
@@ -1673,7 +1676,9 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
                 runtime.destroy();
         },
     };
-    handles.set(viewer, { runtime, element, surface: svg, container, overlays, ownerDocument: document, scene: () => projection, viewport: () => viewport, selected: () => selection, clearSelection, expanded: () => expandedView, stage, subscribeOpen(listener) { openListeners.add(listener); return () => openListeners.delete(listener); }, selectedEntry: () => projection?.entries.find(e => selectedOccurrence ? e.item.occurrence === selectedOccurrence : !!selection && refKey(e.definition.ref) === refKey(selection)), select, subscribeSelection(listener) { selectionListeners.add(listener); return () => selectionListeners.delete(listener); }, refresh: async () => { schedule(); await waitForRendering(); }, setVerification: (enabled: boolean) => { if (verifyOnRefresh === enabled) return; verifyOnRefresh = enabled; schedule(); }, whenRendered: waitForRendering, diagnostics: () => diagnostics, toWorld, announce });
+    const groupSession = (view: Ref) => { const entry = groupState[refKey(view)]?.['projection.options.session'] as { open?: string[]; closed?: string[] } | undefined; return { open: [...entry?.open ?? []], closed: [...entry?.closed ?? []] }; };
+    const resetGroupSession = (view: Ref) => { delete groupState[refKey(view)]; styleGeneration++; schedule(); };
+    handles.set(viewer, { groupSession, resetGroupSession, runtime, element, surface: svg, container, overlays, ownerDocument: document, scene: () => projection, viewport: () => viewport, selected: () => selection, clearSelection, expanded: () => expandedView, stage, subscribeOpen(listener) { openListeners.add(listener); return () => openListeners.delete(listener); }, selectedEntry: () => projection?.entries.find(e => selectedOccurrence ? e.item.occurrence === selectedOccurrence : !!selection && refKey(e.definition.ref) === refKey(selection)), select, subscribeSelection(listener) { selectionListeners.add(listener); return () => selectionListeners.delete(listener); }, refresh: async () => { schedule(); await waitForRendering(); }, setVerification: (enabled: boolean) => { if (verifyOnRefresh === enabled) return; verifyOnRefresh = enabled; schedule(); }, whenRendered: waitForRendering, diagnostics: () => diagnostics, toWorld, announce });
     if (runtime.snapshot())
         schedule();
     return viewer;

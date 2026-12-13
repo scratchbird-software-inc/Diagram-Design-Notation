@@ -12,6 +12,9 @@ export interface GridPanelInput {
     readonly profile: string;
     readonly options: { [key: string]: Json };
     readonly commit: (options: { [key: string]: Json }) => Promise<void>;
+    /** The groups opened and closed in the viewer this session, and a way to forget them after they are written to the file. */
+    readonly session?: () => { readonly open: readonly string[]; readonly closed: readonly string[] };
+    readonly forget?: () => void;
 }
 const isObject = (v: unknown): v is { [key: string]: Json } => !!v && typeof v === 'object' && !Array.isArray(v);
 export const gridProfiles = (profile: string) => ({ gantt: profile === 'timeline.gantt@1', merging: /^(?:table|matrix)\./.test(profile) });
@@ -19,6 +22,7 @@ export const gridProfiles = (profile: string) => ({ gantt: profile === 'timeline
 export function openGridPanel(input: GridPanelInput): void {
     const { document, profile } = input, kinds = gridProfiles(profile);
     let grid: Grid = isObject(input.options.grid) ? input.options.grid : {};
+    let today = typeof input.options.today === 'string' ? input.options.today : '', language = typeof input.options.language === 'string' ? input.options.language : '', usedSession = false;
     input.panel(t('designer.grid.title'), body => {
         const root = document.createElement('div'); body.append(root);
         const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', parent?: HTMLElement) => { const e = document.createElement(tag); if (text) e.textContent = text; parent?.append(e); return e; };
@@ -77,6 +81,23 @@ export function openGridPanel(input: GridPanelInput): void {
             });
             const add = make('button', t('designer.grid.addColumn'), cols); add.type = 'button'; add.addEventListener('click', () => change(addColumn(grid, kinds.gantt ? { field: `column${columns(grid).length + 1}` } : { index: columns(grid).reduce((n, c) => typeof c.index === 'number' ? Math.max(n, c.index + 1) : n, 0) })));
 
+            if (kinds.gantt) {
+                const groups = section(t('designer.grid.groups')), status = make('p', '', groups); status.setAttribute('role', 'status');
+                const use = make('button', t('designer.grid.useSession'), groups); use.type = 'button';
+                use.addEventListener('click', () => {
+                    const session = input.session?.() ?? { open: [], closed: [] };
+                    if (!session.open.length && !session.closed.length) { status.textContent = t('designer.grid.sessionNone'); return; }
+                    const declared = at('hierarchy', 'collapsed'), file = Array.isArray(declared) ? declared.map(String) : [];
+                    const next = [...new Set([...file, ...session.closed])].filter(id => !session.open.includes(id));
+                    grid = setPath(grid, ['hierarchy', 'collapsed'], next.length ? next : undefined); usedSession = true;
+                    status.textContent = t('designer.grid.sessionUsed', { count: next.length });
+                });
+                const when = section(t('designer.grid.axis'));
+                const todayField = text(today, v => { today = v ?? ''; }), now = make('button', t('designer.grid.todayNow'));
+                now.type = 'button'; now.addEventListener('click', () => { const d = new Date(); today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; (todayField as HTMLInputElement).value = today; });
+                labelled(when, t('designer.grid.today'), todayField); when.append(now);
+                labelled(when, t('designer.grid.language'), choice(language, ['en', 'cs', 'de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'sv', 'zh-Hans', 'zh-Hant'], v => { language = v ?? ''; }));
+            }
             if (kinds.merging) {
                 const cells = section(t('designer.grid.merges')), status = make('p', '', cells); status.setAttribute('role', 'status');
                 for (const m of merges(grid)) {
@@ -89,6 +110,10 @@ export function openGridPanel(input: GridPanelInput): void {
             }
         }
         render();
-        return async () => { const options = { ...input.options }; if (Object.keys(grid).length) options.grid = grid; else delete options.grid; await input.commit(options); };
+        return async () => {
+            const options = { ...input.options }; if (Object.keys(grid).length) options.grid = grid; else delete options.grid;
+            if (kinds.gantt) { if (today) options.today = today; else delete options.today; if (language) options.language = language; else delete options.language; }
+            await input.commit(options); if (usedSession) input.forget?.();
+        };
     });
 }

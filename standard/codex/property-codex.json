@@ -153924,6 +153924,37 @@
       "css": false,
       "storage": "authored",
       "meaning": "The day a week starts on in the weekly scale of a gantt chart: one of the seven days, monday by default."
+    },
+    {
+      "id": "P06957",
+      "owner": "view_definition",
+      "path": "projection.options.language",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "en",
+          "cs",
+          "de",
+          "es",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "sv",
+          "zh-Hans",
+          "zh-Hant"
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The language the month names of the weekly scale of a gantt chart are written in: one of the interface languages, en by default. The names are a table of the standard, not read from the system."
     }
   ],
   "structured_properties": [
@@ -161540,7 +161571,7 @@
     }
   },
   "counts": {
-    "properties": 6956,
+    "properties": 6957,
     "structured_properties": 430,
     "core_elements": 55,
     "relation_patterns": 94,

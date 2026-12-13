@@ -2,6 +2,8 @@
 import { registerCatalogue } from '../../viewer/src/i18n.js';
 export const gridPanelMessages = {
     'designer.grid.title': 'Grid settings',
+    'designer.grid.groups': 'Groups', 'designer.grid.useSession': 'Use the groups opened and closed in the viewer', 'designer.grid.sessionNone': 'No group has been opened or closed in the viewer.', 'designer.grid.sessionUsed': 'Groups to write as collapsed: {count}.',
+    'designer.grid.axis': 'Axis', 'designer.grid.today': 'Today (date)', 'designer.grid.todayNow': 'Use today\'s date', 'designer.grid.language': 'Language of the month names',
     'designer.grid.default': '(default)', 'designer.grid.yes': 'yes', 'designer.grid.no': 'no',
     'designer.grid.header': 'Header', 'designer.grid.rows': 'Rows and text', 'designer.grid.columns': 'Columns', 'designer.grid.merges': 'Merged cells',
     'designer.grid.visible': 'Header visible', 'designer.grid.background': 'Background colour', 'designer.grid.fontSize': 'Font size', 'designer.grid.fontColor': 'Font colour',

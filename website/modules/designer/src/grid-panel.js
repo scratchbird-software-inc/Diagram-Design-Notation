@@ -6,6 +6,7 @@ export const gridProfiles = (profile) => ({ gantt: profile === 'timeline.gantt@1
 export function openGridPanel(input) {
     const { document, profile } = input, kinds = gridProfiles(profile);
     let grid = isObject(input.options.grid) ? input.options.grid : {};
+    let today = typeof input.options.today === 'string' ? input.options.today : '', language = typeof input.options.language === 'string' ? input.options.language : '', usedSession = false;
     input.panel(t('designer.grid.title'), body => {
         const root = document.createElement('div');
         body.append(root);
@@ -84,6 +85,31 @@ export function openGridPanel(input) {
             const add = make('button', t('designer.grid.addColumn'), cols);
             add.type = 'button';
             add.addEventListener('click', () => change(addColumn(grid, kinds.gantt ? { field: `column${columns(grid).length + 1}` } : { index: columns(grid).reduce((n, c) => typeof c.index === 'number' ? Math.max(n, c.index + 1) : n, 0) })));
+            if (kinds.gantt) {
+                const groups = section(t('designer.grid.groups')), status = make('p', '', groups);
+                status.setAttribute('role', 'status');
+                const use = make('button', t('designer.grid.useSession'), groups);
+                use.type = 'button';
+                use.addEventListener('click', () => {
+                    const session = input.session?.() ?? { open: [], closed: [] };
+                    if (!session.open.length && !session.closed.length) {
+                        status.textContent = t('designer.grid.sessionNone');
+                        return;
+                    }
+                    const declared = at('hierarchy', 'collapsed'), file = Array.isArray(declared) ? declared.map(String) : [];
+                    const next = [...new Set([...file, ...session.closed])].filter(id => !session.open.includes(id));
+                    grid = setPath(grid, ['hierarchy', 'collapsed'], next.length ? next : undefined);
+                    usedSession = true;
+                    status.textContent = t('designer.grid.sessionUsed', { count: next.length });
+                });
+                const when = section(t('designer.grid.axis'));
+                const todayField = text(today, v => { today = v ?? ''; }), now = make('button', t('designer.grid.todayNow'));
+                now.type = 'button';
+                now.addEventListener('click', () => { const d = new Date(); today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; todayField.value = today; });
+                labelled(when, t('designer.grid.today'), todayField);
+                when.append(now);
+                labelled(when, t('designer.grid.language'), choice(language, ['en', 'cs', 'de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'sv', 'zh-Hans', 'zh-Hant'], v => { language = v ?? ''; }));
+            }
             if (kinds.merging) {
                 const cells = section(t('designer.grid.merges')), status = make('p', '', cells);
                 status.setAttribute('role', 'status');
@@ -105,10 +131,26 @@ export function openGridPanel(input) {
             }
         }
         render();
-        return async () => { const options = { ...input.options }; if (Object.keys(grid).length)
-            options.grid = grid;
-        else
-            delete options.grid; await input.commit(options); };
+        return async () => {
+            const options = { ...input.options };
+            if (Object.keys(grid).length)
+                options.grid = grid;
+            else
+                delete options.grid;
+            if (kinds.gantt) {
+                if (today)
+                    options.today = today;
+                else
+                    delete options.today;
+                if (language)
+                    options.language = language;
+                else
+                    delete options.language;
+            }
+            await input.commit(options);
+            if (usedSession)
+                input.forget?.();
+        };
     });
 }
 //# sourceMappingURL=grid-panel.js.map
