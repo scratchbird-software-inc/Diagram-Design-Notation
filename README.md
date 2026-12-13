@@ -43,4 +43,4 @@ This repository contains only the standalone DDN foundation. Multi-user collabor
 
 ## Licence and sponsorship
 
-DDN source, documentation, examples and website are **[GPL-2.0-or-later](LICENSE)**. Third-party resources retain their own licences; preserve [notices](NOTICE.md) and bundled font/icon attribution. Sponsored by [ScratchBird Software Inc.](https://scratchbird.ca), alongside [Weaver](https://scratchbird.ca/weaver), [ScratchBird CDE](https://scratchbird.ca/bird) and [ScratchRobin](https://scratchbird.ca/robin).
+The DDN notation (everything in [`standard/`](standard/LICENSE)) is free and open under the **PostgreSQL License**. The viewer, designer, verifier, documentation, examples and website are **[GPL-2.0-or-later](LICENSE)**. You are free to make your own tools for your own needs. Third-party resources retain their own licences; preserve [notices](NOTICE.md) and bundled font/icon attribution. Sponsored by [ScratchBird Software Inc.](https://scratchbird.ca), alongside [Weaver](https://scratchbird.ca/weaver), [ScratchBird CDE](https://scratchbird.ca/bird) and [ScratchRobin](https://scratchbird.ca/robin).

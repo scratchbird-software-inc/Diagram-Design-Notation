@@ -29,6 +29,11 @@ test('public DDN pages retain GPL identity and sponsorship independently of the 
     assert.match(text(home),/ScratchBird CDE/);assert.match(text(home),/ScratchRobin/);
     assert.match(text(license),/GNU General Public License/i);assert.match(text(license),/GPL-2\.0-or-later/);
     assert.match(text(license),/(?:Weaver[\s\S]{0,160}commercial|commercial[\s\S]{0,160}Weaver)/i);
+    // The notation (standard/) is PostgreSQL-licensed; the tools are GPL; people may make their own tools.
+    assert.match(text(license),/PostgreSQL License/);assert.match(text(license),/make your own tools/i);
+    assert.equal(read('license/STANDARD-LICENSE.txt'),readFileSync(join(site,'..','standard/LICENSE'),'utf8'),'the published standard licence is the repository file');
+    assert.match(read('license/STANDARD-LICENSE.txt'),/Permission to use, copy, modify, and distribute this software and its\s+documentation for any purpose, without fee/);
+    assert.match(text(read('standard/index.html')),/PostgreSQL License/);
     assert.match(text(download),gpl2);
     // Third-party artwork and font notices are retained under their own terms.
     assert.match(read('assets/icons/tabler-infra-1/NOTICE.txt'),/MIT License/);

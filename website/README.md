@@ -2,7 +2,7 @@
 
 Open [index.html](index.html) directly in a current desktop browser. No server, account or network connection is required for the website, gallery or bundled browser utilities. Keep this directory intact so its relative links, sources and assets remain available.
 
-This is the replacement website for the new DDN release. DDN, its viewer, visual designer, verifier, and original website material are free and open source under **GPL-2.0-or-later**, sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). See the [licence and sponsorship page](license/index.html), [full licence](license/LICENSE) and [notices](license/NOTICE.md).
+This is the replacement website for the new DDN release. DDN, its viewer, visual designer, verifier, and original website material are free and open source: the notation (`standard/`) under the **PostgreSQL License**, the tools and website under **GPL-2.0-or-later**, sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). See the [licence and sponsorship page](license/index.html), [full licence](license/LICENSE) and [notices](license/NOTICE.md).
 
 DDN is part of the ScratchBird suite of systems software, alongside [Weaver](https://scratchbird.ca/weaver), [ScratchBird CDE](https://scratchbird.ca/bird) and [ScratchRobin](https://scratchbird.ca/robin). Weaver is a separate commercial platform; its commercial terms do not apply to DDN. Fonts and third-party artwork retain their own included licences.
 
