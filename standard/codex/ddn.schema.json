@@ -227861,6 +227861,26 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1000000
+                },
+                "top": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "right": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "bottom": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "left": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
                 }
               },
               "additionalProperties": false
@@ -227940,6 +227960,24 @@
               "type": "number",
               "minimum": 0,
               "maximum": 1000000
+            },
+            "style": {
+              "enum": [
+                "solid",
+                "dashed",
+                "dotted",
+                "none"
+              ]
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "minItems": 2,
+              "maxItems": 2
             }
           },
           "additionalProperties": false
@@ -228010,6 +228048,24 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1000000
+                },
+                "style": {
+                  "enum": [
+                    "solid",
+                    "dashed",
+                    "dotted",
+                    "none"
+                  ]
+                },
+                "dash": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
                 }
               },
               "additionalProperties": false
@@ -228122,6 +228178,24 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1000000
+                },
+                "style": {
+                  "enum": [
+                    "solid",
+                    "dashed",
+                    "dotted",
+                    "none"
+                  ]
+                },
+                "dash": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
                 }
               },
               "additionalProperties": false

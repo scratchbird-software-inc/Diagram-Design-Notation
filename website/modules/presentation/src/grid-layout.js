@@ -9,6 +9,28 @@ class GridError extends Error {
 }
 const bad = (message) => { throw new GridError(message); };
 const length = (value, what, s) => finite(value) && value >= 0 ? value * s : bad(`A grid ${what} must be a number from 0.`);
+/** Section 5 of rendering-grid.md: the padding of a cell is a number (all four sides) or an object of `x`, `y`, `top`, `right`, `bottom`, `left`; a side that is not given takes `x` (left, right) or `y` (top, bottom), then the default. */
+function padding(raw, base, s) {
+    if (typeof raw === 'number') {
+        const all = length(raw, 'padding', s);
+        return { l: all, r: all, t: all, b: all };
+    }
+    const o = object(raw), pick = (key, along) => o[key] === undefined ? along : length(o[key], 'padding', s);
+    const x = o.x === undefined ? base.x * s : length(o.x, 'padding', s), y = o.y === undefined ? base.y * s : length(o.y, 'padding', s);
+    return { l: pick('left', x), r: pick('right', x), t: pick('top', y), b: pick('bottom', y) };
+}
+/** Section 5 of rendering-grid.md: a border has a `style` (`solid`, `dashed`, `dotted`, `none`) and a `dash` (the length drawn and the length left, which replace the dash of the style). */
+function stroke(raw, s) {
+    const style = raw.style === undefined ? 'solid' : ['solid', 'dashed', 'dotted', 'none'].includes(raw.style) ? raw.style : bad('A grid border style must be solid, dashed, dotted or none.');
+    let dash = style === 'dashed' ? `${6 * s} ${3 * s}` : style === 'dotted' ? `${1 * s} ${3 * s}` : undefined;
+    if (raw.dash !== undefined) {
+        const d = raw.dash;
+        if (!Array.isArray(d) || d.length !== 2 || !d.every(v => finite(v) && v >= 0) || d[0] + d[1] <= 0)
+            bad('A grid border dash must be two numbers from 0, the length drawn and the length left.');
+        dash = `${d[0] * s} ${d[1] * s}`;
+    }
+    return { ...(dash === undefined || style === 'none' ? {} : { dash }), none: style === 'none' };
+}
 const colour = (value) => typeof value === 'string' && COLOR.test(value) ? value : bad('A grid colour must be #rgb, #rrggbb, #rrggbbaa or transparent.');
 const across = (value) => ALIGN.includes(value) ? value : bad('Alignment must be left, center, right or justify.');
 const down = (value) => VALIGN.includes(value) ? value : bad('Vertical alignment must be top, middle or bottom.');
@@ -59,9 +81,11 @@ export function readGrid(raw, s, defaults) {
         throw error;
     }
 }
-function head(raw, base, defaults) {
-    const o = object(raw), border = object(o.border);
-    const result = { font: font(o.font, base), align: o.align === undefined ? defaults.align : across(o.align), valign: o.valign === undefined ? defaults.valign : down(o.valign), borderColor: border.color === undefined ? '#cbd5e1' : colour(border.color), borderWidth: border.width === undefined ? 1.5 : length(border.width, 'border width', 1) };
+function head(raw, base, defaults, s) {
+    const o = object(raw), border = object(o.border), line = stroke(border, s);
+    const result = { font: font(o.font, base), align: o.align === undefined ? defaults.align : across(o.align), valign: o.valign === undefined ? defaults.valign : down(o.valign), borderColor: border.color === undefined ? '#cbd5e1' : colour(border.color), borderWidth: border.width === undefined ? 1.5 : length(border.width, 'border width', 1), borderNone: line.none };
+    if (line.dash !== undefined)
+        result.borderDash = line.dash;
     if (o.background !== undefined)
         result.background = colour(o.background);
     return result;
@@ -79,7 +103,7 @@ function parse(raw, s, defaults) {
     const width = o.width === undefined || o.width === 'auto' ? undefined : size(o.width, AUTO_ROW, s);
     const gap = typeof o.gap === 'number' ? { x: o.gap, y: o.gap } : object(o.gap), baseAlign = defaults.align ?? 'left', baseValign = defaults.valign ?? 'top';
     const align = o.align === undefined ? baseAlign : across(o.align), valign = o.valign === undefined ? baseValign : down(o.valign);
-    const pad = typeof defaults.padding === 'number' ? { x: defaults.padding, y: defaults.padding } : defaults.padding, given = typeof o.padding === 'number' ? { x: o.padding, y: o.padding } : object(o.padding);
+    const pad = typeof defaults.padding === 'number' ? { x: defaults.padding, y: defaults.padding } : defaults.padding, sides = padding(o.padding, pad, s), line = stroke(borders, s);
     const ordered = [], columns = new Map(), fields = new Map(), rows = new Map(), cells = new Map(), positional = new Map();
     for (const item of array(o.columns)) {
         const c = object(item), index = c.index, field = c.field;
@@ -153,13 +177,15 @@ function parse(raw, s, defaults) {
     }
     const result = {
         width, maxWidth: o.max_width === undefined ? Infinity : length(o.max_width, 'width', s), columnWidth, rowHeight, wrap: o.wrap !== false, overflow: o.overflow === 'clip' ? 'clip' : 'ellipsis', maxLines: o.max_lines === undefined ? defaults.maxLines ?? Infinity : num(o.max_lines, Infinity),
-        padding: (given.x === undefined ? pad.x : length(given.x, 'padding', 1)) * s, padY: (given.y === undefined ? pad.y : length(given.y, 'padding', 1)) * s, lineHeight: o.line_height === undefined ? defaults.lineHeight : (finite(o.line_height) && o.line_height >= 1 && o.line_height <= 5 ? o.line_height : bad('A grid line height must be from 1 to 5 times the font size.')),
+        padL: sides.l, padR: sides.r, padT: sides.t, padB: sides.b, borderNone: line.none, lineHeight: o.line_height === undefined ? defaults.lineHeight : (finite(o.line_height) && o.line_height >= 1 && o.line_height <= 5 ? o.line_height : bad('A grid line height must be from 1 to 5 times the font size.')),
         gapX: (gap.x === undefined ? defaults.gap : length(gap.x, 'gap', 1)) * s, gapY: (gap.y === undefined ? defaults.gap : length(gap.y, 'gap', 1)) * s,
         font: font(o.font, {}), align, valign, alignSet: o.align !== undefined, valignSet: o.valign !== undefined, borderColor: borders.color === undefined ? defaults.borderColor ?? '#94a3b8' : colour(borders.color), borderWidth: borders.width === undefined ? defaults.borderWidth ?? 1 : length(borders.width, 'border width', 1),
-        header: { ...head(header, defaults.headFont ?? { size: 14, weight: 700 }, { align: 'left', valign: 'top' }), height: size(header.height, AUTO_ROW, s), visible: header.visible !== false },
-        rowHeader: head(o.row_header, defaults.rowHeaderFont ?? { size: 13, weight: 600 }, { align: 'left', valign: 'middle' }), rowHeaderWidth: size(object(o.row_header).width, columnWidth, s),
+        header: { ...head(header, defaults.headFont ?? { size: 14, weight: 700 }, { align: 'left', valign: 'top' }, s), height: size(header.height, AUTO_ROW, s), visible: header.visible !== false },
+        rowHeader: head(o.row_header, defaults.rowHeaderFont ?? { size: 13, weight: 600 }, { align: 'left', valign: 'middle' }, s), rowHeaderWidth: size(object(o.row_header).width, columnWidth, s),
         columns, ordered, fields, rows, cells, positional,
     };
+    if (line.dash !== undefined)
+        result.borderDash = line.dash;
     if (o.hierarchy !== undefined) {
         const h = object(o.hierarchy);
         if (typeof h.parent !== 'string' || !h.parent)
@@ -306,19 +332,24 @@ const words = (text) => text.split(/\s+/).flatMap(word => word.split(/(?<=\/)/))
 export function textNeeds(scene, text, size, weight) {
     return { natural: Math.max(0, ...text.split(/\r?\n/).map(line => scene.measure(line, size, weight))), word: Math.max(0, ...words(text).map(word => scene.measure(word, size, weight))) };
 }
+/** The stroke of the outline of a cell, and its paint (the width and the dash): `none` is no stroke. */
+export const outlineColour = (grid) => grid.borderNone ? 'none' : grid.borderColor;
+export const outlinePaint = (grid) => ({ 'stroke-width': grid.borderWidth, ...grid.borderDash === undefined ? {} : { 'stroke-dasharray': grid.borderDash } });
+/** The paint of the rule under a heading (`header.border`). */
+export const rulePaint = (head) => ({ 'stroke-width': head.borderWidth, ...head.borderDash === undefined ? {} : { 'stroke-dasharray': head.borderDash } });
 /** Sections 3 and 5 of rendering-grid.md for a grid of cells: the width of every column and the height of every row, and the lines of every cell. */
 export function layoutTable(scene, grid, spec) {
-    const needs = spec.cells.map(cell => { const own = textNeeds(scene, cell.text, cell.size, cell.weight), wrap = cell.wrap ?? grid.wrap; return { column: cell.column, colspan: cell.colspan, natural: own.natural + (cell.indent ?? 0) + spec.padX * 2, word: (wrap ? own.word : own.natural) + (cell.indent ?? 0) + spec.padX * 2 }; });
+    const needs = spec.cells.map(cell => { const own = textNeeds(scene, cell.text, cell.size, cell.weight), wrap = cell.wrap ?? grid.wrap; return { column: cell.column, colspan: cell.colspan, natural: own.natural + (cell.indent ?? 0) + (spec.padL + spec.padR), word: (wrap ? own.word : own.natural) + (cell.indent ?? 0) + (spec.padL + spec.padR) }; });
     const widths = trackWidths(spec.specs, needs, spec.gapX, spec.target, grid.maxWidth);
     const lines = spec.cells.map(cell => {
         const wide = widths.slice(cell.column, cell.column + cell.colspan).reduce((a, b) => a + b, 0) + spec.gapX * (cell.colspan - 1);
-        return fitLines(scene, cell.wrap === undefined ? grid : { ...grid, wrap: cell.wrap }, cell.text, wide - spec.padX * 2 - (cell.indent ?? 0), cell.size, cell.weight);
+        return fitLines(scene, cell.wrap === undefined ? grid : { ...grid, wrap: cell.wrap }, cell.text, wide - (spec.padL + spec.padR) - (cell.indent ?? 0), cell.size, cell.weight);
     });
     const heights = Array.from({ length: spec.rows }, (_, row) => { const size = spec.rowSpec(row); return size.mode === 'fixed' ? size.value : size.min; });
     const order = spec.cells.map((_, i) => i).sort((a, b) => spec.cells[a].rowspan - spec.cells[b].rowspan || a - b);
     for (const i of order) {
         const cell = spec.cells[i], covered = Array.from({ length: cell.rowspan }, (_, k) => cell.row + k), flexible = covered.filter(row => spec.rowSpec(row).mode !== 'fixed');
-        const needed = Math.max(1, lines[i].length) * cell.lineHeight + spec.padY * 2, existing = covered.reduce((a, row) => a + heights[row], 0) + spec.gapY * (cell.rowspan - 1), extra = Math.max(0, needed - existing);
+        const needed = Math.max(1, lines[i].length) * cell.lineHeight + (spec.padT + spec.padB), existing = covered.reduce((a, row) => a + heights[row], 0) + spec.gapY * (cell.rowspan - 1), extra = Math.max(0, needed - existing);
         if (flexible.length)
             for (const row of flexible)
                 heights[row] += extra / flexible.length;

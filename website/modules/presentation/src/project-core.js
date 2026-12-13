@@ -106,7 +106,7 @@ function mindmapLocations(nodes, all) {
 }
 function recordTablePrimitives(columns, rows, x, y, available, effective, measure, grid) {
     const size = num(pathValue(effective, 'style.font_size'), 16), font = str(pathValue(effective, 'style.font'), 'sans'), color = str(pathValue(effective, 'text.color'), '#1f2933');
-    const table = recordTableGrid(columns, rows, x, y, available, effective, measure, grid, { rect: (bounds, fill, stroke, width) => rect(bounds, fill, stroke, width), text: (value, px, py, fontSize, ink, extra) => text(value, px, py, fontSize, ink, extra, font) });
+    const table = recordTableGrid(columns, rows, x, y, available, effective, measure, grid, { rect: (bounds, fill, stroke, width, dash) => { const primitive = rect(bounds, fill, stroke, width); return dash === undefined || primitive.kind !== 'rect' ? primitive : { ...primitive, paint: { ...primitive.paint, 'stroke-dasharray': dash } }; }, text: (value, px, py, fontSize, ink, extra) => text(value, px, py, fontSize, ink, extra, font) });
     if (table.error)
         return { primitives: [text(table.error, x + 8, y + 24, size, color, {}, font)], height: 40, width: available, error: table.error };
     const caption = notePrimitives('Source-bound table · no expression or decision-rule execution is implied.', x + 8, y + table.height + 22, Math.max(120, table.width) - 16, 11, color, value => measure(value, 11, font), false, 4, font);

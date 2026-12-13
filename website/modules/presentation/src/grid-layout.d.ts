@@ -59,6 +59,8 @@ export interface GridHead {
     valign: VAlign;
     borderColor: string;
     borderWidth: number;
+    borderDash?: string;
+    borderNone: boolean;
 }
 export interface Grid {
     width: Size | undefined;
@@ -68,8 +70,15 @@ export interface Grid {
     wrap: boolean;
     overflow: 'ellipsis' | 'clip';
     maxLines: number;
-    padding: number;
-    padY: number;
+    /** The padding of a cell on each side (section 5 of rendering-grid.md, scaled). */
+    padL: number;
+    padR: number;
+    padT: number;
+    padB: number;
+    /** The dash of the outline and of the rules: an SVG dash array such as `6 3`, or none for a solid line. */
+    borderDash?: string;
+    /** `none`: the outlines and the rules between cells are not drawn. */
+    borderNone: boolean;
     lineHeight: number | undefined;
     gapX: number;
     gapY: number;
@@ -166,12 +175,19 @@ export interface TableSpec {
     specs: readonly Size[];
     rowSpec: (row: number) => Size;
     target: number | undefined;
-    padX: number;
-    padY: number;
+    padL: number;
+    padR: number;
+    padT: number;
+    padB: number;
     gapX: number;
     gapY: number;
     minHeight?: number;
 }
+/** The stroke of the outline of a cell, and its paint (the width and the dash): `none` is no stroke. */
+export declare const outlineColour: (grid: Grid) => string;
+export declare const outlinePaint: (grid: Grid) => Record<string, number | string>;
+/** The paint of the rule under a heading (`header.border`). */
+export declare const rulePaint: (head: GridHead) => Record<string, number | string>;
 /** Sections 3 and 5 of rendering-grid.md for a grid of cells: the width of every column and the height of every row, and the lines of every cell. */
 export declare function layoutTable(scene: Measurer, grid: Grid, spec: TableSpec): TableLayout;
 /** What belongs to the gantt chart alone: a column kind or a hierarchy (rendering-grid.md, section 14). */

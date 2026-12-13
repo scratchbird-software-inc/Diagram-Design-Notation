@@ -698,6 +698,11 @@ grid('grid-max-lines', 'At most so many lines, the last ending with an ellipsis'
 grid('grid-rows-fixed', 'Fixed row heights and a row of its own', ['rendering-grid §5'], { row_height: 120, rows: [{ index: 1, height: 90 }] });
 grid('grid-rows-limits', 'An auto row between a minimum and a maximum', ['rendering-grid §5'], { row_height: { mode: 'auto', min: 100, max: 150 } }, LONG);
 grid('grid-padding-gap', 'Padding and gaps', ['rendering-grid §2'], { padding: 6, gap: { x: 10, y: 40 } });
+grid('grid-padding-sides', 'Padding on each side: more at the left and the bottom', ['rendering-grid §5'], { padding: { left: 30, right: 6, top: 4, bottom: 20 } });
+grid('grid-border-dashed', 'A dashed outline and a dotted rule under the heading', ['rendering-grid §5'], { borders: { style: 'dashed', color: '#1e3a8a', width: 2 }, header: { border: { style: 'dotted', color: '#1e3a8a', width: 2 } } });
+grid('grid-border-dash', 'A dash of two lengths replaces the dash of the style', ['rendering-grid §5'], { borders: { dash: [2, 6], color: '#334155', width: 2 } });
+grid('grid-border-none', 'No outline and no rule', ['rendering-grid §5'], { borders: { style: 'none' }, header: { border: { style: 'none' } } });
+grid('grid-error-dash', 'A dash of no length is an error', ['rendering-grid §5'], { borders: { dash: [0, 0] } });
 grid('grid-header', 'A styled header', ['rendering-grid §6'], { header: { font: { size: 18, weight: 400, color: '#ffffff' }, background: '#1e3a8a', height: 40, align: 'center', valign: 'middle', border: { color: '#1e3a8a', width: 3 } } });
 grid('grid-font', 'The font of the items', ['rendering-grid §6'], { font: { size: 14, color: '#334155' } });
 grid('grid-align', 'Alignment of the items: left, centre, right, justified; top, middle, bottom', ['rendering-grid §7'], { row_height: 200, cells: [{ id: 'goals', align: 'center', valign: 'middle' }, { id: 'risks', align: 'right', valign: 'bottom' }, { id: 'plan', align: 'justify' }] }, LONG);
@@ -718,6 +723,7 @@ const TR = [['1', 'Ada', 'Wrote the first program'], ['2', 'Grace', 'Built the f
 gridTable('gridtable-basic', 'A record table is as wide as its text', ['rendering-grid §10'], TC, TR);
 gridTable('gridtable-header', 'A styled header', ['rendering-grid §10'], TC, TR, { header: { font: { size: 16, weight: 700, color: '#ffffff' }, background: '#1e3a8a', align: 'center', valign: 'middle', height: 36 } });
 gridTable('gridtable-stripes', 'Odd and even rows', ['rendering-grid §10'], TC, TR, { stripes: { odd: '#ffffff', even: '#e0f2fe' }, borders: { color: '#94a3b8', width: 1 } });
+gridTable('gridtable-border-dashed', 'A dashed outline of the cells', ['rendering-grid §10'], TC, TR, { borders: { style: 'dashed', color: '#475569', width: 1 }, padding: { left: 16, right: 4, top: 8, bottom: 2 } });
 gridTable('gridtable-wrap', 'A long cell wraps at the maximum width', ['rendering-grid §10'], TC, [['1', 'Ada', 'Wrote the first program for a machine that was never built in her lifetime, in a set of notes longer than the paper she translated'], ['2', 'Grace', 'Short']]);
 gridTable('gridtable-widths', 'Fixed and filling columns across a declared width', ['rendering-grid §10'], TC, TR, { width: 'fill', columns: [{ field: 'id', width: 60 }, { field: 'name', width: { mode: 'fill', weight: 1 } }, { field: 'note', width: { mode: 'fill', weight: 2 } }] });
 gridTable('gridtable-align', 'Alignment across and down, with fixed rows', ['rendering-grid §10'], TC, TR, { row_height: 56, columns: [{ field: 'id', align: 'right', valign: 'middle' }, { field: 'name', align: 'center', valign: 'bottom' }, { field: 'note', align: 'justify' }] });
@@ -732,6 +738,8 @@ const GRID_REL = [[0, 0, val('uses'), 'a'], [0, 1, val(3), 'b'], [1, 1, val('fee
 const gridMatrix = (slug, title, grid, cells = GRID_REL, kind = 'relations') => matrix(slug, title, ['rendering-grid §11'], kind, ['Billing', 'Orders'], ['Ledger', 'Stock'], cells, { grid });
 gridMatrix('matrix-grid-header', 'A styled header and row header', { header: { font: { size: 15, weight: 700, color: '#ffffff' }, background: '#1e3a8a', align: 'center' }, row_header: { background: '#e2e8f0', font: { weight: 700 } } });
 gridMatrix('matrix-grid-stripes', 'Odd and even rows', { stripes: { odd: '#f8fafc', even: '#fef9c3' } });
+gridMatrix('matrix-grid-border-dashed', 'A dotted outline of the cells', { borders: { style: 'dotted', color: '#475569', width: 1.5 } });
+gridMatrix('matrix-grid-padding-sides', 'Padding on each side', { padding: { left: 24, right: 4, top: 4, bottom: 18 } });
 gridMatrix('matrix-grid-widths', 'Fixed and filling columns', { width: 'fill', row_header: { width: 120 }, columns: [{ index: 0, width: 200 }, { index: 1, width: 'fill' }] });
 gridMatrix('matrix-grid-align', 'Alignment of the cells', { row_height: 80, align: 'left', valign: 'top', columns: [{ index: 1, align: 'right', valign: 'bottom' }] });
 gridMatrix('matrix-grid-no-header', 'A matrix without its header row', { header: { visible: false } });
@@ -750,6 +758,8 @@ timelineGrid('timeline-grid-header', 'A header over the label column', { header:
 timelineGrid('timeline-grid-widths', 'A fixed label column and fixed rows', { row_height: 56, columns: [{ index: 0, width: 140 }] }, LONGPLAN);
 timelineGrid('timeline-grid-max', 'A maximum width for the label column', { columns: [{ index: 0, max_width: 120 }] }, LONGPLAN);
 timelineGrid('timeline-grid-align', 'Alignment of the labels', { align: 'right', valign: 'top', row_height: 60 });
+timelineGrid('timeline-grid-border-dashed', 'Dashed row lines', { borders: { style: 'dashed', color: '#475569', width: 1 } });
+timelineGrid('timeline-grid-padding-sides', 'Padding on each side of the labels', { padding: { left: 24, right: 4, top: 14, bottom: 3 } });
 timelineGrid('timeline-grid-overrides', 'Colours of a column, a row and a cell, and the font', { font: { size: 14, weight: 600, color: '#1e3a8a' }, columns: [{ index: 0, background: '#fef9c3' }], rows: [{ index: 1, background: '#dcfce7' }], cells: [{ row: 2, column: 0, background: '#fee2e2', color: '#7f1d1d', align: 'center' }] });
 timelineGrid('timeline-grid-error-merge', 'A merged row is an error', { cells: [{ row: 0, column: 0, rowspan: 2 }] });
 timelineGrid('timeline-grid-error-column', 'A column beyond the label column is an error', { columns: [{ index: 1, width: 100 }] });
