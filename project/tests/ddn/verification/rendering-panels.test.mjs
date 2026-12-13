@@ -90,7 +90,7 @@ const TEMPLATES = {
 };
 test('the seven canvases draw their template blocks, titled by the template, sized by their titles', () => {
     for (const [slug, [columns, blocks]] of Object.entries(TEMPLATES)) {
-        const sc = load(slug), items = content(sc), L = layout({columns, panels: blocks.map(([title, row, column, colspan, rowspan], i) => ({id: 'b' + i, title, row, column, colspan, rowspan, items: []}))});
+        const sc = load(slug), items = content(sc), L = layout({columns, rowMin: 120, panels: blocks.map(([title, row, column, colspan, rowspan], i) => ({id: 'b' + i, title, row, column, colspan, rowspan, items: []}))});
         assert.equal(items.length, blocks.length, slug);
         // The order of the items is the order of the template (not of the rows).
         blocks.forEach(([title], i) => {

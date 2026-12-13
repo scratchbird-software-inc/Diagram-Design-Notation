@@ -14,8 +14,8 @@ They are in `projection.options.grid` (an object), beside `columns` (the number 
 | --- | --- | --- | --- |
 | `width` | a number, `fill`, `auto` | `auto` | the grid is that wide; `fill`: as wide as the width available (the option `width`, else the content area: 896); `auto`: the sum of its columns |
 | `max_width` | a number | none | the grid is never wider |
-| `column_width` | a **size** (section 2) | `{mode: auto, min: 48, max: 320}` | the size of every column |
-| `row_height` | a **size** | `{mode: auto, min: 0}` | the size of every row |
+| `column_width` | a **size** (section 2) | `{mode: auto, min: 48, max: 320}`; **80** as the minimum in a matrix (section 11), **120** for the label column of a timeline or gantt chart (section 13) | the size of every column |
+| `row_height` | a **size** | `{mode: auto, min: 0}`; **min 120** in a canvas (`canvas.*`), 40 in a timeline, 32 in a gantt chart | the size of every row |
 | `wrap` | true, false | true | text wraps inside its cell (section 4) |
 | `overflow` | `ellipsis`, `clip` | `ellipsis` | with `wrap` false: a line that does not fit ends with `…`, or is left to the clip of the panel |
 | `max_lines` | a whole number from 1 | none | a cell shows at most so many lines, the last ending with `…` |
@@ -127,7 +127,7 @@ A record table is a grid of the columns of its data and one row for each record,
 
 A matrix is the grid of `rendering-matrices.md`: row 0 the heading cell and the column headings, column 0 the row headings, the cells after them. `grid.columns[].index` counts the **matrix columns** (0 is the first column after the heading column); `grid.rows[].index` and the places of `grid.cells` count the **matrix rows** (0 is the first row
 after the header); `row_header` has the width, font and colours of the heading column; `header` those of the heading cell and the column headings (the heading cell's text is two sizes smaller). The defaults, the drawing order and the items are in `rendering-matrices.md`, section 2.
-The row and column headings, the heading cell and the cells are all measured and drawn at their weight. (`matrix-grid-header`, `-stripes`, `-widths`, `-align`, `-no-header`, `-merge`, `-overrides`.)
+Automatic columns of a matrix (the heading column, the columns and the cells) are **at least 80** wide, not 48 (owner, 2026-12-12). The caption below the matrix is as wide as the longer of the matrix and its text up to 320 (plus 24), so a narrow matrix does not have a tall caption. The row and column headings, the heading cell and the cells are all measured and drawn at their weight. (`matrix-grid-header`, `-stripes`, `-widths`, `-align`, `-no-header`, `-merge`, `-overrides`.)
 
 ## 12. Merged cells
 
@@ -137,7 +137,7 @@ are lost (in a matrix the relations of the covered cells are still **contributor
 
 ## 13. The label column of a timeline (`timeline.basic@1`)
 
-The labels of a timeline are a grid of **one column** (index 0) and one row for each record, drawn beside the bars (`rendering-timelines.md`, section 5). It is sized like the others, with these defaults: **auto width, 48 to 320; padding `{12, 9}`; line height `1.5 × 12 = 18`; rows at least 40 high** (the bar and its padding: the chart is the
+The labels of a timeline are a grid of **one column** (index 0) and one row for each record, drawn beside the bars (`rendering-timelines.md`, section 5). It is sized like the others, with these defaults: **auto width, 120 to 320 (the minimum is 120 when `column_width` is not set; before 2026-12-12 it was 48); padding `{12, 9}`; line height `1.5 × 12 = 18`; rows at least 40 high** (the bar and its padding: the chart is the
 "other column" of every row, so the rows of the grid and of the chart are the same rows); left, middle; no header; no stripes; the row line `#e2e8f0`. What can be set, and how it is drawn:
 
 - `columns[0]`: `width` (fixed, auto, with `min_width`, `max_width`), `wrap`, `align`, `valign`, `background` and `title` (the heading, section 6); a column with another `index`, or any `field`, is an error (`A grid column index is beyond the last column.`, `The columns of a timeline are named by their index.`);
@@ -220,18 +220,18 @@ The month labels by `language` are a table of the standard (the system's locale 
 
 They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mjs`, which writes the algorithm out again from this chapter and the measured widths of `standard/conformance/widths.json`. The content area is (32, 58), 896 wide; the two-column grid is that of `panels-basic` (Goals, Risks, Plan across both).
 
-1. **Fixed** (`grid-fixed`, `column_width: 200`): the columns are 200 and 200, Plan spans `200 + 22 + 200 = 422`; Goals needs `44 + 20 + (20 + 3 × 18 + 25) + (20 + 18 + 25) = 226` (its first text wraps in three lines to 164): the row is 226 and Risks, 226 too, are at x = 254.
-2. **Fill** (`grid-fill`, `width: fill`, the columns `fill` of weight 2 and 1): `874 = 896 − 22` is shared 582.667 and 291.333; Risks starts at 636.667.
-3. **Shrink** (`grid-shrink`, `width: 500`): the natural widths are above the width, so both columns give up their surplus in proportion down to 500 in all.
-4. **A maximum** (`grid-max`, `max: 150`): a column never exceeds 150 unless a word is wider; the text wraps into more lines and the rows grow.
-5. **No wrapping** (`grid-no-wrap`, `wrap: false`, columns of 170): a line wider than 134 (= 170 − 36) ends with `…`: `By the end of the qua…`.
-6. **A styled header** (`grid-header`, size 18, weight 400, white on `#1e3a8a`, height 40, centred, middle): a rectangle (x, y, width, 40) under the heading, the heading centred at `x + width / 2` with its baseline at `58 + (40 − 24) / 2 + 18 = 84`, the rule at y = 98 in the header's border colour 3 wide.
-7. **Alignment** (`grid-align`, rows of 200): Goals centred and in the middle, Risks right and at the bottom, Plan justified; the title of Goals is centred at `32 + 160 = 192`, that of Risks ends at `374 + 320 − 18 = 676`.
-8. **Stripes** (`grid-stripes`): the first, third rows `#f8fafc`; the second `#e2e8f0`.
-9. **A record table** (`gridtable-basic`; Id, Name, Note, four rows): columns of 48 (the minimum, for the short Id), 75.051 and 190.306 (their text and 16), the header row `1 × 20.8 + 8 = 28.8` high and each row the same, the table 313.357 wide; the first cell is the rectangle (32, 58, 48, 28.8) on `#eef2f6` with `Id` at (40, 78) in bold.
-10. **Merging** (`gridtable-merge`, `cells: [{row: 0, column: 1, colspan: 2}, {row: 2, column: 0, rowspan: 2}]`): `Ada` takes the rectangle of the Name and Note columns, and `Wrote the first program` (the cell it covers) is not drawn; `3` stands across its row and the row of `4`, which is gone.
-11. **A matrix** (`matrix-raci`): see `rendering-matrices.md`, section 9, example 1; `matrix-grid-merge` merges the two cells of the first row into one of the width of both.
-12. **A gantt chart** (`gantt-release`; 8 records, 2 groups): the columns are 202.277 and 77.805 wide (the widest label `Review with the pilot team` with 74 of indent and padding, the header `Progress`; the ring column 22 + `100%` + 24), so the axis starts at 312.082 and is 599.918 wide; the rows are 32 high from 94; `Analytics dashboard` is a summary bar
+1. **Fixed** (`grid-fixed`, `column_width: 200`): the columns are 200 and 200, Plan spans `200 + 22 + 200 = 422`; Goals needs `44 + 20 + (20 + 3 × 18 + 25) + (20 + 18 + 25) = 226` (its first text wraps in three lines to 164): the row is 226 and Risks, 226 too, are at x = 254. **Decided (owner, 2026-12-12): keep.**
+2. **Fill** (`grid-fill`, `width: fill`, the columns `fill` of weight 2 and 1): `874 = 896 − 22` is shared 582.667 and 291.333; Risks starts at 636.667. **Decided (owner, 2026-12-12): canvases get a default row minimum of 120 (other grids keep none).**
+3. **Shrink** (`grid-shrink`, `width: 500`): the natural widths are above the width, so both columns give up their surplus in proportion down to 500 in all. **Decided (owner, 2026-12-12): left as it is; borders without a style or dash and a single padding number stay a gap, listed as future work.**
+4. **A maximum** (`grid-max`, `max: 150`): a column never exceeds 150 unless a word is wider; the text wraps into more lines and the rows grow. **Decided (owner, 2026-12-12): keep.**
+5. **No wrapping** (`grid-no-wrap`, `wrap: false`, columns of 170): a line wider than 134 (= 170 − 36) ends with `…`: `By the end of the qua…`. **Decided (owner, 2026-12-12): keep; a verifier warning for a word wider than a fixed column is not done.**
+6. **A styled header** (`grid-header`, size 18, weight 400, white on `#1e3a8a`, height 40, centred, middle): a rectangle (x, y, width, 40) under the heading, the heading centred at `x + width / 2` with its baseline at `58 + (40 − 24) / 2 + 18 = 84`, the rule at y = 98 in the header's border colour 3 wide. **Decided (owner, 2026-12-12): keep.**
+7. **Alignment** (`grid-align`, rows of 200): Goals centred and in the middle, Risks right and at the bottom, Plan justified; the title of Goals is centred at `32 + 160 = 192`, that of Risks ends at `374 + 320 − 18 = 676`. **Decided (owner, 2026-12-12): keep.**
+8. **Stripes** (`grid-stripes`): the first, third rows `#f8fafc`; the second `#e2e8f0`. **Decided (owner, 2026-12-12): keep: a table is as wide as its text unless `percentage` or `grid.width` says so.**
+9. **A record table** (`gridtable-basic`; Id, Name, Note, four rows): columns of 48 (the minimum, for the short Id), 75.051 and 190.306 (their text and 16), the header row `1 × 20.8 + 8 = 28.8` high and each row the same, the table 313.357 wide; the first cell is the rectangle (32, 58, 48, 28.8) on `#eef2f6` with `Id` at (40, 78) in bold. **Decided (owner, 2026-12-12): matrix cells are at least 80 wide (section 11).**
+10. **Merging** (`gridtable-merge`, `cells: [{row: 0, column: 1, colspan: 2}, {row: 2, column: 0, rowspan: 2}]`): `Ada` takes the rectangle of the Name and Note columns, and `Wrote the first program` (the cell it covers) is not drawn; `3` stands across its row and the row of `4`, which is gone. **Decided (owner, 2026-12-12): the caption is as wide as the longer of the matrix and its text up to 320 (section 11).**
+11. **A matrix** (`matrix-raci`): see `rendering-matrices.md`, section 9, example 1; `matrix-grid-merge` merges the two cells of the first row into one of the width of both. **Decided (owner, 2026-12-12): keep.**
+12. **A gantt chart** (`gantt-release`; 8 records, 2 groups): the columns are 202.277 and 77.805 wide (the widest label `Review with the pilot team` with 74 of indent and padding, the header `Progress`; the ring column 22 + `100%` + 24), so the axis starts at 312.082 and is 599.918 wide; the rows are 32 high from 94; `Analytics dashboard` is a summary bar **Decided (owner, 2026-12-12): keep: the top left text is kept and the others are dropped.**
    (312.082, 105, 468.686, 10) with its progress `46 %` (`(4 × 100 + 15 × 60 + 9 × 0) / 28`) over it and a diamond at 780.768; `Build the charts` is the rounded bar (368.324, 165, 281.212, 18) with a fill of 168.727 (60 %), its ring centred at (254.277, 174); `Billing export` and its tasks are in the second colour.
 
 ## Decisions and open points for the owner's review
@@ -248,7 +248,7 @@ They come from the conformance cases `grid-*`, tested by `rendering-grid.test.mj
 10. **The caption of a matrix wraps to the width of the matrix**, so a narrow matrix has a tall caption (`matrix-raci`: two lines). Let the caption be as wide as the longest of the matrix and its text up to 320?
 11. **A table's text is measured and drawn at weight 400, its header at 600** (the first slice measured at the right weight in panels; the matrix and table now do too, which also resolves open point 11 of `rendering-matrices.md`).
 12. **Merging applies to the body only** (not the header row); a merged cell keeps the text of its top left cell and loses the others'. Should the texts of the covered cells be joined instead?
-13. **The label column of `timeline.basic@1` is a grid with auto sizing**: 48 to 320 wide (was 180 to 300), rows 40 high (was 42), text 12 from the left (was 3). Every timeline picture changed. Keep these, or a larger minimum for the label column?
+13. **The label column of `timeline.basic@1` is a grid with auto sizing**: 48 to 320 wide (was 180 to 300), rows 40 high (was 42), text 12 from the left (was 3). Every timeline picture changed. Keep these, or a larger minimum for the label column? **Decided (owner, 2026-12-12): the label column of a timeline or gantt chart is at least 120 wide (section 13).**
 14. **The gantt chart's group takes the dates of its leaves**, and the dates written on a group are not read. Alternatively a group could keep its own dates when it has them. Keep? **Decided (owner, 2026-12-12): keep: a group takes the dates of its leaves.**
 15. **A group's progress is weighted by the length of its leaves**; a field named `progress` is read by default. Keep that name, or require it to be declared? **Decided (owner, 2026-12-12): keep the default name `progress`.**
 16. **A hidden task's dependency ends on the summary bar of its group** (two links to the same bar look alike). Draw them as one? **Decided (owner, 2026-12-12): keep: the links stay separate.**

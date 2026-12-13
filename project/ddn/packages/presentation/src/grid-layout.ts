@@ -90,7 +90,7 @@ function font(raw: unknown, base: GridFont): GridFont {
     return result;
 }
 /** Read `projection.options.grid` (section 2 of rendering-grid.md). Returns the grid, or the message of the first thing wrong. */
-export interface GridDefaults { padding: number | { x: number; y: number }; gap: number; rowMin: number; align?: Align; valign?: VAlign; lineHeight?: number; headFont?: GridFont; rowHeaderFont?: GridFont; borderColor?: string; borderWidth?: number; maxLines?: number }
+export interface GridDefaults { padding: number | { x: number; y: number }; gap: number; rowMin: number; /** The least width of an automatic column (48 when not given). */ colMin?: number; align?: Align; valign?: VAlign; lineHeight?: number; headFont?: GridFont; rowHeaderFont?: GridFont; borderColor?: string; borderWidth?: number; maxLines?: number }
 export function readGrid(raw: unknown, s: number, defaults: GridDefaults): Grid | string {
     try { return parse(raw, s, defaults); } catch (error) { if (error instanceof GridError) return error.message; throw error; }
 }
@@ -107,7 +107,7 @@ function spans(c: Record<string, unknown>): { rowspan?: number; colspan?: number
 }
 function parse(raw: unknown, s: number, defaults: GridDefaults): Grid {
     const o = object(raw), header = object(o.header), borders = object(o.borders), stripes = object(o.stripes);
-    const columnWidth = size(o.column_width, AUTO_COLUMN, s), rowHeight = size(o.row_height, { ...AUTO_ROW, min: defaults.rowMin * s }, s);
+    const columnWidth = size(o.column_width, defaults.colMin === undefined ? AUTO_COLUMN : { ...AUTO_COLUMN, min: defaults.colMin * s }, s), rowHeight = size(o.row_height, { ...AUTO_ROW, min: defaults.rowMin * s }, s);
     const width = o.width === undefined || o.width === 'auto' ? undefined : size(o.width, AUTO_ROW, s);
     const gap = typeof o.gap === 'number' ? { x: o.gap, y: o.gap } : object(o.gap), baseAlign = defaults.align ?? 'left', baseValign = defaults.valign ?? 'top';
     const align = o.align === undefined ? baseAlign : across(o.align), valign = o.valign === undefined ? baseValign : down(o.valign);

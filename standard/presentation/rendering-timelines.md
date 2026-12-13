@@ -90,7 +90,7 @@ doubled at one `x` (the business calendar, section 7) and a line can have no tex
 
 `s = font_size / 16`; `W` is `width` if given, else the width of the content area (896 in the conformance set); `(x₀, y₀)` is the top left of the content area, (32, 58).
 
-- the **label column** is a grid (`rendering-grid.md`, section 13): one auto column, as wide as the widest label written on one line (size 12, regular) plus the padding (12 each side), **at least 48 and at most 320**; a label wraps (at spaces and after a slash, never inside a word) to `labelWidth − 24`
+- the **label column** is a grid (`rendering-grid.md`, section 13): one auto column, as wide as the widest label written on one line (size 12, regular) plus the padding (12 each side), **at least 120 and at most 320** (the minimum is 120, not the 48 of other grids, unless the file sets `column_width`); a label wraps (at spaces and after a slash, never inside a word) to `labelWidth − 24`
   at size 12 (`timeline-label-long`, `timeline-label-capped`); `projection.options.grid` sets its width, padding, fonts, alignment, colours, stripes and row heights;
 - the **axis** is `width = max(360, W − labelWidth − 16)` wide, starting at `left = x₀ + labelWidth` (so `width: 500` with a label column of 320 still gives 360, `timeline-narrow`; `width: 1200`, `timeline-width`);
 - the **axis line** is at `y₀ + 36` (`y₀ + 52` for the fiscal calendar, which has room for its longer labels);
@@ -142,12 +142,12 @@ drawing on the same source for each rule above.
 
 All come from the conformance cases `timeline-*`, tested by `rendering-timelines.test.mjs`. The content area is (32, 58), 896 wide; the cases have no `style`.
 
-1. **Three intervals** (`timeline-basic`; Design 01-05 to 01-16, Build 01-12 to 02-13, Test 02-02 to 02-27): the widest label, `Design`, is 39.346 wide, so `labelWidth = 39.346 + 24 = 63.346`, `left = 95.346`, `width = 896 − 63.346 − 16 = 816.654`,
-   the axis line is at `y = 94`, the rows 40 high at 94, 134, 174 (their bars at y = 103, 143, 183, 22 high), the span 53 days. Design is the rectangle (95.346, 103, 169.494, 22) (11 days: `11 / 53 × 816.654`), Build starts at
-   `95.346 + 7 / 53 × 816.654 = 203.206` and Test at `526.786`; the label `Design` is at x = 44, baseline `94 + 11 + 9 + 4.2 = 118.2`. The ticks (`n = 7`, `step = ⌈53 / 7⌉ = 8`) are at 95.346, 218.615, 341.883, … ; the caption is at y = 224, 36 high, its text at 242.
-2. **Milestones** (`timeline-milestone`): Kick-off (04-01) is the diamond at x = 101.182 (points (101.182,103), (108.182,114), (101.182,125), (94.182,114)); Launch has no end and is the diamond at x = 912.
-3. **Within one day** (`timeline-hours`): the axis reads 09:00 to 16:00 in seven equal parts of one hour (n = 7); Stand-up (09:00–09:30) is `30 / 420 × 803.178 = 57.37` wide.
-4. **A zone** (`timeline-newyork`): the same instants as 13:00Z are written 09:00, and the caption names the zone. **A date across summer time** (`timeline-zone-dates`): the ticks 03-07, 03-08, 03-09, 03-10 are at 109.479, 380.754, 640.725 and 912 (the day of the change is the shortest).
+1. **Three intervals** (`timeline-basic`; Design 01-05 to 01-16, Build 01-12 to 02-13, Test 02-02 to 02-27): the widest label, `Design`, is 39.346 wide, which with the padding (63.346) is under the minimum, so `labelWidth = 120`, `left = 152`, `width = 896 − 120 − 16 = 760`,
+   the axis line is at `y = 94`, the rows 40 high at 94, 134, 174 (their bars at y = 103, 143, 183, 22 high), the span 53 days. Design is the rectangle (152, 103, 157.736, 22) (11 days: `11 / 53 × 760`), Build starts at
+   `152 + 7 / 53 × 760 = 252.377` and Test at `553.509`; the label `Design` is at x = 44, baseline `94 + 11 + 9 + 4.2 = 118.2`. The ticks (`n = 6`, `step = ⌈53 / 6⌉ = 9`) are at 152, 281.057, 410.113, … ; the caption is at y = 224, 36 high, its text at 242.
+2. **Milestones** (`timeline-milestone`): Kick-off (04-01) is the diamond at x = 152 (points (152,103), (159,114), (152,125), (145,114)); Launch has no end and is the diamond at x = 912.
+3. **Within one day** (`timeline-hours`): the axis reads 09:00 to 16:00 in six equal parts of 70 minutes (n = 6, the axis being 760 wide); Stand-up (09:00–09:30) is `30 / 420 × 760 = 54.286` wide.
+4. **A zone** (`timeline-newyork`): the same instants as 13:00Z are written 09:00, and the caption names the zone. **A date across summer time** (`timeline-zone-dates`): the ticks 03-07, 03-08, 03-09, 03-10 are at 152, 408.901, 655.099 and 912 (the day of the change is the shortest).
 5. **Fiscal** (`timeline-fiscal`, `fiscal_year_start` 7): every tick text ends ` · FY2026 Q3`; `n = ⌊816.654 / 200⌋ = 4`, `step = 14`: ticks at 01-05, 01-19, 02-02, 02-16 and 02-27 (the text of 02-16 is left out, it would touch the last); the axis line is at 110.
 6. **Business** (`timeline-business`; Review 01-05–01-09, Wait 01-09–01-19, Ship 01-19–01-23): 14 working days across 815.441, so 58.246 per day: Review 96.559 to 329.542, Wait 329.542 to 679.017, Ship 679.017 to 912. With the
    holidays 01-12 and 01-13 (`timeline-business-holiday`) there are 12 working days.

@@ -25,7 +25,7 @@ const labels = axis => texts(axis).map(r => [r.text, r.x]);
 
 // The label column is a grid (rendering-grid.md, section 13): one auto column, padding 12 across and 9 down, lines of 18, rows of at least 40 (the bar and its padding).
 const frame = (names, {W = 896, grid = {}} = {}) => {
-    const column = (grid.columns ?? []).find(c => c.index === 0) ?? {}, base = {mode: 'auto', min: 48, max: 320, weight: 1};
+    const column = (grid.columns ?? []).find(c => c.index === 0) ?? {}, base = {mode: 'auto', min: 120, max: 320, weight: 1}; // the label column is at least 120 wide (rendering-grid.md, section 13)
     let spec = size(column.width, base);
     if (column.min_width !== undefined) spec = {...spec, min: column.min_width};
     if (column.max_width !== undefined) spec = {...spec, max: column.max_width};
@@ -51,7 +51,7 @@ const dateTicks = (first, last, f, {per = 110, text = d => d, at} = {}) => {
 test('a timeline of three intervals: an auto label column, an axis of the rest, rows of 40, bars in proportion to the days', () => {
     const s = load('timeline-basic'), axis = axisOf(s), rows = rowItems(s), f = frameOf(s), top = 94;
     assert.deepEqual(f.heights, [40, 40, 40]);
-    assert.equal(round(f.L), round(Math.max(...['Design', 'Build', 'Test'].map(n => measure(n, 12))) + 24));
+    assert.equal(round(f.L), round(Math.max(120, Math.max(...['Design', 'Build', 'Test'].map(n => measure(n, 12))) + 24)));
     assert.deepEqual(axis.bounds, {x: round(f.left), y: 58, width: round(f.width), height: 162 - 6});
     assert.equal(axis.primitives[0].d, `M${round(f.left)},94h${round(f.width)}`);
     const t0 = utc('2026-01-05'), span = utc('2026-02-27') - t0;
@@ -68,7 +68,7 @@ test('a timeline of three intervals: an auto label column, an axis of the rest, 
         assert.equal(rows[i].primitives[0].paint.stroke, '#e2e8f0');
     });
     const tk = dateTicks('2026-01-05', '2026-02-27', f);
-    assert.deepEqual([tk.n, tk.step], [7, 8]);
+    assert.deepEqual([tk.n, tk.step], [6, 9]);
     assert.deepEqual(labels(axis).map(l => l[0]), tk.shown);
     assert.deepEqual(gridX(axis).map(round), tk.xs.map(round));
     assert.equal(axis.primitives[0].paint.stroke, '#64748b');
@@ -91,15 +91,15 @@ test('milestones are diamonds; an interval is at least 4 wide', () => {
 
 test('within one day the axis shows the hours in equal parts, and a zone moves the wall clock', () => {
     const s = load('timeline-hours'), axis = axisOf(s);
-    // n = min(7, floor(width / 110)) = 7 on this axis: n − 1 instants between the first and the last, in equal parts of the 7 hours.
-    assert.deepEqual(labels(axis).map(l => l[0]), ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00']);
+    // n = min(7, floor(width / 110)) = 6 on this axis (760 wide, the label column being at least 120): n instants after the first, in equal parts of the 7 hours (70 minutes).
+    assert.deepEqual(labels(axis).map(l => l[0]), ['09:00', '10:10', '11:20', '12:30', '13:40', '14:50', '16:00']);
     const rows = rowItems(s), f = frameOf(s);
     assert.deepEqual([round(bar(rows[0]).bounds.x), round(bar(rows[0]).bounds.width)], [round(f.left), round(30 / 420 * f.width)]);
     assert.equal(round(bar(rows[1]).bounds.x), round(f.left + 60 / 420 * f.width));
     const ny = load('timeline-newyork');
-    // Three hours in 7 equal parts of 25 5/7 minutes, written as the wall clock (the minutes cut, not rounded).
-    const clock = i => { const m = Math.floor(540 + 180 * i / 7 + 1e-9); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-    assert.deepEqual(labels(axisOf(ny)).map(l => l[0]), [0, 1, 2, 3, 4, 5, 6, 7].map(clock));
+    // Three hours in 6 equal parts of 30 minutes (the axis is 760 wide, n = 6), written as the wall clock (the minutes cut, not rounded).
+    const clock = i => { const m = Math.floor(540 + 180 * i / 6 + 1e-9); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+    assert.deepEqual(labels(axisOf(ny)).map(l => l[0]), [0, 1, 2, 3, 4, 5, 6].map(clock));
     assert.match(texts(caption(ny))[0].text, /^Gregorian calendar · America\/New_York · /);
 });
 
@@ -118,7 +118,7 @@ test('the fiscal calendar names the fiscal year and quarter, ticks 200 apart, th
     const s = load('timeline-fiscal'), axis = axisOf(s);
     assert.equal(axis.primitives[0].d, `M${round(frameOf(s).left)},110h${round(frameOf(s).width)}`);
     const f = frameOf(s), tk = dateTicks('2026-01-05', '2026-02-27', f, {per: 200, text: d => d + quarter(d, 7)});
-    assert.deepEqual([tk.n, tk.step], [4, 14]);
+    assert.deepEqual([tk.n, tk.step], [3, 18]);
     assert.deepEqual(labels(axis).map(l => l[0]), tk.shown);
     assert.equal(labels(axis)[0][0], '2026-01-05 · FY2026 Q3');
     const v = load('timeline-fiscal-view'), fv = frameOf(v), tv = dateTicks('2026-01-05', '2026-11-30', fv, {per: 200, text: d => d + quarter(d, 1)});
@@ -146,11 +146,11 @@ test('the business calendar counts working days: weekends and holidays take no w
     assert.deepEqual(rowItems(h).map(r => round(bar(r).bounds.width)), [['2026-01-05', '2026-01-09'], ['2026-01-09', '2026-01-19'], ['2026-01-19', '2026-01-23']].map(([a, b]) => round(working(a, b, [1, 2, 3, 4, 5], holidays) / total2 * f.width)));
     const d = load('timeline-business-days'), total3 = working('2026-01-05', '2026-01-12', [1, 2, 3]);
     assert.equal(total3, 3);
-    assert.equal(gridX(axisOf(d)).filter(x => round(x) === round(frameOf(d).left + frameOf(d).width)).length, 5);
-    // 7 days, n = 7, a tick a day; the working days are Monday to Wednesday, so the ticks from Thursday on all sit at the right end.
+    assert.equal(gridX(axisOf(d)).filter(x => round(x) === round(frameOf(d).left + frameOf(d).width)).length, 3);
+    // 7 days, n = 6, a tick every second day; the working days are Monday to Wednesday, so the ticks from Friday on all sit at the right end.
     const td = dateTicks('2026-01-05', '2026-01-12', frameOf(d), {at: x => working('2026-01-05', x, [1, 2, 3]) / total3});
     assert.deepEqual(labels(axisOf(d)).map(l => l[0]), td.shown);
-    assert.deepEqual(td.shown, ['2026-01-05', '2026-01-06', '2026-01-07', '2026-01-12']);
+    assert.deepEqual(td.shown, ['2026-01-05', '2026-01-07', '2026-01-12']);
 });
 
 test('the label column is as wide as its widest label up to 320 and wraps there; the axis is at least 360 wide and follows a declared width', () => {
@@ -205,9 +205,9 @@ test('a dependency joins the right edge of one bar to the left edge of the next;
 
 test('the ticks of several years are whole days apart', () => {
     const y = load('timeline-years'), f = frameOf(y), tk = dateTicks('2024-01-01', '2027-12-31', f);
-    assert.deepEqual([tk.n, tk.step], [7, 209]);
+    assert.deepEqual([tk.n, tk.step], [6, 244]);
     assert.deepEqual(labels(axisOf(y)).map(l => l[0]), tk.shown);
-    assert.deepEqual(tk.dates.slice(0, 3), ['2024-01-01', '2024-07-28', '2025-02-22']);
+    assert.deepEqual(tk.dates.slice(0, 3), ['2024-01-01', '2024-09-01', '2025-05-03']);
 });
 
 test('errors replace the timeline by their message', () => {
@@ -260,7 +260,7 @@ test('labels are aligned across and down inside their cell', () => {
 test('colours of a column, a row and a cell, and the font of the labels', () => {
     const s = load('timeline-grid-overrides'), rows = rowItems(s), names = namesOf(s);
     // 14 at weight 600: the column is as wide as the widest label measured so.
-    const L = Math.max(...names.map(n => measure(n, 14, 600))) + 24;
+    const L = Math.max(120, Math.max(...names.map(n => measure(n, 14, 600))) + 24);
     assert.equal(round(axisOf(s).bounds.x), round(32 + L));
     assert.deepEqual(rows[0].primitives[0].bounds, {x: 32, y: 94, width: round(L), height: 40});
     assert.equal(rows[0].primitives[0].paint.fill, '#fef9c3');

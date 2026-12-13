@@ -106,7 +106,8 @@ export interface GridDefaults {
         y: number;
     };
     gap: number;
-    rowMin: number;
+    rowMin: number; /** The least width of an automatic column (48 when not given). */
+    colMin?: number;
     align?: Align;
     valign?: VAlign;
     lineHeight?: number;

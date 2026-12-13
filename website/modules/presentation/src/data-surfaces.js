@@ -168,7 +168,7 @@ export function drawMatrix(scene) {
         return cells;
     });
     const s = fontScale(scene), cellSize = profile === 'matrix.relations@1' || heatmap ? 13 : 17;
-    const read = readGrid(settings.grid, s, { padding: { x: 12, y: 12 }, gap: 0, rowMin: 0, align: 'center', valign: 'middle', lineHeight: 1.4, headFont: { size: 13, weight: 600 }, rowHeaderFont: { size: 13, weight: 600 }, borderColor: '#cbd5e1' });
+    const read = readGrid(settings.grid, s, { padding: { x: 12, y: 12 }, gap: 0, rowMin: 0, colMin: 80, align: 'center', valign: 'middle', lineHeight: 1.4, headFont: { size: 13, weight: 600 }, rowHeaderFont: { size: 13, weight: 600 }, borderColor: '#cbd5e1' });
     if (typeof read === 'string') {
         scene.issue(read);
         return;
@@ -235,9 +235,9 @@ export function drawMatrix(scene) {
     const colX = (c) => scene.bounds.x + layout.widths.slice(0, c).reduce((a, b) => a + b, 0) + grid.gapX * c, rowY = (r) => scene.bounds.y + layout.heights.slice(0, r).reduce((a, b) => a + b, 0) + grid.gapY * r;
     const spanWidth = (c, n) => layout.widths.slice(c, c + n).reduce((a, b) => a + b, 0) + grid.gapX * (n - 1), spanHeight = (r, n) => layout.heights.slice(r, r + n).reduce((a, b) => a + b, 0) + grid.gapY * (n - 1);
     const width = spanWidth(0, columns.length + 1);
-    const caption = lines(scene, matrixCaptions[profile] ?? '', width - 24 * s, 11);
+    const captionText = matrixCaptions[profile] ?? '', captionWidth = Math.max(width, Math.min(320 * s, Math.max(0, ...captionText.split(/\r?\n/).map(line => scene.measure(line, 11, 400)))) + 24 * s), caption = lines(scene, captionText, captionWidth - 24 * s, 11);
     const gridBottom = scene.bounds.y + layout.heights.reduce((a, b) => a + b, 0) + grid.gapY * Math.max(0, rows.length + head - 1);
-    surfaceBounds(scene, width, gridBottom - scene.bounds.y + (caption.length * 16 + 24) * s);
+    surfaceBounds(scene, Math.max(width, captionWidth), gridBottom - scene.bounds.y + (caption.length * 16 + 24) * s);
     // The lines of a cell in its box: aligned across and down, the baseline a third of a size below the middle of its line.
     const textOf = (box, lineList, size, weight, lineHeight, align, valign, style) => {
         const block = lineList.length * lineHeight, offset = valign === 'middle' ? (box.height - block) / 2 : valign === 'bottom' ? box.height - block - padY : padY;
@@ -277,7 +277,7 @@ export function drawMatrix(scene) {
         scene.add(`${titleOf(rows[ri].record)} / ${titleOf(columns[ci].record)}: ${texts[ri][ci]}`, b, [box(b, background, grid.borderColor, outline), ...textOf(b, layout.lines[index], bodySize, bodyWeight, bodyLine, align, valign, { fill, 'font-weight': bodyWeight }), ...failedCell ? [box({ x: b.x + 1, y: b.y + 1, width: b.width - 2, height: b.height - 2 }, 'none', '#dc2626', { 'stroke-width': 2 })] : []], anchor[0] ?? rows[ri], [rows[ri].ref, columns[ci].ref, ...contributors.map(r => r.ref)], 'Row-to-column assignment; a missing cell is not zero or an implied relation.');
     }
     const legendHeight = heatmap ? drawMatrixLegend(scene, encoding, values, heatColor, colX(1), gridBottom + 18 * s, width - layout.widths[0]) + 30 * s : 0;
-    const footer = { x: scene.bounds.x, y: gridBottom + legendHeight, width, height: (caption.length * 16 + 24) * s };
+    const footer = { x: scene.bounds.x, y: gridBottom + legendHeight, width: Math.max(width, captionWidth), height: (caption.length * 16 + 24) * s };
     scene.add('Matrix interpretation', footer, block(caption, scene.bounds.x + 12 * s, footer.y + 20 * s, 11, 16 * s));
 }
 function drawMatrixLegend(scene, encoding, values, color, x, y, width) {
@@ -390,7 +390,7 @@ export function drawPanels(scene) {
         drawPyramid(scene, panels);
         return;
     }
-    const s = fontScale(scene), read = readGrid(settings.grid, s, { padding: 18, gap: 22, rowMin: 0 });
+    const s = fontScale(scene), read = readGrid(settings.grid, s, { padding: 18, gap: 22, rowMin: profile.startsWith('canvas.') ? 120 : 0 });
     if (typeof read === 'string') {
         scene.issue(read);
         return;
@@ -822,7 +822,7 @@ export function drawTimeline(scene) {
     };
     const indentOf = (item, c) => kindOf(c) === 'hierarchy' ? levelOf(item) * (grid.hierarchy?.indent ?? 16) * s + markerSlot : kindOf(c) === 'progress_ring' ? 22 * s : 0;
     const tableCells = rows.flatMap((item, row) => colList.map((column, c) => ({ row, column: c, rowspan: 1, colspan: 1, text: cellText(item, row, c), size: textSize, weight: isGroup(item) && kindOf(c) === 'hierarchy' ? 600 : textWeight, lineHeight: textLine, indent: indentOf(item, c), ...(column.wrap !== undefined ? { wrap: column.wrap } : {}) })));
-    const layout = layoutTable(scene, grid, { columns: nCols, rows: rows.length, cells: tableCells, specs: colList.map((column, c) => { const spec = column.width ?? grid.columnWidth, title = column.title ?? ''; if (!showHead || !title || spec.mode !== 'auto')
+    const layout = layoutTable(scene, grid, { columns: nCols, rows: rows.length, cells: tableCells, specs: colList.map((column, c) => { const spec = column.width ?? (c === 0 && object(settings.grid).column_width === undefined ? { ...grid.columnWidth, min: Math.max(grid.columnWidth.min, 120 * s) } : grid.columnWidth), title = column.title ?? ''; if (!showHead || !title || spec.mode !== 'auto')
             return spec; const need = textNeeds(scene, title, grid.header.font.size ?? 12, grid.header.font.weight ?? 600).natural + padX * 2; return { ...spec, min: Math.max(spec.min, Math.min(spec.max, need)) }; }), rowSpec: row => grid.rows.get(row)?.height ?? grid.rowHeight, target: undefined, padX, padY, gapX: 0, gapY: 0 });
     const first = items.reduce((a, b) => coordinate(a.start) < coordinate(b.start) ? a : b).start, last = items.reduce((a, b) => coordinate(a.end) > coordinate(b.end) ? a : b).end;
     // The weekly scale (gantt only): a tick at every first day of a week (Monday unless `week_start` says otherwise) strictly inside the axis; fewer than two of them, and the chart keeps the automatic scale.
