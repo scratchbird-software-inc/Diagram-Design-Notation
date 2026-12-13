@@ -10,7 +10,7 @@ const load = async name => import(pathToFileURL(path.join(build, 'ddn/packages/p
 const numbers = d => (d.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g) ?? []).map(Number);
 
 test('every element role has an icon, and every icon has artwork', async () => {
-    const {ROLE_ICONS, ICON_PATHS} = await load('role-icons.js');
+    const {ROLE_ICONS, ICON_PATHS} = await load('role-icons-complete.js');
     const contracts = JSON.parse(readFileSync(path.join(root, 'standard/codex/role-contracts.json'), 'utf8'));
     const elements = Object.entries(contracts).filter(([, v]) => v.category === 'element').map(([k]) => k);
     assert.equal(elements.length, 393);
@@ -27,7 +27,7 @@ test('transformPath scales, moves absolute commands only, and keeps arc flags', 
 });
 
 test('every icon transforms without error and keeps its command structure', async () => {
-    const {ICON_PATHS} = await load('role-icons.js'), {transformPath} = await load('role-icon-draw.js');
+    const {ICON_PATHS} = await load('role-icons-complete.js'), {transformPath} = await load('role-icon-draw.js');
     for (const [name, parts] of Object.entries(ICON_PATHS)) for (const d of parts) {
         const out = transformPath(d, 1, 0, 0);
         assert.deepEqual(out.replace(/[^a-zA-Z]/g, ''), d.replace(/[^a-zA-Z]/g, ''), `${name}: commands differ`);
