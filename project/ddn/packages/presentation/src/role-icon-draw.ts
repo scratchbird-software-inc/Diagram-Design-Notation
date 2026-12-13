@@ -1,11 +1,17 @@
 import type { Bounds, Primitive } from '@ddn/types';
+import { ROLE_ICON_FAMILIES } from './role-icons.js';
 
-/** The artwork of the role icons: not part of a viewer's startup. A host installs it (`installRoleIcons`) or loads it (`loadRoleIcons`) before projecting; with none installed no role icon is drawn. */
-export interface RoleIconData { readonly ROLE_ICONS: Readonly<Record<string, string>>; readonly ICON_PATHS: Readonly<Record<string, readonly string[]>>; }
-let artwork: RoleIconData | undefined;
-export function installRoleIcons(data: RoleIconData): void { artwork = data; }
-/** Load the artwork when it is not yet installed (a separate chunk in the modular build). Await it before projecting. */
-export async function loadRoleIcons(): Promise<void> { if (!artwork) installRoleIcons(await import('./role-icons.js')); }
+/** The part of a role before its first dot is its family; a role without a dot belongs to `native`. The icons of a family are a module of their own. */
+export const iconFamilyOf = (role: string): string => role.includes('.') ? role.slice(0, role.indexOf('.')) : 'native';
+interface FamilyIcons { readonly ROLE_ICONS: Readonly<Record<string, string>>; readonly ICON_PATHS: Readonly<Record<string, readonly string[]>>; }
+const iconOf: Record<string, string> = {}, artwork: Record<string, readonly string[]> = {}, installedFamilies = new Set<string>();
+/** Install the icons of a family. */
+export function installRoleIcons(family: string, icons: FamilyIcons): void { Object.assign(iconOf, icons.ROLE_ICONS); Object.assign(artwork, icons.ICON_PATHS); installedFamilies.add(family); }
+/** Load the icons of the families of these roles (every family when none are given) before projecting. A family already loaded costs nothing. */
+export async function loadRoleIcons(roles?: Iterable<string>): Promise<void> {
+    const wanted = new Set(roles ? [...roles].filter(Boolean).map(iconFamilyOf) : Object.keys(ROLE_ICON_FAMILIES));
+    await Promise.all([...wanted].filter(family => !installedFamilies.has(family) && ROLE_ICON_FAMILIES[family]).map(async family => installRoleIcons(family, await ROLE_ICON_FAMILIES[family]!())));
+}
 
 const NUMBER = /[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/y;
 /** How many numbers each path command takes, and which of them (by position in the group) are coordinates of an x, a y, a radius or an arc flag. */
@@ -42,7 +48,7 @@ export function transformPath(d: string, s: number, tx: number, ty: number): str
 
 /** The icon of an element role, drawn as an outline in the box (the 24 x 24 grid of the artwork is scaled to the shorter side of the box and centred). */
 export function roleIcon(role: string, b: Bounds, color: string): Primitive[] | undefined {
-    const name = artwork?.ROLE_ICONS[role], parts = name ? artwork!.ICON_PATHS[name] : undefined;
+    const name = iconOf[role], parts = name ? artwork[name] : undefined;
     if (!parts) return undefined;
     const size = Math.min(b.width, b.height), s = size / 24, tx = b.x + (b.width - size) / 2, ty = b.y + (b.height - size) / 2;
     return parts.map(d => ({ kind: 'path', d: transformPath(d, s, tx, ty), paint: { fill: 'none', stroke: color, 'stroke-width': Math.max(1, 1.6 * s * 1.2), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } }) as Primitive);

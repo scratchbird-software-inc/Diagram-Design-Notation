@@ -991,7 +991,7 @@ export function createViewer(element, options) {
             stage.style.backgroundColor = cssPaint(workareaBackground);
         }
         diagnostics = [...runtimeDiagnostics, ...(report?.diagnostics ?? [])];
-        await loadRoleIcons();
+        await loadRoleIcons(all.map(entry => str(entry.record.role)));
         const geographyProblems = await loadGeography(snapshot, current);
         if (!current())
             return;
