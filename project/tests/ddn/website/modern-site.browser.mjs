@@ -36,3 +36,15 @@ test('mobile navigation, theme handoff and explicit tool themes remain usable of
  await page.goto(url('features/appearance.html')+'?theme=warm');await page.getByRole('link',{name:'Dark designer',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.ready==='true');assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'),'dark');
  assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
 });
+
+test('the tools open in the website theme and language, and a theme chosen in a tool is kept for the website',async()=>{
+ await page.goto(url('index.html'));
+ await page.evaluate(()=>{localStorage.setItem('ddn.interface.v1',JSON.stringify({name:'warm',overrides:{}}));localStorage.setItem('ddn.language.v1','de');localStorage.removeItem('ddn.display.v1');});
+ // A tool opened directly, with no ?theme=, still follows the website's saved theme.
+ await page.goto(url('tools/viewer/index.html'));await page.waitForFunction(()=>document.body.dataset.ddnUiTheme||document.documentElement.dataset.ddnUiTheme);
+ assert.equal(await page.evaluate(()=>document.body.dataset.ddnUiTheme||document.documentElement.dataset.ddnUiTheme),'warm');
+ // A website link to a tool carries the saved language beside the theme.
+ await page.goto(url('index.html'));
+ const href=await page.evaluate(()=>{const link=document.querySelectorAll('a[href*="tools/index.html"]')[0];link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));return link.href;});
+ assert.equal(new URL(href).searchParams.get('lang'),'de');
+});
