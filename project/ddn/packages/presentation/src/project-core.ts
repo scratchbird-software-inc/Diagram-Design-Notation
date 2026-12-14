@@ -22,7 +22,7 @@ import { nativeCode, nativeIcon, nativeContour, nativeBadges, badgePrimitives, i
 import { publicationPageSize } from './publication.js';
 import { prepareRelationPresentation, relationPresentation, relationLegendVisible } from './relation-presentation.js';
 import { edgeLabel } from './graph-common.js';
-import { highContrast } from './vision-aids.js';
+import { highContrast, darkSurfaces } from './vision-aids.js';
 import { themeInfo } from '../../defaults/src/index.js';
 export interface Resolved {
     readonly values: Record<string, Json>;
@@ -679,7 +679,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
         return { ...entry, item: { ...entry.item, primitives } };
     });
     // Vision aids: high-contrast themes thicken lines, recolour chart series and add dash styles and hatching.
-    const aided = painted.map(entry => highContrast(entry));
+    const aided = painted.map(entry => highContrast(darkSurfaces(entry)));
     // Item 1.18: connector motion (flow/pulse) rides on the finished route.
     const moving = aided.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined
         ? { ...entry, item: { ...entry.item, primitives: withMotion(entry.item.primitives, entry.definition.record.properties as Json | undefined) } } : entry);

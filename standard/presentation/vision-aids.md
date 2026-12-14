@@ -38,6 +38,26 @@ any theme. They also change the drawing after layout, without moving anything:
   - A legend swatch is a filled square, so for line series it shows that series' hatching rather than its dash
     style. Each series still has its own pattern.
 
+## Dark themes on drawn surfaces
+
+Matrices, tables, canvases and panels paint their cells with fixed light colours. Under a theme marked dark (`dark`,
+`night`, `high-contrast-dark`) a renderer maps those colours to the theme, after layout and before the
+high-contrast step. Nothing moves.
+
+| Colour in the drawing | Where | Becomes |
+|---|---|---|
+| Fill lighter than 0.97 | rectangles and paths | the theme's **surface** |
+| Fill lighter than 0.85, up to 0.97 | rectangles and paths (a stripe, a header) | the theme's **background** |
+| Text darker than 0.25 | text | the theme's **ink** |
+| Line lighter than 0.6 | outlines and rules | the theme's **line colour** |
+
+"Lighter" is relative luminance (WCAG 2): 0 is black and 1 is white. The rule applies only when the colour is `#rgb`
+or `#rrggbb`. `none`, `transparent` and any other value are left alone. Mid-tone and dark colours are left alone too:
+series colours, accents and a colour the file chose, such as a dark green cell. A pale colour the file chose, such as
+a cell background of `#fef9c3`, is lighter than 0.85 and follows the table, so its text stays readable.
+
+Other themes are not changed. Cases 625 to 630 of the conformance set draw this.
+
 ## Text contrast repair
 
 Every item's text must reach 4.5:1 contrast (WCAG 2 AA, normal text) against the item's own fill. This applies in
