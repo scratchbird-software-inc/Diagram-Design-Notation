@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Fix the order emails"
+        metadata
+            x_flow
+                class "bug"
+                arrived "2026-03-02"
+                started "2026-03-04"
+                finished "2026-03-09"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Finished without a start"
+        metadata
+            x_flow
+                arrived "2026-03-02"
+                finished "2026-03-12"
+
+view "view" as "flow.metrics@1"
+    with
+        id "view"
+        title "An item with a finish date and no start date is an error and has no bar"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::e1"
+        projection
+            options
+                cutoff "2026-03-31"
+        background
+            color "#ffffff"

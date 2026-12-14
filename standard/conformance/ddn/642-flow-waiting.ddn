@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::q1" as "object"
+    with
+        id "conf::q1"
+        title "Request one"
+        metadata
+            x_flow
+                arrived "2026-03-02"
+
+element "conf::q2" as "object"
+    with
+        id "conf::q2"
+        title "Request two"
+        metadata
+            x_flow
+                arrived "2026-03-16"
+
+element "conf::q3" as "object"
+    with
+        id "conf::q3"
+        title "Request three"
+        metadata
+            x_flow
+                arrived "2026-03-30"
+
+view "view" as "flow.metrics@1"
+    with
+        id "view"
+        title "Items that have only arrived are thin outlined stubs"
+        selection
+            include
+                item
+                    id "conf::q1"
+                item
+                    id "conf::q2"
+                item
+                    id "conf::q3"
+        projection
+            options
+                cutoff "2026-03-31"
+        background
+            color "#ffffff"

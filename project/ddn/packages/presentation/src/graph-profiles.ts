@@ -6,6 +6,7 @@ export type { GraphProjectionResult, GraphProjectionOptions } from './graph-comm
 import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive, Ref } from '@ddn/types';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { parseRailroad, type RailNode } from '../../profiles/src/railroad.js';
+import { computeFlow, formatDay, type FlowItem } from '../../profiles/src/flow-metrics.js';
 import type { ProjectedRecord } from './project-core.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
@@ -916,6 +917,106 @@ function kanban(entries: readonly ProjectedRecord[], all: readonly LocatedRecord
     return [...placed, ...cardsOut, ...listed, ...notes];
 }
 /**
+ * flow.metrics@1 (catalogue C048): four tiles (WIP, throughput, average cycle time, oldest age) as of the observation cutoff, then one bar
+ * for each work item on a shared day axis. The figures come from computeFlow (the rules are in FLOW-METRICS-RULES.md); every other number is a
+ * fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in
+ * rendering-flow-metrics.md. Items that have a date after the cutoff are ignored (not drawn). Notes stand to the right.
+ */
+function flowMetrics(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const itemsIn = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const flow = computeFlow(itemsIn.map(n => { const x = object(metadata(n.definition.record, 'x_flow')); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), arrived: x.arrived, started: x.started, finished: x.finished, class: x.class }; }), options.cutoff, options.window_start);
+    const byKey = new Map<string, FlowItem>(flow.items.map(i => [i.key, i] as const));
+    const WIDTH = 848, TILE = 200, GAP = 16, TCW = TILE - 28, LABEL_W = 200, PLOT_L = 216, PLOT_W = 616, BAR = 14, ROW_GAP = 4;
+    const ink = '#1e293b', rule = '#cbd5e1', soft = '#64748b', neutral = '#64748b', palette = ['#2563eb', '#d97706', '#059669', '#7c3aed', '#db2777', '#0891b2'];
+    const left = frame.x + 20, top = frame.y + 64;
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const plural = (n: number, one: string, many: string) => n === 1 ? one : many;
+    const out: ProjectedRecord[] = [];
+    const owner = itemsIn[0] ?? nodes[0];
+    // Tiles.
+    const tiles = flow.cutoff === undefined ? [] : [
+        { head: 'WIP', value: String(flow.wip), unit: plural(flow.wip, 'item', 'items'), meaning: 'Started and not yet finished at the cutoff' },
+        { head: 'Throughput', value: String(flow.throughput), unit: `${plural(flow.throughput, 'item', 'items')} in ${flow.windowDays} ${plural(flow.windowDays, 'day', 'days')}`, meaning: 'Finished inside the window' },
+        { head: 'Average cycle time', value: flow.average, unit: flow.throughput ? 'days' : 'no item finished in the window', meaning: 'Finished minus started, averaged' },
+        flow.oldest ? { head: 'Oldest age', value: String(flow.oldest.age), unit: `${plural(flow.oldest.age, 'day', 'days')}: ${flow.oldest.item.title}`, meaning: 'Cutoff minus started, oldest item in progress' }
+            : { head: 'Oldest age', value: 'n/a', unit: 'nothing in progress', meaning: 'Cutoff minus started, oldest item in progress' },
+    ].map(tile => ({ ...tile, unitLines: wrap(tile.unit, TCW, 12), meaningLines: wrap(tile.meaning, TCW, 11) }));
+    const U = Math.max(1, ...tiles.map(t => t.unitLines.length)), M = Math.max(1, ...tiles.map(t => t.meaningLines.length));
+    const tileHeight = 82 + 15 * (U - 1) + 20 + 14 * (M - 1) + 14;
+    let bottom = top;
+    if (owner && flow.cutoff === undefined) {
+        out.push(mark(owner, view, 'flow-tiles', { x: left, y: top, width: WIDTH, height: 24 }, [label('Add a cutoff date (projection.options.cutoff, YYYY-MM-DD) to see the figures.', left, top + 16, 14, ink)], 'No observation cutoff'));
+        bottom = top + 24;
+    } else if (owner) {
+        const prims: Primitive[] = [];
+        tiles.forEach((tile, i) => {
+            const x = left + i * (TILE + GAP);
+            prims.push(box({ x, y: top, width: TILE, height: tileHeight }, '#f1f5f9', rule, 1));
+            prims.push(label(tile.head, x + 14, top + 24, 13, ink, { 'font-weight': 600 }), label(tile.value, x + 14, top + 62, 30, ink, { 'font-weight': 700 }));
+            tile.unitLines.forEach((l, k) => prims.push(label(l, x + 14, top + 82 + 15 * k, 12, ink)));
+            tile.meaningLines.forEach((l, k) => prims.push(label(l, x + 14, top + 82 + 15 * (U - 1) + 20 + 14 * k, 11, soft)));
+        });
+        out.push(mark(owner, view, 'flow-tiles', { x: left, y: top, width: WIDTH, height: tileHeight }, prims, `Flow metrics as of ${formatDay(flow.cutoff!)}: ${flow.wip} in progress, ${flow.throughput} finished, average cycle time ${flow.average}`));
+        bottom = top + tileHeight;
+    }
+    // The bar list.
+    const classes: string[] = [];
+    for (const item of itemsIn) { const i = byKey.get(refKey(item.definition.ref)); if (i?.cls && !classes.includes(i.cls)) classes.push(i.cls); }
+    const colourOf = (i: FlowItem) => i.cls ? palette[classes.indexOf(i.cls) % palette.length]! : neutral;
+    const drawn = flow.items.filter(i => i.status !== 'invalid' && i.status !== 'none'), dayList = drawn.flatMap(i => [i.arrived, i.started, i.finished].filter((d): d is number => d !== undefined));
+    const cutoff = flow.cutoff, axisStart = cutoff === undefined ? 0 : Math.min(cutoff, ...dayList, ...(flow.windowStart !== undefined ? [flow.windowStart] : [])), span = cutoff === undefined ? 1 : Math.max(1, cutoff - axisStart);
+    const X = (day: number) => left + PLOT_L + (day - axisStart) * PLOT_W / span;
+    const steps = [1, 2, 5, 7, 14, 30, 60, 90, 180, 365, 730, 1825, 3650];
+    const step = steps.find(s => s * PLOT_W / span >= 72) ?? steps[steps.length - 1]!;
+    const axisTop = bottom + 36, rowsTop = axisTop + 14;
+    const rows: { entry: ProjectedRecord; item: FlowItem; lines: string[]; height: number; y: number }[] = [];
+    let y = rowsTop;
+    for (const entry of itemsIn) {
+        const item = byKey.get(refKey(entry.definition.ref)); if (!item) continue;
+        const suffix = item.status === 'none' ? ' (no dates)' : item.status === 'invalid' ? ' (check its dates)' : '';
+        const lines = wrap(item.title + suffix, LABEL_W - 8, 12), height = 12 + 16 * lines.length;
+        rows.push({ entry, item, lines, height, y }); y += height + ROW_GAP;
+    }
+    const rowsBottom = rows.length ? y - ROW_GAP : rowsTop;
+    if (owner && cutoff !== undefined) {
+        const prims: Primitive[] = [];
+        for (let day = axisStart; day <= cutoff; day += step) {
+            const x = X(day);
+            prims.push(line([x, axisTop + 4], [x, rowsBottom], rule, 1), label(formatDay(day), x, axisTop, 10, soft, { 'text-anchor': 'middle' }));
+        }
+        prims.push(line([left + PLOT_L + PLOT_W, axisTop + 4], [left + PLOT_L + PLOT_W, rowsBottom], '#7b8aa0', 1.5, '4 3'), label(`Cutoff ${formatDay(cutoff)}`, left + PLOT_L + PLOT_W, rowsBottom + 18, 11, ink, { 'text-anchor': 'end' }));
+        let lx = left;
+        for (const c of classes) { prims.push(box({ x: lx, y: rowsBottom + 30, width: 10, height: 10 }, palette[classes.indexOf(c) % palette.length]!, 'none', 0), label(c, lx + 16, rowsBottom + 40, 11, ink)); lx += 16 + graphLabelBounds(c, 0, 0, 11).width + 20; }
+        out.push(mark(owner, view, 'flow-axis', { x: left, y: axisTop - 12, width: WIDTH, height: rowsBottom + 46 - (axisTop - 12) }, prims, 'Day axis, observation cutoff and class colours'));
+    }
+    for (const r of rows) {
+        const { item } = r, prims: Primitive[] = [];
+        r.lines.forEach((text, k) => prims.push(label(text, left, r.y + 18 + 16 * k, 12, ink)));
+        const barY = r.y + (r.height - BAR) / 2, colour = colourOf(item);
+        let state = 'dates missing';
+        if (cutoff !== undefined && item.status === 'done') { const x0 = X(item.started!), x1 = X(item.finished!); prims.push(box({ x: x0, y: barY, width: Math.max(x1 - x0, 2), height: BAR }, colour, 'none', 0)); state = `done, ${item.finished! - item.started!} days`; }
+        else if (cutoff !== undefined && item.status === 'progress') { const x0 = X(item.started!), x1 = Math.max(X(cutoff), x0 + 8); prims.push(polygon([[x0, barY], [x1 - 8, barY], [x1, barY + BAR / 2], [x1 - 8, barY + BAR], [x0, barY + BAR]], colour, 'none', 0)); state = `in progress, ${cutoff - item.started!} days`; }
+        else if (cutoff !== undefined && item.status === 'waiting') { prims.push(box({ x: X(item.arrived!), y: barY, width: 6, height: BAR }, 'none', colour, 1.5)); state = 'waiting'; }
+        out.push(changed(r.entry, { x: left, y: r.y, width: WIDTH, height: r.height }, prims, `${item.title}: ${state}`));
+    }
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: left + WIDTH + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+/**
  * git.history@1 (item 1.12e): one lane per branch (first appearance, main first), commits in source
  * order left to right, each joined to the previous commit on its branch. Columns are as wide as their
  * commit's title so titles never overlap. assoc connectors are branch-off and merge arrows routed with
@@ -1577,6 +1678,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(blockGrid(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'kanban.board@1')
         return { entries: resolvedText(kanban(entries, all, frame), profile), diagnostics, unavailable };
+    if (profile === 'flow.metrics@1')
+        return { entries: resolvedText(flowMetrics(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')
         return { entries: resolvedText(packet(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'cynefin.domains@1')

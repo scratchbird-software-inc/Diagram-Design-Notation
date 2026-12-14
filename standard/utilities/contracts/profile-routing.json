@@ -16059,6 +16059,61 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "flow.metrics@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/flow.metrics@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/flow.metrics@1",
+      "schema_definition": "profile_flow.metrics@1",
+      "catalogue": [
+        "C048"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view option cutoff (a date, YYYY-MM-DD) is the observation cutoff and is required: every figure is as of that day (DDN-FLOW-CUTOFF when it is missing: an error in a review, a warning while the file is a draft). The option window_start is the first day of the throughput window; by default it is the earliest arrival (or, with no arrivals, the earliest date written).",
+        "Each work item is an element (object) with x_flow arrived, started and finished (dates, each optional) and an optional class. Status is derived: waiting (arrived, not started), in progress (started, not finished), done (finished). A finished date without a started date, a finish before the start, two finish dates, or a date that is not a real calendar date gives error DDN-FLOW-DATES. An item with a date after the cutoff is ignored (not counted, not drawn) with warning DDN-FLOW-AFTERCUTOFF.",
+        "Four tiles: WIP (items in progress at the cutoff), Throughput (items finished in the window, with the window length in days), Average cycle time (finished minus started, in whole days, over items finished in the window, one decimal, half up; n/a with none) and Oldest age (cutoff minus started, in days, of the oldest item in progress, with its title). Below them is one bar per item in the order written on a shared day axis; the colour follows class."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Flow metrics: one page that shows how work is flowing, computed only from the dates the author wrote. Work in progress, throughput, average cycle time and the oldest item still in progress, as of a declared observation cutoff, and a bar for each item. Nothing is guessed: no forecast, no queue time, no reopened items.",
+      "exclusions": [
+        "forecast guarantees",
+        "guessing reopened-item semantics or queue time",
+        "reopened items",
+        "percentile and cumulative-flow charts",
+        "weekend and holiday calendars"
+      ],
+      "editor_requirements": [
+        "Create work items; set each item's arrived, started and finished dates and class; set the view's cutoff and window start."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "flow-metrics"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/flow-metrics-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "kanban.board@1",
       "method": "MT01",
       "workarea": "WA01",

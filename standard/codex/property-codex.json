@@ -154029,6 +154029,34 @@
       "css": false,
       "storage": "authored",
       "meaning": "The language the month names of the weekly scale of a gantt chart are written in: one of the interface languages, en by default. The names are a table of the standard, not read from the system."
+    },
+    {
+      "id": "P06958",
+      "owner": "view_definition",
+      "path": "projection.options.cutoff",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Flow metrics: the observation cutoff, a date (YYYY-MM-DD). Required; every figure is as of this day. It is declared, never read from a clock."
+    },
+    {
+      "id": "P06959",
+      "owner": "view_definition",
+      "path": "projection.options.window_start",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Flow metrics: the first day of the throughput window, a date (YYYY-MM-DD); by default the earliest arrival."
     }
   ],
   "structured_properties": [
@@ -155929,6 +155957,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "flow.metrics@1",
           "kanban.board@1",
           "railroad.syntax@1",
           "event.model@1",
@@ -161672,6 +161701,78 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_flow_object",
+      "path": "arrived",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_flow_object",
+      "path": "started",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_flow_object",
+      "path": "finished",
+      "type": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_flow_object",
+      "path": "class",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -161724,13 +161825,13 @@
     }
   },
   "counts": {
-    "properties": 6957,
-    "structured_properties": 435,
+    "properties": 6959,
+    "structured_properties": 439,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 166,
+    "profiles": 167,
     "catalogue": 308
   }
 }
