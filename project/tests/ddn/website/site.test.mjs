@@ -60,3 +60,13 @@ test('the gallery groups every diagram type by audience, in plain words, and its
  for(const p of catalogue.profiles)assert.ok(page.includes('<span class="profile-id">'+p.id+'</span>'),p.id+' is in the static gallery');
  for(const g of catalogue.audiences)assert.ok(page.includes('<h2>'+g.title.replace(/&/g,'&amp;')+'</h2>'),g.id);
 });
+test('every gallery card has three looks of the same data, and no two of them are the same picture',()=>{
+ for(const p of catalogue.profiles){
+  assert.ok(['sketch','forest'].includes(p.third),p.id+' names a third look');
+  const files=[p.svg,p.svg.replace(/\.svg$/,'--night.svg'),p.svg.replace(/\.svg$/,'--'+p.third+'.svg')].map(f=>readFileSync(join(site,f),'utf8'));
+  assert.equal(new Set(files).size,3,p.id+' has three different pictures');
+  for(const svg of files)assert.ok(svg.startsWith('<svg')||svg.includes('<svg'),p.id+' looks are SVG');
+ }
+ const page=readFileSync(join(site,'gallery/index.html'),'utf8');
+ for(const p of catalogue.profiles)assert.ok(page.includes(p.svg.replace(/\.svg$/,'--night.svg')),p.id+' links its night look without JavaScript');
+});

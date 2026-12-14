@@ -41,3 +41,9 @@ main,.site-main{max-width:1320px;margin:auto;padding:3.2rem 1.5rem 4rem}.page-ti
 .thumb-strip .thumb{display:block;width:9rem;height:6rem;border:1px solid var(--line);border-radius:.6rem;background:var(--panel);overflow:hidden}
 .thumb-strip .thumb img{width:100%;height:100%;object-fit:contain;display:block}
 .gallery-card .profile-id{display:block;margin-top:.5rem;font-size:.75rem;opacity:.7}
+
+/* The three looks of a card: Standard, Night and a third, from the same data. */
+.look-switch{display:flex;gap:.35rem;padding:.5rem .75rem 0}
+.look-switch button{flex:1;padding:.3rem .5rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:inherit;font:inherit;font-size:.8rem;cursor:pointer}
+.look-switch button[aria-pressed="true"]{border-color:var(--accent,currentColor);font-weight:700}
+.looks-note{margin:.5rem 0 0;font-size:.8rem}
