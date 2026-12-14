@@ -1,0 +1,21 @@
+DDN RECIPE mindmap.basic@1: Mind map
+USE FOR: Shows one central topic and the ideas that branch from it.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+mindmap Holiday Plan
+    Travel
+        Flights
+        Hotel
+    Budget
+        Savings
+    Activities
+
+NOTES:
+- The `mindmap NAME` line makes the central topic; each indented line is a branch of the line above it.
+- Do not add `connect` lines: parent to child links are made for you.
+- Each topic has one parent only; never link a child back up.
+- Keep topics as short names; leave out styles and layout settings.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

@@ -1,0 +1,63 @@
+DDN RECIPE canvas.bmc@1: Business model canvas
+USE FOR: How does this business make money?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+element kp as note : Key partners
+element ka as note : Key activities
+element kr as note : Key resources
+element vp as note : Value propositions
+element cr as note : Customer relationships
+element ch as note : Channels
+element cs as note : Customer segments
+element cost as note : Cost structure
+element rev as note : Revenue streams
+
+view Coffee cart as canvas.bmc@1
+    with
+        projection.options
+            panels
+                item
+                    target kp
+                    kind text
+                item
+                    target ka
+                    kind text
+                item
+                    target kr
+                    kind text
+                item
+                    target vp
+                    kind text
+                item
+                    target cr
+                    kind text
+                item
+                    target ch
+                    kind text
+                item
+                    target cs
+                    kind text
+                item
+                    target cost
+                    kind text
+                item
+                    target rev
+                    kind text
+    use kp
+    use ka
+    use kr
+    use vp
+    use cr
+    use ch
+    use cs
+    use cost
+    use rev
+
+NOTES:
+- The nine elements must have exactly these ids: kp ka kr vp cr ch cs cost rev. List all nine under `panels`, each with `kind text`.
+- The element title is the block heading. Positions are automatic: do not set them.
+- Text inside a block: give its element `metadata.x_record.id` (same id) and `metadata.x_record.items` with `item` then `id NOTE`; declare the note as a `note` with `with` / `id NOTE`.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

@@ -1,0 +1,51 @@
+TITLE: Project schedule (Gantt)
+USE FOR: What has to be done, when, and how far along is each task?
+EXAMPLE:
+version ddn-next-1
+
+element Choose the venue as record
+    with
+        metadata.x_record.id a1
+        metadata.x_record.label "Choose the venue"
+        metadata.x_record.start "2026-10-05"
+        metadata.x_record.end "2026-10-09"
+        metadata.x_record.progress 100
+element Send invitations as record
+    with
+        metadata.x_record.id a2
+        metadata.x_record.label "Send invitations"
+        metadata.x_record.start "2026-10-08"
+        metadata.x_record.end "2026-10-16"
+        metadata.x_record.progress 60
+element Book the caterer as record
+    with
+        metadata.x_record.id a3
+        metadata.x_record.label "Book the caterer"
+        metadata.x_record.start "2026-10-12"
+        metadata.x_record.end "2026-10-23"
+        metadata.x_record.progress 20
+element Open day as record
+    with
+        metadata.x_record.id a4
+        metadata.x_record.label "Open day"
+        metadata.x_record.start "2026-10-26"
+        metadata.x_record.end "2026-10-27"
+        metadata.x_record.progress 0
+
+view Plan as timeline.gantt@1
+    with
+        projection.options
+            records
+                item Choose the venue
+                item Send invitations
+                item Book the caterer
+                item Open day
+            today "2026-10-14"
+    use Choose the venue
+    use Send invitations
+    use Book the caterer
+    use Open day
+NOTES:
+- Each task is a `record` element with metadata x_record: id, label, start, end (YYYY-MM-DD), progress (0 to 100).
+- List the tasks in `records` under `projection.options`, then `use` each one. `today` draws a date line (optional).
+- A task with no end date is a milestone.

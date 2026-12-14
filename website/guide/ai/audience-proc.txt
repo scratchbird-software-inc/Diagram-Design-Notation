@@ -1,0 +1,24 @@
+DDN DIAGRAM TYPES FOR: Projects and processes
+Steps, schedules and who does what, for managers and teams.
+
+PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
+
+* bpmn.basic@1 - Business process: Shows a business process with tasks, choices and who does them.
+  bpmn.choreography@1 - Business exchange: Shows the messages two or more companies swap, in order.
+  bpmn.conversation@1 - Business conversation: Shows which companies talk about what.
+  bpmn.process@1 - Business process, full: The full set of business-process symbols.
+  cmmn.basic@1 - Case work: Shows work that has no fixed order, such as a legal or care case.
+  cmmn.complete@1 - Case work, full: The full set of case-work symbols.
+  epc.basic@1 - Event-driven process: Shows a process as events and the functions they trigger.
+  epc.complete@1 - Event-driven process, with owners: The same, with the people, systems and data each function uses.
+* fishbone.basic@1 - Cause and effect: Lists the possible causes of a problem on branches, like a fish skeleton.
+* flow.basic@1 - Flowchart: Shows the steps of a job and the choices along the way.
+  flow.documented@2 - Documented flowchart: A flowchart that also names who does each step and which papers it uses.
+  flow.iso5807@1 - Standard flowchart: A flowchart drawn with the classic ISO symbols.
+  pert.cpm@1 - Critical path: Finds the chain of tasks that sets the earliest finish date.
+  timeline.basic@1 - Timeline: Puts events in the order they happened or will happen.
+* timeline.gantt@1 - Project schedule (Gantt): Shows each task as a bar on a calendar, with who and when.
+  uml.activity@1 - Activity flow: Shows the steps of a job, including steps done side by side.
+  uml.activity@2 - Activity flow, newer rules: The same, checked against newer rules.
+  vsm.basic@1 - Value stream: Shows each step from order to delivery, to find waste and delay.
+  wbs.tree@1 - Work breakdown: Splits a big job into smaller pieces of work.

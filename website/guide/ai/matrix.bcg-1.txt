@@ -1,0 +1,52 @@
+DDN RECIPE matrix.bcg@1: Growth and share grid
+USE FOR: Which of our products grow fast, and which have a big share of their market?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Portfolio as matrix.bcg@1
+    with
+        projection.options
+            rows
+                item Fast growth
+                item Slow growth
+            columns
+                item High share
+                item Low share
+            relation assoc
+    element Fast growth as record
+        with
+            metadata
+                x_category
+                    axis "growth"
+                    level "high"
+    element Slow growth as record
+        with
+            metadata
+                x_category
+                    axis "growth"
+                    level "low"
+    element High share as record
+        with
+            metadata
+                x_category
+                    axis "share"
+                    level "high"
+    element Low share as record
+        with
+            metadata
+                x_category
+                    axis "share"
+                    level "low"
+    connect Fast growth to High share as assoc : Sparkling tea
+    connect Slow growth to High share as assoc : Classic cola
+    connect Fast growth to Low share as assoc : Nitro kombucha
+    connect Slow growth to Low share as assoc : Plain water
+
+NOTES:
+- The view needs `relation assoc` under `projection.options`; without it nothing is drawn.
+- Declare four `record` elements as axes (metadata x_category: axis growth or share, level high or low). List the two growth rows and two share columns in `rows` and `columns`.
+- Each product is a `connect` from a growth row to a share column, `as assoc`, with the product name as the label.
+- Exactly two rows and two columns. Do not add quadrant names or advice: the grid only holds what you declare.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

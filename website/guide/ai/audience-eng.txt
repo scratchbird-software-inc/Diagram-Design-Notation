@@ -1,0 +1,39 @@
+DDN DIAGRAM TYPES FOR: Engineering and systems
+Systems, safety and control, for engineers.
+
+PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
+
+  event.tree@1 - Event tree: Follows an event forward through the outcomes that could result.
+* fault.tree@1 - Fault tree: Works backwards from a failure to the causes that could produce it.
+  fbd.basic@1 - Function blocks: Shows control logic as blocks wired together.
+  idef0.basic@1 - Function model: Shows what a process does, with its inputs, outputs, controls and tools.
+* ladder.basic@1 - Ladder logic: Shows control logic as rungs, as used in factory controllers.
+  msc.basic@1 - Message chart: Shows messages passed between parts, in order, as used in telecoms.
+* petri.basic@1 - Petri net: Shows how tokens move between places, to study what can happen.
+* requirements.basic@1 - Requirements: Lists what a product must do and how each need is met.
+  sdl.basic@1 - Telecom behaviour: Shows how a system reacts to signals, as used in telecoms.
+  sdl.process@1 - Telecom process: Shows one process of such a system in detail.
+  sysml.activity@1 - System steps: Shows the steps a system takes.
+* sysml.bdd@1 - System blocks: Shows the parts a system is made of.
+  sysml.bdd@2 - System blocks, newer rules: The same, checked against newer rules.
+  sysml.ibd@1 - Inside a block: Shows how the parts of one block connect.
+  sysml.ibd@2 - Inside a block, newer rules: The same, checked against newer rules.
+  sysml.package@1 - Model folders: Shows how a model is split into folders.
+  sysml.parametric@1 - Equations: Shows the formulas that tie a system’s values together.
+  sysml.parametric@2 - Equations, newer rules: The same, checked against newer rules.
+  sysml.requirements@1 - System requirements: Shows what a system must do, and which part meets each need.
+  sysml.sequence@1 - System messages: Shows messages between parts of a system, in order.
+  sysml.statemachine@1 - System states: Shows the states of a system and what changes them.
+  sysml.usecase@1 - System users: Shows who uses a system and for what.
+  uaf.actualresources@1 - UAF: real resources: Shows the real resources in use, not the plan.
+  uaf.dictionary@1 - UAF: dictionary: Lists the terms used in the model.
+  uaf.operational@1 - UAF: operations: Shows what an organisation does and who does it.
+  uaf.personnel@1 - UAF: people: Shows the roles, skills and posts needed.
+  uaf.projects@1 - UAF: projects: Shows projects and what each delivers.
+  uaf.resources@1 - UAF: resources: Shows the resources a plan needs.
+  uaf.security@1 - UAF: security: Shows security needs and the controls that meet them.
+  uaf.services@1 - UAF: services: Shows the services that are offered and used.
+  uaf.standards@1 - UAF: standards: Shows the standards that apply.
+  uaf.strategic@1 - UAF: strategy: Shows goals and the abilities needed to reach them.
+  uaf.summary@1 - UAF: summary: Gives an overview of the whole model.
+  uaf.systems@1 - UAF: systems: Shows the systems and how they connect.

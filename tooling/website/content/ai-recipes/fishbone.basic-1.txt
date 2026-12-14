@@ -1,0 +1,23 @@
+TITLE: Cause and effect
+USE FOR: What could be causing this problem?
+EXAMPLE:
+version ddn-next-1
+
+view Late deliveries as fishbone.basic@1
+    element Parcels arrive late as quality.effect
+    element People as quality.category
+    element Equipment as quality.category
+    element Roads as quality.category
+    element Too few drivers as quality.cause
+    element Van breaks down as quality.cause
+    element Heavy traffic as quality.cause
+    connect People to Parcels arrive late as quality.cause
+    connect Equipment to Parcels arrive late as quality.cause
+    connect Roads to Parcels arrive late as quality.cause
+    connect Too few drivers to People as quality.cause
+    connect Van breaks down to Equipment as quality.cause
+    connect Heavy traffic to Roads as quality.cause
+NOTES:
+- One `quality.effect` (the problem), 1 to 12 `quality.category` branches, then `quality.cause` items.
+- Every link points toward the problem: `connect CAUSE to PARENT as quality.cause`, where PARENT is a category, another cause, or the effect.
+- Up to four levels of cause. No loops. The picture shows possible causes, not proof.

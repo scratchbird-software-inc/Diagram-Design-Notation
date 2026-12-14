@@ -1,0 +1,50 @@
+DDN RECIPE matrix.raci@1: RACI chart
+USE FOR: Shows who does, approves, is asked, or is told for each task.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view launch as matrix.raci@1
+    with
+        projection.options
+            rows
+                item Plan
+                item Test
+            columns
+                item Ann
+                item Bo
+            relation analysis.assignment
+            value metadata.x_assignment.code
+    element Plan as analysis.task : Write plan
+    element Test as analysis.task : Run tests
+    element Ann as analysis.role : Ann
+    element Bo as analysis.role : Bo
+    connect Plan to Ann as analysis.assignment
+        with
+            metadata
+                x_assignment
+                    code R
+    connect Plan to Bo as analysis.assignment
+        with
+            metadata
+                x_assignment
+                    code A
+    connect Test to Bo as analysis.assignment
+        with
+            metadata
+                x_assignment
+                    code R
+    connect Test to Ann as analysis.assignment
+        with
+            metadata
+                x_assignment
+                    code A
+
+NOTES:
+- Roles: analysis.task for rows, analysis.role for columns; relation analysis.assignment.
+- Each assignment carries one letter in metadata x_assignment code: R, A, C or I.
+- Every task needs exactly one A and at least one R, or the check fails.
+- The projection.options block must list rows and columns by element name.
+- Leave out unused letters; a blank cell is fine.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

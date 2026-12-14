@@ -1,0 +1,27 @@
+TITLE: Flowchart
+USE FOR: What are the steps of a job, and where does it branch?
+EXAMPLE:
+version ddn-next-1
+
+view Refund as flow.basic@1
+    element Request received as flow.start
+        with
+            content.form definition
+    element Check the receipt as flow.process
+    element Receipt valid? as flow.decision
+    element Pay the refund as flow.process
+    element Send rejection note as flow.process
+    element Done as flow.end
+        with
+            content.form definition
+    connect Request received to Check the receipt as flow.next
+    connect Check the receipt to Receipt valid? as flow.next
+    connect Receipt valid? to Pay the refund as flow.next : yes
+    connect Receipt valid? to Send rejection note as flow.next : no
+    connect Pay the refund to Done as flow.next
+    connect Send rejection note to Done as flow.next
+NOTES:
+- Roles: flow.start, flow.process, flow.decision, flow.end (also flow.io, flow.document, flow.subprocess).
+- Join steps with `connect A to B as flow.next`; label the branches of a decision after the colon (yes, no).
+- Give flow.start and flow.end `with` / `content.form definition`, as shown.
+- Quote a name that contains words such as as, from, to or at.

@@ -1,0 +1,26 @@
+TITLE: State diagram
+USE FOR: Shows the stages something passes through and what moves it to the next stage.
+EXAMPLE:
+version ddn-next-1
+
+view order as state.flat@1
+    element Start as state.initial
+    element Placed as state.state : Placed
+    element Shipped as state.state : Shipped
+    element Done as state.final
+    connect Start to Placed as state.transition
+    connect Placed to Shipped as state.transition : pay
+        with
+            metadata
+                x_transition
+                    event pay
+    connect Shipped to Done as state.transition : deliver
+        with
+            metadata
+                x_transition
+                    event deliver
+NOTES:
+- Roles: state.initial (exactly one), state.state, state.final.
+- Relation: state.transition. Every transition except the one leaving state.initial needs an event in metadata x_transition.
+- Every state must be reachable from the start and lead to a final state.
+- Do not nest states inside states in this type.

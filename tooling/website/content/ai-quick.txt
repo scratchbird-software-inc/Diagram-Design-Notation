@@ -1,0 +1,22 @@
+DDN QUICK CARD — write a DDN diagram (ddn-next-1)
+For AI assistants with a small context window. This card is about 1 page. Read it, pick a type, fetch one recipe, write the file.
+
+STEPS
+1. Choose the diagram type that fits the request from the audience lists below. Each line is: PROFILE-ID - name.
+2. Fetch that type's recipe (one real, verified example plus a few notes). Its address is the folder address below, then the PROFILE-ID with @ changed to a dash, then .txt. Folder: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/ . Example: uml.sequence@1 is at https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/uml.sequence-1.txt
+3. Copy the example. Replace names and values with the user's facts. Keep the structure.
+4. Return only the .ddn text, unless the user asks for an explanation.
+
+RULES THAT ALWAYS HOLD
+- UTF-8 text. Four spaces for each level of indentation. No tabs. One statement per line. A line that is indented deeper belongs to the line above it.
+- The first line is: version ddn-next-1
+- A diagram is a view: view NAME as PROFILE-ID : Title
+- Things in it: element NAME as ROLE : Title
+- Links: connect A to B as RELATION : label
+- Settings go in an indented block called with, under the thing they change.
+- Names are case-sensitive. A name may contain spaces. Put quotes around a name that contains as, from, to, at, named, using, or punctuation.
+- Use only the facts the user gave. Leave out what you do not know. Do not invent data to fill a picture. Leave settings at their defaults unless asked.
+- Use only roles, relations and settings that appear in the recipe or in the full reference.
+
+IF THE TYPE HAS NO RECIPE YET
+Use the full reference, which covers every type: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt (large, about 270 KB; search it for the PROFILE-ID).

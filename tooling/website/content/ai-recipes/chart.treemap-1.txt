@@ -1,0 +1,40 @@
+TITLE: Treemap
+USE FOR: Show how a total splits into parts, as boxes sized by amount.
+EXAMPLE:
+version ddn-next-1
+
+data Storage
+    with
+        columns
+            item
+                id path
+                type text
+            item
+                id gb
+                type number
+        rows
+            item
+                item sales.orders
+                item 40
+            item
+                item sales.customers
+                item 20
+            item
+                item ops.logs
+                item 30
+            item
+                item ops.metrics
+                item 10
+
+view Disk as chart.treemap@1 : Disk used by table
+    with
+        projection.options
+            records Storage
+            mark treemap
+            x path
+            y gb
+NOTES:
+- x holds dotted paths: the first part is the group, the next the item (at most 3 parts), e.g. sales.orders.
+- y holds the size; it must be a number column and not negative.
+- A path cannot also be the parent of another path. Do not pre-add totals; group sizes are summed.
+- Do not add a series or aggregate setting; treemap uses x and y only.

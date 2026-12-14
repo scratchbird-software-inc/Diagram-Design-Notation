@@ -1,0 +1,29 @@
+DDN RECIPE wireframe.ui@1: Screen wireframe
+USE FOR: Sketches the controls on one screen so people can agree on the layout before it is built.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view settings as wireframe.ui@1
+    with
+        regions
+            item
+                id SettingsArea
+                name Settings
+                scope Settings
+                members
+                    item Name
+                    item Notify
+                    item Save
+    element Settings as ui.frame : Settings
+    element Name as ui.input : Display name
+    element Notify as ui.checkbox : Email notifications
+    element Save as ui.button : Save
+
+NOTES:
+- Roles: ui.frame (the screen), ui.label, ui.input, ui.checkbox, ui.button, ui.list, ui.image.
+- Each control must be listed under `members` of the region whose `scope` is the ui.frame; otherwise a warning appears.
+- Names in `scope` and `item` must match the element names exactly.
+- A wireframe only draws; do not add behaviour or links.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

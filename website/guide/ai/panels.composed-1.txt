@@ -1,0 +1,69 @@
+DDN RECIPE panels.composed@1: Dashboard of panels
+USE FOR: Put several finished diagrams on one screen.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+data Sales
+    with
+        columns
+            item
+                id month
+                type text
+            item
+                id orders
+                type number
+        rows
+            item
+                item Jan
+                item 120
+            item
+                item Feb
+                item 95
+            item
+                item Mar
+                item 140
+
+view OrdersBar as chart.basic@1 : Orders per month
+    with
+        projection.options
+            records Sales
+            mark bar
+            x month
+            y orders
+
+view OrdersLine as chart.basic@1 : Trend
+    with
+        projection.options
+            records Sales
+            mark line
+            x month
+            y orders
+
+view Dashboard as panels.composed@1 : Sales dashboard
+    with
+        projection.options
+            columns 2
+            panels
+                item
+                    target OrdersBar
+                    kind view
+                    layout
+                        row 0
+                        column 0
+                    title Bars
+                item
+                    target OrdersLine
+                    kind view
+                    layout
+                        row 0
+                        column 1
+                    title Trend
+
+NOTES:
+- Each panel is an item that points at another view in the same file: target VIEWNAME, kind view, then a title.
+- Declare the panel views first (any chart or diagram), then the panels view.
+- columns sets how many panels per row; layout row and column (from 0) place each panel.
+- target must name an existing view; a wrong name is an error. Do not copy the data into the panel.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

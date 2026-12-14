@@ -1,0 +1,30 @@
+TITLE: Requirements trace
+USE FOR: Shows which requirements are met by what, and which tests check them.
+EXAMPLE:
+version ddn-next-1
+
+view trace as requirements.basic@1
+    element R1 as req.requirement : Login
+        with
+            content.statement Users must log in before seeing their orders.
+            metadata
+                x_diagram
+                    code REQ-01
+                    text Users must log in before seeing their orders.
+    element R2 as req.requirement : Hashed passwords
+        with
+            content.statement Passwords must be stored hashed.
+            metadata
+                x_diagram
+                    code REQ-02
+                    text Passwords must be stored hashed.
+    element Login as req.implementation : Login page
+    element T1 as req.test : Login test
+    connect R2 to R1 as req.derives
+    connect Login to R1 as req.satisfies
+    connect T1 to R1 as req.verifies
+NOTES:
+- Roles: req.requirement, req.implementation, req.test.
+- Relations: req.satisfies (implementation to requirement), req.verifies (test to requirement), req.derives (requirement to requirement).
+- Each requirement needs a code and text in metadata x_diagram, and a content.statement.
+- Implementations and tests need only a title.

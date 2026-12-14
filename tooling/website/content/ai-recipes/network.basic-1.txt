@@ -1,0 +1,20 @@
+TITLE: Network bus diagram
+USE FOR: Which machines and devices share the same network.
+EXAMPLE:
+version ddn-next-1
+
+view Office as network.basic@1 : Office network
+    element Office LAN as network.bus
+    element Router as router
+    element Switch as network.switch : Main switch
+    element Files as network.server : File server
+    element Backup as network.server : Backup server
+    connect Router to Office LAN as network.attaches
+    connect Switch to Office LAN as network.attaches
+    connect Files to Office LAN as network.attaches
+    connect Backup to Office LAN as network.attaches
+NOTES:
+- Roles: network.bus (the shared line), network.switch, network.server, router. Also network.rack.
+- Every attachment is `connect DEVICE to BUS as network.attaches`: one end must be a bus or a declared port.
+- Commonest mistake: connecting device to device (switch to router). That is rejected; attach each to the bus.
+- Leave out icons and asset files.

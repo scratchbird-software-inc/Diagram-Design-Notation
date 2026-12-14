@@ -1,0 +1,48 @@
+TITLE: Record table
+USE FOR: What the values are for each record, as a plain table.
+EXAMPLE:
+version ddn-next-1
+
+element North as object : North region
+    with
+        metadata
+            x_record
+                sales 120
+                staff 8
+element South as object : South region
+    with
+        metadata
+            x_record
+                sales 95
+                staff 6
+element West as object : West region
+    with
+        metadata
+            x_record
+                sales 140
+                staff 9
+view Regions as table.records@1 : Sales by region
+    with
+        projection.options
+            records
+                item North
+                item South
+                item West
+            columns
+                item
+                    id title
+                    path title
+                    label Region
+                item
+                    id sales
+                    path metadata.x_record.sales
+                    label Sales
+                item
+                    id staff
+                    path metadata.x_record.staff
+                    label Staff
+NOTES:
+- Each row is an element; its values go under `metadata` / `x_record`. The view lists the rows in `records` and the columns in `columns`.
+- A column needs id, path and label. Use `title` for the element's own title, or `metadata.x_record.NAME` for a value.
+- Missing values are an error by default; give every row every value.
+- The view has no elements of its own: the rows are declared at file level.

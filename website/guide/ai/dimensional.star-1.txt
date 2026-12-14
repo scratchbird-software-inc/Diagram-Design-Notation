@@ -1,0 +1,22 @@
+DDN RECIPE dimensional.star@1: Star schema diagram
+USE FOR: Which measured facts exist and which dimensions they can be sliced by.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Retail as dimensional.star@1 : Retail sales
+    element Sales as fact
+    element DateDim as dimension : Date
+    element ProductDim as dimension : Product
+    element StoreDim as dimension : Store
+    connect Sales to DateDim as ref
+    connect Sales to ProductDim as ref
+    connect Sales to StoreDim as ref
+
+NOTES:
+- Roles: fact (centre), dimension (around it), bridge. A fact connects to each dimension as `ref`; without marks it draws many at the fact, one at the dimension.
+- A connect label on a ref names a role-playing dimension (for example "order date").
+- Layout is a star by default; do not set one.
+- Leave out measures, keys and hierarchy levels unless the user gave them.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
