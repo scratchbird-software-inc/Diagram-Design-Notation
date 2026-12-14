@@ -1,6 +1,6 @@
 # Complete DDN profile coverage
 
-The complete distribution contains all 167 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
+The complete distribution contains all 168 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
 
 Every row is exercised by maintained tests for new-dialect source decoding, structural and semantic verification, defaults and finite projection geometry; every row is also exercised in Chromium with real worker transport and offline SVG capture. A separate authoring test creates an empty draft, adds its first primary item, and checks undo/redo. Family-specific tests cover notation, transformations, calculations and invalid inputs beyond these per-profile smoke checks.
 
@@ -85,6 +85,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `railroad.syntax@1` | graph | 1 | 0 | [Scope and exclusions](../../website/reference/profiles/railroad-syntax-1.html) |
 | `kanban.board@1` | graph | 2 | 0 | [Scope and exclusions](../../website/reference/profiles/kanban-board-1.html) |
 | `flow.metrics@1` | graph | 1 | 0 | [Scope and exclusions](../../website/reference/profiles/flow-metrics-1.html) |
+| `resource.load@1` | graph | 2 | 0 | [Scope and exclusions](../../website/reference/profiles/resource-load-1.html) |
 | `panels.pyramid@1` | panels | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/panels-pyramid-1.html) |
 | `panels.venn@1` | panels | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/panels-venn-1.html) |
 | `uml.sequence@1` | sequence | 5 | 1 | [Scope and exclusions](../../website/reference/profiles/uml-sequence-1.html) |

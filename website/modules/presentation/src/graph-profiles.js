@@ -5,6 +5,7 @@ import { projectNativeGraph } from './graph-native.js';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { parseRailroad } from '../../profiles/src/railroad.js';
 import { computeFlow, formatDay } from '../../profiles/src/flow-metrics.js';
+import { computeLoad, formatUnits } from '../../profiles/src/resource-load.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
@@ -1173,6 +1174,156 @@ function flowMetrics(entries, frame, viewProperties, view) {
     return out;
 }
 /**
+ * resource.load@1 (catalogue C054): one row for each resource (container), in source order; the assignments (objects) indented under it
+ * are bars across the buckets (columns) they touch, stacked in lanes when they share a bucket; under the bars, a load strip with the
+ * load of each bucket. The figures come from computeLoad (the rules are in RESOURCE-LOAD-RULES.md); every other number is a fixed
+ * constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in
+ * rendering-resource-load.md. A load over capacity is drawn in a red-outlined pill, a load of zero muted. Notes stand to the right.
+ */
+function resourceLoad(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const byRef = new Map(nodes.map(e => [refKey(e.definition.ref), e])), owned = new Set();
+    const resourcesIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const inputs = resourcesIn.map(resource => {
+        const x = object(metadata(resource.definition.record, 'x_load'));
+        const assignments = memberRecords(resource, all).map(m => byRef.get(refKey(m.ref))).filter((e) => !!e && e.definition.record.role === 'object').map(card => {
+            const a = object(metadata(card.definition.record, 'x_load')), key = refKey(card.definition.ref);
+            owned.add(key);
+            return { key, title: titleOf(card.definition.record), from: a.from, to: a.to, amount: a.amount };
+        });
+        return { key: refKey(resource.definition.ref), title: titleOf(resource.definition.record), capacity: x.capacity, unit: x.unit, assignments };
+    });
+    const looseIn = nodes.filter(n => n.definition.record.role === 'object' && !owned.has(refKey(n.definition.ref)));
+    const load = computeLoad(inputs, looseIn.map(n => ({ key: refKey(n.definition.ref), title: titleOf(n.definition.record) })), options.bucket, options.range_start, options.range_end);
+    const LABEL_W = 200, PLOT_GAP = 8, BAR_PAD = 2, STRIP = 24, ink = '#1e293b', rule = '#cbd5e1', muted = { opacity: .7 }, warn = '#b91c1c';
+    const BW = load.bucket === 'month' ? 60 : 44, n = load.buckets.length;
+    const left = frame.x + 20, top = frame.y + 64, PX = left + LABEL_W + PLOT_GAP, plotRight = PX + n * BW;
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const out = [];
+    const owner = resourcesIn[0] ?? nodes[0];
+    const rowsTop = top + 34;
+    const rows = load.resources.map((resource, k) => {
+        const entry = resourcesIn[k];
+        const bars = resource.assignments.filter(a => a.status === 'ok').map(a => ({ entry: byRef.get(a.key), a, lines: wrap(a.title, (a.last - a.first + 1) * BW - 2 * BAR_PAD - 12, 11) }));
+        const laneHeight = [];
+        for (const bar of bars)
+            laneHeight[bar.a.lane] = Math.max(laneHeight[bar.a.lane] ?? 0, 8 + 14 * bar.lines.length);
+        const lanesH = Math.max(26, laneHeight.reduce((sum, h) => sum + h + 4, 0));
+        const titleLines = wrap(resource.title, LABEL_W - 8, 13);
+        const caption = resource.capacity === undefined ? 'capacity missing' : `capacity ${formatUnits(resource.capacity)}${resource.unit ? ' ' + resource.unit : ''}`;
+        const captionLines = wrap(caption, LABEL_W - 8, 11);
+        const labelH = 20 + 18 * (titleLines.length - 1) + 16 + 14 * (captionLines.length - 1) + 8;
+        return { entry, resource, bars, laneHeight, lanesH, titleLines, captionLines, height: Math.max(lanesH + 4 + 2 + STRIP, labelH), y: 0 };
+    });
+    let y = rowsTop;
+    for (const r of rows) {
+        r.y = y;
+        y += r.height + 10;
+    }
+    const rowsBottom = rows.length ? y - 10 : rowsTop;
+    // The header and the grid.
+    if (owner && !n) {
+        out.push(mark(owner, view, 'load-grid', { x: left, y: top, width: LABEL_W, height: 24 }, [label('No time range to show: add assignments with from and to dates, or set range_start and range_end.', left, top + 16, 14, ink)], 'No time range'));
+    }
+    else if (owner) {
+        const prims = [];
+        let previousYear = '';
+        load.buckets.forEach((b, i) => {
+            const x = PX + i * BW, date = formatDay(b.start), year = date.slice(0, 4);
+            prims.push(line([x, top + 14], [x, rowsBottom], rule, 1));
+            if (year !== previousYear) {
+                prims.push(label(year, x + 2, top + 10, 10, ink, muted));
+                previousYear = year;
+            }
+            prims.push(label(load.bucket === 'month' ? date.slice(5, 7) : date.slice(5), x + BW / 2, top + 26, 10, ink, { ...muted, 'text-anchor': 'middle' }));
+        });
+        prims.push(line([plotRight, top + 14], [plotRight, rowsBottom], rule, 1));
+        out.push(mark(owner, view, 'load-grid', { x: PX, y: top, width: n * BW, height: rowsBottom - top }, prims, `Load by ${load.bucket}, from ${formatDay(load.buckets[0].start)}`));
+    }
+    // One row for each resource: its label, the rule under it and the load strip.
+    const bucketWord = load.bucket;
+    for (const r of rows) {
+        const prims = [];
+        r.titleLines.forEach((t, j) => { if (t)
+            prims.push(label(t, left, r.y + 20 + 18 * j, 13, ink, { 'font-weight': 600 })); });
+        const captionTop = r.y + 20 + 18 * (r.titleLines.length - 1) + 16;
+        r.captionLines.forEach((t, j) => prims.push(label(t, left, captionTop + 14 * j, 11, ink, muted)));
+        prims.push(line([left, r.y + r.height + 5], [Math.max(plotRight, left + LABEL_W), r.y + r.height + 5], rule, 1));
+        const stripY = r.y + 4 + r.lanesH + 2;
+        let over = 0;
+        r.resource.loads.forEach((value, i) => {
+            const x = PX + i * BW, cx = x + BW / 2, text = formatUnits(value), isOver = r.resource.capacity !== undefined && value > r.resource.capacity;
+            if (isOver) {
+                over++;
+                const pill = rounded({ x: x + 3, y: stripY + 2, width: BW - 6, height: 20 }, warn, warn, 10, 1.5);
+                prims.push({ ...pill, paint: { ...pill.paint, 'fill-opacity': .15 } }, label(text, cx, stripY + 16, 11, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+            }
+            else
+                prims.push(label(text, cx, stripY + 16, 11, ink, value === 0 ? { ...muted, 'text-anchor': 'middle' } : { 'text-anchor': 'middle' }));
+        });
+        out.push(changed(r.entry, { x: left, y: r.y, width: LABEL_W + PLOT_GAP + n * BW, height: r.height }, prims, `${r.resource.title}: ${r.resource.capacity === undefined ? 'capacity missing' : 'capacity ' + formatUnits(r.resource.capacity)}${over ? `, over capacity in ${over} ${bucketWord === 'day' ? 'days' : bucketWord + 's'}` : ''}`));
+    }
+    // The assignments: one bar each, in the lane the load module gave it.
+    for (const r of rows) {
+        const laneTop = [];
+        let acc = r.y + 4;
+        r.laneHeight.forEach((h, k) => { laneTop[k] = acc; acc += h + 4; });
+        for (const bar of r.bars) {
+            const h = r.laneHeight[bar.a.lane], b = { x: PX + bar.a.first * BW + BAR_PAD, y: laneTop[bar.a.lane], width: (bar.a.last - bar.a.first + 1) * BW - 2 * BAR_PAD, height: h };
+            const prims = [box(b, '#dbeafe', '#2563eb', 1)];
+            bar.lines.forEach((t, j) => { if (t)
+                prims.push(label(t, b.x + 6, b.y + 15 + 14 * j, 11, ink)); });
+            out.push(changed(bar.entry, b, prims, `${bar.a.title}: ${formatDay(bar.a.from)} to ${formatDay(bar.a.to)}, ${formatUnits(bar.a.amount)} per ${load.bucket}`));
+        }
+    }
+    // The key, then what is not drawn.
+    let below = rowsBottom;
+    if (owner && n && rows.length) {
+        const pill = rounded({ x: left, y: rowsBottom + 12, width: 36, height: 20 }, warn, warn, 10, 1.5);
+        out.push(mark(owner, view, 'load-key', { x: left, y: rowsBottom + 12, width: 120, height: 20 }, [{ ...pill, paint: { ...pill.paint, 'fill-opacity': .15 } }, label('over capacity', left + 44, rowsBottom + 26, 11, ink)], 'Key: a red outline means the load is over capacity'));
+        below = rowsBottom + 32;
+    }
+    const listed = [];
+    for (const node of looseIn)
+        listed.push({ node, text: `${titleOf(node.definition.record)} (no resource)` });
+    for (const r of rows)
+        for (const a of r.resource.assignments) {
+            const node = byRef.get(a.key);
+            if (!node)
+                continue;
+            if (a.status === 'invalid')
+                listed.push({ node, text: `${a.title} (check its dates and amount)` });
+            else if (a.status === 'outside')
+                listed.push({ node, text: `${a.title} (outside the range)` });
+        }
+    listed.forEach(({ node, text }, i) => {
+        const yy = below + 28 + i * 22;
+        out.push(changed(node, { x: left, y: yy - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: yy - 10, width: 10, height: 10 }, 'none', '#94a3b8', 1.2), label(text, left + 16, yy, 13, ink)], titleOf(node.definition.record)));
+    });
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: Math.max(plotRight, left + LABEL_W) + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+/**
  * git.history@1 (item 1.12e): one lane per branch (first appearance, main first), commits in source
  * order left to right, each joined to the previous commit on its branch. Columns are as wide as their
  * commit's title so titles never overlap. assoc connectors are branch-off and merge arrows routed with
@@ -2037,6 +2188,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(kanban(entries, all, frame), profile), diagnostics, unavailable };
     if (profile === 'flow.metrics@1')
         return { entries: resolvedText(flowMetrics(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'resource.load@1')
+        return { entries: resolvedText(resourceLoad(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')
         return { entries: resolvedText(packet(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'cynefin.domains@1')

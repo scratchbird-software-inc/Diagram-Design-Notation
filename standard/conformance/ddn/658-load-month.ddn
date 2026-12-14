@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::r" as "container"
+    with
+        id "conf::r"
+        title "Helena Ortiz"
+        metadata
+            x_load
+                capacity 100
+                unit "%"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Launch planning"
+        metadata
+            x_load
+                from "2026-01-12"
+                to "2026-02-27"
+                amount 80
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Partner programme"
+        metadata
+            x_load
+                from "2026-02-10"
+                to "2026-04-15"
+                amount 40
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "Month buckets, with capacity as a percentage"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+        projection
+            options
+                bucket "month"
+        background
+            color "#ffffff"

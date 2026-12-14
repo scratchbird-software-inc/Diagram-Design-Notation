@@ -781,7 +781,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 167 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 168 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -949,6 +949,7 @@ event.model@1 graph E61 L61 opts_ddn@1 R325,R326
 railroad.syntax@1 graph E62 L13 opts_ddn@1 R327,R328
 kanban.board@1 graph E59 L13 opts_ddn@1 R329,R330,R331
 flow.metrics@1 graph E57 L13 opts_flow.metrics@1 R332,R333,R334
+resource.load@1 graph E59 L13 opts_resource.load@1 R335,R336,R337
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -1409,6 +1410,9 @@ R331 A column with more cards than its WIP limit draws its count as "cards / lim
 R332 The view option cutoff (a date, YYYY-MM-DD) is the observation cutoff and is required: every figure is as of that day (DDN-FLOW-CUTOFF when it is missing: an error in a review, a warning while the file is a draft). The option window_start is the first day of the throughput window; by default it is the earliest arrival (or, with no arrivals, the earliest date written).
 R333 Each work item is an element (object) with x_flow arrived, started and finished (dates, each optional) and an optional class. Status is derived: waiting (arrived, not started), in progress (started, not finished), done (finished). A finished date without a started date, a finish before the start, two finish dates, or a date that is not a real calendar date gives error DDN-FLOW-DATES. An item with a date after the cutoff is ignored (not counted, not drawn) with warning DDN-FLOW-AFTERCUTOFF.
 R334 Four tiles: WIP (items in progress at the cutoff), Throughput (items finished in the window, with the window length in days), Average cycle time (finished minus started, in whole days, over items finished in the window, one decimal, half up; n/a with none) and Oldest age (cutoff minus started, in days, of the oldest item in progress, with its title). Below them is one bar per item in the order written on a shared day axis; the colour follows class.
+R335 Each resource is a container with x_load.capacity (a number of units per bucket, required; for example 40 hours a week, or 100 for percent) and an optional x_load.unit label. Resources are drawn one row each in the order written. An element indented under a resource is an assignment of it (written without as, it is an object); the same assignment under two resources, or at the top level, is the error DDN-LOAD-DATES.
+R336 Each assignment (object) has x_load.from and x_load.to (dates, YYYY-MM-DD, both days included) and x_load.amount (units per bucket while active). The view options are bucket (day, week starting Monday, or month; default week), range_start and range_end (dates; default the earliest from and the latest to). A bucket of a resource has a load: the sum of the amounts of every assignment that overlaps the bucket. An assignment counts fully in every bucket it touches; nothing is pro-rated.
+R337 A load above capacity is the warning DDN-LOAD-OVER (it names the resource and the bucket) and is drawn in a red-outlined pill; a load within capacity is plain; a load of zero is muted. An unreal date, a to before the from, a capacity or amount that is not a number, an unknown bucket, a range ending before it starts, or more than 60 buckets is the error DDN-LOAD-DATES; so is something that is only missing (a capacity, a from, a to, an amount, or the resource of an assignment) in a review, while as a draft it is a warning. An assignment partly or wholly outside the stated range is clipped to it: the warning DDN-LOAD-RANGE.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1764,7 +1768,7 @@ meta_analysis.task=meta_cmmn.task+{x_estimate:num}
 meta_api=meta_msc.hmscref+{x_chen:partial_x_chen_object;x_instance:partial_x_instance_object;x_states:meta_x_states_object}
 meta_c4.person=meta_em.view+{x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_cmmn.task=meta_dfd.store+{x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object}
-meta_container=meta_api+{x_grid:partial_x_grid_container;x_kanban:partial_x_kanban_container}
+meta_container=meta_api+{x_grid:partial_x_grid_container;x_kanban:partial_x_kanban_container;x_load:partial_x_load_container}
 meta_dfd.store={x_requirement:partial_x_requirement_object;x_record:typed_metadata;x_category:partial_x_category_object;x_diagram:meta_x_diagram_object;x_sets:meta_x_sets_object;x_icon:partial_x_icon_object}
 meta_dmn.bkm=meta_uaf.post+{x_boxed:partial_x_boxed_object}
 meta_em.automation=meta_em.view+{x_em:partial_x_em_em_event}
@@ -1781,7 +1785,7 @@ meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_o
 meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
 meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
-meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object;x_flow:partial_x_flow_object}
+meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object;x_flow:partial_x_flow_object;x_load:partial_x_load_object}
 meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
 meta_petri.place=meta_dfd.store+{x_petri:meta_x_petri_object}
 meta_req.implementation=meta_dfd.store+{x_evidence:partial_x_evidence_object}
@@ -1863,6 +1867,7 @@ opts_git.history@1=opts_ddn@1+{main_branch:label}
 opts_matrix.bcg@1=opts_chen.nary@3+{write_data:bool;rows:(refs|strings);columns:(positive_integer|columns|refs);relation:id;value:text;duplicates:"error"|"join"|"first"|"last"|"sum";encoding:{mode:id;scale:id;colors:strings;domain:bounds;range:bounds;labels:list<(text|number|bool)>(1..12) unique;boundaries:list<number>(2..13)};grid:grid_settings}
 opts_packet.layout@1=opts_ddn@1+{row_bits:int>=1<=128;bit_origin:"left"|"right"}
 opts_quadrant.chart@1=opts_ddn@1+{x_low:label;x_high:label;y_low:label;y_high:label;q1:label;q2:label;q3:label;q4:label}
+opts_resource.load@1=opts_ddn@1+{bucket:text;range_start:text;range_end:text}
 opts_table.records@1=opts_chen.nary@3+{records:(reference|refs);columns:(positive_integer|columns|refs);filter:filters;order:ordering;missing:"error"|"skip"|"gap";grid:grid_settings}
 opts_timeline.basic@1=opts_chen.nary@3+{records:(reference|refs);start:text;end:text;label:text;dependencies:refs;filter:filters;order:ordering;fiscal_year_start:int>=1<=12;calendar:text;timezone:text;grid:grid_settings}
 opts_timeline.gantt@1=opts_timeline.basic@1+{progress:text;bar:bar_settings;scale:"auto"|"week";week_start:"monday"|"tuesday"|"wednesday"|"thursday"|"friday"|"saturday"|"sunday";language:"en"|"cs"|"de"|"es"|"fr"|"id"|"it"|"ja"|"ko"|"pl"|"pt-BR"|"ru"|"sv"|"zh-Hans"|"zh-Hant";today:text}
@@ -1916,6 +1921,8 @@ partial_x_invariant_object=list<{after:{*:json_value};label:text len>=1;role:"se
 partial_x_jump_object={target:{*:json_value}}
 partial_x_kanban_container={kind:"start"|"active"|"done";wip:int>=1}
 partial_x_kanban_object={owner:text len>=1;size:text len>=1;blocked:bool}
+partial_x_load_container={capacity:num>=0;unit:text len>=1}
+partial_x_load_object={from:text len>=1;to:text len>=1;amount:num>=0}
 partial_x_nary_relation={ends:list<{element:{*:json_value};role:text len>=1;multiplicity:text len>=1}>(1..6)}
 partial_x_objectified_object={name:text len>=1}
 partial_x_planning_object={items:list<text len>=1>(1..10)}

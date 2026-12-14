@@ -18,6 +18,7 @@ PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.
 * flow.metrics@1 - Flow metrics: Shows how fast work moves, from what is in progress to the oldest unfinished item.
   kanban.board@1 - Kanban board: Shows work as cards in columns, with limits on how much is in progress.
   pert.cpm@1 - Critical path: Finds the chain of tasks that sets the earliest finish date.
+* resource.load@1 - Resource load: Shows who is booked when, and where anyone is booked for more than they can do.
   timeline.basic@1 - Timeline: Puts events in the order they happened or will happen.
 * timeline.gantt@1 - Project schedule (Gantt): Shows each task as a bar on a calendar, with who and when.
   uml.activity@1 - Activity flow: Shows the steps of a job, including steps done side by side.

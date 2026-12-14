@@ -154057,6 +154057,48 @@
       "css": false,
       "storage": "authored",
       "meaning": "Flow metrics: the first day of the throughput window, a date (YYYY-MM-DD); by default the earliest arrival."
+    },
+    {
+      "id": "P06960",
+      "owner": "view_definition",
+      "path": "projection.options.bucket",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Resource load: the size of a column, day, week (starting Monday) or month. Default week."
+    },
+    {
+      "id": "P06961",
+      "owner": "view_definition",
+      "path": "projection.options.range_start",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Resource load: the first day shown, a date (YYYY-MM-DD); by default the earliest from date."
+    },
+    {
+      "id": "P06962",
+      "owner": "view_definition",
+      "path": "projection.options.range_end",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Resource load: the last day shown, a date (YYYY-MM-DD); by default the latest to date."
     }
   ],
   "structured_properties": [
@@ -155957,6 +155999,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "resource.load@1",
           "flow.metrics@1",
           "kanban.board@1",
           "railroad.syntax@1",
@@ -161773,6 +161816,81 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_load_container",
+      "path": "capacity",
+      "type": {
+        "type": "number",
+        "minimum": 0
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_load_container",
+      "path": "unit",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_load_object",
+      "path": "from",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_load_object",
+      "path": "to",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_load_object",
+      "path": "amount",
+      "type": {
+        "type": "number",
+        "minimum": 0
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -161825,13 +161943,13 @@
     }
   },
   "counts": {
-    "properties": 6959,
-    "structured_properties": 439,
+    "properties": 6962,
+    "structured_properties": 444,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 167,
+    "profiles": 168,
     "catalogue": 308
   }
 }

@@ -1,0 +1,132 @@
+version ddn-next-1
+
+element "conf::p" as "container"
+    with
+        id "conf::p"
+        title "Priya Shah"
+        metadata
+            x_load
+                capacity 40
+                unit "hours"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::m" as "container"
+    with
+        id "conf::m"
+        title "Marcus Webb"
+        metadata
+            x_load
+                capacity 40
+                unit "hours"
+        members
+            item
+                id "conf::a3"
+            item
+                id "conf::a4"
+
+element "conf::k" as "container"
+    with
+        id "conf::k"
+        title "Aisha Khan"
+        metadata
+            x_load
+                capacity 20
+                unit "hours"
+        members
+            item
+                id "conf::a5"
+            item
+                id "conf::a6"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Website redesign"
+        metadata
+            x_load
+                from "2026-03-02"
+                to "2026-03-20"
+                amount 24
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Customer support rota"
+        metadata
+            x_load
+                from "2026-03-09"
+                to "2026-03-27"
+                amount 20
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Data migration"
+        metadata
+            x_load
+                from "2026-03-02"
+                to "2026-03-13"
+                amount 30
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Staff training"
+        metadata
+            x_load
+                from "2026-03-16"
+                to "2026-03-27"
+                amount 16
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Survey analysis"
+        metadata
+            x_load
+                from "2026-03-09"
+                to "2026-03-20"
+                amount 20
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Year-end report"
+        metadata
+            x_load
+                from "2026-03-16"
+                to "2026-03-30"
+                amount 10
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "A team of three over five weeks: loads within capacity, at capacity and over it"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::m"
+                item
+                    id "conf::k"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+        projection
+            options
+        background
+            color "#ffffff"

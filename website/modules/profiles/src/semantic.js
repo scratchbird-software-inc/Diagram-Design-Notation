@@ -5,6 +5,7 @@ import { flatTraceAnalysis } from './analysis-profile.js';
 import { projectionDiagnostics, projectionRows } from './projection-rules.js';
 import { parseRailroad, railroadReferences } from './railroad.js';
 import { computeFlow } from './flow-metrics.js';
+import { computeLoad } from './resource-load.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
 const text = (v) => typeof v === 'string' ? v : '';
@@ -588,6 +589,26 @@ export function completeProfileDiagnostics(view, records, review = false) {
             if (span && span > limit)
                 issue('DDN-GRID-SPAN', `Block spans ${span} columns but its grid has ${limit}; it is drawn full width`, n.ref, 'warning');
         }
+    }
+    if (profileId === 'resource.load@1') {
+        // Dates are real and consistent, capacity and amount are numbers, every assignment is under one resource, a resource is within capacity, assignments are inside the range (the figures are in resource-load.ts).
+        const byKey = new Map(nodes.map(n => [key(n), n])), owned = new Set();
+        const resources = nodes.filter(n => role(n) === 'container').map(r => {
+            const x = object(meta(r, 'x_load'));
+            const assignments = (Array.isArray(r.record.members) ? r.record.members : []).flatMap(m => {
+                const member = object(m), k = (text(member.file) || r.file) + '\0' + text(member.id), n = byKey.get(k);
+                if (!n || role(n) !== 'object')
+                    return [];
+                owned.add(k);
+                const a = object(meta(n, 'x_load'));
+                return [{ key: k, title: text(n.record.title) || text(n.record.name), from: a.from, to: a.to, amount: a.amount }];
+            });
+            return { key: key(r), title: text(r.record.title) || text(r.record.name), capacity: x.capacity, unit: x.unit, assignments };
+        });
+        const loose = nodes.filter(n => role(n) === 'object' && !owned.has(key(n))).map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name) }));
+        const options = (name) => getPath(view.record, 'projection.options.' + name);
+        for (const f of computeLoad(resources, loose, options('bucket'), options('range_start'), options('range_end')).issues)
+            issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-LOAD-DATES' && !(f.incomplete && !review) ? 'error' : 'warning');
     }
     if (profileId === 'kanban.board@1') {
         // A card is in one column; a column holds no more cards than its WIP limit; a card in no column is listed under the board.

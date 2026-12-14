@@ -1980,6 +1980,18 @@
       "name": "Flow metrics",
       "summary": "Shows how fast work moves, from what is in progress to the oldest unfinished item.",
       "third": "sketch"
+    },
+    {
+      "id": "resource.load@1",
+      "title": "Team workload, March",
+      "entry": "examples/basics/152-resource-load.ddn",
+      "view": "load",
+      "svg": "gallery/profiles/resource-load-1.svg",
+      "description": "resource.load@1: a team of three over five weeks in March, with the weeks where two people are booked for more than they can take.",
+      "audience": "proc",
+      "name": "Resource load",
+      "summary": "Shows who is booked when, and where anyone is booked for more than they can do.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4212,6 +4224,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-151-flow-metrics.ddn.svg"
+    },
+    {
+      "id": "examples-basics-152-resource-load.ddn",
+      "entry": "examples/basics/152-resource-load.ddn",
+      "title": "Team workload, March",
+      "views": [
+        {
+          "id": "load",
+          "title": "Team workload, March",
+          "profile": "resource.load@1",
+          "elements": 9,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-152-resource-load.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -7993,10 +8020,10 @@
     }
   ],
   "counts": {
-    "profiles": 165,
+    "profiles": 166,
     "sheets": 9,
-    "entries": 205,
-    "views": 517,
+    "entries": 206,
+    "views": 518,
     "audiences": 7
   },
   "audiences": [

@@ -12062,6 +12062,15 @@
         },
         "window_start": {
           "$ref": "#/$defs/text"
+        },
+        "bucket": {
+          "$ref": "#/$defs/text"
+        },
+        "range_start": {
+          "$ref": "#/$defs/text"
+        },
+        "range_end": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12499,6 +12508,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "resource.load@1",
             "flow.metrics@1",
             "kanban.board@1",
             "railroad.syntax@1",
@@ -43399,6 +43409,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "resource.load@1",
             "flow.metrics@1",
             "kanban.board@1",
             "railroad.syntax@1",
@@ -44461,6 +44472,21 @@
                 "window_start": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06959",
+                  "x-ddn-storage": "authored"
+                },
+                "bucket": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06960",
+                  "x-ddn-storage": "authored"
+                },
+                "range_start": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06961",
+                  "x-ddn-storage": "authored"
+                },
+                "range_end": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06962",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48115,6 +48141,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "resource.load@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_resource.load@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -53827,6 +53892,21 @@
                 "window_start": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06959",
+                  "x-ddn-storage": "authored"
+                },
+                "bucket": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06960",
+                  "x-ddn-storage": "authored"
+                },
+                "range_start": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06961",
+                  "x-ddn-storage": "authored"
+                },
+                "range_end": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06962",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -61297,6 +61377,9 @@
         },
         "x_flow": {
           "$ref": "#/$defs/meta_x_flow_object"
+        },
+        "x_load": {
+          "$ref": "#/$defs/meta_x_load_object"
         }
       },
       "required": [],
@@ -62322,6 +62405,9 @@
         },
         "x_flow": {
           "$ref": "#/$defs/partial_meta_x_flow_object"
+        },
+        "x_load": {
+          "$ref": "#/$defs/partial_meta_x_load_object"
         }
       },
       "required": [],
@@ -93801,6 +93887,9 @@
         },
         "x_kanban": {
           "$ref": "#/$defs/meta_x_kanban_container"
+        },
+        "x_load": {
+          "$ref": "#/$defs/meta_x_load_container"
         }
       },
       "required": [],
@@ -93859,6 +93948,9 @@
         },
         "x_kanban": {
           "$ref": "#/$defs/partial_meta_x_kanban_container"
+        },
+        "x_load": {
+          "$ref": "#/$defs/partial_meta_x_load_container"
         }
       },
       "required": [],
@@ -228901,6 +228993,110 @@
         "class": {
           "type": "string",
           "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_resource.load@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "bucket": {
+          "$ref": "#/$defs/text"
+        },
+        "range_start": {
+          "$ref": "#/$defs/text"
+        },
+        "range_end": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_load_container": {
+      "type": "object",
+      "properties": {
+        "capacity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_load_container": {
+      "type": "object",
+      "properties": {
+        "capacity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_load_object": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_load_object": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
         }
       },
       "additionalProperties": false
