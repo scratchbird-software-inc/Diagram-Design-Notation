@@ -1,0 +1,43 @@
+DDN DIAGRAM TYPES FOR: Software and IT
+Designs for programs, systems and networks.
+
+PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
+
+  agent.flow@1 - AI helper flow: Shows how an AI helper hands work between steps and tools.
+  archimate.basic@1 - Enterprise architecture: Shows how business, software and hardware fit together.
+  c4.component@1 - Inside one application: Shows the main building blocks of one application.
+* c4.container@1 - Inside the system: Shows the main applications and data stores a system is built from.
+  c4.context@1 - System in its surroundings: Shows a system and the people and systems around it.
+  c4.deployment@1 - Where it runs: Shows which servers and services run each part.
+  c4.dynamic@1 - How parts talk: Shows the calls between parts for one scenario, in order.
+  dfd.gane_sarson@1 - Data flow (rounded boxes): Shows where information comes from, where it is kept and where it goes.
+  dfd.yourdon@1 - Data flow (circles): The same data-flow idea, drawn with circles instead of boxes.
+  event.model@1 - Event model: Shows what happens in a system, the data it keeps and what users see.
+  git.history@1 - Code history: Shows branches and merges in a code repository.
+  matrix.crud@1 - Who may change what: A grid showing which part creates, reads, updates or deletes which data.
+* network.basic@1 - Network: Shows computers, links and the devices between them.
+  network.rack@1 - Server rack: Shows which equipment sits in which slot of a rack.
+  packet.layout@1 - Packet layout: Shows the fields of a network message, bit by bit.
+  railroad.syntax@1 - Syntax diagram: Shows the allowed shapes of a piece of text, like a rail map.
+  soaml.services@1 - Services: Shows who offers and who uses each service.
+  state.composite@1 - States inside states: Shows states that contain smaller states of their own.
+* state.flat@1 - States: Shows the conditions something can be in and what moves it between them.
+  uml.communication@1 - Message links: Shows who talks to whom, with the messages numbered.
+  uml.communication@2 - Message links, newer rules: The same, checked against newer rules.
+  uml.composite@1 - Parts inside a part: Shows what a part is made of, and how the inside pieces connect.
+  uml.deployment@1 - Deployment diagram: Shows which software runs on which computer.
+  uml.interaction_overview@1 - Interaction overview: Links several message diagrams into one flow.
+  uml.interaction_overview@2 - Interaction overview, newer rules: The same, checked against newer rules.
+  uml.object@1 - Snapshot of objects: Shows real examples of the parts and their values at one moment.
+  uml.object@2 - Snapshot, newer rules: The same, checked against newer rules.
+  uml.profile@1 - Custom UML: Adds your own kinds of element to UML.
+* uml.sequence@1 - Message sequence: Shows who sends what to whom, in order, down the page.
+  uml.sequence@2 - Message sequence, newer rules: The same, checked against newer rules.
+  uml.statemachine@1 - State machine: Shows how something changes state in response to events.
+* uml.structure@1 - Class diagram: Shows the parts of a program and how they relate.
+  uml.structure@2 - Class diagram, newer rules: A class diagram checked against the newer rules.
+  uml.timing@1 - Timing: Shows how things change state along a time line.
+  uml.timing@2 - Timing, newer rules: The same, checked against newer rules.
+* uml.usecase@1 - Who does what with the system: Shows the people and systems that use a product, and what they do.
+  uml.usecase@2 - Who does what, version 2: The same idea, checked against newer rules.
+  uml.usecase@3 - Who does what, version 3: The same idea, with the most recent rules.

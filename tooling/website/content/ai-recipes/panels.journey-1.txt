@@ -1,0 +1,94 @@
+TITLE: Customer journey
+USE FOR: What does a customer do, meet and feel at each stage?
+EXAMPLE:
+version ddn-next-1
+
+element phase-buy as note : Buy
+    with
+        metadata.x_record.row 0
+        metadata.x_record.column 0
+element phase-use as note : Use
+    with
+        metadata.x_record.row 0
+        metadata.x_record.column 1
+element actions-buy as note : Does
+    with
+        metadata.x_record.row 1
+        metadata.x_record.column 0
+element actions-use as note : Does
+    with
+        metadata.x_record.row 1
+        metadata.x_record.column 1
+element touchpoints-buy as note : Meets
+    with
+        metadata.x_record.row 2
+        metadata.x_record.column 0
+element touchpoints-use as note : Meets
+    with
+        metadata.x_record.row 2
+        metadata.x_record.column 1
+element opportunities-buy as note : Idea
+    with
+        metadata.x_record.row 3
+        metadata.x_record.column 0
+element opportunities-use as note : Idea
+    with
+        metadata.x_record.row 3
+        metadata.x_record.column 1
+element emotions as note : Feelings
+    with
+        metadata.x_record.row 4
+        metadata.x_record.column 0
+        metadata.x_record.colspan 2
+        metadata.x_record.items
+            item
+                id e1
+            item
+                id e2
+element e1 as record
+    with
+        id e1
+        metadata.x_record.phase "buy"
+        metadata.x_record.value 3
+element e2 as record
+    with
+        id e2
+        metadata.x_record.phase "use"
+        metadata.x_record.value 5
+
+view Returns as panels.journey@1
+    with
+        projection.options
+            columns 2
+            panels
+                item
+                    target phase-buy
+                    kind text
+                item
+                    target phase-use
+                    kind text
+                item
+                    target actions-buy
+                    kind text
+                item
+                    target actions-use
+                    kind text
+                item
+                    target touchpoints-buy
+                    kind text
+                item
+                    target touchpoints-use
+                    kind text
+                item
+                    target opportunities-buy
+                    kind text
+                item
+                    target opportunities-use
+                    kind text
+                item
+                    target emotions
+                    kind text
+NOTES:
+- Two to eight stages. For each stage SLUG there are four panels: phase-SLUG, actions-SLUG, touchpoints-SLUG, opportunities-SLUG, plus one `emotions` panel.
+- Every panel is a `note` with `metadata.x_record.row` (0 to 3, then 4 for emotions) and `column`; set `columns` to the number of stages; emotions spans all columns.
+- Emotions panel `items` are `record` elements with x_record phase (the SLUG) and value 1 to 5, one per stage.

@@ -1,0 +1,20 @@
+TITLE: UML sequence diagram
+USE FOR: Who sends what to whom, in what order, during one scenario.
+EXAMPLE:
+version ddn-next-1
+
+view OrderFlow as uml.sequence@1 : Placing an order
+    element Customer as uml.actor
+    element Shop as service : Online shop
+    element Stock as service : Stock system
+    connect Customer to Shop as uml.message : Place order
+    connect Shop to Stock as uml.message : Reserve items
+    connect Stock to Shop as uml.message : Items reserved
+        with
+            metadata.x_return true
+    connect Shop to Customer as uml.message : Order confirmed
+NOTES:
+- Participants are the elements, left to right in the order declared. Roles: uml.actor, service, application, object, uml.class, uml.component.
+- Messages are `connect A to B as uml.message : label`, drawn top to bottom in the order written. Connect elements, never fields.
+- For a dashed reply add `with` / `metadata.x_return true` under the connect. A message to itself is allowed.
+- Do not add other relation roles; leave out fragments and layout settings.

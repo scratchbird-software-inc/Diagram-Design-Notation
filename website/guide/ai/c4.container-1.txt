@@ -1,0 +1,36 @@
+DDN RECIPE c4.container@1: C4 container diagram
+USE FOR: What the parts inside one software system are, and who or what each part talks to.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+element ShopSystem as c4.system : Online shop
+element Mailer as c4.system : Email service
+view Shop as c4.container@1 : Online shop containers
+    with
+        regions
+            item
+                id boundary
+                name "Online shop"
+                scope ShopSystem
+                members
+                    item Web
+                    item Orders
+                    item Events
+    element Customer as c4.person
+    element Web as c4.container : Web application
+    element Orders as c4.store : Orders database
+    element Events as c4.queue : Order events
+    use Mailer
+    connect Customer to Web as c4.rel : Browses and buys
+    connect Web to Orders as c4.rel : Saves orders
+    connect Web to Events as c4.rel : Publishes
+    connect Events to Mailer as c4.rel : Triggers emails
+
+NOTES:
+- Roles: c4.person, c4.container, c4.store (database), c4.queue, c4.system. The only relation role is c4.rel.
+- Required: one region whose scope is a c4.system, listing the containers inside it as members. Without it the review level warns.
+- Things outside the boundary (Customer, Mailer) are not listed as members; `use Name` places a file-level element.
+- Commonest mistake: leaving out the region, or writing scope and members as `id` records instead of `scope Name` and `item Name`.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

@@ -1,0 +1,28 @@
+DDN RECIPE erd.crowfoot@1: Crow's-foot entity diagram
+USE FOR: Which kinds of records exist and how many of one relate to how many of another.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Sales as erd.crowfoot@1 : Sales
+    element Customer as table
+    element Purchase as table
+    element Invoice as table
+    connect Customer to Purchase as ref : places
+        with
+            properties
+                source_mark one
+                target_mark zeromany
+    connect Purchase to Invoice as ref : billed as
+        with
+            properties
+                source_mark one
+                target_mark zeroone
+
+NOTES:
+- Tables are elements as table (or entity). Relations are `ref` or `assoc`.
+- Every ref/assoc must declare BOTH source_mark and target_mark. Allowed values: one, zeroone, many, zeromany. Unknown values are rejected.
+- source_mark is drawn at the first (from) end, target_mark at the second (to) end.
+- Commonest mistake: leaving the marks out. Do not invent columns the user did not give.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

@@ -1,0 +1,37 @@
+TITLE: Bar, line and pie chart
+USE FOR: Compare numbers across groups or over time.
+EXAMPLE:
+version ddn-next-1
+
+data Sales
+    with
+        columns
+            item
+                id month
+                type text
+            item
+                id orders
+                type number
+        rows
+            item
+                item Jan
+                item 120
+            item
+                item Feb
+                item 95
+            item
+                item Mar
+                item 140
+
+view Orders as chart.basic@1 : Orders per month
+    with
+        projection.options
+            records Sales
+            mark bar
+            x month
+            y orders
+NOTES:
+- Put the numbers in a data block with typed columns (text, number); chart x and y use the column ids.
+- mark: bar, line, area, point, pie, donut (default bar). Numbers must be number-typed, never quoted.
+- One series: x is the category column, y the value column. Do not add a second view line for the same data.
+- Leave out colours, sizes and style; the defaults draw well.

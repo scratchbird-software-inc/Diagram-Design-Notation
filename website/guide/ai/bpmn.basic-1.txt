@@ -1,0 +1,54 @@
+DDN RECIPE bpmn.basic@1: Business process
+USE FOR: Who does each step of a process, and how do the parties talk to each other?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+element Need a quote as flow.start
+    with
+        content.form definition
+        metadata.x_event.type "none"
+element Ask for a quote as flow.process
+element Request received as flow.start
+    with
+        content.form definition
+        metadata.x_event.type "message"
+element Prepare quote as flow.process
+element Quote sent as flow.end
+    with
+        content.form definition
+        metadata.x_event.type "message"
+
+view Quote as bpmn.basic@1
+    with
+        regions
+            item
+                id buyer
+                name "Buyer"
+                members
+                    item Need a quote
+                    item Ask for a quote
+            item
+                id seller
+                name "Seller"
+                members
+                    item Request received
+                    item Prepare quote
+                    item Quote sent
+    use Need a quote
+    use Ask for a quote
+    use Request received
+    use Prepare quote
+    use Quote sent
+    connect Need a quote to Ask for a quote as uml.flow
+    connect Request received to Prepare quote as uml.flow
+    connect Prepare quote to Quote sent as uml.flow
+    connect Ask for a quote to Request received as bpmn.messageflow : quote request
+
+NOTES:
+- Elements at file level, placed with `use`. Roles: flow.start, flow.end (metadata.x_event.type none or message), flow.process; a choice is flow.gateway with metadata.x_gateway.type exclusive.
+- Pools are `regions`: each has `id`, `name`, `members` (`item NAME`).
+- Steps in one pool: `as uml.flow`. Between pools: `as bpmn.messageflow`, not in one pool.
+- Start and end events need `content.form definition`; gateways do not.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

@@ -1,0 +1,14 @@
+TITLE: Chen entity diagram
+USE FOR: Which things matter in the business and how they are related.
+EXAMPLE:
+version ddn-next-1
+
+view Library as chen.basic@1 : Library
+    element Member as entity
+    element Book as entity
+    connect Member to Book as assoc : borrows
+NOTES:
+- Only role: entity. Relations: assoc and ref (binary: two entities).
+- Attribute ovals come from the entity's own fields; do not declare them as separate elements.
+- Give the connect a label such as `borrows`.
+- Leave out cardinality marks and n-ary relations.

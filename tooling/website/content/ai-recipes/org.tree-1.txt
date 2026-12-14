@@ -1,0 +1,18 @@
+TITLE: Organisation chart
+USE FOR: Who reports to whom?
+EXAMPLE:
+version ddn-next-1
+
+view Company as org.tree@1
+    element Ana Rivera as analysis.role : Ana Rivera, Director
+    element Ben Okafor as analysis.role : Ben Okafor, Sales lead
+    element Chen Novak as analysis.role : Chen Novak, Finance lead
+    element Dina Sato as analysis.role : Dina Sato, Account manager
+    connect Ana Rivera to Ben Okafor as reports_to
+    connect Ana Rivera to Chen Novak as reports_to
+    connect Ben Okafor to Dina Sato as reports_to
+NOTES:
+- Use role `analysis.role` for each person or team; the title after the colon is the text shown.
+- Connect the manager to the report: `connect BOSS to REPORT as reports_to`.
+- One top person only, and each person has one manager. No loops.
+- The layout is automatic: do not set positions.

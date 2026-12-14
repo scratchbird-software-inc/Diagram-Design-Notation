@@ -1,0 +1,75 @@
+DDN RECIPE panels.venn@1: Venn diagram
+USE FOR: Shows which items belong to one group, the other group, or both.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+element Chess as note : Chess club
+    with
+        id chess
+        metadata
+            x_sets
+                item maths
+element Quiz as note : Quiz night
+    with
+        id quiz
+        metadata
+            x_sets
+                item maths
+                item art
+element Mural as note : Mural project
+    with
+        id mural
+        metadata
+            x_sets
+                item art
+element MathsPanel as note : MATHS
+    with
+        id maths_panel
+        metadata
+            x_record
+                id maths
+                row 0
+                column 0
+                items
+                    item
+                        id chess
+                    item
+                        id quiz
+element ArtPanel as note : ART
+    with
+        id art_panel
+        metadata
+            x_record
+                id art
+                row 1
+                column 0
+                items
+                    item
+                        id quiz
+                    item
+                        id mural
+
+view overlap as panels.venn@1
+    with
+        projection.options
+            panels
+                item
+                    target
+                        id maths_panel
+                    kind text
+                    title MATHS
+                item
+                    target
+                        id art_panel
+                    kind text
+                    title ART
+
+NOTES:
+- Two or three sets. Each set is a note with x_record: its id, row, column and an items list.
+- Give every note an explicit `id` in its with block; the panels and the items point at those ids, not at the names.
+- Each member is a note with x_sets listing the ids of every set it belongs to (two ids put it in the overlap).
+- The view lists one panels item per set: target / id is the set note's id, kind text.
+- Set ids in x_sets must match the x_record id exactly. Do not place items by position.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

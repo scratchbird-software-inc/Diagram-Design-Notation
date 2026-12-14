@@ -1,0 +1,28 @@
+DDN RECIPE uml.structure@1: UML class diagram
+USE FOR: Which classes and interfaces exist, and how they inherit from or depend on each other.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Orders as uml.structure@1 : Order classes
+    element Order as uml.class
+        with
+            data
+                columns
+                    item
+                        id field
+                rows
+                    item
+                        item "total: Money"
+    element Repo as uml.interface : OrderRepository
+    element Rush as uml.class : RushOrder
+    connect Rush to Order as uml.generalization
+    connect Order to Repo as uml.dependency
+
+NOTES:
+- Roles: uml.class, uml.interface, uml.package, uml.component (uml.enumeration as context).
+- Relations: uml.generalization (subclass to parent), uml.realization (class to interface), uml.dependency, uml.association, uml.import, uml.access, uml.provided, uml.required, uml.merge.
+- Attribute and operation lines are rows in the element's `data` block, written as text such as "total: Money".
+- Leave out visibility marks and layout settings.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

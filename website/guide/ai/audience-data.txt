@@ -1,0 +1,12 @@
+DDN DIAGRAM TYPES FOR: Databases and records
+Tables, links between records and how data is stored.
+
+PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
+
+* chen.basic@1 - Entity-relationship (Chen): Shows things you keep records about and how they connect.
+  chen.binary@2 - Chen, links between two things: Chen style, where each link joins exactly two things.
+  chen.nary@3 - Chen, links between many things: Chen style, where one link can join three or more things.
+* dimensional.star@1 - Star schema: Puts a table of facts in the middle, with the things you measure it by around it.
+* erd.crowfoot@1 - Database tables (crow’s foot): Shows tables, their columns and how many of one link to the other.
+  orm.basic@1 - Fact-based model: Describes data as plain statements, such as “a customer places an order”.
+* table.records@1 - Table of records: Rows and columns of facts, shown as a plain table.

@@ -100,6 +100,7 @@ switch(command) {
    run(node,['tooling/workspace/ddn-distribution.mjs']);
    run(node,['tooling/website/build-symbols.mjs']);
    run('python3',['tooling/website/build-ai-reference.py']);
+   run('python3',['tooling/website/build-ai-recipes.py']);
    run('python3',['tooling/website/build-content.py']);
    run(node,['tooling/website/build-sources.mjs']);
    run(node,['tooling/website/build-runtime.mjs']);

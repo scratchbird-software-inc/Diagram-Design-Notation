@@ -1,0 +1,16 @@
+TITLE: Use case diagram
+USE FOR: Shows who uses a system and the things they can do with it.
+EXAMPLE:
+version ddn-next-1
+
+view Shop as uml.usecase@1
+    element Customer as uml.actor : Customer
+    element Buy as uml.usecase : Buy item
+    element Pay as uml.usecase : Pay
+    connect Customer to Buy as uml.uses
+    connect Buy to Pay as uml.include
+NOTES:
+- Roles: uml.actor (a person or outside system) and uml.usecase (something done).
+- Relations: uml.uses (actor to use case), uml.include (always runs), uml.extend (optional extra), uml.generalization.
+- Include and extend go from one use case to another, never from an actor.
+- Leave out a system boundary box; it is not needed.

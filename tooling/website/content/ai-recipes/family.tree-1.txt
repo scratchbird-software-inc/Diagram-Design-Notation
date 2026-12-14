@@ -1,0 +1,31 @@
+TITLE: Family tree
+USE FOR: Shows who the parents, partners and children in a family are.
+EXAMPLE:
+version ddn-next-1
+
+view smiths as family.tree@1
+    element Alex as family.person : Alex
+        with
+            metadata
+                x_birth 1948
+                x_death 2019
+    element Miriam as family.person : Miriam
+        with
+            metadata
+                x_birth 1951
+    element Sam as family.person : Sam
+        with
+            metadata
+                x_birth 1976
+    element Jo as family.person : Jo
+    connect Alex to Miriam as family.partner_of
+    connect Alex to Sam as family.parent_of
+    connect Miriam to Sam as family.parent_of
+    connect Alex to Jo as family.parent_of
+    connect Miriam to Jo as family.parent_of
+NOTES:
+- Roles: family.person. Relations: family.partner_of (two people) and family.parent_of (parent to child).
+- Give each child a family.parent_of line from each parent; at most two parents.
+- Optional years go under metadata as x_birth and x_death (whole numbers).
+- Do not draw loops: nobody can be their own ancestor.
+- Leave out family.union unless it is needed; it needs extra data.

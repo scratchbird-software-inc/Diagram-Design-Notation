@@ -1,0 +1,28 @@
+TITLE: Fault tree
+USE FOR: Work back from a failure to the combinations of causes that can produce it.
+EXAMPLE:
+version ddn-next-1
+
+view Outage as fault.tree@1 : Website outage
+    element Down as tree.gate : Website down
+        with
+            metadata
+                x_gate
+                    type or
+    element Power as tree.gate : Power lost
+        with
+            metadata
+                x_gate
+                    type and
+    element Grid as tree.event : Grid failed
+    element Backup as tree.event : Generator failed
+    element Bug as tree.event : Bad release
+    connect Down to Power as tree.input
+    connect Down to Bug as tree.input
+    connect Power to Grid as tree.input
+    connect Power to Backup as tree.input
+NOTES:
+- Roles: tree.gate (needs metadata x_gate type: and / or) and tree.event (a basic cause). Relation: tree.input, from gate to its input.
+- AND means all inputs must fail; OR means any one input is enough. Give each gate at least two inputs.
+- Draw the top event as the first gate. Nest the metadata exactly as shown; a dotted metadata.x_gate.type line is not read.
+- Review mode may still warn "Gate needs an and/or type" even when it is set (same warning appears on the gallery example); semantic check is clean.

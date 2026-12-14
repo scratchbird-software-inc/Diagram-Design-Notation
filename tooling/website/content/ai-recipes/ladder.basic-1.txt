@@ -1,0 +1,22 @@
+TITLE: Ladder logic rung
+USE FOR: Show control logic as a rung of contacts that power a coil.
+EXAMPLE:
+version ddn-next-1
+
+view Pump as ladder.basic@1 : Pump control
+    element Start as ladder.contact : START
+        with
+            metadata.x_contact.form no
+    element Stop as ladder.contact : STOP
+        with
+            metadata.x_contact.form nc
+    element Motor as ladder.coil : PUMP
+        with
+            metadata.x_coil.mode normal
+    connect Start to Stop as ladder.series
+    connect Stop to Motor as ladder.series
+NOTES:
+- Roles: ladder.contact (metadata x_contact form: no = normally open, nc = normally closed) and ladder.coil (metadata x_coil mode: normal, set or reset).
+- ladder.series links one item to the next along the rung, left to right; all must pass, like AND.
+- Titles are the tag names, usually in capitals. One chain of series links is one rung.
+- Do not use form or mode values other than those listed; leave out timers (fbd.block) and jumps.

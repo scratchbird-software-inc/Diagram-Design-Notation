@@ -1,0 +1,39 @@
+DDN DIAGRAM TYPES FOR: Charts and numbers
+Show what the numbers say, on charts, maps and dashboards.
+
+PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
+
+  chart.arc@1 - Arc diagram: Draws links between items as arcs above a line.
+* chart.basic@1 - Bar, line and pie charts: The common charts for comparing numbers across groups or over time.
+  chart.beeswarm@1 - Swarm of dots: Shows every value as a dot, kept apart so none hide.
+  chart.boxplot@1 - Box plot: Shows the middle, the spread and the odd ones out for each group.
+  chart.calendar@1 - Calendar chart: Shows a number for each day of the year.
+  chart.candlestick@1 - Candlestick chart: Shows the open, high, low and close of a price for each day.
+  chart.circlepack@1 - Circles in circles: Shows groups inside groups as nested circles.
+  chart.density@1 - Smooth spread: Shows how values are spread, as a smooth curve.
+  chart.densityheatmap@1 - Density map: Shows where values bunch together on two scales.
+  chart.dotplot@1 - Dot plot: Stacks one dot for each value along a line.
+  chart.edgebundle@1 - Bundled links: Shows many links between items, gathered into bundles.
+  chart.force@1 - Network cloud: Shows items and links, pulled into clusters.
+  chart.funnel@1 - Funnel: Shows how many are left at each stage, such as visitors to buyers.
+  chart.gauge@1 - Gauge: Shows one number against its target, like a dial.
+  chart.heatmap@1 - Heat map: Uses colour to show how big each number is in a grid.
+  chart.histogram@1 - Histogram: Shows how many values fall into each range.
+  chart.packedbubble@1 - Bubble cluster: Shows amounts as bubbles packed together.
+  chart.parallelcoords@1 - Parallel lines chart: Compares many measures at once, one line for each item.
+  chart.qq@1 - Fit check: Checks whether your data follows an expected pattern.
+  chart.quality@1 - Quality control chart: Shows whether a process stays within its limits over time.
+  chart.quantiledot@1 - Quantile dots: Shows the spread of values as a row of dots.
+  chart.radar@1 - Radar chart: Compares several scores for one thing on a web-shaped chart.
+  chart.radialtree@1 - Round tree: A tree chart wrapped around a centre.
+  chart.sankey@1 - Flow chart of amounts: Shows how an amount splits and moves from one place to the next.
+  chart.sunburst@1 - Sunburst: Shows groups inside groups as rings.
+  chart.tidytree@1 - Tree chart: Shows a family of groups and sub-groups branching out.
+  chart.topk@1 - Top list: Ranks the biggest few and groups the rest.
+* chart.treemap@1 - Treemap: Shows parts of a whole as boxes sized by amount.
+  chart.violin@1 - Violin plot: Shows the shape of the spread for each group.
+  chart.wordcloud@1 - Word cloud: Shows common words bigger than rare ones.
+* geo.choropleth@1 - Shaded map: Colours each region of a map by its value.
+  geo.symbols@1 - Map with symbols: Places symbols on a map to show where things are.
+  matrix.heatmap@1 - Colour grid: A grid where the colour of each square shows how big the number is.
+* panels.composed@1 - Dashboard: Brings charts, numbers and notes together on one screen.

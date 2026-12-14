@@ -1,0 +1,44 @@
+DDN RECIPE geo.choropleth@1: Shaded map
+USE FOR: Colour each country or region of a map by its value.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+data Adoption
+    with
+        columns
+            item
+                id code
+                type text
+            item
+                id score
+                type number
+        rows
+            item
+                item 840
+                item 86
+            item
+                item 276
+                item 81
+            item
+                item 076
+                item 49
+            item
+                item 392
+                item 78
+
+view Map as geo.choropleth@1 : Adoption by country
+    with
+        projection.options
+            records Adoption
+            geography "assets/geo/world-110m.json"
+            x code
+            value score
+
+NOTES:
+- x holds the region code that matches the map file: world-110m.json uses 3-digit country codes as text (076 is Brazil, 840 is the USA).
+- value is the number column that sets the shade. Keep codes text-typed so leading zeros survive.
+- geography names a local GeoJSON/TopoJSON file the host provides; DDN never fetches maps. Use this exact path unless the user gave another file.
+- Leave method (map projection) out unless asked; the default is mercator.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

@@ -1,0 +1,23 @@
+DDN RECIPE sysml.bdd@1: SysML block definition
+USE FOR: Show the parts a system is made of and what flows between them.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Overview as sysml.bdd@1 : Pump station blocks
+    element Station as sysml.block : Pump Station
+    element Pump as sysml.block : Pump
+    element Tank as sysml.block : Water Tank
+    element Panel as sysml.block : Control Panel
+    connect Station to Pump as assoc : has
+    connect Station to Tank as assoc : has
+    connect Station to Panel as assoc : has
+    connect Pump to Tank as sysml.flow : water
+
+NOTES:
+- Roles: sysml.block for each part, sysml.constraint for a rule box.
+- Relations allowed here: assoc, sysml.flow, sysml.allocate, uml.generalization. sysml.composition is NOT allowed in this profile (error).
+- Label a flow with what moves, e.g. : water. Element names must be unique in the file.
+- Leave out ports, members and appearances; blocks alone are valid.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
