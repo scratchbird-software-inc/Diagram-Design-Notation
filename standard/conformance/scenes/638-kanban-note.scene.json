@@ -1,0 +1,688 @@
+{
+ "case": "638-kanban-note",
+ "title": "A note stands to the right of the board",
+ "rules": [
+  "rendering-kanban"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1004,
+    "height": 312
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1004,
+      "height": 312
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / kanban.board@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A note stands to the right of the board",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,282H984",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "kanban.board@1",
+       "x": 20,
+       "y": 300,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c1",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 220,
+    "height": 186
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 20,
+      "y": 64,
+      "width": 220,
+      "height": 186
+     },
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M20,104L240,104",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "To do",
+       "x": 32,
+       "y": 89,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 228,
+       "y": 89,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c2",
+   "layer": "content",
+   "bounds": {
+    "x": 256,
+    "y": 64,
+    "width": 220,
+    "height": 186
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 256,
+      "y": 64,
+      "width": 220,
+      "height": 186
+     },
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M256,104L476,104",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Doing",
+       "x": 268,
+       "y": 89,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2 / 3",
+       "x": 464,
+       "y": 89,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c3",
+   "layer": "content",
+   "bounds": {
+    "x": 492,
+    "y": 64,
+    "width": 220,
+    "height": 186
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 492,
+      "y": 64,
+      "width": 220,
+      "height": 186
+     },
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M492,104L712,104",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M504,85L508,89L515,79",
+     "paint": {
+      "fill": "none",
+      "stroke": "#16a34a",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Done",
+       "x": 524,
+       "y": 89,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 700,
+       "y": 89,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::k1",
+   "layer": "content",
+   "bounds": {
+    "x": 30,
+    "y": 114,
+    "width": 200,
+    "height": 59
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 30,
+      "y": 114,
+      "width": 200,
+      "height": 59
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Write the guide",
+       "x": 42,
+       "y": 137,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "M",
+       "x": 218,
+       "y": 157,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::k2",
+   "layer": "content",
+   "bounds": {
+    "x": 266,
+    "y": 114,
+    "width": 200,
+    "height": 59
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 266,
+      "y": 114,
+      "width": 200,
+      "height": 59
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Fix the login page",
+       "x": 278,
+       "y": 137,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "AB",
+       "x": 278,
+       "y": 157,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "S",
+       "x": 454,
+       "y": 157,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::k3",
+   "layer": "content",
+   "bounds": {
+    "x": 266,
+    "y": 181,
+    "width": 200,
+    "height": 59
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 266,
+      "y": 181,
+      "width": 200,
+      "height": 59
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Order emails",
+       "x": 278,
+       "y": 204,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "JM",
+       "x": 278,
+       "y": 224,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::k4",
+   "layer": "content",
+   "bounds": {
+    "x": 502,
+    "y": 114,
+    "width": 200,
+    "height": 59
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 502,
+      "y": 114,
+      "width": 200,
+      "height": 59
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Set up the build",
+       "x": 514,
+       "y": 137,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "SK",
+       "x": 514,
+       "y": 157,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "L",
+       "x": 690,
+       "y": 157,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::n1",
+   "layer": "content",
+   "bounds": {
+    "x": 752,
+    "y": 64,
+    "width": 220,
+    "height": 60
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 332,
+      "y": 504,
+      "width": 334.488,
+      "height": 60
+     },
+     "paint": {
+      "fill": "#F2F4F5",
+      "stroke": "#525E65",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Limit of three agreed on Monday",
+       "x": 384,
+       "y": 534.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 649.488,
+      "y": 513,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#ffffff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  }
+ ]
+}

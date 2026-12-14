@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Doing"
+        metadata
+            x_kanban
+                wip 2
+        members
+            item
+                id "conf::k1"
+            item
+                id "conf::k2"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "One"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Two"
+
+view "view" as "kanban.board@1"
+    with
+        id "view"
+        title "A column at its limit shows the limit without the warning"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+        background
+            color "#ffffff"

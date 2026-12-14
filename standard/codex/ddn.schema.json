@@ -12493,6 +12493,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "kanban.board@1",
             "railroad.syntax@1",
             "event.model@1",
             "agent.flow@1",
@@ -43391,6 +43392,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "kanban.board@1",
             "railroad.syntax@1",
             "event.model@1",
             "agent.flow@1",
@@ -48095,6 +48097,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "kanban.board@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_kanban.board@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -61183,6 +61224,9 @@
         },
         "x_git": {
           "$ref": "#/$defs/meta_x_git_object"
+        },
+        "x_kanban": {
+          "$ref": "#/$defs/meta_x_kanban_object"
         }
       },
       "required": [],
@@ -62202,6 +62246,9 @@
         },
         "x_git": {
           "$ref": "#/$defs/partial_meta_x_git_object"
+        },
+        "x_kanban": {
+          "$ref": "#/$defs/partial_meta_x_kanban_object"
         }
       },
       "required": [],
@@ -93678,6 +93725,9 @@
         },
         "x_grid": {
           "$ref": "#/$defs/meta_x_grid_container"
+        },
+        "x_kanban": {
+          "$ref": "#/$defs/meta_x_kanban_container"
         }
       },
       "required": [],
@@ -93733,6 +93783,9 @@
         },
         "x_grid": {
           "$ref": "#/$defs/partial_meta_x_grid_container"
+        },
+        "x_kanban": {
+          "$ref": "#/$defs/partial_meta_x_kanban_container"
         }
       },
       "required": [],
@@ -228570,6 +228623,107 @@
             "lighter",
             "none"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_kanban.board@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_kanban_container": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "start",
+            "active",
+            "done"
+          ]
+        },
+        "wip": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_kanban_container": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "start",
+            "active",
+            "done"
+          ]
+        },
+        "wip": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_kanban_object": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocked": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_kanban_object": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocked": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false

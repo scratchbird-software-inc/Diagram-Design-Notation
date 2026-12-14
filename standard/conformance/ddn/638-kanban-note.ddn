@@ -1,0 +1,100 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "To do"
+        metadata
+            x_kanban
+                kind "start"
+        members
+            item
+                id "conf::k1"
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Doing"
+        metadata
+            x_kanban
+                wip 3
+        members
+            item
+                id "conf::k2"
+            item
+                id "conf::k3"
+
+element "conf::c3" as "container"
+    with
+        id "conf::c3"
+        title "Done"
+        metadata
+            x_kanban
+                kind "done"
+        members
+            item
+                id "conf::k4"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "Write the guide"
+        metadata
+            x_kanban
+                size "M"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Fix the login page"
+        metadata
+            x_kanban
+                owner "AB"
+                size "S"
+
+element "conf::k3" as "object"
+    with
+        id "conf::k3"
+        title "Order emails"
+        metadata
+            x_kanban
+                owner "JM"
+
+element "conf::k4" as "object"
+    with
+        id "conf::k4"
+        title "Set up the build"
+        metadata
+            x_kanban
+                owner "SK"
+                size "L"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Limit of three agreed on Monday"
+
+view "view" as "kanban.board@1"
+    with
+        id "view"
+        title "A note stands to the right of the board"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+                item
+                    id "conf::k4"
+                item
+                    id "conf::n1"
+        background
+            color "#ffffff"

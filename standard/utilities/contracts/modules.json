@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/kanban.board@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "kanban.board@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/railroad.syntax@1",
       "dependencies": [
         "rules-common"
@@ -2181,6 +2191,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "kanban.board@1",
     "railroad.syntax@1",
     "event.model@1",
     "agent.flow@1",

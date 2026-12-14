@@ -90,7 +90,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C044 | Retrospectives | GO |  | 38 / 28 |
 | C045 | Definition of Done and increment evidence | GO |  | 28 / 19 |
 | C046 | Story mapping | GO | matrix.storymap@1 | 29 / 20 |
-| C047 | Kanban workflow | GO |  | 34 / 25 |
+| C047 | Kanban workflow | GO | kanban.board@1 | 34 / 25 |
 | C048 | Flow metrics | GO |  | 32 / 26 |
 | C049 | Workflow improvement | GO | agent.flow@1 | 32 / 24 |
 | C050 | Work breakdown structures | GO | wbs.tree@1 | 31 / 23 |

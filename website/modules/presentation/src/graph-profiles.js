@@ -945,6 +945,104 @@ function blockGrid(entries, all, frame, viewProperties) {
     return [...placed, ...routed];
 }
 /**
+ * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
+ * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
+ * estimate (graphLabelBounds), so each program can compute the same picture; the formulas are in rendering-kanban.md.
+ * All text takes the view's text colour (resolvedText), so colour is carried by shapes: a column over its x_kanban.wip draws its
+ * count as "cards / limit" in a red-outlined, lightly red-filled pill; a blocked card has a red stripe and the word "blocked";
+ * a card in no column is listed under the board; notes stand to the right.
+ */
+function kanban(entries, all, frame) {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const byRef = new Map(nodes.map(e => [refKey(e.definition.ref), e])), parentOf = new Map();
+    const columns = nodes.filter(n => n.definition.record.role === 'container');
+    const cardsOf = (column) => memberRecords(column, all).map(m => byRef.get(refKey(m.ref))).filter((e) => !!e && e.definition.record.role !== 'note' && e.definition.record.role !== 'container');
+    for (const column of columns)
+        for (const card of cardsOf(column))
+            if (!parentOf.has(refKey(card.definition.ref)))
+                parentOf.set(refKey(card.definition.ref), refKey(column.definition.ref));
+    const W = 220, GAP = 16, PAD = 10, CW = W - 2 * PAD, CARD_GAP = 8, LINE = 17, MIN = 160, ink = '#1e293b', rule = '#cbd5e1', warn = '#b91c1c';
+    const left = frame.x + 20, top = frame.y + 64;
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let line = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (line && graphLabelBounds(line + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(line);
+                line = word;
+            }
+            else
+                line = line ? line + ' ' + word : word;
+        }
+        if (line)
+            lines.push(line);
+        return lines.length ? lines : [''];
+    };
+    const setting = (e) => object(metadata(e.definition.record, 'x_kanban'));
+    const laid = columns.map((column, i) => {
+        const options = setting(column), done = options.kind === 'done', wip = typeof options.wip === 'number' && Number.isInteger(options.wip) && options.wip >= 1 ? options.wip : undefined;
+        const cards = cardsOf(column).filter(c => parentOf.get(refKey(c.definition.ref)) === refKey(column.definition.ref)).map(card => {
+            const o = setting(card), lines = wrap(titleOf(card.definition.record), CW - 24, 13), meta = typeof o.owner === 'string' || typeof o.size === 'string' || o.blocked === true;
+            return { card, lines, meta, height: 10 + LINE * lines.length + (meta ? 22 : 0) + 10 };
+        });
+        const titleLines = wrap(titleOf(column.definition.record), W - 24 - 64 - (done ? 20 : 0), 14);
+        return { column, x: left + i * (W + GAP), header: 22 + 18 * titleLines.length, titleLines, done, count: wip === undefined ? String(cards.length) : `${cards.length} / ${wip}`, over: wip !== undefined && cards.length > wip, cards, stack: cards.reduce((sum, c) => sum + c.height, 0) + CARD_GAP * Math.max(0, cards.length - 1) };
+    });
+    const height = Math.max(MIN, ...laid.map(l => l.header + PAD + l.stack + PAD));
+    const placed = [], cardsOut = [];
+    for (const l of laid) {
+        const b = { x: l.x, y: top, width: W, height }, text = titleOf(l.column.definition.record);
+        const prims = [box(b, '#f1f5f9', rule, 1), line([l.x, top + l.header], [l.x + W, top + l.header], rule, 1)];
+        if (l.done)
+            prims.push(path(`M${l.x + 12},${top + 21}L${l.x + 16},${top + 25}L${l.x + 23},${top + 15}`, 'none', '#16a34a', 2));
+        l.titleLines.forEach((t, k) => { if (t)
+            prims.push(label(t, l.x + 12 + (l.done ? 20 : 0), top + 25 + 18 * k, 14, ink, { 'font-weight': 600 })); });
+        const cw = graphLabelBounds(l.count, 0, 0, 13).width;
+        if (l.over) {
+            const pill = rounded({ x: l.x + W - 12 - cw, y: top + 9, width: cw, height: 22 }, warn, warn, 11, 1.5);
+            prims.push({ ...pill, paint: { ...pill.paint, 'fill-opacity': .15 } }, label(l.count, l.x + W - 12 - cw / 2, top + 25, 13, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+        }
+        else
+            prims.push(label(l.count, l.x + W - 12, top + 25, 13, ink, { 'text-anchor': 'end' }));
+        placed.push(changed(l.column, b, prims, `${text}: ${l.count} cards${l.over ? ', over its limit' : ''}`));
+        let y = top + l.header + PAD;
+        for (const c of l.cards) {
+            const o = setting(c.card), x = l.x + PAD, cb = { x, y, width: CW, height: c.height }, blocked = o.blocked === true;
+            const cp = [box(cb, '#ffffff', '#94a3b8', 1)];
+            if (blocked)
+                cp.push(box({ x, y, width: 4, height: c.height }, '#dc2626', 'none', 0));
+            c.lines.forEach((t, k) => { if (t)
+                cp.push(label(t, x + 12, y + 23 + LINE * k, 13, ink)); });
+            const base = y + 26 + LINE * c.lines.length;
+            if (typeof o.owner === 'string')
+                cp.push(label(o.owner, x + 12, base, 11, ink));
+            let right = x + CW - 12;
+            if (typeof o.size === 'string') {
+                cp.push(label(o.size, right, base, 11, ink, { 'text-anchor': 'end' }));
+                right -= graphLabelBounds(o.size, 0, 0, 11).width + 6;
+            }
+            if (blocked)
+                cp.push(label('blocked', right, base, 11, ink, { 'text-anchor': 'end', 'font-weight': 700 }));
+            cardsOut.push(changed(c.card, cb, cp, titleOf(c.card.definition.record) + (blocked ? ' (blocked)' : '')));
+            y += c.height + CARD_GAP;
+        }
+    }
+    // A card in no column is listed under the board; notes stand to the right.
+    const loose = nodes.filter(n => n.definition.record.role === 'object' && !parentOf.has(refKey(n.definition.ref)));
+    const bottom = top + (laid.length ? height : 0);
+    const listed = loose.map((node, i) => {
+        const title = titleOf(node.definition.record), y = bottom + 28 + i * 22;
+        return changed(node, { x: left, y: y - 14, width: graphLabelBounds(title + ' (no column)', 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', '#94a3b8', 1.2), label(title + ' (no column)', left + 16, y, 13, ink)], title);
+    });
+    let noteY = top;
+    const notes = nodes.filter(n => n.definition.record.role === 'note').map(note => {
+        const b = { x: left + laid.length * (W + GAP) + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        return changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record));
+    });
+    return [...placed, ...cardsOut, ...listed, ...notes];
+}
+/**
  * git.history@1 (item 1.12e): one lane per branch (first appearance, main first), commits in source
  * order left to right, each joined to the previous commit on its branch. Columns are as wide as their
  * commit's title so titles never overlap. assoc connectors are branch-off and merge arrows routed with
@@ -1805,6 +1903,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(gitHistory(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'block.grid@1')
         return { entries: resolvedText(blockGrid(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
+    if (profile === 'kanban.board@1')
+        return { entries: resolvedText(kanban(entries, all, frame), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')
         return { entries: resolvedText(packet(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'cynefin.domains@1')

@@ -588,6 +588,27 @@ export function completeProfileDiagnostics(view, records, review = false) {
                 issue('DDN-GRID-SPAN', `Block spans ${span} columns but its grid has ${limit}; it is drawn full width`, n.ref, 'warning');
         }
     }
+    if (profileId === 'kanban.board@1') {
+        // A card is in one column; a column holds no more cards than its WIP limit; a card in no column is listed under the board.
+        const owner = new Map(), held = new Map();
+        for (const column of nodes.filter(n => role(n) === 'container')) {
+            for (const m of Array.isArray(column.record.members) ? column.record.members : []) {
+                const member = object(m), k = (text(member.file) || column.file) + '\0' + text(member.id), first = owner.get(k);
+                if (first && first !== column)
+                    issue('DDN-KANBAN-COLUMN', 'A card can be in only one column', column.ref);
+                else if (!first) {
+                    owner.set(k, column);
+                    held.set(key(column), (held.get(key(column)) ?? 0) + 1);
+                }
+            }
+            const wip = object(meta(column, 'x_kanban')).wip, cards = held.get(key(column)) ?? 0;
+            if (typeof wip === 'number' && cards > wip)
+                issue('DDN-KANBAN-WIP', `Column holds ${cards} cards but its limit is ${wip}`, column.ref, 'warning');
+        }
+        for (const n of nodes.filter(n => role(n) === 'object'))
+            if (!owner.has(key(n)))
+                issue('DDN-KANBAN-NOCOLUMN', 'This card is in no column; it is listed under the board', n.ref, 'warning');
+    }
     if (profileId === 'packet.layout@1')
         for (const n of nodes.filter(n => role(n) === 'record')) {
             // Fields come from the record's data table: field (name), bits (width), optional start and variable.

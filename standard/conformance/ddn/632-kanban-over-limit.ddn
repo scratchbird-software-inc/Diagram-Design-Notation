@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Doing"
+        metadata
+            x_kanban
+                wip 2
+        members
+            item
+                id "conf::k1"
+            item
+                id "conf::k2"
+            item
+                id "conf::k3"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "One"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Two"
+
+element "conf::k3" as "object"
+    with
+        id "conf::k3"
+        title "Three"
+
+view "view" as "kanban.board@1"
+    with
+        id "view"
+        title "A column over its limit draws its count in a warning pill"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+        background
+            color "#ffffff"

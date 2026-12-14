@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 630,
+ "count": 638,
  "cases": [
   {
    "name": "001-card-short",
@@ -5052,6 +5052,70 @@
     "rendering-grid §11"
    ],
    "items": 11
+  },
+  {
+   "name": "631-kanban-board",
+   "title": "A board of three columns: a start column, a column with a limit, a done column",
+   "rules": [
+    "rendering-kanban"
+   ],
+   "items": 8
+  },
+  {
+   "name": "632-kanban-over-limit",
+   "title": "A column over its limit draws its count in a warning pill",
+   "rules": [
+    "rendering-kanban"
+   ],
+   "items": 5
+  },
+  {
+   "name": "633-kanban-at-limit",
+   "title": "A column at its limit shows the limit without the warning",
+   "rules": [
+    "rendering-kanban"
+   ],
+   "items": 4
+  },
+  {
+   "name": "634-kanban-blocked",
+   "title": "A blocked card has a red stripe and the word blocked, with or without an owner and a size",
+   "rules": [
+    "rendering-kanban"
+   ],
+   "items": 5
+  },
+  {
+   "name": "635-kanban-no-column",
+   "title": "A card in no column is listed under the board",
+   "rules": [
+    "rendering-kanban"
+   ],
+   "items": 5
+  },
+  {
+   "name": "636-kanban-done",
+   "title": "A done column has a check mark; a long column title wraps",
+   "rules": [
+    "rendering-kanban"
+   ],
+   "items": 5
+  },
+  {
+   "name": "637-kanban-empty",
+   "title": "Columns with no cards keep the minimum height",
+   "rules": [
+    "rendering-kanban"
+   ],
+   "items": 3
+  },
+  {
+   "name": "638-kanban-note",
+   "title": "A note stands to the right of the board",
+   "rules": [
+    "rendering-kanban"
+   ],
+   "items": 9
   }
  ]
 }

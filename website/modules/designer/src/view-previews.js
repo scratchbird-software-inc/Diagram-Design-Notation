@@ -75,6 +75,7 @@ const profiles = {
     'agent.flow@1': ['agents'],
     'event.model@1': ['eventmodel'],
     'railroad.syntax@1': ['railroad'],
+    'kanban.board@1': ['kanban'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -512,6 +513,12 @@ function preview(document, example) {
             rect(62, 52, 36, 26, colours[3], 1);
             rect(104, 52, 36, 26, colours[0], 1);
             arrow(33, 32, 33, 40);
+            break;
+        }
+        case 'kanban': {
+            [0, 1, 2].forEach(i => { rect(10 + i * 49, 8, 44, 80, muted, 1); rect(14 + i * 49, 16, 36, 12, colours[i], 1); if (i < 2)
+                rect(14 + i * 49, 33, 36, 12, colours[(i + 1) % 4], 1); if (i === 0)
+                rect(14, 50, 36, 12, colours[3], 1); });
             break;
         }
         case 'packet': {
