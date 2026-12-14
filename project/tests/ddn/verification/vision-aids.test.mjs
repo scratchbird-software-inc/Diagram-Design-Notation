@@ -93,3 +93,35 @@ test('a rendered gallery SVG has a title and a summary for screen readers', () =
     assert.match(desc, /^\d+ items and \d+ connections\. Items: /);
     assert.match(desc, /Take payment/);
 });
+
+// Dark themes on drawn surfaces (vision-aids.md, "Dark themes on drawn surfaces"): the conformance scenes 625 to 630,
+// read from the committed scene files with a luminance function written from the chapter.
+{
+    const {readFileSync: read, readdirSync: list} = await import('node:fs');
+    const {join: joinPath} = await import('node:path');
+    const sceneDir = 'standard/conformance/scenes';
+    const sceneOf = slug => JSON.parse(read(joinPath(sceneDir, list(sceneDir).find(f => f.endsWith(`-${slug}.scene.json`))), 'utf8'));
+    const lum = colour => {
+        const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(colour));
+        if (!m) return undefined;
+        const hex = m[1].length === 3 ? [...m[1]].map(c => c + c).join('') : m[1];
+        const [r, g, b] = [0, 2, 4].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const fills = scene => scene.items.flatMap(i => i.primitives).filter(p => 'paint' in p && p.kind !== 'text').map(p => p.paint.fill).filter(f => lum(f) !== undefined);
+    const texts = scene => scene.items.flatMap(i => i.primitives).filter(p => p.kind === 'text').flatMap(p => p.runs.map(r => r.style.fill)).filter(f => lum(f) !== undefined);
+    for (const slug of ['dark-matrix', 'dark-table', 'dark-panels', 'dark-canvas', 'dark-matrix-high-contrast', 'dark-matrix-own-colour']) {
+        test(`a dark theme leaves no light fill and no dark text on the drawn surface: ${slug}`, () => {
+            const scene = sceneOf(slug);
+            assert.ok(fills(scene).length > 3, 'the scene has fills');
+            assert.deepEqual(fills(scene).filter(f => lum(f) > 0.85), [], 'no fill lighter than 0.85 remains');
+            assert.deepEqual(texts(scene).filter(f => lum(f) < 0.25), [], 'no text darker than 0.25 remains');
+        });
+    }
+    test('night and dark use different surfaces, high-contrast dark uses black', () => {
+        const colours = scene => new Set(fills(scene).map(f => f.toLowerCase()));
+        assert.ok(colours(sceneOf('dark-matrix')).has('#394b63'), 'night surface');
+        assert.ok(colours(sceneOf('dark-panels')).has('#2a3a50'), 'dark surface');
+        assert.ok(colours(sceneOf('dark-matrix-high-contrast')).has('#000000'), 'high-contrast dark surface');
+    });
+}

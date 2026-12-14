@@ -828,4 +828,13 @@ gantt('gantt-elbows', 'Elbow dependencies: forward, then backward to a row below
 gantt('gantt-error-today', 'A today that is not a date is an error', RELEASE, { grid: PIC, today: 'tomorrow' });
 gantt('gantt-language-de', 'Month names in German', RELEASE, { grid: PIC, language: 'de' });
 
+// 44. Dark themes on drawn surfaces (vision-aids, "Dark themes on drawn surfaces").
+const theme = (name) => { const c = cases.at(-1); c.view = { ...c.view, style: { theme: name } }; };
+gridMatrix('dark-matrix', 'A matrix under the night theme', {}); theme('night');
+gridTable('dark-table', 'A table under the night theme', ['vision-aids'], TC, TR); theme('night');
+grid('dark-panels', 'A grid of panels under the dark theme', ['vision-aids'], {}); theme('dark');
+panels('dark-canvas', 'A business model canvas under the night theme', ['vision-aids'], 'canvas.bmc@1', BMC.map(([key, title], i) => ({ key, title, heading: key === 'vp' ? 'WHY US' : title, items: i % 3 === 0 ? [{ title: 'Note ' + (i + 1), text: 'Something to remember here.' }] : [] }))); theme('night');
+gridMatrix('dark-matrix-high-contrast', 'A matrix under the high-contrast dark theme', {}); theme('high-contrast-dark');
+gridMatrix('dark-matrix-own-colour', 'A pale cell colour the file chose follows the night theme', { columns: [{ index: 0, background: '#fef9c3' }] }); theme('night');
+
 export default cases;
