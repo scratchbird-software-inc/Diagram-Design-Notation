@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Quick fix"
+        metadata
+            x_flow
+                started "2026-03-20"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Replace the billing system and move every customer record to the new database"
+        metadata
+            x_flow
+                started "2026-02-10"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Small change"
+        metadata
+            x_flow
+                started "2026-03-25"
+
+view "view" as "flow.metrics@1"
+    with
+        id "view"
+        title "The oldest item in progress is named under its age; a long title wraps"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+        projection
+            options
+                cutoff "2026-03-31"
+        background
+            color "#ffffff"

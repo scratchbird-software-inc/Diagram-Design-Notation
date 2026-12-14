@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 638,
+ "count": 649,
  "cases": [
   {
    "name": "001-card-short",
@@ -5114,6 +5114,94 @@
    "title": "A note stands to the right of the board",
    "rules": [
     "rendering-kanban"
+   ],
+   "items": 9
+  },
+  {
+   "name": "639-flow-board",
+   "title": "A board of items that are done, in progress and waiting, with a class colour for each kind",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 9
+  },
+  {
+   "name": "640-flow-none-finished",
+   "title": "No item finished: the average cycle time is n/a",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 6
+  },
+  {
+   "name": "641-flow-oldest",
+   "title": "The oldest item in progress is named under its age; a long title wraps",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 6
+  },
+  {
+   "name": "642-flow-waiting",
+   "title": "Items that have only arrived are thin outlined stubs",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 6
+  },
+  {
+   "name": "643-flow-same-day",
+   "title": "An item finished on the day it started has a cycle time of 0 and a bar 2 pixels wide",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 5
+  },
+  {
+   "name": "644-flow-window",
+   "title": "A window start after some finishes leaves them out of the throughput and the average",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 9
+  },
+  {
+   "name": "645-flow-after-cutoff",
+   "title": "An item with a date after the cutoff is ignored and not drawn",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 5
+  },
+  {
+   "name": "646-flow-error-no-start",
+   "title": "An item with a finish date and no start date is an error and has no bar",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 5
+  },
+  {
+   "name": "647-flow-no-cutoff",
+   "title": "A view with no cutoff shows a message instead of the figures",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 4
+  },
+  {
+   "name": "648-flow-many-days",
+   "title": "A long span: ticks are further apart",
+   "rules": [
+    "rendering-flow-metrics"
+   ],
+   "items": 5
+  },
+  {
+   "name": "649-flow-dark",
+   "title": "The flow picture under the night theme",
+   "rules": [
+    "rendering-flow-metrics"
    ],
    "items": 9
   }

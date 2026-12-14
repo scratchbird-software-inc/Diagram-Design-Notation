@@ -1,0 +1,34 @@
+version ddn-next-1
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Early item"
+        metadata
+            x_flow
+                started "2025-01-06"
+                finished "2025-02-20"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Late item"
+        metadata
+            x_flow
+                started "2026-01-12"
+
+view "view" as "flow.metrics@1"
+    with
+        id "view"
+        title "A long span: ticks are further apart"
+        selection
+            include
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+        projection
+            options
+                cutoff "2026-03-31"
+        background
+            color "#ffffff"

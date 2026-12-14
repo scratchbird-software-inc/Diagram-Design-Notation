@@ -5,6 +5,7 @@ import { analyzeDecision, calculateCriticalPath, type DecisionDomain, type Decis
 import { flatTraceAnalysis } from './analysis-profile.js';
 import { projectionDiagnostics, projectionRows } from './projection-rules.js';
 import { parseRailroad, railroadReferences } from './railroad.js';
+import { computeFlow } from './flow-metrics.js';
 const object = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
 const array = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
 const text = (v: unknown): string => typeof v === 'string' ? v : '';
@@ -131,7 +132,7 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         cycle(links, 'DDN-TREE-CYCLE');
     }
     if (profileId === 'family.tree@1') { const parents = links.filter(l => /parent/.test(role(l.item))); cycle(parents, 'DDN-FAMILY-CYCLE'); for (const n of nodes) if (incoming(n, parents).length > 2) issue('DDN-FAMILY-PARENTS', 'At most two parents are supported', n.ref); }
-    if (/^(flow\.|uml\.activity|sysml\.activity)/.test(profileId)) {
+    if (/^(flow\.(?!metrics@)|uml\.activity|sysml\.activity)/.test(profileId)) {
         const flow = links.filter(l => ['flow.next', 'flow.continues', 'uml.flow'].includes(role(l.item))), active = nodes.filter(n => !/annotation|note|data|lane|group/.test(role(n)));
         const starts = active.filter(n => /(?:^|\.)start$|initial$/.test(role(n))), ends = active.filter(n => /(?:^|\.)end$|final$|terminate$/.test(role(n)));
         if (review && active.length && (!starts.length || !ends.length)) issue('DDN-FLOW-TERMINALS', 'Completed flow requires a start and an end');
@@ -312,6 +313,12 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             if (typeof wip === 'number' && cards > wip) issue('DDN-KANBAN-WIP', `Column holds ${cards} cards but its limit is ${wip}`, column.ref, 'warning');
         }
         for (const n of nodes.filter(n => role(n) === 'object')) if (!owner.has(key(n))) issue('DDN-KANBAN-NOCOLUMN', 'This card is in no column; it is listed under the board', n.ref, 'warning');
+    }
+    if (profileId === 'flow.metrics@1') {
+        // The cutoff is declared (an error in a review, a warning while drafting, so that an empty view can still be edited); dates are real and consistent; an item with a date after the cutoff is ignored (the figures are in flow-metrics.ts).
+        const byKey = new Map(nodes.map(n => [key(n), n] as const));
+        const flow = computeFlow(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_flow')); return { key: key(n), title: text(n.record.title), arrived: x.arrived, started: x.started, finished: x.finished, class: x.class }; }), getPath(view.record, 'projection.options.cutoff'), getPath(view.record, 'projection.options.window_start'));
+        for (const f of flow.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-FLOW-AFTERCUTOFF' || (f.code === 'DDN-FLOW-CUTOFF' && !review) ? 'warning' : 'error');
     }
     if (profileId === 'packet.layout@1') for (const n of nodes.filter(n => role(n) === 'record')) {
         // Fields come from the record's data table: field (name), bits (width), optional start and variable.

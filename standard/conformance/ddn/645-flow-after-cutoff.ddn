@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Fix the order emails"
+        metadata
+            x_flow
+                class "bug"
+                arrived "2026-03-02"
+                started "2026-03-04"
+                finished "2026-03-09"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Rewrite the help search"
+        metadata
+            x_flow
+                class "feature"
+                arrived "2026-03-02"
+                started "2026-03-10"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Future item"
+        metadata
+            x_flow
+                started "2026-04-05"
+
+view "view" as "flow.metrics@1"
+    with
+        id "view"
+        title "An item with a date after the cutoff is ignored and not drawn"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::a1"
+        projection
+            options
+                cutoff "2026-03-31"
+        background
+            color "#ffffff"

@@ -12056,6 +12056,12 @@
         },
         "main_branch": {
           "$ref": "#/$defs/label"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/text"
+        },
+        "window_start": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12493,6 +12499,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "flow.metrics@1",
             "kanban.board@1",
             "railroad.syntax@1",
             "event.model@1",
@@ -43392,6 +43399,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "flow.metrics@1",
             "kanban.board@1",
             "railroad.syntax@1",
             "event.model@1",
@@ -44443,6 +44451,16 @@
                 "main_branch": {
                   "$ref": "#/$defs/label",
                   "x-ddn-property": "P06778",
+                  "x-ddn-storage": "authored"
+                },
+                "cutoff": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06958",
+                  "x-ddn-storage": "authored"
+                },
+                "window_start": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06959",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48097,6 +48115,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "flow.metrics@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_flow.metrics@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -53760,6 +53817,16 @@
                 "main_branch": {
                   "$ref": "#/$defs/label",
                   "x-ddn-property": "P06778",
+                  "x-ddn-storage": "authored"
+                },
+                "cutoff": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06958",
+                  "x-ddn-storage": "authored"
+                },
+                "window_start": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06959",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -61227,6 +61294,9 @@
         },
         "x_kanban": {
           "$ref": "#/$defs/meta_x_kanban_object"
+        },
+        "x_flow": {
+          "$ref": "#/$defs/meta_x_flow_object"
         }
       },
       "required": [],
@@ -62249,6 +62319,9 @@
         },
         "x_kanban": {
           "$ref": "#/$defs/partial_meta_x_kanban_object"
+        },
+        "x_flow": {
+          "$ref": "#/$defs/partial_meta_x_flow_object"
         }
       },
       "required": [],
@@ -228724,6 +228797,110 @@
         },
         "blocked": {
           "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_flow.metrics@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/text"
+        },
+        "window_start": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_flow_object": {
+      "type": "object",
+      "properties": {
+        "arrived": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finished": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "class": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_flow_object": {
+      "type": "object",
+      "properties": {
+        "arrived": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finished": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "class": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false

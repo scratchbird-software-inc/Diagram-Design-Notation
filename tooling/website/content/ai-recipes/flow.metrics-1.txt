@@ -1,0 +1,39 @@
+TITLE: Flow metrics
+USE FOR: How fast is work moving, how much is under way, and what has been waiting longest?
+EXAMPLE:
+version ddn-next-1
+
+element Fix the login link as object
+    with
+        metadata.x_flow.class bug
+        metadata.x_flow.arrived "2026-03-02"
+        metadata.x_flow.started "2026-03-04"
+        metadata.x_flow.finished "2026-03-09"
+element Rewrite the help search as object
+    with
+        metadata.x_flow.class feature
+        metadata.x_flow.arrived "2026-03-03"
+        metadata.x_flow.started "2026-03-10"
+element Refund backlog as object
+    with
+        metadata.x_flow.class bug
+        metadata.x_flow.arrived "2026-03-05"
+        metadata.x_flow.started "2026-03-06"
+        metadata.x_flow.finished "2026-03-20"
+element Train two new agents as object
+    with
+        metadata.x_flow.class chore
+        metadata.x_flow.arrived "2026-03-24"
+
+view Support team flow as flow.metrics@1
+    with
+        projection.options.cutoff "2026-03-31"
+    use Fix the login link
+    use Rewrite the help search
+    use Refund backlog
+    use Train two new agents
+NOTES:
+- Each work item is an `object` with metadata x_flow: arrived, started, finished (each optional, YYYY-MM-DD) and class (optional text, sets the colour).
+- `projection.options.cutoff` is required: all figures are as of that day. `projection.options.window_start` is optional (default: the earliest arrival).
+- Status comes from the dates only. Never write finished without started, never two finish dates, and no date after the cutoff.
+- Left out on purpose: forecasts, queue time, reopened items.

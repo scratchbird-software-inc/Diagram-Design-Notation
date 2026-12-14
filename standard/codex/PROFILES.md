@@ -73,6 +73,7 @@
 | event.model@1 | graph | MT01 | {} |
 | railroad.syntax@1 | graph | MT01 | {} |
 | kanban.board@1 | graph | MT01 | {} |
+| flow.metrics@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -343,3 +344,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | event.model@1 | Event model | DDN (MT01) | Timeline and calendar (VW09) | — |
 | railroad.syntax@1 | Railroad diagram | DDN (MT01) | Graph and concept map (VW01) | — |
 | kanban.board@1 | Kanban board | DDN (MT01) | Board and structured canvas (VW05) | — |
+| flow.metrics@1 | Flow metrics | DDN (MT01) | Board and structured canvas (VW05) | — |

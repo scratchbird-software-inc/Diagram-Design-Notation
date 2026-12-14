@@ -1968,6 +1968,18 @@
       "name": "Kanban board",
       "summary": "Shows work as cards in columns, with limits on how much is in progress.",
       "third": "sketch"
+    },
+    {
+      "id": "flow.metrics@1",
+      "title": "Support team flow, March",
+      "entry": "examples/basics/151-flow-metrics.ddn",
+      "view": "flow",
+      "svg": "gallery/profiles/flow-metrics-1.svg",
+      "description": "flow.metrics@1: a support team's March flow of eight items, five finished, two in progress and one waiting, as of 31 March, with class colours.",
+      "audience": "proc",
+      "name": "Flow metrics",
+      "summary": "Shows how fast work moves, from what is in progress to the oldest unfinished item.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4185,6 +4197,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-150-kanban-board.ddn.svg"
+    },
+    {
+      "id": "examples-basics-151-flow-metrics.ddn",
+      "entry": "examples/basics/151-flow-metrics.ddn",
+      "title": "Support team flow, March",
+      "views": [
+        {
+          "id": "flow",
+          "title": "Support team flow, March",
+          "profile": "flow.metrics@1",
+          "elements": 8,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-151-flow-metrics.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -7966,10 +7993,10 @@
     }
   ],
   "counts": {
-    "profiles": 164,
+    "profiles": 165,
     "sheets": 9,
-    "entries": 204,
-    "views": 516,
+    "entries": 205,
+    "views": 517,
     "audiences": 7
   },
   "audiences": [

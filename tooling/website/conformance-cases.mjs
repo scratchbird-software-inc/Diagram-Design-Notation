@@ -852,4 +852,22 @@ kanban('kanban-done', 'A done column has a check mark; a long column title wraps
 kanban('kanban-empty', 'Columns with no cards keep the minimum height', [column('c1', 'To do', 'start', 0, []), column('c2', 'Done', 'done', 0, [])]);
 add('kanban-note', 'A note stands to the right of the board', ['rendering-kanban'], { profile: 'kanban.board@1', elements: [...SPRINT, el('n1', 'note', 'Limit of three agreed on Monday')] });
 
+// 46. Flow metrics (rendering-flow-metrics): the four figures and the bar list from dates the author wrote.
+const flowItem = (id, title, x) => el(id, 'object', title, { def: { metadata: { x_flow: x } } });
+const flowView = (slug, title, items, options, extra = {}) => add(slug, title, ['rendering-flow-metrics'], { profile: 'flow.metrics@1', elements: items, view: { projection: { options } }, ...extra });
+const WORK = [flowItem('w1', 'Fix the order emails', { class: 'bug', arrived: '2026-03-02', started: '2026-03-04', finished: '2026-03-09' }), flowItem('w2', 'Rewrite the help search', { class: 'feature', arrived: '2026-03-02', started: '2026-03-10' }),
+    flowItem('w3', 'Refund backlog', { class: 'bug', arrived: '2026-03-03', started: '2026-03-05', finished: '2026-03-17' }), flowItem('w4', 'Welcome message', { class: 'feature', arrived: '2026-03-12', started: '2026-03-23' }),
+    flowItem('w5', 'Train two new agents', { arrived: '2026-03-24' }), flowItem('w6', 'Update the holiday hours', { class: 'chore', arrived: '2026-03-25', started: '2026-03-26', finished: '2026-03-26' })];
+flowView('flow-board', 'A board of items that are done, in progress and waiting, with a class colour for each kind', WORK, { cutoff: '2026-03-31' });
+flowView('flow-none-finished', 'No item finished: the average cycle time is n/a', [WORK[1], WORK[3], WORK[4]], { cutoff: '2026-03-31' });
+flowView('flow-oldest', 'The oldest item in progress is named under its age; a long title wraps', [flowItem('o1', 'Quick fix', { started: '2026-03-20' }), flowItem('o2', 'Replace the billing system and move every customer record to the new database', { started: '2026-02-10' }), flowItem('o3', 'Small change', { started: '2026-03-25' })], { cutoff: '2026-03-31' });
+flowView('flow-waiting', 'Items that have only arrived are thin outlined stubs', [flowItem('q1', 'Request one', { arrived: '2026-03-02' }), flowItem('q2', 'Request two', { arrived: '2026-03-16' }), flowItem('q3', 'Request three', { arrived: '2026-03-30' })], { cutoff: '2026-03-31' });
+flowView('flow-same-day', 'An item finished on the day it started has a cycle time of 0 and a bar 2 pixels wide', [flowItem('s1', 'Quick job', { started: '2026-03-10', finished: '2026-03-10' }), flowItem('s2', 'Long job', { started: '2026-03-01', finished: '2026-03-30' })], { cutoff: '2026-03-31' });
+flowView('flow-window', 'A window start after some finishes leaves them out of the throughput and the average', WORK, { cutoff: '2026-03-31', window_start: '2026-03-10' });
+flowView('flow-after-cutoff', 'An item with a date after the cutoff is ignored and not drawn', [...WORK.slice(0, 2), flowItem('a1', 'Future item', { started: '2026-04-05' })], { cutoff: '2026-03-31' });
+flowView('flow-error-no-start', 'An item with a finish date and no start date is an error and has no bar', [WORK[0], flowItem('e1', 'Finished without a start', { arrived: '2026-03-02', finished: '2026-03-12' })], { cutoff: '2026-03-31' });
+flowView('flow-no-cutoff', 'A view with no cutoff shows a message instead of the figures', WORK.slice(0, 2), {});
+flowView('flow-many-days', 'A long span: ticks are further apart', [flowItem('m1', 'Early item', { started: '2025-01-06', finished: '2025-02-20' }), flowItem('m2', 'Late item', { started: '2026-01-12' })], { cutoff: '2026-03-31' });
+flowView('flow-dark', 'The flow picture under the night theme', WORK, { cutoff: '2026-03-31' }); theme('night');
+
 export default cases;

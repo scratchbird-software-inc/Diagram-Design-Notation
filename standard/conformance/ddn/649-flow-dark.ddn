@@ -1,0 +1,88 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Fix the order emails"
+        metadata
+            x_flow
+                class "bug"
+                arrived "2026-03-02"
+                started "2026-03-04"
+                finished "2026-03-09"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Rewrite the help search"
+        metadata
+            x_flow
+                class "feature"
+                arrived "2026-03-02"
+                started "2026-03-10"
+
+element "conf::w3" as "object"
+    with
+        id "conf::w3"
+        title "Refund backlog"
+        metadata
+            x_flow
+                class "bug"
+                arrived "2026-03-03"
+                started "2026-03-05"
+                finished "2026-03-17"
+
+element "conf::w4" as "object"
+    with
+        id "conf::w4"
+        title "Welcome message"
+        metadata
+            x_flow
+                class "feature"
+                arrived "2026-03-12"
+                started "2026-03-23"
+
+element "conf::w5" as "object"
+    with
+        id "conf::w5"
+        title "Train two new agents"
+        metadata
+            x_flow
+                arrived "2026-03-24"
+
+element "conf::w6" as "object"
+    with
+        id "conf::w6"
+        title "Update the holiday hours"
+        metadata
+            x_flow
+                class "chore"
+                arrived "2026-03-25"
+                started "2026-03-26"
+                finished "2026-03-26"
+
+view "view" as "flow.metrics@1"
+    with
+        id "view"
+        title "The flow picture under the night theme"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::w3"
+                item
+                    id "conf::w4"
+                item
+                    id "conf::w5"
+                item
+                    id "conf::w6"
+        projection
+            options
+                cutoff "2026-03-31"
+        style
+            theme "night"
+        background
+            color "#ffffff"
