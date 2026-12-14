@@ -39,6 +39,13 @@ const converterPack=buildConverterPack(destination,{built,ts,page:converterPage}
 copyDdnLicense(destination);
 const manifest = { contract: 'ddn-next-1', edition, optimization:{esbuild:optimizerPins.esbuild,terser:optimizerPins.terser,passes:standaloneMinifyPasses}, ...ddnLicenseMetadata, profiles: edition === 'native' ? nativeProfiles : Object.keys(profileSource), resources: [{file:'ddn-fonts.js',optional:true,rawBytes:fontPack.bytes,sha256:createHash('sha256').update(readFileSync(fontPack.script)).digest('hex'),provenance:'ddn-fonts-manifest.json',licenses:'ddn-fonts-LICENSES.txt'},{file:'ddn-languages.js',optional:true,rawBytes:languagePack.bytes,sha256:createHash('sha256').update(readFileSync(languagePack.script)).digest('hex'),index:'ddn-languages-index.json'},{file:'ddn-convert.js',optional:true,rawBytes:converterPack.loaderBytes,sha256:createHash('sha256').update(readFileSync(converterPack.loader)).digest('hex'),index:'ddn-convert-index.json',pack:'convert/pack.js'}], artifacts: [] };
 const modulePrefix = edition === 'native' ? './modules' : '../modules';
+// Page titles and short descriptions, so each downloadable tool is findable and its page has a heading (site review 2026-12-13).
+const pageTitle = { viewer: 'DDN viewer', designer: 'DDN visual designer', verifier: 'DDN verifier' };
+const pageSummary = {
+    viewer: 'The DDN viewer: open a diagram file on your own computer, look at it and read its source. One file, no internet needed.',
+    designer: 'The DDN visual designer: draw and edit diagrams on your own computer. One file, no internet needed.',
+    verifier: 'The DDN verifier: check that a diagram file follows the DDN rules. One file, no internet needed.',
+};
 for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     // Viewer gzip ceiling raised from 250 KiB to 256 KiB, then to 288 KiB, on 2026-12-03 (owner decisions); see standard/utilities/contracts/budgets.json.
     // Raised from 288 KiB to 300 KiB on 2026-12-05 (owner decision, interface languages: the English message catalogues).
@@ -50,7 +57,7 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 200 * 1024],
 ]) {
     const script = ddnScriptNotice + bundle(join(built, 'standalone/src', (edition === 'complete' ? 'complete-' : '') + entry + '.js'), edition, { built, ts }).replace(/<\/script/gi, '<\\/script');
-    const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDN</title>'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'<script src="ddn-languages.js"></script>'+(moduleEntry==='designer'?'<script src="ddn-convert.js"></script>':'')+'</head><body><noscript>This local DDN utility needs JavaScript enabled.</noscript><script>\n' + script + '\n</script></body></html>\n';
+    const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+pageTitle[moduleEntry]+'</title><meta name="description" content="'+pageSummary[moduleEntry]+'">'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'<script src="ddn-languages.js"></script>'+(moduleEntry==='designer'?'<script src="ddn-convert.js"></script>':'')+'</head><body><noscript><h1>'+pageTitle[moduleEntry]+'</h1><p>This local DDN utility needs JavaScript enabled.</p></noscript><script>\n' + script + '\n</script></body></html>\n';
     writeFileSync(outputPath(join(destination, name + '.html')), html);
     const native = edition === 'native';
     const utilityEntry = moduleEntry === 'viewer' && native ? 'viewer/src/native.js' : moduleEntry + '/src/index.js';
