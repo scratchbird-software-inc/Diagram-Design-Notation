@@ -16059,6 +16059,62 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "kanban.board@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/kanban.board@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/kanban.board@1",
+      "schema_definition": "profile_kanban.board@1",
+      "catalogue": [
+        "C047"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "Each column (container) is a workflow state, drawn left to right in source order with its title and a count of its cards. x_kanban.kind is start, active (the default) or done; a done column has a check mark. x_kanban.wip is the column's work-in-progress limit (at least 1).",
+        "In source, an element indented under a column is a card in it (a card written without as is a card); cards stack in the order written. A card (object) shows its title and, from x_kanban, its owner and size; x_kanban.blocked draws a red stripe and the word \"blocked\". A card in two columns gives error DDN-KANBAN-COLUMN.",
+        "A column with more cards than its WIP limit draws its count as \"cards / limit\" in the warning style and gives warning DDN-KANBAN-WIP. A card at the top level is in no column: it is listed under the board, marked \"(no column)\", and gives warning DDN-KANBAN-NOCOLUMN. Notes are drawn beside the board."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Kanban board: columns left to right, one per workflow state, each with a title, a card count and an optional work-in-progress (WIP) limit; cards stack in their column in the order written; a blocked card is marked. Display only: no card moves, no history, no policy is enforced.",
+      "exclusions": [
+        "transition history",
+        "swim lanes",
+        "card dependencies",
+        "moving cards or enforcing WIP policies",
+        "claiming a board alone implements all Kanban practice"
+      ],
+      "editor_requirements": [
+        "Create columns and cards; set each column's kind and WIP limit and each card's owner, size and blocked marker."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "kanban-board"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/kanban-board-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "railroad.syntax@1",
       "method": "MT01",
       "workarea": "WA01",

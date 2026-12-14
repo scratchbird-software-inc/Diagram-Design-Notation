@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Doing"
+        metadata
+            x_kanban
+        members
+            item
+                id "conf::k1"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "In a column"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Not in any column"
+
+element "conf::k3" as "object"
+    with
+        id "conf::k3"
+        title "Another loose card"
+
+view "view" as "kanban.board@1"
+    with
+        id "view"
+        title "A card in no column is listed under the board"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+        background
+            color "#ffffff"

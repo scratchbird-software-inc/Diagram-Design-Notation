@@ -1,0 +1,85 @@
+version ddn-next-1
+
+view "board" as "kanban.board@1"
+    with
+        id "board"
+        title "Support team board"
+    element "To do" as container
+        with
+            metadata
+                x_kanban
+                    kind start
+        element "Update the returns policy page"
+            with
+                metadata
+                    x_kanban
+                        size "S"
+        element "Answer the shipping survey"
+            with
+                metadata
+                    x_kanban
+                        owner "JM"
+                        size "M"
+        element "Train two new agents"
+            with
+                metadata
+                    x_kanban
+                        size "L"
+    element "In progress" as container
+        with
+            metadata
+                x_kanban
+                    wip 3
+        element "Fix the order status emails"
+            with
+                metadata
+                    x_kanban
+                        owner "AB"
+                        size "M"
+        element "Refund backlog"
+            with
+                metadata
+                    x_kanban
+                        owner "SK"
+                        size "L"
+                        blocked true
+        element "Rewrite the help centre search"
+            with
+                metadata
+                    x_kanban
+                        owner "TL"
+                        size "L"
+        element "Chat widget on the pricing page"
+            with
+                metadata
+                    x_kanban
+                        owner "AB"
+                        size "S"
+    element "In review" as container
+        with
+            metadata
+                x_kanban
+                    wip 2
+        element "New customer welcome message"
+            with
+                metadata
+                    x_kanban
+                        owner "JM"
+                        size "S"
+    element "Done" as container
+        with
+            metadata
+                x_kanban
+                    kind done
+        element "Fix the login link"
+            with
+                metadata
+                    x_kanban
+                        owner "SK"
+                        size "S"
+        element "Update the holiday hours"
+            with
+                metadata
+                    x_kanban
+                        owner "TL"
+                        size "S"

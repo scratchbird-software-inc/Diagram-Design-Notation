@@ -1956,6 +1956,18 @@
       "name": "Block layout",
       "summary": "Places blocks on a grid, with links between them.",
       "third": "sketch"
+    },
+    {
+      "id": "kanban.board@1",
+      "title": "Support team board",
+      "entry": "examples/basics/150-kanban-board.ddn",
+      "view": "board",
+      "svg": "gallery/profiles/kanban-board-1.svg",
+      "description": "kanban.board@1: a support team board with a start column, two columns with work-in-progress limits (one over its limit), a blocked card and a done column.",
+      "audience": "proc",
+      "name": "Kanban board",
+      "summary": "Shows work as cards in columns, with limits on how much is in progress.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4158,6 +4170,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-149-gantt-picture.ddn.svg"
+    },
+    {
+      "id": "examples-basics-150-kanban-board.ddn",
+      "entry": "examples/basics/150-kanban-board.ddn",
+      "title": "Support team board",
+      "views": [
+        {
+          "id": "board",
+          "title": "Support team board",
+          "profile": "kanban.board@1",
+          "elements": 14,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-150-kanban-board.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -7939,10 +7966,10 @@
     }
   ],
   "counts": {
-    "profiles": 163,
+    "profiles": 164,
     "sheets": 9,
-    "entries": 203,
-    "views": 515,
+    "entries": 204,
+    "views": 516,
     "audiences": 7
   },
   "audiences": [

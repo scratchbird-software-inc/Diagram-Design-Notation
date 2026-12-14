@@ -837,4 +837,19 @@ panels('dark-canvas', 'A business model canvas under the night theme', ['vision-
 gridMatrix('dark-matrix-high-contrast', 'A matrix under the high-contrast dark theme', {}); theme('high-contrast-dark');
 gridMatrix('dark-matrix-own-colour', 'A pale cell colour the file chose follows the night theme', { columns: [{ index: 0, background: '#fef9c3' }] }); theme('night');
 
+// 45. Kanban boards (rendering-kanban): columns of cards, the WIP limit, blocked cards, cards in no column.
+const column = (id, title, kind, wip, cards) => el(id, 'container', title, { def: { metadata: { x_kanban: { ...(kind ? { kind } : {}), ...(wip ? { wip } : {}) } }, members: cards.map(c => ({ id: NS + c })) } });
+const card = (id, title, x = {}) => el(id, 'object', title, Object.keys(x).length ? { def: { metadata: { x_kanban: x } } } : {});
+const kanban = (slug, title, elements) => add(slug, title, ['rendering-kanban'], { profile: 'kanban.board@1', elements });
+const SPRINT = [column('c1', 'To do', 'start', 0, ['k1']), column('c2', 'Doing', '', 3, ['k2', 'k3']), column('c3', 'Done', 'done', 0, ['k4']),
+    card('k1', 'Write the guide', { size: 'M' }), card('k2', 'Fix the login page', { owner: 'AB', size: 'S' }), card('k3', 'Order emails', { owner: 'JM' }), card('k4', 'Set up the build', { owner: 'SK', size: 'L' })];
+kanban('kanban-board', 'A board of three columns: a start column, a column with a limit, a done column', SPRINT);
+kanban('kanban-over-limit', 'A column over its limit draws its count in a warning pill', [column('c1', 'Doing', '', 2, ['k1', 'k2', 'k3']), card('k1', 'One'), card('k2', 'Two'), card('k3', 'Three')]);
+kanban('kanban-at-limit', 'A column at its limit shows the limit without the warning', [column('c1', 'Doing', '', 2, ['k1', 'k2']), card('k1', 'One'), card('k2', 'Two')]);
+kanban('kanban-blocked', 'A blocked card has a red stripe and the word blocked, with or without an owner and a size', [column('c1', 'Doing', '', 0, ['k1', 'k2', 'k3']), card('k1', 'Waiting for a reply', { blocked: true }), card('k2', 'Refund backlog', { owner: 'SK', size: 'L', blocked: true }), card('k3', 'Not blocked', { owner: 'AB', blocked: false })]);
+kanban('kanban-no-column', 'A card in no column is listed under the board', [column('c1', 'Doing', '', 0, ['k1']), card('k1', 'In a column'), card('k2', 'Not in any column'), card('k3', 'Another loose card')]);
+kanban('kanban-done', 'A done column has a check mark; a long column title wraps', [column('c1', 'Waiting for the customer to answer', '', 0, ['k1']), column('c2', 'Done and released', 'done', 0, ['k2']), card('k1', 'Reply to the survey and the follow-up question about the invoice'), card('k2', 'Internationalisation')]);
+kanban('kanban-empty', 'Columns with no cards keep the minimum height', [column('c1', 'To do', 'start', 0, []), column('c2', 'Done', 'done', 0, [])]);
+add('kanban-note', 'A note stands to the right of the board', ['rendering-kanban'], { profile: 'kanban.board@1', elements: [...SPRINT, el('n1', 'note', 'Limit of three agreed on Monday')] });
+
 export default cases;

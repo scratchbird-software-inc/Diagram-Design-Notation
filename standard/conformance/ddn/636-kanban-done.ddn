@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Waiting for the customer to answer"
+        metadata
+            x_kanban
+        members
+            item
+                id "conf::k1"
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Done and released"
+        metadata
+            x_kanban
+                kind "done"
+        members
+            item
+                id "conf::k2"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "Reply to the survey and the follow-up question about the invoice"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Internationalisation"
+
+view "view" as "kanban.board@1"
+    with
+        id "view"
+        title "A done column has a check mark; a long column title wraps"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+        background
+            color "#ffffff"

@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Doing"
+        metadata
+            x_kanban
+        members
+            item
+                id "conf::k1"
+            item
+                id "conf::k2"
+            item
+                id "conf::k3"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "Waiting for a reply"
+        metadata
+            x_kanban
+                blocked true
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Refund backlog"
+        metadata
+            x_kanban
+                owner "SK"
+                size "L"
+                blocked true
+
+element "conf::k3" as "object"
+    with
+        id "conf::k3"
+        title "Not blocked"
+        metadata
+            x_kanban
+                owner "AB"
+                blocked false
+
+view "view" as "kanban.board@1"
+    with
+        id "view"
+        title "A blocked card has a red stripe and the word blocked, with or without an owner and a size"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+        background
+            color "#ffffff"

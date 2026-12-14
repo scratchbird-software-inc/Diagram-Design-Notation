@@ -781,7 +781,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 165 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 166 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -947,6 +947,7 @@ git.history@1 graph E57 L23 opts_git.history@1 R320,R321,R322
 agent.flow@1 graph E60 L60 opts_ddn@1 R323,R324
 event.model@1 graph E61 L61 opts_ddn@1 R325,R326
 railroad.syntax@1 graph E62 L13 opts_ddn@1 R327,R328
+kanban.board@1 graph E59 L13 opts_ddn@1 R329,R330,R331
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -1401,6 +1402,9 @@ R325 Three bands, top to bottom: screens (em.screen) and automations (em.automat
 R326 em.flow arrows follow the method: screen or automation to command, command to event, event to read model, read model to screen or automation; any other pair is error DDN-EM-FLOW. A command without a resulting event (DDN-EM-COMMAND) or a read model fed by no event (DDN-EM-VIEW) gives a warning.
 R327 Each rule (rr.rule) is drawn as a track from its properties.syntax expression: 'text' terminals in rounded boxes, rule names in square boxes, juxtaposition for sequence, | for choice (parallel branches), ? optional (a bypass), * zero or more and + one or more (a loop back), ( ) grouping. Rules are stacked in source order.
 R328 A syntax error gives error DDN-RR-SYNTAX; a name that is not a rule in the view gives warning DDN-RR-UNKNOWN. A rule without syntax is drawn as an empty track.
+R329 Each column (container) is a workflow state, drawn left to right in source order with its title and a count of its cards. x_kanban.kind is start, active (the default) or done; a done column has a check mark. x_kanban.wip is the column's work-in-progress limit (at least 1).
+R330 In source, an element indented under a column is a card in it (a card written without as is a card); cards stack in the order written. A card (object) shows its title and, from x_kanban, its owner and size; x_kanban.blocked draws a red stripe and the word "blocked". A card in two columns gives error DDN-KANBAN-COLUMN.
+R331 A column with more cards than its WIP limit draws its count as "cards / limit" in the warning style and gives warning DDN-KANBAN-WIP. A card at the top level is in no column: it is listed under the board, marked "(no column)", and gives warning DDN-KANBAN-NOCOLUMN. Notes are drawn beside the board.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1756,7 +1760,7 @@ meta_analysis.task=meta_cmmn.task+{x_estimate:num}
 meta_api=meta_msc.hmscref+{x_chen:partial_x_chen_object;x_instance:partial_x_instance_object;x_states:meta_x_states_object}
 meta_c4.person=meta_em.view+{x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_cmmn.task=meta_dfd.store+{x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object}
-meta_container=meta_api+{x_grid:partial_x_grid_container}
+meta_container=meta_api+{x_grid:partial_x_grid_container;x_kanban:partial_x_kanban_container}
 meta_dfd.store={x_requirement:partial_x_requirement_object;x_record:typed_metadata;x_category:partial_x_category_object;x_diagram:meta_x_diagram_object;x_sets:meta_x_sets_object;x_icon:partial_x_icon_object}
 meta_dmn.bkm=meta_uaf.post+{x_boxed:partial_x_boxed_object}
 meta_em.automation=meta_em.view+{x_em:partial_x_em_em_event}
@@ -1773,7 +1777,7 @@ meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_o
 meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
 meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
-meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object}
+meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object}
 meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
 meta_petri.place=meta_dfd.store+{x_petri:meta_x_petri_object}
 meta_req.implementation=meta_dfd.store+{x_evidence:partial_x_evidence_object}
@@ -1904,6 +1908,8 @@ partial_x_idef0_object={node:text regex="^A\\d+$" len>=2}
 partial_x_instance_object={classifier:reference;slots:key_values}
 partial_x_invariant_object=list<{after:{*:json_value};label:text len>=1;role:"setting"|"guarding"}>(1..8)
 partial_x_jump_object={target:{*:json_value}}
+partial_x_kanban_container={kind:"start"|"active"|"done";wip:int>=1}
+partial_x_kanban_object={owner:text len>=1;size:text len>=1;blocked:bool}
 partial_x_nary_relation={ends:list<{element:{*:json_value};role:text len>=1;multiplicity:text len>=1}>(1..6)}
 partial_x_objectified_object={name:text len>=1}
 partial_x_planning_object={items:list<text len>=1>(1..10)}

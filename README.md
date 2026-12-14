@@ -33,7 +33,7 @@ bash tooling/run.sh test:ddn:website
 python3 tooling/wiki/build-wiki.py
 ```
 
-Outputs live under `.work`. The website build refreshes the maintained static site, downloads and all 515 gallery views. Run it in a disposable copy when reviewing changes; repository agents must follow [AGENTS.md](AGENTS.md). npm scripts provide the same commands. [Contributing](CONTRIBUTING.md) explains validation and publishing.
+Outputs live under `.work`. The website build refreshes the maintained static site, downloads and all 516 gallery views. Run it in a disposable copy when reviewing changes; repository agents must follow [AGENTS.md](AGENTS.md). npm scripts provide the same commands. [Contributing](CONTRIBUTING.md) explains validation and publishing.
 
 ## Embed the modules
 

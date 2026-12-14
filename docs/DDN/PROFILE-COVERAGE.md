@@ -1,6 +1,6 @@
 # Complete DDN profile coverage
 
-The complete distribution contains all 165 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
+The complete distribution contains all 166 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
 
 Every row is exercised by maintained tests for new-dialect source decoding, structural and semantic verification, defaults and finite projection geometry; every row is also exercised in Chromium with real worker transport and offline SVG capture. A separate authoring test creates an empty draft, adds its first primary item, and checks undo/redo. Family-specific tests cover notation, transformations, calculations and invalid inputs beyond these per-profile smoke checks.
 
@@ -42,6 +42,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `chart.radar@1` | chart | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/chart-radar-1.html) |
 | `chart.funnel@1` | chart | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/chart-funnel-1.html) |
 | `timeline.basic@1` | timeline | 153 | 3 | [Scope and exclusions](../../website/reference/profiles/timeline-basic-1.html) |
+| `timeline.gantt@1` | timeline | 153 | 3 | [Scope and exclusions](../../website/reference/profiles/timeline-gantt-1.html) |
 | `fishbone.basic@1` | fishbone | 3 | 1 | [Scope and exclusions](../../website/reference/profiles/fishbone-basic-1.html) |
 | `matrix.heatmap@1` | matrix | 153 | 185 | [Scope and exclusions](../../website/reference/profiles/matrix-heatmap-1.html) |
 | `chart.quality@1` | chart | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/chart-quality-1.html) |
@@ -82,6 +83,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `agent.flow@1` | graph | 8 | 3 | [Scope and exclusions](../../website/reference/profiles/agent-flow-1.html) |
 | `event.model@1` | graph | 5 | 1 | [Scope and exclusions](../../website/reference/profiles/event-model-1.html) |
 | `railroad.syntax@1` | graph | 1 | 0 | [Scope and exclusions](../../website/reference/profiles/railroad-syntax-1.html) |
+| `kanban.board@1` | graph | 2 | 0 | [Scope and exclusions](../../website/reference/profiles/kanban-board-1.html) |
 | `panels.pyramid@1` | panels | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/panels-pyramid-1.html) |
 | `panels.venn@1` | panels | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/panels-venn-1.html) |
 | `uml.sequence@1` | sequence | 5 | 1 | [Scope and exclusions](../../website/reference/profiles/uml-sequence-1.html) |

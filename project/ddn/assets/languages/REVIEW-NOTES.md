@@ -15,3 +15,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 **Spanish:** "issues" is "Incidencias"; "Guía práctica" for "Field guide", "pata de gallo" for "crow's foot" and "Bastidor de servidores" for "Server rack" are the drafter's own choices; gallery names such as `gallery.chart.beeswarm`, `.qq`, `.topk`, `.sunburst` and `gallery.panels.journey` ("puntos de dolor") need a check.
 
 **Japanese:** "PostgreSQL License" is left in English in `c.0e4b56c4` and `c.98c17325`; the look names (フォレスト, ナイト, スケッチ, 標準), "new rules" (新ルール) and some gallery names (スタースキーマ, ペトリネット, 原因と結果) are literal or approximate; the Weaver and sponsorship sentences (`c.a28339e5`, `c.63caf862`) keep the English wording.
+
+**Kanban board (added with `kanban.board@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.kanban.board@1.name` and `.summary` (kanban is kept as a loanword; "Kanban-Tafel", "Tablero kanban", "かんばんボード" are the drafter's choices), and the changed counts `c.0f66f97c` (166 profiles), `c.50f9c095` (166 adopted profiles) and `c.5705e2f3` / `c.957b42eb` (638 test cases).
