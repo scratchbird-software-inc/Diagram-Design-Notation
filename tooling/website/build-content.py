@@ -81,6 +81,48 @@ CONVERTERS = [
 ]
 
 
+
+# ---- Translatable page text. Every plain-text block of the pages listed in TRANSLATED is tagged with a key made from its
+# English text, and the English is collected into project/ddn/assets/languages/en/content.json, the source translators work
+# from. Without a translation (or without JavaScript) the English in the page is what shows. ----
+TRANSLATED = {'index.html', 'features/index.html', 'faq/index.html', 'download/index.html', 'license/index.html', 'projects/index.html', 'contact/index.html', 'gallery/index.html', 'guide/quick-start.html', 'guide/free-fonts-and-icons.html'}
+PAGE_TEXT = {}
+_LEAF_TAGS = 'p|h1|h2|h3|h4|li|td|th|small|summary|figcaption|dt|dd|blockquote'
+_BLOCK = re.compile(r'<(?:p|ul|ol|div|section|table|li|h[1-6]|article|figure|pre|details|nav|form|tr|tbody|thead|blockquote|dl|dt|dd|header|footer|main|aside|iframe|select|label)\b', re.I)
+
+
+def content_key(text):
+    import hashlib
+    return 'c.' + hashlib.sha1(text.encode('utf-8')).hexdigest()[:8]
+
+
+def mark_translatable(body):
+    """Add data-ddn-i18n-html to each block whose inside is only text and inline markup (strong, em, code, a, br, span, small)."""
+    out, position = [], 0
+    pre_ranges = [(m.start(), m.end()) for m in re.finditer(r'<pre\b.*?</pre>', body, re.S | re.I)]
+    for start in re.finditer(r'<(' + _LEAF_TAGS + r')\b([^>]*)>', body, re.I):
+        if start.start() < position or any(a <= start.start() < b for a, b in pre_ranges):
+            continue
+        tag = start.group(1).lower()
+        depth, cursor, end = 1, start.end(), None
+        for token in re.finditer(r'<(/?)' + tag + r'\b[^>]*>', body[start.end():], re.I):
+            depth += -1 if token.group(1) else 1
+            if depth == 0:
+                end = start.end() + token.start()
+                break
+        if end is None:
+            continue
+        inner = body[start.end():end]
+        if _BLOCK.search(inner) or 'data-ddn-i18n' in start.group(2) or not re.search(r'[A-Za-z]{2}', re.sub(r'<[^>]*>', '', inner)):
+            continue
+        key = content_key(inner)
+        PAGE_TEXT[key] = inner
+        out.append(body[position:start.start()] + f'<{start.group(1)}{start.group(2)} data-ddn-i18n-html="{key}">')
+        position = start.end()
+    out.append(body[position:])
+    return ''.join(out)
+
+
 def page(path, title, body, active='', scripts=(), hero=False):
     parts = Path(path).parts
     if len(parts) == 2 and parts[0] == 'guide' and parts[1].startswith('from-'):
@@ -95,6 +137,8 @@ def page(path, title, body, active='', scripts=(), hero=False):
     nav_keys = {'Home': 'home', 'Features': 'features', 'Gallery': 'gallery', 'Icons': 'icons', 'Guide': 'guide', 'Reference': 'reference', 'Docs': 'docs', 'Standard': 'standard', 'Tools': 'tools', 'Download': 'download'}
     nav = ''.join(f'<a href="{prefix}{href}"' + (' class="active" aria-current="page"' if label == active else '') + f' {K("web.nav." + nav_keys[label])}>{T("web.nav." + nav_keys[label])}</a>' for href, label in NAV)
     body = body.replace('{{PROFILE_COUNT}}', PROFILE_COUNT).replace('{{GALLERY_PROFILE_COVERAGE}}', GALLERY_PROFILE_COVERAGE)
+    if path in TRANSLATED:
+        body = mark_translatable(body)
     text = f'''<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming with an open notation and GPLv2-or-later tools, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>{esc(title)} · DDN</title><link rel="icon" href="{prefix}assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/site.css"><script>try{{let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(['light','dark','midnight','warm'].includes(q))n=q;if(['light','dark','midnight','warm'].includes(n))document.documentElement.dataset.theme=n;}}catch{{}}</script></head>
 <body data-site-root="{prefix}"><a class="skip-link" href="#main" {K("web.skip")}>{T("web.skip")}</a><header class="site-header"><div class="bar"><a class="wordmark" href="{prefix}index.html"><img class="logo" data-brand="ddn" src="{prefix}assets/brand/ddn-dark.svg" alt="DDN"><span class="name">Diagram Design Notation<small {K("web.tagline")}>{T("web.tagline")}</small></span></a><nav class="site-nav" id="site-nav" aria-label="{T("web.nav.label")}" {K("web.nav.label", "aria-label")}>{nav}</nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" {K("web.language.label")}>{T("web.language.label")}</span><select data-site-language aria-label="{T("web.language.label")}" {K("web.language.label", "aria-label")}></select></label><label class="site-theme"><span class="sr-only" {K("web.theme.label")}>{T("web.theme.label")}</span><select data-site-theme aria-label="{T("web.theme.label")}" {K("web.theme.label", "aria-label")}>{theme_options}</select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" {K("web.menu")}>{T("web.menu")}</button></div></div><div class="project-bar" {K("web.project.bar", "slots")}>{project_bar}</div></header>
@@ -216,13 +260,28 @@ page('features/appearance.html','Appearance standards and presets',appearance_bo
 _cat = json.loads((SITE / 'gallery/catalogue.json').read_text())
 # The counts on the page come from the lists, so they cannot drift from what is shown.
 gallery_counts = {'profiles': len(_cat['profiles']), 'sheets': len(_cat['sheets']), 'entries': len(_cat['corpus']), 'audiences': len(_cat.get('audiences', []))}
+GALLERY_TEXT = {}
+LOOK_NAMES = {'night': 'Night', 'sketch': 'Sketch', 'forest': 'Forest', 'standard': 'Standard'}
+for _look, _name in LOOK_NAMES.items():
+    GALLERY_TEXT[f'gallery.look.{_look}'] = _name
+GALLERY_TEXT['gallery.looks-note'] = 'Same data, other looks: {night}, {third}'
+for _group in _cat['audiences']:
+    GALLERY_TEXT[f'gallery.audience.{_group["id"]}.title'] = _group['title']
+    GALLERY_TEXT[f'gallery.audience.{_group["id"]}.blurb'] = _group['blurb']
+for _item in _cat['profiles']:
+    GALLERY_TEXT[f'gallery.{_item["id"]}.name'] = _item['name']
+    GALLERY_TEXT[f'gallery.{_item["id"]}.summary'] = _item['summary']
+
+
 def _gallery_static():
     """The same groups the script draws, as plain links and small pictures, for readers without JavaScript."""
     out = []
     for group in _cat['audiences']:
-        out.append(f'<section class="audience-section"><h2>{esc(group["title"])}</h2><p class="lede">{esc(group["blurb"])}</p><div class="gallery-grid">')
+        out.append(f'<section class="audience-section"><h2 data-ddn-i18n="gallery.audience.{group["id"]}.title">{esc(group["title"])}</h2><p class="lede" data-ddn-i18n="gallery.audience.{group["id"]}.blurb">{esc(group["blurb"])}</p><div class="gallery-grid">')
         for item in [x for x in _cat['profiles'] if x['audience'] == group['id']]:
-            out.append(f'<figure class="gallery-card"><a class="gallery-image" href="{tool(item["entry"], item["view"], "view", "../")}" aria-label="Open {esc(item["name"])} in the viewer"><img src="../{item["svg"]}" alt="{esc(item["name"])}" loading="lazy"></a><figcaption><h3>{esc(item["name"])}</h3><p class="description">{esc(item["summary"])}</p><p class="looks-note">Same data, other looks: <a href="../{item["svg"][:-4]}--night.svg">Night</a>, <a href="../{item["svg"][:-4]}--{item["third"]}.svg">{item["third"].capitalize()}</a></p><span class="profile-id">{esc(item["id"])}</span></figcaption></figure>')
+            base = item['svg'][:-4]
+            third = item['third']
+            out.append(f'<figure class="gallery-card"><a class="gallery-image" href="{tool(item["entry"], item["view"], "view", "../")}" aria-label="Open {esc(item["name"])} in the viewer"><img src="../{item["svg"]}" alt="{esc(item["name"])}" loading="lazy"></a><figcaption><h3 data-ddn-i18n="gallery.{item["id"]}.name">{esc(item["name"])}</h3><p class="description" data-ddn-i18n="gallery.{item["id"]}.summary">{esc(item["summary"])}</p><p class="looks-note" data-ddn-i18n-slots="gallery.looks-note">Same data, other looks: <a data-slot="night" data-ddn-i18n="gallery.look.night" href="../{base}--night.svg">Night</a>, <a data-slot="third" data-ddn-i18n="gallery.look.{third}" href="../{base}--{third}.svg">{third.capitalize()}</a></p><span class="profile-id">{esc(item["id"])}</span></figcaption></figure>')
         out.append('</div></section>')
     return ''.join(out)
 page('gallery/index.html', 'Gallery', heading('Every diagram DDN can draw.', 'Find the diagrams made for people like you. Open any picture to look at it, change it or check it.', 'Gallery') + f"""
@@ -674,3 +733,8 @@ page('guide/portable.html','Portable field guide',heading('A field guide that st
 print('Built open-source DDN website content:', len(lessons), 'lessons,', len(profiles), 'profile pages,', len(roles), 'role pages,', len(compact_properties), 'searchable properties')
 
 page('docs/modular.html','Modular DDN',heading('Load the tools your document needs.','Shared code, independent utilities and optional diagram families preserve the existing grammar and defaults.','Developer guide') + '<section><h2>Use without a server</h2><p>Extract <a href="../download/ddn-modular.zip">the offline ZIP</a> and open viewer.html, designer.html or verifier.html. Keep the folder intact. A lightweight index starts first; the full schema loads before the first document. Nineteen smaller graph, chart, geography and management-surface packs load when needed. Designer panels load when opened. Fonts remain separate optional resources.</p></section>' + code('<script src="./download/modular/ddn-loader.js"></script>\n<script>\n(async () => {\n  await DDN_LOADER.prepareEntry(\'worker\');\n  const DDN = await DDN_LOADER.loadEntry(\'api:viewer\');\n  const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());\n  const viewer = DDN.createViewer(document.querySelector(\'#diagram\'), { runtime });\n  await viewer.open({ entry: \'main.ddn\', files: [{\n    id: \'main.ddn\', text: \'erd Sales\\n    Customer\\n\',\n    revision: \'1\', encoding: \'utf-8\', writable: true\n  }] });\n  // Later: viewer.destroy(); runtime.destroy();\n})().catch(error => console.error(error));\n</script>') + '<section><h2>Embedding</h2><p>API entries api:viewer, api:designer and api:verifier provide factories without mounting the application shell. Utility entries viewer, designer and verifier mount the interface. Verification loads rules without diagram renderers. Missing or incompatible packs produce explicit failures; they never verify as valid or substitute a different diagram type.</p></section><section><h2>Deploy one release together</h2><p>Publish the loader, manifest and its referenced chunks together. Chunks and font faces have content-based names and unchanged resources can be cached across releases; revalidate HTML and loader. Retain previous release chunks while older pages remain open. Documents select known profile IDs, never executable URLs. Workers contain computation modules and selected verification packs.</p><p>Late installation into an existing runtime may use cooperative verification when its original worker configuration differs. A new verifier uses selected rules in its worker. Optional fonts are measured separately.</p></section><section><h2>Other delivery options</h2><p>Native and complete single-file HTML builds remain available. Native includes four DDN profiles; complete embeds all {{PROFILE_COUNT}}. Standalone builds use a final compression pass and a lossless compact catalogue. The native viewer and designer pass their original size limits; the verifier compressed-size target remains open. Complete ESM convenience APIs remain supported. Lean consumers use native entries and explicit family installers. Loading every modular feature still transfers the combined total, with some extra chunk metadata.</p><p><a href="embedding.html">Complete ESM example</a> · <a href="../download/index.html">All downloads</a></p></section>',active='Docs')
+
+# The English source of every translatable page text, for translators and the language checks.
+_content = {**PAGE_TEXT, **GALLERY_TEXT}
+(ROOT / 'project/ddn/assets/languages/en/content.json').write_text(json.dumps(dict(sorted(_content.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+print(f'Page text for translation: {len(_content)} strings')

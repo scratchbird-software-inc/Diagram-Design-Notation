@@ -58,7 +58,7 @@ test('the gallery groups every diagram type by audience, in plain words, and its
  // Readers without JavaScript get the same groups and every card as plain links.
  const page=readFileSync(join(site,'gallery/index.html'),'utf8');
  for(const p of catalogue.profiles)assert.ok(page.includes('<span class="profile-id">'+p.id+'</span>'),p.id+' is in the static gallery');
- for(const g of catalogue.audiences)assert.ok(page.includes('<h2>'+g.title.replace(/&/g,'&amp;')+'</h2>'),g.id);
+ for(const g of catalogue.audiences)assert.ok(page.includes('<h2 data-ddn-i18n="gallery.audience.'+g.id+'.title">'+g.title.replace(/&/g,'&amp;')+'</h2>'),g.id);
 });
 test('every gallery card has three looks of the same data, and no two of them are the same picture',()=>{
  for(const p of catalogue.profiles){
@@ -69,4 +69,16 @@ test('every gallery card has three looks of the same data, and no two of them ar
  }
  const page=readFileSync(join(site,'gallery/index.html'),'utf8');
  for(const p of catalogue.profiles)assert.ok(page.includes(p.svg.replace(/\.svg$/,'--night.svg')),p.id+' links its night look without JavaScript');
+});
+test('every key a page tags for translation is in the English page text, and the four drafted languages have all of it',()=>{
+ const english=JSON.parse(readFileSync(join(root,'project/ddn/assets/languages/en/content.json'),'utf8'));
+ const used=new Set();
+ for(const file of all(site).filter(f=>f.endsWith('.html')))for(const m of readFileSync(file,'utf8').matchAll(/data-ddn-i18n(?:-html|-slots)?="((?:c\.[0-9a-f]{8})|gallery\.[^"]+)"/g))used.add(m[1]);
+ for(const key of used)assert.ok(key in english,key+' is tagged in a page but missing from content.json');
+ for(const key of Object.keys(english))if(key.startsWith('c.'))assert.ok(used.has(key),key+' is in content.json but no page uses it');
+ for(const locale of ['fr','de','es','ja']){
+  const text=JSON.parse(readFileSync(join(root,'project/ddn/assets/languages',locale,'content.json'),'utf8'));
+  assert.deepEqual(Object.keys(text).sort(),Object.keys(english).sort(),locale);
+  assert.ok(Object.keys(english).filter(k=>text[k]===english[k]).length<40,locale+' leaves too much in English');
+ }
 });

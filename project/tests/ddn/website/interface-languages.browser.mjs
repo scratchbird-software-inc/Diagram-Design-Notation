@@ -3,6 +3,7 @@
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
+import {readFileSync} from 'node:fs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url)), site = join(root, 'website');
 const {chromium} = await import(pathToFileURL(join(root, '.work/tools/browser/node_modules/playwright/index.mjs')));
@@ -103,3 +104,26 @@ test('a right-to-left interface mirrors the chrome but not the diagram or the so
     }));
     assert.deepEqual(directions, {stage: 'ltr', source: 'ltr', chrome: 'rtl'});
 });
+
+// The website's own page text (keys c.* and gallery.*), in the four languages that carry it. English stays the fallback.
+const pageText = locale => JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages', locale, 'content.json'), 'utf8'));
+for (const locale of ['fr', 'de', 'es', 'ja']) {
+    test(`the home page and the gallery show their text in ${locale}, and English again when switched back`, async () => {
+        await fresh({saved: locale});
+        await page.goto(pathToFileURL(join(site, 'index.html')).href);
+        const key = await page.locator('h1[data-ddn-i18n-html]').first().getAttribute('data-ddn-i18n-html');
+        const english = await page.locator('h1[data-ddn-i18n-html]').first().evaluate(node => node.dataset.ddnDefaultHtml);
+        await page.waitForFunction(k => document.querySelector(`[data-ddn-i18n-html="${k}"]`)?.dataset.ddnDefaultHtml !== undefined && document.documentElement.lang !== 'en', key);
+        assert.equal(await page.locator('h1[data-ddn-i18n-html]').first().innerHTML(), pageText(locale)[key]);
+        assert.notEqual(pageText(locale)[key], english ?? '');
+        // The gallery's cards are drawn by a script, so their names are translated after they appear.
+        await page.goto(pathToFileURL(join(site, 'gallery/index.html')).href);
+        await page.waitForFunction(() => document.querySelectorAll('figure').length === 163);
+        const texts = pageText(locale);
+        await page.waitForFunction(([id, text]) => document.querySelector(`[data-ddn-i18n="gallery.${id}.name"]`)?.textContent === text, ['uml.sequence@1', texts['gallery.uml.sequence@1.name']]);
+        assert.equal(await page.locator('[data-ddn-i18n="gallery.look.night"]').first().textContent(), texts['gallery.look.night']);
+        await page.selectOption('[data-site-language]', 'en');
+        await page.waitForFunction(() => document.documentElement.lang === 'en');
+        assert.equal(await page.locator('[data-ddn-i18n="gallery.look.night"]').first().textContent(), 'Night');
+    });
+}

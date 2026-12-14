@@ -36,7 +36,11 @@ for (const entry of manifest.languages.filter(language => !only || only.includes
         // Keys: nothing English lacks; everything English has (plural keys are checked by form below).
         const unknown = Object.keys(messages).filter(key => !(key in english) && !(key.includes('#') && `${base(key)}#other` in english));
         assert.deepEqual(unknown, [], 'keys English does not have');
-        const missing = Object.keys(english).filter(key => !key.includes('#') && !(key in messages));
+        // Page text (the content group: keys c.* and gallery.*) is translated language by language: a language is held to all of it
+        // only when the manifest says it carries it (content: true); otherwise those pages stay English for it.
+        const pageText = key => /^(c\.[0-9a-f]{8}|gallery\.)/.test(key);
+        const missing = Object.keys(english).filter(key => !key.includes('#') && !(key in messages) && (entry.content || !pageText(key)));
+        if (entry.content) assert.ok(Object.keys(messages).some(pageText), 'says it has page text but has none');
         assert.deepEqual(missing, [], `${missing.length} untranslated keys`);
         for (const name of pluralBases) {
             for (const category of categories) assert.ok(`${name}#${category}` in messages, `${name} needs the "${category}" form in ${entry.locale}`);
@@ -54,6 +58,13 @@ for (const entry of manifest.languages.filter(language => !only || only.includes
                 assert.ok(used.every(name => group.has(name)), `${key}: uses a placeholder English does not have`);
                 if (key.endsWith('#other') || key.endsWith('#many')) assert.ok(required.every(name => used.includes(name)), `${key}: leaves out a placeholder`);
             } else assert.equal(placeholders(text), placeholders(source), `${key}: placeholders differ from English`);
+            // Page text keeps its markup: the same tags in the same order, the same link addresses, and code left as written.
+            if (key.startsWith('c.')) {
+                const tags = value => (value.match(/<\/?[a-z][^>]*>/gi) || []).map(tag => tag.replace(/\s+/g, ' ').toLowerCase());
+                assert.deepEqual(tags(text), tags(source), `${key}: the markup differs from English`);
+                assert.deepEqual((text.match(/<code>.*?<\/code>/g) || []), (source.match(/<code>.*?<\/code>/g) || []), `${key}: code must stay as written`);
+                assert.ok(!/<script|on\w+=/i.test(text), `${key}: no scripts`);
+            }
             if (source.endsWith('…')) assert.ok(text.endsWith('…'), `${key}: keep the closing … (it marks an item that opens a dialog)`);
             for (const term of protectedTerms) if (source.includes(term)) assert.ok(text.includes(term), `${key}: keep "${term}" as written`);
             assert.ok(!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text), `${key} has a control character`);

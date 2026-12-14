@@ -25,8 +25,9 @@ export async function sourceCatalogues() {
         const module = await import(pathToFileURL(join(build, 'ddn/packages', file)).href);
         result[group] = Object.fromEntries(Object.entries(module[name]).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
     }
-    // The website's and the converter page's texts are written by hand (their pages are generated from them), not by code.
-    for (const group of ['website', 'converter']) if (existsSync(join(directory, group + '.json'))) result[group] = JSON.parse(readFileSync(join(directory, group + '.json'), 'utf8'));
+    // The website's and the converter page's texts are written by hand (their pages are generated from them), not by code; the page text
+    // (content) is collected from the generated pages by tooling/website/build-content.py.
+    for (const group of ['website', 'converter', 'content']) if (existsSync(join(directory, group + '.json'))) result[group] = JSON.parse(readFileSync(join(directory, group + '.json'), 'utf8'));
     return result;
 }
 const text = value => JSON.stringify(value, null, 1) + '\n';
