@@ -150,6 +150,35 @@ erd Design
 Raw blocks end at dedent and preserve blank lines. Consecutive text lines form a paragraph. draft, draft fields and draft table preserve literal text until explicit conversion; they do not set lifecycle status. Supported Markdown: headings # through ######, **bold**, *italic*, ++underline++, inline backticks, bullet/number lists, >quotes, fenced code, http/https/mailto links. No raw HTML execution or Markdown image/table syntax. File-level notes create a notes view; view-level notes create a text element; element-level notes attach to the element.
 status draft (default) is free form; in-progress may be incomplete; in-review must be complete and verified; accepted additionally requires actual acceptance.at and acceptance.by. Status is user-set and independent of style/body mode. AI generation must not promote or invent acceptance. Leaving draft is one-way; an authorized user can reopen accepted into in-review/in-progress. Status does not inherit from a parent. Never claim a draft's warnings are proof of complete verification.
 
+LOOKS, THEMES AND LANGUAGE
+A view is drawn from its data; its look is separate and never changes the data. Set these in the view's with block as style.theme and style.look (nested: style, then theme/look lines).
+style.theme: base, neutral (black on white), dark, night, forest (soft green), high-contrast-light, high-contrast-dark. The dark themes (dark, night, high-contrast-dark) also recolour matrices, tables, canvases and panels so their text stays readable; a cell colour the file sets that is not pale is kept.
+style.look handdrawn draws sketch lines. It changes graph-style diagrams (boxes and connectors: flow, UML, BPMN, ERD, mind maps and similar) and does nothing to charts, matrices, maps, gantt charts or tables. Use style.theme for those.
+A view's own background colour (background, then color) overrides the theme's page colour; leave it out when you want a theme to paint the page.
+Good defaults: no style at all. Add a theme or look only when the request names one.
+
+GRIDS (tables, matrices, panels and canvases, gantt label columns)
+Grid settings sit in the view's projection.options as a grid block. Every setting is optional. Lengths are plain numbers; colours are "#rrggbb".
+grid: width (number, auto or fill), max_width, column_width, row_height, wrap (true|false; text wraps at spaces, never inside a word), overflow (ellipsis|clip), max_lines, padding, gap, borders (style all|horizontal|vertical|outer|none, color, width, dash), font (family, size, weight, style, color).
+grid.header: visible, font, background, height, align, valign, border, wrap.
+grid.columns is a list of item records; each names its column by field (records: tables, timelines) or index (from 0: panels, matrices) and may set title, width, min_width, max_width, wrap, max_lines, align, valign, font, color, background, visible, order, kind, format, header.
+A width or height is a number (fixed), auto (fit the content, optionally with min and max) or fill (share what is left; weight and min).
+Stripes, merged cells and per-cell settings exist for rows and cells; when unsure, leave them out.
+
+GANTT CHARTS (timeline.gantt@1)
+A gantt chart is a timeline whose label grid has several columns and a tree. Give each record a start and end (or the timeline's own date fields) and, for a tree, a parent field.
+projection.options: records (the selected records), progress (key of the field holding 0 to 100; default progress), today (a date written in the file, YYYY-MM-DD, drawn as a line), scale (week|auto; default week), week_start (monday ... sunday; default monday), language (en, cs, de, es, fr, id, it, ja, ko, pl, pt-BR, ru, sv, zh-Hans or zh-Hant; names the months in the band above the weeks; default en).
+bar: height (18), radius (4), color (parent or the key of a field), progress (darker|lighter|none).
+grid.hierarchy: parent (key of the parent field), indent (16), marker (triangle|none), summary (true makes a record with children a group with a summary bar), collapsed (list of groups drawn closed).
+grid.columns kinds: text, hierarchy (label with indent, marker and bold groups), progress_ring (ring and percent), percent.
+Dependencies draw as elbow routes from the end of one task to the start of the next.
+
+PICTURES, ICONS AND FONTS
+DDN never fetches from the network. Declare a file you were given: asset NAME as resource from "relative/path.svg", then a with block: media_type "image/svg+xml", intrinsic_size.width N, intrinsic_size.height N. Use it on an element with symbol.image NAME. A font name in style.font is only a name; the font file must be loaded by the tool or host.
+
+AUDIENCE EXAMPLES
+Pick the profile by who the diagram is for. Business: canvas.bmc, matrix.bcg, matrix.ansoff, quadrant.chart, org.tree. Process: flow.basic, bpmn.process, epc.basic, vsm.basic, dmn.drd. Software: uml.structure, uml.sequence, c4.container, state.flat, wireframe.ui. Data: erd.crowfoot, chen.basic, dimensional.star, table.records, uml.object. Numbers and time: chart.basic, geo.choropleth, timeline.basic, timeline.gantt. Engineering: sysml.bdd, fault.tree, petri.basic, network.basic, ladder.basic. Everyone: mindmap.basic, concept.map, fishbone.basic. Use the exact PROFILE-ID (name@version) from the table below; the names here are families.
+
 DATA SOURCES, ASSETS, TEMPLATES, OUTPUT
 source Feed as host
     with

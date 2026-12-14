@@ -83,3 +83,10 @@ test('the AI reference teaches executable source examples and preserves unfinish
         }
     }finally{verifier.destroy();}
 });
+
+test('the AI reference teaches looks, grids, gantt options, pictures and audiences',()=>{
+    for(const heading of ['LOOKS, THEMES AND LANGUAGE','GRIDS (','GANTT CHARTS (','PICTURES, ICONS AND FONTS','AUDIENCE EXAMPLES'])assert.ok(reference.includes(heading),heading);
+    for(const word of ['week_start','style.theme','handdrawn','progress_ring','grid.hierarchy','symbol.image','high-contrast-dark','zh-Hant'])assert.ok(reference.includes(word),word);
+    const audience=reference.split('AUDIENCE EXAMPLES')[1].split('\n\n')[0];
+    for(const id of audience.match(/\b[a-z0-9]+\.[a-z0-9_]+\b/g))assert.ok([...completeProfileIds].some(p=>p.startsWith(id+'@')),id+' is a real profile family');
+});
