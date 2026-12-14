@@ -213,7 +213,7 @@ def _gallery_static():
     for group in _cat['audiences']:
         out.append(f'<section class="audience-section"><h2>{esc(group["title"])}</h2><p class="lede">{esc(group["blurb"])}</p><div class="gallery-grid">')
         for item in [x for x in _cat['profiles'] if x['audience'] == group['id']]:
-            out.append(f'<figure class="gallery-card"><a class="gallery-image" href="{tool(item["entry"], item["view"], "view", "../")}" aria-label="Open {esc(item["name"])} in the viewer"><img src="../{item["svg"]}" alt="{esc(item["name"])}" loading="lazy"></a><figcaption><h3>{esc(item["name"])}</h3><p class="description">{esc(item["summary"])}</p><span class="profile-id">{esc(item["id"])}</span></figcaption></figure>')
+            out.append(f'<figure class="gallery-card"><a class="gallery-image" href="{tool(item["entry"], item["view"], "view", "../")}" aria-label="Open {esc(item["name"])} in the viewer"><img src="../{item["svg"]}" alt="{esc(item["name"])}" loading="lazy"></a><figcaption><h3>{esc(item["name"])}</h3><p class="description">{esc(item["summary"])}</p><p class="looks-note">Same data, other looks: <a href="../{item["svg"][:-4]}--night.svg">Night</a>, <a href="../{item["svg"][:-4]}--{item["third"]}.svg">{item["third"].capitalize()}</a></p><span class="profile-id">{esc(item["id"])}</span></figcaption></figure>')
         out.append('</div></section>')
     return ''.join(out)
 page('gallery/index.html', 'Gallery', heading('Every diagram DDN can draw.', 'Find the diagrams made for people like you. Open any picture to look at it, change it or check it.', 'Gallery') + f"""

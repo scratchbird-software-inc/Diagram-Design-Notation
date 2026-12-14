@@ -1,6 +1,7 @@
 import {galleryFontEnvironment} from './gallery-fonts.mjs';
 import {matchesGalleryVerification} from './verification-expectations.mjs';
 import {exampleFiles} from './example-sources.mjs';
+import {lookText} from './gallery-looks.mjs';
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync,existsSync}from'node:fs';
 import{join,dirname}from'node:path';
 import{pathToFileURL}from'node:url';
@@ -21,6 +22,7 @@ const art=JSON.parse(readFileSync(join(site,'assets/icons/map.json'),'utf8'));
 const frozen=existsSync(join(site,'assets/snapshots'))?readdirSync(join(site,'assets/snapshots')).filter(p=>p.endsWith('.svg')).map(p=>'assets/snapshots/'+p):[];
 const geography=readdirSync(join(site,'assets/geo')).filter(p=>p.endsWith('.json')&&p!=='normalization.json').sort().map(p=>'assets/geo/'+p);
 const assetSources=Object.fromEntries([...new Set([...geography,...Object.values(art),...frozen])].map(path=>{const text=readFileSync(join(site,path),'utf8');return[path,{text,mime:path.endsWith('.svg')?'image/svg+xml':'application/geo+json',hash:createHash('sha256').update(text).digest('hex')}];}));
+const lookSvgs=new Map(),thirdLooks={};
 const evidence=[],slug=s=>s.replace(/[^\w.-]+/g,'-');
 try{
 await page.goto(pathToFileURL(join(site,'tools/index.html')).href);await page.waitForFunction(()=>!!window.DDN);
@@ -40,12 +42,36 @@ for(const entry of catalogue.corpus){
  evidence.push(record);
  if(evidence.length%20===0)console.log('Rendered entries '+evidence.length+'/'+catalogue.corpus.length);
 }
+
+// The other two looks of every gallery card: the same example, one view restyled (see gallery-looks.mjs).
+const renderLook=async(item,look)=>{
+ const files=exampleFiles(site,item.entry),file=files.find(f=>f.id===item.entry);file.text=lookText(file.text,item.view,look);
+ const result=await page.evaluate(async({entry,files,view})=>{const f=window.gallery;try{const open=await f.viewer.open({entry,files});await f.handle.whenRendered();await f.viewer.navigate({kind:'expand-view',target:{file:entry,id:view}});const result=await f.viewer.capture({scope:{kind:'view',target:{file:entry,id:view}},format:'svg',extent:'content',includePreview:false,partial:'reject',stale:'reject'});if(!result.ok)return{ok:false,error:JSON.stringify(result).slice(0,300)};return{ok:true,svg:await result.artifacts[0].blob.text(),errors:(f.handle.diagnostics()||[]).filter(d=>d.severity==='error').map(d=>d.code)};}catch(e){return{ok:false,error:e.message};}},{entry:item.entry,files,view:item.view});
+ if(!result.ok||result.errors?.length)throw Error('Look '+look+' of '+item.id+' failed: '+(result.error||result.errors));
+ return result.svg;
+};
+for(const item of catalogue.profiles){
+ const rendered=evidence.find(e=>e.entry===item.entry)?.views.find(v=>v.id===item.view);
+ const standard=readFileSync(join(destination,rendered.svg),'utf8');
+ lookSvgs.set(item.id+':night',await renderLook(item,'night'));
+ let third=item.third;
+ if(!third){third='sketch';const guess=await renderLook(item,'sketch');if(guess!==await renderLook(item,'plain'))lookSvgs.set(item.id+':sketch',guess);else third='forest';}
+ if(!lookSvgs.has(item.id+':'+third))lookSvgs.set(item.id+':'+third,await renderLook(item,third));
+ thirdLooks[item.id]=third;
+ if(lookSvgs.size%40<2)console.log('Rendered looks for '+Object.keys(thirdLooks).length+'/'+catalogue.profiles.length+' diagram types');
+}
 }finally{await context.close();await browser.close();}
 const failures=evidence.filter(e=>!e.loaded||!matchesGalleryVerification(e.entry,{outcome:e.semantic,diagnostics:e.semanticDiagnostics??[]})||e.views.some(v=>!v.ok||!v.finite)||e.renderDiagnostics?.some(d=>d.severity==='error'));
 writeFileSync(join(reportRoot,'gallery-render.json'),JSON.stringify({entries:evidence,failures:failures.map(e=>e.entry),errors,network},null,2)+'\n');
 if(failures.length||errors.length||network.length){console.error('Gallery checks failed',JSON.stringify({entries:failures.length,errors,network}));process.exitCode=1;}else{
  const copy=(entry,view,target)=>{const rendered=evidence.find(e=>e.entry===entry)?.views.find(v=>v.id===view);if(!rendered?.ok)throw Error('Missing rendered view '+entry+' '+view);mkdirSync(dirname(join(site,target)),{recursive:true});copyFileSync(join(destination,rendered.svg),join(site,target));};
  for(const item of catalogue.profiles)copy(item.entry,item.view,item.svg);
+ for(const item of catalogue.profiles){
+  const standard=readFileSync(join(site,item.svg),'utf8'),night=lookSvgs.get(item.id+':night'),third=lookSvgs.get(item.id+':'+thirdLooks[item.id]);
+  if(night===standard||third===standard||night===third)throw Error('The three looks of '+item.id+' are not all different');
+  for(const [look,svg] of [['night',night],[thirdLooks[item.id],third]])writeFileSync(join(site,item.svg.replace(/\.svg$/,'--'+look+'.svg')),svg);
+ }
+ writeFileSync(join(reportRoot,'gallery-looks.json'),JSON.stringify(thirdLooks,null,1)+'\n');
  for(const sheet of catalogue.sheets)for(const item of sheet.items)copy(item.entry,item.view,item.svg);
  for(const item of catalogue.corpus){copy(item.entry,item.views[0].id,item.svg);for(const view of item.views)copy(item.entry,view.id,'gallery/views/'+slug(item.entry)+'--'+slug(view.id)+'.svg');}
  console.log('Updated DDN website gallery: '+evidence.length+' entries / '+evidence.reduce((s,e)=>s+e.views.length,0)+' views.');

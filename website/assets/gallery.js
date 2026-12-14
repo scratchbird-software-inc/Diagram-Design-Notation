@@ -16,6 +16,8 @@
         if (className) node.className = className;
         return node;
     };
+    const lookNames = { standard: 'Standard', night: 'Night', sketch: 'Sketch', forest: 'Forest' };
+    const lookSvg = (item, look) => look === 'standard' ? item.svg : item.svg.replace(/\.svg$/, `--${look}.svg`);
     const tool = (entry, view, mode) => `${root}tools/index.html?${new URLSearchParams({ example: entry, view: view || '', mode })}`;
     if (!catalogue) {
         status.textContent = 'The converted example catalogue has not been loaded. Rebuild the review website to install its catalogue and previews.';
@@ -58,6 +60,23 @@
             img.loading = 'lazy';
             picture.append(img);
         } else picture.append(element('span', 'Open live preview', 'muted'));
+        let switcher = null;
+        if (item.third && item.svg) {
+            const img = picture.querySelector('img');
+            switcher = element('div', undefined, 'look-switch');
+            switcher.setAttribute('role', 'group');
+            switcher.setAttribute('aria-label', `Three looks of ${item.name || item.title}: the same data drawn three ways`);
+            for (const look of ['standard', 'night', item.third]) {
+                const button = element('button', lookNames[look]);
+                button.type = 'button';
+                button.setAttribute('aria-pressed', String(look === 'standard'));
+                button.addEventListener('click', () => {
+                    img.src = root + lookSvg(item, look);
+                    for (const other of switcher.children) other.setAttribute('aria-pressed', String(other === button));
+                });
+                switcher.append(button);
+            }
+        }
         const caption = element('figcaption');
         caption.append(element('h3', item.name || item.title || item.id || item.entry));
         if (item.summary || item.description) caption.append(element('p', item.summary || item.description, 'description'));
@@ -92,7 +111,7 @@
         source.setAttribute('download', item.entry.split('/').at(-1));
         actions.append(source);
         caption.append(actions, element('p', item.entry, 'source-name'));
-        figure.append(picture, caption);
+        figure.append(...(switcher ? [picture, switcher, caption] : [picture, caption]));
         return figure;
     }
     function thumb(id) {
