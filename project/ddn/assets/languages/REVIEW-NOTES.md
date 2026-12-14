@@ -21,3 +21,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Flow metrics (added with `flow.metrics@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.flow.metrics@1.name` and `.summary` ("Indicateurs de flux", "Flusskennzahlen", "Métricas de flujo", "フロー指標" are the drafter's choices), and the changed counts `c.c27b2d24` (167 bounded profiles), `c.3b3cd3b7` (167 adopted profiles) and `c.dde45ee6` / `c.0f16d266` (649 test cases). The words in the picture itself (WIP, Throughput, Average cycle time, Oldest age, Cutoff) are drawn in English by the standard and are not in the language files.
+
+**Resource load (added with `resource.load@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.resource.load@1.name` and `.summary` ("Charge des ressources", "Ressourcenauslastung", "Carga de recursos", "リソース負荷" are the drafter's choices), and the changed counts `c.83528d84` (168 bounded profiles), `c.d7fe4dee` (168 adopted profiles) and `c.6be76210` / `c.5881fee1` (663 test cases).

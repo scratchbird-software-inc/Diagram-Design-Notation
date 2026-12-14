@@ -459,6 +459,7 @@ RENDERING = [
         ('rendering-railroad.md', 'railroad', 'Railroad syntax diagrams.'),
         ('rendering-kanban.md', 'kanban', 'Kanban boards: columns, cards, the limit and blocked cards.'),
         ('rendering-flow-metrics.md', 'flow-metrics', 'Flow metrics: the four figures, the day axis and one bar for each item.'),
+        ('rendering-resource-load.md', 'resource-load', 'Resource load: bars for the assignments and the load of each time bucket.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
         ('rendering-trees.md', 'trees', 'Organisation, work breakdown, family, fault and event trees, and event modeling.'),

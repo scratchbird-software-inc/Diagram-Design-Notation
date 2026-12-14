@@ -1,0 +1,68 @@
+version ddn-next-1
+
+element "conf::r" as "container"
+    with
+        id "conf::r"
+        title "Dana Cruz"
+        metadata
+            x_load
+                capacity 40
+                unit "hours"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Long project"
+        metadata
+            x_load
+                from "2026-03-02"
+                to "2026-03-27"
+                amount 20
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Later project"
+        metadata
+            x_load
+                from "2026-03-23"
+                to "2026-03-27"
+                amount 20
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Inside"
+        metadata
+            x_load
+                from "2026-03-10"
+                to "2026-03-12"
+                amount 10
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "An assignment past the range is clipped; one wholly outside is listed and not drawn"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+        projection
+            options
+                range_start "2026-03-09"
+                range_end "2026-03-20"
+        background
+            color "#ffffff"

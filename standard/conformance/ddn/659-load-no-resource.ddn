@@ -1,0 +1,50 @@
+version ddn-next-1
+
+element "conf::r" as "container"
+    with
+        id "conf::r"
+        title "Dana Cruz"
+        metadata
+            x_load
+                capacity 40
+                unit "hours"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Audit"
+        metadata
+            x_load
+                from "2026-03-02"
+                to "2026-03-13"
+                amount 25
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Nobody has this"
+        metadata
+            x_load
+                from "2026-03-02"
+                to "2026-03-13"
+                amount 25
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "An assignment under no resource is an error and is listed"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+        projection
+            options
+        background
+            color "#ffffff"

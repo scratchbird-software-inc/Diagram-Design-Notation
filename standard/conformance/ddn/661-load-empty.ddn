@@ -1,0 +1,24 @@
+version ddn-next-1
+
+element "conf::r" as "container"
+    with
+        id "conf::r"
+        title "Dana Cruz"
+        metadata
+            x_load
+                capacity 40
+                unit "hours"
+        members
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "No assignments and no range: a line says what to add"
+        selection
+            include
+                item
+                    id "conf::r"
+        projection
+            options
+        background
+            color "#ffffff"

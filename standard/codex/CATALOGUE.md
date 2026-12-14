@@ -97,7 +97,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C051 | Critical-path schedules | GO | pert.cpm@1 | 33 / 25 |
 | C052 | Gantt and milestones | GO |  | 32 / 24 |
 | C053 | RACI responsibilities | GO | matrix.raci@1, matrix.crud@1, matrix.relations@1 | 29 / 22 |
-| C054 | Resource assignments | GO |  | 33 / 24 |
+| C054 | Resource assignments | GO | resource.load@1 | 33 / 24 |
 | C055 | Task dependency diagrams | GO |  | 32 / 25 |
 | C056 | Plan contingencies | GO |  | 31 / 21 |
 | C057 | A3 problem solving | GO |  | 37 / 25 |
