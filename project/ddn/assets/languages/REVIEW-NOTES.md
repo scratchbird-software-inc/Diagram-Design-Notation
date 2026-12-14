@@ -1,0 +1,17 @@
+# Review notes for the machine-drafted website text
+
+French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the website's page text (`content.json` in each folder: the home, features, FAQ, download, licence, projects, contact and gallery pages, the quick start, the free icons and fonts page, and the gallery's card names and descriptions). All four are **machine drafts, not reviewed by a native speaker**. The language menu already marks them as drafts. These are the points the drafting pass was unsure about; a native reviewer should look at them first.
+
+**In every language**
+- The quick start (`c.55c7642b`) and a few other texts quote the names of buttons and menu items ("New document…", "Create standalone view", "Load local font", "More → Status"). They were translated as the text reads, not looked up in the tool's own translated strings, so they may not match what the tool shows. Check them against `designer*.json` and `viewer*.json` in the same folder.
+- "Download family" (`c.05131ec0`) is the name of a button on another website and was left in English.
+- Gallery names and one-line descriptions (`gallery.*`) were worded by the drafting pass; domain terms (ladder logic, Petri net, value stream, QQ plot, DMN, story map, sunburst, BCG matrix…) need a reader who knows the field.
+- "Convergent Data Engine" and product and format names are left as written.
+
+**French:** "issues" is "tickets"; "workflow" is "flux de travail"; status names (Brouillon, En cours, En relecture, Accepté) and "Flottant", "Échap" are guesses; free renderings include `gallery.matrix.bcg`, `gallery.chart.sunburst`, `gallery.canvas.scorecard`, `gallery.cmmn`.
+
+**German:** the status dot "amber" is "gelb" (may need "orange" or "bernsteinfarben"); "look(s)" is kept as a loanword (`c.42c54350`, the looks note), "Darstellungen" may suit better; gallery terms such as Kontaktplan, Petrinetz, Wertstrom, Blasencluster, Netzdiagramm, Passungsprüfung, Entscheidungslandkarte and "Story-Map" need confirming.
+
+**Spanish:** "issues" is "Incidencias"; "Guía práctica" for "Field guide", "pata de gallo" for "crow's foot" and "Bastidor de servidores" for "Server rack" are the drafter's own choices; gallery names such as `gallery.chart.beeswarm`, `.qq`, `.topk`, `.sunburst` and `gallery.panels.journey` ("puntos de dolor") need a check.
+
+**Japanese:** "PostgreSQL License" is left in English in `c.0e4b56c4` and `c.98c17325`; the look names (フォレスト, ナイト, スケッチ, 標準), "new rules" (新ルール) and some gallery names (スタースキーマ, ペトリネット, 原因と結果) are literal or approximate; the Weaver and sponsorship sentences (`c.a28339e5`, `c.63caf862`) keep the English wording.

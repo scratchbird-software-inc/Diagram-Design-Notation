@@ -18,6 +18,8 @@
     };
     const lookNames = { standard: 'Standard', night: 'Night', sketch: 'Sketch', forest: 'Forest' };
     const lookSvg = (item, look) => look === 'standard' ? item.svg : item.svg.replace(/\.svg$/, `--${look}.svg`);
+    // Text that has a translation key (page text the language pack can replace): the card's name and summary, the groups and the looks.
+    const tr = (node, key) => { node.dataset.ddnI18n = key; return node; };
     const tool = (entry, view, mode) => `${root}tools/index.html?${new URLSearchParams({ example: entry, view: view || '', mode })}`;
     if (!catalogue) {
         status.textContent = 'The converted example catalogue has not been loaded. Rebuild the review website to install its catalogue and previews.';
@@ -67,7 +69,7 @@
             switcher.setAttribute('role', 'group');
             switcher.setAttribute('aria-label', `Three looks of ${item.name || item.title}: the same data drawn three ways`);
             for (const look of ['standard', 'night', item.third]) {
-                const button = element('button', lookNames[look]);
+                const button = tr(element('button', lookNames[look]), `gallery.look.${look}`);
                 button.type = 'button';
                 button.setAttribute('aria-pressed', String(look === 'standard'));
                 button.addEventListener('click', () => {
@@ -78,8 +80,10 @@
             }
         }
         const caption = element('figcaption');
-        caption.append(element('h3', item.name || item.title || item.id || item.entry));
-        if (item.summary || item.description) caption.append(element('p', item.summary || item.description, 'description'));
+        const heading = element('h3', item.name || item.title || item.id || item.entry), summary = (item.summary || item.description) && element('p', item.summary || item.description, 'description');
+        if (item.audience) { tr(heading, `gallery.${item.profile}.name`); if (summary) tr(summary, `gallery.${item.profile}.summary`); }
+        caption.append(heading);
+        if (summary) caption.append(summary);
         caption.append(element('span', item.profile || item.group || 'DDN example', 'profile-id'));
         if (item.views?.length > 1) {
             const label = element('label', 'View ');
@@ -130,7 +134,7 @@
         const nav = element('nav', undefined, 'audience-nav');
         nav.setAttribute('aria-label', 'Who the diagrams are for');
         for (const group of audiences) {
-            const link = element('a', group.title);
+            const link = tr(element('a', group.title), `gallery.audience.${group.id}.title`);
             link.href = '#audience-' + group.id;
             nav.append(link);
         }
@@ -141,7 +145,7 @@
             const members = all.profiles.filter(item => item.audience === group.id);
             const strip = element('div', undefined, 'thumb-strip');
             strip.append(...group.thumbs.map(thumb));
-            section.append(element('h2', group.title), element('p', group.blurb, 'lede'), strip, element('p', `${members.length} diagram types`, 'count'));
+            section.append(tr(element('h2', group.title), `gallery.audience.${group.id}.title`), tr(element('p', group.blurb, 'lede'), `gallery.audience.${group.id}.blurb`), strip, element('p', `${members.length} diagram types`, 'count'));
             const grid = element('div', undefined, 'gallery-grid');
             grid.append(...members.map(card));
             section.append(grid);
@@ -149,6 +153,10 @@
         }
     }
     function render(scroll) {
+        draw(scroll);
+        window.DDN_APPLY_LANGUAGE?.();
+    }
+    function draw(scroll) {
         if (tab === 'audience' && !search.value.trim() && !family.value) {
             host.replaceChildren();
             renderAudiences();

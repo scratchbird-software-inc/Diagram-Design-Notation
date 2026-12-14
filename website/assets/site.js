@@ -2,7 +2,7 @@
 (() => {
     'use strict';
     // ----- Interface language: the page's own controls only (navigation, theme, menu, footer, filter counts). The pages'
-    // content is not translated. The choice is shared with the tools (localStorage ddn.language.v1, ?lang=), and the
+    // text is translated where it carries a key (data-ddn-i18n, data-ddn-i18n-html), and shows in English otherwise. The choice is shared with the tools (localStorage ddn.language.v1, ?lang=), and the
     // languages come from the optional pack (assets/ddn-languages.js). Without it everything stays English.
     const languageKey = 'ddn.language.v1';
     const english = {'web.filter.matching#one': '{count} matching entry', 'web.filter.matching#other': '{count} matching entries', 'web.language.draft': '{name} · draft'};
@@ -35,6 +35,11 @@
             if (element.dataset.ddnDefault === undefined) element.dataset.ddnDefault = element.textContent;
             element.textContent = messages[element.dataset.ddnI18n] ?? element.dataset.ddnDefault;
         }
+        // A block of page text that may hold inline markup (strong, em, code, a): the catalogue text is checked to carry the same markup.
+        for (const element of document.querySelectorAll('[data-ddn-i18n-html]')) {
+            if (element.dataset.ddnDefaultHtml === undefined) element.dataset.ddnDefaultHtml = element.innerHTML;
+            element.innerHTML = messages[element.dataset.ddnI18nHtml] ?? element.dataset.ddnDefaultHtml;
+        }
         for (const attribute of ['aria-label', 'title']) for (const element of document.querySelectorAll(`[data-ddn-i18n-${attribute}]`)) {
             const store = 'ddnDefault' + attribute.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
             if (element.dataset[store] === undefined) element.dataset[store] = element.getAttribute(attribute) || '';
@@ -51,6 +56,7 @@
         document.documentElement.dir = index().find(entry => entry.locale === locale)?.direction || 'ltr';
         applyLanguage.listeners?.forEach(listener => listener());
     }
+    window.DDN_APPLY_LANGUAGE = applyLanguage; // for text the page's own scripts add later (the gallery's cards)
     async function useLanguage(next) {
         const loaded = next === 'en' ? {} : await window.DDN_LOAD_LANGUAGE?.(next);
         if (next !== 'en' && !loaded) { locale = 'en'; messages = {}; } else { locale = next; messages = loaded; }
