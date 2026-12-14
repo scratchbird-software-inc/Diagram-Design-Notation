@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The wiki build leaves out the words of search and filter boxes (they showed as "SearchFamily" on the gallery page); a test builds the wiki and checks the gallery page.
 - New page "Free icons and fonts" (outside sites to find them and how to use the files with DDN), linked from the quick start, the Mermaid page, the home page and the features page; home and features also mention the rendering specification and its test cases, the three looks, and the interface languages (numbers read from the files). The AI-assistant reference now teaches looks and themes, grid settings, gantt options, pictures and fonts, and which profile suits which audience. The downloadable tool pages now have their own titles, descriptions and headings.
 - The gallery shows three looks of every diagram type from the same data: Standard, Night, and Sketch (hand-drawn lines on a plain page) or Forest where the hand-drawn look changes nothing. The build draws all three and fails if two are the same picture; readers without JavaScript get links to the other two.
 - Dark themes now draw matrices, tables, canvases and panels readably: under `dark`, `night` and `high-contrast-dark` their fixed light fills, dark text and light lines follow the theme (`standard/presentation/vision-aids.md`, "Dark themes on drawn surfaces"; conformance cases 625 to 630; 630 cases in all).

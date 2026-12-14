@@ -77,6 +77,8 @@ class Markdown:
         if isinstance(node,str): return re.sub(r'\s+', ' ', node)
         tag = node.tag
         if tag in {'script','style','nav','input','button','select','textarea'}: return ''
+        # A label that belongs to a form control (the gallery's Search and Family boxes) means nothing without the control.
+        if tag == 'label' and (descendants(node,'input') or descendants(node,'select') or descendants(node,'textarea')): return ''
         if tag == 'pre':
             text = plain(node).strip('\n')
             fence = '````' if '```' in text else '```'
