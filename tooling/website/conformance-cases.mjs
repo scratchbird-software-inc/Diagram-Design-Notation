@@ -936,3 +936,28 @@ add('incident-note', 'A note stands to the right of the picture', ['rendering-in
 incidentView('incident-dark', 'The incident timeline under the night theme', SMALL, HEAD); theme('night');
 
 export default cases;
+
+// 50. SIPOC table (rendering-sipoc): the boundary of a process in five fixed columns, from what the author wrote.
+const sipocColumn = (id, column, members) => el(id, 'container', column, { def: { metadata: { x_sipoc: column ? { column } : {} }, members: members.map(m => ({ id: NS + m })) } });
+const sipocEntry = (id, title, note) => el(id, 'object', title, note ? { def: { metadata: { x_sipoc: { note } } } } : {});
+const sipocLink = (id, from, to) => rel(id, 'assoc', from, to, '');
+const sipocView = (slug, title, elements, options = {}, relations = []) => add(slug, title, ['rendering-sipoc'], { profile: 'sipoc.table@1', elements, relations, view: { projection: { options } } });
+const sipocSteps = (n) => Array.from({ length: n }, (_, i) => sipocEntry('p' + (i + 1), ['Check the order', 'Pick the items', 'Pack the parcel', 'Hand over to the courier', 'Send the tracking email', 'Close the order', 'Archive the paperwork', 'Review the month', 'Report the totals'][i]));
+const sipocBase = (steps = 4, extra = {}) => [sipocColumn('cs', 'supplier', ['s1', 's2']), sipocColumn('ci', 'input', ['i1', 'i2']), sipocColumn('cp', 'process', sipocSteps(steps).map(s => s.id)), sipocColumn('co', 'output', ['o1']), sipocColumn('cc', 'customer', ['c1']),
+    sipocEntry('s1', 'Warehouse team', 'Stock and packing materials'), sipocEntry('s2', 'Courier company'), sipocEntry('i1', 'Customer order'), sipocEntry('i2', 'Items in stock'), ...sipocSteps(steps),
+    sipocEntry('o1', 'Packed parcel', 'With a packing slip'), sipocEntry('c1', 'The customer'), ...(extra.more ?? [])];
+sipocView('sipoc-full', 'A full SIPOC: five columns, notes under two entries, a four-step process', sipocBase());
+sipocView('sipoc-steps-two', 'A process of two steps is a warning: the chain is drawn as written', sipocBase(2));
+sipocView('sipoc-steps-nine', 'A process of nine steps is a warning: the chain is drawn as written', sipocBase(9));
+sipocView('sipoc-empty-column', 'A column with no entries shows a dashed box saying None written', [sipocColumn('cs', 'supplier', ['s1']), sipocColumn('ci', 'input', []), sipocColumn('cp', 'process', ['p1', 'p2', 'p3']), sipocColumn('co', 'output', ['o1']), sipocColumn('cc', 'customer', ['c1']), sipocEntry('s1', 'Warehouse team'), ...sipocSteps(3), sipocEntry('o1', 'Packed parcel'), sipocEntry('c1', 'The customer')]);
+sipocView('sipoc-no-container', 'A column that no container names is drawn empty', sipocBase().filter(e => !['ci', 'i1', 'i2'].includes(e.id)));
+sipocView('sipoc-captions', 'The captions above and below the chain come from starts_when and ends_when; long ones wrap', sipocBase(), { starts_when: 'A customer places an order on the website', ends_when: 'The customer has the parcel in their hands' });
+sipocView('sipoc-links', 'Links join entries of adjacent columns: a thin line across the gap', sipocBase(), {}, [sipocLink('r1', 's1', 'i2'), sipocLink('r2', 'i1', 'p1'), sipocLink('r3', 'p3', 'o1'), sipocLink('r4', 'o1', 'c1')]);
+sipocView('sipoc-link-far', 'A link between columns that are not neighbours is a warning and is not drawn', sipocBase(), {}, [sipocLink('r1', 's1', 'i2'), sipocLink('r2', 's2', 'p1')]);
+sipocView('sipoc-duplicate-column', 'Two containers for the same column are an error; their entries are drawn together in the one column', [...sipocBase(), sipocColumn('cs2', 'supplier', ['s3']), sipocEntry('s3', 'Packaging supplier')]);
+sipocView('sipoc-long-titles', 'Long titles and notes wrap at spaces; the box grows with them', [sipocColumn('cs', 'supplier', ['s1']), sipocColumn('ci', 'input', ['i1']), sipocColumn('cp', 'process', ['p1', 'p2', 'p3']), sipocColumn('co', 'output', ['o1']), sipocColumn('cc', 'customer', ['c1']),
+    sipocEntry('s1', 'The regional distribution warehouse and its night shift team', 'Also keeps the spare packing materials for the whole season'), sipocEntry('i1', 'Customer order with the delivery address and the payment details'), sipocEntry('p1', 'Check that the delivery address is complete and the payment has cleared', 'Done by the first shift'), sipocEntry('p2', 'Pick'), sipocEntry('p3', 'Hand the parcel to the courier at the loading dock'), sipocEntry('o1', 'Packed parcel with the packing slip and the returns label'), sipocEntry('c1', 'The customer who placed the order')]);
+sipocView('sipoc-written-order', 'Containers written in any order are still drawn left to right in the fixed order', [sipocColumn('cc', 'customer', ['c1']), sipocColumn('cp', 'process', ['p1', 'p2', 'p3']), sipocColumn('cs', 'supplier', ['s1']), sipocColumn('co', 'output', ['o1']), sipocColumn('ci', 'input', ['i1']), sipocEntry('s1', 'Warehouse team'), sipocEntry('i1', 'Customer order'), ...sipocSteps(3), sipocEntry('o1', 'Packed parcel'), sipocEntry('c1', 'The customer')]);
+sipocView('sipoc-no-column', 'An entry in no column is listed under the table', sipocBase(4, { more: [sipocEntry('x1', 'Loose entry')] }));
+add('sipoc-note', 'A note stands to the right of the picture', ['rendering-sipoc'], { profile: 'sipoc.table@1', elements: [...sipocBase(), el('n1', 'note', 'Agreed with the shipping team in March')], view: { projection: { options: {} } } });
+sipocView('sipoc-dark', 'The SIPOC table under the night theme', sipocBase(), { starts_when: 'A customer places an order', ends_when: 'The customer has the parcel' }); theme('night');

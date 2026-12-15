@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 692,
+ "count": 706,
  "cases": [
   {
    "name": "001-card-short",
@@ -5548,6 +5548,118 @@
     "rendering-incident"
    ],
    "items": 9
+  },
+  {
+   "name": "693-sipoc-full",
+   "title": "A full SIPOC: five columns, notes under two entries, a four-step process",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "694-sipoc-steps-two",
+   "title": "A process of two steps is a warning: the chain is drawn as written",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 14
+  },
+  {
+   "name": "695-sipoc-steps-nine",
+   "title": "A process of nine steps is a warning: the chain is drawn as written",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 21
+  },
+  {
+   "name": "696-sipoc-empty-column",
+   "title": "A column with no entries shows a dashed box saying None written",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 13
+  },
+  {
+   "name": "697-sipoc-no-container",
+   "title": "A column that no container names is drawn empty",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "698-sipoc-captions",
+   "title": "The captions above and below the chain come from starts_when and ends_when; long ones wrap",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 18
+  },
+  {
+   "name": "699-sipoc-links",
+   "title": "Links join entries of adjacent columns: a thin line across the gap",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 20
+  },
+  {
+   "name": "700-sipoc-link-far",
+   "title": "A link between columns that are not neighbours is a warning and is not drawn",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 17
+  },
+  {
+   "name": "701-sipoc-duplicate-column",
+   "title": "Two containers for the same column are an error; their entries are drawn together in the one column",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 18
+  },
+  {
+   "name": "702-sipoc-long-titles",
+   "title": "Long titles and notes wrap at spaces; the box grows with them",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 13
+  },
+  {
+   "name": "703-sipoc-written-order",
+   "title": "Containers written in any order are still drawn left to right in the fixed order",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 13
+  },
+  {
+   "name": "704-sipoc-no-column",
+   "title": "An entry in no column is listed under the table",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 17
+  },
+  {
+   "name": "705-sipoc-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 17
+  },
+  {
+   "name": "706-sipoc-dark",
+   "title": "The SIPOC table under the night theme",
+   "rules": [
+    "rendering-sipoc"
+   ],
+   "items": 18
   }
  ]
 }

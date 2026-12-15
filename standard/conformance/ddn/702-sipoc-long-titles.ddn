@@ -1,0 +1,136 @@
+version ddn-next-1
+
+element "conf::cs" as "container"
+    with
+        id "conf::cs"
+        title "supplier"
+        metadata
+            x_sipoc
+                column "supplier"
+        members
+            item
+                id "conf::s1"
+
+element "conf::ci" as "container"
+    with
+        id "conf::ci"
+        title "input"
+        metadata
+            x_sipoc
+                column "input"
+        members
+            item
+                id "conf::i1"
+
+element "conf::cp" as "container"
+    with
+        id "conf::cp"
+        title "process"
+        metadata
+            x_sipoc
+                column "process"
+        members
+            item
+                id "conf::p1"
+            item
+                id "conf::p2"
+            item
+                id "conf::p3"
+
+element "conf::co" as "container"
+    with
+        id "conf::co"
+        title "output"
+        metadata
+            x_sipoc
+                column "output"
+        members
+            item
+                id "conf::o1"
+
+element "conf::cc" as "container"
+    with
+        id "conf::cc"
+        title "customer"
+        metadata
+            x_sipoc
+                column "customer"
+        members
+            item
+                id "conf::c1"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "The regional distribution warehouse and its night shift team"
+        metadata
+            x_sipoc
+                note "Also keeps the spare packing materials for the whole season"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Customer order with the delivery address and the payment details"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Check that the delivery address is complete and the payment has cleared"
+        metadata
+            x_sipoc
+                note "Done by the first shift"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Pick"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Hand the parcel to the courier at the loading dock"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Packed parcel with the packing slip and the returns label"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "The customer who placed the order"
+
+view "view" as "sipoc.table@1"
+    with
+        id "view"
+        title "Long titles and notes wrap at spaces; the box grows with them"
+        selection
+            include
+                item
+                    id "conf::cs"
+                item
+                    id "conf::ci"
+                item
+                    id "conf::cp"
+                item
+                    id "conf::co"
+                item
+                    id "conf::cc"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::c1"
+        projection
+            options
+        background
+            color "#ffffff"

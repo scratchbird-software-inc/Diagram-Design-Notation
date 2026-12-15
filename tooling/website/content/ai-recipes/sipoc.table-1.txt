@@ -1,0 +1,40 @@
+TITLE: SIPOC table
+USE FOR: Where does this process start and end, and who supplies it, receives it, and what goes in and out?
+EXAMPLE:
+version ddn-next-1
+
+view Delivery as sipoc.table@1
+    with
+        projection.options.starts_when "An order is placed"
+        projection.options.ends_when "The parcel arrives"
+    element Suppliers as container : Suppliers
+        with
+            metadata.x_sipoc.column supplier
+        element Warehouse as object : Warehouse team
+    element Inputs as container : Inputs
+        with
+            metadata.x_sipoc.column input
+        element Order as object : Customer order
+        element Stock as object : Items in stock
+    element Process as container : Process
+        with
+            metadata.x_sipoc.column process
+        element Check as object : Check the order
+        element Pack as object : Pack the items
+        element Ship as object : Hand over to the courier
+    element Outputs as container : Outputs
+        with
+            metadata.x_sipoc.column output
+        element Parcel as object : Packed parcel
+    element Customers as container : Customers
+        with
+            metadata.x_sipoc.column customer
+        element Buyer as object : The customer
+    connect Warehouse to Stock as assoc
+    connect Parcel to Buyer as assoc
+NOTES:
+- Five containers with x_sipoc.column supplier, input, process, output or customer; drawn in that order. Entries are `object` elements indented under their column. Optional x_sipoc.note.
+- Steps are numbered in written order; keep 3 to 8 (else a warning). An empty column is a warning.
+- Options starts_when and ends_when are captions above and below the steps.
+- A link is `connect A to B as assoc` between neighbouring columns only (else a warning).
+- Left out: swim lanes, flows, measures.
