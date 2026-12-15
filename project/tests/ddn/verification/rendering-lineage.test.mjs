@@ -84,7 +84,7 @@ test('captions: transform, then day and source in the same box (cases 664, 667, 
     assert.equal(det.size, 10); assert.equal(det.fill, cap.fill); near(det.y - cap.y, 15, 'line step'); assert.equal(det.x, cap.x);
     const b2 = r.primitives.find(p => p.kind === 'rect').bounds;
     near(b2.width, estimate('2026-03-01 · Nightly job log', 12), 'wide box'); assert.equal(b2.height, 35);
-    s = load('lineage-source-only'); t = texts(item(s, 'r1')); assert.equal(t.length, 2); assert.equal(t[1].text, '2026-02-15 · Data team wiki');
+    s = load('lineage-source-only'); t = texts(item(s, 'r1')); assert.equal(t.length, 1); assert.equal(t[0].text, '2026-02-15 · Data team wiki'); assert.equal(t[0].size, 10);
     s = load('lineage-title-fallback'); assert.equal(texts(item(s, 'r1'))[0].text, 'copied nightly');
 });
 
