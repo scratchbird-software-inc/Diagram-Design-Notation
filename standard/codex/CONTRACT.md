@@ -51,6 +51,9 @@ metadata, the observation cutoff and the four figures.
 The [resource load rules](RESOURCE-LOAD-RULES.md) specify `resource.load@1`: resources with a capacity, assignments
 with dates and an amount, the `x_load` metadata, the time buckets and the over-capacity warning.
 
+The [dataset lineage rules](LINEAGE-RULES.md) specify `lineage.dataset@1`: datasets and the links derived from them,
+the `x_lineage` metadata, the three levels of confidence and the four diagnostics.
+
 ## Reading the codex
 
 A property is identified by **owner plus path**, not by its path alone. Each entry supplies its schema, default or absence rule, CSS eligibility, persistence class, meaning, version and provenance. Limits and enum values are in the referenced JSON Schema definition. Structured members, such as a column's `min_chars`, have their own index. A `literal` value may be omitted from source; an explicit equal value is still retained when saving. `absent` is a deliberate specification choice: no value or semantic assertion is manufactured. `context`, `generated` and `derived` identify the stated calculation instead of pretending there is one universal literal.

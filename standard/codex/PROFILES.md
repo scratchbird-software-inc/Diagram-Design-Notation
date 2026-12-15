@@ -75,6 +75,7 @@
 | kanban.board@1 | graph | MT01 | {} |
 | flow.metrics@1 | graph | MT01 | {} |
 | resource.load@1 | graph | MT01 | {} |
+| lineage.dataset@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -347,3 +348,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | kanban.board@1 | Kanban board | DDN (MT01) | Board and structured canvas (VW05) | — |
 | flow.metrics@1 | Flow metrics | DDN (MT01) | Board and structured canvas (VW05) | — |
 | resource.load@1 | Resource load | DDN (MT01) | Board and structured canvas (VW05) | — |
+| lineage.dataset@1 | Dataset lineage | DDN (MT01) | Board and structured canvas (VW05) | — |

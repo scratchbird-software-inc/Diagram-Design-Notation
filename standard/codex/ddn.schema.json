@@ -12508,6 +12508,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "lineage.dataset@1",
             "resource.load@1",
             "flow.metrics@1",
             "kanban.board@1",
@@ -43409,6 +43410,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "lineage.dataset@1",
             "resource.load@1",
             "flow.metrics@1",
             "kanban.board@1",
@@ -48141,6 +48143,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "lineage.dataset@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_lineage.dataset@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -71503,6 +71544,9 @@
         },
         "x_duration": {
           "$ref": "#/$defs/meta_x_duration_object"
+        },
+        "x_lineage": {
+          "$ref": "#/$defs/meta_x_lineage_dataset"
         }
       },
       "required": [],
@@ -71555,6 +71599,9 @@
         },
         "x_duration": {
           "$ref": "#/$defs/partial_meta_x_duration_object"
+        },
+        "x_lineage": {
+          "$ref": "#/$defs/partial_meta_x_lineage_dataset"
         }
       },
       "required": [],
@@ -176329,6 +176376,9 @@
         },
         "x_diagram": {
           "$ref": "#/$defs/meta_x_diagram_relation"
+        },
+        "x_lineage": {
+          "$ref": "#/$defs/meta_x_lineage_derives"
         }
       },
       "required": [],
@@ -176345,6 +176395,9 @@
         },
         "x_diagram": {
           "$ref": "#/$defs/partial_meta_x_diagram_relation"
+        },
+        "x_lineage": {
+          "$ref": "#/$defs/partial_meta_x_lineage_derives"
         }
       },
       "required": [],
@@ -229097,6 +229150,133 @@
         "amount": {
           "type": "number",
           "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_lineage.dataset@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_lineage_dataset": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "source",
+            "derived",
+            "output"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_lineage_dataset": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "source",
+            "derived",
+            "output"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_lineage_derives": {
+      "type": "object",
+      "properties": {
+        "transform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extracted": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "declared",
+            "observed",
+            "inferred"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_lineage_derives": {
+      "type": "object",
+      "properties": {
+        "transform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extracted": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "declared",
+            "observed",
+            "inferred"
+          ]
         }
       },
       "additionalProperties": false
