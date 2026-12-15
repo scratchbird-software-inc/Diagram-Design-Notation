@@ -140,8 +140,7 @@ All come from the conformance cases `dmaic-*`, tested by `rendering-dmaic.test.m
 not from the code.
 
 1. **A complete project** (`dmaic-full`: two entries in each phase; Define, Measure and Analyze have passed gates with a note; Improve is open).
-   - Define entry 1, `Project charter`, has the kind `artifact` and the note `Goal: cut late deliveries by a third`. The badge is `estimate('artifact', 10) + 10 =
-     67.50` wide. The note's estimate at size 11 is `180.70` for `Goal: cut late deliveries by`, within 184, and `192.25` with ` a`, over, so it wraps into two lines. Height
+   - Define entry 1, `Project charter`, has the kind `artifact` and the note `Goal: cut late deliveries by a third`. The badge is `67.50` wide (`estimate('artifact', 10) + 10`). The note's estimate at size 11 is `180.70` for `Goal: cut late deliveries by`, within 184, and `192.25` with ` a`, over, so it wraps into two lines. Height
      `10 + (16 + 4) + 17 + (4 + 14 × 2) + 10 = 89`. It is at (28, 138, 204, 89) with the badge word at (71.75, 160), the title at (38, 181) and the note at (38, 200) and (38, 214).
      Entry 2 is at y = 138 + 89 + 8 = 235, and also 89 high.
    - The natural height of Define is `8 + 89 + 8 + 89 + 8 = 202`; Measure is `8 + 98 + 8 + 74 + 8 = 196`; the others are lower. So `colH = 202` and all five columns are 202
