@@ -1,0 +1,63 @@
+version ddn-next-1
+
+view timeline as incident.timeline@1
+    with
+        id "timeline"
+        title "Card payments failing, 3 March"
+        projection
+            options
+                severity "sev2"
+                status "resolved"
+                impact "About 30 percent of card payments failed for 47 minutes"
+                lead "Maria Santos"
+    element Alert as object : Payment errors alert fires
+        with
+            metadata.x_incident.time "2026-03-03T14:05:00Z"
+            metadata.x_incident.kind detected
+            metadata.x_incident.who "On-call engineer"
+    element Hyp1 as object : The 13:50 release broke the payment gateway client
+        with
+            metadata.x_incident.time "2026-03-03T14:12:00Z"
+            metadata.x_incident.kind hypothesis
+            metadata.x_incident.who "Maria Santos"
+            metadata.x_incident.state rejected
+    element Hyp2 as object : The card network is slow to answer
+        with
+            metadata.x_incident.time "2026-03-03T14:20:00Z"
+            metadata.x_incident.kind hypothesis
+            metadata.x_incident.who "Ken Ito"
+            metadata.x_incident.state confirmed
+    element Act1 as object : Switch traffic to the backup card network
+        with
+            metadata.x_incident.time "2026-03-03T14:28:00Z"
+            metadata.x_incident.kind action
+            metadata.x_incident.who "Ken Ito"
+            metadata.x_incident.state done
+            metadata.x_incident.runbook "RB-12 Switch card network"
+    element Mit as object : Card payments are working again
+        with
+            metadata.x_incident.time "2026-03-03T14:52:00Z"
+            metadata.x_incident.kind mitigated
+    element Act2 as object : Ask the card network for an incident report
+        with
+            metadata.x_incident.time "2026-03-03T15:10:00Z"
+            metadata.x_incident.kind action
+            metadata.x_incident.who "Maria Santos"
+            metadata.x_incident.state open
+    element Hyp3 as object : Our retry setting made the slowdown worse
+        with
+            metadata.x_incident.time "2026-03-03T15:25:00Z"
+            metadata.x_incident.kind hypothesis
+            metadata.x_incident.who "Priya Shah"
+            metadata.x_incident.state open
+    element Upd as object : Customers have been told by email
+        with
+            metadata.x_incident.time "2026-03-03T15:40:00Z"
+            metadata.x_incident.kind update
+            metadata.x_incident.who "Support lead"
+    element Res as object : Backup network switched off, normal setup restored
+        with
+            metadata.x_incident.time "2026-03-03T16:15:00Z"
+            metadata.x_incident.kind resolved
+            metadata.x_incident.who "Ken Ito"
+            metadata.x_incident.runbook "RB-13 Restore card network"
