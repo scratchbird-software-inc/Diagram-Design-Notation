@@ -2039,6 +2039,18 @@
       "name": "PDCA cycle",
       "summary": "Shows one turn of an improvement cycle: plan, do, check and act.",
       "third": "sketch"
+    },
+    {
+      "id": "dmaic.project@1",
+      "title": "Fewer late deliveries",
+      "entry": "examples/basics/157-dmaic-project.ddn",
+      "view": "project",
+      "svg": "gallery/profiles/dmaic-project-1.svg",
+      "description": "dmaic.project@1: a delivery improvement project in five phases, with the charter, a measured delay, the finding, the fix and the weekly check, and a review gate after each early phase.",
+      "audience": "proc",
+      "name": "DMAIC project",
+      "summary": "Shows one improvement project in five phases: define, measure, analyze, improve and control.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4346,6 +4358,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-156-pdca-cycle.ddn.svg"
+    },
+    {
+      "id": "examples-basics-157-dmaic-project.ddn",
+      "entry": "examples/basics/157-dmaic-project.ddn",
+      "title": "Fewer late deliveries",
+      "views": [
+        {
+          "id": "project",
+          "title": "Fewer late deliveries",
+          "profile": "dmaic.project@1",
+          "elements": 15,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-157-dmaic-project.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8127,10 +8154,10 @@
     }
   ],
   "counts": {
-    "profiles": 170,
+    "profiles": 171,
     "sheets": 9,
-    "entries": 210,
-    "views": 522,
+    "entries": 211,
+    "views": 523,
     "audiences": 7
   },
   "audiences": [

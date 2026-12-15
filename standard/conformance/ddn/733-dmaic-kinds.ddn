@@ -1,0 +1,176 @@
+version ddn-next-1
+
+element "conf::sd" as "container"
+    with
+        id "conf::sd"
+        title "define"
+        metadata
+            x_dmaic
+                phase "define"
+        members
+            item
+                id "conf::k1"
+            item
+                id "conf::k2"
+            item
+                id "conf::k3"
+            item
+                id "conf::k4"
+            item
+                id "conf::k5"
+            item
+                id "conf::k6"
+
+element "conf::sm" as "container"
+    with
+        id "conf::sm"
+        title "measure"
+        metadata
+            x_dmaic
+                phase "measure"
+        members
+            item
+                id "conf::m1"
+
+element "conf::sa" as "container"
+    with
+        id "conf::sa"
+        title "analyze"
+        metadata
+            x_dmaic
+                phase "analyze"
+        members
+            item
+                id "conf::a1"
+
+element "conf::si" as "container"
+    with
+        id "conf::si"
+        title "improve"
+        metadata
+            x_dmaic
+                phase "improve"
+        members
+            item
+                id "conf::i1"
+
+element "conf::sc" as "container"
+    with
+        id "conf::sc"
+        title "control"
+        metadata
+            x_dmaic
+                phase "control"
+        members
+            item
+                id "conf::c1"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "Project charter"
+        metadata
+            x_dmaic
+                kind "artifact"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Average delay"
+        metadata
+            x_dmaic
+                kind "measure"
+                baseline 12.5
+                target 8
+                unit "min"
+
+element "conf::k3" as "object"
+    with
+        id "conf::k3"
+        title "Delays by dock"
+        metadata
+            x_dmaic
+                kind "analysis"
+
+element "conf::k4" as "object"
+    with
+        id "conf::k4"
+        title "Add a second loader"
+        metadata
+            x_dmaic
+                kind "action"
+
+element "conf::k5" as "object"
+    with
+        id "conf::k5"
+        title "Delivery logs"
+        metadata
+            x_dmaic
+                kind "evidence"
+                note "Two weeks"
+
+element "conf::k6" as "object"
+    with
+        id "conf::k6"
+        title "A thought with no kind"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Collect delays"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Group delays"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Add a loader"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Weekly check"
+
+view "view" as "dmaic.project@1"
+    with
+        id "view"
+        title "The five kinds, each a small word badge; evidence also has a small magnifier; an entry with no kind has no badge"
+        selection
+            include
+                item
+                    id "conf::sd"
+                item
+                    id "conf::sm"
+                item
+                    id "conf::sa"
+                item
+                    id "conf::si"
+                item
+                    id "conf::sc"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+                item
+                    id "conf::k4"
+                item
+                    id "conf::k5"
+                item
+                    id "conf::k6"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::c1"
+        projection
+            options
+        background
+            color "#ffffff"
