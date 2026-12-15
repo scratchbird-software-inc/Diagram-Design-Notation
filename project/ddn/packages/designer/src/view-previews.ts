@@ -82,6 +82,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'resource.load@1': ['resourceload'],
     'lineage.dataset@1': ['lineage'],
     'incident.timeline@1': ['incident'],
+    'sipoc.table@1': ['sipoc'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -315,6 +316,9 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'incident': {
             line(30,10,30,86,muted,2);[0,1,2,3].forEach(i=>{circle(30,18+i*20,5,colours[i]!);rect(44,12+i*20,[84,64,96,52][i]!,12,colours[i]!,1);});break;
+        }
+        case 'sipoc': {
+            [0,1,2,3,4].forEach(i=>{rect(6+i*30,8,26,12,muted,1);[0,1,2].forEach(j=>rect(6+i*30,26+j*20,26,14,colours[i%4]!,1));});break;
         }
         case 'kanban': {
             [0,1,2].forEach(i=>{rect(10+i*49,8,44,80,muted,1);rect(14+i*49,16,36,12,colours[i],1);if(i<2)rect(14+i*49,33,36,12,colours[(i+1)%4],1);if(i===0)rect(14,50,36,12,colours[3],1);});break;

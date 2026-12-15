@@ -121,7 +121,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C075 | BPMN collaboration and choreography | GO | bpmn.choreography@1, bpmn.conversation@1 | 33 / 25 |
 | C076 | CMMN cases | GO | cmmn.basic@1, cmmn.complete@1 | 29 / 21 |
 | C077 | DMN decision models | GO | decision.rules@1, dmn.drd@1 | 27 / 21 |
-| C078 | SIPOC | GO |  | 29 / 22 |
+| C078 | SIPOC | GO | sipoc.table@1 | 29 / 22 |
 | C079 | IDEF0 | GO |  | 28 / 20 |
 | C080 | C4 context views | GO | c4.context@1 | 27 / 19 |
 | C081 | C4 container views | GO | c4.container@1 | 28 / 20 |

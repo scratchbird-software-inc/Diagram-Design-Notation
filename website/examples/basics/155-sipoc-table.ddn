@@ -1,0 +1,48 @@
+version ddn-next-1
+
+view sipoc as sipoc.table@1
+    with
+        id "sipoc"
+        title "Online order delivery"
+        projection
+            options
+                starts_when "A customer places an order"
+                ends_when "The customer has the parcel"
+    element Suppliers as container : Suppliers
+        with
+            metadata.x_sipoc.column supplier
+        element Warehouse as object : Warehouse team
+            with
+                metadata.x_sipoc.note "Stock and packing materials"
+        element Carrier as object : Courier company
+        element Payments as object : Payment provider
+    element Inputs as container : Inputs
+        with
+            metadata.x_sipoc.column input
+        element Order as object : Customer order
+        element Stock as object : Items in stock
+        element Payment as object : Card authorisation
+    element Process as container : Process
+        with
+            metadata.x_sipoc.column process
+        element Check as object : Check the order
+        element Pick as object : Pick and pack the items
+        element Ship as object : Hand the parcel to the courier
+        element Confirm as object : Send the tracking email
+    element Outputs as container : Outputs
+        with
+            metadata.x_sipoc.column output
+        element Parcel as object : Packed parcel
+            with
+                metadata.x_sipoc.note "With a packing slip"
+        element Email as object : Tracking email
+    element Customers as container : Customers
+        with
+            metadata.x_sipoc.column customer
+        element Buyer as object : The customer
+        element Finance as object : Finance team
+    connect Warehouse to Stock as assoc
+    connect Payments to Payment as assoc
+    connect Check to Order as assoc
+    connect Ship to Parcel as assoc
+    connect Parcel to Buyer as assoc

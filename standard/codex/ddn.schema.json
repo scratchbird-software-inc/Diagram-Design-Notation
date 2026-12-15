@@ -12083,6 +12083,12 @@
         },
         "lead": {
           "$ref": "#/$defs/text"
+        },
+        "starts_when": {
+          "$ref": "#/$defs/text"
+        },
+        "ends_when": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12520,6 +12526,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "sipoc.table@1",
             "incident.timeline@1",
             "lineage.dataset@1",
             "resource.load@1",
@@ -43423,6 +43430,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "sipoc.table@1",
             "incident.timeline@1",
             "lineage.dataset@1",
             "resource.load@1",
@@ -44523,6 +44531,16 @@
                 "lead": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06966",
+                  "x-ddn-storage": "authored"
+                },
+                "starts_when": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06967",
+                  "x-ddn-storage": "authored"
+                },
+                "ends_when": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06968",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48177,6 +48195,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "sipoc.table@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_sipoc.table@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -54041,6 +54098,16 @@
                 "lead": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06966",
+                  "x-ddn-storage": "authored"
+                },
+                "starts_when": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06967",
+                  "x-ddn-storage": "authored"
+                },
+                "ends_when": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06968",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -61517,6 +61584,9 @@
         },
         "x_incident": {
           "$ref": "#/$defs/meta_x_incident_object"
+        },
+        "x_sipoc": {
+          "$ref": "#/$defs/meta_x_sipoc_object"
         }
       },
       "required": [],
@@ -62548,6 +62618,9 @@
         },
         "x_incident": {
           "$ref": "#/$defs/partial_meta_x_incident_object"
+        },
+        "x_sipoc": {
+          "$ref": "#/$defs/partial_meta_x_sipoc_object"
         }
       },
       "required": [],
@@ -94036,6 +94109,9 @@
         },
         "x_load": {
           "$ref": "#/$defs/meta_x_load_container"
+        },
+        "x_sipoc": {
+          "$ref": "#/$defs/meta_x_sipoc_container"
         }
       },
       "required": [],
@@ -94097,6 +94173,9 @@
         },
         "x_load": {
           "$ref": "#/$defs/partial_meta_x_load_container"
+        },
+        "x_sipoc": {
+          "$ref": "#/$defs/partial_meta_x_sipoc_container"
         }
       },
       "required": [],
@@ -229468,6 +229547,83 @@
           "minLength": 1
         },
         "runbook": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_sipoc.table@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "starts_when": {
+          "$ref": "#/$defs/text"
+        },
+        "ends_when": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_sipoc_container": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_sipoc_container": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_sipoc_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_sipoc_object": {
+      "type": "object",
+      "properties": {
+        "note": {
           "type": "string",
           "minLength": 1
         }

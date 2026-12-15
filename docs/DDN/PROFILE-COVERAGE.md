@@ -88,6 +88,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `resource.load@1` | graph | 2 | 0 | [Scope and exclusions](../../website/reference/profiles/resource-load-1.html) |
 | `lineage.dataset@1` | graph | 2 | 1 | [Scope and exclusions](../../website/reference/profiles/lineage-dataset-1.html) |
 | `incident.timeline@1` | graph | 2 | 0 | [Scope and exclusions](../../website/reference/profiles/incident-timeline-1.html) |
+| `sipoc.table@1` | graph | 3 | 1 | [Scope and exclusions](../../website/reference/profiles/sipoc-table-1.html) |
 | `panels.pyramid@1` | panels | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/panels-pyramid-1.html) |
 | `panels.venn@1` | panels | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/panels-venn-1.html) |
 | `uml.sequence@1` | sequence | 5 | 1 | [Scope and exclusions](../../website/reference/profiles/uml-sequence-1.html) |

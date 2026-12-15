@@ -154155,6 +154155,34 @@
       "css": false,
       "storage": "authored",
       "meaning": "Incident timeline: the person leading the response, when given. Shown in the header."
+    },
+    {
+      "id": "P06967",
+      "owner": "view_definition",
+      "path": "projection.options.starts_when",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "SIPOC table: the event that starts the process, as written. Shown as a small caption above the process steps."
+    },
+    {
+      "id": "P06968",
+      "owner": "view_definition",
+      "path": "projection.options.ends_when",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "SIPOC table: the event that ends the process, as written. Shown as a small caption below the process steps."
     }
   ],
   "structured_properties": [
@@ -156055,6 +156083,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "sipoc.table@1",
           "incident.timeline@1",
           "lineage.dataset@1",
           "resource.load@1",
@@ -162137,6 +162166,36 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_sipoc_container",
+      "path": "column",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_sipoc_object",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -162189,13 +162248,13 @@
     }
   },
   "counts": {
-    "properties": 6966,
-    "structured_properties": 456,
+    "properties": 6968,
+    "structured_properties": 458,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 170,
+    "profiles": 171,
     "catalogue": 308
   }
 }

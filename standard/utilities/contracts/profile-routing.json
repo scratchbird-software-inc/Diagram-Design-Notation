@@ -16059,6 +16059,65 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "sipoc.table@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/sipoc.table@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/sipoc.table@1",
+      "schema_definition": "profile_sipoc.table@1",
+      "catalogue": [
+        "C078"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "Each column is an element with the role container and x_sipoc.column: supplier, input, process, output or customer. The five columns are always drawn left to right in that order with the headings Suppliers, Inputs, Process, Outputs and Customers; the order the containers are written in does not matter and a container's own title is not drawn. Each entry is an element with the role object written indented under its column, in the order written; x_sipoc.note is a short text drawn under the entry's title. Nothing is inferred.",
+        "The Process column is drawn as a chain of numbered steps, top to bottom, in the order written. The view options starts_when and ends_when (text, optional) are drawn as small captions above and below the chain. A container with no column is a warning while drafting and an error in a review; an unknown column, two containers for the same column and an entry in two columns are errors (all DDN-SIPOC-COLUMN). An entry in no column is listed under the table with the same code. A column with no entries is the warning DDN-SIPOC-EMPTY. A process of fewer than 3 or more than 8 steps is the warning DDN-SIPOC-STEPS.",
+        "A link is an assoc connector between two entries; version 1 draws a link only between entries of adjacent columns (Suppliers and Inputs, Inputs and Process, Process and Outputs, Outputs and Customers). Any other link, or a link with an end that is in no column, is the warning DDN-SIPOC-LINK and is not drawn. Not in version 1: swim lanes or step flow (use a flow or BPMN diagram), measures or targets, customer requirements, several processes on one page."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "SIPOC table: a one-page table that sets the boundary of a process before its detail is drawn: five fixed columns (Suppliers, Inputs, Process, Outputs, Customers), the entries the author wrote in each, the process as a short numbered chain of steps with the events that start and end it, and optional links between entries of adjacent columns. It records; nothing is inferred and no process is run or measured.",
+      "exclusions": [
+        "swim lanes and detailed step flow",
+        "measures and targets for outputs",
+        "customer requirements capture",
+        "several processes on one page",
+        "links between columns that are not adjacent",
+        "a complete process execution or quality-management system"
+      ],
+      "editor_requirements": [
+        "Create the five columns and set each one's column; add entries under them and set each one's note; set the view's starts_when and ends_when; join entries of adjacent columns with a link."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "sipoc"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/sipoc-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "incident.timeline@1",
       "method": "MT01",
       "workarea": "WA01",
