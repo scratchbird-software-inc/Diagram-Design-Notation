@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing has been written yet"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "No entries, only a note: the summary shows zeros and a line says what to add"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+        background
+            color "#ffffff"

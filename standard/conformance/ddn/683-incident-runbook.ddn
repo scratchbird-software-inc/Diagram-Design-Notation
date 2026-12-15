@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Alert"
+        metadata
+            x_incident
+                time "2026-03-03T10:00"
+                kind "detected"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Restart the queue workers"
+        metadata
+            x_incident
+                time "2026-03-03T10:10"
+                kind "action"
+                state "done"
+                who "Ken Ito"
+                runbook "RB-07 Restart queue workers, then check the backlog on the status page"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "A runbook is a small line of text, never a link"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

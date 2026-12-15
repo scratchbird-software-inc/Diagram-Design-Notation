@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "The monitoring system raised an alert about payment errors on the checkout page for customers in several countries"
+        metadata
+            x_incident
+                time "2026-03-03T10:00"
+                kind "detected"
+                who "On-call engineer for the payments platform team"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Short"
+        metadata
+            x_incident
+                time "2026-03-03T10:05"
+                kind "update"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "Long titles wrap at spaces; the row grows with them"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                impact "Customers in Canada, the United States and the United Kingdom could not pay by card at checkout, and some saw an error page"
+        background
+            color "#ffffff"

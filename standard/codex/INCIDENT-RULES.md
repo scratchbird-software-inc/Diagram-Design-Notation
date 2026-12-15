@@ -59,7 +59,7 @@ business. Reading a time never uses the machine's time zone, so the picture is t
   `detected`; the number of open actions and the number of open hypotheses. When there are several `detected`,
   `mitigated` or `resolved` entries, the first of each by time is used.
 - The **entries** one under another in **time order**; entries at the same time stay in the order written. An entry whose
-  time cannot be read is drawn after the others, in the order written, with its time in red. Each row has the time, a
+  time cannot be read is drawn after the others, in the order written, with an empty red dot on the rail. Each row has the time, a
   kind badge, the title, the state as a word with a marker (open is an empty circle, done or confirmed a filled one,
   rejected a crossed circle with the title struck through), who, and the runbook as a small line. Colour is never the
   only sign: the badge and the state say the word.
@@ -70,15 +70,15 @@ The drawing arithmetic is in `standard/presentation/rendering-incident.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-INCIDENT-TIME` | error | an entry has no time, or its time cannot be read |
+| `DDN-INCIDENT-TIME` | error; for a time that is only missing, an error in a review and a warning while drafting | an entry has no time (missing), or its time cannot be read (always an error) |
 | `DDN-INCIDENT-ORDER` | warning | a `mitigated` or `resolved` entry is earlier than the first `detected` entry |
 | `DDN-INCIDENT-KIND` | error in a review, warning while drafting | an entry has no kind, or a kind that is not one of the six |
 | `DDN-INCIDENT-STATE` | warning | a hypothesis or an action has no state, or a state its kind does not have |
 | `DDN-INCIDENT-NOBEGIN` | warning | the view has entries and none of them is `detected` (an empty view has no warning) |
 
-**Drafts.** A kind that is missing or unknown is an **error when the file is checked as finished** (review level) and a
-**warning while it is a draft**, so that a new entry, not yet filled in, can still be edited (the convention of
-`flow.metrics@1`, `resource.load@1` and `lineage.dataset@1`). A time that cannot be read is always an error. The picture
+**Drafts.** A time or a kind that is missing, and a kind that is unknown, is an **error when the file is checked as finished** (review
+level) and a **warning while it is a draft**, so that a new entry, not yet filled in, can still be edited (the convention of
+`flow.metrics@1`, `resource.load@1` and `lineage.dataset@1`). A time that is written but cannot be read is always an error. The picture
 is the same either way: an entry with no kind or an unknown kind has a dashed grey badge saying `no kind` or `unknown`.
 
 ## Not included in this version

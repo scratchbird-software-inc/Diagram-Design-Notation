@@ -1,0 +1,1003 @@
+{
+ "case": "692-incident-dark",
+ "title": "The incident timeline under the night theme",
+ "rules": [
+  "rendering-incident"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 640,
+    "height": 533
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 533
+     },
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / incident.timeline@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The incident timeline under the night theme",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,503H620",
+     "paint": {
+      "fill": "none",
+      "stroke": "#000000",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "incident.timeline@1",
+       "x": 20,
+       "y": 521,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 588,
+    "height": 50
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M31,64H125.2Q136.2,64 136.2,75V75Q136.2,86 125.2,86H31Q20,86 20,75V75Q20,64 31,64Z",
+     "paint": {
+      "fill": "#e2e8f0",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Severity: sev2",
+       "x": 78.1,
+       "y": 79,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M155.2,64H265Q276,64 276,75V75Q276,86 265,86H155.2Q144.2,86 144.2,75V75Q144.2,64 155.2,64Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#15803d",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Status: resolved",
+       "x": 210.1,
+       "y": 79,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Lead: Maria Santos",
+       "x": 288,
+       "y": 79,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Impact: About 30 percent of card payments failed for 47 minutes",
+       "x": 20,
+       "y": 108,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 126,
+    "width": 588,
+    "height": 44
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 20,
+      "y": 126,
+      "width": 588,
+      "height": 44
+     },
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "5 entries · detected to mitigated: 47 min · detected to resolved: 130 min",
+       "x": 30,
+       "y": 146,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "0 open actions · 0 open hypotheses",
+       "x": 30,
+       "y": 162,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 191,
+    "y": 202,
+    "width": 2,
+    "height": 234
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M192,202L192,436",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 2
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::a",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 186,
+    "width": 588,
+    "height": 51
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-03T14:05:00Z",
+       "x": 20,
+       "y": 206,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 188,
+      "y": 198,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#475569",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M217,193H287Q296,193 296,202V202Q296,211 287,211H217Q208,211 208,202V202Q208,193 217,193Z",
+     "paint": {
+      "fill": "#fee2e2",
+      "stroke": "#b91c1c",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "detected",
+       "x": 252,
+       "y": 206,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Payment errors alert fires",
+       "x": 308,
+       "y": 207,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "On-call engineer",
+       "x": 308,
+       "y": 224,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,237L608,237",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::b",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 237,
+    "width": 588,
+    "height": 68
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-03T14:12:00Z",
+       "x": 20,
+       "y": 257,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 188,
+      "y": 249,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#475569",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M217,244H287Q296,244 296,253V253Q296,262 287,262H217Q208,262 208,253V253Q208,244 217,244Z",
+     "paint": {
+      "fill": "#ede9fe",
+      "stroke": "#6d28d9",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "hypothesis",
+       "x": 252,
+       "y": 257,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The 13:50 release broke the gateway",
+       "x": 308,
+       "y": 258,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M308,253.5L581,253.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "client",
+       "x": 308,
+       "y": 275,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M308,270.5L352.2,270.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 308,
+      "y": 282,
+      "width": 12,
+      "height": 12
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M310.5,284.5L317.5,291.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M310.5,291.5L317.5,284.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "rejected",
+       "x": 326,
+       "y": 292,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Maria Santos",
+       "x": 403.2,
+       "y": 292,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,305L608,305",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 305,
+    "width": 588,
+    "height": 81
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-03T14:28:00Z",
+       "x": 20,
+       "y": 325,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 188,
+      "y": 317,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#475569",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M217,312H287Q296,312 296,321V321Q296,330 287,330H217Q208,330 208,321V321Q208,312 217,312Z",
+     "paint": {
+      "fill": "#dbeafe",
+      "stroke": "#1d4ed8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "action",
+       "x": 252,
+       "y": 325,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Switch traffic to the backup card",
+       "x": 308,
+       "y": 326,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "network",
+       "x": 308,
+       "y": 343,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 308,
+      "y": 350,
+      "width": 12,
+      "height": 12
+     },
+     "paint": {
+      "fill": "#15803d",
+      "stroke": "#15803d",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "done",
+       "x": 326,
+       "y": 360,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ken Ito",
+       "x": 374.6,
+       "y": 360,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "runbook: RB-12 Switch card network",
+       "x": 308,
+       "y": 376,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#f1f5fc",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,386L608,386",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::d",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 386,
+    "width": 588,
+    "height": 34
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-03T14:52:00Z",
+       "x": 20,
+       "y": 406,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 188,
+      "y": 398,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#475569",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M217,393H287Q296,393 296,402V402Q296,411 287,411H217Q208,411 208,402V402Q208,393 217,393Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#b45309",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "mitigated",
+       "x": 252,
+       "y": 406,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Card payments are working again",
+       "x": 308,
+       "y": 407,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,420L608,420",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::e",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 420,
+    "width": 588,
+    "height": 51
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-03T16:15:00Z",
+       "x": 20,
+       "y": 440,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 188,
+      "y": 432,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#475569",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M217,427H287Q296,427 296,436V436Q296,445 287,445H217Q208,445 208,436V436Q208,427 217,427Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#15803d",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "resolved",
+       "x": 252,
+       "y": 440,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Backup network switched off",
+       "x": 308,
+       "y": 441,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ken Ito",
+       "x": 308,
+       "y": 458,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,471L608,471",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  }
+ ]
+}

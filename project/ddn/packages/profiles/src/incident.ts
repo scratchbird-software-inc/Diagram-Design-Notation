@@ -17,7 +17,7 @@ export const INCIDENT_KINDS: readonly IncidentKind[] = ['detected', 'update', 'h
 export const INCIDENT_STATES: Readonly<Partial<Record<IncidentKind, readonly IncidentState[]>>> = { hypothesis: ['open', 'confirmed', 'rejected'], action: ['open', 'done'] };
 
 export interface IncidentEntryInput { readonly key: string; readonly title: string; readonly time?: unknown; readonly kind?: unknown; readonly who?: unknown; readonly state?: unknown; readonly runbook?: unknown }
-/** `incomplete` marks something that is only missing (a kind): a warning while the file is a draft, an error in a review. */
+/** `incomplete` marks something that is only missing (a time, a kind): a warning while the file is a draft, an error in a review. */
 export interface IncidentIssue { readonly code: 'DDN-INCIDENT-TIME' | 'DDN-INCIDENT-ORDER' | 'DDN-INCIDENT-KIND' | 'DDN-INCIDENT-STATE' | 'DDN-INCIDENT-NOBEGIN'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
 export interface IncidentEntry {
     readonly key: string;
@@ -86,7 +86,7 @@ export function computeIncident(inputs: readonly IncidentEntryInput[]): Incident
         const stateText = written(input.state), allowed = kind ? INCIDENT_STATES[kind] : undefined;
         const state = allowed && (allowed as readonly string[]).includes(stateText) ? stateText as IncidentState : undefined;
         const name = input.title || input.key;
-        if (!timeText) issues.push({ code: 'DDN-INCIDENT-TIME', key: input.key, message: `"${name}" has no time: set x_incident.time to a date and time such as 2026-03-01T14:05` });
+        if (!timeText) issues.push({ code: 'DDN-INCIDENT-TIME', key: input.key, incomplete: true, message: `"${name}" has no time: set x_incident.time to a date and time such as 2026-03-01T14:05` });
         else if (instant === undefined) issues.push({ code: 'DDN-INCIDENT-TIME', key: input.key, message: `The time "${timeText}" of "${name}" cannot be read: write YYYY-MM-DDTHH:MM, with an offset such as Z or +01:00 if you wish` });
         if (!kindText) issues.push({ code: 'DDN-INCIDENT-KIND', key: input.key, incomplete: true, message: `"${name}" has no kind: set x_incident.kind to ${INCIDENT_KINDS.join(', ')}` });
         else if (!kind) issues.push({ code: 'DDN-INCIDENT-KIND', key: input.key, incomplete: true, message: `The kind "${kindText}" of "${name}" is not one of ${INCIDENT_KINDS.join(', ')}` });

@@ -1158,7 +1158,7 @@ function incidentTimeline(entries: readonly ProjectedRecord[], frame: Bounds, vi
     const itemsIn = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
     const byKey = new Map(itemsIn.map(n => [refKey(n.definition.ref), n] as const));
     const result = computeIncident(itemsIn.map(n => { const x = object(metadata(n.definition.record, 'x_incident')); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), time: x.time, kind: x.kind, who: x.who, state: x.state, runbook: x.runbook }; }));
-    const ink = '#1e293b', rule = '#cbd5e1', faint = '#e2e8f0', soft = '#64748b', slate = '#475569', red = '#b91c1c', green = '#15803d';
+    const ink = '#1e293b', rule = '#cbd5e1', faint = '#e2e8f0', slate = '#475569', red = '#b91c1c', green = '#15803d';
     const KINDS: Record<string, [string, string]> = { detected: ['#fee2e2', red], update: ['#e2e8f0', slate], hypothesis: ['#ede9fe', '#6d28d9'], action: ['#dbeafe', '#1d4ed8'], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', green] };
     const STATUS: Record<string, [string, string]> = { open: ['#fee2e2', red], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', green] };
     const BADGE_W = 88, TITLE_W = 300;
@@ -1232,8 +1232,9 @@ function incidentTimeline(entries: readonly ProjectedRecord[], frame: Bounds, vi
     for (const r of rows) {
         const e = r.e, entry = byKey.get(e.key); if (!entry) continue;
         const prims: Primitive[] = [];
-        prims.push(label(e.timeText || 'no time', left, r.y + 20, 12, e.instant === undefined ? red : ink));
-        prims.push(oval({ x: railX - 4, y: r.y + 12, width: 8, height: 8 }, slate, slate, 1));
+        prims.push(label(e.timeText || 'no time', left, r.y + 20, 12, ink));
+        // The dot on the rail: filled, or an empty red ring when the time cannot be read.
+        prims.push(e.instant === undefined ? oval({ x: railX - 4, y: r.y + 12, width: 8, height: 8 }, 'none', red, 1.5) : oval({ x: railX - 4, y: r.y + 12, width: 8, height: 8 }, slate, slate, 1));
         const colours = e.kind ? KINDS[e.kind]! : undefined, word = e.kind ?? (e.kindText ? 'unknown' : 'no kind');
         prims.push(colours ? rounded({ x: badgeX, y: r.y + 7, width: BADGE_W, height: 18 }, colours[0], colours[1], 9, 1) : rounded({ x: badgeX, y: r.y + 7, width: BADGE_W, height: 18 }, 'none', '#94a3b8', 9, 1, '3 2'), label(word, badgeX + BADGE_W / 2, r.y + 20, 11, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
         const rejected = e.state === 'rejected';
@@ -1250,12 +1251,12 @@ function incidentTimeline(entries: readonly ProjectedRecord[], frame: Bounds, vi
             if (e.state === 'open') prims.push(oval(ring, 'none', slate, 1.5));
             else if (e.state === 'rejected') prims.push(oval(ring, 'none', red, 1.5), line([cx - 3.5, cy - 3.5], [cx + 3.5, cy + 3.5], red, 1.5), line([cx - 3.5, cy + 3.5], [cx + 3.5, cy - 3.5], red, 1.5));
             else prims.push(oval(ring, green, green, 1.5));
-            prims.push(label(e.state, titleX + 18, detailBase, 11, rejected ? red : ink, { 'font-weight': 600 }));
+            prims.push(label(e.state, titleX + 18, detailBase, 11, ink, { 'font-weight': 600 }));
             dx = titleX + 18 + graphLabelBounds(e.state, 0, 0, 11).width + 12;
         }
-        if (e.who) prims.push(label(e.who, dx, detailBase, 11, soft));
+        if (e.who) prims.push(label(e.who, dx, detailBase, 11, ink, { opacity: .7 }));
         const runTop = r.y + 8 + 17 * r.titleLines.length + (r.detail ? 18 : 0);
-        r.runLines.forEach((l, i) => prims.push(label(l, titleX, runTop + 11 + 13 * i, 10, soft)));
+        r.runLines.forEach((l, i) => prims.push(label(l, titleX, runTop + 11 + 13 * i, 10, ink, { opacity: .7 })));
         prims.push(line([left, r.y + r.height], [right, r.y + r.height], faint, 1));
         out.push(changed(entry, { x: left, y: r.y, width: totalW, height: r.height }, prims, `${e.timeText || 'no time'} ${word}: ${e.title}${e.state ? ', ' + e.state : ''}`));
     }

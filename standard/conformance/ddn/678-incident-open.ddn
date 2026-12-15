@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Payment errors alert fires"
+        metadata
+            x_incident
+                time "2026-03-03T14:05:00Z"
+                kind "detected"
+                who "On-call engineer"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "The 13:50 release broke the gateway client"
+        metadata
+            x_incident
+                time "2026-03-03T14:12:00Z"
+                kind "hypothesis"
+                state "rejected"
+                who "Maria Santos"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Switch traffic to the backup card network"
+        metadata
+            x_incident
+                time "2026-03-03T14:28:00Z"
+                kind "action"
+                state "open"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "An open incident with no mitigated or resolved entry: both spans are n/a"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c2"
+        projection
+            options
+                severity "sev1"
+                status "open"
+                impact "Card payments are failing"
+        background
+            color "#ffffff"

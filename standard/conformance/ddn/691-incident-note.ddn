@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Payment errors alert fires"
+        metadata
+            x_incident
+                time "2026-03-03T14:05:00Z"
+                kind "detected"
+                who "On-call engineer"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "The 13:50 release broke the gateway client"
+        metadata
+            x_incident
+                time "2026-03-03T14:12:00Z"
+                kind "hypothesis"
+                state "rejected"
+                who "Maria Santos"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Times are as the team wrote them"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "A note stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::n1"
+        projection
+            options
+                severity "sev2"
+                status "resolved"
+                impact "About 30 percent of card payments failed for 47 minutes"
+                lead "Maria Santos"
+        background
+            color "#ffffff"

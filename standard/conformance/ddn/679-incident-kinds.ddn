@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "Alert"
+        metadata
+            x_incident
+                time "2026-03-03T10:00"
+                kind "detected"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Status update sent"
+        metadata
+            x_incident
+                time "2026-03-03T10:10"
+                kind "update"
+
+element "conf::k3" as "object"
+    with
+        id "conf::k3"
+        title "A possible cause"
+        metadata
+            x_incident
+                time "2026-03-03T10:20"
+                kind "hypothesis"
+                state "open"
+
+element "conf::k4" as "object"
+    with
+        id "conf::k4"
+        title "A step taken"
+        metadata
+            x_incident
+                time "2026-03-03T10:30"
+                kind "action"
+                state "open"
+
+element "conf::k5" as "object"
+    with
+        id "conf::k5"
+        title "Impact reduced"
+        metadata
+            x_incident
+                time "2026-03-03T10:40"
+                kind "mitigated"
+
+element "conf::k6" as "object"
+    with
+        id "conf::k6"
+        title "Back to normal"
+        metadata
+            x_incident
+                time "2026-03-03T10:50"
+                kind "resolved"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "Each kind has its own badge"
+        selection
+            include
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+                item
+                    id "conf::k4"
+                item
+                    id "conf::k5"
+                item
+                    id "conf::k6"
+        projection
+            options
+        background
+            color "#ffffff"
