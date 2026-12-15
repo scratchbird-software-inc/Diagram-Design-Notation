@@ -79,7 +79,7 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `dashboard` | Dashboard | A screen of charts and figures grouped together, with how fresh its data is and who owns it. | EL02 View | 69 |
 | `data_product` | Data product | A dataset published for others to use, with an owner, ways to reach it, promises about it, and who uses it. | EL07 Subject | 69 |
 | `database` | Database | A database: a named container that holds tables and other data objects, apart from the machine it runs on. | EL54 Namespace | 69 |
-| `dataset` | Logical dataset | A collection of records treated as one set of data, without saying where or how it is physically stored. | EL12 Dataset | 69 |
+| `dataset` | Logical dataset | A collection of records treated as one set of data, without saying where or how it is physically stored. | EL12 Dataset | 70 |
 | `dcl` | Deletion / legal-hold instruction | An instruction to delete certain data, or to keep it despite normal deletion, such as for a legal case. | EL21 Rule | 69 |
 | `dct` | Data contract | A data contract: a versioned agreement between producer and users on what the data looks like, means and promises. | EL21 Rule | 69 |
 | `decision` | Decision record | A record of a design choice: what was chosen, the other options and why. | EL27 Decision | 69 |
@@ -128,7 +128,7 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `model_artifact` | Model artifact | A saved, versioned machine-learning or computed model, with a record of the data used to train or build it. | EL32 Asset | 69 |
 | `namespace` | Generic namespace | A named space for grouping things so names don't clash, used when no more specific kind has been chosen. | EL54 Namespace | 69 |
 | `network` | Network / connectivity zone | A network or connected area that machines share; things are only in it when stated, not because the shapes overlap. | EL16 Resource | 69 |
-| `note` | Note / explanation | A plain comment attached to part of the diagram to explain it; it changes nothing. | EL30 Text | 80 |
+| `note` | Note / explanation | A plain comment attached to part of the diagram to explain it; it changes nothing. | EL30 Text | 81 |
 | `object` | Unspecified object | A placeholder box for something you want to name now, leaving for later what kind of thing it really is. | EL07 Subject | 79 |
 | `observation` | Observation / evidence | A fact seen in a real running system, with where and when it was seen and how sure we are. | EL25 Observation | 69 |
 | `opr` | Operator | A database operator: a symbol such as + or = defined for chosen kinds of values, in databases that allow custom ones. | EL17 Activity | 69 |
@@ -228,7 +228,7 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `deliver` | delivers to | The source channel hands messages on to the target subscriber, group or consumer. | RL25 flows-to | 6 |
 | `depends` | depends on | The source needs the target to exist or work first; if the target changes or breaks, the source may be affected. | RL23 depends-on | 8 |
 | `deployed_on` | deployed on | In UML deployment diagrams, the source software or artifact runs on the target node, device or runtime environment. | RL60 deployed-on | 1 |
-| `derives` | derives into | The target is data computed or reshaped from the source data; the arrow runs from the original to the result. | RL30 derives-from | 6 |
+| `derives` | derives into | The target is data computed or reshaped from the source data; the arrow runs from the original to the result. | RL30 derives-from | 7 |
 | `domain` | uses semantic domain | The source field takes its meaning and allowed values from the target domain, a named kind of value such as 'email address'. | RL10 has-domain | 6 |
 | `edge` | graph edge connects | In a graph data model, the line says two kinds of node are linked by a named kind of edge, such as 'follows' between people. | RL34 connects | 6 |
 | `emb` | embeds | The source holds the target inside itself as a nested part, like an address stored within a customer record; the diamond marks the container. | RL15 part-of | 6 |

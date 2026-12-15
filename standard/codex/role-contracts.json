@@ -10751,7 +10751,8 @@
       "x_icon": "meta_x_icon_object",
       "x_subdiagram": "meta_x_subdiagram_object",
       "x_timeconstraint": "meta_x_timeconstraint_object",
-      "x_duration": "meta_x_duration_object"
+      "x_duration": "meta_x_duration_object",
+      "x_lineage": "meta_x_lineage_dataset"
     },
     "data_properties": "data_properties_kind_dataset",
     "catalogue": [
@@ -11060,7 +11061,8 @@
       "geo.outline@1",
       "sysml.sequence@1",
       "c4.dynamic@1",
-      "msc.basic@1"
+      "msc.basic@1",
+      "lineage.dataset@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -48038,7 +48040,8 @@
       "railroad.syntax@1",
       "kanban.board@1",
       "flow.metrics@1",
-      "resource.load@1"
+      "resource.load@1",
+      "lineage.dataset@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -143389,7 +143392,8 @@
     "metadata": {
       "x_record": "meta_x_record_relation",
       "x_assignment": "meta_x_assignment_relation",
-      "x_diagram": "meta_x_diagram_relation"
+      "x_diagram": "meta_x_diagram_relation",
+      "x_lineage": "meta_x_lineage_derives"
     },
     "data_properties": "data_properties_relation_derives",
     "catalogue": [
@@ -143799,7 +143803,8 @@
       "matrix.heatmap@1",
       "matrix.bcg@1",
       "matrix.ansoff@1",
-      "matrix.tows@1"
+      "matrix.tows@1",
+      "lineage.dataset@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },

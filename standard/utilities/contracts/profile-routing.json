@@ -16059,6 +16059,64 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "lineage.dataset@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/lineage.dataset@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/lineage.dataset@1",
+      "schema_definition": "profile_lineage.dataset@1",
+      "catalogue": [
+        "C090"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "dataset"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "derives"
+      ],
+      "rule_requirements": [
+        "Each dataset is an element with the role dataset. It may set x_lineage.version (text), x_lineage.kind (source, derived or output; derived when absent) and x_lineage.owner (text). A dataset that is written with no links at all is the warning DDN-LINEAGE-ORPHAN.",
+        "Each link is a connect between two datasets with the relation role derives; it runs from the upstream (original) dataset to the downstream (derived) one. It may set x_lineage.transform (what was done), x_lineage.source (where the claim comes from), x_lineage.extracted (the day it was recorded, YYYY-MM-DD) and x_lineage.confidence (declared, observed or inferred). The confidence is never defaulted.",
+        "A dataset derived from itself, directly or through others, is the error DDN-LINEAGE-CYCLE. A link with no confidence is the warning DDN-LINEAGE-CONFIDENCE while drafting and an error in a review. An extracted that is not a real day (YYYY-MM-DD) is the error DDN-LINEAGE-DATE."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Dataset lineage: a picture of where data came from. Datasets are boxes; an arrow runs from an upstream dataset to the dataset derived from it, labelled with what was done. Every link is something the author wrote, with where the claim comes from, when it was recorded and how sure it is (declared, observed or inferred). Nothing is inferred from SQL or tools.",
+      "exclusions": [
+        "field and column level lineage (datasets and dataset links only in this version)",
+        "job and run lineage (C091)",
+        "provenance graphs (C092)",
+        "OpenLineage import",
+        "lineage inference from SQL or tools",
+        "freshness and staleness judgement"
+      ],
+      "editor_requirements": [
+        "Create datasets and set each one's version, kind and owner; connect an upstream dataset to the dataset derived from it and set the link's transform, source, extracted day and confidence."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "lineage"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/lineage-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "resource.load@1",
       "method": "MT01",
       "workarea": "WA01",

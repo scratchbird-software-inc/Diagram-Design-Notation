@@ -86,6 +86,7 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 | `kanban.board@1` | graph | 2 | 0 | [Scope and exclusions](../../website/reference/profiles/kanban-board-1.html) |
 | `flow.metrics@1` | graph | 1 | 0 | [Scope and exclusions](../../website/reference/profiles/flow-metrics-1.html) |
 | `resource.load@1` | graph | 2 | 0 | [Scope and exclusions](../../website/reference/profiles/resource-load-1.html) |
+| `lineage.dataset@1` | graph | 2 | 1 | [Scope and exclusions](../../website/reference/profiles/lineage-dataset-1.html) |
 | `panels.pyramid@1` | panels | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/panels-pyramid-1.html) |
 | `panels.venn@1` | panels | 153 | 0 | [Scope and exclusions](../../website/reference/profiles/panels-venn-1.html) |
 | `uml.sequence@1` | sequence | 5 | 1 | [Scope and exclusions](../../website/reference/profiles/uml-sequence-1.html) |
