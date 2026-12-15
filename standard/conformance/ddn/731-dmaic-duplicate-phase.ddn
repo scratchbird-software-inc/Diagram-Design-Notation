@@ -1,0 +1,227 @@
+version ddn-next-1
+
+element "conf::sd" as "container"
+    with
+        id "conf::sd"
+        title "define"
+        metadata
+            x_dmaic
+                phase "define"
+                gate "passed"
+                gate_note "Sponsor reviewed, 4 March"
+        members
+            item
+                id "conf::d1"
+            item
+                id "conf::d2"
+
+element "conf::sm" as "container"
+    with
+        id "conf::sm"
+        title "measure"
+        metadata
+            x_dmaic
+                phase "measure"
+                gate "passed"
+                gate_note "Data checked, 18 March"
+        members
+            item
+                id "conf::m1"
+            item
+                id "conf::m2"
+
+element "conf::sa" as "container"
+    with
+        id "conf::sa"
+        title "analyze"
+        metadata
+            x_dmaic
+                phase "analyze"
+                gate "passed"
+                gate_note "Findings reviewed, 1 April"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::si" as "container"
+    with
+        id "conf::si"
+        title "improve"
+        metadata
+            x_dmaic
+                phase "improve"
+        members
+            item
+                id "conf::i1"
+            item
+                id "conf::i2"
+
+element "conf::sc" as "container"
+    with
+        id "conf::sc"
+        title "control"
+        metadata
+            x_dmaic
+                phase "control"
+        members
+            item
+                id "conf::c1"
+            item
+                id "conf::c2"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Project charter"
+        metadata
+            x_dmaic
+                kind "artifact"
+                note "Goal: cut late deliveries by a third"
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Customer complaints"
+        metadata
+            x_dmaic
+                kind "evidence"
+                note "Late arrivals are the top complaint"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Average delay per delivery"
+        metadata
+            x_dmaic
+                kind "measure"
+                baseline 12.5
+                target 8
+                unit "min"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Two weeks of delivery logs"
+        metadata
+            x_dmaic
+                kind "evidence"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Delays grouped by loading dock"
+        metadata
+            x_dmaic
+                kind "analysis"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Dock 3 holds most late loads"
+        metadata
+            x_dmaic
+                kind "evidence"
+                note "Only one person loads it"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Add a second loader at dock 3"
+        metadata
+            x_dmaic
+                kind "action"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Delay during the pilot"
+        metadata
+            x_dmaic
+                kind "measure"
+                baseline 12.5
+                target 8
+                unit "min"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Check late deliveries every week"
+        metadata
+            x_dmaic
+                kind "action"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Control plan"
+        metadata
+            x_dmaic
+                kind "artifact"
+
+element "conf::sm2" as "container"
+    with
+        id "conf::sm2"
+        title "measure"
+        metadata
+            x_dmaic
+                phase "measure"
+        members
+            item
+                id "conf::m3"
+
+element "conf::m3" as "object"
+    with
+        id "conf::m3"
+        title "Late deliveries a week"
+        metadata
+            x_dmaic
+                kind "measure"
+                baseline 40
+                target 15
+
+view "view" as "dmaic.project@1"
+    with
+        id "view"
+        title "Two containers for the same phase are an error; their entries are drawn together in the one phase"
+        selection
+            include
+                item
+                    id "conf::sd"
+                item
+                    id "conf::sm"
+                item
+                    id "conf::sa"
+                item
+                    id "conf::si"
+                item
+                    id "conf::sc"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::sm2"
+                item
+                    id "conf::m3"
+        projection
+            options
+        background
+            color "#ffffff"

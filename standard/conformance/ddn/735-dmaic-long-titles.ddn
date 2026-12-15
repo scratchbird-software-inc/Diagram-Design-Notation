@@ -1,0 +1,124 @@
+version ddn-next-1
+
+element "conf::sd" as "container"
+    with
+        id "conf::sd"
+        title "define"
+        metadata
+            x_dmaic
+                phase "define"
+                gate "passed"
+                gate_note "Reviewed by the sponsor and the operations lead on the fourth of March after the second meeting"
+        members
+            item
+                id "conf::d1"
+
+element "conf::sm" as "container"
+    with
+        id "conf::sm"
+        title "measure"
+        metadata
+            x_dmaic
+                phase "measure"
+        members
+            item
+                id "conf::m1"
+
+element "conf::sa" as "container"
+    with
+        id "conf::sa"
+        title "analyze"
+        metadata
+            x_dmaic
+                phase "analyze"
+        members
+            item
+                id "conf::a1"
+
+element "conf::si" as "container"
+    with
+        id "conf::si"
+        title "improve"
+        metadata
+            x_dmaic
+                phase "improve"
+        members
+            item
+                id "conf::i1"
+
+element "conf::sc" as "container"
+    with
+        id "conf::sc"
+        title "control"
+        metadata
+            x_dmaic
+                phase "control"
+        members
+            item
+                id "conf::c1"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Project charter agreed with the sponsor, the operations lead and the two dock supervisors before any data was collected"
+        metadata
+            x_dmaic
+                kind "artifact"
+                note "Goal: cut late deliveries by a third before the winter holidays begin"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Average delay per delivery measured from the moment a truck is ready to the moment it leaves the yard"
+        metadata
+            x_dmaic
+                kind "measure"
+                baseline 12.5
+                target 8
+                unit "minutes per delivery, all docks together"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Delays grouped by loading dock, shift and day of the week"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Add a second loader at dock 3"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Check late deliveries every week"
+
+view "view" as "dmaic.project@1"
+    with
+        id "view"
+        title "Long titles, notes, measures and gate notes wrap at spaces; the columns grow with the tallest phase and the gate note grows down the gap"
+        selection
+            include
+                item
+                    id "conf::sd"
+                item
+                    id "conf::sm"
+                item
+                    id "conf::sa"
+                item
+                    id "conf::si"
+                item
+                    id "conf::sc"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::c1"
+        projection
+            options
+        background
+            color "#ffffff"

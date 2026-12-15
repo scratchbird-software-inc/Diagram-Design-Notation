@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 722,
+ "count": 737,
  "cases": [
   {
    "name": "001-card-short",
@@ -5788,6 +5788,126 @@
     "rendering-pdca"
    ],
    "items": 16
+  },
+  {
+   "name": "723-dmaic-full",
+   "title": "A complete DMAIC project: five chevrons, three passed gates and one open gate, entries with kind badges, two measures and two evidence marks",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 20
+  },
+  {
+   "name": "724-dmaic-gates",
+   "title": "A passed gate is a filled tick, an open gate an outlined circle; the note stands under each",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 20
+  },
+  {
+   "name": "725-dmaic-order",
+   "title": "A passed gate after an open one is a warning; both are drawn as written",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 20
+  },
+  {
+   "name": "726-dmaic-measure",
+   "title": "A measure shows its baseline and target as written, with the unit after them: 12.5 -> 8 min",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 17
+  },
+  {
+   "name": "727-dmaic-measure-one",
+   "title": "A baseline alone or a target alone is shown with its word; a unit with no number is not drawn; other kinds ignore the numbers",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 17
+  },
+  {
+   "name": "728-dmaic-error-number",
+   "title": "A target that is not a number is an error; the number is not drawn",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 20
+  },
+  {
+   "name": "729-dmaic-empty-phase",
+   "title": "A phase with a container but no entries shows a dashed box saying None written",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 19
+  },
+  {
+   "name": "730-dmaic-no-phase",
+   "title": "A container with no phase is an error in a review; it is listed under the picture and its phase is drawn empty",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 22
+  },
+  {
+   "name": "731-dmaic-duplicate-phase",
+   "title": "Two containers for the same phase are an error; their entries are drawn together in the one phase",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 22
+  },
+  {
+   "name": "732-dmaic-no-evidence",
+   "title": "A passed gate on a phase with no evidence or artifact entry is a warning",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 19
+  },
+  {
+   "name": "733-dmaic-kinds",
+   "title": "The five kinds, each a small word badge; evidence also has a small magnifier; an entry with no kind has no badge",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 20
+  },
+  {
+   "name": "734-dmaic-unplaced",
+   "title": "An entry in no phase is listed under the picture",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 21
+  },
+  {
+   "name": "735-dmaic-long-titles",
+   "title": "Long titles, notes, measures and gate notes wrap at spaces; the columns grow with the tallest phase and the gate note grows down the gap",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 15
+  },
+  {
+   "name": "736-dmaic-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 21
+  },
+  {
+   "name": "737-dmaic-dark",
+   "title": "The DMAIC project under the night theme",
+   "rules": [
+    "rendering-dmaic"
+   ],
+   "items": 20
   }
  ]
 }
