@@ -1,0 +1,45 @@
+DDN RECIPE dmaic.project@1: DMAIC project
+USE FOR: What did the team write in each phase of an improvement project, and did each phase pass review?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Project as dmaic.project@1
+    element Define as container : Define
+        with
+            metadata.x_dmaic.phase define
+            metadata.x_dmaic.gate passed
+            metadata.x_dmaic.gate_note "Sponsor reviewed"
+        element Charter as object : Charter
+            with
+                metadata.x_dmaic.kind artifact
+    element Measure as container : Measure
+        with
+            metadata.x_dmaic.phase measure
+        element Delay as object : Average delay
+            with
+                metadata.x_dmaic.kind measure
+                metadata.x_dmaic.baseline 12.5
+                metadata.x_dmaic.target 8
+                metadata.x_dmaic.unit min
+    element Analyze as container : Analyze
+        with
+            metadata.x_dmaic.phase analyze
+        element Docks as object : Delays by dock
+    element Improve as container : Improve
+        with
+            metadata.x_dmaic.phase improve
+        element Loader as object : Add a loader
+    element Control as container : Control
+        with
+            metadata.x_dmaic.phase control
+        element Weekly as object : Weekly check
+
+NOTES:
+- Five containers with x_dmaic.phase define, measure, analyze, improve or control, drawn left to right. Entries are `object` elements indented under their phase.
+- Entry options: x_dmaic.note, kind (artifact, measure, analysis, action, evidence).
+- Only a measure entry uses baseline and target (numbers) and unit; they are shown as written, nothing is computed.
+- gate (open, or passed) and gate_note go on the first four phases; passed needs an evidence or artifact entry.
+- Left out: statistics, certification.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

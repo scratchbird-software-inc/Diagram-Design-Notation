@@ -782,7 +782,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 172 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 173 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -955,6 +955,7 @@ lineage.dataset@1 graph E63 L62 opts_ddn@1 defaults={"layout.gap":200} R338,R339
 incident.timeline@1 graph E57 L13 opts_incident.timeline@1 R341,R342,R343
 sipoc.table@1 graph E59 L23 opts_sipoc.table@1 R344,R345,R346
 pdca.cycle@1 graph E59 L13 opts_pdca.cycle@1 R347,R348,R349
+dmaic.project@1 graph E59 L13 opts_ddn@1 R350,R351,R352
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -1432,6 +1433,9 @@ R346 A link is an assoc connector between two entries; version 1 draws a link on
 R347 Each stage is an element with the role container and x_pdca.stage: plan, do, check or act. The four stages are always drawn as a loop, Plan top left, Do top right, Check bottom right, Act bottom left, with numbers 1 to 4, whatever order the containers are written in; a container's own title is not drawn. The view option variant is pdca (the default) or pdsa; it only changes the third stage's title from Check to Study (the stage value stays check). Each entry is an element with the role object written indented under its stage, in the order written; x_pdca.note is a short text drawn under the entry's title. Nothing is inferred.
 R348 In the Check (Study) stage an entry may set x_pdca.measure (text), x_pdca.target and x_pdca.observed (numbers) and x_pdca.direction (higher, the default, or lower). When it has both numbers the drawing shows met when observed is at least target (direction higher) or at most target (direction lower), and not met otherwise, with the two numbers as written; nothing else is derived or judged. In the Act stage an entry may set x_pdca.decision: adopt, adapt or abandon.
 R349 A container with no stage is a warning while drafting and an error in a review; an unknown stage, two containers for the same stage and an entry in two stages are errors (all DDN-PDCA-STAGE). An entry in no stage is listed under the picture with the same code. A stage with no entries is the warning DDN-PDCA-EMPTY. A Check entry with a target but no observed value, or the other way round, is the warning DDN-PDCA-MEASURE. A target or observed value that is not a number is the error DDN-PDCA-NUMBER. An Act decision that is not adopt, adapt or abandon is the warning DDN-PDCA-DECISION. Not in version 1: several cycles on one page, statistical significance, run or control charts, automatic adopt, adapt or abandon advice, DMAIC and 8D.
+R350 Each phase is an element with the role container and x_dmaic.phase: define, measure, analyze, improve or control. The five phases are always drawn left to right as chevrons in that order, whatever order the containers are written in; a container's own title is not drawn. Each entry is an element with the role object written indented under its phase, in the order written; x_dmaic.note is a short text drawn under the entry's title and x_dmaic.kind (artifact, measure, analysis, action or evidence) is drawn as a small word badge. Nothing is inferred.
+R351 A phase may set x_dmaic.gate: open (the default) or passed, and x_dmaic.gate_note (text). The gate of a phase is the review at its end: it is drawn between that phase and the next, as a filled tick when passed and an outlined circle when open, with the note beneath; the gate of Control is not read. An entry of kind measure may set x_dmaic.baseline and x_dmaic.target (numbers) and x_dmaic.unit (text); the drawing shows them as written ("12.5 -> 8 min") with no arithmetic. An entry of kind evidence is drawn with a small evidence mark.
+R352 A container with no phase is a warning while drafting and an error in a review; an unknown phase, two containers for the same phase and an entry in two phases are errors (all DDN-DMAIC-PHASE). An entry in no phase is listed under the picture with the same code. A phase with no entries is the warning DDN-DMAIC-EMPTY. A baseline or target that is not a number is the error DDN-DMAIC-NUMBER. A passed gate while an earlier phase gate is open is the warning DDN-DMAIC-ORDER. A passed gate on a phase with no entry of kind evidence or artifact is the warning DDN-DMAIC-EVIDENCE. Not in version 1: statistical tests, capability indices, sigma levels, certification, several projects on one page, tollgate scheduling.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1787,7 +1791,7 @@ meta_analysis.task=meta_cmmn.task+{x_estimate:num}
 meta_api=meta_msc.hmscref+{x_chen:partial_x_chen_object;x_instance:partial_x_instance_object;x_states:meta_x_states_object}
 meta_c4.person=meta_em.view+{x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_cmmn.task=meta_dfd.store+{x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object}
-meta_container=meta_api+{x_grid:partial_x_grid_container;x_kanban:partial_x_kanban_container;x_load:partial_x_load_container;x_sipoc:partial_x_sipoc_container;x_pdca:partial_x_pdca_container}
+meta_container=meta_api+{x_grid:partial_x_grid_container;x_kanban:partial_x_kanban_container;x_load:partial_x_load_container;x_sipoc:partial_x_sipoc_container;x_pdca:partial_x_pdca_container;x_dmaic:partial_x_dmaic_container}
 meta_dataset=meta_api+{x_lineage:partial_x_lineage_dataset}
 meta_dfd.store={x_requirement:partial_x_requirement_object;x_record:typed_metadata;x_category:partial_x_category_object;x_diagram:meta_x_diagram_object;x_sets:meta_x_sets_object;x_icon:partial_x_icon_object}
 meta_dmn.bkm=meta_uaf.post+{x_boxed:partial_x_boxed_object}
@@ -1805,7 +1809,7 @@ meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_o
 meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
 meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
-meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object;x_flow:partial_x_flow_object;x_load:partial_x_load_object;x_incident:partial_x_incident_object;x_sipoc:partial_x_sipoc_object;x_pdca:partial_x_pdca_object}
+meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object;x_flow:partial_x_flow_object;x_load:partial_x_load_object;x_incident:partial_x_incident_object;x_sipoc:partial_x_sipoc_object;x_pdca:partial_x_pdca_object;x_dmaic:partial_x_dmaic_object}
 meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
 meta_petri.place=meta_dfd.store+{x_petri:meta_x_petri_object}
 meta_req.implementation=meta_dfd.store+{x_evidence:partial_x_evidence_object}
@@ -1923,6 +1927,8 @@ partial_x_cynefin_object={domain:"clear"|"complicated"|"complex"|"chaotic"|"conf
 partial_x_derive_object={text:text len>=1}
 partial_x_dim_field={kind:"measure"|"key"|"level"|"attribute"|"degenerate";additivity:"additive"|"semi"|"non";scd:0|1|2|3|4|5|6|7}
 partial_x_dim_object={grain:text}
+partial_x_dmaic_container={phase:text len>=1;gate:"open"|"passed";gate_note:text len>=1}
+partial_x_dmaic_object={note:text len>=1;kind:"artifact"|"measure"|"analysis"|"action"|"evidence";baseline:(number|string);target:(number|string);unit:text len>=1}
 partial_x_duration_object=list<{from:num;to:num;label:text len>=1}>(1..8)
 partial_x_em_em_event={lane:text len>=1}
 partial_x_event_object={type:"none"|"message"|"timer"|"signal"|"error"|"escalation"|"compensation"|"conditional"|"link"|"terminate"|"cancel"|"multiple"|"parallel_multiple";position:"start"|"intermediate"|"end"|"boundary";interrupting:bool;on:{*:json_value}}
