@@ -2016,6 +2016,18 @@
       "name": "Incident timeline",
       "summary": "Shows what happened in an incident, when, what was tried and what is still open.",
       "third": "sketch"
+    },
+    {
+      "id": "sipoc.table@1",
+      "title": "Online order delivery",
+      "entry": "examples/basics/155-sipoc-table.ddn",
+      "view": "sipoc",
+      "svg": "gallery/profiles/sipoc-table-1.svg",
+      "description": "sipoc.table@1: an order delivery process with its suppliers, inputs, four steps, outputs and customers, the start and end of the process and links between neighbouring columns.",
+      "audience": "proc",
+      "name": "SIPOC table",
+      "summary": "Shows the edges of a process: who supplies it, what goes in, what comes out.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4293,6 +4305,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-154-incident-timeline.ddn.svg"
+    },
+    {
+      "id": "examples-basics-155-sipoc-table.ddn",
+      "entry": "examples/basics/155-sipoc-table.ddn",
+      "title": "Online order delivery",
+      "views": [
+        {
+          "id": "sipoc",
+          "title": "Online order delivery",
+          "profile": "sipoc.table@1",
+          "elements": 19,
+          "relations": 5
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-155-sipoc-table.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8074,10 +8101,10 @@
     }
   ],
   "counts": {
-    "profiles": 168,
+    "profiles": 169,
     "sheets": 9,
-    "entries": 208,
-    "views": 520,
+    "entries": 209,
+    "views": 521,
     "audiences": 7
   },
   "audiences": [

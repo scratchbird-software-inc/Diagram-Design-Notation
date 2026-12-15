@@ -863,7 +863,7 @@ function sipoc(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[
         objects.map(n => ({ key: refKey(n.definition.ref), title: titleOf(n.definition.record), note: setting(n).note })),
         edges.flatMap(e => { const a = endEntry(e, 0, nodes, all), b = endEntry(e, 1, nodes, all); return a && b ? [{ key: refKey(e.definition.ref), from: refKey(a.definition.ref), to: refKey(b.definition.ref) }] : []; }));
     const W = 180, GAP = 44, PAD = 10, HEAD = 54, BOX_GAP = 10, LINE = 17, NOTE_LINE = 14, MIN = 36, NOTCH = 12, CHAIN_GAP = 4, NUM = 24;
-    const ink = '#1e293b', rule = '#cbd5e1', slate = '#64748b', blue = '#1d4ed8', pale = '#f1f5f9', paleBlue = '#eff6ff';
+    const ink = '#1e293b', rule = '#cbd5e1', slate = '#64748b', blue = '#3b82f6', pale = '#f1f5f9', paleBlue = '#eff6ff';
     const HEADINGS: Record<string, [string, string]> = { supplier: ['Suppliers', 'Who gives us what we need'], input: ['Inputs', 'What we need to start'], process: ['Process', 'The main steps, in order'], output: ['Outputs', 'What the process produces'], customer: ['Customers', 'Who receives the outputs'] };
     const left = frame.x + 20, top = frame.y + 64;
     const wrap = (text: string, limit: number, size: number): string[] => {
