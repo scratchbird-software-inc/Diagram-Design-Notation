@@ -81,7 +81,7 @@ test('native New clears edits and history; Cancel stays empty; a new ERD is imme
     } finally {await s.close();}
 });
 
-for (const edition of ['complete', 'modular']) test(`${edition} New offers all 171 profiles, creates UML and a fresh mind map`, async () => {
+for (const edition of ['complete', 'modular']) test(`${edition} New offers all 172 profiles, creates UML and a fresh mind map`, async () => {
     const s = await session(edition); const {page} = s;
     try {
         let dialog = await start(page);
@@ -90,7 +90,7 @@ for (const edition of ['complete', 'modular']) test(`${edition} New offers all 1
         for (const method of methods) {
             profiles.push(...await diagramProfileIds(dialog, method));
         }
-        assert.equal(profiles.length, 171); assert.equal(new Set(profiles).size, 171);
+        assert.equal(profiles.length, 172); assert.equal(new Set(profiles).size, 172);
         if (edition === 'modular') assert.equal(await page.evaluate(() => DDN_LOADER.describe().loadedEntries.includes('verify:graphs-uml')), false);
         await create(dialog, 'ClassDesign', 'uml.structure@2', 'MT02');
         assert.equal(await source(page).inputValue(), 'workarea "Untitled"\n    with\n        mode standalone\nview "ClassDesign" as "uml.structure@2"\n');

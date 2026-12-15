@@ -11,6 +11,7 @@ import { computeLoad, formatUnits, type LoadAssignment } from '../../profiles/sr
 import { lineageKind, LINEAGE_DASH } from '../../profiles/src/lineage.js';
 import { computeIncident, type IncidentEntry } from '../../profiles/src/incident.js';
 import { computeSipoc } from '../../profiles/src/sipoc.js';
+import { computePdca, pdcaStageTitle, pdcaFigure, PDCA_DECISIONS, type PdcaStage } from '../../profiles/src/pdca.js';
 import type { ProjectedRecord } from './project-core.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
@@ -961,6 +962,129 @@ function sipoc(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[
     return out;
 }
 const columnIndex = (column: string): number => (['supplier', 'input', 'process', 'output', 'customer'] as const).indexOf(column as 'supplier');
+/**
+ * pdca.cycle@1 (catalogue C059): one turn of a PDCA or PDSA cycle as four stage boxes in a loop, Plan top left, Do top right, Check (or Study) bottom
+ * right, Act bottom left, with four clockwise arrows, the last of them (Act back to Plan) dashed and labelled "next cycle". The placing and the one derived
+ * mark (met or not met) come from computePdca (the rules are in PDCA-RULES.md). A stage is a container with x_pdca.stage, its entries are the objects
+ * indented under it, in the order written. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the
+ * same picture: the formulas are in rendering-pdca.md. Entries in no stage are listed under the picture; notes stand to the right.
+ */
+function pdcaCycle(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const variant = typeof options.variant === 'string' && options.variant.trim() === 'pdsa' ? 'pdsa' : 'pdca';
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), containers = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const byKey = new Map(objects.map(n => [refKey(n.definition.ref), n] as const)), containerByKey = new Map(containers.map(c => [refKey(c.definition.ref), c] as const));
+    const setting = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_pdca'));
+    const result = computePdca(
+        containers.map(c => ({ key: refKey(c.definition.ref), title: titleOf(c.definition.record), stage: setting(c).stage, members: memberRecords(c, all).map(m => refKey(m.ref)) })),
+        objects.map(n => { const x = setting(n); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), note: x.note, measure: x.measure, target: x.target, observed: x.observed, direction: x.direction, decision: x.decision }; }));
+    const W = 320, GAP_X = 80, GAP_Y = 70, PAD = 12, HEAD = 44, ENTRY_GAP = 8, ENTRY_PAD = 10, LINE = 17, SMALL = 14, MIN_ENTRY = 36, MIN_ROW = 120, CHIP_H = 18, ROW_GAP = 6, HEAD_LEN = 10, HEAD_HALF = 5;
+    const ENTRY_W = W - 2 * PAD, LIMIT = ENTRY_W - 2 * ENTRY_PAD;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8';
+    const COLOURS: Record<PdcaStage, [string, string]> = { plan: ['#eff6ff', '#3b82f6'], do: ['#fffbeb', '#d97706'], check: ['#f5f3ff', '#7c3aed'], act: ['#f0fdfa', '#0d9488'] };
+    const left = frame.x + 20, top = frame.y + 64;
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const chipWidth = (word: string): number => graphLabelBounds(word, 0, 0, 11).width + 12;
+    // The entries of each stage: the lines and the height, from the chapter's rules.
+    interface Placed { entry: (typeof result.stages)[number]['entries'][number]; titleLines: string[]; noteLines: string[]; measureLines: string[]; figureLines: string[]; figureWidth: number; chip?: string; pill?: string; height: number }
+    const placedByStage = new Map<PdcaStage, Placed[]>();
+    for (const { stage, entries: list } of result.stages) {
+        placedByStage.set(stage, list.map(e => {
+            const titleLines = wrap(e.title, LIMIT, 13), noteLines = e.note ? wrap(e.note, LIMIT, 11) : [], measureLines = stage === 'check' && e.measure ? wrap(e.measure, LIMIT, 11) : [];
+            const figures = stage === 'check' ? [e.target !== undefined ? 'Target ' + pdcaFigure(e.target) : '', e.observed !== undefined ? (e.target !== undefined ? 'observed ' : 'Observed ') + pdcaFigure(e.observed) : ''].filter(Boolean).join(', ') + ((e.target !== undefined || e.observed !== undefined) && e.direction === 'lower' ? ' (lower is better)' : '') : '';
+            const chip = stage === 'check' ? e.verdict : undefined, pill = stage === 'act' && e.decision ? e.decision : undefined;
+            const figureWidth = LIMIT - (chip ? chipWidth(chip) + 8 : 0), figureLines = figures ? wrap(figures, figureWidth, 11) : [];
+            let c = ENTRY_PAD + LINE * titleLines.length;
+            if (noteLines.length) c += 4 + SMALL * noteLines.length;
+            if (measureLines.length) c += 4 + SMALL * measureLines.length;
+            if (figureLines.length) c += ROW_GAP + Math.max(CHIP_H, SMALL * figureLines.length + 4);
+            if (pill) c += ROW_GAP + CHIP_H;
+            return { entry: e, titleLines, noteLines, measureLines, figureLines, figureWidth, ...(chip ? { chip } : {}), ...(pill ? { pill } : {}), height: Math.max(MIN_ENTRY, c + ENTRY_PAD) };
+        }));
+    }
+    const natural = (stage: PdcaStage): number => { const list = placedByStage.get(stage)!; return HEAD + (list.length ? list.reduce((s, p) => s + p.height, 0) + ENTRY_GAP * (list.length - 1) : MIN_ENTRY) + PAD; };
+    const row1 = Math.max(MIN_ROW, natural('plan'), natural('do')), row2 = Math.max(MIN_ROW, natural('check'), natural('act'));
+    const xL = left, xR = left + W + GAP_X, yTop = top, yBottom = top + row1 + GAP_Y;
+    const spot: Record<PdcaStage, { x: number; y: number; height: number; n: number }> = { plan: { x: xL, y: yTop, height: row1, n: 1 }, do: { x: xR, y: yTop, height: row1, n: 2 }, check: { x: xR, y: yBottom, height: row2, n: 3 }, act: { x: xL, y: yBottom, height: row2, n: 4 } };
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? containers[0] ?? nodes[0];
+    const claimed = new Map<string, string>();
+    for (const c of containers) { const stage = typeof setting(c).stage === 'string' ? (setting(c).stage as string).trim() : ''; if (stage && !claimed.has(stage) && stage in spot) claimed.set(stage, refKey(c.definition.ref)); }
+    for (const { stage } of result.stages) {
+        const s = spot[stage], [pale, strong] = COLOURS[stage], title = pdcaStageTitle(stage, variant), list = placedByStage.get(stage)!;
+        const bounds = { x: s.x, y: s.y, width: W, height: s.height };
+        const prims: Primitive[] = [rounded(bounds, pale, strong, 8, 1.5), oval({ x: s.x + 12, y: s.y + 10, width: 24, height: 24 }, '#ffffff', strong, 1.5), label(String(s.n), s.x + 24, s.y + 27, 13, ink, { 'text-anchor': 'middle', 'font-weight': 700 }), label(title, s.x + 46, s.y + 28, 16, ink, { 'font-weight': 600 })];
+        const containerKey = claimed.get(stage), container = containerKey ? containerByKey.get(containerKey) : undefined;
+        const description = `${s.n}. ${title}: ${list.length} ${list.length === 1 ? 'entry' : 'entries'}`;
+        if (container) out.push(changed(container, bounds, prims, description)); else if (owner) out.push(mark(owner, view, 'pdca-stage-' + stage, bounds, prims, description));
+        let y = s.y + HEAD;
+        if (!list.length) {
+            const b = { x: s.x + PAD, y, width: ENTRY_W, height: MIN_ENTRY };
+            if (owner) out.push(mark(owner, view, 'pdca-none-' + stage, b, [rounded(b, 'none', line_, 4, 1, '4 3'), label('None written', s.x + W / 2, y + 23, 12, ink, { 'text-anchor': 'middle', opacity: .7 })], `${title}: no entries`));
+        }
+        for (const p of list) {
+            const e = p.entry, node = byKey.get(e.key); if (!node) continue;
+            const x0 = s.x + PAD + ENTRY_PAD, b = { x: s.x + PAD, y, width: ENTRY_W, height: p.height }, ps: Primitive[] = [box(b, '#ffffff', line_, 1)];
+            let c = y + ENTRY_PAD;
+            p.titleLines.forEach((l, k) => { if (l) ps.push(label(l, x0, c + 13 + LINE * k, 13, ink)); });
+            c += LINE * p.titleLines.length;
+            if (p.noteLines.length) { p.noteLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { opacity: .7 }))); c += 4 + SMALL * p.noteLines.length; }
+            if (p.measureLines.length) { p.measureLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { 'font-weight': 600, opacity: .85 }))); c += 4 + SMALL * p.measureLines.length; }
+            if (p.figureLines.length) {
+                const fy = c + ROW_GAP, cw = p.chip ? chipWidth(p.chip) : 0;
+                if (p.chip) { const met = p.chip === 'met'; ps.push(rounded({ x: x0, y: fy, width: cw, height: CHIP_H }, met ? '#dcfce7' : '#fee2e2', met ? '#15803d' : '#b91c1c', 9, 1), label(p.chip, x0 + cw / 2, fy + 13, 11, ink, { 'text-anchor': 'middle', 'font-weight': 700 })); }
+                p.figureLines.forEach((l, k) => ps.push(label(l, x0 + (p.chip ? cw + 8 : 0), fy + 13 + SMALL * k, 11, ink, { opacity: .85 })));
+                c = fy + Math.max(CHIP_H, SMALL * p.figureLines.length + 4);
+            }
+            if (p.pill) { const fy = c + ROW_GAP, cw = chipWidth(p.pill), good = PDCA_DECISIONS.includes(p.pill); ps.push(rounded({ x: x0, y: fy, width: cw, height: CHIP_H }, '#f1f5f9', good ? '#475569' : '#b45309', 9, 1, good ? undefined : '4 3'), label(p.pill, x0 + cw / 2, fy + 13, 11, ink, { 'text-anchor': 'middle', 'font-weight': 700 })); }
+            out.push(changed(node, b, ps, e.title + (e.note ? ': ' + e.note : '') + (p.chip ? ', ' + p.chip : '') + (p.pill ? ', ' + p.pill : '')));
+            y += p.height + ENTRY_GAP;
+        }
+    }
+    // The four arrows, clockwise. The tip is at the edge of the next box; the head is a filled triangle 10 long and 10 wide.
+    const arrow = (suffix: string, a: [number, number], z: [number, number], text: string, dash?: string, caption?: string) => {
+        if (!owner) return;
+        const dx = Math.sign(z[0] - a[0]), dy = Math.sign(z[1] - a[1]);
+        const base: [number, number] = [z[0] - dx * HEAD_LEN, z[1] - dy * HEAD_LEN];
+        const wing: [number, number][] = dx ? [[base[0], z[1] - HEAD_HALF], [base[0], z[1] + HEAD_HALF]] : [[z[0] - HEAD_HALF, base[1]], [z[0] + HEAD_HALF, base[1]]];
+        const prims: Primitive[] = [line(a, base, slate, 2, dash), polygon([z, wing[0]!, wing[1]!], slate, slate, 1)];
+        let b = dx ? { x: Math.min(a[0], z[0]), y: z[1] - HEAD_HALF, width: Math.abs(z[0] - a[0]), height: 2 * HEAD_HALF } : { x: z[0] - HEAD_HALF, y: Math.min(a[1], z[1]), width: 2 * HEAD_HALF, height: Math.abs(z[1] - a[1]) };
+        if (caption) { const w = graphLabelBounds(caption, 0, 0, 12).width; prims.push(label(caption, a[0] + 10, (a[1] + z[1]) / 2 + 4, 12, ink, { opacity: .8 })); b = { ...b, width: b.width + 5 + w }; }
+        out.push(mark(owner, view, 'pdca-arrow-' + suffix, b, prims, text));
+    };
+    arrow('plan-do', [xL + W, yTop + row1 / 2], [xR, yTop + row1 / 2], 'From Plan to Do');
+    arrow('do-check', [xR + W / 2, yTop + row1], [xR + W / 2, yBottom], 'From Do to ' + pdcaStageTitle('check', variant));
+    arrow('check-act', [xR, yBottom + row2 / 2], [xL + W, yBottom + row2 / 2], 'From ' + pdcaStageTitle('check', variant) + ' to Act');
+    arrow('act-plan', [xL + W / 2, yBottom], [xL + W / 2, yTop + row1], 'From Act back to Plan: next cycle', '6 4', 'next cycle');
+    const bottom = yBottom + row2;
+    // Entries in no stage are listed under the picture.
+    result.unplaced.forEach((e, i) => {
+        const entry = byKey.get(e.key); if (!entry) return;
+        const y = bottom + 28 + i * 22, text = e.title + ' (no stage)';
+        out.push(changed(entry, { x: left, y: y - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', line_, 1.2), label(text, left + 16, y, 13, ink)], e.title));
+    });
+    // A container that names no stage, an unknown one or a second one for a stage is not a stage: it is listed at the foot of the picture.
+    containers.filter(c => !Array.from(claimed.values()).includes(refKey(c.definition.ref))).forEach((c, i) => {
+        const written = typeof setting(c).stage === 'string' ? (setting(c).stage as string).trim() : '';
+        const y = bottom + 28 + (result.unplaced.length + i) * 22, text = titleOf(c.definition.record) + (!written ? ' (no stage set)' : written in spot ? ' (a second ' + written + ' stage)' : ' (not a PDCA stage)');
+        out.push(changed(c, { x: left, y: y - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', '#dc2626', 1.2), label(text, left + 16, y, 13, ink)], titleOf(c.definition.record)));
+    });
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: left + 2 * W + GAP_X + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
 /**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
@@ -2091,6 +2215,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(resourceLoad(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'sipoc.table@1')
         return { entries: resolvedText(sipoc(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'pdca.cycle@1')
+        return { entries: resolvedText(pdcaCycle(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'incident.timeline@1')
         return { entries: resolvedText(incidentTimeline(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')

@@ -16059,6 +16059,64 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "pdca.cycle@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/pdca.cycle@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/pdca.cycle@1",
+      "schema_definition": "profile_pdca.cycle@1",
+      "catalogue": [
+        "C059"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "Each stage is an element with the role container and x_pdca.stage: plan, do, check or act. The four stages are always drawn as a loop, Plan top left, Do top right, Check bottom right, Act bottom left, with numbers 1 to 4, whatever order the containers are written in; a container's own title is not drawn. The view option variant is pdca (the default) or pdsa; it only changes the third stage's title from Check to Study (the stage value stays check). Each entry is an element with the role object written indented under its stage, in the order written; x_pdca.note is a short text drawn under the entry's title. Nothing is inferred.",
+        "In the Check (Study) stage an entry may set x_pdca.measure (text), x_pdca.target and x_pdca.observed (numbers) and x_pdca.direction (higher, the default, or lower). When it has both numbers the drawing shows met when observed is at least target (direction higher) or at most target (direction lower), and not met otherwise, with the two numbers as written; nothing else is derived or judged. In the Act stage an entry may set x_pdca.decision: adopt, adapt or abandon.",
+        "A container with no stage is a warning while drafting and an error in a review; an unknown stage, two containers for the same stage and an entry in two stages are errors (all DDN-PDCA-STAGE). An entry in no stage is listed under the picture with the same code. A stage with no entries is the warning DDN-PDCA-EMPTY. A Check entry with a target but no observed value, or the other way round, is the warning DDN-PDCA-MEASURE. A target or observed value that is not a number is the error DDN-PDCA-NUMBER. An Act decision that is not adopt, adapt or abandon is the warning DDN-PDCA-DECISION. Not in version 1: several cycles on one page, statistical significance, run or control charts, automatic adopt, adapt or abandon advice, DMAIC and 8D."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "PDCA cycle: a one-page record of one turn of an improvement cycle: Plan, Do, Check (or Study, for PDSA) and Act, drawn as four stage boxes in a loop with arrows between them, each stage listing what the team wrote. A Check or Study entry may carry a measure, a target and an observed value, and shows met or not met. It records one turn; it runs no experiment and computes no statistics.",
+      "exclusions": [
+        "automated causal proof or forcing a single pass",
+        "several cycles on one page",
+        "statistical significance",
+        "run charts and control charts",
+        "automatic adopt, adapt or abandon advice",
+        "DMAIC and 8D",
+        "running experiments"
+      ],
+      "editor_requirements": [
+        "Create the four stages and set each one's stage; add entries under them and set each one's note; on a Check entry set the measure, target, observed and direction; on an Act entry set the decision; set the view's variant."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "pdca"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/pdca-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "sipoc.table@1",
       "method": "MT01",
       "workarea": "WA01",
