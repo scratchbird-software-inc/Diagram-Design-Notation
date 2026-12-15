@@ -1,0 +1,45 @@
+version ddn-next-1
+
+view cycle as pdca.cycle@1
+    with
+        id "cycle"
+        title "Shorter waits at the front desk"
+        projection
+            options
+                variant pdca
+    element Plan as container : Plan
+        with
+            metadata.x_pdca.stage plan
+        element Question as object : Can a second check-in desk cut the morning wait?
+            with
+                metadata.x_pdca.note "Today the wait is about 12 minutes"
+        element Prediction as object : We expect the wait to fall below 8 minutes
+    element Do as container : Do
+        with
+            metadata.x_pdca.stage do
+        element Desk as object : Opened a second desk from 8 to 10 am
+            with
+                metadata.x_pdca.note "Two weeks, staffed by the same two people"
+        element Log as object : Front staff wrote down each wait
+    element Check as container : Check
+        with
+            metadata.x_pdca.stage check
+        element Wait as object : Average wait in the morning
+            with
+                metadata.x_pdca.measure "Minutes from arrival to being seen"
+                metadata.x_pdca.target 8
+                metadata.x_pdca.observed 6.5
+                metadata.x_pdca.direction lower
+        element Complaints as object : Complaints about the desk
+            with
+                metadata.x_pdca.measure "Complaints in two weeks"
+                metadata.x_pdca.target 2
+                metadata.x_pdca.observed 3
+                metadata.x_pdca.direction lower
+    element Act as container : Act
+        with
+            metadata.x_pdca.stage act
+        element Keep as object : Keep the second desk in the mornings
+            with
+                metadata.x_pdca.decision adapt
+                metadata.x_pdca.note "Add a sign so people know which desk to use"

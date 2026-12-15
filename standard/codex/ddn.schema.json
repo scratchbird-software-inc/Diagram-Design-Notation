@@ -12089,6 +12089,9 @@
         },
         "ends_when": {
           "$ref": "#/$defs/text"
+        },
+        "variant": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12526,6 +12529,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "pdca.cycle@1",
             "sipoc.table@1",
             "incident.timeline@1",
             "lineage.dataset@1",
@@ -43430,6 +43434,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "pdca.cycle@1",
             "sipoc.table@1",
             "incident.timeline@1",
             "lineage.dataset@1",
@@ -44541,6 +44546,11 @@
                 "ends_when": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06968",
+                  "x-ddn-storage": "authored"
+                },
+                "variant": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06969",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48195,6 +48205,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "pdca.cycle@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_pdca.cycle@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -54108,6 +54157,11 @@
                 "ends_when": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06968",
+                  "x-ddn-storage": "authored"
+                },
+                "variant": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06969",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -61587,6 +61641,9 @@
         },
         "x_sipoc": {
           "$ref": "#/$defs/meta_x_sipoc_object"
+        },
+        "x_pdca": {
+          "$ref": "#/$defs/meta_x_pdca_object"
         }
       },
       "required": [],
@@ -62621,6 +62678,9 @@
         },
         "x_sipoc": {
           "$ref": "#/$defs/partial_meta_x_sipoc_object"
+        },
+        "x_pdca": {
+          "$ref": "#/$defs/partial_meta_x_pdca_object"
         }
       },
       "required": [],
@@ -94112,6 +94172,9 @@
         },
         "x_sipoc": {
           "$ref": "#/$defs/meta_x_sipoc_container"
+        },
+        "x_pdca": {
+          "$ref": "#/$defs/meta_x_pdca_container"
         }
       },
       "required": [],
@@ -94176,6 +94239,9 @@
         },
         "x_sipoc": {
           "$ref": "#/$defs/partial_meta_x_sipoc_container"
+        },
+        "x_pdca": {
+          "$ref": "#/$defs/partial_meta_x_pdca_container"
         }
       },
       "required": [],
@@ -229624,6 +229690,138 @@
       "type": "object",
       "properties": {
         "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_pdca.cycle@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "pdca",
+            "pdsa"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_pdca_container": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_pdca_container": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_pdca_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "observed": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "higher",
+            "lower"
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_pdca_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "observed": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "higher",
+            "lower"
+          ]
+        },
+        "decision": {
           "type": "string",
           "minLength": 1
         }
