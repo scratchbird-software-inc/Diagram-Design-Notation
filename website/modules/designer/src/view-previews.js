@@ -78,6 +78,7 @@ const profiles = {
     'kanban.board@1': ['kanban'],
     'flow.metrics@1': ['flowmetrics'],
     'resource.load@1': ['resourceload'],
+    'lineage.dataset@1': ['lineage'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],

@@ -246,10 +246,11 @@ domain = EL08;content_EL08;meta_api;props_domain
 enumeration,unit,sql_domain,sql_type,record,document,array,map,set,variant = EL09;content_EL09;meta_api;props_api
 rule,constraint,pol,partition_rule,retention,dct,gpo,qlr,slo,dcl = EL21;content_EL21;meta_api;props_api
 binding,placement,colocation = EL50;content_EL50;meta_api;props_api
-table,view,materialized_view,foreign_table,dataset,collection,graph,key_value,wide_column,time_series,file_set,search_index,vector,blob,tensor,rdf,feature,partition,shard,cache,log,archive,history = EL12;content_EL12;meta_api;props_api
+table,view,materialized_view,foreign_table,collection,graph,key_value,wide_column,time_series,file_set,search_index,vector,blob,tensor,rdf,feature,partition,shard,cache,log,archive,history = EL12;content_EL12;meta_api;props_api
 function,procedure,trigger,opr,qry,activity,pipeline,job,query_operation,write_operation,test,manual_activity,gateway,recovery = EL17;content_EL17;meta_api;props_api
 sequence,index,ext,pub,sub,api,endpoint,topic,queue,consumer_group,subscription,schema_registry,connector,webhook,federation,application,cloud,cloud_account,region,zone,site,network,cluster,service,host,volume,device,environment,security_zone,replica,replica_set,backup = EL16;content_EL16;meta_api;props_api
 pkg,bucket,catalog,database,schema,keyspace,namespace,workspace,folder,registry = EL54;content_EL54;meta_api;props_api
+dataset = EL12;content_EL12;meta_dataset;props_api
 field = EL10;content_EL10;meta_field;props_field
 file,model_artifact = EL32;asset_record;meta_api;props_api
 manifest,report = EL31;content_EL31;meta_api;props_api
@@ -433,7 +434,7 @@ retry = The source, an error handler or schedule, runs the target activity again
 ack = The source receiver tells the target sender or coordinator that its message arrived. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
 cancel = The source stops the target activity or run before it finishes. S13>S5;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
 failover = When something fails, the source switches work over to the target backup service or activity. S14>S15;self=1;member=1;qualifiers_RL31;relmeta_ack;relprops_ack
-derives = The target is data computed or reshaped from the source data; the arrow runs from the original to the result. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
+derives = The target is data computed or reshaped from the source data; the arrow runs from the original to the result. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_derives;relprops_ack
 generates = The source activity or run creates the target data or item as its output. S5>S3;self=1;member=1;qualifiers_RL29;relmeta_ack;relprops_ack
 consumed = The source data is taken in and used by the target activity or run. S3>S5;self=1;member=1;qualifiers_RL28;relmeta_ack;relprops_ack
 aggregates = The target is a summary, such as a total or average, built from many detailed source items. S3>S3;self=1;member=1;qualifiers_RL30;relmeta_ack;relprops_ack
@@ -781,7 +782,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 168 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 169 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -950,6 +951,7 @@ railroad.syntax@1 graph E62 L13 opts_ddn@1 R327,R328
 kanban.board@1 graph E59 L13 opts_ddn@1 R329,R330,R331
 flow.metrics@1 graph E57 L13 opts_flow.metrics@1 R332,R333,R334
 resource.load@1 graph E59 L13 opts_resource.load@1 R335,R336,R337
+lineage.dataset@1 graph E63 L62 opts_ddn@1 defaults={"layout.gap":200} R338,R339,R340
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -977,6 +979,7 @@ L39=tree.input
 L41=network.attaches
 L56=fbd.wire
 L61=em.flow
+L62=derives
 E16=c4.person,c4.system
 E32=tree.event,tree.gate
 E36=family.person,family.union
@@ -984,6 +987,7 @@ E48=petri.place,petri.transition
 E53=fbd.block,fbd.variable
 E57=note,object
 E62=note,rr.rule
+E63=dataset,note
 E7=uml.actor,uml.usecase
 L10=L2 + analysis.assignment
 L25=L24 + assoc
@@ -1413,6 +1417,9 @@ R334 Four tiles: WIP (items in progress at the cutoff), Throughput (items finish
 R335 Each resource is a container with x_load.capacity (a number of units per bucket, required; for example 40 hours a week, or 100 for percent) and an optional x_load.unit label. Resources are drawn one row each in the order written. An element indented under a resource is an assignment of it (written without as, it is an object); the same assignment under two resources, or at the top level, is the error DDN-LOAD-DATES.
 R336 Each assignment (object) has x_load.from and x_load.to (dates, YYYY-MM-DD, both days included) and x_load.amount (units per bucket while active). The view options are bucket (day, week starting Monday, or month; default week), range_start and range_end (dates; default the earliest from and the latest to). A bucket of a resource has a load: the sum of the amounts of every assignment that overlaps the bucket. An assignment counts fully in every bucket it touches; nothing is pro-rated.
 R337 A load above capacity is the warning DDN-LOAD-OVER (it names the resource and the bucket) and is drawn in a red-outlined pill; a load within capacity is plain; a load of zero is muted. An unreal date, a to before the from, a capacity or amount that is not a number, an unknown bucket, a range ending before it starts, or more than 60 buckets is the error DDN-LOAD-DATES; so is something that is only missing (a capacity, a from, a to, an amount, or the resource of an assignment) in a review, while as a draft it is a warning. An assignment partly or wholly outside the stated range is clipped to it: the warning DDN-LOAD-RANGE.
+R338 Each dataset is an element with the role dataset. It may set x_lineage.version (text), x_lineage.kind (source, derived or output; derived when absent) and x_lineage.owner (text). A dataset that is written with no links at all is the warning DDN-LINEAGE-ORPHAN.
+R339 Each link is a connect between two datasets with the relation role derives; it runs from the upstream (original) dataset to the downstream (derived) one. It may set x_lineage.transform (what was done), x_lineage.source (where the claim comes from), x_lineage.extracted (the day it was recorded, YYYY-MM-DD) and x_lineage.confidence (declared, observed or inferred). The confidence is never defaulted.
+R340 A dataset derived from itself, directly or through others, is the error DDN-LINEAGE-CYCLE. A link with no confidence is the warning DDN-LINEAGE-CONFIDENCE while drafting and an error in a review. An extracted that is not a real day (YYYY-MM-DD) is the error DDN-LINEAGE-DATE.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1769,6 +1776,7 @@ meta_api=meta_msc.hmscref+{x_chen:partial_x_chen_object;x_instance:partial_x_ins
 meta_c4.person=meta_em.view+{x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_cmmn.task=meta_dfd.store+{x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object}
 meta_container=meta_api+{x_grid:partial_x_grid_container;x_kanban:partial_x_kanban_container;x_load:partial_x_load_container}
+meta_dataset=meta_api+{x_lineage:partial_x_lineage_dataset}
 meta_dfd.store={x_requirement:partial_x_requirement_object;x_record:typed_metadata;x_category:partial_x_category_object;x_diagram:meta_x_diagram_object;x_sets:meta_x_sets_object;x_icon:partial_x_icon_object}
 meta_dmn.bkm=meta_uaf.post+{x_boxed:partial_x_boxed_object}
 meta_em.automation=meta_em.view+{x_em:partial_x_em_em_event}
@@ -1921,6 +1929,8 @@ partial_x_invariant_object=list<{after:{*:json_value};label:text len>=1;role:"se
 partial_x_jump_object={target:{*:json_value}}
 partial_x_kanban_container={kind:"start"|"active"|"done";wip:int>=1}
 partial_x_kanban_object={owner:text len>=1;size:text len>=1;blocked:bool}
+partial_x_lineage_dataset={version:text len>=1;kind:"source"|"derived"|"output";owner:text len>=1}
+partial_x_lineage_derives={transform:text len>=1;source:text len>=1;extracted:text len>=1;confidence:"declared"|"observed"|"inferred"}
 partial_x_load_container={capacity:num>=0;unit:text len>=1}
 partial_x_load_object={from:text len>=1;to:text len>=1;amount:num>=0}
 partial_x_nary_relation={ends:list<{element:{*:json_value};role:text len>=1;multiplicity:text len>=1}>(1..6)}
@@ -2055,6 +2065,7 @@ relation_direction="directed"|"undirected"|"bidirectional"
 relation_ends=list<{definition:reference;member:reference;role:id;pending_name:label}>(2..10000)
 relmeta_ack={x_record:typed_metadata;x_assignment:partial_x_assignment_relation;x_diagram:meta_x_diagram_object}
 relmeta_assoc=relmeta_ref+{x_ui:partial_x_ui_relation;x_story:partial_x_story_relation;x_return:bool;x_message:meta_x_message_relation;x_flow:meta_x_flow_relation}
+relmeta_derives=relmeta_ack+{x_lineage:partial_x_lineage_derives}
 relmeta_flow.next=relmeta_ack+{x_continuation:partial_x_continuation_relation}
 relmeta_idef0.call=relmeta_ack+{x_tunnel:meta_x_tunnel_relation}
 relmeta_navigation={x_ui:partial_x_ui_relation}

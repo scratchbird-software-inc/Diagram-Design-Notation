@@ -6,6 +6,7 @@ import { roleDescriptor } from '../../profiles/src/core.js';
 import { parseRailroad } from '../../profiles/src/railroad.js';
 import { computeFlow, formatDay } from '../../profiles/src/flow-metrics.js';
 import { computeLoad, formatUnits } from '../../profiles/src/resource-load.js';
+import { lineageKind, LINEAGE_DASH } from '../../profiles/src/lineage.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
@@ -1324,6 +1325,47 @@ function resourceLoad(entries, all, frame, viewProperties, view) {
     return out;
 }
 /**
+ * lineage.dataset@1 (catalogue C090): datasets and the links derived between them, drawn by the shared layered layout (ranks by the longest path, the
+ * flow to the right: rendering-layout.md section 6) and the shared connector drawing; `decorateEdge` sets each arrow's line by its confidence and its two
+ * captions (the transform, then the extracted day and source). This function adds what is particular to lineage: on each dataset a marker for a source or an
+ * output and, in small text, its version and owner; and under the picture a key to the line styles. Every number is a fixed constant or the label estimate
+ * (graphLabelBounds), so each program can compute the same picture: the formulas are in rendering-lineage.md.
+ */
+function lineageDecorate(output, view) {
+    const ink = '#1e293b', MARKERS = { source: { fill: '#dcfce7', stroke: '#15803d' }, output: { fill: '#ede9fe', stroke: '#6d28d9' } };
+    const datasets = output.filter(e => e.definition.record.category !== 'relation' && e.definition.record.role === 'dataset');
+    const decorated = output.map(entry => {
+        if (!datasets.includes(entry))
+            return entry;
+        const x = object(metadata(entry.definition.record, 'x_lineage')), kind = lineageKind(x.kind), own = entry.item.bounds, extra = [];
+        if (kind !== 'derived') {
+            const w = graphLabelBounds(kind, 0, 0, 10).width, pill = { x: own.x + own.width - 20 - w, y: own.y - 8, width: w, height: 16 };
+            extra.push(rounded(pill, MARKERS[kind].fill, MARKERS[kind].stroke, 8, 1), label(kind, pill.x + w / 2, pill.y + 12, 10, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
+        }
+        const detail = [str(x.version) ? 'version ' + str(x.version) : '', str(x.owner) ? 'owner ' + str(x.owner) : ''].filter(Boolean).join(' \u00b7 ');
+        if (detail)
+            extra.push(label(detail, own.x + 4, own.y + own.height + 13, 10, ink, { opacity: .7 }));
+        return extra.length ? { ...entry, item: { ...entry.item, primitives: [...entry.item.primitives, ...extra] } } : entry;
+    });
+    const edges = output.filter(e => e.definition.record.category === 'relation');
+    if (!datasets.length || !edges.length)
+        return decorated;
+    // The key: one sample line for each style, then (only when a link has none) the style of a link with no confidence.
+    const states = [['observed', LINEAGE_DASH.observed], ['declared', LINEAGE_DASH.declared], ['inferred', LINEAGE_DASH.inferred]];
+    if (edges.some(e => !str(object(metadata(e.definition.record, 'x_lineage')).confidence)))
+        states.push(['not stated', '10 4 2 4 2 4']);
+    const arrow = edges.flatMap(e => e.item.primitives).find((p) => p.kind === 'path' && p.paint.fill === 'none' && p.paint['stroke-width'] === 2.5), stroke = str(arrow?.paint.stroke, '#86415D');
+    // All items are still in the one frame of this function (their transforms are the identity here; the view's placement moves them all together afterwards).
+    const left = Math.min(...datasets.map(e => e.item.bounds.x)), bottom = Math.max(...datasets.map(e => e.item.bounds.y + e.item.bounds.height), ...edges.map(e => e.item.bounds.y + e.item.bounds.height)), top = bottom + 24;
+    const prims = [label('Confidence:', left, top + 14, 11, ink, { 'font-weight': 600 })];
+    let x = left + graphLabelBounds('Confidence:', 0, 0, 11).width + 12;
+    for (const [name, dash] of states) {
+        prims.push(line([x, top + 10], [x + 36, top + 10], stroke, 2.5, dash === 'solid' ? undefined : dash), label(name, x + 42, top + 14, 11, ink));
+        x += 42 + graphLabelBounds(name, 0, 0, 11).width + 14;
+    }
+    return [...decorated, mark(datasets[0], view, 'lineage-key', { x: left, y: top, width: x - left, height: 24 }, prims, 'Key: the line of an arrow shows how sure the link is')];
+}
+/**
  * git.history@1 (item 1.12e): one lane per branch (first appearance, main first), commits in source
  * order left to right, each joined to the previous commit on its branch. Columns are as wide as their
  * commit's title so titles never overlap. assoc connectors are branch-off and merge arrows routed with
@@ -2210,6 +2252,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
     reservedLabels.push(...chosen.labels.slice(reservedLabels.length));
     priorRoutes.push(...chosen.routes);
     let output = [...chosen.edges, ...nodes];
+    if (profile === 'lineage.dataset@1')
+        output = lineageDecorate(output, view);
     if (profile === 'pert.cpm@1')
         output = cpm(output, nodes, originalEdges, all, diagnostics, unavailable);
     if (profile === 'ladder.basic@1' && nodes.length) {

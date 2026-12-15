@@ -1,0 +1,34 @@
+DDN RECIPE lineage.dataset@1: Dataset lineage
+USE FOR: Where did this data come from, and how sure are we about each step?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Orders lineage as lineage.dataset@1
+    element Orders as dataset : Orders export
+        with
+            metadata.x_lineage.kind source
+            metadata.x_lineage.owner Sales
+    element Clean as dataset : Clean orders
+    element Report as dataset : Monthly report
+        with
+            metadata.x_lineage.kind output
+    connect Orders to Clean as derives
+        with
+            metadata.x_lineage.transform "Remove test orders"
+            metadata.x_lineage.source "Nightly job log"
+            metadata.x_lineage.extracted "2026-03-01"
+            metadata.x_lineage.confidence observed
+    connect Clean to Report as derives
+        with
+            metadata.x_lineage.transform "Sum by month"
+            metadata.x_lineage.confidence declared
+
+NOTES:
+- A dataset is an element with role `dataset`; x_lineage.kind is source, derived (the default) or output; version and owner are optional text.
+- Connect the upstream dataset to the one made from it, role `derives`. Every link needs x_lineage.confidence: observed (solid line), declared (dashed) or inferred (dotted).
+- Optional on a link: transform (its caption), source and extracted (a real day, YYYY-MM-DD; shown in small text).
+- Errors: a dataset derived from itself, directly or through others; an unreal extracted day. A dataset with no links is a warning.
+- Left out on purpose: columns, jobs and runs, importing from SQL or tools.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
