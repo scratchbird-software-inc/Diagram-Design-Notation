@@ -81,6 +81,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'flow.metrics@1': ['flowmetrics'],
     'resource.load@1': ['resourceload'],
     'lineage.dataset@1': ['lineage'],
+    'incident.timeline@1': ['incident'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -311,6 +312,9 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'resourceload': {
             [0,1].forEach(i=>{rect(10,10+i*40,36,14,muted,1);rect(52,10+i*40,98,14,colours[i]!,1);rect(52,28+i*40,22,10,i?colours[2]!:colours[3]!,1);rect(76,28+i*40,22,10,muted,1);rect(100,28+i*40,22,10,muted,1);});break;
+        }
+        case 'incident': {
+            line(30,10,30,86,muted,2);[0,1,2,3].forEach(i=>{circle(30,18+i*20,5,colours[i]!);rect(44,12+i*20,[84,64,96,52][i]!,12,colours[i]!,1);});break;
         }
         case 'kanban': {
             [0,1,2].forEach(i=>{rect(10+i*49,8,44,80,muted,1);rect(14+i*49,16,36,12,colours[i],1);if(i<2)rect(14+i*49,33,36,12,colours[(i+1)%4],1);if(i===0)rect(14,50,36,12,colours[3],1);});break;

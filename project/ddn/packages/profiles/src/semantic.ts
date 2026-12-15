@@ -7,6 +7,7 @@ import { projectionDiagnostics, projectionRows } from './projection-rules.js';
 import { parseRailroad, railroadReferences } from './railroad.js';
 import { computeFlow } from './flow-metrics.js';
 import { computeLoad } from './resource-load.js';
+import { computeIncident } from './incident.js';
 import { computeLineage } from './lineage.js';
 const object = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
 const array = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
@@ -326,6 +327,12 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeLineage(datasets.map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name) })), links.filter(l => role(l.item) === 'derives' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => { const x = object(meta(l.item, 'x_lineage')); return { key: key(l.item), from: key(l.from), to: key(l.to), extracted: x.extracted, confidence: x.confidence }; }));
         const targets = new Map<string, Ref>([...datasets.map(n => [key(n), n.ref] as const), ...links.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.code === 'DDN-LINEAGE-ORPHAN' || (f.code === 'DDN-LINEAGE-CONFIDENCE' && f.incomplete && !review) ? 'warning' : 'error');
+    }
+    if (profileId === 'incident.timeline@1') {
+        // Times can be read, mitigated and resolved are not before detected, every entry has a known kind (missing is a warning while drafting, an error in a review), a hypothesis or an action has its state, a detected entry exists (the figures are in incident.ts).
+        const entries = nodes.filter(n => role(n) === 'object'), byKey = new Map(entries.map(n => [key(n), n] as const));
+        const found = computeIncident(entries.map(n => { const x = object(meta(n, 'x_incident')); return { key: key(n), title: text(n.record.title) || text(n.record.name), time: x.time, kind: x.kind, who: x.who, state: x.state, runbook: x.runbook }; }));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-INCIDENT-TIME' || (f.code === 'DDN-INCIDENT-KIND' && review) ? 'error' : 'warning');
     }
     if (profileId === 'kanban.board@1') {
         // A card is in one column; a column holds no more cards than its WIP limit; a card in no column is listed under the board.
