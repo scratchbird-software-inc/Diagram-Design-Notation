@@ -7,6 +7,7 @@ import { parseRailroad } from '../../profiles/src/railroad.js';
 import { computeFlow, formatDay } from '../../profiles/src/flow-metrics.js';
 import { computeLoad, formatUnits } from '../../profiles/src/resource-load.js';
 import { lineageKind, LINEAGE_DASH } from '../../profiles/src/lineage.js';
+import { computeIncident } from '../../profiles/src/incident.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
@@ -1325,6 +1326,153 @@ function resourceLoad(entries, all, frame, viewProperties, view) {
     return out;
 }
 /**
+ * incident.timeline@1 (catalogue C109): a one-page record of an incident. A header (the view options severity, status, impact and lead),
+ * a summary strip, then one row for each entry (an object) in time order with a rail down the middle: time as written, a kind badge, the
+ * title, the state with its marker and who, and the runbook as a small line. The order, the checks and the summary figures come from
+ * computeIncident (the rules are in INCIDENT-RULES.md); every other number is a fixed constant or the label estimate (graphLabelBounds), so
+ * each program can compute the same picture: the formulas are in rendering-incident.md. Notes stand to the right.
+ */
+function incidentTimeline(entries, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const itemsIn = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const byKey = new Map(itemsIn.map(n => [refKey(n.definition.ref), n]));
+    const result = computeIncident(itemsIn.map(n => { const x = object(metadata(n.definition.record, 'x_incident')); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), time: x.time, kind: x.kind, who: x.who, state: x.state, runbook: x.runbook }; }));
+    const ink = '#1e293b', rule = '#cbd5e1', faint = '#e2e8f0', slate = '#475569', red = '#b91c1c', green = '#15803d';
+    const KINDS = { detected: ['#fef2f2', red], update: ['#f1f5f9', slate], hypothesis: ['#f5f3ff', '#6d28d9'], action: ['#eff6ff', '#1d4ed8'], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', green] };
+    const STATUS = { open: ['#fef2f2', red], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', green] };
+    const BADGE_W = 88, TITLE_W = 300;
+    const text = (value) => typeof value === 'string' ? value.trim() : '';
+    const wrap = (value, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of value.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const plural = (n, one, many) => n === 1 ? one : many;
+    const left = frame.x + 20, top = frame.y + 64;
+    const timeW = Math.max(116, ...result.entries.map(e => graphLabelBounds(e.timeText || 'no time', 0, 0, 12).width));
+    const railX = left + timeW + 14, badgeX = railX + 16, titleX = badgeX + BADGE_W + 12, right = titleX + TITLE_W, totalW = right - left;
+    const out = [];
+    const owner = itemsIn[0] ?? nodes[0];
+    let y = top;
+    // The header: the view options, shown as written.
+    const severity = text(options.severity), status = text(options.status), lead = text(options.lead), impact = text(options.impact);
+    if (owner && (severity || status || lead || impact)) {
+        const prims = [];
+        let x = left, height = 0;
+        const pill = (word, fill, stroke) => {
+            const w = graphLabelBounds(word, 0, 0, 12).width + 8;
+            prims.push(rounded({ x, y, width: w, height: 22 }, fill, stroke, 11, 1), label(word, x + w / 2, y + 15, 12, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
+            x += w + 8;
+        };
+        if (severity)
+            pill('Severity: ' + severity, '#f1f5f9', slate);
+        if (status) {
+            const colours = STATUS[status] ?? ['#f1f5f9', slate];
+            pill('Status: ' + status, colours[0], colours[1]);
+        }
+        if (lead) {
+            prims.push(label('Lead: ' + lead, x + 4, y + 15, 12, ink));
+        }
+        if (severity || status || lead)
+            height = 30;
+        if (impact) {
+            const lines = wrap('Impact: ' + impact, totalW, 12);
+            lines.forEach((l, i) => prims.push(label(l, left, y + height + 14 + 16 * i, 12, ink)));
+            height += 16 * lines.length + 4;
+        }
+        out.push(mark(owner, view, 'incident-header', { x: left, y, width: totalW, height }, prims, `Incident header${severity ? ', severity ' + severity : ''}${status ? ', status ' + status : ''}`));
+        y += height + 12;
+    }
+    // The summary strip.
+    const s = result.summary, minutes = (v) => v === undefined ? 'n/a' : `${v} min`;
+    const parts = [`${s.count} ${plural(s.count, 'entry', 'entries')}`, `detected to mitigated: ${minutes(s.toMitigated)}`, `detected to resolved: ${minutes(s.toResolved)}`, `${s.openActions} open ${plural(s.openActions, 'action', 'actions')}`, `${s.openHypotheses} open ${plural(s.openHypotheses, 'hypothesis', 'hypotheses')}`];
+    const summaryText = parts.join(' \u00b7 '), summaryLines = [];
+    for (const part of parts) {
+        const joined = summaryLines.length ? summaryLines[summaryLines.length - 1] + ' \u00b7 ' + part : part;
+        if (summaryLines.length && graphLabelBounds(joined, 0, 0, 12).width <= totalW - 20)
+            summaryLines[summaryLines.length - 1] = joined;
+        else
+            summaryLines.push(part);
+    }
+    const summaryH = 12 + 16 * summaryLines.length;
+    if (owner) {
+        out.push(mark(owner, view, 'incident-summary', { x: left, y, width: totalW, height: summaryH }, [box({ x: left, y, width: totalW, height: summaryH }, '#f1f5f9', rule, 1), ...summaryLines.map((l, i) => label(l, left + 10, y + 20 + 16 * i, 12, ink))], `Summary: ${summaryText}; minutes are whole minutes, rounded down`));
+        y += summaryH + 16;
+    }
+    const rows = [];
+    for (const e of result.entries) {
+        const titleLines = wrap(e.title, TITLE_W, 13), stateWord = e.state ?? '', detail = !!(stateWord || e.who);
+        const runLines = e.runbook ? wrap('runbook: ' + e.runbook, TITLE_W, 10) : [];
+        const height = Math.max(34, 8 + 17 * titleLines.length + (detail ? 18 : 0) + 13 * runLines.length + 8);
+        rows.push({ e, y, height, titleLines, runLines, detail });
+        y += height;
+    }
+    if (owner && !rows.length) {
+        out.push(mark(owner, view, 'incident-empty', { x: left, y, width: totalW, height: 24 }, [label('No entries yet: add elements with a time and a kind (x_incident.time, x_incident.kind).', left, y + 16, 14, ink)], 'No entries'));
+    }
+    if (owner && rows.length > 1) {
+        const a = rows[0].y + 16, b = rows[rows.length - 1].y + 16;
+        out.push(mark(owner, view, 'incident-rail', { x: railX - 1, y: a, width: 2, height: b - a }, [line([railX, a], [railX, b], rule, 2)], 'Time runs down the page'));
+    }
+    for (const r of rows) {
+        const e = r.e, entry = byKey.get(e.key);
+        if (!entry)
+            continue;
+        const prims = [];
+        prims.push(label(e.timeText || 'no time', left, r.y + 20, 12, ink));
+        // The dot on the rail: filled, or an empty red ring when the time cannot be read.
+        prims.push(e.instant === undefined ? oval({ x: railX - 4, y: r.y + 12, width: 8, height: 8 }, 'none', red, 1.5) : oval({ x: railX - 4, y: r.y + 12, width: 8, height: 8 }, slate, slate, 1));
+        const colours = e.kind ? KINDS[e.kind] : undefined, word = e.kind ?? (e.kindText ? 'unknown' : 'no kind');
+        prims.push(colours ? rounded({ x: badgeX, y: r.y + 7, width: BADGE_W, height: 18 }, colours[0], colours[1], 9, 1) : rounded({ x: badgeX, y: r.y + 7, width: BADGE_W, height: 18 }, 'none', '#94a3b8', 9, 1, '3 2'), label(word, badgeX + BADGE_W / 2, r.y + 20, 11, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
+        const rejected = e.state === 'rejected';
+        r.titleLines.forEach((l, i) => {
+            if (!l)
+                return;
+            const base = r.y + 21 + 17 * i;
+            prims.push(label(l, titleX, base, 13, ink, { 'font-weight': 600 }));
+            if (rejected)
+                prims.push(line([titleX, base - 4.5], [titleX + graphLabelBounds(l, 0, 0, 13).width - 8, base - 4.5], red, 1.5));
+        });
+        const detailBase = r.y + 8 + 17 * r.titleLines.length + 13;
+        let dx = titleX;
+        if (e.state) {
+            const cx = titleX + 6, cy = detailBase - 4, ring = { x: cx - 6, y: cy - 6, width: 12, height: 12 };
+            if (e.state === 'open')
+                prims.push(oval(ring, 'none', slate, 1.5));
+            else if (e.state === 'rejected')
+                prims.push(oval(ring, 'none', red, 1.5), line([cx - 3.5, cy - 3.5], [cx + 3.5, cy + 3.5], red, 1.5), line([cx - 3.5, cy + 3.5], [cx + 3.5, cy - 3.5], red, 1.5));
+            else
+                prims.push(oval(ring, green, green, 1.5));
+            prims.push(label(e.state, titleX + 18, detailBase, 11, ink, { 'font-weight': 600 }));
+            dx = titleX + 18 + graphLabelBounds(e.state, 0, 0, 11).width + 12;
+        }
+        if (e.who)
+            prims.push(label(e.who, dx, detailBase, 11, ink, { opacity: .7 }));
+        const runTop = r.y + 8 + 17 * r.titleLines.length + (r.detail ? 18 : 0);
+        r.runLines.forEach((l, i) => prims.push(label(l, titleX, runTop + 11 + 13 * i, 10, ink, { opacity: .7 })));
+        prims.push(line([left, r.y + r.height], [right, r.y + r.height], faint, 1));
+        out.push(changed(entry, { x: left, y: r.y, width: totalW, height: r.height }, prims, `${e.timeText || 'no time'} ${word}: ${e.title}${e.state ? ', ' + e.state : ''}`));
+    }
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+/**
  * lineage.dataset@1 (catalogue C090): datasets and the links derived between them, drawn by the shared layered layout (ranks by the longest path, the
  * flow to the right: rendering-layout.md section 6) and the shared connector drawing; `decorateEdge` sets each arrow's line by its confidence and its two
  * captions (the transform, then the extracted day and source). This function adds what is particular to lineage: on each dataset a marker for a source or an
@@ -2232,6 +2380,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(flowMetrics(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'resource.load@1')
         return { entries: resolvedText(resourceLoad(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'incident.timeline@1')
+        return { entries: resolvedText(incidentTimeline(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')
         return { entries: resolvedText(packet(entries, all, frame, options.viewProperties ?? view.record), profile), diagnostics, unavailable };
     if (profile === 'cynefin.domains@1')

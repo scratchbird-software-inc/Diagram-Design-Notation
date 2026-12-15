@@ -1159,8 +1159,8 @@ function incidentTimeline(entries: readonly ProjectedRecord[], frame: Bounds, vi
     const byKey = new Map(itemsIn.map(n => [refKey(n.definition.ref), n] as const));
     const result = computeIncident(itemsIn.map(n => { const x = object(metadata(n.definition.record, 'x_incident')); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), time: x.time, kind: x.kind, who: x.who, state: x.state, runbook: x.runbook }; }));
     const ink = '#1e293b', rule = '#cbd5e1', faint = '#e2e8f0', slate = '#475569', red = '#b91c1c', green = '#15803d';
-    const KINDS: Record<string, [string, string]> = { detected: ['#fee2e2', red], update: ['#e2e8f0', slate], hypothesis: ['#ede9fe', '#6d28d9'], action: ['#dbeafe', '#1d4ed8'], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', green] };
-    const STATUS: Record<string, [string, string]> = { open: ['#fee2e2', red], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', green] };
+    const KINDS: Record<string, [string, string]> = { detected: ['#fef2f2', red], update: ['#f1f5f9', slate], hypothesis: ['#f5f3ff', '#6d28d9'], action: ['#eff6ff', '#1d4ed8'], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', green] };
+    const STATUS: Record<string, [string, string]> = { open: ['#fef2f2', red], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', green] };
     const BADGE_W = 88, TITLE_W = 300;
     const text = (value: unknown): string => typeof value === 'string' ? value.trim() : '';
     const wrap = (value: string, limit: number, size: number): string[] => {
@@ -1188,8 +1188,8 @@ function incidentTimeline(entries: readonly ProjectedRecord[], frame: Bounds, vi
             prims.push(rounded({ x, y, width: w, height: 22 }, fill, stroke, 11, 1), label(word, x + w / 2, y + 15, 12, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
             x += w + 8;
         };
-        if (severity) pill('Severity: ' + severity, '#e2e8f0', slate);
-        if (status) { const colours = STATUS[status] ?? ['#e2e8f0', slate]; pill('Status: ' + status, colours[0], colours[1]); }
+        if (severity) pill('Severity: ' + severity, '#f1f5f9', slate);
+        if (status) { const colours = STATUS[status] ?? ['#f1f5f9', slate]; pill('Status: ' + status, colours[0], colours[1]); }
         if (lead) { prims.push(label('Lead: ' + lead, x + 4, y + 15, 12, ink)); }
         if (severity || status || lead) height = 30;
         if (impact) {
