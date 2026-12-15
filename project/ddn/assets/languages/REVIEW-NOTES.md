@@ -36,3 +36,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **PDCA cycle (added with `pdca.cycle@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.pdca.cycle@1.name` and `.summary` ("Cycle PDCA", "PDCA-Zyklus", "Ciclo PDCA", "PDCAサイクル" are the drafter's choices), and the changed counts `c.80559025` (172 bounded profiles), `c.be4d84a8` (172 adopted profiles) and `c.12ed8779` / `c.34af385c` (722 test cases). The words drawn inside the picture (the stage titles Plan, Do, Check, Study and Act, `met`, `not met`, `Target`, `observed`, `(lower is better)`, `None written` and `next cycle`) are fixed English words and are not yet translated.
+
+**DMAIC project (added with `dmaic.project@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.dmaic.project@1.name` and `.summary` ("Projet DMAIC", "DMAIC-Projekt", "Proyecto DMAIC", "DMAICプロジェクト" are the drafter's choices), and the changed counts `c.59d314bc` (173 bounded profiles), `c.885b1391` (173 adopted profiles) and `c.118e5e1d` / `c.91c84b05` (737 test cases). The words drawn inside the picture (the phase names Define, Measure, Analyze, Improve and Control, the kind words artifact, measure, analysis, action and evidence, `passed`, `open`, `None written`, `Baseline` and `Target`) are fixed English words and are not yet translated.
