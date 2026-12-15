@@ -1,0 +1,509 @@
+{
+ "case": "688-incident-offsets",
+ "title": "Times with offsets are shown as written and ordered by the instant they name",
+ "rules": [
+  "rendering-incident"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 878.042,
+    "height": 304
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 878.042,
+      "height": 304
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / incident.timeline@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Times with offsets are shown as written and ordered by the instant they name",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,274H858.042",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "incident.timeline@1",
+       "x": 20,
+       "y": 292,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 603.6,
+    "height": 44
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 20,
+      "y": 64,
+      "width": 603.6,
+      "height": 44
+     },
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "3 entries · detected to mitigated: 30 min · detected to resolved: n/a",
+       "x": 30,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "0 open actions · 0 open hypotheses",
+       "x": 30,
+       "y": 100,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 206.6,
+    "y": 140,
+    "width": 2,
+    "height": 84
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M207.6,140L207.6,224",
+     "paint": {
+      "fill": "none",
+      "stroke": "#cbd5e1",
+      "stroke-width": 2
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::a",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 124,
+    "width": 603.6,
+    "height": 34
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-03T15:05+01:00",
+       "x": 20,
+       "y": 144,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 203.6,
+      "y": 136,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#475569",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M232.6,131H302.6Q311.6,131 311.6,140V140Q311.6,149 302.6,149H232.6Q223.6,149 223.6,140V140Q223.6,131 232.6,131Z",
+     "paint": {
+      "fill": "#fee2e2",
+      "stroke": "#b91c1c",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "detected",
+       "x": 267.6,
+       "y": 144,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Alert at 15:05 in Paris",
+       "x": 323.6,
+       "y": 145,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,158L623.6,158",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::b",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 158,
+    "width": 603.6,
+    "height": 50
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-03T09:30-05:00",
+       "x": 20,
+       "y": 178,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 203.6,
+      "y": 170,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#475569",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M232.6,165H302.6Q311.6,165 311.6,174V174Q311.6,183 302.6,183H232.6Q223.6,183 223.6,174V174Q223.6,165 232.6,165Z",
+     "paint": {
+      "fill": "#e2e8f0",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "update",
+       "x": 267.6,
+       "y": 178,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Update at 09:30 in Toronto, which is",
+       "x": 323.6,
+       "y": 179,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "14:30 in Paris",
+       "x": 323.6,
+       "y": 196,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,208L623.6,208",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 208,
+    "width": 603.6,
+    "height": 34
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-03T14:35:30Z",
+       "x": 20,
+       "y": 228,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 203.6,
+      "y": 220,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#475569",
+      "stroke": "#475569",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M232.6,215H302.6Q311.6,215 311.6,224V224Q311.6,233 302.6,233H232.6Q223.6,233 223.6,224V224Q223.6,215 232.6,215Z",
+     "paint": {
+      "fill": "#fef3c7",
+      "stroke": "#b45309",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "mitigated",
+       "x": 267.6,
+       "y": 228,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Back at 14:35 UTC",
+       "x": 323.6,
+       "y": 229,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,242L623.6,242",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    }
+   ]
+  }
+ ]
+}

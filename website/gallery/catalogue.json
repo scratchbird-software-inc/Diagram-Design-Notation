@@ -2004,6 +2004,18 @@
       "name": "Dataset lineage",
       "summary": "Shows where data came from, and how sure we are about each step.",
       "third": "sketch"
+    },
+    {
+      "id": "incident.timeline@1",
+      "title": "Card payments failing, 3 March",
+      "entry": "examples/basics/154-incident-timeline.ddn",
+      "view": "timeline",
+      "svg": "gallery/profiles/incident-timeline-1.svg",
+      "description": "incident.timeline@1: nine entries of one incident in time order, with kind badges, hypothesis and action states, a runbook line and a summary strip.",
+      "audience": "proc",
+      "name": "Incident timeline",
+      "summary": "Shows what happened in an incident, when, what was tried and what is still open.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4266,6 +4278,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-153-dataset-lineage.ddn.svg"
+    },
+    {
+      "id": "examples-basics-154-incident-timeline.ddn",
+      "entry": "examples/basics/154-incident-timeline.ddn",
+      "title": "Card payments failing, 3 March",
+      "views": [
+        {
+          "id": "timeline",
+          "title": "Card payments failing, 3 March",
+          "profile": "incident.timeline@1",
+          "elements": 9,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-154-incident-timeline.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8047,10 +8074,10 @@
     }
   ],
   "counts": {
-    "profiles": 167,
+    "profiles": 168,
     "sheets": 9,
-    "entries": 207,
-    "views": 519,
+    "entries": 208,
+    "views": 520,
     "audiences": 7
   },
   "audiences": [

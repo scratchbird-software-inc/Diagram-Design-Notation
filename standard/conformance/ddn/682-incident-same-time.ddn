@@ -1,0 +1,56 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Alert"
+        metadata
+            x_incident
+                time "2026-03-03T10:00"
+                kind "detected"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Written third, but later in time"
+        metadata
+            x_incident
+                time "2026-03-03T10:30"
+                kind "update"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Written second, same time as the next"
+        metadata
+            x_incident
+                time "2026-03-03T10:10"
+                kind "update"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Written fourth, same time as the one before"
+        metadata
+            x_incident
+                time "2026-03-03T10:10"
+                kind "update"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "Two entries at the same time keep the order written; an entry written first but later in time moves down"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::c"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+        projection
+            options
+        background
+            color "#ffffff"

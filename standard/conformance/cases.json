@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 676,
+ "count": 692,
  "cases": [
   {
    "name": "001-card-short",
@@ -5420,6 +5420,134 @@
     "rendering-lineage"
    ],
    "items": 7
+  },
+  {
+   "name": "677-incident-complete",
+   "title": "A small complete incident: header, summary with both spans, entries in time order",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 9
+  },
+  {
+   "name": "678-incident-open",
+   "title": "An open incident with no mitigated or resolved entry: both spans are n/a",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 7
+  },
+  {
+   "name": "679-incident-kinds",
+   "title": "Each kind has its own badge",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 9
+  },
+  {
+   "name": "680-incident-states",
+   "title": "Each state: open is an empty circle, done and confirmed a filled one, rejected a crossed one",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 9
+  },
+  {
+   "name": "681-incident-rejected",
+   "title": "A rejected hypothesis: its title is struck through and its marker is a crossed circle",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 5
+  },
+  {
+   "name": "682-incident-same-time",
+   "title": "Two entries at the same time keep the order written; an entry written first but later in time moves down",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 7
+  },
+  {
+   "name": "683-incident-runbook",
+   "title": "A runbook is a small line of text, never a link",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 5
+  },
+  {
+   "name": "684-incident-out-of-order",
+   "title": "A mitigated entry earlier than detected is a warning; the span is n/a",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 5
+  },
+  {
+   "name": "685-incident-error-time",
+   "title": "A time that cannot be read is an error; the entry is drawn last, with an empty red dot on the rail",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 6
+  },
+  {
+   "name": "686-incident-long-titles",
+   "title": "Long titles wrap at spaces; the row grows with them",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 6
+  },
+  {
+   "name": "687-incident-no-kind",
+   "title": "An entry with no kind has a dashed grey badge: a warning while drafting, an error in a review",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 6
+  },
+  {
+   "name": "688-incident-offsets",
+   "title": "Times with offsets are shown as written and ordered by the instant they name",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 6
+  },
+  {
+   "name": "689-incident-no-header",
+   "title": "No header options: the summary strip comes first",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 3
+  },
+  {
+   "name": "690-incident-empty",
+   "title": "No entries, only a note: the summary shows zeros and a line says what to add",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 4
+  },
+  {
+   "name": "691-incident-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 7
+  },
+  {
+   "name": "692-incident-dark",
+   "title": "The incident timeline under the night theme",
+   "rules": [
+    "rendering-incident"
+   ],
+   "items": 9
   }
  ]
 }

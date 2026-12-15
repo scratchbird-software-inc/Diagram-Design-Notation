@@ -27,3 +27,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Dataset lineage (added with `lineage.dataset@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.lineage.dataset@1.name` and `.summary` ("Filiation des données", "Datenherkunft", "Linaje de datos", "データの系譜" are the drafter's choices), and the changed counts `c.ee4587d6` (169 bounded profiles), `c.1b5435f2` (169 adopted profiles) and `c.3e0564d0` / `c.8607b0e2` (676 test cases).
+
+**Incident timeline (added with `incident.timeline@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.incident.timeline@1.name` and `.summary` ("Chronologie d’incident", "Vorfall-Zeitleiste", "Cronología de incidente", "インシデントのタイムライン" are the drafter's choices), and the changed counts `c.5a7988c2` (170 bounded profiles), `c.49c41a70` (170 adopted profiles) and `c.93af605e` / `c.ddaaeab0` (692 test cases).

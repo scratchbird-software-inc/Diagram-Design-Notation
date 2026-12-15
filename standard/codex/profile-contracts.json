@@ -558298,11 +558298,11 @@
     "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
     "profile_rules": [
       "Each entry is an element with the role object (a note is a note). It sets x_incident.time (a date and time, ISO 8601, required), x_incident.kind (detected, update, hypothesis, action, mitigated or resolved), and may set x_incident.who (text), x_incident.state (for a hypothesis: open, confirmed or rejected; for an action: open or done) and x_incident.runbook (text only: a runbook name or address, never followed or fetched). The view options severity, status, impact and lead are plain text shown in the header.",
-      "Entries are drawn in time order, ties in the order written. A time that cannot be read is the error DDN-INCIDENT-TIME. A mitigated or resolved entry earlier than the first detected entry is the warning DDN-INCIDENT-ORDER. A missing or unknown kind is the error DDN-INCIDENT-KIND in a review and a warning while drafting. A hypothesis or an action with no state is the warning DDN-INCIDENT-STATE. A timeline with no detected entry is the warning DDN-INCIDENT-NOBEGIN.",
+      "Entries are drawn in time order, ties in the order written. A time that is written but cannot be read is the error DDN-INCIDENT-TIME; a missing time is an error in a review and a warning while drafting. A mitigated or resolved entry earlier than the first detected entry is the warning DDN-INCIDENT-ORDER. A missing or unknown kind is the error DDN-INCIDENT-KIND in a review and a warning while drafting. A hypothesis or an action with no state is the warning DDN-INCIDENT-STATE. A timeline with no detected entry is the warning DDN-INCIDENT-NOBEGIN.",
       "The summary strip states only the number of entries, the whole minutes from the first detected to the first mitigated and to the first resolved entry (n/a when either is missing), and the numbers of open actions and open hypotheses. Nothing else is derived: no cause, no fault, no service-level judgement."
     ],
     "baseline_declared_validation": [
-      "every time can be read (DDN-INCIDENT-TIME)",
+      "every time is present and can be read (DDN-INCIDENT-TIME: an error; for a missing time an error in a review and a warning while drafting)",
       "mitigated and resolved are not earlier than detected (warning DDN-INCIDENT-ORDER)",
       "every entry has a known kind (DDN-INCIDENT-KIND: an error in a review, a warning while drafting)",
       "a hypothesis or an action states its state (warning DDN-INCIDENT-STATE)",

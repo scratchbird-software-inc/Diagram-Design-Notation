@@ -1,0 +1,35 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Alert"
+        metadata
+            x_incident
+                time "2026-03-03T10:00"
+                kind "detected"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "The 13:50 release broke the payment gateway client for every customer"
+        metadata
+            x_incident
+                time "2026-03-03T10:10"
+                kind "hypothesis"
+                state "rejected"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "A rejected hypothesis: its title is struck through and its marker is a crossed circle"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

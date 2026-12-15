@@ -329,10 +329,10 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.code === 'DDN-LINEAGE-ORPHAN' || (f.code === 'DDN-LINEAGE-CONFIDENCE' && f.incomplete && !review) ? 'warning' : 'error');
     }
     if (profileId === 'incident.timeline@1') {
-        // Times can be read, mitigated and resolved are not before detected, every entry has a known kind (missing is a warning while drafting, an error in a review), a hypothesis or an action has its state, a detected entry exists (the figures are in incident.ts).
+        // Times can be read (a missing time or kind is a warning while drafting, an error in a review), mitigated and resolved are not before detected, every entry has a known kind, a hypothesis or an action has its state, a detected entry exists (the figures are in incident.ts).
         const entries = nodes.filter(n => role(n) === 'object'), byKey = new Map(entries.map(n => [key(n), n] as const));
         const found = computeIncident(entries.map(n => { const x = object(meta(n, 'x_incident')); return { key: key(n), title: text(n.record.title) || text(n.record.name), time: x.time, kind: x.kind, who: x.who, state: x.state, runbook: x.runbook }; }));
-        for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-INCIDENT-TIME' || (f.code === 'DDN-INCIDENT-KIND' && review) ? 'error' : 'warning');
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-INCIDENT-TIME' && !(f.incomplete && !review) || (f.code === 'DDN-INCIDENT-KIND' && review) ? 'error' : 'warning');
     }
     if (profileId === 'kanban.board@1') {
         // A card is in one column; a column holds no more cards than its WIP limit; a card in no column is listed under the board.

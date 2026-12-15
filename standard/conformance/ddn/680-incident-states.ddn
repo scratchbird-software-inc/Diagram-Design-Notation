@@ -1,0 +1,83 @@
+version ddn-next-1
+
+element "conf::s0" as "object"
+    with
+        id "conf::s0"
+        title "Alert"
+        metadata
+            x_incident
+                time "2026-03-03T10:00"
+                kind "detected"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Hypothesis still open"
+        metadata
+            x_incident
+                time "2026-03-03T10:05"
+                kind "hypothesis"
+                state "open"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Hypothesis confirmed"
+        metadata
+            x_incident
+                time "2026-03-03T10:10"
+                kind "hypothesis"
+                state "confirmed"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Hypothesis rejected"
+        metadata
+            x_incident
+                time "2026-03-03T10:15"
+                kind "hypothesis"
+                state "rejected"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Action open"
+        metadata
+            x_incident
+                time "2026-03-03T10:20"
+                kind "action"
+                state "open"
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Action done"
+        metadata
+            x_incident
+                time "2026-03-03T10:25"
+                kind "action"
+                state "done"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "Each state: open is an empty circle, done and confirmed a filled one, rejected a crossed one"
+        selection
+            include
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+        projection
+            options
+        background
+            color "#ffffff"

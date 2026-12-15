@@ -47,7 +47,7 @@ test('entries are drawn in time order, ties in the order written; unreadable tim
  const order=rows.sort((a,b)=>a.bounds.y-b.bounds.y).map(i=>texts(i).find(s=>['First tie','Second tie','Third','No time'].includes(s)));
  assert.deepEqual(order,['First tie','Second tie','Third','No time']);
 });
-test('a time that cannot be read is the error DDN-INCIDENT-TIME; readable forms are accepted',async()=>{
+test('a time that cannot be read is the error DDN-INCIDENT-TIME (a missing one only in a review); readable forms are accepted',async()=>{
  for(const time of ['2026-02-30T10:00','2026-03-03','yesterday','2026-03-03T25:00','2026-03-03T10:00+25:00','2026-03-03T10:61']){
   const report=await verify(view(entry('A','Start',at(time,'detected'))),'semantic');
   assert.equal(report.outcome,'invalid',time);assert.deepEqual(codes(report),['DDN-INCIDENT-TIME'],time);
@@ -56,8 +56,9 @@ test('a time that cannot be read is the error DDN-INCIDENT-TIME; readable forms 
   const report=await verify(view(entry('A','Start',at(time,'detected'))));
   assert.equal(report.outcome,'valid',time);assert.deepEqual(codes(report),[],time);
  }
- const none=await verify(view(entry('A','Start',{kind:'detected'})),'semantic');
- assert.equal(none.outcome,'invalid');assert.deepEqual(codes(none),['DDN-INCIDENT-TIME']);
+ const text=view(entry('A','Start',{kind:'detected'})),draft=await verify(text,'semantic'),review=await verify(text,'review');
+ assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['DDN-INCIDENT-TIME']);assert.equal(diagnostics(draft)[0].severity,'warning','a missing time is a draft warning');
+ assert.equal(review.outcome,'invalid');assert.equal(diagnostics(review)[0].severity,'error');
 });
 test('a missing or unknown kind is a warning while drafting and an error in a review',async()=>{
  for(const kinds of [{},{kind:'cause'}]){

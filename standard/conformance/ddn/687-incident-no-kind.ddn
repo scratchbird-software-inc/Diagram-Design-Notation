@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Alert"
+        metadata
+            x_incident
+                time "2026-03-03T10:00"
+                kind "detected"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "No kind written"
+        metadata
+            x_incident
+                time "2026-03-03T10:05"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A kind that is not known"
+        metadata
+            x_incident
+                time "2026-03-03T10:10"
+                kind "cause"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "An entry with no kind has a dashed grey badge: a warning while drafting, an error in a review"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+        background
+            color "#ffffff"

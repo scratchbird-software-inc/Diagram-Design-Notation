@@ -1,0 +1,23 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Alert"
+        metadata
+            x_incident
+                time "2026-03-03T10:00"
+                kind "detected"
+
+view "view" as "incident.timeline@1"
+    with
+        id "view"
+        title "No header options: the summary strip comes first"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+        background
+            color "#ffffff"
