@@ -58,8 +58,8 @@ columns of section 5 (`totalW`) and `height` high. Let `y = top`.
 1. A row of **pills**, in the order severity, status, then the lead as plain text. A pill for the word `W` (`Severity: ` and the
    text, or `Status: ` and the text) is `pw = estimate(W, 12) + 8` wide and 22 high: a rounded rectangle `(x, y, pw, 22)` with corner
    radius 11, outline width 1, and the word at `(x + pw / 2, y + 15)`, size 12, weight 600, anchored at its middle; the next `x`
-   is `x + pw + 8`. The first `x` is `left`. The severity pill is filled `#e2e8f0` and outlined `#475569`; the status pill is filled
-   and outlined by the status word, `open` `#fee2e2` and `#b91c1c`, `mitigated` `#fef3c7` and `#b45309`, `resolved` `#dcfce7` and
+   is `x + pw + 8`. The first `x` is `left`. The severity pill is filled `#f1f5f9` and outlined `#475569`; the status pill is filled
+   and outlined by the status word, `open` `#fef2f2` and `#b91c1c`, `mitigated` `#fef3c7` and `#b45309`, `resolved` `#dcfce7` and
    `#15803d`, any other word like the severity. The lead is the text `Lead: ` and the name at `(x + 4, y + 15)`, size 12. The row
    makes `height = 30` when any of the three is set.
 2. The **impact**, when set: the text `Impact: ` and the impact, wrapped (section 2) at `totalW` at size 12; line i at
@@ -103,8 +103,8 @@ Drawing, for a row at `y`:
 2. The **dot** on the rail: an ellipse `(railX - 4, y + 12, 8, 8)` filled and outlined `#475569`, width 1; for an entry whose time
    cannot be read, no fill and a `#b91c1c` outline of width 1.5.
 3. The **badge**: a rounded rectangle `(badgeX, y + 7, 88, 18)`, radius 9, outline width 1, with the kind word at `(badgeX + 44,
-   y + 20)`, size 11, weight 600, middle. Fill and outline by kind: `detected` `#fee2e2` and `#b91c1c`, `update` `#e2e8f0` and
-   `#475569`, `hypothesis` `#ede9fe` and `#6d28d9`, `action` `#dbeafe` and `#1d4ed8`, `mitigated` `#fef3c7` and `#b45309`,
+   y + 20)`, size 11, weight 600, middle. Fill and outline by kind: `detected` `#fef2f2` and `#b91c1c`, `update` `#f1f5f9` and
+   `#475569`, `hypothesis` `#f5f3ff` and `#6d28d9`, `action` `#eff6ff` and `#1d4ed8`, `mitigated` `#fef3c7` and `#b45309`,
    `resolved` `#dcfce7` and `#15803d`. An entry with no kind has the word `no kind`, and one with a kind that is not one of the
    six has the word `unknown`; both have no fill and a dashed outline (`stroke-dasharray` `3 2`, colour `#94a3b8`).
 4. The **title** lines, line i at `(titleX, y + 21 + 17 i)`, size 13, weight 600. For a **rejected** hypothesis each line also has
@@ -132,7 +132,8 @@ the one before; its drawing is that of any note.
 ## 9. Colour and the scene
 
 All text takes the view's text colour; the colours above are fills and strokes of shapes, so that colour is never the only sign:
-the badge and the marker always say the word. Under a dark theme the fills and strokes follow the theme (`vision-aids.md`, "Dark
+the badge and the marker always say the word. Every fill is a pale colour with a luminance between 0.85 and 0.97, so that under a
+dark theme it becomes the theme's background and the text stays readable. Under a dark theme the fills and strokes follow the theme (`vision-aids.md`, "Dark
 themes on drawn surfaces") while nothing moves (case 692). The scene lists, in order: the header, the summary strip, the rail, the
 rows in the order drawn, the notes.
 

@@ -1,0 +1,39 @@
+DDN RECIPE incident.timeline@1: Incident timeline
+USE FOR: What happened during this incident, when, what was tried and what is still open?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Card payments incident as incident.timeline@1
+    with
+        projection.options.severity sev2
+        projection.options.status mitigated
+        projection.options.impact "Card payments failed"
+    element Alert as object : Payment errors alert fires
+        with
+            metadata.x_incident.time "2026-03-03T14:05:00Z"
+            metadata.x_incident.kind detected
+    element Cause as object : The 13:50 release broke the gateway
+        with
+            metadata.x_incident.time "2026-03-03T14:12:00Z"
+            metadata.x_incident.kind hypothesis
+            metadata.x_incident.state rejected
+    element Switch as object : Switch to backup network
+        with
+            metadata.x_incident.time "2026-03-03T14:28:00Z"
+            metadata.x_incident.kind action
+            metadata.x_incident.state done
+            metadata.x_incident.runbook "RB-12 Switch network"
+    element Fixed as object : Payments work again
+        with
+            metadata.x_incident.time "2026-03-03T14:52:00Z"
+            metadata.x_incident.kind mitigated
+
+NOTES:
+- Each entry is an element (role `object`) with x_incident.time (YYYY-MM-DDTHH:MM, optional seconds, offset such as Z) and x_incident.kind: detected, update, hypothesis, action, mitigated or resolved. Optional: who, runbook (text only).
+- A hypothesis has state open, confirmed or rejected; an action open or done. Drawn in time order.
+- Options severity, status, impact, lead are header text.
+- Errors: an unreadable time; in a review, a missing or unknown kind. Warnings: no detected entry, mitigated before detected, no state.
+- Left out: causes, blame, paging, fixes, links, zones.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

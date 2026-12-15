@@ -52,8 +52,8 @@ function summary(sorted) {
     return [one(sorted.length, 'entry', 'entries'), `detected to mitigated: ${n(span(first('mitigated')))}`, `detected to resolved: ${n(span(first('resolved')))}`, one(open('action'), 'open action', 'open actions'), one(open('hypothesis'), 'open hypothesis', 'open hypotheses')];
 }
 // Sections 4 to 7: the places.
-const KIND_COLOURS = {detected: ['#fee2e2', '#b91c1c'], update: ['#e2e8f0', '#475569'], hypothesis: ['#ede9fe', '#6d28d9'], action: ['#dbeafe', '#1d4ed8'], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', '#15803d']};
-const STATUS_COLOURS = {open: ['#fee2e2', '#b91c1c'], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', '#15803d']};
+const KIND_COLOURS = {detected: ['#fef2f2', '#b91c1c'], update: ['#f1f5f9', '#475569'], hypothesis: ['#f5f3ff', '#6d28d9'], action: ['#eff6ff', '#1d4ed8'], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', '#15803d']};
+const STATUS_COLOURS = {open: ['#fef2f2', '#b91c1c'], mitigated: ['#fef3c7', '#b45309'], resolved: ['#dcfce7', '#15803d']};
 function model(entries, options = {}) {
     const sorted = order(entries.map(e => ({...e, state: STATES[e.kind]?.includes(e.state) ? e.state : undefined})));
     const left = 20, top = 64;
@@ -63,7 +63,7 @@ function model(entries, options = {}) {
     const [severity, status, lead, impact] = ['severity', 'status', 'lead', 'impact'].map(k => (options[k] ?? '').trim());
     if (severity || status || lead || impact) {
         let height = 0, x = left; const pills = [];
-        for (const [word, colours] of [severity && ['Severity: ' + severity, ['#e2e8f0', '#475569']], status && ['Status: ' + status, STATUS_COLOURS[status] ?? ['#e2e8f0', '#475569']]].filter(Boolean)) { const w = estimate(word, 12) + 8; pills.push({word, colours, x, w}); x += w + 8; }
+        for (const [word, colours] of [severity && ['Severity: ' + severity, ['#f1f5f9', '#475569']], status && ['Status: ' + status, STATUS_COLOURS[status] ?? ['#f1f5f9', '#475569']]].filter(Boolean)) { const w = estimate(word, 12) + 8; pills.push({word, colours, x, w}); x += w + 8; }
         if (severity || status || lead) height = 30;
         const impactLines = impact ? wrap('Impact: ' + impact, totalW, 12) : [];
         if (impact) height += 16 * impactLines.length + 4;
