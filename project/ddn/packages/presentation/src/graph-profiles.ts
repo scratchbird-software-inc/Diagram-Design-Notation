@@ -10,6 +10,7 @@ import { computeFlow, formatDay, type FlowItem } from '../../profiles/src/flow-m
 import { computeLoad, formatUnits, type LoadAssignment } from '../../profiles/src/resource-load.js';
 import { lineageKind, LINEAGE_DASH } from '../../profiles/src/lineage.js';
 import { computeIncident, type IncidentEntry } from '../../profiles/src/incident.js';
+import { computeSipoc } from '../../profiles/src/sipoc.js';
 import type { ProjectedRecord } from './project-core.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
@@ -843,6 +844,123 @@ function blockGrid(entries: readonly ProjectedRecord[], all: readonly LocatedRec
     });
     return [...placed, ...routed];
 }
+/**
+ * sipoc.table@1 (catalogue C078): a one-page SIPOC table, five fixed columns left to right (Suppliers, Inputs, Process, Outputs, Customers).
+ * The placing comes from computeSipoc (the rules are in SIPOC-RULES.md): a column is a container with x_sipoc.column, its entries are the objects
+ * indented under it, in the order written. The Process column is a chain of numbered down-pointing chevrons; the other columns are stacked boxes.
+ * The view options starts_when and ends_when are small captions above and below the chain. A link (assoc) between entries of adjacent columns is a
+ * thin line across the gap. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture:
+ * the formulas are in rendering-sipoc.md. Entries in no column are listed under the table; notes stand to the right.
+ */
+function sipoc(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation' && e.definition.record.role === 'assoc');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), containers = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const byKey = new Map(objects.map(n => [refKey(n.definition.ref), n] as const)), containerByKey = new Map(containers.map(c => [refKey(c.definition.ref), c] as const));
+    const setting = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_sipoc'));
+    const result = computeSipoc(
+        containers.map(c => ({ key: refKey(c.definition.ref), title: titleOf(c.definition.record), column: setting(c).column, members: memberRecords(c, all).map(m => refKey(m.ref)) })),
+        objects.map(n => ({ key: refKey(n.definition.ref), title: titleOf(n.definition.record), note: setting(n).note })),
+        edges.flatMap(e => { const a = endEntry(e, 0, nodes, all), b = endEntry(e, 1, nodes, all); return a && b ? [{ key: refKey(e.definition.ref), from: refKey(a.definition.ref), to: refKey(b.definition.ref) }] : []; }));
+    const W = 180, GAP = 44, PAD = 10, HEAD = 54, BOX_GAP = 10, LINE = 17, NOTE_LINE = 14, MIN = 36, NOTCH = 12, CHAIN_GAP = 4, NUM = 24;
+    const ink = '#1e293b', rule = '#cbd5e1', slate = '#64748b', blue = '#1d4ed8', pale = '#f1f5f9', paleBlue = '#eff6ff';
+    const HEADINGS: Record<string, [string, string]> = { supplier: ['Suppliers', 'Who gives us what we need'], input: ['Inputs', 'What we need to start'], process: ['Process', 'The main steps, in order'], output: ['Outputs', 'What the process produces'], customer: ['Customers', 'Who receives the outputs'] };
+    const left = frame.x + 20, top = frame.y + 64;
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let line = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (line && graphLabelBounds(line + ' ' + word, 0, 0, size).width > limit) { lines.push(line); line = word; } else line = line ? line + ' ' + word : word;
+        }
+        if (line) lines.push(line);
+        return lines.length ? lines : [''];
+    };
+    const caption = (name: string, prefix: string): string[] => { const value = typeof options[name] === 'string' ? (options[name] as string).trim() : ''; return value ? wrap(prefix + value, W, 11) : []; };
+    const starts = caption('starts_when', 'Starts when: '), ends = caption('ends_when', 'Ends when: ');
+    const startsH = starts.length ? 14 * starts.length + 6 : 0;
+    const y0 = top + HEAD + 10 + startsH;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? containers[0] ?? nodes[0];
+    const boxes = new Map<string, { x: number; y: number; width: number; height: number; chain: boolean }>();
+    const claimed = new Map<string, string>();
+    for (const c of containers) { const column = typeof setting(c).column === 'string' ? (setting(c).column as string).trim() : ''; if (column && !claimed.has(column) && HEADINGS[column]) claimed.set(column, refKey(c.definition.ref)); }
+    let bottom = y0;
+    result.columns.forEach((col, index) => {
+        const x = left + index * (W + GAP), chain = col.column === 'process', [heading, description] = HEADINGS[col.column]!;
+        const headBounds = { x, y: top, width: W, height: HEAD };
+        const headPrims: Primitive[] = [box(headBounds, pale, rule, 1), label(heading, x + W / 2, top + 22, 14, ink, { 'text-anchor': 'middle', 'font-weight': 600 }), label(description, x + W / 2, top + 40, 11, ink, { 'text-anchor': 'middle', opacity: .7 })];
+        const containerKey = claimed.get(col.column), container = containerKey ? containerByKey.get(containerKey) : undefined;
+        if (container) out.push(changed(container, headBounds, headPrims, `${heading}: ${col.entries.length} ${col.entries.length === 1 ? 'entry' : 'entries'}`));
+        else if (owner) out.push(mark(owner, view, 'sipoc-heading-' + col.column, headBounds, headPrims, `${heading}: no entries`));
+        let y = y0;
+        if (!col.entries.length) {
+            const b = { x, y, width: W, height: MIN };
+            if (owner) out.push(mark(owner, view, 'sipoc-none-' + col.column, b, [rounded(b, 'none', '#94a3b8', 4, 1, '4 3'), label('None written', x + W / 2, y + 23, 12, ink, { 'text-anchor': 'middle', opacity: .7 })], `${heading}: no entries`));
+            y += MIN;
+        }
+        col.entries.forEach((e, i) => {
+            const entry = byKey.get(e.key); if (!entry) return;
+            const limit = chain ? W - NUM - PAD - 10 : W - 2 * PAD, titleLines = wrap(e.title, limit, 13), noteLines = e.note ? wrap(e.note, limit, 11) : [];
+            const text = LINE * titleLines.length + (noteLines.length ? 4 + NOTE_LINE * noteLines.length : 0);
+            const prims: Primitive[] = [];
+            let b: { x: number; y: number; width: number; height: number };
+            if (chain) {
+                const h = 2 * NOTCH + 10 + text;
+                b = { x, y, width: W, height: h };
+                prims.push(polygon([[x, y], [x + W / 2, y + NOTCH], [x + W, y], [x + W, y + h - NOTCH], [x + W / 2, y + h], [x, y + h - NOTCH]], paleBlue, blue, 1.2));
+                const cy = y + NOTCH + 15;
+                prims.push(oval({ x: x + PAD, y: cy - 9, width: 18, height: 18 }, '#ffffff', blue, 1.2), label(String(i + 1), x + PAD + 9, cy + 4, 11, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+                titleLines.forEach((t, k) => { if (t) prims.push(label(t, x + PAD + NUM, y + NOTCH + 19 + LINE * k, 13, ink)); });
+                noteLines.forEach((t, k) => prims.push(label(t, x + PAD + NUM, y + NOTCH + 6 + LINE * titleLines.length + 4 + 11 + NOTE_LINE * k, 11, ink, { opacity: .7 })));
+                y += h - NOTCH + CHAIN_GAP;
+            } else {
+                const h = Math.max(MIN, 2 * PAD + text);
+                b = { x, y, width: W, height: h };
+                prims.push(box(b, '#ffffff', '#94a3b8', 1));
+                titleLines.forEach((t, k) => { if (t) prims.push(label(t, x + PAD, y + 23 + LINE * k, 13, ink)); });
+                noteLines.forEach((t, k) => prims.push(label(t, x + PAD, y + PAD + LINE * titleLines.length + 4 + 11 + NOTE_LINE * k, 11, ink, { opacity: .7 })));
+                y += h + BOX_GAP;
+            }
+            boxes.set(e.key, { ...b, chain });
+            out.push(changed(entry, b, prims, e.title + (e.note ? ': ' + e.note : '')));
+        });
+        // The end of the stack: the last gap is not part of the column.
+        const end = col.entries.length ? (chain ? y - CHAIN_GAP + NOTCH : y - BOX_GAP) : y;
+        if (chain) {
+            if (owner && starts.length) out.push(mark(owner, view, 'sipoc-starts', { x, y: top + HEAD + 10, width: W, height: startsH }, starts.map((t, i) => label(t, x + W / 2, top + HEAD + 10 + 11 + 14 * i, 11, ink, { 'text-anchor': 'middle', opacity: .8 })), starts.join(' ')));
+            if (owner && ends.length) out.push(mark(owner, view, 'sipoc-ends', { x, y: end + 6, width: W, height: 14 * ends.length }, ends.map((t, i) => label(t, x + W / 2, end + 6 + 11 + 14 * i, 11, ink, { 'text-anchor': 'middle', opacity: .8 })), ends.join(' ')));
+            bottom = Math.max(bottom, end + (ends.length ? 6 + 14 * ends.length : 0));
+        } else bottom = Math.max(bottom, end);
+    });
+    // Links join adjacent columns only: a thin line from the right side of the left entry to the left side of the right entry, across the gap.
+    const anchor = (key: string, side: 'left' | 'right'): [number, number] => { const b = boxes.get(key)!; return [side === 'left' ? b.x : b.x + b.width, b.y + (b.chain ? (b.height - NOTCH) / 2 : b.height / 2)]; };
+    for (const link of result.links) {
+        const edge = edges.find(e => refKey(e.definition.ref) === link.key);
+        if (!edge || !boxes.has(link.from) || !boxes.has(link.to)) continue;
+        const forward = columnIndex(link.fromColumn) < columnIndex(link.toColumn), a = anchor(link.from, forward ? 'right' : 'left'), z = anchor(link.to, forward ? 'left' : 'right');
+        const b = finiteBounds(a, z);
+        out.push(changed(edge, b, [line(a, z, slate, 1), oval({ x: a[0] - 2.5, y: a[1] - 2.5, width: 5, height: 5 }, slate, slate, 1), oval({ x: z[0] - 2.5, y: z[1] - 2.5, width: 5, height: 5 }, slate, slate, 1)], `Link from ${byKey.get(link.from) ? titleOf(byKey.get(link.from)!.definition.record) : ''} to ${byKey.get(link.to) ? titleOf(byKey.get(link.to)!.definition.record) : ''}`));
+    }
+    // Entries in no column are listed under the table.
+    result.unplaced.forEach((e, i) => {
+        const entry = byKey.get(e.key); if (!entry) return;
+        const y = bottom + 28 + i * 22, text = e.title + ' (no column)';
+        out.push(changed(entry, { x: left, y: y - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', '#94a3b8', 1.2), label(text, left + 16, y, 13, ink)], e.title));
+    });
+    // A container that names no column, an unknown one or a second one for a column is not a column: it is listed at the foot of the table (its entries are drawn in the column when it names a known one).
+    containers.filter(c => !Array.from(claimed.values()).includes(refKey(c.definition.ref))).forEach((c, i) => {
+        const written = typeof setting(c).column === 'string' ? (setting(c).column as string).trim() : '';
+        const y = bottom + 28 + (result.unplaced.length + i) * 22, text = titleOf(c.definition.record) + (!written ? ' (no column set)' : HEADINGS[written] ? ' (a second ' + written + ' column)' : ' (not a SIPOC column)');
+        out.push(changed(c, { x: left, y: y - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', '#dc2626', 1.2), label(text, left + 16, y, 13, ink)], titleOf(c.definition.record)));
+    });
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: left + 5 * W + 4 * GAP + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+const columnIndex = (column: string): number => (['supplier', 'input', 'process', 'output', 'customer'] as const).indexOf(column as 'supplier');
 /**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
@@ -1971,6 +2089,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(flowMetrics(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'resource.load@1')
         return { entries: resolvedText(resourceLoad(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'sipoc.table@1')
+        return { entries: resolvedText(sipoc(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'incident.timeline@1')
         return { entries: resolvedText(incidentTimeline(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')

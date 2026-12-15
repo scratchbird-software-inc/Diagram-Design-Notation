@@ -8,6 +8,7 @@ import { parseRailroad, railroadReferences } from './railroad.js';
 import { computeFlow } from './flow-metrics.js';
 import { computeLoad } from './resource-load.js';
 import { computeIncident } from './incident.js';
+import { computeSipoc } from './sipoc.js';
 import { computeLineage } from './lineage.js';
 const object = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
 const array = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
@@ -333,6 +334,14 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const entries = nodes.filter(n => role(n) === 'object'), byKey = new Map(entries.map(n => [key(n), n] as const));
         const found = computeIncident(entries.map(n => { const x = object(meta(n, 'x_incident')); return { key: key(n), title: text(n.record.title) || text(n.record.name), time: x.time, kind: x.kind, who: x.who, state: x.state, runbook: x.runbook }; }));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-INCIDENT-TIME' && !(f.incomplete && !review) || (f.code === 'DDN-INCIDENT-KIND' && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'sipoc.table@1') {
+        // Five columns, each named once (a missing name is a warning while drafting, an error in a review); a column has entries; the process has 3 to 8 steps; a link joins adjacent columns (the placing is in sipoc.ts).
+        const entries = nodes.filter(n => role(n) === 'object'), byKey = new Map(nodes.map(n => [key(n), n] as const));
+        const containers = nodes.filter(n => role(n) === 'container').map(c => ({ key: key(c), title: text(c.record.title) || text(c.record.name), column: object(meta(c, 'x_sipoc')).column, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }));
+        const found = computeSipoc(containers, entries.map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name), note: object(meta(n, 'x_sipoc')).note })), links.filter(l => role(l.item) === 'assoc').map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to) })));
+        const targets = new Map<string, Ref>([...byKey].map(([k, n]) => [k, n.ref] as const).concat(links.map(l => [key(l.item), l.item.ref] as const)));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.code === 'DDN-SIPOC-COLUMN' && !(f.incomplete && !review) ? 'error' : 'warning');
     }
     if (profileId === 'kanban.board@1') {
         // A card is in one column; a column holds no more cards than its WIP limit; a card in no column is listed under the board.

@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/sipoc.table@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "sipoc.table@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/incident.timeline@1",
       "dependencies": [
         "rules-common"
@@ -2231,6 +2241,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "sipoc.table@1",
     "incident.timeline@1",
     "lineage.dataset@1",
     "resource.load@1",
