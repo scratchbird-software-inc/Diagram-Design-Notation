@@ -154099,6 +154099,62 @@
       "css": false,
       "storage": "authored",
       "meaning": "Resource load: the last day shown, a date (YYYY-MM-DD); by default the latest to date."
+    },
+    {
+      "id": "P06963",
+      "owner": "view_definition",
+      "path": "projection.options.severity",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Incident timeline: the severity as the people involved wrote it, for example sev1 to sev4. Shown in the header, never judged."
+    },
+    {
+      "id": "P06964",
+      "owner": "view_definition",
+      "path": "projection.options.status",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Incident timeline: the state of the incident as written, open, mitigated or resolved. Shown in the header."
+    },
+    {
+      "id": "P06965",
+      "owner": "view_definition",
+      "path": "projection.options.impact",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Incident timeline: a short text on who or what was affected. Shown in the header."
+    },
+    {
+      "id": "P06966",
+      "owner": "view_definition",
+      "path": "projection.options.lead",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Incident timeline: the person leading the response, when given. Shown in the header."
     }
   ],
   "structured_properties": [
@@ -155999,6 +156055,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "incident.timeline@1",
           "lineage.dataset@1",
           "resource.load@1",
           "flow.metrics@1",
@@ -162005,6 +162062,81 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_incident_object",
+      "path": "time",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_incident_object",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_incident_object",
+      "path": "who",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_incident_object",
+      "path": "state",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_incident_object",
+      "path": "runbook",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -162057,13 +162189,13 @@
     }
   },
   "counts": {
-    "properties": 6962,
-    "structured_properties": 451,
+    "properties": 6966,
+    "structured_properties": 456,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 169,
+    "profiles": 170,
     "catalogue": 308
   }
 }

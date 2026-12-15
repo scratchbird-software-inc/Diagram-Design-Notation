@@ -152,7 +152,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C106 | AI risk assessment | GO |  | 33 / 23 |
 | C107 | Control-to-evidence mapping | GO |  | 35 / 25 |
 | C108 | Risk response planning | GO |  | 32 / 25 |
-| C109 | Incident response | GO |  | 36 / 27 |
+| C109 | Incident response | GO | incident.timeline@1 | 36 / 27 |
 | C110 | Postmortems | GO |  | 34 / 23 |
 | C111 | Problem management | GO | cynefin.domains@1 | 37 / 26 |
 | C112 | Request management | GO |  | 36 / 26 |
