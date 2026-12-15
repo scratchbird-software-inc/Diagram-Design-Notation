@@ -24,3 +24,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Resource load (added with `resource.load@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.resource.load@1.name` and `.summary` ("Charge des ressources", "Ressourcenauslastung", "Carga de recursos", "リソース負荷" are the drafter's choices), and the changed counts `c.83528d84` (168 bounded profiles), `c.d7fe4dee` (168 adopted profiles) and `c.6be76210` / `c.5881fee1` (663 test cases).
+
+**Dataset lineage (added with `lineage.dataset@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.lineage.dataset@1.name` and `.summary` ("Filiation des données", "Datenherkunft", "Linaje de datos", "データの系譜" are the drafter's choices), and the changed counts `c.ee4587d6` (169 bounded profiles), `c.1b5435f2` (169 adopted profiles) and `c.3e0564d0` / `c.8607b0e2` (676 test cases).
