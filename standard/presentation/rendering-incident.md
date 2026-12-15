@@ -21,8 +21,8 @@ In a view of `incident.timeline@1`:
 - The picture needs at least one element (an entry or a note) in the view; a view with none draws nothing.
 
 The **frame** is the view's content area; its top left is (frame.x, frame.y), (0, 0) in the conformance cases. The view's title
-band keeps the content at least 64 below the top of the view, so the picture starts at `top = frame.y + 64`, and `left = frame.x
-+ 20`. Every other number below is added to those.
+band keeps the content at least 64 below the top of the view, so the picture starts at `top = frame.y + 64`, and
+`left = frame.x + 20`. Every other number below is added to those.
 
 ## 2. Counting text
 
