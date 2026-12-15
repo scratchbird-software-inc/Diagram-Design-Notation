@@ -12071,6 +12071,18 @@
         },
         "range_end": {
           "$ref": "#/$defs/text"
+        },
+        "severity": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "$ref": "#/$defs/text"
+        },
+        "impact": {
+          "$ref": "#/$defs/text"
+        },
+        "lead": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12508,6 +12520,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "incident.timeline@1",
             "lineage.dataset@1",
             "resource.load@1",
             "flow.metrics@1",
@@ -43410,6 +43423,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "incident.timeline@1",
             "lineage.dataset@1",
             "resource.load@1",
             "flow.metrics@1",
@@ -44489,6 +44503,26 @@
                 "range_end": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06962",
+                  "x-ddn-storage": "authored"
+                },
+                "severity": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06963",
+                  "x-ddn-storage": "authored"
+                },
+                "status": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06964",
+                  "x-ddn-storage": "authored"
+                },
+                "impact": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06965",
+                  "x-ddn-storage": "authored"
+                },
+                "lead": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06966",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48143,6 +48177,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "incident.timeline@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_incident.timeline@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -53948,6 +54021,26 @@
                 "range_end": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06962",
+                  "x-ddn-storage": "authored"
+                },
+                "severity": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06963",
+                  "x-ddn-storage": "authored"
+                },
+                "status": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06964",
+                  "x-ddn-storage": "authored"
+                },
+                "impact": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06965",
+                  "x-ddn-storage": "authored"
+                },
+                "lead": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06966",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -61421,6 +61514,9 @@
         },
         "x_load": {
           "$ref": "#/$defs/meta_x_load_object"
+        },
+        "x_incident": {
+          "$ref": "#/$defs/meta_x_incident_object"
         }
       },
       "required": [],
@@ -62449,6 +62545,9 @@
         },
         "x_load": {
           "$ref": "#/$defs/partial_meta_x_load_object"
+        },
+        "x_incident": {
+          "$ref": "#/$defs/partial_meta_x_incident_object"
         }
       },
       "required": [],
@@ -229277,6 +229376,100 @@
             "observed",
             "inferred"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_incident.timeline@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "severity": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "$ref": "#/$defs/text"
+        },
+        "impact": {
+          "$ref": "#/$defs/text"
+        },
+        "lead": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_incident_object": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "who": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runbook": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_incident_object": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "who": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runbook": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false

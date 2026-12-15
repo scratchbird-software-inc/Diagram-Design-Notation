@@ -27,7 +27,8 @@
       "x_git": "meta_x_git_object",
       "x_kanban": "meta_x_kanban_object",
       "x_flow": "meta_x_flow_object",
-      "x_load": "meta_x_load_object"
+      "x_load": "meta_x_load_object",
+      "x_incident": "meta_x_incident_object"
     },
     "data_properties": "data_properties_kind_object",
     "catalogue": [
@@ -346,7 +347,8 @@
       "git.history@1",
       "kanban.board@1",
       "flow.metrics@1",
-      "resource.load@1"
+      "resource.load@1",
+      "incident.timeline@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -48041,7 +48043,8 @@
       "kanban.board@1",
       "flow.metrics@1",
       "resource.load@1",
-      "lineage.dataset@1"
+      "lineage.dataset@1",
+      "incident.timeline@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
