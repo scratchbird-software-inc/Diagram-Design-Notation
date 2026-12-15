@@ -21,6 +21,7 @@ PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.
 * lineage.dataset@1 - Dataset lineage: Shows where data came from, and how sure we are about each step.
   pert.cpm@1 - Critical path: Finds the chain of tasks that sets the earliest finish date.
 * resource.load@1 - Resource load: Shows who is booked when, and where anyone is booked for more than they can do.
+* sipoc.table@1 - SIPOC table: Shows the edges of a process: who supplies it, what goes in, what comes out.
   timeline.basic@1 - Timeline: Puts events in the order they happened or will happen.
 * timeline.gantt@1 - Project schedule (Gantt): Shows each task as a bar on a calendar, with who and when.
   uml.activity@1 - Activity flow: Shows the steps of a job, including steps done side by side.

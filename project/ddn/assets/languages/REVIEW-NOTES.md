@@ -30,3 +30,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Incident timeline (added with `incident.timeline@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.incident.timeline@1.name` and `.summary` ("Chronologie d’incident", "Vorfall-Zeitleiste", "Cronología de incidente", "インシデントのタイムライン" are the drafter's choices), and the changed counts `c.5a7988c2` (170 bounded profiles), `c.49c41a70` (170 adopted profiles) and `c.93af605e` / `c.ddaaeab0` (692 test cases).
+
+**SIPOC table (added with `sipoc.table@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.sipoc.table@1.name` and `.summary` ("Tableau SIPOC", "SIPOC-Tabelle", "Tabla SIPOC", "SIPOC 表" are the drafter's choices), and the changed counts `c.a811e3ad` (171 bounded profiles), `c.eb27fa0b` (171 adopted profiles) and `c.55487271` / `c.a771400c` (706 test cases). The five column headings of the drawing (Suppliers, Inputs, Process, Outputs, Customers) are fixed English words in the picture and are not yet translated.
