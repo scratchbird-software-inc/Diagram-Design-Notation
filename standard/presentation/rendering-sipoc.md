@@ -87,11 +87,11 @@ the notch depth **12**:
 
 ## 5. The captions
 
-When the option `starts_when` has text, the **starts caption** is `Starts when: ` followed by the text, wrapped at size 11 to the limit
+When the option `starts_when` has text, the **starts caption** is the words `Starts when:`, a space and the text, wrapped at size 11 to the limit
 **180**; the lines are centred at `x + 90` of the Process column, line k at `y = top + 54 + 10 + 11 + 14 × k`, size 11, opacity 0.8.
 Its height is `startsH = 14 × lines + 6`, and the content start of every column moves down by it (section 3).
 
-When `ends_when` has text, the **ends caption** is `Ends when: ` followed by the text, wrapped the same way; it stands under the last step. If
+When `ends_when` has text, the **ends caption** is the words `Ends when:`, a space and the text, wrapped the same way; it stands under the last step. If
 `bottom` is the bottom of the last step (`y + h` of the last chevron; `y0 + 36` when the column is empty), the lines are at `y = bottom + 6 + 11 + 14 × k`
 and the caption's box is `(x, bottom + 6, 180, 14 × lines)`. A caption with no text, or only white space, is not drawn.
 
@@ -112,8 +112,8 @@ The line stays inside the 44 between the two columns, which is why a link across
 
 An entry in no column is listed under the table. With `bottom` the lowest bottom of the five columns (the last box, or the ends caption), the
 k-th such entry (from 0, in the order written) is at `y = bottom + 28 + 22 × k`: a small square `(x0, y − 10, 10, 10)` with no fill and stroke `#94a3b8`, 1.2 wide, and
-the title with ` (no column)` after it at `(x0 + 16, y)`, size 13, with `x0 = frame.x + 20`. A container that is not a column (it names none, an unknown one, or a second
-container for a column) is listed after them in the same way, with a red square (`#dc2626`) and the text ` (no column set)`, ` (not a SIPOC column)` or ` (a second <column> column)`.
+the title followed by a space and `(no column)` at `(x0 + 16, y)`, size 13, with `x0 = frame.x + 20`. A container that is not a column (it names none, an unknown one, or a second
+container for a column) is listed after them in the same way, with a red square (`#dc2626`) and the title followed by a space and the text `(no column set)`, `(not a SIPOC column)` or `(a second <column> column)`.
 
 A note stands at `x = frame.x + 20 + 5 × 180 + 4 × 44 + 24 = frame.x + 1120`, `y = top`, 220 wide and as high as the note (its own height, 80 when it has none), the next note 20 below.
 
