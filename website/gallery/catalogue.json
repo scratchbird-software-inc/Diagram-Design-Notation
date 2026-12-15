@@ -2027,6 +2027,17 @@
       "audience": "proc",
       "name": "SIPOC table",
       "summary": "Shows the edges of a process: who supplies it, what goes in, what comes out.",
+      "third": "sketch"    },
+    {
+      "id": "pdca.cycle@1",
+      "title": "Shorter waits at the front desk",
+      "entry": "examples/basics/156-pdca-cycle.ddn",
+      "view": "cycle",
+      "svg": "gallery/profiles/pdca-cycle-1.svg",
+      "description": "pdca.cycle@1: one turn of an improvement cycle at a clinic front desk, with its plan, what was done, two measured results marked met or not met, and the decision.",
+      "audience": "proc",
+      "name": "PDCA cycle",
+      "summary": "Shows one turn of an improvement cycle: plan, do, check and act.",
       "third": "sketch"
     }
   ],
@@ -4320,6 +4331,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-155-sipoc-table.ddn.svg"
+    },
+    {
+      "id": "examples-basics-156-pdca-cycle.ddn",
+      "entry": "examples/basics/156-pdca-cycle.ddn",
+      "title": "Shorter waits at the front desk",
+      "views": [
+        {
+          "id": "cycle",
+          "title": "Shorter waits at the front desk",
+          "profile": "pdca.cycle@1",
+          "elements": 11,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-156-pdca-cycle.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8101,10 +8127,10 @@
     }
   ],
   "counts": {
-    "profiles": 169,
+    "profiles": 170,
     "sheets": 9,
-    "entries": 209,
-    "views": 521,
+    "entries": 210,
+    "views": 522,
     "audiences": 7
   },
   "audiences": [

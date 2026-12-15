@@ -1040,7 +1040,7 @@ function pdcaCycle(entries: readonly ProjectedRecord[], all: readonly LocatedRec
             if (p.measureLines.length) { p.measureLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { 'font-weight': 600, opacity: .85 }))); c += 4 + SMALL * p.measureLines.length; }
             if (p.figureLines.length) {
                 const fy = c + ROW_GAP, cw = p.chip ? chipWidth(p.chip) : 0;
-                if (p.chip) { const met = p.chip === 'met'; ps.push(rounded({ x: x0, y: fy, width: cw, height: CHIP_H }, met ? '#dcfce7' : '#fee2e2', met ? '#15803d' : '#b91c1c', 9, 1), label(p.chip, x0 + cw / 2, fy + 13, 11, ink, { 'text-anchor': 'middle', 'font-weight': 700 })); }
+                if (p.chip) { const met = p.chip === 'met'; ps.push(rounded({ x: x0, y: fy, width: cw, height: CHIP_H }, met ? '#dcfce7' : '#fef2f2', met ? '#15803d' : '#b91c1c', 9, 1), label(p.chip, x0 + cw / 2, fy + 13, 11, ink, { 'text-anchor': 'middle', 'font-weight': 700 })); }
                 p.figureLines.forEach((l, k) => ps.push(label(l, x0 + (p.chip ? cw + 8 : 0), fy + 13 + SMALL * k, 11, ink, { opacity: .85 })));
                 c = fy + Math.max(CHIP_H, SMALL * p.figureLines.length + 4);
             }

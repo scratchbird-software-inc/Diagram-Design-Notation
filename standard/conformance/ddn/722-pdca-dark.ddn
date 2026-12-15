@@ -1,0 +1,142 @@
+version ddn-next-1
+
+element "conf::sp" as "container"
+    with
+        id "conf::sp"
+        title "plan"
+        metadata
+            x_pdca
+                stage "plan"
+        members
+            item
+                id "conf::p1"
+            item
+                id "conf::p2"
+
+element "conf::sd" as "container"
+    with
+        id "conf::sd"
+        title "do"
+        metadata
+            x_pdca
+                stage "do"
+        members
+            item
+                id "conf::d1"
+            item
+                id "conf::d2"
+
+element "conf::sc" as "container"
+    with
+        id "conf::sc"
+        title "check"
+        metadata
+            x_pdca
+                stage "check"
+        members
+            item
+                id "conf::c1"
+            item
+                id "conf::c2"
+
+element "conf::sa" as "container"
+    with
+        id "conf::sa"
+        title "act"
+        metadata
+            x_pdca
+                stage "act"
+        members
+            item
+                id "conf::a1"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Can a second check-in desk cut the morning wait?"
+        metadata
+            x_pdca
+                note "Today the wait is about 12 minutes"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "We expect the wait to fall below 8 minutes"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Opened a second desk from 8 to 10 am"
+        metadata
+            x_pdca
+                note "Two weeks, same two people"
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Front staff wrote down each wait"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Average wait in the morning"
+        metadata
+            x_pdca
+                measure "Minutes from arrival to being seen"
+                target 8
+                observed 6.5
+                direction "lower"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Patients who rated the visit good"
+        metadata
+            x_pdca
+                measure "Share of ratings"
+                target 90
+                observed 84
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Keep the second desk in the mornings"
+        metadata
+            x_pdca
+                decision "adapt"
+                note "Add a sign for the new desk"
+
+view "view" as "pdca.cycle@1"
+    with
+        id "view"
+        title "The PDCA cycle under the night theme"
+        selection
+            include
+                item
+                    id "conf::sp"
+                item
+                    id "conf::sd"
+                item
+                    id "conf::sc"
+                item
+                    id "conf::sa"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::a1"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

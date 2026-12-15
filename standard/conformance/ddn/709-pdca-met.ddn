@@ -1,0 +1,100 @@
+version ddn-next-1
+
+element "conf::sp" as "container"
+    with
+        id "conf::sp"
+        title "plan"
+        metadata
+            x_pdca
+                stage "plan"
+        members
+            item
+                id "conf::p1"
+
+element "conf::sd" as "container"
+    with
+        id "conf::sd"
+        title "do"
+        metadata
+            x_pdca
+                stage "do"
+        members
+            item
+                id "conf::d1"
+
+element "conf::sc" as "container"
+    with
+        id "conf::sc"
+        title "check"
+        metadata
+            x_pdca
+                stage "check"
+        members
+            item
+                id "conf::c1"
+
+element "conf::sa" as "container"
+    with
+        id "conf::sa"
+        title "act"
+        metadata
+            x_pdca
+                stage "act"
+        members
+            item
+                id "conf::a1"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Raise the share of on-time orders"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Packed orders in two shifts"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "On-time orders"
+        metadata
+            x_pdca
+                measure "Percent shipped the same day"
+                target 80
+                observed 92
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Keep two shifts"
+        metadata
+            x_pdca
+                decision "adopt"
+
+view "view" as "pdca.cycle@1"
+    with
+        id "view"
+        title "A Check entry whose observed number reaches its target is marked met"
+        selection
+            include
+                item
+                    id "conf::sp"
+                item
+                    id "conf::sd"
+                item
+                    id "conf::sc"
+                item
+                    id "conf::sa"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::a1"
+        projection
+            options
+        background
+            color "#ffffff"

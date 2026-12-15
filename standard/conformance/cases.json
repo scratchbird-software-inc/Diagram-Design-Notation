@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 706,
+ "count": 722,
  "cases": [
   {
    "name": "001-card-short",
@@ -5660,6 +5660,134 @@
     "rendering-sipoc"
    ],
    "items": 18
+  },
+  {
+   "name": "707-pdca-full",
+   "title": "A complete PDCA loop: four stages, four arrows, a met and a not met mark, a decision",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 16
+  },
+  {
+   "name": "708-pdca-pdsa",
+   "title": "The PDSA variant titles the third stage Study",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 16
+  },
+  {
+   "name": "709-pdca-met",
+   "title": "A Check entry whose observed number reaches its target is marked met",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 13
+  },
+  {
+   "name": "710-pdca-not-met",
+   "title": "A Check entry whose observed number falls short of its target is marked not met",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 13
+  },
+  {
+   "name": "711-pdca-lower",
+   "title": "With direction lower, an observed number at or below the target is met; equal is met",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 15
+  },
+  {
+   "name": "712-pdca-target-only",
+   "title": "A target without an observed value, or the other way round, is a warning; no mark is drawn",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 14
+  },
+  {
+   "name": "713-pdca-error-number",
+   "title": "An observed value that is not a number is an error; the text is not drawn and no mark is shown",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 13
+  },
+  {
+   "name": "714-pdca-empty-stage",
+   "title": "A stage with a container but no entries shows a dashed box saying None written",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 15
+  },
+  {
+   "name": "715-pdca-no-stage",
+   "title": "A container with no stage is an error in a review; it is listed under the picture and its stage is drawn empty",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 18
+  },
+  {
+   "name": "716-pdca-duplicate-stage",
+   "title": "Two containers for the same stage are an error; their entries are drawn together in the one stage",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 18
+  },
+  {
+   "name": "717-pdca-unplaced",
+   "title": "An entry in no stage is listed under the picture",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 17
+  },
+  {
+   "name": "718-pdca-decisions",
+   "title": "The three decision words, each as a small pill",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 18
+  },
+  {
+   "name": "719-pdca-decision-unknown",
+   "title": "A decision that is not adopt, adapt or abandon is a warning; the word is drawn as written in a dashed pill",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 16
+  },
+  {
+   "name": "720-pdca-long-titles",
+   "title": "Long titles, notes and measures wrap at spaces; the boxes and the rows grow with them",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 13
+  },
+  {
+   "name": "721-pdca-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 17
+  },
+  {
+   "name": "722-pdca-dark",
+   "title": "The PDCA cycle under the night theme",
+   "rules": [
+    "rendering-pdca"
+   ],
+   "items": 16
   }
  ]
 }
