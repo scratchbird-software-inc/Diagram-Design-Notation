@@ -79,6 +79,7 @@
 | incident.timeline@1 | graph | MT01 | {} |
 | sipoc.table@1 | graph | MT01 | {} |
 | pdca.cycle@1 | graph | MT01 | {} |
+| dmaic.project@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -355,3 +356,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | incident.timeline@1 | Incident timeline | DDN (MT01) | Board and structured canvas (VW05) | — |
 | sipoc.table@1 | SIPOC table | DDN (MT01) | Board and structured canvas (VW05) | — |
 | pdca.cycle@1 | PDCA cycle | DDN (MT01) | Board and structured canvas (VW05) | — |
+| dmaic.project@1 | DMAIC project | DDN (MT01) | Board and structured canvas (VW05) | — |

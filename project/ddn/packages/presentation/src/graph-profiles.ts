@@ -12,6 +12,7 @@ import { lineageKind, LINEAGE_DASH } from '../../profiles/src/lineage.js';
 import { computeIncident, type IncidentEntry } from '../../profiles/src/incident.js';
 import { computeSipoc } from '../../profiles/src/sipoc.js';
 import { computePdca, pdcaStageTitle, pdcaFigure, PDCA_DECISIONS, type PdcaStage } from '../../profiles/src/pdca.js';
+import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES, type DmaicPhase, type DmaicKind } from '../../profiles/src/dmaic.js';
 import type { ProjectedRecord } from './project-core.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
@@ -1080,6 +1081,121 @@ function pdcaCycle(entries: readonly ProjectedRecord[], all: readonly LocatedRec
     let noteY = top;
     for (const note of notesIn) {
         const b = { x: left + 2 * W + GAP_X + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+
+/**
+ * dmaic.project@1 (catalogue C060): one DMAIC project as five chevrons left to right (Define, Measure, Analyze, Improve, Control), each over a column that lists
+ * what the team wrote, with a review gate drawn in the gap after each of the first four phases. The placing comes from computeDmaic (the rules are in
+ * DMAIC-RULES.md). A phase is a container with x_dmaic.phase, its entries are the objects indented under it, in the order written. Nothing is calculated: a
+ * measure entry shows its baseline and target as written. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can
+ * compute the same picture: the formulas are in rendering-dmaic.md. Entries in no phase are listed under the picture; notes stand to the right.
+ */
+function dmaicProject(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, view: LocatedRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), containers = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const byKey = new Map(objects.map(n => [refKey(n.definition.ref), n] as const)), containerByKey = new Map(containers.map(c => [refKey(c.definition.ref), c] as const));
+    const setting = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_dmaic'));
+    const result = computeDmaic(
+        containers.map(c => ({ key: refKey(c.definition.ref), title: titleOf(c.definition.record), phase: setting(c).phase, gate: setting(c).gate, gateNote: setting(c).gate_note, members: memberRecords(c, all).map(m => refKey(m.ref)) })),
+        objects.map(n => { const x = setting(n); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), note: x.note, kind: x.kind, baseline: x.baseline, target: x.target, unit: x.unit }; }));
+    const COL = 220, GAP = 96, CHEV_H = 56, TIP = 20, COL_GAP = 10, PAD = 8, ENTRY_GAP = 8, ENTRY_PAD = 10, LINE = 17, SMALL = 14, MIN_ENTRY = 36, MIN_COL = 120, BADGE_H = 16, ROW_GAP = 6, GATE_R = 11;
+    const ENTRY_W = COL - 2 * PAD, LIMIT = ENTRY_W - 2 * ENTRY_PAD, GATE_LIMIT = GAP - 8;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8';
+    const COLOURS: Record<DmaicPhase, [string, string]> = { define: ['#eff6ff', '#3b82f6'], measure: ['#fffbeb', '#d97706'], analyze: ['#f5f3ff', '#7c3aed'], improve: ['#f0fdfa', '#0d9488'], control: ['#fdf2f8', '#db2777'] };
+    const KIND_COLOURS: Record<DmaicKind, [string, string]> = { artifact: ['#f1f5f9', '#475569'], measure: ['#fffbeb', '#b45309'], analysis: ['#f5f3ff', '#6d28d9'], action: ['#f0fdfa', '#0f766e'], evidence: ['#fef9c3', '#a16207'] };
+    const left = frame.x + 20, top = frame.y + 64, colTop = top + CHEV_H + COL_GAP;
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const chipWidth = (word: string, size: number): number => graphLabelBounds(word, 0, 0, size).width + (size === 10 ? 10 : 12);
+    // The entries of each phase: the lines and the height, from the chapter's rules.
+    interface Placed { entry: (typeof result.phases)[number]['entries'][number]; badge: number; titleLines: string[]; noteLines: string[]; figureLines: string[]; height: number }
+    const placedByPhase = new Map<DmaicPhase, Placed[]>();
+    for (const { phase, entries: list } of result.phases) {
+        placedByPhase.set(phase, list.map(e => {
+            const titleLines = wrap(e.title, LIMIT, 13), noteLines = e.note ? wrap(e.note, LIMIT, 11) : [], figures = dmaicMeasureText(e), figureLines = figures ? wrap(figures, LIMIT, 12) : [];
+            const badge = e.kind ? chipWidth(e.kind, 10) : 0;
+            let c = ENTRY_PAD;
+            if (e.kind) c += BADGE_H + 4;
+            c += LINE * titleLines.length;
+            if (noteLines.length) c += 4 + SMALL * noteLines.length;
+            if (figureLines.length) c += ROW_GAP + SMALL * figureLines.length + 4;
+            return { entry: e, badge, titleLines, noteLines, figureLines, height: Math.max(MIN_ENTRY, c + ENTRY_PAD) };
+        }));
+    }
+    const natural = (phase: DmaicPhase): number => { const list = placedByPhase.get(phase)!; return PAD + (list.length ? list.reduce((s, p) => s + p.height, 0) + ENTRY_GAP * (list.length - 1) : MIN_ENTRY) + PAD; };
+    const colH = Math.max(MIN_COL, ...DMAIC_PHASES.map(natural));
+    const xOf = (i: number): number => left + i * (COL + GAP);
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? containers[0] ?? nodes[0];
+    const claimed = new Map<string, string>();
+    for (const c of containers) { const phase = typeof setting(c).phase === 'string' ? (setting(c).phase as string).trim() : ''; if (phase && !claimed.has(phase) && (DMAIC_PHASES as readonly string[]).includes(phase)) claimed.set(phase, refKey(c.definition.ref)); }
+    let bottom = colTop + colH;
+    result.phases.forEach(({ phase, gate, gateNote }, i) => {
+        const x = xOf(i), [pale, strong] = COLOURS[phase], title = dmaicPhaseTitle(phase), list = placedByPhase.get(phase)!;
+        const bounds = { x, y: top, width: COL, height: colTop + colH - top };
+        const prims: Primitive[] = [polygon([[x, top], [x + COL - TIP, top], [x + COL, top + CHEV_H / 2], [x + COL - TIP, top + CHEV_H], [x, top + CHEV_H]], pale, strong, 1.5), label(title, x + (COL - TIP) / 2, top + CHEV_H / 2 + 6, 16, ink, { 'text-anchor': 'middle', 'font-weight': 600 }), rounded({ x, y: colTop, width: COL, height: colH }, pale, strong, 8, 1.5)];
+        const containerKey = claimed.get(phase), container = containerKey ? containerByKey.get(containerKey) : undefined;
+        const description = `${i + 1}. ${title}: ${list.length} ${list.length === 1 ? 'entry' : 'entries'}`;
+        if (container) out.push(changed(container, bounds, prims, description)); else if (owner) out.push(mark(owner, view, 'dmaic-phase-' + phase, bounds, prims, description));
+        let y = colTop + PAD;
+        if (!list.length) {
+            const b = { x: x + PAD, y, width: ENTRY_W, height: MIN_ENTRY };
+            if (owner) out.push(mark(owner, view, 'dmaic-none-' + phase, b, [rounded(b, 'none', line_, 4, 1, '4 3'), label('None written', x + COL / 2, y + 23, 12, ink, { 'text-anchor': 'middle', opacity: .7 })], `${title}: no entries`));
+        }
+        for (const p of list) {
+            const e = p.entry, node = byKey.get(e.key); if (!node) continue;
+            const x0 = x + PAD + ENTRY_PAD, b = { x: x + PAD, y, width: ENTRY_W, height: p.height }, ps: Primitive[] = [box(b, '#ffffff', line_, 1)];
+            let c = y + ENTRY_PAD;
+            if (e.kind) {
+                const [kindFill, kindStroke] = KIND_COLOURS[e.kind];
+                ps.push(rounded({ x: x0, y: c, width: p.badge, height: BADGE_H }, kindFill, kindStroke, 8, 1), label(e.kind, x0 + p.badge / 2, c + 12, 10, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+                if (e.kind === 'evidence') { const ex = x0 + p.badge + 6; ps.push(oval({ x: ex, y: c + 1, width: 10, height: 10 }, kindFill, kindStroke, 1.5), line([ex + 8.5, c + 9.5], [ex + 13, c + 14], kindStroke, 1.5)); }
+                c += BADGE_H + 4;
+            }
+            p.titleLines.forEach((l, k) => { if (l) ps.push(label(l, x0, c + 13 + LINE * k, 13, ink)); });
+            c += LINE * p.titleLines.length;
+            if (p.noteLines.length) { p.noteLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { opacity: .7 }))); c += 4 + SMALL * p.noteLines.length; }
+            if (p.figureLines.length) { const fy = c + ROW_GAP; p.figureLines.forEach((l, k) => ps.push(label(l, x0, fy + 13 + SMALL * k, 12, ink, { 'font-weight': 600, opacity: .9 }))); c = fy + SMALL * p.figureLines.length + 4; }
+            out.push(changed(node, b, ps, (e.kind ? e.kind + ': ' : '') + e.title + (e.note ? ': ' + e.note : '') + (p.figureLines.length ? ', ' + dmaicMeasureText(e) : '')));
+            y += p.height + ENTRY_GAP;
+        }
+        // The review gate at the end of the phase, drawn in the gap before the next one (the last phase has none).
+        if (i < DMAIC_PHASES.length - 1 && owner) {
+            const cx = x + COL + GAP / 2, my = top + CHEV_H / 2, passed = gate === 'passed', noteLines = gateNote ? wrap(gateNote, GATE_LIMIT, 11) : [];
+            const prims2: Primitive[] = [oval({ x: cx - GATE_R, y: my - GATE_R, width: 2 * GATE_R, height: 2 * GATE_R }, passed ? '#15803d' : '#ffffff', passed ? '#15803d' : slate, 2)];
+            if (passed) prims2.push(line([cx - 5, my], [cx - 1.5, my + 4], '#ffffff', 2.5), line([cx - 1.5, my + 4], [cx + 5, my - 4], '#ffffff', 2.5));
+            prims2.push(label(passed ? 'passed' : 'open', cx, my + 26, 11, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+            noteLines.forEach((l, k) => prims2.push(label(l, cx, my + 41 + SMALL * k, 11, ink, { 'text-anchor': 'middle', opacity: .8 })));
+            const gateBottom = noteLines.length ? my + 41 + SMALL * (noteLines.length - 1) + 4 : my + 30;
+            bottom = Math.max(bottom, gateBottom);
+            out.push(mark(owner, view, 'dmaic-gate-' + phase, { x: x + COL, y: top, width: GAP, height: gateBottom - top }, prims2, `Gate after ${title}: ${passed ? 'passed' : 'open'}${gateNote ? ', ' + gateNote : ''}`));
+        }
+    });
+    // Entries in no phase are listed under the picture.
+    result.unplaced.forEach((e, i) => {
+        const entry = byKey.get(e.key); if (!entry) return;
+        const y = bottom + 28 + i * 22, text = e.title + ' (no phase)';
+        out.push(changed(entry, { x: left, y: y - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', line_, 1.2), label(text, left + 16, y, 13, ink)], e.title));
+    });
+    // A container that names no phase, an unknown one or a second one for a phase is not a phase: it is listed at the foot of the picture.
+    containers.filter(c => !Array.from(claimed.values()).includes(refKey(c.definition.ref))).forEach((c, i) => {
+        const written = typeof setting(c).phase === 'string' ? (setting(c).phase as string).trim() : '';
+        const y = bottom + 28 + (result.unplaced.length + i) * 22, text = titleOf(c.definition.record) + (!written ? ' (no phase set)' : (DMAIC_PHASES as readonly string[]).includes(written) ? ' (a second ' + written + ' phase)' : ' (not a DMAIC phase)');
+        out.push(changed(c, { x: left, y: y - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', '#dc2626', 1.2), label(text, left + 16, y, 13, ink)], titleOf(c.definition.record)));
+    });
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: xOf(DMAIC_PHASES.length - 1) + COL + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
         noteY += b.height + 20;
         out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
     }
@@ -2217,6 +2333,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(sipoc(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pdca.cycle@1')
         return { entries: resolvedText(pdcaCycle(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'dmaic.project@1')
+        return { entries: resolvedText(dmaicProject(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'incident.timeline@1')
         return { entries: resolvedText(incidentTimeline(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')

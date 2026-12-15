@@ -12529,6 +12529,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "dmaic.project@1",
             "pdca.cycle@1",
             "sipoc.table@1",
             "incident.timeline@1",
@@ -43434,6 +43435,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "dmaic.project@1",
             "pdca.cycle@1",
             "sipoc.table@1",
             "incident.timeline@1",
@@ -48205,6 +48207,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "dmaic.project@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_dmaic.project@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -61644,6 +61685,9 @@
         },
         "x_pdca": {
           "$ref": "#/$defs/meta_x_pdca_object"
+        },
+        "x_dmaic": {
+          "$ref": "#/$defs/meta_x_dmaic_object"
         }
       },
       "required": [],
@@ -62681,6 +62725,9 @@
         },
         "x_pdca": {
           "$ref": "#/$defs/partial_meta_x_pdca_object"
+        },
+        "x_dmaic": {
+          "$ref": "#/$defs/partial_meta_x_dmaic_object"
         }
       },
       "required": [],
@@ -94175,6 +94222,9 @@
         },
         "x_pdca": {
           "$ref": "#/$defs/meta_x_pdca_container"
+        },
+        "x_dmaic": {
+          "$ref": "#/$defs/meta_x_dmaic_container"
         }
       },
       "required": [],
@@ -94242,6 +94292,9 @@
         },
         "x_pdca": {
           "$ref": "#/$defs/partial_meta_x_pdca_container"
+        },
+        "x_dmaic": {
+          "$ref": "#/$defs/partial_meta_x_dmaic_container"
         }
       },
       "required": [],
@@ -229822,6 +229875,151 @@
           ]
         },
         "decision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_dmaic.project@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_dmaic_container": {
+      "type": "object",
+      "properties": {
+        "phase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gate": {
+          "type": "string",
+          "enum": [
+            "open",
+            "passed"
+          ]
+        },
+        "gate_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_dmaic_container": {
+      "type": "object",
+      "properties": {
+        "phase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gate": {
+          "type": "string",
+          "enum": [
+            "open",
+            "passed"
+          ]
+        },
+        "gate_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_dmaic_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "artifact",
+            "measure",
+            "analysis",
+            "action",
+            "evidence"
+          ]
+        },
+        "baseline": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "target": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_dmaic_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "artifact",
+            "measure",
+            "analysis",
+            "action",
+            "evidence"
+          ]
+        },
+        "baseline": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "target": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
           "type": "string",
           "minLength": 1
         }

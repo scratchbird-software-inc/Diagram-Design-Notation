@@ -10,6 +10,7 @@ import { computeLoad } from './resource-load.js';
 import { computeIncident } from './incident.js';
 import { computeSipoc } from './sipoc.js';
 import { computePdca } from './pdca.js';
+import { computeDmaic } from './dmaic.js';
 import { computeLineage } from './lineage.js';
 const object = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
 const array = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
@@ -350,6 +351,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const containers = nodes.filter(n => role(n) === 'container').map(c => ({ key: key(c), title: text(c.record.title) || text(c.record.name), stage: object(meta(c, 'x_pdca')).stage, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }));
         const found = computePdca(containers, entries.map(n => { const x = object(meta(n, 'x_pdca')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note, measure: x.measure, target: x.target, observed: x.observed, direction: x.direction, decision: x.decision }; }));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, (f.code === 'DDN-PDCA-STAGE' && !(f.incomplete && !review)) || f.code === 'DDN-PDCA-NUMBER' ? 'error' : 'warning');
+    }
+    if (profileId === 'dmaic.project@1') {
+        // Five phases, each named once (a missing name is a warning while drafting, an error in a review); a phase has entries; baseline and target are numbers; a passed gate does not follow an open one and has something to review (the placing is in dmaic.ts).
+        const entries = nodes.filter(n => role(n) === 'object'), byKey = new Map(nodes.map(n => [key(n), n] as const));
+        const containers = nodes.filter(n => role(n) === 'container').map(c => { const x = object(meta(c, 'x_dmaic')); return { key: key(c), title: text(c.record.title) || text(c.record.name), phase: x.phase, gate: x.gate, gateNote: x.gate_note, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; });
+        const found = computeDmaic(containers, entries.map(n => { const x = object(meta(n, 'x_dmaic')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note, kind: x.kind, baseline: x.baseline, target: x.target, unit: x.unit }; }));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, (f.code === 'DDN-DMAIC-PHASE' && !(f.incomplete && !review)) || f.code === 'DDN-DMAIC-NUMBER' ? 'error' : 'warning');
     }
     if (profileId === 'kanban.board@1') {
         // A card is in one column; a column holds no more cards than its WIP limit; a card in no column is listed under the board.
