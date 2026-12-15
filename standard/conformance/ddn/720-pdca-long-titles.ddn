@@ -1,0 +1,105 @@
+version ddn-next-1
+
+element "conf::sp" as "container"
+    with
+        id "conf::sp"
+        title "plan"
+        metadata
+            x_pdca
+                stage "plan"
+        members
+            item
+                id "conf::p1"
+
+element "conf::sd" as "container"
+    with
+        id "conf::sd"
+        title "do"
+        metadata
+            x_pdca
+                stage "do"
+        members
+            item
+                id "conf::d1"
+
+element "conf::sc" as "container"
+    with
+        id "conf::sc"
+        title "check"
+        metadata
+            x_pdca
+                stage "check"
+        members
+            item
+                id "conf::c1"
+
+element "conf::sa" as "container"
+    with
+        id "conf::sa"
+        title "act"
+        metadata
+            x_pdca
+                stage "act"
+        members
+            item
+                id "conf::a1"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Can a second check-in desk, staffed by the same two people, cut the morning wait for patients who arrive without an appointment?"
+        metadata
+            x_pdca
+                note "Today the wait is about twelve minutes and the queue reaches the door"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Opened a second check-in desk between eight and ten in the morning for two weeks and wrote down every wait"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Average wait in the morning for patients who arrive without an appointment"
+        metadata
+            x_pdca
+                measure "Minutes from arrival at the front door to being seen by a member of the clinic staff"
+                target 8
+                observed 6.5
+                direction "lower"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Keep the second check-in desk open in the mornings and add a sign that says which desk to use"
+        metadata
+            x_pdca
+                decision "adapt"
+                note "Review again after the winter holidays"
+
+view "view" as "pdca.cycle@1"
+    with
+        id "view"
+        title "Long titles, notes and measures wrap at spaces; the boxes and the rows grow with them"
+        selection
+            include
+                item
+                    id "conf::sp"
+                item
+                    id "conf::sd"
+                item
+                    id "conf::sc"
+                item
+                    id "conf::sa"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::a1"
+        projection
+            options
+        background
+            color "#ffffff"

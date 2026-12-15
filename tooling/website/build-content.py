@@ -463,6 +463,7 @@ RENDERING = [
         ('rendering-lineage.md', 'lineage', 'Dataset lineage: datasets, and arrows drawn by how sure each link is.'),
         ('rendering-incident.md', 'incident', 'Incident timeline: entries in time order, a kind badge, a state marker and a summary.'),
         ('rendering-sipoc.md', 'sipoc', 'SIPOC table: five fixed columns, a numbered chain of steps and links between neighbouring columns.'),
+        ('rendering-pdca.md', 'pdca', 'PDCA cycle: four stages in a loop, four arrows, and a met or not met mark on measured entries.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
         ('rendering-trees.md', 'trees', 'Organisation, work breakdown, family, fault and event trees, and event modeling.'),
