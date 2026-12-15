@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "Source table"
+        metadata
+            x_lineage
+                kind "source"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "Derived table"
+
+relation "conf::r1" as "derives"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_lineage
+                source "Data team wiki"
+                extracted "2026-02-15"
+                confidence "declared"
+
+view "view" as "lineage.dataset@1"
+    with
+        id "view"
+        title "A link with a source and a day but no transform: the small text stands alone"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "Source table"
+        metadata
+            x_lineage
+                kind "source"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "Derived table"
+
+relation "conf::r1" as "derives"
+    with
+        id "conf::r1"
+        title "copied nightly"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_lineage
+                confidence "observed"
+
+view "view" as "lineage.dataset@1"
+    with
+        id "view"
+        title "With no transform, the connector's own title is the caption"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

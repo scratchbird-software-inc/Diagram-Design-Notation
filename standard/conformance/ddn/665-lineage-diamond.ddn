@@ -1,0 +1,98 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "Orders export"
+        metadata
+            x_lineage
+                kind "source"
+
+element "conf::v" as "dataset"
+    with
+        id "conf::v"
+        title "Web visits"
+        metadata
+            x_lineage
+                kind "source"
+
+element "conf::j" as "dataset"
+    with
+        id "conf::j"
+        title "Orders with visits"
+
+element "conf::r" as "dataset"
+    with
+        id "conf::r"
+        title "Revenue report"
+        metadata
+            x_lineage
+                kind "output"
+
+relation "conf::r1" as "derives"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::j"
+        metadata
+            x_lineage
+                transform "Join on customer"
+                confidence "declared"
+
+relation "conf::r2" as "derives"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::v"
+            item
+                definition
+                    id "conf::j"
+        metadata
+            x_lineage
+                transform "Match by session"
+                confidence "inferred"
+
+relation "conf::r3" as "derives"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::j"
+            item
+                definition
+                    id "conf::r"
+        metadata
+            x_lineage
+                transform "Sum by month"
+                confidence "observed"
+
+view "view" as "lineage.dataset@1"
+    with
+        id "view"
+        title "Two sources flowing into one dataset"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::v"
+                item
+                    id "conf::j"
+                item
+                    id "conf::r"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        background
+            color "#ffffff"

@@ -1,0 +1,732 @@
+{
+ "case": "668-lineage-inferred",
+ "title": "An arrow whose link is inferred: a dotted line",
+ "rules": [
+  "rendering-lineage"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 760,
+    "height": 256
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 760,
+      "height": 256
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / lineage.dataset@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "An arrow whose link is inferred: a dotted line",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,226H740",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "lineage.dataset@1",
+       "x": 20,
+       "y": 244,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "relations",
+   "bounds": {
+    "x": 262,
+    "y": 64,
+    "width": 236,
+    "height": 64
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    10
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M280,100L480,100",
+     "paint": {
+      "fill": "none",
+      "stroke": "#86415D",
+      "stroke-width": 2.5,
+      "stroke-dasharray": "2 3"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M480,100L467,107L467,93Z",
+     "paint": {
+      "fill": "#86415D",
+      "stroke": "#86415D",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 342.4,
+      "y": 72,
+      "width": 75.2,
+      "height": 20
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "none",
+      "stroke-width": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Copy rows",
+       "x": 346.4,
+       "y": 87,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::a",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 74,
+    "width": 248,
+    "height": 72
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    10
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M37,64H275Q280,64 280,69V131Q280,136 275,136H37Q32,136 32,131V69Q32,64 37,64Z",
+     "paint": {
+      "fill": "#EBF5F5",
+      "stroke": "#006D77",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M45.167 78.75c0 1.312 2.836 2.375 6.333 2.375s6.333 -1.063 6.333 -2.375s-2.836 -2.375 -6.333 -2.375s-6.333 1.063 -6.333 2.375",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M45.167 78.75v4.75c0 1.312 2.836 2.375 6.333 2.375c0.166 0 0.332 -0.002 0.496 -0.008",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M57.833 83.104v-4.354",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M45.167 83.5v4.75c0 1.312 2.836 2.375 6.333 2.375",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M55.459 89.042a1.583 1.583 0 1 0 3.167 0a1.583 1.583 0 1 0 -3.167 0",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M57.042 86.271v1.188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M57.042 90.625v1.188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M59.442 87.656l-1.028 0.594",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M55.672 89.833l-1.029 0.594",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M54.643 87.656l1.029 0.594",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M58.414 89.833l1.029 0.594",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "LOGICAL",
+       "x": 42,
+       "y": 111,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 9,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DATASET",
+       "x": 42,
+       "y": 122,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 9,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Source table",
+       "x": 198.48,
+       "y": 105,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 270,
+      "y": 60,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#fff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M221,56H252Q260,56 260,64V64Q260,72 252,72H221Q213,72 213,64V64Q213,56 221,56Z",
+     "paint": {
+      "fill": "#dcfce7",
+      "stroke": "#15803d",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "source",
+       "x": 236.5,
+       "y": 68,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::b",
+   "layer": "content",
+   "bounds": {
+    "x": 480,
+    "y": 74,
+    "width": 248,
+    "height": 72
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    10
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M485,64H723Q728,64 728,69V131Q728,136 723,136H485Q480,136 480,131V69Q480,64 485,64Z",
+     "paint": {
+      "fill": "#EBF5F5",
+      "stroke": "#006D77",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M493.167 78.75c0 1.312 2.836 2.375 6.333 2.375s6.333 -1.063 6.333 -2.375s-2.836 -2.375 -6.333 -2.375s-6.333 1.063 -6.333 2.375",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M493.167 78.75v4.75c0 1.312 2.836 2.375 6.333 2.375c0.166 0 0.332 -0.002 0.496 -0.008",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M505.833 83.104v-4.354",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M493.167 83.5v4.75c0 1.312 2.836 2.375 6.333 2.375",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M503.459 89.042a1.583 1.583 0 1 0 3.167 0a1.583 1.583 0 1 0 -3.167 0",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M505.042 86.271v1.188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M505.042 90.625v1.188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M507.442 87.656l-1.028 0.594",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M503.672 89.833l-1.029 0.594",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M502.643 87.656l1.029 0.594",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M506.414 89.833l1.029 0.594",
+     "paint": {
+      "fill": "none",
+      "stroke": "#006D77",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "LOGICAL",
+       "x": 490,
+       "y": 111,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 9,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DATASET",
+       "x": 490,
+       "y": 122,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 9,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Derived table",
+       "x": 646.48,
+       "y": 105,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 718,
+      "y": 60,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#fff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 170,
+    "width": 451.25,
+    "height": 24
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    10
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Confidence:",
+       "x": 32,
+       "y": 174,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M125.15,170L161.15,170",
+     "paint": {
+      "fill": "none",
+      "stroke": "#86415D",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "observed",
+       "x": 167.15,
+       "y": 174,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M246.35,170L282.35,170",
+     "paint": {
+      "fill": "none",
+      "stroke": "#86415D",
+      "stroke-width": 2.5,
+      "stroke-dasharray": "6 4"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "declared",
+       "x": 288.35,
+       "y": 174,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M364.8,170L400.8,170",
+     "paint": {
+      "fill": "none",
+      "stroke": "#86415D",
+      "stroke-width": 2.5,
+      "stroke-dasharray": "2 3"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "inferred",
+       "x": 406.8,
+       "y": 174,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -892,4 +892,23 @@ loadView('load-empty', 'No assignments and no range: a line says what to add', [
 add('load-note', 'A note stands to the right of the picture', ['rendering-resource-load'], { profile: 'resource.load@1', elements: [...TEAM, el('n1', 'note', 'Capacity is agreed hours')], view: { projection: { options: {} } } });
 loadView('load-dark', 'The load picture under the night theme', TEAM); theme('night');
 
+// 48. Dataset lineage (rendering-lineage): where data came from, from the datasets and the links the author wrote.
+const dset = (id, title, x = {}) => el(id, 'dataset', title, Object.keys(x).length ? { def: { metadata: { x_lineage: x } } } : {});
+const derive = (id, from, to, title, x = {}) => rel(id, 'derives', from, to, title, Object.keys(x).length ? { def: { metadata: { x_lineage: x } } } : {});
+const lineageView = (slug, title, elements, relations) => add(slug, title, ['rendering-lineage'], { profile: 'lineage.dataset@1', elements, relations });
+const CHAIN = [dset('a', 'Orders export', { kind: 'source', version: '2026-03', owner: 'Sales operations' }), dset('b', 'Clean orders'), dset('c', 'Monthly report', { kind: 'output', owner: 'Finance' })];
+const CHAIN_LINKS = [derive('r1', 'a', 'b', '', { transform: 'Remove test orders', confidence: 'observed' }), derive('r2', 'b', 'c', '', { transform: 'Sum by month', confidence: 'observed' })];
+lineageView('lineage-chain', 'A chain from a source through a derived dataset to an output, with version and owner', CHAIN, CHAIN_LINKS);
+lineageView('lineage-diamond', 'Two sources flowing into one dataset', [dset('a', 'Orders export', { kind: 'source' }), dset('v', 'Web visits', { kind: 'source' }), dset('j', 'Orders with visits'), dset('r', 'Revenue report', { kind: 'output' })], [derive('r1', 'a', 'j', '', { transform: 'Join on customer', confidence: 'declared' }), derive('r2', 'v', 'j', '', { transform: 'Match by session', confidence: 'inferred' }), derive('r3', 'j', 'r', '', { transform: 'Sum by month', confidence: 'observed' })]);
+for (const confidence of ['observed', 'declared', 'inferred'])
+    lineageView('lineage-' + confidence, `An arrow whose link is ${confidence}: ${confidence === 'observed' ? 'a solid line' : confidence === 'declared' ? 'a dashed line' : 'a dotted line'}`, [dset('a', 'Source table', { kind: 'source' }), dset('b', 'Derived table')], [derive('r1', 'a', 'b', '', { transform: 'Copy rows', confidence })]);
+lineageView('lineage-detail', 'A link with a transform, the day it was recorded and where the claim comes from', [dset('a', 'Source table', { kind: 'source' }), dset('b', 'Derived table')], [derive('r1', 'a', 'b', '', { transform: 'Remove test orders', source: 'Nightly job log', extracted: '2026-03-01', confidence: 'observed' })]);
+lineageView('lineage-source-only', 'A link with a source and a day but no transform: the small text stands alone', [dset('a', 'Source table', { kind: 'source' }), dset('b', 'Derived table')], [derive('r1', 'a', 'b', ' ', { source: 'Data team wiki', extracted: '2026-02-15', confidence: 'declared' })]);
+lineageView('lineage-title-fallback', 'With no transform, the connector\'s own title is the caption', [dset('a', 'Source table', { kind: 'source' }), dset('b', 'Derived table')], [derive('r1', 'a', 'b', 'copied nightly', { confidence: 'observed' })]);
+lineageView('lineage-no-confidence', 'A link with no confidence: its own line, and a fourth entry in the key', [dset('a', 'Source table', { kind: 'source' }), dset('b', 'Derived table'), dset('c', 'Report', { kind: 'output' })], [derive('r1', 'a', 'b', '', { transform: 'Copy rows', confidence: 'observed' }), derive('r2', 'b', 'c', '', { transform: 'Sum by month' })]);
+lineageView('lineage-cycle', 'Datasets derived from one another are an error; they stay together in one column', [dset('a', 'Orders'), dset('b', 'Invoices'), dset('c', 'Payments')], [derive('r1', 'a', 'b', '', { transform: 'Bill', confidence: 'declared' }), derive('r2', 'b', 'c', '', { transform: 'Pay', confidence: 'declared' }), derive('r3', 'c', 'a', '', { transform: 'Reconcile', confidence: 'declared' })]);
+lineageView('lineage-error-date', 'A day that is not a real day is an error; the text is drawn as written', [dset('a', 'Source table', { kind: 'source' }), dset('b', 'Derived table')], [derive('r1', 'a', 'b', '', { transform: 'Copy rows', extracted: '2026-02-30', confidence: 'observed' })]);
+lineageView('lineage-orphan', 'A dataset with no links is drawn alone, in the first column', [...CHAIN, dset('d', 'Unused extract')], CHAIN_LINKS);
+lineageView('lineage-dark', 'The lineage picture under the night theme', CHAIN, CHAIN_LINKS); theme('night');
+
 export default cases;

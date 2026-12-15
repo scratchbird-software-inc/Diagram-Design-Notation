@@ -1,0 +1,43 @@
+version ddn-next-1
+
+view lineage as lineage.dataset@1
+    with
+        id "lineage"
+        title "Where the monthly revenue report comes from"
+    element Orders as dataset : Orders export
+        with
+            metadata.x_lineage.kind source
+            metadata.x_lineage.version "2026-03"
+            metadata.x_lineage.owner "Sales operations"
+    element Visits as dataset : Web visits
+        with
+            metadata.x_lineage.kind source
+            metadata.x_lineage.owner Marketing
+    element Clean as dataset : Clean orders
+    element Joined as dataset : Orders with visits
+    element Report as dataset : Monthly revenue report
+        with
+            metadata.x_lineage.kind output
+            metadata.x_lineage.owner Finance
+    connect Orders to Clean as derives
+        with
+            metadata.x_lineage.transform "Remove test orders"
+            metadata.x_lineage.source "Nightly job log"
+            metadata.x_lineage.extracted "2026-03-01"
+            metadata.x_lineage.confidence observed
+    connect Clean to Joined as derives
+        with
+            metadata.x_lineage.transform "Join on customer"
+            metadata.x_lineage.source "Data team wiki"
+            metadata.x_lineage.extracted "2026-02-15"
+            metadata.x_lineage.confidence declared
+    connect Visits to Joined as derives
+        with
+            metadata.x_lineage.transform "Match by session"
+            metadata.x_lineage.confidence inferred
+    connect Joined to Report as derives
+        with
+            metadata.x_lineage.transform "Sum by month"
+            metadata.x_lineage.source "Query log"
+            metadata.x_lineage.extracted "2026-03-01"
+            metadata.x_lineage.confidence observed

@@ -75,7 +75,7 @@
 | kanban.board@1 | graph | MT01 | {} |
 | flow.metrics@1 | graph | MT01 | {} |
 | resource.load@1 | graph | MT01 | {} |
-| lineage.dataset@1 | graph | MT01 | {} |
+| lineage.dataset@1 | graph | MT01 | {"layout.gap":{"kind":"literal","value":200}} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
