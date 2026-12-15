@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/dmaic.project@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "dmaic.project@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/pdca.cycle@1",
       "dependencies": [
         "rules-common"
@@ -2251,6 +2261,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "dmaic.project@1",
     "pdca.cycle@1",
     "sipoc.table@1",
     "incident.timeline@1",

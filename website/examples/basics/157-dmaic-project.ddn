@@ -1,0 +1,67 @@
+version ddn-next-1
+
+view project as dmaic.project@1
+    with
+        id "project"
+        title "Fewer late deliveries"
+    element Define as container : Define
+        with
+            metadata.x_dmaic.phase define
+            metadata.x_dmaic.gate passed
+            metadata.x_dmaic.gate_note "Sponsor reviewed, 4 March"
+        element Charter as object : Project charter
+            with
+                metadata.x_dmaic.kind artifact
+                metadata.x_dmaic.note "Goal: cut late deliveries by a third"
+        element Complaints as object : Customer complaints
+            with
+                metadata.x_dmaic.kind evidence
+                metadata.x_dmaic.note "Late arrivals are the top complaint"
+    element Measure as container : Measure
+        with
+            metadata.x_dmaic.phase measure
+            metadata.x_dmaic.gate passed
+            metadata.x_dmaic.gate_note "Data checked, 18 March"
+        element Delay as object : Average delay per delivery
+            with
+                metadata.x_dmaic.kind measure
+                metadata.x_dmaic.baseline 12.5
+                metadata.x_dmaic.target 8
+                metadata.x_dmaic.unit min
+        element Logs as object : Two weeks of delivery logs
+            with
+                metadata.x_dmaic.kind evidence
+    element Analyze as container : Analyze
+        with
+            metadata.x_dmaic.phase analyze
+            metadata.x_dmaic.gate passed
+            metadata.x_dmaic.gate_note "Findings reviewed, 1 April"
+        element Docks as object : Delays grouped by loading dock
+            with
+                metadata.x_dmaic.kind analysis
+        element Dock3 as object : Dock 3 holds most late loads
+            with
+                metadata.x_dmaic.kind evidence
+                metadata.x_dmaic.note "Only one person loads it"
+    element Improve as container : Improve
+        with
+            metadata.x_dmaic.phase improve
+            metadata.x_dmaic.gate open
+        element Loader as object : Add a second loader at dock 3
+            with
+                metadata.x_dmaic.kind action
+        element Pilot as object : Delay during the pilot
+            with
+                metadata.x_dmaic.kind measure
+                metadata.x_dmaic.baseline 12.5
+                metadata.x_dmaic.target 8
+                metadata.x_dmaic.unit min
+    element Control as container : Control
+        with
+            metadata.x_dmaic.phase control
+        element Check as object : Check late deliveries every week
+            with
+                metadata.x_dmaic.kind action
+        element Plan as object : Control plan
+            with
+                metadata.x_dmaic.kind artifact
