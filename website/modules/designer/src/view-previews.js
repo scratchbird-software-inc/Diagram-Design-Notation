@@ -81,6 +81,7 @@ const profiles = {
     'lineage.dataset@1': ['lineage'],
     'incident.timeline@1': ['incident'],
     'sipoc.table@1': ['sipoc'],
+    'pdca.cycle@1': ['pdca'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -536,6 +537,14 @@ function preview(document, example) {
         }
         case 'sipoc': {
             [0, 1, 2, 3, 4].forEach(i => { rect(6 + i * 30, 8, 26, 12, muted, 1); [0, 1, 2].forEach(j => rect(6 + i * 30, 26 + j * 20, 26, 14, colours[i % 4], 1)); });
+            break;
+        }
+        case 'pdca': {
+            [[16, 8], [96, 8], [96, 58], [16, 58]].forEach(([x, y], i) => rect(x, y, 48, 30, colours[i], 3));
+            arrow(64, 23, 96, 23);
+            arrow(120, 38, 120, 58);
+            arrow(96, 73, 64, 73);
+            arrow(40, 58, 40, 38);
             break;
         }
         case 'kanban': {

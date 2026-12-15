@@ -33,3 +33,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **SIPOC table (added with `sipoc.table@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.sipoc.table@1.name` and `.summary` ("Tableau SIPOC", "SIPOC-Tabelle", "Tabla SIPOC", "SIPOC 表" are the drafter's choices), and the changed counts `c.a811e3ad` (171 bounded profiles), `c.eb27fa0b` (171 adopted profiles) and `c.55487271` / `c.a771400c` (706 test cases). The five column headings of the drawing (Suppliers, Inputs, Process, Outputs, Customers) are fixed English words in the picture and are not yet translated.
+
+**PDCA cycle (added with `pdca.cycle@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.pdca.cycle@1.name` and `.summary` ("Cycle PDCA", "PDCA-Zyklus", "Ciclo PDCA", "PDCAサイクル" are the drafter's choices), and the changed counts `c.80559025` (172 bounded profiles), `c.be4d84a8` (172 adopted profiles) and `c.12ed8779` / `c.34af385c` (722 test cases). The words drawn inside the picture (the stage titles Plan, Do, Check, Study and Act, `met`, `not met`, `Target`, `observed`, `(lower is better)`, `None written` and `next cycle`) are fixed English words and are not yet translated.

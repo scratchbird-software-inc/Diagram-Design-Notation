@@ -8,6 +8,7 @@ import { computeFlow } from './flow-metrics.js';
 import { computeLoad } from './resource-load.js';
 import { computeIncident } from './incident.js';
 import { computeSipoc } from './sipoc.js';
+import { computePdca } from './pdca.js';
 import { computeLineage } from './lineage.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
@@ -636,6 +637,14 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const targets = new Map([...byKey].map(([k, n]) => [k, n.ref]).concat(links.map(l => [key(l.item), l.item.ref])));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.code === 'DDN-SIPOC-COLUMN' && !(f.incomplete && !review) ? 'error' : 'warning');
+    }
+    if (profileId === 'pdca.cycle@1') {
+        // Four stages, each named once (a missing name is a warning while drafting, an error in a review); a stage has entries; a Check entry has a target and an observed value together, both numbers; an Act decision is adopt, adapt or abandon (the placing is in pdca.ts).
+        const entries = nodes.filter(n => role(n) === 'object'), byKey = new Map(nodes.map(n => [key(n), n]));
+        const containers = nodes.filter(n => role(n) === 'container').map(c => ({ key: key(c), title: text(c.record.title) || text(c.record.name), stage: object(meta(c, 'x_pdca')).stage, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }));
+        const found = computePdca(containers, entries.map(n => { const x = object(meta(n, 'x_pdca')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note, measure: x.measure, target: x.target, observed: x.observed, direction: x.direction, decision: x.decision }; }));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, (f.code === 'DDN-PDCA-STAGE' && !(f.incomplete && !review)) || f.code === 'DDN-PDCA-NUMBER' ? 'error' : 'warning');
     }
     if (profileId === 'kanban.board@1') {
         // A card is in one column; a column holds no more cards than its WIP limit; a card in no column is listed under the board.

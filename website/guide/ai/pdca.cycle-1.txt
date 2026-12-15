@@ -1,0 +1,41 @@
+DDN RECIPE pdca.cycle@1: PDCA cycle
+USE FOR: What did we plan, do, check and decide in one turn of an improvement cycle?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Cycle as pdca.cycle@1
+    with
+        projection.options.variant pdca
+    element Plan as container : Plan
+        with
+            metadata.x_pdca.stage plan
+        element Question as object : Can a second desk cut the morning wait?
+    element Do as container : Do
+        with
+            metadata.x_pdca.stage do
+        element Desk as object : Opened a second desk for two weeks
+    element Check as container : Check
+        with
+            metadata.x_pdca.stage check
+        element Wait as object : Average wait
+            with
+                metadata.x_pdca.measure "Minutes"
+                metadata.x_pdca.target 8
+                metadata.x_pdca.observed 6.5
+                metadata.x_pdca.direction lower
+    element Act as container : Act
+        with
+            metadata.x_pdca.stage act
+        element Keep as object : Keep the second desk
+            with
+                metadata.x_pdca.decision adopt
+
+NOTES:
+- Four containers with x_pdca.stage plan, do, check or act, drawn as a loop. Entries are `object` elements indented under their stage. Optional x_pdca.note.
+- Variant pdsa titles the third stage Study (the stage value stays check).
+- Only Check entries use measure, target, observed (numbers) and direction (higher or lower): both numbers give met or not met.
+- Only Act entries use decision: adopt, adapt or abandon.
+- Left out: several cycles, statistics, run charts, DMAIC, 8D.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
