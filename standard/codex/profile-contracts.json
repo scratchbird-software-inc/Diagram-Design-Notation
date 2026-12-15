@@ -558015,7 +558015,12 @@
     "implementation_state": "Added 2026-12 (catalogue C090): profile contract, x_lineage metadata on datasets and derives links, layered lineage drawing with a line style for each confidence.",
     "baseline_path_base": "../2026-10-profile-contracts/",
     "projection_schema": "profile_lineage.dataset@1",
-    "defaults": {},
+    "defaults": {
+      "layout.gap": {
+        "kind": "literal",
+        "value": 200
+      }
+    },
     "property_bindings": [
       "P00002",
       "P00009",

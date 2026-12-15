@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "Source table"
+        metadata
+            x_lineage
+                kind "source"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "Derived table"
+
+relation "conf::r1" as "derives"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_lineage
+                transform "Copy rows"
+                extracted "2026-02-30"
+                confidence "observed"
+
+view "view" as "lineage.dataset@1"
+    with
+        id "view"
+        title "A day that is not a real day is an error; the text is drawn as written"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

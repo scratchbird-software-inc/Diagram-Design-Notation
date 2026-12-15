@@ -1992,6 +1992,18 @@
       "name": "Resource load",
       "summary": "Shows who is booked when, and where anyone is booked for more than they can do.",
       "third": "sketch"
+    },
+    {
+      "id": "lineage.dataset@1",
+      "title": "Where the monthly revenue report comes from",
+      "entry": "examples/basics/153-dataset-lineage.ddn",
+      "view": "lineage",
+      "svg": "gallery/profiles/lineage-dataset-1.svg",
+      "description": "lineage.dataset@1: five datasets from two sources to one report, with a line style for each level of confidence and the day and source of each link.",
+      "audience": "proc",
+      "name": "Dataset lineage",
+      "summary": "Shows where data came from, and how sure we are about each step.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8020,10 +8032,10 @@
     }
   ],
   "counts": {
-    "profiles": 166,
+    "profiles": 167,
     "sheets": 9,
-    "entries": 206,
-    "views": 518,
+    "entries": 207,
+    "views": 519,
     "audiences": 7
   },
   "audiences": [

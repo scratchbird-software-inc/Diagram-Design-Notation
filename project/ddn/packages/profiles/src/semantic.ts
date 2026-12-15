@@ -7,6 +7,7 @@ import { projectionDiagnostics, projectionRows } from './projection-rules.js';
 import { parseRailroad, railroadReferences } from './railroad.js';
 import { computeFlow } from './flow-metrics.js';
 import { computeLoad } from './resource-load.js';
+import { computeLineage } from './lineage.js';
 const object = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
 const array = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
 const text = (v: unknown): string => typeof v === 'string' ? v : '';
@@ -318,6 +319,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const loose = nodes.filter(n => role(n) === 'object' && !owned.has(key(n))).map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name) }));
         const options = (name: string) => getPath(view.record, 'projection.options.' + name);
         for (const f of computeLoad(resources, loose, options('bucket'), options('range_start'), options('range_end')).issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-LOAD-DATES' && !(f.incomplete && !review) ? 'error' : 'warning');
+    }
+    if (profileId === 'lineage.dataset@1') {
+        // No dataset is derived from itself; a link says how sure it is (missing is a warning while drafting, an error in a review); the extracted day is real; a dataset with no links is a warning (the figures are in lineage.ts).
+        const datasets = nodes.filter(n => role(n) === 'dataset'), byKey = new Map(datasets.map(n => [key(n), n] as const));
+        const found = computeLineage(datasets.map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name) })), links.filter(l => role(l.item) === 'derives' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => { const x = object(meta(l.item, 'x_lineage')); return { key: key(l.item), from: key(l.from), to: key(l.to), extracted: x.extracted, confidence: x.confidence }; }));
+        const targets = new Map<string, Ref>([...datasets.map(n => [key(n), n.ref] as const), ...links.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.code === 'DDN-LINEAGE-ORPHAN' || (f.code === 'DDN-LINEAGE-CONFIDENCE' && f.incomplete && !review) ? 'warning' : 'error');
     }
     if (profileId === 'kanban.board@1') {
         // A card is in one column; a column holds no more cards than its WIP limit; a card in no column is listed under the board.

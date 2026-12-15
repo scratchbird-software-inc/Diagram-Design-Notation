@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "Source table"
+        metadata
+            x_lineage
+                kind "source"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "Derived table"
+
+element "conf::c" as "dataset"
+    with
+        id "conf::c"
+        title "Report"
+        metadata
+            x_lineage
+                kind "output"
+
+relation "conf::r1" as "derives"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_lineage
+                transform "Copy rows"
+                confidence "observed"
+
+relation "conf::r2" as "derives"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_lineage
+                transform "Sum by month"
+
+view "view" as "lineage.dataset@1"
+    with
+        id "view"
+        title "A link with no confidence: its own line, and a fourth entry in the key"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        background
+            color "#ffffff"

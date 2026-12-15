@@ -1,0 +1,82 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "Orders"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "Invoices"
+
+element "conf::c" as "dataset"
+    with
+        id "conf::c"
+        title "Payments"
+
+relation "conf::r1" as "derives"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_lineage
+                transform "Bill"
+                confidence "declared"
+
+relation "conf::r2" as "derives"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_lineage
+                transform "Pay"
+                confidence "declared"
+
+relation "conf::r3" as "derives"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_lineage
+                transform "Reconcile"
+                confidence "declared"
+
+view "view" as "lineage.dataset@1"
+    with
+        id "view"
+        title "Datasets derived from one another are an error; they stay together in one column"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        background
+            color "#ffffff"

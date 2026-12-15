@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "Source table"
+        metadata
+            x_lineage
+                kind "source"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "Derived table"
+
+relation "conf::r1" as "derives"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_lineage
+                transform "Remove test orders"
+                source "Nightly job log"
+                extracted "2026-03-01"
+                confidence "observed"
+
+view "view" as "lineage.dataset@1"
+    with
+        id "view"
+        title "A link with a transform, the day it was recorded and where the claim comes from"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

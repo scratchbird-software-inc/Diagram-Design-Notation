@@ -1,0 +1,81 @@
+version ddn-next-1
+
+element "conf::a" as "dataset"
+    with
+        id "conf::a"
+        title "Orders export"
+        metadata
+            x_lineage
+                kind "source"
+                version "2026-03"
+                owner "Sales operations"
+
+element "conf::b" as "dataset"
+    with
+        id "conf::b"
+        title "Clean orders"
+
+element "conf::c" as "dataset"
+    with
+        id "conf::c"
+        title "Monthly report"
+        metadata
+            x_lineage
+                kind "output"
+                owner "Finance"
+
+element "conf::d" as "dataset"
+    with
+        id "conf::d"
+        title "Unused extract"
+
+relation "conf::r1" as "derives"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_lineage
+                transform "Remove test orders"
+                confidence "observed"
+
+relation "conf::r2" as "derives"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_lineage
+                transform "Sum by month"
+                confidence "observed"
+
+view "view" as "lineage.dataset@1"
+    with
+        id "view"
+        title "A dataset with no links is drawn alone, in the first column"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        background
+            color "#ffffff"

@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 663,
+ "count": 676,
  "cases": [
   {
    "name": "001-card-short",
@@ -5316,6 +5316,110 @@
     "rendering-resource-load"
    ],
    "items": 12
+  },
+  {
+   "name": "664-lineage-chain",
+   "title": "A chain from a source through a derived dataset to an output, with version and owner",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 7
+  },
+  {
+   "name": "665-lineage-diamond",
+   "title": "Two sources flowing into one dataset",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 9
+  },
+  {
+   "name": "666-lineage-observed",
+   "title": "An arrow whose link is observed: a solid line",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 5
+  },
+  {
+   "name": "667-lineage-declared",
+   "title": "An arrow whose link is declared: a dashed line",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 5
+  },
+  {
+   "name": "668-lineage-inferred",
+   "title": "An arrow whose link is inferred: a dotted line",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 5
+  },
+  {
+   "name": "669-lineage-detail",
+   "title": "A link with a transform, the day it was recorded and where the claim comes from",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 5
+  },
+  {
+   "name": "670-lineage-source-only",
+   "title": "A link with a source and a day but no transform: the small text stands alone",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 5
+  },
+  {
+   "name": "671-lineage-title-fallback",
+   "title": "With no transform, the connector's own title is the caption",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 5
+  },
+  {
+   "name": "672-lineage-no-confidence",
+   "title": "A link with no confidence: its own line, and a fourth entry in the key",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 7
+  },
+  {
+   "name": "673-lineage-cycle",
+   "title": "Datasets derived from one another are an error; they stay together in one column",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 8
+  },
+  {
+   "name": "674-lineage-error-date",
+   "title": "A day that is not a real day is an error; the text is drawn as written",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 5
+  },
+  {
+   "name": "675-lineage-orphan",
+   "title": "A dataset with no links is drawn alone, in the first column",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 8
+  },
+  {
+   "name": "676-lineage-dark",
+   "title": "The lineage picture under the night theme",
+   "rules": [
+    "rendering-lineage"
+   ],
+   "items": 7
   }
  ]
 }
