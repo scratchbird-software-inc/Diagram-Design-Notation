@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Automated tests pass"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "maybe"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Test run 482 passed"
+        metadata
+            x_dod
+                kind "evidence"
+                checked "yes"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Checked with a screen reader"
+        metadata
+            x_dod
+                kind "criterion"
+
+view "view" as "dod.sheet@1"
+    with
+        id "view"
+        title "A checked that is not yes or no, or is written on something that is not a criterion, is a warning; it is not drawn"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::c4"
+        projection
+            options
+                version "3.2"
+                increment "Release 12"
+        background
+            color "#ffffff"

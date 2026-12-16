@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Automated tests pass"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "yes"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Test run 482 passed"
+        metadata
+            x_dod
+                kind "evidence"
+                source "build server, run 482"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::c1"
+
+view "view" as "dod.sheet@1"
+    with
+        id "view"
+        title "A sheet with no version is a warning while drafting and an error in a review; the header says only Definition of Done"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::l1"
+        projection
+            options
+                increment "Release 12"
+        background
+            color "#ffffff"

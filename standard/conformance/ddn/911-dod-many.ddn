@@ -1,0 +1,112 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Criterion 1"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "yes"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Criterion 2"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "no"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Criterion 3"
+        metadata
+            x_dod
+                kind "criterion"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Criterion 4"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "yes"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        title "Criterion 5"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "no"
+
+element "conf::c6" as "object"
+    with
+        id "conf::c6"
+        title "Criterion 6"
+        metadata
+            x_dod
+                kind "criterion"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Express checkout"
+        metadata
+            x_dod
+                kind "scope"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Test run 482 passed"
+        metadata
+            x_dod
+                kind "evidence"
+                source "build server, run 482"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::c1"
+
+view "view" as "dod.sheet@1"
+    with
+        id "view"
+        title "Many entries stack down their column with a gap of 8; the other columns stay as tall as the longest"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::l1"
+        projection
+            options
+                version "3.2"
+                increment "Release 12"
+        background
+            color "#ffffff"
