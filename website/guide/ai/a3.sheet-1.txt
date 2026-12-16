@@ -1,0 +1,45 @@
+DDN RECIPE a3.sheet@1: A3 problem-solving sheet
+USE FOR: What is the problem, what do we want, why is it happening and what will we do, on one page?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Sheet as a3.sheet@1
+    with
+        title "Late deliveries"
+        projection
+            options
+                owner "Priya"
+                date "2026-12-01"
+    element Background as container : Background
+        with
+            metadata.x_a3.section background
+        element Why as object : Customers complain of late orders
+            with
+                metadata.x_a3.kind fact
+    element Target as container : Target
+        with
+            metadata.x_a3.section target
+        element Late as object : Orders delivered late
+            with
+                metadata.x_a3.kind measure
+                metadata.x_a3.baseline 18
+                metadata.x_a3.target 5
+                metadata.x_a3.unit "percent"
+    element Plan as container : Plan
+        with
+            metadata.x_a3.section plan
+        element Trial as object : Try a new pick order
+            with
+                metadata.x_a3.kind action
+                metadata.x_a3.owner "Dana"
+                metadata.x_a3.due "2026-12-22"
+
+NOTES:
+- Each section is a container with x_a3.section: background, current, target, analysis, countermeasures, plan or followup. Drawn 1 to 7, left column then right.
+- Entries are `object` elements under a section. x_a3.kind: fact, measure, action or evidence. Also note, owner.
+- measure: baseline, target (numbers), unit. action: owner, due (YYYY-MM-DD). View options owner and date make the header.
+- Warnings: empty section, no numeric target, countermeasures without analysis, action without owner. Errors: bad date or number, repeated section.
+- Left out: root-cause claims, sign-off, images, scores.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

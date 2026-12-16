@@ -1,0 +1,225 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "background"
+        metadata
+            x_a3
+                section "background"
+        members
+            item
+                id "conf::f1"
+            item
+                id "conf::f2"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "current"
+        metadata
+            x_a3
+                section "current"
+        members
+            item
+                id "conf::m1"
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "target"
+        metadata
+            x_a3
+                section "target"
+        members
+            item
+                id "conf::t1"
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "analysis"
+        metadata
+            x_a3
+                section "analysis"
+        members
+            item
+                id "conf::e1"
+            item
+                id "conf::e2"
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "countermeasures"
+        metadata
+            x_a3
+                section "countermeasures"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::s7" as "container"
+    with
+        id "conf::s7"
+        title "followup"
+        metadata
+            x_a3
+                section "followup"
+        members
+            item
+                id "conf::r1"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Customers have complained about late orders since September"
+        metadata
+            x_a3
+                kind "fact"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "The company promises delivery within two days"
+        metadata
+            x_a3
+                kind "fact"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Orders delivered late"
+        metadata
+            x_a3
+                kind "measure"
+                baseline 18
+                unit "percent"
+                note "Average of the last eight weeks"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Orders delivered late"
+        metadata
+            x_a3
+                kind "measure"
+                baseline 18
+                target 5
+                unit "percent"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Pickers wait for the lift at the start of each shift"
+        metadata
+            x_a3
+                kind "evidence"
+                note "Time study on four mornings"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "The courier collection time is 15:00"
+        metadata
+            x_a3
+                kind "fact"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Stagger the first pick of the shift"
+        metadata
+            x_a3
+                kind "action"
+                owner "Omar"
+                due "2026-12-15"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Ask the courier for a 16:00 collection"
+        metadata
+            x_a3
+                kind "action"
+                owner "Priya"
+                due "2026-12-18"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Run the new pick order for two weeks"
+        metadata
+            x_a3
+                kind "action"
+                owner "Dana"
+                due "2026-12-22"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Check the late-order rate each Monday"
+        metadata
+            x_a3
+                kind "measure"
+                target 5
+                unit "percent"
+
+element "conf::s6" as "container"
+    with
+        id "conf::s6"
+        title "Section"
+        metadata
+            x_a3
+        members
+            item
+                id "conf::p1"
+
+view "view" as "a3.sheet@1"
+    with
+        id "view"
+        title "A container with no section is an error in a review; it is listed under the sheet and its section is drawn empty"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::s6"
+        projection
+            options
+                owner "Priya Nair, operations"
+                date "2026-12-01"
+        background
+            color "#ffffff"
