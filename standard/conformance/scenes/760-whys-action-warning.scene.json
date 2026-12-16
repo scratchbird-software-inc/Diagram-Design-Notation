@@ -1,0 +1,497 @@
+{
+ "case": "760-whys-action-warning",
+ "title": "An action whose parent is not a supported why is a warning; it is drawn as written",
+ "rules": [
+  "rendering-five-whys"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 918.85,
+    "height": 250
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 918.85,
+      "height": 250
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / whys.tree@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "An action whose parent is not a supported why is a warning; it is drawn as written",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,220H898.85",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "whys.tree@1",
+       "x": 20,
+       "y": 238,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::l1",
+   "layer": "relations",
+   "bounds": {
+    "x": 282,
+    "y": 100,
+    "width": 56,
+    "height": 0
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M282,100H310V100H338",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l2",
+   "layer": "relations",
+   "bounds": {
+    "x": 588,
+    "y": 100,
+    "width": 56,
+    "height": 0
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M588,100H616V100H644",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::p",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 72,
+    "width": 250,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40,72H274Q282,72 282,80V120Q282,128 274,128H40Q32,128 32,120V80Q32,72 40,72Z",
+     "paint": {
+      "fill": "#fef2f2",
+      "stroke": "#dc2626",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 42,
+      "y": 81,
+      "width": 24,
+      "height": 24
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#dc2626",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "?",
+       "x": 54,
+       "y": 98,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Trucks leave the yard",
+       "x": 74,
+       "y": 96,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "late",
+       "x": 74,
+       "y": 114,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::a",
+   "layer": "content",
+   "bounds": {
+    "x": 338,
+    "y": 73,
+    "width": 250,
+    "height": 54
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M346,73H580Q588,73 588,81V119Q588,127 580,127H346Q338,127 338,119V81Q338,73 346,73Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 349,
+      "y": 83,
+      "width": 22,
+      "height": 22
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#6d28d9",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 360,
+       "y": 98.5,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 560,
+      "y": 85,
+      "width": 18,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Loading takes too",
+       "x": 380,
+       "y": 96,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "long",
+       "x": 380,
+       "y": 113,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::x",
+   "layer": "content",
+   "bounds": {
+    "x": 644,
+    "y": 64,
+    "width": 220,
+    "height": 72
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M652,64H856Q864,64 864,72V128Q864,136 856,136H652Q644,136 644,128V72Q644,64 652,64Z",
+     "paint": {
+      "fill": "#f0fdfa",
+      "stroke": "#0f766e",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M655,83L667,83",
+     "paint": {
+      "fill": "none",
+      "stroke": "#0f766e",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M672,83L666,78.5L666,87.5Z",
+     "paint": {
+      "fill": "#0f766e",
+      "stroke": "#0f766e",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Open a second dock",
+       "x": 680,
+       "y": 87,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "door",
+       "x": 680,
+       "y": 104,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Owner: Omar",
+       "x": 680,
+       "y": 123,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.85
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 160,
+    "width": 351.6,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38,160H377.6Q383.6,160 383.6,166V182Q383.6,188 377.6,188H38Q32,188 32,182V166Q32,160 38,160Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Deepest level: 1 · 0 supported · 0 rejected",
+       "x": 40,
+       "y": 179,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

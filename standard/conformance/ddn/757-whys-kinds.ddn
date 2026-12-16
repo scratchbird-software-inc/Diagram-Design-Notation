@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Trucks leave the yard late"
+        metadata
+            x_whys
+                kind "problem"
+                note "Eleven late departures last week"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Orders are picked in the wrong order"
+        metadata
+            x_whys
+                kind "why"
+                status "supported"
+                note "Seen on three shifts"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Time study of 40 picks"
+        metadata
+            x_whys
+                kind "evidence"
+                note "Walking took 38 percent of the time"
+
+element "conf::x" as "object"
+    with
+        id "conf::x"
+        title "Sort the pick sheet by aisle"
+        metadata
+            x_whys
+                kind "action"
+                owner "Omar"
+                note "Start on the night shift"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::x"
+
+view "view" as "whys.tree@1"
+    with
+        id "view"
+        title "Evidence is a small box with a document mark, an action a box with an arrow mark and its owner; a note is drawn under the title of any node"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::a"
+                item
+                    id "conf::e"
+                item
+                    id "conf::x"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

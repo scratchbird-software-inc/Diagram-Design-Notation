@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Trucks leave the yard late"
+        metadata
+            x_whys
+                kind "problem"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Loading takes too long"
+        metadata
+            x_whys
+                kind "why"
+                status "supported"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Dock log for the week"
+        metadata
+            x_whys
+                kind "evidence"
+                status "supported"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::e"
+
+view "view" as "whys.tree@1"
+    with
+        id "view"
+        title "A status on a node that is not a why is a warning; it is not drawn"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::a"
+                item
+                    id "conf::e"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

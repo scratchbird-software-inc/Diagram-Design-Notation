@@ -1,0 +1,160 @@
+version ddn-next-1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Trucks leave the yard late"
+        metadata
+            x_whys
+                kind "problem"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Loading takes too long"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Drivers arrive after the slot"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Bad weather slows the trucks"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Orders are picked in the wrong order"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Only one dock door is open"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "The slot list is sent too late"
+        metadata
+            x_whys
+                kind "why"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a2"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::b1"
+
+view "view" as "whys.tree@1"
+    with
+        id "view"
+        title "Competing explanations: a why with two or three answers branches, the parents centred on their children"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+        projection
+            options
+        background
+            color "#ffffff"

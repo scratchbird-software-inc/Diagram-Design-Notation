@@ -1,0 +1,121 @@
+version ddn-next-1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Trucks leave the yard late"
+        metadata
+            x_whys
+                kind "problem"
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Loading takes too long"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Orders are picked in the wrong order"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::w3" as "object"
+    with
+        id "conf::w3"
+        title "The pick sheet lists items by product code"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::w4" as "object"
+    with
+        id "conf::w4"
+        title "Nobody has looked at the sheet since the move"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Agreed with the shift leads in March"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::w1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::w1"
+            item
+                definition
+                    id "conf::w2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::w2"
+            item
+                definition
+                    id "conf::w3"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::w3"
+            item
+                definition
+                    id "conf::w4"
+
+view "view" as "whys.tree@1"
+    with
+        id "view"
+        title "A note stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::w3"
+                item
+                    id "conf::w4"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"
