@@ -2160,6 +2160,18 @@
       "name": "Sprint review sheet",
       "summary": "Records what the team showed, what people said and which backlog changes were proposed.",
       "third": "sketch"
+    },
+    {
+      "id": "retro.board@1",
+      "title": "Online shop: sprint retrospective",
+      "entry": "examples/basics/167-retro.ddn",
+      "view": "retro",
+      "svg": "gallery/profiles/retro-board-1.svg",
+      "description": "retro.board@1: the sprint label, with columns of prompts, contributions, themes and actions, and lines from contributions to prompts and themes and from themes to actions.",
+      "audience": "proc",
+      "name": "Retrospective board",
+      "summary": "Records the prompts, what people wrote, the themes and the actions agreed with owners.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4617,6 +4629,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-166-review.ddn.svg"
+    },
+    {
+      "id": "examples-basics-167-retro.ddn",
+      "entry": "examples/basics/167-retro.ddn",
+      "title": "Online shop: sprint retrospective",
+      "views": [
+        {
+          "id": "retro",
+          "title": "Online shop: sprint retrospective",
+          "profile": "retro.board@1",
+          "elements": 9,
+          "relations": 7
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-167-retro.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8398,10 +8425,10 @@
     }
   ],
   "counts": {
-    "profiles": 180,
+    "profiles": 181,
     "sheets": 9,
-    "entries": 220,
-    "views": 532,
+    "entries": 221,
+    "views": 533,
     "audiences": 7
   },
   "audiences": [

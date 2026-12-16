@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 880,
+ "count": 896,
  "cases": [
   {
    "name": "001-card-short",
@@ -7052,6 +7052,134 @@
     "rendering-review"
    ],
    "items": 19
+  },
+  {
+   "name": "881-retro-full",
+   "title": "A full retrospective: the sprint label in the header, prompts, contributions linked to prompts and themes, themes linked to actions, actions with each status; the caption counts them",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 24
+  },
+  {
+   "name": "882-retro-anonymous",
+   "title": "An author called anonymous is drawn as written and nothing more: no marker, no diagnostic",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 12
+  },
+  {
+   "name": "883-retro-action-owner",
+   "title": "An action shows its status, owner and due text as written; the due text is never computed",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 14
+  },
+  {
+   "name": "884-retro-no-owner",
+   "title": "An open action with no owner is a warning; the card is drawn as any other",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 14
+  },
+  {
+   "name": "885-retro-done-no-followup",
+   "title": "A done action with no follow-up is a warning: claimed done without a recorded follow-up",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 14
+  },
+  {
+   "name": "886-retro-done-followup",
+   "title": "A done action with a follow-up shows the follow-up text as written; there is no warning",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 14
+  },
+  {
+   "name": "887-retro-theme-empty",
+   "title": "A theme with no contributions linked into it is a warning; the card is drawn as any other",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 13
+  },
+  {
+   "name": "888-retro-bad-link",
+   "title": "A link in the wrong direction, or between another pair of kinds, is an error; it is drawn dashed and red",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 16
+  },
+  {
+   "name": "889-retro-unknown-kind",
+   "title": "A kind that is not prompt, contribution, theme or action is an error; the entry stands in the column Unsorted",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 12
+  },
+  {
+   "name": "890-retro-no-kind",
+   "title": "An entry with no kind is a warning while drafting and an error in a review; it stands in a dashed column Unsorted after the four, and the caption does not count it",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 12
+  },
+  {
+   "name": "891-retro-bad-status",
+   "title": "A status other than open, done or dropped is a warning; it is not drawn",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 10
+  },
+  {
+   "name": "892-retro-empty-column",
+   "title": "An empty column is drawn and is not a diagnostic: no themes were grouped yet",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 11
+  },
+  {
+   "name": "893-retro-long-titles",
+   "title": "Long titles, authors, owners, follow-ups and notes wrap at spaces; each card grows with its lines and the columns are as tall as the tallest",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 11
+  },
+  {
+   "name": "894-retro-many",
+   "title": "Many entries stack down their column with a gap of 8; the other columns stay as tall as the longest",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 15
+  },
+  {
+   "name": "895-retro-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 25
+  },
+  {
+   "name": "896-retro-dark",
+   "title": "The retrospective board under the night theme",
+   "rules": [
+    "rendering-retro"
+   ],
+   "items": 24
   }
  ]
 }
