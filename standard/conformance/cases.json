@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 753,
+ "count": 769,
  "cases": [
   {
    "name": "001-card-short",
@@ -6036,6 +6036,134 @@
     "rendering-eight-disciplines"
    ],
    "items": 20
+  },
+  {
+   "name": "754-whys-chain",
+   "title": "A single chain: the problem and four whys, each level numbered from 1 and the caption saying the deepest level is 4",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 11
+  },
+  {
+   "name": "755-whys-branch",
+   "title": "Competing explanations: a why with two or three answers branches, the parents centred on their children",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 15
+  },
+  {
+   "name": "756-whys-status",
+   "title": "The three statuses: proposed is an outlined circle, supported a filled circle with a tick, rejected a circle with a cross and a struck title",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 11
+  },
+  {
+   "name": "757-whys-kinds",
+   "title": "Evidence is a small box with a document mark, an action a box with an arrow mark and its owner; a note is drawn under the title of any node",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 9
+  },
+  {
+   "name": "758-whys-deep",
+   "title": "A chain of seven levels is allowed: the caption says 7 and there is no warning, because the tree has no fixed depth",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 17
+  },
+  {
+   "name": "759-whys-no-evidence",
+   "title": "A supported why with no evidence under it is a warning; it is drawn as written",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 5
+  },
+  {
+   "name": "760-whys-action-warning",
+   "title": "An action whose parent is not a supported why is a warning; it is drawn as written",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 7
+  },
+  {
+   "name": "761-whys-two-problems",
+   "title": "Two nodes of kind problem are an error; both start a tree of their own",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 8
+  },
+  {
+   "name": "762-whys-cycle",
+   "title": "Links that go round in a circle are an error; the nodes in the circle have no level",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 9
+  },
+  {
+   "name": "763-whys-two-parents",
+   "title": "A node with two parents is an error; it is drawn under the first parent that reaches it and both links are drawn",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 10
+  },
+  {
+   "name": "764-whys-no-parent",
+   "title": "A node other than the problem with no parent is a warning while drafting and an error in a review; it is drawn as a tree of its own",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 8
+  },
+  {
+   "name": "765-whys-no-problem",
+   "title": "No node of kind problem is a warning while drafting and an error in a review; the whys are drawn and the levels are unknown",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 5
+  },
+  {
+   "name": "766-whys-status-warning",
+   "title": "A status on a node that is not a why is a warning; it is not drawn",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 7
+  },
+  {
+   "name": "767-whys-long-titles",
+   "title": "Long titles, notes and owners wrap at spaces; the rows grow with the tallest node",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 9
+  },
+  {
+   "name": "768-whys-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 12
+  },
+  {
+   "name": "769-whys-dark",
+   "title": "The why-tree under the night theme",
+   "rules": [
+    "rendering-five-whys"
+   ],
+   "items": 15
   }
  ]
 }

@@ -1,0 +1,91 @@
+version ddn-next-1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Trucks leave the yard late"
+        metadata
+            x_whys
+                kind "problem"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Loading takes too long"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Orders are picked in the wrong order"
+        metadata
+            x_whys
+                kind "why"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "The sheet is out of date"
+        metadata
+            x_whys
+                kind "why"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "whys.tree@1"
+    with
+        id "view"
+        title "Links that go round in a circle are an error; the nodes in the circle have no level"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

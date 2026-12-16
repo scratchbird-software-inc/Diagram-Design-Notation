@@ -1,0 +1,117 @@
+version ddn-next-1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Trucks leave the yard late"
+        metadata
+            x_whys
+                kind "problem"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Loading takes too long"
+        metadata
+            x_whys
+                kind "why"
+                status "supported"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Drivers arrive after the slot"
+        metadata
+            x_whys
+                kind "why"
+                status "proposed"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Bad weather slows the trucks"
+        metadata
+            x_whys
+                kind "why"
+                status "rejected"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Dock log for the week"
+        metadata
+            x_whys
+                kind "evidence"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::e"
+
+view "view" as "whys.tree@1"
+    with
+        id "view"
+        title "The three statuses: proposed is an outlined circle, supported a filled circle with a tick, rejected a circle with a cross and a struck title"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::e"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"

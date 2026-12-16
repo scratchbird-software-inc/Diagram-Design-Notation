@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Trucks leave the yard late"
+        metadata
+            x_whys
+                kind "problem"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Loading takes too long"
+        metadata
+            x_whys
+                kind "why"
+                status "supported"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::a"
+
+view "view" as "whys.tree@1"
+    with
+        id "view"
+        title "A supported why with no evidence under it is a warning; it is drawn as written"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::a"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

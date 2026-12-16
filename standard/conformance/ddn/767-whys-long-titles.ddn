@@ -1,0 +1,95 @@
+version ddn-next-1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Trucks leave the yard more than fifteen minutes late on most days of the week"
+        metadata
+            x_whys
+                kind "problem"
+                note "Eleven late departures last week, nine of them on the night shift"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Loading takes too long because the pick sheet sends the pickers back and forth across the whole warehouse"
+        metadata
+            x_whys
+                kind "why"
+                status "supported"
+                note "Confirmed with the shift leads and the dock supervisor"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Time study of forty picks on the second shift with a stopwatch"
+        metadata
+            x_whys
+                kind "evidence"
+
+element "conf::x" as "object"
+    with
+        id "conf::x"
+        title "Sort the pick sheet by aisle and check it again after one month"
+        metadata
+            x_whys
+                kind "action"
+                owner "Omar Haddad, night shift supervisor, ext. 4410"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::x"
+
+view "view" as "whys.tree@1"
+    with
+        id "view"
+        title "Long titles, notes and owners wrap at spaces; the rows grow with the tallest node"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::a"
+                item
+                    id "conf::e"
+                item
+                    id "conf::x"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"
