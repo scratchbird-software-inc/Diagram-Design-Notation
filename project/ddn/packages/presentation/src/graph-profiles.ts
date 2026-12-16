@@ -16,6 +16,7 @@ import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES, type Dma
 import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCauseText, EIGHTD_DISCIPLINES, type EightdDiscipline, type EightdKind } from '../../profiles/src/eightd.js';
 import { computeWhys, whysCaption, type WhysKind } from '../../profiles/src/whys.js';
 import { computePdpc, pdpcCaption, pdpcFailureText, type PdpcKind } from '../../profiles/src/pdpc.js';
+import { computeBacklog, backlogCount } from '../../profiles/src/backlog.js';
 import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles/src/irel.js';
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES, type ForceSide } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS, type A3Section, type A3Kind } from '../../profiles/src/a3.js';
@@ -1875,6 +1876,89 @@ function pdpcChart(entries: readonly ProjectedRecord[], all: readonly LocatedRec
     }
     return [...linkOut, ...marks, ...out];
 }
+
+/**
+ * backlog.list@1 (catalogues C040 and C041): one product backlog, a header band with the product goal (and the sprint goal), then the items in the order
+ * written, drawn as numbered rows. Items with the same sprint name are drawn together under a heading with that name, the sprints in the order their names
+ * first appear, followed by the items with no sprint under "Backlog"; rank numbers are the written positions. The groups, ranks and checks come from
+ * computeBacklog (the rules are in BACKLOG-RULES.md); every other number is a fixed constant or the label estimate (graphLabelBounds), so each program can
+ * compute the same picture: the formulas are in rendering-backlog.md. Notes stand to the right.
+ */
+function backlogList(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const itemsIn = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_backlog')), key = (e: ProjectedRecord) => refKey(e.definition.ref);
+    const byKey = new Map(itemsIn.map(n => [key(n), n] as const));
+    const result = computeBacklog(itemsIn.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), size: x.size, ready: x.ready, sprint: x.sprint, note: x.note, evidence: x.evidence, owner: x.owner }; }), options.product_goal, options.sprint_goal);
+    const W = 720, PAD = 10, TX = 44, TL = 360, HEAD = 28, ROW_GAP = 6, GROUP_GAP = 20, MIN_ROW = 40, BADGE_H = 20, BADGE_MAX = 240, BADGE_MIN = 32, MARK_X = 26, HEAD_LIMIT = 580;
+    const ink = '#1e293b', rule = '#cbd5e1', slate = '#64748b', line_ = '#94a3b8', green = '#15803d', blue = '#1d4ed8', pale = '#f1f5f9', paleBlue = '#eff6ff';
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const left = frame.x + 20, top = frame.y + 64;
+    const out: ProjectedRecord[] = [];
+    const owner = itemsIn[0] ?? nodes[0];
+    if (!owner) return out;
+    // The header band: the product goal, then the sprint goal when there is one.
+    const goalLines = wrap(result.productGoal || 'No product goal written', W - 2 * PAD, 15), sprintLines = result.sprintGoal ? wrap(result.sprintGoal, W - 2 * PAD, 14) : [];
+    const headerHeight = PAD + 15 + 19 * goalLines.length + (sprintLines.length ? 6 + 15 + 18 * sprintLines.length : 0) + PAD;
+    const header = { x: left, y: top, width: W, height: headerHeight };
+    const headPrims: Primitive[] = [rounded(header, paleBlue, blue, 8, 1.5, result.productGoal ? undefined : '4 3'), label('Product goal', left + PAD, top + PAD + 11, 11, ink, { 'font-weight': 600, opacity: .7 })];
+    let c = top + PAD + 15;
+    goalLines.forEach((l, i) => headPrims.push(label(l, left + PAD, c + 15 + 19 * i, 15, ink, { 'font-weight': result.productGoal ? 700 : 400, ...(result.productGoal ? {} : { opacity: .7 }) })));
+    c += 19 * goalLines.length;
+    if (sprintLines.length) {
+        c += 6; headPrims.push(label('Sprint goal', left + PAD, c + 11, 11, ink, { 'font-weight': 600, opacity: .7 })); c += 15;
+        sprintLines.forEach((l, i) => headPrims.push(label(l, left + PAD, c + 14 + 18 * i, 14, ink, { 'font-weight': 600 })));
+    }
+    out.push(mark(owner, view, 'backlog-header', header, headPrims, 'Product goal: ' + (result.productGoal || 'none written') + (result.sprintGoal ? '. Sprint goal: ' + result.sprintGoal : '')));
+    let y = top + headerHeight + GROUP_GAP;
+    if (!result.items.length) {
+        const b = { x: left, y, width: W, height: MIN_ROW };
+        out.push(mark(owner, view, 'backlog-none', b, [rounded(b, 'none', line_, 6, 1, '4 3'), label('No items written', left + W / 2, y + 25, 13, ink, { 'text-anchor': 'middle', opacity: .7 })], 'No items written'));
+        y += MIN_ROW;
+    }
+    result.groups.forEach((group, index) => {
+        const nameLines = wrap(group.heading, HEAD_LIMIT, 13), headHeight = HEAD + 17 * (nameLines.length - 1), head = { x: left, y, width: W, height: headHeight };
+        const count = backlogCount(group.items.length);
+        out.push(mark(owner, view, 'backlog-group-' + (index + 1), head, [box(head, pale, rule, 1), ...nameLines.map((l, i) => label(l, left + PAD, y + 19 + 17 * i, 13, ink, { 'font-weight': 600 })), label(count, left + W - PAD, y + 19, 12, ink, { 'text-anchor': 'end', opacity: .8 })], `${group.heading}: ${count}`));
+        y += headHeight + ROW_GAP;
+        for (const item of group.items) {
+            const entry = byKey.get(item.key); if (!entry) continue;
+            const titleLines = wrap(titleOf(entry.definition.record), TL, 14);
+            const small = [...item.owner ? wrap('Owner: ' + item.owner, TL, 11) : [], ...item.note ? wrap(item.note, TL, 11) : [], ...item.evidence ? wrap('Evidence: ' + item.evidence, TL, 11) : []];
+            const height = Math.max(MIN_ROW, PAD + 18 * titleLines.length + (small.length ? 4 + 14 * small.length : 0) + PAD), b = { x: left, y, width: W, height };
+            const prims: Primitive[] = [rounded(b, '#ffffff', line_, 6, 1), label(String(item.rank), left + 22, y + 24, 13, ink, { 'text-anchor': 'middle', 'font-weight': 700 })];
+            titleLines.forEach((l, i) => { if (l) prims.push(label(l, left + TX, y + PAD + 14 + 18 * i, 14, ink, { 'font-weight': 600 })); });
+            small.forEach((l, i) => prims.push(label(l, left + TX, y + PAD + 18 * titleLines.length + 4 + 11 + 14 * i, 11, ink, { opacity: .7 })));
+            if (item.size) {
+                let shown = item.size; while (shown.length > 1 && graphLabelBounds(shown, 0, 0, 12).width > BADGE_MAX) shown = shown.slice(0, -2) + '…';
+                const bw = Math.max(BADGE_MIN, graphLabelBounds(shown, 0, 0, 12).width), bx = left + W - 46 - bw, badge = { x: bx, y: y + PAD, width: bw, height: BADGE_H };
+                prims.push(rounded(badge, pale, line_, 10, 1), label(shown, bx + bw / 2, y + PAD + 14, 12, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
+            }
+            const mx = left + W - MARK_X, my = y + 20;
+            if (item.ready === 'yes') prims.push(path(`M${mx - 6},${my}L${mx - 2},${my + 4}L${mx + 6},${my - 5}`, 'none', green, 2));
+            else if (item.ready === 'no') prims.push(oval({ x: mx - 8, y: my - 8, width: 16, height: 16 }, 'none', slate, 2));
+            const description = `Item ${item.rank}: ${titleOf(entry.definition.record)}` + (item.size ? `, size ${item.size}` : '') + (item.ready === 'yes' ? ', ready' : item.ready === 'no' ? ', not ready' : '') + (item.owner ? `, owner ${item.owner}` : '') + (item.note ? ': ' + item.note : '');
+            out.push(changed(entry, b, prims, description));
+            y += height + ROW_GAP;
+        }
+        y += GROUP_GAP - ROW_GAP;
+    });
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: left + W + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
 /**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
@@ -3015,6 +3099,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'irel.diagram@1')
         return { entries: resolvedText(irelDiagram(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'backlog.list@1')
+        return { entries: resolvedText(backlogList(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pdpc.chart@1')
         return { entries: resolvedText(pdpcChart(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'a3.sheet@1')
