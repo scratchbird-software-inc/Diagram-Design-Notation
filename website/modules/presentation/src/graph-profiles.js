@@ -13,6 +13,7 @@ import { computePdca, pdcaStageTitle, pdcaFigure, PDCA_DECISIONS } from '../../p
 import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES } from '../../profiles/src/dmaic.js';
 import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCauseText, EIGHTD_DISCIPLINES } from '../../profiles/src/eightd.js';
 import { computeWhys, whysCaption } from '../../profiles/src/whys.js';
+import { computePdpc, pdpcCaption, pdpcFailureText } from '../../profiles/src/pdpc.js';
 import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles/src/irel.js';
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS } from '../../profiles/src/a3.js';
@@ -2102,6 +2103,155 @@ function irelDiagram(entries, all, frame, view) {
     return [...linkOut, ...out];
 }
 /**
+ * pdpc.chart@1 (catalogue C039): one process decision program chart, from the objective at the top to the steps in a row beneath it, with the failures stacked
+ * under their step and the countermeasures under their failure. The kinds, the checks and the counts come from computePdpc (the rules are in PDPC-RULES.md).
+ * The nodes are objects with x_pdpc.kind, note and feasible; the links are assoc connectors from the parent to the child. The steps (every node of kind step, in
+ * the order written) and the objective are placed by the tree layout of the standard (rendering-layout.md, section 5: direction down, a cell as wide as a step,
+ * gap 48); the rows below them are stacked by the arithmetic of rendering-pdpc.md. Every number is a fixed constant or the label estimate (graphLabelBounds), so
+ * each program can compute the same picture. Notes stand to the right.
+ */
+function pdpcChart(entries, all, frame, view) {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e) => object(metadata(e.definition.record, 'x_pdpc')), key = (e) => refKey(e.definition.ref);
+    const byKey = new Map(objects.map(n => [key(n), n]));
+    const ends = (edge) => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)]);
+    const result = computePdpc(objects.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, note: x.note, feasible: x.feasible }; }), linkEnds.flatMap(([, p]) => p ? [{ from: key(p[0]), to: key(p[1]) }] : []));
+    const PAD = 10, COL_W = 232, GAP = 48, ROW_GAP = 56, LEVEL = 56, FIRST = 28, VGAP = 14, NOTE_LINE = 14, MARK = 26, RAIL = 12, ARROW = 8, STEP_MID = 28;
+    const KINDS = {
+        objective: { W: 300, size: 15, line: 19, minH: 52, indent: 0, right: 0 }, step: { W: 232, size: 14, line: 18, minH: 56, indent: 0, right: 0 },
+        failure: { W: 208, size: 13, line: 17, minH: 40, indent: 24, right: 0 }, countermeasure: { W: 184, size: 12, line: 15, minH: 34, indent: 48, right: MARK }
+    };
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', green = '#15803d', red = '#b91c1c', blue = '#1d4ed8';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const placed = result.nodes.flatMap(node => {
+        const entry = byKey.get(node.key);
+        if (!entry)
+            return [];
+        const k = KINDS[node.kind], limit = k.W - 2 * PAD - k.right;
+        const titleLines = wrap(node.title, limit, k.size), noteLines = node.note ? wrap(node.note, limit, 11) : [], countText = node.kind === 'step' ? pdpcFailureText(node.failures) : '';
+        const c = PAD + k.line * titleLines.length + (noteLines.length ? 4 + NOTE_LINE * noteLines.length : 0) + (countText ? 4 + NOTE_LINE : 0) + PAD;
+        return [{ node, entry, titleLines, noteLines, countText, width: k.W, height: Math.max(k.minH, c) }];
+    });
+    const out = [];
+    if (!placed.length) {
+        for (const e of edges)
+            out.push(e);
+        return [...out, ...notesIn];
+    }
+    const byNode = new Map(placed.map(p => [p.node.key, p]));
+    const objective = placed.find(p => p.node.kind === 'objective'), steps = placed.filter(p => p.node.kind === 'step');
+    // The top row: the tree layout of the standard over the objective and the steps (the objective above its steps, the steps left to right in the order written).
+    const spine = [...objective ? [objective] : [], ...steps];
+    const positions = graphLayout(spine.map(p => ({ id: p.node.key, bounds: { x: 0, y: 0, width: COL_W, height: 48 } })), objective ? steps.map(s => ({ from: objective.node.key, to: s.node.key })) : [], { algorithm: 'tree', direction: 'down', gap: GAP, row_gap: ROW_GAP });
+    const boxes = new Map();
+    const top = frame.y + Math.min(...[...positions.values()].map(b => b.y));
+    const left = frame.x + Math.min(...[...positions.values()].map(b => b.x));
+    if (objective) {
+        const at = positions.get(objective.node.key);
+        boxes.set(objective.node.key, { x: frame.x + at.x + (COL_W - objective.width) / 2, y: top, width: objective.width, height: objective.height });
+    }
+    const rowTop = objective ? top + objective.height + LEVEL : top, rowHeight = steps.length ? Math.max(...steps.map(s => s.height)) : 0;
+    for (const s of steps) {
+        const at = positions.get(s.node.key);
+        boxes.set(s.node.key, { x: frame.x + at.x, y: rowTop, width: s.width, height: s.height });
+    }
+    // The stacks: under each step its failures, each followed by its countermeasures; a node that hangs under nothing right goes in one more column at the right of the steps.
+    const parentOf = (p, kind) => p.node.parents.find(k => byNode.get(k)?.node.kind === kind);
+    const failuresUnder = (step) => placed.filter(p => p.node.kind === 'failure' && parentOf(p, 'step') === step.node.key);
+    const measuresUnder = (failure) => placed.filter(p => p.node.kind === 'countermeasure' && parentOf(p, 'failure') === failure.node.key);
+    const stack = (items, x, y0) => { let y = y0; for (const p of items) {
+        boxes.set(p.node.key, { x: x + KINDS[p.node.kind].indent, y, width: p.width, height: p.height });
+        y += p.height + VGAP;
+    } };
+    const columnOf = (step) => failuresUnder(step).flatMap(f => [f, ...measuresUnder(f)]);
+    for (const s of steps)
+        stack(columnOf(s), boxes.get(s.node.key).x, rowTop + rowHeight + FIRST);
+    const rightOfSteps = steps.length ? Math.max(...steps.map(s => boxes.get(s.node.key).x + s.width)) + GAP : left;
+    const loose = placed.filter(p => !boxes.has(p.node.key) && (p.node.kind === 'objective' || (p.node.kind === 'failure' && !parentOf(p, 'step')) || (p.node.kind === 'countermeasure' && !parentOf(p, 'failure'))));
+    stack(loose.flatMap(p => p.node.kind === 'failure' ? [p, ...measuresUnder(p)] : [p]), rightOfSteps, steps.length ? rowTop : top);
+    const owner = placed[0].entry;
+    const centreOf = (b) => b.x + b.width / 2;
+    for (const p of placed) {
+        const { node } = p, b = boxes.get(node.key);
+        if (!b)
+            continue;
+        const k = KINDS[node.kind], tx = b.x + PAD;
+        const stroke = node.kind === 'objective' ? blue : node.kind === 'failure' ? red : node.kind === 'countermeasure' ? green : slate;
+        const fill = node.kind === 'objective' ? '#eff6ff' : node.kind === 'failure' ? '#fef2f2' : node.kind === 'countermeasure' ? '#f0fdf4' : '#ffffff';
+        const prims = [rounded(b, fill, stroke, 8, node.kind === 'objective' ? 2.5 : 1.5)];
+        if (node.kind === 'countermeasure' && node.feasible) {
+            const mx = b.x + b.width - PAD - 9, my = b.y + PAD + 9;
+            prims.push(node.feasible === 'yes' ? oval({ x: mx - 8, y: my - 8, width: 16, height: 16 }, 'none', green, 2) : line([mx - 6, my - 6], [mx + 6, my + 6], red, 2), ...node.feasible === 'no' ? [line([mx - 6, my + 6], [mx + 6, my - 6], red, 2)] : []);
+        }
+        let c = b.y + PAD;
+        p.titleLines.forEach((l, i) => { if (l)
+            prims.push(label(l, tx, c + k.size + k.line * i, k.size, ink, { 'font-weight': node.kind === 'objective' ? 700 : node.kind === 'step' ? 600 : 400 })); });
+        c += k.line * p.titleLines.length;
+        if (p.noteLines.length) {
+            p.noteLines.forEach((l, i) => prims.push(label(l, tx, c + 4 + 11 + NOTE_LINE * i, 11, ink, { opacity: .7 })));
+            c += 4 + NOTE_LINE * p.noteLines.length;
+        }
+        if (p.countText)
+            prims.push(label(p.countText, tx, c + 4 + 11, 11, ink, { 'font-weight': 600, opacity: .85 }));
+        const description = node.kind === 'objective' ? 'Objective: ' + node.title : node.kind === 'step' ? `Step: ${node.title}, ${node.failures} failure${node.failures === 1 ? '' : 's'} listed` : node.kind === 'failure' ? 'Possible failure: ' + node.title : 'Countermeasure: ' + node.title + (node.feasible ? ', feasible: ' + node.feasible : '');
+        out.push(changed(p.entry, b, prims, description + (node.note ? ': ' + node.note : '')));
+    }
+    // The links: the objective to a step along a bar half a level down; a step to a failure and a failure to a countermeasure along a rail 12 inside the parent's left edge.
+    const linkOut = [];
+    for (const [edge, pair] of linkEnds) {
+        const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
+        if (!pair || !a || !z)
+            continue;
+        const from = byNode.get(key(pair[0])).node.kind, to = byNode.get(key(pair[1])).node.kind;
+        const description = 'Link from ' + titleOf(pair[0].definition.record) + ' to ' + titleOf(pair[1].definition.record);
+        if (from === 'objective' && to === 'step') {
+            const sx = centreOf(a), sy = a.y + a.height, ex = centreOf(z), bar = sy + LEVEL / 2;
+            linkOut.push(changed(edge, { x: Math.min(sx, ex), y: sy, width: Math.abs(ex - sx), height: z.y - sy }, [path(`M${sx},${sy}V${bar}H${ex}V${z.y}`, 'none', slate, 1.5)], description));
+        }
+        else if ((from === 'step' && to === 'failure') || (from === 'failure' && to === 'countermeasure')) {
+            const sx = a.x + RAIL, sy = a.y + a.height, ey = z.y + z.height / 2;
+            linkOut.push(changed(edge, { x: Math.min(sx, z.x), y: Math.min(sy, ey), width: Math.abs(z.x - sx), height: Math.abs(ey - sy) }, [path(`M${sx},${sy}V${ey}H${z.x}`, 'none', slate, 1.5)], description));
+        }
+        else {
+            // A link the rules do not allow (reported as DDN-PDPC-PARENT or DDN-PDPC-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
+            const sx = centreOf(a), sy = a.y + a.height, ex = centreOf(z), ey = z.y;
+            linkOut.push(changed(edge, { x: Math.min(sx, ex), y: Math.min(sy, ey), width: Math.abs(ex - sx), height: Math.abs(ey - sy) }, [line([sx, sy], [ex, ey], red, 1.5, '4 3')], description));
+        }
+    }
+    // The small sequence arrows between neighbouring steps, in the order written.
+    const marks = [];
+    steps.slice(1).forEach((s, i) => {
+        const a = boxes.get(steps[i].node.key), z = boxes.get(s.node.key), y = rowTop + STEP_MID, x0 = a.x + a.width, x1 = z.x;
+        marks.push(mark(owner, view, `pdpc-sequence-${i + 1}`, { x: x0, y: y - ARROW / 2, width: x1 - x0, height: ARROW }, [line([x0, y], [x1 - ARROW, y], slate, 1.5), polygon([[x1, y], [x1 - ARROW, y - ARROW / 2], [x1 - ARROW, y + ARROW / 2]], slate, slate, 1)], `Step ${i + 1} is followed by step ${i + 2}`));
+    });
+    const everyBox = [...boxes.values()], leftAll = Math.min(...everyBox.map(b => b.x)), rightAll = Math.max(...everyBox.map(b => b.x + b.width)), topAll = Math.min(...everyBox.map(b => b.y)), bottomAll = Math.max(...everyBox.map(b => b.y + b.height));
+    const caption = pdpcCaption(result.steps, result.failures, result.countermeasures), strip = { x: leftAll, y: bottomAll + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'pdpc-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = topAll;
+    for (const note of notesIn) {
+        const b = { x: rightAll + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...linkOut, ...marks, ...out];
+}
+/**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
  * estimate (graphLabelBounds), so each program can compute the same picture; the formulas are in rendering-kanban.md.
@@ -3545,6 +3695,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'irel.diagram@1')
         return { entries: resolvedText(irelDiagram(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'pdpc.chart@1')
+        return { entries: resolvedText(pdpcChart(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'a3.sheet@1')
         return { entries: resolvedText(a3Sheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'force.field@1')
