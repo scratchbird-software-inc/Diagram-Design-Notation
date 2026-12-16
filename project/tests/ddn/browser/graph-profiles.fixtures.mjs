@@ -44,7 +44,7 @@ export function createGraphFixture(profile) {
     });
     if (nodes.length === 1) { definitions.push({ ...nodes[0], id: 'node-1', name: nodes[0].name + ' child', metadata: structuredClone(nodes[0].metadata) }); }
     if (profile === 'review.sheet@1') { definitions[0].metadata = { x_review: { kind: 'evidence' } }; definitions[1].metadata = { x_review: { kind: 'outcome' } }; }
-    if (profile === 'retro.board@1') { definitions[0].metadata = { x_retro: { kind: 'prompt' } }; definitions[1].metadata = { x_retro: { kind: 'contribution' } }; }
+    if (profile === 'retro.board@1') { definitions[0].metadata = { x_retro: { kind: 'contribution' } }; definitions[1].metadata = { x_retro: { kind: 'prompt' } }; }
     if (profile === 'daily.board@1') { definitions[0].metadata = { x_daily: { kind: 'impediment', status: 'open', raised: 'Day 1' } }; definitions[1].metadata = { x_daily: { kind: 'work' } }; }
     if (profile === 'pdpc.chart@1') { definitions[0].metadata = { x_pdpc: { kind: 'objective' } }; definitions[1].metadata = { x_pdpc: { kind: 'step' } }; }
     nodes = [...definitions];
