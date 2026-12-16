@@ -12110,6 +12110,9 @@
         },
         "sprint_goal": {
           "$ref": "#/$defs/text"
+        },
+        "day": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12547,6 +12550,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "daily.board@1",
             "backlog.list@1",
             "pdpc.chart@1",
             "irel.diagram@1",
@@ -43460,6 +43464,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "daily.board@1",
             "backlog.list@1",
             "pdpc.chart@1",
             "irel.diagram@1",
@@ -44614,7 +44619,12 @@
                 },
                 "sprint_goal": {
                   "$ref": "#/$defs/text",
-                  "x-ddn-property": "P06975",
+                  "x-ddn-property": "P06976",
+                  "x-ddn-storage": "authored"
+                },
+                "day": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06977",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48269,6 +48279,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "daily.board@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_daily.board@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -54567,7 +54616,12 @@
                 },
                 "sprint_goal": {
                   "$ref": "#/$defs/text",
-                  "x-ddn-property": "P06975",
+                  "x-ddn-property": "P06976",
+                  "x-ddn-storage": "authored"
+                },
+                "day": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06977",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -62074,6 +62128,9 @@
         },
         "x_backlog": {
           "$ref": "#/$defs/meta_x_backlog_object"
+        },
+        "x_daily": {
+          "$ref": "#/$defs/meta_x_daily_object"
         }
       },
       "required": [],
@@ -63135,6 +63192,9 @@
         },
         "x_backlog": {
           "$ref": "#/$defs/partial_meta_x_backlog_object"
+        },
+        "x_daily": {
+          "$ref": "#/$defs/partial_meta_x_daily_object"
         }
       },
       "required": [],
@@ -231159,6 +231219,102 @@
           "minLength": 1
         },
         "owner": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_daily.board@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "sprint_goal": {
+          "$ref": "#/$defs/text"
+        },
+        "day": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_daily_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raised": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_daily_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raised": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
           "type": "string",
           "minLength": 1
         }

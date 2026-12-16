@@ -87,6 +87,7 @@
 | irel.diagram@1 | graph | MT01 | {} |
 | pdpc.chart@1 | graph | MT01 | {} |
 | backlog.list@1 | graph | MT01 | {} |
+| daily.board@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -371,3 +372,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | irel.diagram@1 | Interrelationship diagram | DDN (MT01) | Board and structured canvas (VW05) | — |
 | pdpc.chart@1 | Process decision program chart | DDN (MT01) | Board and structured canvas (VW05) | — |
 | backlog.list@1 | Product backlog | DDN (MT01) | Board and structured canvas (VW05) | — |
+| daily.board@1 | Daily progress inspection | DDN (MT01) | Board and structured canvas (VW05) | — |
