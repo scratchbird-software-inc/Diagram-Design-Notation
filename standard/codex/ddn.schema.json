@@ -12541,6 +12541,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "irel.diagram@1",
             "force.field@1",
             "a3.sheet@1",
             "whys.tree@1",
@@ -43451,6 +43452,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "irel.diagram@1",
             "force.field@1",
             "a3.sheet@1",
             "whys.tree@1",
@@ -48247,6 +48249,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "irel.diagram@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_irel.diagram@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -61916,6 +61957,9 @@
         },
         "x_force": {
           "$ref": "#/$defs/meta_x_force_object"
+        },
+        "x_irel": {
+          "$ref": "#/$defs/meta_x_irel_object"
         }
       },
       "required": [],
@@ -62968,6 +63012,9 @@
         },
         "x_force": {
           "$ref": "#/$defs/partial_meta_x_force_object"
+        },
+        "x_irel": {
+          "$ref": "#/$defs/partial_meta_x_irel_object"
         }
       },
       "required": [],
@@ -195294,6 +195341,9 @@
         },
         "x_flow": {
           "$ref": "#/$defs/meta_x_flow_relation"
+        },
+        "x_irel": {
+          "$ref": "#/$defs/meta_x_irel_influence"
         }
       },
       "required": [],
@@ -195319,6 +195369,9 @@
         },
         "x_flow": {
           "$ref": "#/$defs/partial_meta_x_flow_relation"
+        },
+        "x_irel": {
+          "$ref": "#/$defs/partial_meta_x_irel_influence"
         }
       },
       "required": [],
@@ -230745,6 +230798,77 @@
             "number",
             "string"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_irel.diagram@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_irel_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_irel_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_irel_influence": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_irel_influence": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false

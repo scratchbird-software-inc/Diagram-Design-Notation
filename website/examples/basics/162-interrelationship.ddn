@@ -1,0 +1,22 @@
+version ddn-next-1
+
+view issues as irel.diagram@1
+    with
+        id "issues"
+        title "What is behind our late deliveries?"
+    element Late as object : Late deliveries
+    element Turnover as object : Staff turnover
+        with
+            metadata.x_irel.note "Eight leavers this year"
+    element Rushed as object : Rushed packing
+    element Schedules as object : Unclear schedules
+    element Damaged as object : Damaged parcels
+    element Complaints as object : Customer complaints
+    connect Turnover to Rushed as sysml.trace : slower work
+    connect Rushed to Turnover as sysml.trace : stress
+    connect Turnover to Schedules as sysml.trace
+    connect Schedules to Rushed as sysml.trace
+    connect Schedules to Late as sysml.trace
+    connect Rushed to Damaged as sysml.trace
+    connect Damaged to Complaints as sysml.trace
+    connect Late to Complaints as sysml.trace
