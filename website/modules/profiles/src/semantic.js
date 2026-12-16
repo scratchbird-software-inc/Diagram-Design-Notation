@@ -20,6 +20,7 @@ import { computeBacklog } from './backlog.js';
 import { computeDaily } from './daily.js';
 import { computeReview } from './review.js';
 import { computeRetro } from './retro.js';
+import { computeDod } from './dod.js';
 import { computeLineage } from './lineage.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
@@ -715,6 +716,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
         // Every entry has a kind (a missing kind is a warning while drafting, an error in a review; an unknown one always an error); a status is read on an action and is open, done or dropped; a link goes from a contribution to a prompt or a theme, or from a theme to an action (an error); an open action has an owner; a done action has a follow-up; a theme has contributions (the columns and counts are in retro.ts).
         const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n]));
         const found = computeRetro(objects.map(n => { const x = object(meta(n, 'x_retro')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, note: x.note, author: x.author, owner: x.owner, due: x.due, status: x.status, followup: x.followup }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.sprint'));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'dod.sheet@1') {
+        // The sheet has a version (missing is a warning while drafting, an error in a review); every entry has a kind (missing likewise; an unknown one always an error); checked is read on a criterion and is yes or no; a link goes from an evidence item or a scope item to a criterion (an error); a criterion marked checked yes has evidence linked to it; the sheet has criteria (the columns and counts are in dod.ts). Nothing computes whether the increment is done.
+        const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n]));
+        const found = computeDod(objects.map(n => { const x = object(meta(n, 'x_dod')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, note: x.note, checked: x.checked, source: x.source }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.version'), getPath(view.record, 'projection.options.increment'));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
