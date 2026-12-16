@@ -1,0 +1,103 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Contribution 1"
+        metadata
+            x_retro
+                kind "contribution"
+                author "Priya"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Contribution 2"
+        metadata
+            x_retro
+                kind "contribution"
+                author "Tom"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Contribution 3"
+        metadata
+            x_retro
+                kind "contribution"
+                author "Priya"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Contribution 4"
+        metadata
+            x_retro
+                kind "contribution"
+                author "Tom"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        title "Contribution 5"
+        metadata
+            x_retro
+                kind "contribution"
+                author "Priya"
+
+element "conf::c6" as "object"
+    with
+        id "conf::c6"
+        title "Contribution 6"
+        metadata
+            x_retro
+                kind "contribution"
+                author "Tom"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "What went well?"
+        metadata
+            x_retro
+                kind "prompt"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Pair on every payment story"
+        metadata
+            x_retro
+                kind "action"
+                owner "Priya"
+                due "2027-01-15"
+                status "done"
+                followup "Started in Sprint 8"
+
+view "view" as "retro.board@1"
+    with
+        id "view"
+        title "Many entries stack down their column with a gap of 8; the other columns stay as tall as the longest"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a1"
+        projection
+            options
+                sprint "Sprint 7"
+        background
+            color "#ffffff"
