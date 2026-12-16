@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Open the new warehouse on 1 March"
+        metadata
+            x_pdpc
+                kind "objective"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Sign the lease"
+        metadata
+            x_pdpc
+                kind "step"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::s1"
+
+view "view" as "pdpc.chart@1"
+    with
+        id "view"
+        title "The smallest chart: an objective and one step"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 820,
+ "count": 835,
  "cases": [
   {
    "name": "001-card-short",
@@ -6572,6 +6572,126 @@
     "rendering-interrelationship"
    ],
    "items": 14
+  },
+  {
+   "name": "821-pdpc-three-steps",
+   "title": "An objective with three steps in a row, joined by sequence arrows; failures stacked under their step and countermeasures under their failure; the caption counts the nodes",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 29
+  },
+  {
+   "name": "822-pdpc-feasible",
+   "title": "The three feasible marks on a countermeasure: a circle for yes, a cross for no, and nothing when it is absent",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 13
+  },
+  {
+   "name": "823-pdpc-no-failures",
+   "title": "A step with no failure under it is not reported: the chart does not say the list is complete, and its count reads 0",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "824-pdpc-uncovered",
+   "title": "A failure with no countermeasure is a warning; it is drawn as written",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 17
+  },
+  {
+   "name": "825-pdpc-straight",
+   "title": "A countermeasure linked straight to a step is an error; it stands in the extra column and its link is a dashed red line",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "826-pdpc-two-parents",
+   "title": "A node with two parents is an error; it hangs under the first step and both links are drawn",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "827-pdpc-cycle",
+   "title": "Links that go round in a circle are an error; the drawing still finishes",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 11
+  },
+  {
+   "name": "828-pdpc-two-objectives",
+   "title": "Two objectives are an error; the first stands at the top and the second in the extra column",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 9
+  },
+  {
+   "name": "829-pdpc-no-objective",
+   "title": "No objective is a warning while drafting and an error in a review; the steps are drawn in a row",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 7
+  },
+  {
+   "name": "830-pdpc-feasible-warning",
+   "title": "A feasible mark on a step, or a word other than yes or no, is a warning; neither is drawn",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 9
+  },
+  {
+   "name": "831-pdpc-orphan",
+   "title": "A node with no parent is a warning; it is drawn in the extra column, followed by what hangs under it",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 18
+  },
+  {
+   "name": "832-pdpc-long-titles",
+   "title": "Long titles and notes wrap at spaces inside boxes of fixed width; each box grows, and the rows start below the tallest step",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 14
+  },
+  {
+   "name": "833-pdpc-small",
+   "title": "The smallest chart: an objective and one step",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 5
+  },
+  {
+   "name": "834-pdpc-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 30
+  },
+  {
+   "name": "835-pdpc-dark",
+   "title": "The process decision program chart under the night theme",
+   "rules": [
+    "rendering-pdpc"
+   ],
+   "items": 29
   }
  ]
 }

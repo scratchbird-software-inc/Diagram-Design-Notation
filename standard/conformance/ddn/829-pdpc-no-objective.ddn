@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Sign the lease"
+        metadata
+            x_pdpc
+                kind "step"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Fit out the racking"
+        metadata
+            x_pdpc
+                kind "step"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Move the stock over a weekend"
+        metadata
+            x_pdpc
+                kind "step"
+
+view "view" as "pdpc.chart@1"
+    with
+        id "view"
+        title "No objective is a warning while drafting and an error in a review; the steps are drawn in a row"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+        projection
+            options
+        background
+            color "#ffffff"

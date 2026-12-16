@@ -1,0 +1,104 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Open the new warehouse on 1 March"
+        metadata
+            x_pdpc
+                kind "objective"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Sign the lease"
+        metadata
+            x_pdpc
+                kind "step"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Fit out the racking"
+        metadata
+            x_pdpc
+                kind "step"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "The landlord signs late"
+        metadata
+            x_pdpc
+                kind "failure"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::s1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s1"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::f1"
+
+view "view" as "pdpc.chart@1"
+    with
+        id "view"
+        title "Links that go round in a circle are an error; the drawing still finishes"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"

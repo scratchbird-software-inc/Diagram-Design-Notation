@@ -1,0 +1,170 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Open the new warehouse on 1 March"
+        metadata
+            x_pdpc
+                kind "objective"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Sign the lease"
+        metadata
+            x_pdpc
+                kind "step"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Fit out the racking"
+        metadata
+            x_pdpc
+                kind "step"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Move the stock over a weekend"
+        metadata
+            x_pdpc
+                kind "step"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "The landlord signs late"
+        metadata
+            x_pdpc
+                kind "failure"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Pay the deposit early"
+        metadata
+            x_pdpc
+                kind "countermeasure"
+
+element "conf::f9" as "object"
+    with
+        id "conf::f9"
+        title "The van breaks down"
+        metadata
+            x_pdpc
+                kind "failure"
+
+element "conf::c9" as "object"
+    with
+        id "conf::c9"
+        title "Hire a second van"
+        metadata
+            x_pdpc
+                kind "countermeasure"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::s1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::s2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::s3"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::f1"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::f1"
+            item
+                definition
+                    id "conf::c1"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::f9"
+            item
+                definition
+                    id "conf::c9"
+
+view "view" as "pdpc.chart@1"
+    with
+        id "view"
+        title "A node with no parent is a warning; it is drawn in the extra column, followed by what hangs under it"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::f9"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+        projection
+            options
+        background
+            color "#ffffff"
