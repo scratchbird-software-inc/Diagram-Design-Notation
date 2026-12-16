@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Saved card paid in the demo"
+        metadata
+            x_review
+                kind "evidence"
+                source "Live demo"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "A saved card can pay for an order"
+        metadata
+            x_review
+                kind "outcome"
+                note "Refunds are not part of this outcome"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::o1"
+
+view "view" as "review.sheet@1"
+    with
+        id "view"
+        title "No sprint goal is a warning while drafting and an error in a review; the band is dashed and says so"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::s1"
+        projection
+            options
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

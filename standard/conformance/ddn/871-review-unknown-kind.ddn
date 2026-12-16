@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Saved card paid in the demo"
+        metadata
+            x_review
+                kind "evidence"
+                source "Live demo"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Shown at the end of the sprint"
+        metadata
+            x_review
+                kind "demo"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "The receipt wording is confusing"
+        metadata
+            x_review
+                kind "feedback"
+                source "Shop owner"
+
+view "view" as "review.sheet@1"
+    with
+        id "view"
+        title "A kind that is not evidence, outcome, feedback or change is an error; the entry stands in the column Unsorted"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::f1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "A shopper who is not signed in finished an order by giving only an email address and a delivery address"
+        metadata
+            x_review
+                kind "evidence"
+                source "Recorded demonstration to the shop owner and two customers"
+                note "The payment provider asked for a written description of how the address is stored"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Short"
+        metadata
+            x_review
+                kind "outcome"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Ask the payment provider whether a delivery address can be stored with the order instead of with the card"
+        metadata
+            x_review
+                kind "change"
+                status "proposed"
+
+view "view" as "review.sheet@1"
+    with
+        id "view"
+        title "Long titles, sources, notes and a long goal wrap at spaces; each card grows with its lines and the columns are as tall as the tallest"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::c1"
+        projection
+            options
+                sprint_goal "A shopper can check out as a guest and still receive every email about the order, in their own language and currency"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

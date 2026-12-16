@@ -2148,6 +2148,18 @@
       "name": "Daily progress board",
       "summary": "Shows one day of a sprint: the goal, the work, what is in the way and updates.",
       "third": "sketch"
+    },
+    {
+      "id": "review.sheet@1",
+      "title": "Online shop: sprint review",
+      "entry": "examples/basics/166-review.ddn",
+      "view": "review",
+      "svg": "gallery/profiles/review-sheet-1.svg",
+      "description": "review.sheet@1: the sprint goal, with columns of evidence, outcomes, feedback and proposed backlog changes, and lines from evidence to outcomes and from feedback to changes.",
+      "audience": "proc",
+      "name": "Sprint review sheet",
+      "summary": "Records what the team showed, what people said and which backlog changes were proposed.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4590,6 +4602,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-165-daily.ddn.svg"
+    },
+    {
+      "id": "examples-basics-166-review.ddn",
+      "entry": "examples/basics/166-review.ddn",
+      "title": "Online shop: sprint review",
+      "views": [
+        {
+          "id": "review",
+          "title": "Online shop: sprint review",
+          "profile": "review.sheet@1",
+          "elements": 8,
+          "relations": 4
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-166-review.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8371,10 +8398,10 @@
     }
   ],
   "counts": {
-    "profiles": 179,
+    "profiles": 180,
     "sheets": 9,
-    "entries": 219,
-    "views": 531,
+    "entries": 220,
+    "views": 532,
     "audiences": 7
   },
   "audiences": [
