@@ -13,6 +13,7 @@ import { computePdca, pdcaStageTitle, pdcaFigure, PDCA_DECISIONS } from '../../p
 import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES } from '../../profiles/src/dmaic.js';
 import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCauseText, EIGHTD_DISCIPLINES } from '../../profiles/src/eightd.js';
 import { computeWhys, whysCaption } from '../../profiles/src/whys.js';
+import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles/src/irel.js';
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS } from '../../profiles/src/a3.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
@@ -1980,6 +1981,127 @@ function whysTree(entries, all, frame, view) {
     return [...linkOut, ...out];
 }
 /**
+ * irel.diagram@1 (catalogue C038): the issues (objects) as boxes on a circle in the order written, the first at the top and the others clockwise, and the influences
+ * (sysml.trace connectors, written from the issue that influences to the issue that is influenced) as arrows between the box edges. Each box carries the badges
+ * "out n" and "in m" (computeIrel); the caption gives the numbers of issues and influences. Nothing is ranked, coloured or marked as a cause. Every number is a fixed
+ * constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in rendering-interrelationship.md. Notes stand to the right.
+ */
+function irelDiagram(entries, all, frame, view) {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n]));
+    const ends = (edge) => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)]);
+    const result = computeIrel(objects.map(n => ({ key: key(n), title: titleOf(n.definition.record), note: object(metadata(n.definition.record, 'x_irel')).note })), linkEnds.flatMap(([e, p]) => p ? [{ key: refKey(e.definition.ref), from: key(p[0]), to: key(p[1]), label: typeof e.definition.record.title === 'string' ? e.definition.record.title : '', note: object(metadata(e.definition.record, 'x_irel')).note }] : []));
+    const W = 168, PAD = 10, TITLE = 13, TITLE_LINE = 17, NOTE = 11, NOTE_LINE = 14, BADGE_W = 52, BADGE_H = 18, MIN_H = 64, OFFSET = 64, HEAD = 10, HEAD_HALF = 4, LABEL_H = 18;
+    const ink = '#1e293b', slate = '#64748b', pale = '#cbd5e1';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const round = (v) => Math.round(v * 100) / 100;
+    const placed = result.nodes.flatMap(node => {
+        const entry = byKey.get(node.key);
+        if (!entry)
+            return [];
+        const titleLines = wrap(node.title, W - 2 * PAD, TITLE), noteLines = node.note ? wrap(node.note, W - 2 * PAD, NOTE) : [];
+        const height = Math.max(MIN_H, PAD + TITLE_LINE * titleLines.length + (noteLines.length ? 4 + NOTE_LINE * noteLines.length : 0) + 8 + BADGE_H + PAD);
+        return [{ node, entry, titleLines, noteLines, height }];
+    });
+    const out = [];
+    if (!placed.length) {
+        for (const e of edges)
+            out.push(e);
+        return [...out, ...notesIn];
+    }
+    const n = placed.length, maxH = Math.max(...placed.map(p => p.height)), R = irelRadius(n, W, maxH), cx = frame.x + R + W / 2, cy = frame.y + R + maxH / 2;
+    const boxes = new Map(placed.map((p, i) => { const c = irelCentre(i, n, R, cx, cy); return [p.node.key, { x: round(c.x - W / 2), y: round(c.y - p.height / 2), width: W, height: p.height }]; }));
+    const owner = placed[0].entry;
+    for (const p of placed) {
+        const { node } = p, b = boxes.get(node.key), prims = [rounded(b, '#ffffff', slate, 8, 1.5)];
+        let c = b.y + PAD;
+        p.titleLines.forEach((l, i) => { if (l)
+            prims.push(label(l, b.x + PAD, c + TITLE + TITLE_LINE * i, TITLE, ink)); });
+        c += TITLE_LINE * p.titleLines.length;
+        if (p.noteLines.length)
+            p.noteLines.forEach((l, i) => prims.push(label(l, b.x + PAD, c + 4 + NOTE + NOTE_LINE * i, NOTE, ink, { opacity: .7 })));
+        const by = b.y + b.height - PAD - BADGE_H;
+        for (const [text, bx] of [[`out ${node.out}`, b.x + PAD], [`in ${node.in}`, b.x + b.width - PAD - BADGE_W]]) {
+            prims.push(rounded({ x: bx, y: by, width: BADGE_W, height: BADGE_H }, '#f1f5f9', slate, 9, 1), label(text, bx + BADGE_W / 2, by + 13, NOTE, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
+        }
+        out.push(changed(p.entry, b, prims, `Issue ${node.index + 1} of ${n}: ${node.title}, ${node.out} influences out, ${node.in} in` + (node.note ? ': ' + node.note : '')));
+    }
+    // Each influence: along the line between the centres of the two boxes, from the edge of the first to the edge of the second; when the two issues also influence each other, as an arc that bulges to the right of the way it goes.
+    const edgePoint = (b, toward) => {
+        const mx = b.x + b.width / 2, my = b.y + b.height / 2, dx = toward[0] - mx, dy = toward[1] - my;
+        const t = Math.min(dx ? b.width / 2 / Math.abs(dx) : Infinity, dy ? b.height / 2 / Math.abs(dy) : Infinity);
+        return [round(mx + dx * t), round(my + dy * t)];
+    };
+    const centreOf = (b) => [b.x + b.width / 2, b.y + b.height / 2];
+    const linkOut = [], drawn = new Set(), byPair = new Map(result.links.map(l => [l.from + '\u0000' + l.to, l]));
+    for (const [edge, pair] of linkEnds) {
+        const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
+        if (!a || !z || !pair)
+            continue;
+        const id = key(pair[0]) + '\u0000' + key(pair[1]), link = byPair.get(id);
+        if (!link || drawn.has(id))
+            continue;
+        drawn.add(id);
+        const ca = centreOf(a), cz = centreOf(z), len = Math.hypot(cz[0] - ca[0], cz[1] - ca[1]), ux = (cz[0] - ca[0]) / len, uy = (cz[1] - ca[1]) / len;
+        let p0, p1, mid, q, d;
+        if (link.opposite) {
+            q = [round((ca[0] + cz[0]) / 2 - OFFSET * uy), round((ca[1] + cz[1]) / 2 + OFFSET * ux)];
+            p0 = edgePoint(a, q);
+            p1 = edgePoint(z, q);
+            mid = [round(p0[0] / 4 + q[0] / 2 + p1[0] / 4), round(p0[1] / 4 + q[1] / 2 + p1[1] / 4)];
+            const l = Math.hypot(p1[0] - q[0], p1[1] - q[1]);
+            d = [(p1[0] - q[0]) / l, (p1[1] - q[1]) / l];
+        }
+        else {
+            p0 = edgePoint(a, cz);
+            p1 = edgePoint(z, ca);
+            mid = [round((p0[0] + p1[0]) / 2), round((p0[1] + p1[1]) / 2)];
+            const l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+            d = [(p1[0] - p0[0]) / l, (p1[1] - p0[1]) / l];
+        }
+        const base = [p1[0] - HEAD * d[0], p1[1] - HEAD * d[1]];
+        const prims = [path(q ? `M${p0[0]},${p0[1]}Q${q[0]},${q[1]} ${p1[0]},${p1[1]}` : `M${p0[0]},${p0[1]}L${p1[0]},${p1[1]}`, 'none', slate, 1.5),
+            polygon([p1, [round(base[0] - HEAD_HALF * d[1]), round(base[1] + HEAD_HALF * d[0])], [round(base[0] + HEAD_HALF * d[1]), round(base[1] - HEAD_HALF * d[0])]], slate, slate, 1)];
+        const pts = [p0, p1, ...(q ? [q] : [])];
+        let left = Math.min(...pts.map(s => s[0])), top = Math.min(...pts.map(s => s[1])), right = Math.max(...pts.map(s => s[0])), bottom = Math.max(...pts.map(s => s[1]));
+        if (link.label) {
+            const tw = graphLabelBounds(link.label, 0, 0, NOTE).width, pill = { x: round(mid[0] - (tw + 10) / 2), y: round(mid[1] - LABEL_H / 2), width: round(tw + 10), height: LABEL_H };
+            prims.push(rounded(pill, '#ffffff', pale, 4, 1), label(link.label, mid[0], mid[1] + 4, NOTE, ink, { 'text-anchor': 'middle' }));
+            left = Math.min(left, pill.x);
+            top = Math.min(top, pill.y);
+            right = Math.max(right, pill.x + pill.width);
+            bottom = Math.max(bottom, pill.y + pill.height);
+        }
+        linkOut.push(changed(edge, { x: left, y: top, width: right - left, height: bottom - top }, prims, `Influence from ${titleOf(pair[0].definition.record)} to ${titleOf(pair[1].definition.record)}` + (link.label ? ', ' + link.label : '') + (link.note ? ': ' + link.note : '')));
+    }
+    const all_ = [...boxes.values()], left = Math.min(...all_.map(b => b.x)), right = Math.max(...all_.map(b => b.x + b.width)), top = Math.min(...all_.map(b => b.y)), bottom = Math.max(...all_.map(b => b.y + b.height));
+    const caption = irelCaption(result.nodes.length, result.links.length), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'irel-summary', strip, [rounded(strip, '#f8fafc', '#94a3b8', 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...linkOut, ...out];
+}
+/**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
  * estimate (graphLabelBounds), so each program can compute the same picture; the formulas are in rendering-kanban.md.
@@ -3421,6 +3543,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(eightdReport(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'whys.tree@1')
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'irel.diagram@1')
+        return { entries: resolvedText(irelDiagram(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'a3.sheet@1')
         return { entries: resolvedText(a3Sheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'force.field@1')

@@ -518,7 +518,7 @@ sysml.derive = In SysML, the source requirement is worked out from the target re
 sysml.satisfy = In SysML, the source design element is claimed to meet the target requirement. *>*;self=0;member=0;qualifiers_RL14;relmeta_sysml.copy;relprops_ack
 sysml.verify = In SysML, the source test case checks whether the target requirement is met. *>*;self=0;member=0;qualifiers_RL40;relmeta_sysml.copy;relprops_ack
 sysml.refine = In SysML, the source explains the target requirement in more detail, for example with a use case or model. *>*;self=0;member=0;qualifiers_RL94;relmeta_sysml.copy;relprops_ack
-sysml.trace = In SysML, a loose link saying the source is connected to the target, without claiming any stronger relation. *>*;self=0;member=0;qualifiers_RL03;relmeta_sysml.copy;relprops_ack
+sysml.trace = In SysML, a loose link saying the source is connected to the target, without claiming any stronger relation. *>*;self=0;member=0;qualifiers_RL03;relmeta_sysml.trace;relprops_ack
 sysml.copy = In SysML, the source requirement is a read-only copy of the target requirement, often reused in another place. *>*;self=0;member=0;qualifiers_RL20;relmeta_sysml.copy;relprops_ack
 sysml.master = The source is a version or variant of the target, which is the master it was taken from. *>*;self=0;member=0;qualifiers_RL21;relmeta_sysml.copy;relprops_ack
 sysml.allocate = In SysML, the source, such as a function or software, is assigned to be carried out by the target, such as hardware. *>*;self=0;member=0;qualifiers_RL58;relmeta_sysml.copy;relprops_ack
@@ -782,7 +782,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 177 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 178 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -960,6 +960,7 @@ eightd.report@1 graph E59 L13 opts_ddn@1 R353,R354,R355
 whys.tree@1 graph E57 L23 opts_ddn@1 R356,R357,R358,R359
 a3.sheet@1 graph E59 L13 opts_a3.sheet@1 R360,R361,R362
 force.field@1 graph E59 L13 opts_force.field@1 R363,R364,R365
+irel.diagram@1 graph E57 L63 opts_ddn@1 R366,R367,R368,R369
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -988,6 +989,7 @@ L41=network.attaches
 L56=fbd.wire
 L61=em.flow
 L62=derives
+L63=sysml.trace
 E16=c4.person,c4.system
 E32=tree.event,tree.gate
 E36=family.person,family.union
@@ -1453,6 +1455,10 @@ R362 A container with no section is a warning while drafting and an error in a r
 R363 Each side is an element with the role container and x_force.side: driving (forces for the change, drawn on the left) or restraining (forces against it, drawn on the right). The two sides are always drawn in that place whatever order the containers are written in; a container's own title is not drawn. Each force is an element with the role object written indented under its side, in the order written; x_force.note is a short text drawn under the force's title, x_force.evidence is a text saying where the claim comes from, drawn after the word Evidence, and x_force.score is an integer from 1 to 5 declared by the author. The view option change (text) is drawn in the centre box and the optional view option goal (text) under it. Nothing is inferred.
 R364 A score is an ordinal rating shown as written: a badge "n/5" in the force and an arrow drawn with one of five fixed line weights (a table, not a length or an area). A force with no score, or with a score that is not an integer from 1 to 5, is drawn with the weight of score 1 and no badge. The only derived values are the counts "k forces" under each side heading. There are no totals, no averages, no balance and no verdict: scores are ordinal and are never added.
 R365 A container with no side is a warning while drafting and an error in a review; an unknown side, two containers for the same side and a force in two sides are errors (all DDN-FORCE-SIDE). A force in no side is listed under the picture with the same code (a warning while drafting, an error in a review). No change option is DDN-FORCE-CHANGE (a warning while drafting, an error in a review). A score that is not an integer from 1 to 5 is the error DDN-FORCE-SCORE. A force with no evidence text is the warning DDN-FORCE-EVIDENCE. A side with no forces, or that no container names, is the warning DDN-FORCE-EMPTY. A side where some forces have a valid score and some do not is the warning DDN-FORCE-MIXED, since an unscored force looks weaker. Not in version 1: totals or net scores, weighting, probability or adoption forecasts, several changes on one page, voting, ranking.
+R366 Each issue is an element with the role object, drawn as a box on the circle in the order written; x_irel.note is a short text drawn under its title. Each influence is a connect with the relation role sysml.trace, written from the issue that influences to the issue that is influenced, with an optional label drawn on the arrow and an optional x_irel.note read into the arrow's description. sysml.trace is used because it is an existing directed link between any two elements that claims nothing stronger than "is connected to", with the arrowhead at the target; DDN has no relation role named influences, and none is added. In this profile the profile rule gives the direction its meaning: A to B says the author declares that A influences B. Nothing is inferred.
+R367 The issues are placed on a circle (the radius follows from the number of issues and the box size), starting at the top and going clockwise. Each arrow is a straight line between the edges of the two boxes with the arrowhead at the influenced issue; when the same two issues have an influence each way, the two arrows are drawn as two separate arcs. Each box carries the badges "out n" and "in m". Every issue is drawn alike: nothing is coloured, ranked or marked as a cause, a driver, an effect or an outcome.
+R368 The only derived values are, for each issue, the number of influences leaving it (out) and arriving at it (in), and the caption "n issues, m influences". A repeated influence counts once. The counts are what the author wrote; they are not evidence of cause and nothing is concluded from them.
+R369 An influence from an issue to itself is the error DDN-IREL-SELF (it is not drawn and not counted). The same influence written twice is the warning DDN-IREL-DUPLICATE. An issue with no influence at all, in a diagram of two or more issues, is the warning DDN-IREL-ORPHAN. Fewer than two issues is the warning DDN-IREL-SMALL. More than twelve issues is the warning DDN-IREL-LARGE, because a circle of more than twelve boxes is hard to read. Not in version 1: classifying issues from the counts, weights or strengths on influences, ranking, causal inference, several diagrams on one page, other layouts.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1826,7 +1832,7 @@ meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_o
 meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
 meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
-meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object;x_flow:partial_x_flow_object;x_load:partial_x_load_object;x_incident:partial_x_incident_object;x_sipoc:partial_x_sipoc_object;x_pdca:partial_x_pdca_object;x_dmaic:partial_x_dmaic_object;x_eightd:partial_x_eightd_object;x_whys:partial_x_whys_object;x_a3:partial_x_a3_object;x_force:partial_x_force_object}
+meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object;x_flow:partial_x_flow_object;x_load:partial_x_load_object;x_incident:partial_x_incident_object;x_sipoc:partial_x_irel_object;x_pdca:partial_x_pdca_object;x_dmaic:partial_x_dmaic_object;x_eightd:partial_x_eightd_object;x_whys:partial_x_whys_object;x_a3:partial_x_a3_object;x_force:partial_x_force_object;x_irel:partial_x_irel_object}
 meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
 meta_petri.place=meta_dfd.store+{x_petri:meta_x_petri_object}
 meta_req.implementation=meta_dfd.store+{x_evidence:partial_x_evidence_object}
@@ -1973,6 +1979,7 @@ partial_x_idef0_object={node:text regex="^A\\d+$" len>=2}
 partial_x_incident_object={time:text len>=1;kind:text len>=1;who:text len>=1;state:text len>=1;runbook:text len>=1}
 partial_x_instance_object={classifier:reference;slots:key_values}
 partial_x_invariant_object=list<{after:{*:json_value};label:text len>=1;role:"setting"|"guarding"}>(1..8)
+partial_x_irel_object={note:text len>=1}
 partial_x_jump_object={target:{*:json_value}}
 partial_x_kanban_container={kind:"start"|"active"|"done";wip:int>=1}
 partial_x_kanban_object={owner:text len>=1;size:text len>=1;blocked:bool}
@@ -1992,7 +1999,6 @@ partial_x_rule_object={inputs:json_record;outputs:json_record;priority:integer;c
 partial_x_sentry_object={on:"entry"|"exit";attach:{*:json_value};on_part:{*:json_value};if_part:text len>=1}
 partial_x_service_port={kind:"service"|"request"}
 partial_x_sipoc_container={column:text len>=1}
-partial_x_sipoc_object={note:text len>=1}
 partial_x_story_relation={task:reference}
 partial_x_subdiagram_object={view:text len>=1;display:"badge"|"inline"|"thumbnail";frozen:bool;snapshot:text len>=1;snapshot_at:text len>=1}
 partial_x_template_object={parameters:list<text len>=1>(1..8)}
@@ -2127,6 +2133,7 @@ relmeta_req.derives=relmeta_ack+{x_requirement:partial_x_requirement_object;x_ev
 relmeta_sdl.links=relmeta_ack+{x_sdl:meta_x_sdl_object}
 relmeta_state.transition=relmeta_sdl.links+{x_transition:meta_x_transition_relation}
 relmeta_sysml.copy=relmeta_req.derives+{x_flow:meta_x_flow_relation}
+relmeta_sysml.trace=relmeta_sysml.copy+{x_irel:partial_x_irel_object}
 relmeta_uml.assembly=relmeta_uml.link+{x_compatibility:partial_x_compatibility_relation}
 relmeta_uml.flow=relmeta_ack+{x_interrupt:bool;x_exception:bool;x_flow:meta_x_flow_relation}
 relmeta_uml.generalization=relmeta_uml.provided+{x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_usecase:partial_x_usecase_relation;x_flow:meta_x_flow_relation}
