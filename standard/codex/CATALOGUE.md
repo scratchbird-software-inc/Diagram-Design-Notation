@@ -82,7 +82,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C036 | 1-2-4-All | GO |  | 32 / 22 |
 | C037 | EventStorming | GO | event.model@1 | 35 / 26 |
 | C038 | Interrelationship diagrams | GO | irel.diagram@1 | 31 / 22 |
-| C039 | Process decision program charts | GO |  | 30 / 21 |
+| C039 | Process decision program charts | GO | pdpc.chart@1 | 30 / 21 |
 | C040 | Product backlog | GO |  | 30 / 20 |
 | C041 | Sprint planning and backlog | GO |  | 34 / 23 |
 | C042 | Daily progress inspection | GO |  | 35 / 23 |
