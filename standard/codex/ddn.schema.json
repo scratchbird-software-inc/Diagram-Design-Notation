@@ -12529,6 +12529,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "eightd.report@1",
             "dmaic.project@1",
             "pdca.cycle@1",
             "sipoc.table@1",
@@ -43435,6 +43436,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "eightd.report@1",
             "dmaic.project@1",
             "pdca.cycle@1",
             "sipoc.table@1",
@@ -48207,6 +48209,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "eightd.report@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_eightd.report@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -61688,6 +61729,9 @@
         },
         "x_dmaic": {
           "$ref": "#/$defs/meta_x_dmaic_object"
+        },
+        "x_eightd": {
+          "$ref": "#/$defs/meta_x_eightd_object"
         }
       },
       "required": [],
@@ -62728,6 +62772,9 @@
         },
         "x_dmaic": {
           "$ref": "#/$defs/partial_meta_x_dmaic_object"
+        },
+        "x_eightd": {
+          "$ref": "#/$defs/partial_meta_x_eightd_object"
         }
       },
       "required": [],
@@ -94225,6 +94272,9 @@
         },
         "x_dmaic": {
           "$ref": "#/$defs/meta_x_dmaic_container"
+        },
+        "x_eightd": {
+          "$ref": "#/$defs/meta_x_eightd_container"
         }
       },
       "required": [],
@@ -94295,6 +94345,9 @@
         },
         "x_dmaic": {
           "$ref": "#/$defs/partial_meta_x_dmaic_container"
+        },
+        "x_eightd": {
+          "$ref": "#/$defs/partial_meta_x_eightd_container"
         }
       },
       "required": [],
@@ -230022,6 +230075,139 @@
         "unit": {
           "type": "string",
           "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_eightd.report@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_eightd_container": {
+      "type": "object",
+      "properties": {
+        "discipline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "active",
+            "done"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_eightd_container": {
+      "type": "object",
+      "properties": {
+        "discipline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "active",
+            "done"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_eightd_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "member",
+            "fact",
+            "containment",
+            "cause",
+            "action",
+            "validation",
+            "prevention"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_eightd_object": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "member",
+            "fact",
+            "containment",
+            "cause",
+            "action",
+            "validation",
+            "prevention"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
         }
       },
       "additionalProperties": false

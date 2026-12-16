@@ -85,6 +85,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'sipoc.table@1': ['sipoc'],
     'pdca.cycle@1': ['pdca'],
     'dmaic.project@1': ['dmaic'],
+    'eightd.report@1': ['eightd'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -324,6 +325,9 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'pdca': {
             [[16,8],[96,8],[96,58],[16,58]].forEach(([x,y],i)=>rect(x!,y!,48,30,colours[i],3));arrow(64,23,96,23);arrow(120,38,120,58);arrow(96,73,64,73);arrow(40,58,40,38);break;
+        }
+        case 'eightd': {
+            [0,1,2,3].forEach(i=>{rect(4+i*30,8,26,38,colours[i%4]!,2);rect(4+i*30,52,26,38,colours[(i+1)%4]!,2);rect(6+i*30,12,10,6,muted,1);rect(6+i*30,56,10,6,muted,1);});break;
         }
         case 'dmaic': {
             [0,1,2,3,4].forEach(i=>{rect(4+i*30,8,26,14,colours[i%4]!,3);rect(5+i*30,28,24,[34,24,40,18,28][i]!,muted,1);});break;

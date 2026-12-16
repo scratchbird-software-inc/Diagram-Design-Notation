@@ -11,6 +11,7 @@ import { computeIncident } from './incident.js';
 import { computeSipoc } from './sipoc.js';
 import { computePdca } from './pdca.js';
 import { computeDmaic } from './dmaic.js';
+import { computeEightd } from './eightd.js';
 import { computeLineage } from './lineage.js';
 const object = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
 const array = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
@@ -351,6 +352,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const containers = nodes.filter(n => role(n) === 'container').map(c => ({ key: key(c), title: text(c.record.title) || text(c.record.name), stage: object(meta(c, 'x_pdca')).stage, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }));
         const found = computePdca(containers, entries.map(n => { const x = object(meta(n, 'x_pdca')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note, measure: x.measure, target: x.target, observed: x.observed, direction: x.direction, decision: x.decision }; }));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, (f.code === 'DDN-PDCA-STAGE' && !(f.incomplete && !review)) || f.code === 'DDN-PDCA-NUMBER' ? 'error' : 'warning');
+    }
+    if (profileId === 'eightd.report@1') {
+        // Eight disciplines, each named once (a missing name is a warning while drafting, an error in a review); empty, order, cause, validation and member checks (the placing is in eightd.ts).
+        const entries = nodes.filter(n => role(n) === 'object'), byKey = new Map(nodes.map(n => [key(n), n] as const));
+        const containers = nodes.filter(n => role(n) === 'container').map(c => { const x = object(meta(c, 'x_eightd')); return { key: key(c), title: text(c.record.title) || text(c.record.name), discipline: x.discipline, status: x.status, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; });
+        const found = computeEightd(containers, entries.map(n => { const x = object(meta(n, 'x_eightd')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note, kind: x.kind, owner: x.owner, verified: x.verified }; }));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, (f.code === 'DDN-8D-DISCIPLINE' && !(f.incomplete && !review)) ? 'error' : 'warning');
     }
     if (profileId === 'dmaic.project@1') {
         // Five phases, each named once (a missing name is a warning while drafting, an error in a review); a phase has entries; baseline and target are numbers; a passed gate does not follow an open one and has something to review (the placing is in dmaic.ts).
