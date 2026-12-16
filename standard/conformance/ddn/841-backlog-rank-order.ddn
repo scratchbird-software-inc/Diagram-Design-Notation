@@ -1,0 +1,57 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Keep a wish list"
+        metadata
+            x_backlog
+                size "13"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Pay with a saved card"
+        metadata
+            x_backlog
+                size "5"
+                ready "yes"
+                sprint "Sprint 12"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Search the shop by colour"
+        metadata
+            x_backlog
+                size "3"
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Email a receipt after payment"
+        metadata
+            x_backlog
+                size "2"
+                ready "yes"
+                sprint "Sprint 12"
+
+view "view" as "backlog.list@1"
+    with
+        id "view"
+        title "The rank is the written position: an item written after an unselected one keeps its own number although it is drawn in the sprint group above"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+        projection
+            options
+                product_goal "Shoppers can find, buy and track an order without help"
+        background
+            color "#ffffff"

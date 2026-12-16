@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 835,
+ "count": 850,
  "cases": [
   {
    "name": "001-card-short",
@@ -6692,6 +6692,126 @@
     "rendering-pdpc"
    ],
    "items": 29
+  },
+  {
+   "name": "836-backlog-plain",
+   "title": "A plain backlog: a product goal and five items in priority order, numbered, with a size badge and a ready mark; one Backlog heading counts the items",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 8
+  },
+  {
+   "name": "837-backlog-scales",
+   "title": "Sizes are drawn as written, in any scale: story points on some items, T-shirt sizes on others, and a long size cut with an ellipsis",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 9
+  },
+  {
+   "name": "838-backlog-ready",
+   "title": "The ready mark: a tick for yes, an open circle for no, and nothing when it is absent",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 6
+  },
+  {
+   "name": "839-backlog-sprint",
+   "title": "Items selected into a sprint are drawn together under its name, with the sprint goal in the header; the items that are not selected follow under Backlog, and the rank numbers run on",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 9
+  },
+  {
+   "name": "840-backlog-two-sprints",
+   "title": "Two sprints: the groups follow the order the sprint names first appear, then Backlog; each heading counts its own items",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 11
+  },
+  {
+   "name": "841-backlog-rank-order",
+   "title": "The rank is the written position: an item written after an unselected one keeps its own number although it is drawn in the sprint group above",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 8
+  },
+  {
+   "name": "842-backlog-not-ready-selected",
+   "title": "An item selected into a sprint that is not ready is a warning: the ready mark is no, or absent; the picture is the same",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 6
+  },
+  {
+   "name": "843-backlog-no-goal",
+   "title": "No product goal is a warning while drafting and an error in a review; the band is dashed and says so",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 5
+  },
+  {
+   "name": "844-backlog-empty",
+   "title": "No items is a warning; a dashed box says so (the note stands to the right)",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 4
+  },
+  {
+   "name": "845-backlog-bad-ready",
+   "title": "A ready that is neither yes nor no is a warning; it draws no mark",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 5
+  },
+  {
+   "name": "846-backlog-duplicate",
+   "title": "Two items with the same title are a warning; both are drawn",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 6
+  },
+  {
+   "name": "847-backlog-details",
+   "title": "The owner, the refinement note and the evidence are drawn in small type under the title, in that order, as written",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 6
+  },
+  {
+   "name": "848-backlog-long-titles",
+   "title": "Long titles, notes, goals and sprint names wrap at spaces; each row grows with its lines and a long heading grows with its lines",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 6
+  },
+  {
+   "name": "849-backlog-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 9
+  },
+  {
+   "name": "850-backlog-dark",
+   "title": "The product backlog under the night theme",
+   "rules": [
+    "rendering-backlog"
+   ],
+   "items": 9
   }
  ]
 }

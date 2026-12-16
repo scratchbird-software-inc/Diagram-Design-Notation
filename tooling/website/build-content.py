@@ -470,6 +470,7 @@ RENDERING = [
         ('rendering-force-field.md', 'force-field', 'Force-field analysis: a centre box for the change, driving forces at the left and restraining forces at the right, each with an arrow whose weight follows its declared score.'),
         ('rendering-interrelationship.md', 'interrelationship', 'Interrelationship diagram: issues as boxes on a circle with an arrow for each declared influence, and the number of arrows out and in on each box.'),
         ('rendering-pdpc.md', 'pdpc', 'Process decision program chart: the objective at the top, a row of steps, and under each step the failures and countermeasures the author listed, with feasible marks.'),
+        ('rendering-backlog.md', 'backlog', 'Product backlog: a header band with the product goal, the items in priority order as numbered rows with a size, a ready mark and notes, grouped under the sprint they were selected into.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),

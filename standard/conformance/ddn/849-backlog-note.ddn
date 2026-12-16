@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Pay with a saved card"
+        metadata
+            x_backlog
+                size "5"
+                ready "yes"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Email a receipt after payment"
+        metadata
+            x_backlog
+                size "2"
+                ready "yes"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Track a parcel from the order page"
+        metadata
+            x_backlog
+                size "8"
+                ready "no"
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Search the shop by colour"
+        metadata
+            x_backlog
+                size "3"
+                ready "yes"
+
+element "conf::i5" as "object"
+    with
+        id "conf::i5"
+        title "Keep a wish list"
+        metadata
+            x_backlog
+                size "13"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reordered with the shop owner in March"
+
+view "view" as "backlog.list@1"
+    with
+        id "view"
+        title "A note stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::n1"
+        projection
+            options
+                product_goal "Shoppers can find, buy and track an order without help"
+        background
+            color "#ffffff"

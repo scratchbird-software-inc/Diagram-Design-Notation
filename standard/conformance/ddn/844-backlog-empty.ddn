@@ -1,0 +1,20 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Items are added after the workshop"
+
+view "view" as "backlog.list@1"
+    with
+        id "view"
+        title "No items is a warning; a dashed box says so (the note stands to the right)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                product_goal "Shoppers can find, buy and track an order without help"
+        background
+            color "#ffffff"

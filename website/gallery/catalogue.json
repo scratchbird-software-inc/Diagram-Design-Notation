@@ -2027,7 +2027,8 @@
       "audience": "proc",
       "name": "SIPOC table",
       "summary": "Shows the edges of a process: who supplies it, what goes in, what comes out.",
-      "third": "sketch"    },
+      "third": "sketch"
+    },
     {
       "id": "pdca.cycle@1",
       "title": "Shorter waits at the front desk",
@@ -2122,6 +2123,18 @@
       "audience": "proc",
       "name": "Process decision program chart",
       "summary": "Shows the plan's steps, what could go wrong at each, and the countermeasures chosen.",
+      "third": "sketch"
+    },
+    {
+      "id": "backlog.list@1",
+      "title": "Online shop: product backlog",
+      "entry": "examples/basics/164-backlog.ddn",
+      "view": "backlog",
+      "svg": "gallery/profiles/backlog-list-1.svg",
+      "description": "backlog.list@1: a product goal, the items in priority order with size, ready mark, owner and notes, and the items selected into a sprint grouped under its name.",
+      "audience": "proc",
+      "name": "Product backlog",
+      "summary": "Lists what the team may build, in priority order, with the items chosen for a sprint.",
       "third": "sketch"
     }
   ],
@@ -4535,6 +4548,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-163-pdpc.ddn.svg"
+    },
+    {
+      "id": "examples-basics-164-backlog.ddn",
+      "entry": "examples/basics/164-backlog.ddn",
+      "title": "Online shop: product backlog",
+      "views": [
+        {
+          "id": "backlog",
+          "title": "Online shop: product backlog",
+          "profile": "backlog.list@1",
+          "elements": 5,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-164-backlog.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8316,10 +8344,10 @@
     }
   ],
   "counts": {
-    "profiles": 177,
+    "profiles": 178,
     "sheets": 9,
-    "entries": 217,
-    "views": 529,
+    "entries": 218,
+    "views": 530,
     "audiences": 7
   },
   "audiences": [

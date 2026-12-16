@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Ready to start"
+        metadata
+            x_backlog
+                ready "yes"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Not ready yet"
+        metadata
+            x_backlog
+                ready "no"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "No judgement written"
+
+view "view" as "backlog.list@1"
+    with
+        id "view"
+        title "The ready mark: a tick for yes, an open circle for no, and nothing when it is absent"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+        projection
+            options
+                product_goal "Shoppers can find, buy and track an order without help"
+        background
+            color "#ffffff"
