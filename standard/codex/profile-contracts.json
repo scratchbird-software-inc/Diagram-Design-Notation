@@ -563731,5 +563731,414 @@
     ],
     "derivation": [],
     "nested_children": {}
+  },
+  "dod.sheet@1": {
+    "id": "dod.sheet@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "Definition of Done sheet: a versioned list of done criteria and, for one increment, the evidence recorded against each criterion, as the author wrote it down. A header band carries the Definition of Done version and the increment label as written; three columns, \"Scope\", \"Criteria\" and \"Evidence\", list their entries in the order written as cards. A criterion card shows the author's own tick or open box when the author wrote checked, a link from an evidence item or a scope item to the criterion it supports or is checked against is drawn as a plain line between the two cards, and a caption gives \"s scope items, c criteria (k checked), e evidence\". It records which criteria the author says were checked and what evidence they cite: a checked box is never treated as independently verified product quality, and the sheet never decides that the increment is done, so it has no percentage, no pass or fail and no done flag.",
+    "projection": "graph",
+    "diagram_families": [
+      "Definition of Done"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C045"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "assoc"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "dod.sheet@1",
+        "role": "assoc",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": true,
+        "self_allowed": true,
+        "canonical_pattern": "RL17",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "assoc": {
+        "pattern": "RL17",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL17"
+    ],
+    "metadata_editor_fields": [
+      "x_dod"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "dod.sheet@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "The view option version (text) is the version of the Definition of Done, drawn in the header band exactly as written, for example \"3.2\", and is never computed. The view option increment (text, optional) is a label for the increment, drawn at the right of the header band exactly as written, for example \"Release 12\", and is never computed. There is no other view option.",
+      "Each entry is an element with the role object and x_dod.kind: scope (an item that is part of the increment), criterion (one done criterion) or evidence (what was recorded against a criterion). x_dod.note (text) is drawn in small type. On a criterion, x_dod.checked is yes or no, the author's own claim, drawn as a tick in a box or an open box; no checked means no mark. On an evidence item, x_dod.source (text, for example a link or a test name) is drawn exactly as written and never followed. Nothing is inferred or computed. An entry with no kind, or with a kind that is none of the three, is drawn in an extra column \"Unsorted\" after the three.",
+      "A link is a connect with the relation role assoc, written from an evidence item to the criterion it supports, or from a scope item to the criterion it is checked against. assoc is used, as in the retrospective, review and daily profiles, because it is a plain line that points nowhere: the sheet records what the author wrote and claims no cause and no flow. A link from a criterion to evidence or scope (or any other pair or direction) is not allowed. The columns list their entries in the order written; the only derived value is the caption \"s scope items, c criteria (k checked), e evidence\", where k counts the criteria whose checked is yes as written.",
+      "A missing version is the warning DDN-DOD-VERSION while drafting and an error in a review. A missing x_dod.kind is the warning DDN-DOD-KIND while drafting and an error in a review; a kind that is not scope, criterion or evidence is always the error DDN-DOD-KIND. A checked on an entry that is not a criterion, or a checked other than yes or no, is the warning DDN-DOD-CHECKED. A link that is not evidence to criterion or scope to criterion is the error DDN-DOD-LINK. A criterion marked checked yes that has no evidence linked to it is the warning DDN-DOD-EVIDENCE (checked without recorded evidence). A sheet with no criterion at all is the warning DDN-DOD-CRITERIA. Nothing computes whether the increment is done. Not in version 1: independent verification, a done or release verdict, percentages, versioned differences between Definition of Done versions, several increments on one page, enforcement."
+    ],
+    "baseline_declared_validation": [
+      "the Definition of Done has a version (DDN-DOD-VERSION: a warning while drafting and an error in a review)",
+      "every entry has a kind (DDN-DOD-KIND: a warning while drafting and an error in a review when missing, an error when it is not scope, criterion or evidence)",
+      "checked is yes or no and is set on a criterion (warning DDN-DOD-CHECKED)",
+      "a link goes from an evidence item to a criterion or from a scope item to a criterion (DDN-DOD-LINK: an error)",
+      "a criterion marked checked has evidence linked to it (warning DDN-DOD-EVIDENCE)",
+      "the sheet has at least one criterion (warning DDN-DOD-CRITERIA)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "independent verification of any criterion",
+      "a done or release verdict",
+      "percentages or pass and fail",
+      "versioned differences between Definition of Done versions",
+      "several increments on one page",
+      "enforcement"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Create the scope, criterion and evidence entries and set each one's kind and note; on a criterion set checked; on an evidence item set the source; connect an evidence item or a scope item to a criterion; set the view's version and increment label."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "dod"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "object"
+      ],
+      "relations": [
+        "assoc"
+      ],
+      "object_properties": [
+        "x_dod"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [],
+      "diagnostics": [
+        "DDN-DOD-VERSION",
+        "DDN-DOD-KIND",
+        "DDN-DOD-CHECKED",
+        "DDN-DOD-LINK",
+        "DDN-DOD-EVIDENCE",
+        "DDN-DOD-CRITERIA"
+      ]
+    },
+    "witness": "examples/dod-v1/witness.json",
+    "example_entry": "examples/dod-v1/dod.ddn",
+    "example_files": [
+      "examples/dod-v1/dod.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "dod",
+        "source": "project/tests/ddn/verification/dod.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C045): profile contract, x_dod metadata on entries, the version and increment options, header band, three columns of cards and links between them.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_dod.sheet@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "assoc": "relation_assoc"
+    },
+    "label": "Definition of Done sheet",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "dod.sheet@1"
+    ],
+    "derivation": [],
+    "nested_children": {}
   }
 }

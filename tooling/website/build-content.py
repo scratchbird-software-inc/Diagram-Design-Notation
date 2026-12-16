@@ -474,6 +474,7 @@ RENDERING = [
         ('rendering-daily.md', 'daily', 'Daily progress board: a header band with the sprint goal and the day, then columns of cards for work in progress, impediments and updates, with a link from an impediment to the work it blocks.'),
         ('rendering-review.md', 'review', 'Sprint review sheet: a header band with the sprint goal, then columns of cards for evidence, outcomes, feedback and proposed backlog changes, with a link from evidence to an outcome and from feedback to a change.'),
         ('rendering-retro.md', 'retro', 'Retrospective board: a header band with the sprint label, then columns of cards for prompts, contributions, themes and actions, with links from a contribution to a prompt or a theme and from a theme to an action.'),
+        ('rendering-dod.md', 'dod', 'Definition of Done sheet: a header band with the version and the increment, then columns of cards for scope, criteria and evidence, with links from evidence and scope to the criteria they support.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
