@@ -11,6 +11,7 @@ import { computeIncident } from '../../profiles/src/incident.js';
 import { computeSipoc } from '../../profiles/src/sipoc.js';
 import { computePdca, pdcaStageTitle, pdcaFigure, PDCA_DECISIONS } from '../../profiles/src/pdca.js';
 import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES } from '../../profiles/src/dmaic.js';
+import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCauseText, EIGHTD_DISCIPLINES } from '../../profiles/src/eightd.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
@@ -1390,6 +1391,156 @@ function dmaicProject(entries, all, frame, view) {
     let noteY = top;
     for (const note of notesIn) {
         const b = { x: xOf(DMAIC_PHASES.length - 1) + COL + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+/**
+ * eightd.report@1 (catalogue C061): one Eight Disciplines report as eight numbered panels in two rows of four (D1 to D8), each with a status marker and the
+ * entries the team wrote under it, below a strip that counts the disciplines done. The placing comes from computeEightd (the rules are in EIGHTD-RULES.md).
+ * A discipline is a container with x_eightd.discipline, its entries are the objects indented under it, in the order written. Every number is a fixed constant
+ * or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in rendering-eight-disciplines.md. Entries in no
+ * discipline are listed under the picture; notes stand to the right.
+ */
+function eightdReport(entries, all, frame, view) {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), containers = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const byKey = new Map(objects.map(n => [refKey(n.definition.ref), n])), containerByKey = new Map(containers.map(c => [refKey(c.definition.ref), c]));
+    const setting = (e) => object(metadata(e.definition.record, 'x_eightd'));
+    const result = computeEightd(containers.map(c => ({ key: refKey(c.definition.ref), title: titleOf(c.definition.record), discipline: setting(c).discipline, status: setting(c).status, members: memberRecords(c, all).map(m => refKey(m.ref)) })), objects.map(n => { const x = setting(n); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), note: x.note, kind: x.kind, owner: x.owner, verified: x.verified }; }));
+    const W = 270, GX = 16, GY = 16, PAD = 10, HEAD = 60, COUNT_H = 22, NUM_W = 36, NUM_H = 24, MARK_R = 9, STRIP_H = 32, STRIP_GAP = 12, MIN_PANEL = 120;
+    const ENTRY_GAP = 8, EPAD = 10, LINE = 17, SMALL = 14, MIN_ENTRY = 36, BADGE_H = 16, CAUSE_R = 6;
+    const ENTRY_W = W - 2 * PAD, LIMIT = ENTRY_W - 2 * EPAD, STEP = W + GX;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', green = '#15803d';
+    const COLOURS = { d1: ['#eff6ff', '#3b82f6'], d2: ['#fef2f2', '#dc2626'], d3: ['#fffbeb', '#d97706'], d4: ['#f5f3ff', '#7c3aed'], d5: ['#f0fdfa', '#0d9488'], d6: ['#ecfeff', '#0891b2'], d7: ['#f7fee7', '#65a30d'], d8: ['#fdf2f8', '#db2777'] };
+    const KIND_COLOURS = { member: ['#eff6ff', '#1d4ed8'], fact: ['#f1f5f9', '#475569'], containment: ['#fffbeb', '#b45309'], cause: ['#fef2f2', '#b91c1c'], action: ['#f0fdfa', '#0f766e'], validation: ['#ecfeff', '#0e7490'], prevention: ['#f7fee7', '#4d7c0f'] };
+    const left = frame.x + 20, top = frame.y + 64, rowTop = top + STRIP_H + STRIP_GAP;
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const chipWidth = (word, size) => graphLabelBounds(word, 0, 0, size).width + (size === 10 ? 10 : 12);
+    const placedBy = new Map();
+    for (const { discipline, entries: list } of result.disciplines) {
+        placedBy.set(discipline, list.map(e => {
+            const titleLines = wrap(e.title, LIMIT, 13), noteLines = e.note ? wrap(e.note, LIMIT, 11) : [], ownerLines = e.owner ? wrap('Owner: ' + e.owner, LIMIT, 11) : [];
+            const badge = e.kind ? chipWidth(e.kind, 10) : 0;
+            let c = EPAD;
+            if (e.kind)
+                c += BADGE_H + 4;
+            c += LINE * titleLines.length;
+            if (noteLines.length)
+                c += 4 + SMALL * noteLines.length;
+            if (ownerLines.length)
+                c += 4 + SMALL * ownerLines.length;
+            return { entry: e, badge, titleLines, noteLines, ownerLines, height: Math.max(MIN_ENTRY, c + EPAD) };
+        }));
+    }
+    const headOf = (d) => HEAD + (d === 'd4' && result.causes > 0 ? COUNT_H : 0);
+    const natural = (d) => { const list = placedBy.get(d); return headOf(d) + (list.length ? list.reduce((s, p) => s + p.height, 0) + ENTRY_GAP * (list.length - 1) : MIN_ENTRY) + PAD; };
+    const rowH = [0, 1].map(r => Math.max(MIN_PANEL, ...EIGHTD_DISCIPLINES.slice(r * 4, r * 4 + 4).map(natural)));
+    const out = [];
+    const owner = objects[0] ?? containers[0] ?? nodes[0];
+    const claimed = new Map();
+    for (const c of containers) {
+        const d = typeof setting(c).discipline === 'string' ? setting(c).discipline.trim() : '';
+        if (d && !claimed.has(d) && EIGHTD_DISCIPLINES.includes(d))
+            claimed.set(d, refKey(c.definition.ref));
+    }
+    // The summary strip.
+    const stripText = eightdDoneText(result.done);
+    if (owner)
+        out.push(mark(owner, view, 'eightd-summary', { x: left, y: top, width: 4 * W + 3 * GX, height: STRIP_H }, [rounded({ x: left, y: top, width: 4 * W + 3 * GX, height: STRIP_H }, '#f8fafc', line_, 6, 1), label(stripText, left + 12, top + 21, 14, ink, { 'font-weight': 600 })], stripText));
+    const bottom = rowTop + rowH[0] + GY + rowH[1];
+    result.disciplines.forEach(({ discipline, status }, i) => {
+        const row = Math.floor(i / 4), x = left + (i % 4) * STEP, y = rowTop + (row === 0 ? 0 : rowH[0] + GY), h = rowH[row], list = placedBy.get(discipline);
+        const [pale, strong] = COLOURS[discipline], name = eightdName(discipline), head = headOf(discipline), cx = x + W - PAD - MARK_R, cy = y + PAD + 12;
+        const bounds = { x, y, width: W, height: h };
+        const prims = [rounded(bounds, pale, strong, 8, 1.5),
+            rounded({ x: x + PAD, y: y + PAD, width: NUM_W, height: NUM_H }, '#ffffff', strong, 6, 1.5), label('D' + (i + 1), x + PAD + NUM_W / 2, y + PAD + 17, 14, ink, { 'text-anchor': 'middle', 'font-weight': 700 }),
+            label(name, x + PAD + NUM_W + 8, y + PAD + 17, 15, ink, { 'font-weight': 600 }),
+            oval({ x: cx - MARK_R, y: cy - MARK_R, width: 2 * MARK_R, height: 2 * MARK_R }, status === 'done' ? green : '#ffffff', status === 'done' ? green : slate, 2)];
+        if (status === 'active')
+            prims.push(path(`M${cx},${cy - MARK_R}A${MARK_R},${MARK_R} 0 0,0 ${cx},${cy + MARK_R}Z`, slate, slate, 1));
+        if (status === 'done')
+            prims.push(line([cx - 5, cy], [cx - 1.5, cy + 4], '#ffffff', 2.5), line([cx - 1.5, cy + 4], [cx + 5, cy - 4], '#ffffff', 2.5));
+        prims.push(label(eightdDescription(discipline), x + PAD, y + PAD + 40, 11, ink, { opacity: .7 }));
+        if (discipline === 'd4' && result.causes > 0)
+            prims.push(label(eightdCauseText(result.verifiedCauses, result.causes), x + PAD, y + HEAD + 14, 12, ink, { 'font-weight': 600, opacity: .9 }));
+        const containerKey = claimed.get(discipline), container = containerKey ? containerByKey.get(containerKey) : undefined;
+        const description = `D${i + 1} ${name}, ${status}: ${list.length} ${list.length === 1 ? 'entry' : 'entries'}`;
+        if (container)
+            out.push(changed(container, bounds, prims, description));
+        else if (owner)
+            out.push(mark(owner, view, 'eightd-panel-' + discipline, bounds, prims, description));
+        let ey = y + head;
+        if (!list.length) {
+            const b = { x: x + PAD, y: ey, width: ENTRY_W, height: MIN_ENTRY };
+            if (owner)
+                out.push(mark(owner, view, 'eightd-none-' + discipline, b, [rounded(b, 'none', line_, 4, 1, '4 3'), label('None written', x + W / 2, ey + 23, 12, ink, { 'text-anchor': 'middle', opacity: .7 })], `${name}: no entries`));
+        }
+        for (const p of list) {
+            const e = p.entry, node = byKey.get(e.key);
+            if (!node)
+                continue;
+            const x0 = x + PAD + EPAD, b = { x: x + PAD, y: ey, width: ENTRY_W, height: p.height }, ps = [box(b, '#ffffff', line_, 1)];
+            let c = ey + EPAD;
+            if (e.kind) {
+                const [kindFill, kindStroke] = KIND_COLOURS[e.kind];
+                ps.push(rounded({ x: x0, y: c, width: p.badge, height: BADGE_H }, kindFill, kindStroke, 8, 1), label(e.kind, x0 + p.badge / 2, c + 12, 10, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+                if (e.kind === 'cause') {
+                    const mx = x0 + LIMIT - CAUSE_R, my = c + 8;
+                    ps.push(oval({ x: mx - CAUSE_R, y: my - CAUSE_R, width: 2 * CAUSE_R, height: 2 * CAUSE_R }, e.verified ? green : '#ffffff', e.verified ? green : slate, 1.5));
+                    if (e.verified)
+                        ps.push(line([mx - 3, my], [mx - 1, my + 2.5], '#ffffff', 1.8), line([mx - 1, my + 2.5], [mx + 3, my - 2.5], '#ffffff', 1.8));
+                    ps.push(label(e.verified ? 'verified' : 'not verified', mx - CAUSE_R - 4, c + 12, 10, ink, { 'text-anchor': 'end', 'font-weight': 600, opacity: .8 }));
+                }
+                c += BADGE_H + 4;
+            }
+            p.titleLines.forEach((l, k) => { if (l)
+                ps.push(label(l, x0, c + 13 + LINE * k, 13, ink)); });
+            c += LINE * p.titleLines.length;
+            if (p.noteLines.length) {
+                p.noteLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { opacity: .7 })));
+                c += 4 + SMALL * p.noteLines.length;
+            }
+            if (p.ownerLines.length) {
+                p.ownerLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { 'font-weight': 600, opacity: .85 })));
+                c += 4 + SMALL * p.ownerLines.length;
+            }
+            out.push(changed(node, b, ps, (e.kind ? e.kind + ': ' : '') + e.title + (e.note ? ': ' + e.note : '') + (e.owner ? ', owner ' + e.owner : '') + (e.kind === 'cause' ? (e.verified ? ', verified' : ', not verified') : '')));
+            ey += p.height + ENTRY_GAP;
+        }
+    });
+    // Entries in no discipline are listed under the picture.
+    result.unplaced.forEach((e, i) => {
+        const entry = byKey.get(e.key);
+        if (!entry)
+            return;
+        const y = bottom + 28 + i * 22, text = e.title + ' (no discipline)';
+        out.push(changed(entry, { x: left, y: y - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', line_, 1.2), label(text, left + 16, y, 13, ink)], e.title));
+    });
+    // A container that names no discipline, an unknown one or a second one for a discipline is not a panel: it is listed at the foot of the picture.
+    containers.filter(c => !Array.from(claimed.values()).includes(refKey(c.definition.ref))).forEach((c, i) => {
+        const written = typeof setting(c).discipline === 'string' ? setting(c).discipline.trim() : '';
+        const y = bottom + 28 + (result.unplaced.length + i) * 22, text = titleOf(c.definition.record) + (!written ? ' (no discipline set)' : EIGHTD_DISCIPLINES.includes(written) ? ' (a second ' + written + ')' : ' (not a discipline)');
+        out.push(changed(c, { x: left, y: y - 14, width: graphLabelBounds(text, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', '#dc2626', 1.2), label(text, left + 16, y, 13, ink)], titleOf(c.definition.record)));
+    });
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: left + 4 * W + 3 * GX + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
         noteY += b.height + 20;
         out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
     }
@@ -2833,6 +2984,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(pdcaCycle(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'dmaic.project@1')
         return { entries: resolvedText(dmaicProject(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'eightd.report@1')
+        return { entries: resolvedText(eightdReport(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'incident.timeline@1')
         return { entries: resolvedText(incidentTimeline(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')
