@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 769,
+ "count": 788,
  "cases": [
   {
    "name": "001-card-short",
@@ -6164,6 +6164,158 @@
     "rendering-five-whys"
    ],
    "items": 15
+  },
+  {
+   "name": "770-a3-full",
+   "title": "A complete A3 sheet: a header strip, four sections in the left column, three in the right, each as high as its own content",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 20
+  },
+  {
+   "name": "771-a3-header",
+   "title": "The header strip shows the owner and the date as written, the owner at the left and the date at the right",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 17
+  },
+  {
+   "name": "772-a3-no-header",
+   "title": "With no owner and no date there is no header strip and the sections start higher",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 19
+  },
+  {
+   "name": "773-a3-kinds",
+   "title": "The four kinds, each a small word badge; an entry with no kind has no badge; a note, an owner and a due date are drawn under the title",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 20
+  },
+  {
+   "name": "774-a3-measure",
+   "title": "A measure is drawn as written: baseline and target with the unit, a baseline alone, a target alone; no arithmetic",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 18
+  },
+  {
+   "name": "775-a3-target-warning",
+   "title": "A Target section with no measure that has a numeric target is a warning; it is drawn as written",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 20
+  },
+  {
+   "name": "776-a3-analysis-warning",
+   "title": "Countermeasures with an empty Analysis section are a warning; the empty section shows None written",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 19
+  },
+  {
+   "name": "777-a3-owner-warning",
+   "title": "An action with no owner is a warning; the counts say 1 of 2 and 2 of 3 actions have an owner",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 22
+  },
+  {
+   "name": "778-a3-date-error",
+   "title": "A due date that is not a real date is an error; it is drawn as written",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 20
+  },
+  {
+   "name": "779-a3-number-error",
+   "title": "A target that is not a number is an error; it is drawn as written",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 20
+  },
+  {
+   "name": "780-a3-no-section",
+   "title": "A container with no section is an error in a review; it is listed under the sheet and its section is drawn empty",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 22
+  },
+  {
+   "name": "781-a3-duplicate",
+   "title": "Two containers for the same section are an error; their entries are drawn together in the one section",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 22
+  },
+  {
+   "name": "782-a3-unknown",
+   "title": "A container that names a section that does not exist is an error; it is listed under the sheet",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 22
+  },
+  {
+   "name": "783-a3-unplaced",
+   "title": "An entry in no section is listed under the sheet",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 21
+  },
+  {
+   "name": "784-a3-empty",
+   "title": "A section with no entries, and a section no container names, are warnings; each is drawn with a dashed box saying None written",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 17
+  },
+  {
+   "name": "785-a3-uneven",
+   "title": "Section heights follow their content: three entries in Background and Plan, one in the others, so the columns end at different heights",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 21
+  },
+  {
+   "name": "786-a3-long-titles",
+   "title": "Long titles, notes, owners and due dates wrap at spaces; each section grows with its content",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 17
+  },
+  {
+   "name": "787-a3-note",
+   "title": "A note stands to the right of the sheet",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 21
+  },
+  {
+   "name": "788-a3-dark",
+   "title": "The A3 sheet under the night theme",
+   "rules": [
+    "rendering-a3"
+   ],
+   "items": 20
   }
  ]
 }

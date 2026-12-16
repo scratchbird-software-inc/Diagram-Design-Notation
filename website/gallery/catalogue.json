@@ -2075,6 +2075,18 @@
       "name": "Five whys tree",
       "summary": "Follows a problem through the answers to why, with evidence and actions on each branch.",
       "third": "sketch"
+    },
+    {
+      "id": "a3.sheet@1",
+      "title": "Why are deliveries from the east warehouse late?",
+      "entry": "examples/basics/160-a3-sheet.ddn",
+      "view": "sheet",
+      "svg": "gallery/profiles/a3-sheet-1.svg",
+      "description": "a3.sheet@1: an A3 problem-solving sheet for late deliveries, with a header, seven numbered sections, measures, evidence, two countermeasures and a plan.",
+      "audience": "proc",
+      "name": "A3 problem-solving sheet",
+      "summary": "Puts a problem, its analysis, countermeasures and follow-up on one numbered page.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4427,6 +4439,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-159-whys-tree.ddn.svg"
+    },
+    {
+      "id": "examples-basics-160-a3-sheet.ddn",
+      "entry": "examples/basics/160-a3-sheet.ddn",
+      "title": "Why are deliveries from the east warehouse late?",
+      "views": [
+        {
+          "id": "sheet",
+          "title": "Why are deliveries from the east warehouse late?",
+          "profile": "a3.sheet@1",
+          "elements": 17,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-160-a3-sheet.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8208,10 +8235,10 @@
     }
   ],
   "counts": {
-    "profiles": 173,
+    "profiles": 174,
     "sheets": 9,
-    "entries": 213,
-    "views": 525,
+    "entries": 214,
+    "views": 526,
     "audiences": 7
   },
   "audiences": [
