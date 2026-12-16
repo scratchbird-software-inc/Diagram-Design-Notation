@@ -88,6 +88,7 @@ const profiles = {
     'irel.diagram@1': ['irel'],
     'pdpc.chart@1': ['pdpc'],
     'backlog.list@1': ['backlog'],
+    'daily.board@1': ['daily'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -580,6 +581,14 @@ function preview(document, example) {
             arrow(28, 76, 22, 54);
             arrow(26, 38, 50, 18);
             arrow(60, 26, 36, 72);
+            break;
+        }
+        case 'daily': {
+            rect(6, 2, 108, 12, colours[0], 3);
+            [6, 44, 82].forEach((x, i) => { rect(x, 20, 32, 70, muted, 3); line(x + 4, 26, x + 28, 26, muted, 1.2); [0, 1].forEach(j => { if (i === 1 && j === 1)
+                return; rect(x + 3, 32 + j * 24, 26, 18, colours[(i + 1) % 4], 3); }); });
+            circle(60, 41, 3, colours[2], true);
+            line(38, 41, 44, 41, muted, 1);
             break;
         }
         case 'backlog': {
