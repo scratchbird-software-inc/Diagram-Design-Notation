@@ -43,6 +43,7 @@ export function createGraphFixture(profile) {
         if (node.role === 'family.person') { node.metadata.x_birth = 1980; node.metadata.x_death = 2020; }
     });
     if (nodes.length === 1) { definitions.push({ ...nodes[0], id: 'node-1', name: nodes[0].name + ' child', metadata: structuredClone(nodes[0].metadata) }); }
+    if (profile === 'pdpc.chart@1') { definitions[0].metadata = { x_pdpc: { kind: 'objective' } }; definitions[1].metadata = { x_pdpc: { kind: 'step' } }; }
     nodes = [...definitions];
     if (contract.projection === 'sequence') { definitions = nodes = nodes.slice(0, 3); const participants = nodes.filter(node => node.role !== 'msc.hmscref'); addEdge(participants[0], participants[1], 'uml.message', { x_message: { sort: 'synch', seq: '1' } }); addEdge(participants[1], participants[0], 'uml.message', { x_message: { sort: 'reply', seq: '2' } }); }
     else if (contract.projection === 'timing') { definitions = nodes = nodes.slice(0, 2); nodes.forEach(node => { node.metadata.x_states = [{ at: 0, state: 'idle' }, { at: 2, state: 'active' }, { at: 7, state: 'idle' }]; }); addEdge(nodes[0], nodes[1], 'uml.message', { x_message: { at: 2 } }); }
