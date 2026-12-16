@@ -182,7 +182,7 @@ test('the numbers quoted in the chapter, one by one', () => {
     assert.equal(estimate('How customers stay protected', 11).toFixed(2), '199.95');
     assert.deepEqual(texts(k1).map(t => [t.text, t.x, t.y]), [['cause', 923.25, 212], ['verified', 1112, 212], ['Screw torque set too high', 898, 233], ['Tested at three settings', 898, 252]]);
     same(k1.bounds, {x: 888, y: 190, width: 250, height: 75}, 'verified cause'); same(k2.bounds, {x: 888, y: 273, width: 250, height: 57}, 'unverified cause'); assert.equal(texts(k2)[1].text, 'not verified');
-    assert.equal(full.items.find(i => texts(i)[0]?.text === '1 of 2 causes verified').bounds.y, 108); assert.equal(texts(full.items.find(i => texts(i)[0]?.text === '1 of 2 causes verified'))[0].y, 182);
+    const d4 = full.items.find(i => texts(i)[0]?.text === 'D4'); assert.equal(d4.bounds.y, 108); assert.deepEqual([texts(d4)[3].text, texts(d4)[3].x, texts(d4)[3].y], ['1 of 2 causes verified', 888, 182]);
     assert.equal(full.items.find(i => texts(i)[0]?.text === 'D5').bounds.y, 356); assert.equal(full.items.find(i => texts(i)[0]?.text === 'D5').bounds.height, 145);
     assert.equal(model(base(), baseStatus()).bottom, 501);
     const empty = load('eightd-empty-active').items.find(i => texts(i)[0]?.text === 'None written'); same(empty.bounds, {x: 602, y: 168, width: 250, height: 36}, 'none box'); assert.deepEqual([texts(empty)[0].x, texts(empty)[0].y], [727, 191]);
