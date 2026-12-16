@@ -1,0 +1,76 @@
+version ddn-next-1
+
+view sheet as a3.sheet@1
+    with
+        id "sheet"
+        title "Late deliveries from the east warehouse"
+        projection
+            options
+                owner "Priya Nair, operations"
+                date "2026-12-01"
+    element Background as container : Background
+        with
+            metadata.x_a3.section background
+        element Why as object : Customers have complained about late orders since September
+            with
+                metadata.x_a3.kind fact
+        element Goal as object : The company promises delivery within two days
+            with
+                metadata.x_a3.kind fact
+    element Current as container : Current condition
+        with
+            metadata.x_a3.section current
+        element Late as object : Orders delivered late
+            with
+                metadata.x_a3.kind measure
+                metadata.x_a3.baseline 18
+                metadata.x_a3.unit "percent"
+                metadata.x_a3.note "Average of the last eight weeks"
+    element Target as container : Target
+        with
+            metadata.x_a3.section target
+        element Goal2 as object : Orders delivered late
+            with
+                metadata.x_a3.kind measure
+                metadata.x_a3.baseline 18
+                metadata.x_a3.target 5
+                metadata.x_a3.unit "percent"
+    element Analysis as container : Analysis
+        with
+            metadata.x_a3.section analysis
+        element Pick as object : Pickers wait for the lift at the start of each shift
+            with
+                metadata.x_a3.kind evidence
+                metadata.x_a3.note "Time study on four mornings"
+        element Cut as object : The courier collection time is 15:00
+            with
+                metadata.x_a3.kind fact
+    element Counter as container : Countermeasures
+        with
+            metadata.x_a3.section countermeasures
+        element Stagger as object : Stagger the first pick of the shift
+            with
+                metadata.x_a3.kind action
+                metadata.x_a3.owner "Omar"
+                metadata.x_a3.due "2026-12-15"
+        element Later as object : Ask the courier for a 16:00 collection
+            with
+                metadata.x_a3.kind action
+                metadata.x_a3.owner "Priya"
+                metadata.x_a3.due "2026-12-18"
+    element Plan as container : Plan
+        with
+            metadata.x_a3.section plan
+        element Trial as object : Run the new pick order for two weeks
+            with
+                metadata.x_a3.kind action
+                metadata.x_a3.owner "Dana"
+                metadata.x_a3.due "2026-12-22"
+    element Follow as container : Follow-up
+        with
+            metadata.x_a3.section followup
+        element Review as object : Check the late-order rate each Monday
+            with
+                metadata.x_a3.kind measure
+                metadata.x_a3.target 5
+                metadata.x_a3.unit "percent"
