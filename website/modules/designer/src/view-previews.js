@@ -86,6 +86,7 @@ const profiles = {
     'eightd.report@1': ['eightd'],
     'whys.tree@1': ['whys'],
     'a3.sheet@1': ['a3'],
+    'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
     'panels.venn@1': ['venn'],
     'uml.sequence@1': ['sequence'],
@@ -559,6 +560,12 @@ function preview(document, example) {
             rect(4, 4, 112, 10, muted, 1);
             [[4, 20, 52, 20], [4, 44, 52, 20], [4, 68, 52, 22]].forEach(([x, y, w, h], i) => rect(x, y, w, h, colours[i % 4], 2));
             [[62, 20, 54, 26], [62, 50, 54, 18], [62, 72, 54, 18]].forEach(([x, y, w, h], i) => rect(x, y, w, h, colours[(i + 1) % 4], 2));
+            break;
+        }
+        case 'forcefield': {
+            rect(48, 26, 24, 38, muted, 3);
+            [[4, 8], [4, 38], [4, 68]].forEach(([x, y], i) => { rect(x, y, 30, 18, colours[0], 2); arrow(34, y + 9, 48, 45); });
+            [[86, 20], [86, 56]].forEach(([x, y]) => { rect(x, y, 30, 18, colours[1], 2); arrow(86, y + 9, 72, 45); });
             break;
         }
         case 'whys': {

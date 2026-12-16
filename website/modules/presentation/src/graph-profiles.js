@@ -13,6 +13,7 @@ import { computePdca, pdcaStageTitle, pdcaFigure, PDCA_DECISIONS } from '../../p
 import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES } from '../../profiles/src/dmaic.js';
 import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCauseText, EIGHTD_DISCIPLINES } from '../../profiles/src/eightd.js';
 import { computeWhys, whysCaption } from '../../profiles/src/whys.js';
+import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS } from '../../profiles/src/a3.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
@@ -1717,6 +1718,150 @@ function a3Sheet(entries, all, frame, viewProperties, view) {
     return out;
 }
 /**
+ * force.field@1 (catalogue C069): one force-field picture: a centre box naming the change (the view option change, with the optional goal under it), the
+ * driving forces stacked in a panel at the left with an arrow from each into the centre box, and the restraining forces in a panel at the right with an arrow
+ * from each into the centre box. A side is a container with x_force.side, its forces are the objects indented under it, in the order written. The three
+ * columns are as high as the tallest of them; every arrow is horizontal, at the middle of its force box, with one of five fixed line weights for the score
+ * (not a length or an area). The placing and the checks come from computeForce (the rules are in FORCE-RULES.md). The only derived values are the counts
+ * of forces; scores are never added. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same
+ * picture: the formulas are in rendering-force-field.md. Forces on no side are listed under the picture; notes stand to the right.
+ */
+function forceField(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), containers = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const byKey = new Map(objects.map(n => [refKey(n.definition.ref), n])), containerByKey = new Map(containers.map(c => [refKey(c.definition.ref), c]));
+    const setting = (e) => object(metadata(e.definition.record, 'x_force'));
+    const text = (value) => typeof value === 'string' ? value.trim() : '';
+    const changeText = text(options.change), goalText = text(options.goal);
+    const result = computeForce(containers.map(c => ({ key: refKey(c.definition.ref), title: titleOf(c.definition.record), side: setting(c).side, members: memberRecords(c, all).map(m => refKey(m.ref)) })), objects.map(n => { const x = setting(n); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), note: x.note, evidence: x.evidence, score: x.score }; }), changeText);
+    const PW = 280, GAP = 80, CW = 200, PAD = 10, HEAD = 54, FW = PW - 2 * PAD, FGAP = 12, MIN_FORCE = 44, LINE = 17, SMALL = 14, BADGE_H = 16, EPAD = 10, MIN_H = 120;
+    const LIMIT = FW - 2 * EPAD, CLIMIT = CW - 2 * PAD, TOTAL_W = 2 * PW + 2 * GAP + CW;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8';
+    const COLOURS = { driving: { pale: '#f0fdf4', strong: '#16a34a', arrow: '#15803d' }, restraining: { pale: '#fef2f2', strong: '#dc2626', arrow: '#b91c1c' } };
+    const left = frame.x + 20, top = frame.y + 64;
+    const wrap = (value, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of value.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const placedBy = new Map();
+    for (const { side, forces } of result.sides) {
+        placedBy.set(side, forces.map(f => {
+            const titleLines = wrap(f.title, LIMIT, 13), noteLines = f.note ? wrap(f.note, LIMIT, 11) : [], evidenceLines = f.evidence ? wrap('Evidence: ' + f.evidence, LIMIT, 11) : [];
+            const badge = f.score !== undefined ? graphLabelBounds(`${f.score}/5`, 0, 0, 10).width + 10 : 0;
+            let c = EPAD;
+            if (f.score !== undefined)
+                c += BADGE_H + 4;
+            c += LINE * titleLines.length;
+            if (noteLines.length)
+                c += 4 + SMALL * noteLines.length;
+            if (evidenceLines.length)
+                c += 4 + SMALL * evidenceLines.length;
+            return { force: f, badge, titleLines, noteLines, evidenceLines, height: Math.max(MIN_FORCE, c + EPAD) };
+        }));
+    }
+    const panelNeed = (s) => { const list = placedBy.get(s); return HEAD + (list.length ? list.reduce((sum, p) => sum + p.height, 0) + FGAP * (list.length - 1) : MIN_FORCE) + PAD; };
+    // The centre box: a caption, the change (or a words saying there is none), and the goal.
+    const changeLines = wrap(changeText || 'No change written', CLIMIT, 15), goalLines = goalText ? wrap('Goal: ' + goalText, CLIMIT, 12) : [];
+    const contentH = 20 + 20 * changeLines.length + (goalLines.length ? 8 + 15 * goalLines.length : 0);
+    const H = Math.max(panelNeed('driving'), panelNeed('restraining'), contentH + 2 * PAD, MIN_H);
+    const cx = left + PW + GAP, rightX = cx + CW + GAP, bottom = top + H;
+    const out = [], arrows = [];
+    const owner = objects[0] ?? containers[0] ?? nodes[0];
+    const claimed = new Map();
+    for (const c of containers) {
+        const s = text(setting(c).side);
+        if (s && !claimed.has(s) && FORCE_SIDES.includes(s))
+            claimed.set(s, refKey(c.definition.ref));
+    }
+    // The centre box.
+    if (owner) {
+        const b = { x: cx, y: top, width: CW, height: H }, y0 = top + (H - contentH) / 2, mid = cx + CW / 2;
+        const prims = [rounded(b, '#ffffff', slate, 10, 2.5), label('Change being considered', mid, y0 + 11, 11, ink, { 'text-anchor': 'middle', opacity: .7 })];
+        changeLines.forEach((l, k) => { if (l)
+            prims.push(label(l, mid, y0 + 20 + 15 + 20 * k, 15, ink, { 'text-anchor': 'middle', 'font-weight': 700, ...(changeText ? {} : { opacity: .6 }) })); });
+        const gy = y0 + 20 + 20 * changeLines.length + 8;
+        goalLines.forEach((l, k) => { if (l)
+            prims.push(label(l, mid, gy + 12 + 15 * k, 12, ink, { 'text-anchor': 'middle', 'font-weight': 600, opacity: .85 })); });
+        out.push(mark(owner, view, 'force-change', b, prims, 'Change being considered: ' + (changeText || 'none written') + (goalText ? ', goal ' + goalText : '')));
+    }
+    result.sides.forEach(({ side, forces }) => {
+        const px = side === 'driving' ? left : rightX, { pale, strong, arrow } = COLOURS[side], list = placedBy.get(side), name = forceName(side), bounds = { x: px, y: top, width: PW, height: H };
+        const prims = [rounded(bounds, pale, strong, 8, 1.5), label(name, px + PAD, top + PAD + 17, 15, ink, { 'font-weight': 600 }), label(forceCountText(forces.length), px + PAD, top + PAD + 34, 12, ink, { opacity: .8 })];
+        const containerKey = claimed.get(side), container = containerKey ? containerByKey.get(containerKey) : undefined, description = `${name}: ${forceCountText(forces.length)}`;
+        if (container)
+            out.push(changed(container, bounds, prims, description));
+        else if (owner)
+            out.push(mark(owner, view, 'force-side-' + side, bounds, prims, description));
+        let fy = top + HEAD;
+        if (!list.length) {
+            const b = { x: px + PAD, y: fy, width: FW, height: MIN_FORCE };
+            if (owner)
+                out.push(mark(owner, view, 'force-none-' + side, b, [rounded(b, 'none', line_, 4, 1, '4 3'), label('None written', px + PW / 2, fy + 27, 12, ink, { 'text-anchor': 'middle', opacity: .7 })], `${name}: none written`));
+        }
+        list.forEach((p, i) => {
+            const f = p.force, node = byKey.get(f.key);
+            if (!node)
+                return;
+            const x0 = px + PAD + EPAD, b = { x: px + PAD, y: fy, width: FW, height: p.height }, ps = [box(b, '#ffffff', line_, 1)];
+            let c = fy + EPAD;
+            if (f.score !== undefined) {
+                ps.push(rounded({ x: x0, y: c, width: p.badge, height: BADGE_H }, pale, strong, 8, 1), label(`${f.score}/5`, x0 + p.badge / 2, c + 12, 10, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+                c += BADGE_H + 4;
+            }
+            p.titleLines.forEach((l, k) => { if (l)
+                ps.push(label(l, x0, c + 13 + LINE * k, 13, ink)); });
+            c += LINE * p.titleLines.length;
+            if (p.noteLines.length) {
+                p.noteLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { opacity: .7 })));
+                c += 4 + SMALL * p.noteLines.length;
+            }
+            if (p.evidenceLines.length) {
+                p.evidenceLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { 'font-weight': 600, opacity: .85 })));
+                c += 4 + SMALL * p.evidenceLines.length;
+            }
+            out.push(changed(node, b, ps, (f.score !== undefined ? `score ${f.score} of 5: ` : '') + f.title + (f.note ? ': ' + f.note : '') + (f.evidence ? ', evidence ' + f.evidence : '')));
+            // The arrow: horizontal, at the middle of the force box, from its inner side into the centre box.
+            const w = forceWeight(f.score), hl = 6 + 2 * w, hh = 3 + w, y = fy + p.height / 2, dir = side === 'driving' ? 1 : -1;
+            const sx = side === 'driving' ? b.x + b.width : b.x, ex = side === 'driving' ? cx : cx + CW;
+            if (owner)
+                arrows.push(mark(owner, view, `force-arrow-${side}-${i}`, { x: Math.min(sx, ex), y: y - hh, width: Math.abs(ex - sx), height: 2 * hh }, [line([sx, y], [ex - dir * hl, y], arrow, w), polygon([[ex, y], [ex - dir * hl, y - hh], [ex - dir * hl, y + hh]], arrow, arrow, 1)], `Arrow from ${f.title} into the change${f.score !== undefined ? ', score ' + f.score + ' of 5' : ''}`));
+            fy += p.height + FGAP;
+        });
+    });
+    // Forces on no side are listed under the picture, then containers that are not a side.
+    result.unplaced.forEach((f, i) => {
+        const entry = byKey.get(f.key);
+        if (!entry)
+            return;
+        const y = bottom + 28 + i * 22, label_ = f.title + ' (no side)';
+        out.push(changed(entry, { x: left, y: y - 14, width: graphLabelBounds(label_, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', line_, 1.2), label(label_, left + 16, y, 13, ink)], f.title));
+    });
+    containers.filter(c => !Array.from(claimed.values()).includes(refKey(c.definition.ref))).forEach((c, i) => {
+        const written = text(setting(c).side);
+        const y = bottom + 28 + (result.unplaced.length + i) * 22, label_ = titleOf(c.definition.record) + (!written ? ' (no side set)' : FORCE_SIDES.includes(written) ? ' (a second ' + written + ')' : ' (not a side)');
+        out.push(changed(c, { x: left, y: y - 14, width: graphLabelBounds(label_, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', '#dc2626', 1.2), label(label_, left + 16, y, 13, ink)], titleOf(c.definition.record)));
+    });
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: left + TOTAL_W + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...arrows];
+}
+/**
  * whys.tree@1 (catalogue C062): one why-tree, from the problem at the left to the answers, evidence and actions to its right. The levels, the checks and the
  * figures come from computeWhys (the rules are in WHYS-RULES.md). The nodes are objects with x_whys.kind, status, owner and note; the links are assoc connectors
  * from the node that is explained to the node that answers it. The cells are placed by the tree layout of the standard (rendering-layout.md, section 5: direction
@@ -3278,6 +3423,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'a3.sheet@1')
         return { entries: resolvedText(a3Sheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'force.field@1')
+        return { entries: resolvedText(forceField(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'incident.timeline@1')
         return { entries: resolvedText(incidentTimeline(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')

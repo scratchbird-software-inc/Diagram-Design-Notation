@@ -1,0 +1,40 @@
+DDN RECIPE force.field@1: Force-field analysis
+USE FOR: What is pushing for a change and what is pushing against it, and how strong does each force look?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Field as force.field@1
+    with
+        title "Should the shop open on Sundays?"
+        projection
+            options
+                change "Open the shop on Sundays"
+                goal "Raise monthly sales"
+    element Driving as container : For
+        with
+            metadata.x_force.side driving
+        element Footfall as object : Many shoppers visit on Sundays
+            with
+                metadata.x_force.score 4
+                metadata.x_force.evidence "Footfall count"
+        element Asked as object : Customers keep asking
+            with
+                metadata.x_force.score 5
+                metadata.x_force.evidence "Suggestion box"
+    element Restraining as container : Against
+        with
+            metadata.x_force.side restraining
+        element Staff as object : Staff want Sundays free
+            with
+                metadata.x_force.score 3
+                metadata.x_force.evidence "Team survey"
+
+NOTES:
+- Two containers with x_force.side: driving (drawn left) or restraining (right). Forces are `object` elements indented under a side.
+- View options: change (the centre box) and goal. Force fields: score (whole number 1 to 5), evidence, note.
+- A score is a rating the author declares. It is shown as a badge and an arrow weight, never added up. Score every force on a side, or none.
+- Warnings: no change, no evidence, empty side, mixed scored and unscored. Errors: score not 1 to 5, repeated or unknown side.
+- Left out: totals, balance, forecasts, several changes.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
