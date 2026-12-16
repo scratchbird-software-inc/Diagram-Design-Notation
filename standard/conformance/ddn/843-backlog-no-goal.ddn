@@ -1,0 +1,34 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Pay with a saved card"
+        metadata
+            x_backlog
+                size "5"
+                ready "yes"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Email a receipt after payment"
+        metadata
+            x_backlog
+                size "2"
+                ready "yes"
+
+view "view" as "backlog.list@1"
+    with
+        id "view"
+        title "No product goal is a warning while drafting and an error in a review; the band is dashed and says so"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Email a receipt"
+        metadata
+            x_backlog
+                size "2"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Search the shop by colour"
+        metadata
+            x_backlog
+                size "3"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Email a receipt"
+        metadata
+            x_backlog
+                size "3"
+
+view "view" as "backlog.list@1"
+    with
+        id "view"
+        title "Two items with the same title are a warning; both are drawn"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+        projection
+            options
+                product_goal "Shoppers can find, buy and track an order without help"
+        background
+            color "#ffffff"

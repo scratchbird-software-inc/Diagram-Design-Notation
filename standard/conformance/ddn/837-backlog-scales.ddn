@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Pay with a saved card"
+        metadata
+            x_backlog
+                size "5"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Email a receipt"
+        metadata
+            x_backlog
+                size "S"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Track a parcel"
+        metadata
+            x_backlog
+                size "XL"
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Search by colour"
+        metadata
+            x_backlog
+                size "3 to 5 points"
+
+element "conf::i5" as "object"
+    with
+        id "conf::i5"
+        title "Keep a wish list"
+        metadata
+            x_backlog
+                size "Needs a spike before anyone can say how big this really is"
+
+element "conf::i6" as "object"
+    with
+        id "conf::i6"
+        title "Print a label"
+
+view "view" as "backlog.list@1"
+    with
+        id "view"
+        title "Sizes are drawn as written, in any scale: story points on some items, T-shirt sizes on others, and a long size cut with an ellipsis"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+        projection
+            options
+                product_goal "Shoppers can find, buy and track an order without help"
+        background
+            color "#ffffff"

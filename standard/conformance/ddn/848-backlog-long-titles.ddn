@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Let a shopper who is not signed in finish an order by giving only an email address and a delivery address"
+        metadata
+            x_backlog
+                size "8"
+                ready "yes"
+                sprint "The third sprint of the spring release, after the audit of the payment pages"
+                owner "Dana Whitfield-Okafor"
+                note "The payment provider asked for a written description of how the address is stored"
+                evidence "Notes of the call with the provider, kept in the shared folder for the release"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Short"
+
+view "view" as "backlog.list@1"
+    with
+        id "view"
+        title "Long titles, notes, goals and sprint names wrap at spaces; each row grows with its lines and a long heading grows with its lines"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+                product_goal "Shoppers in every region can find what they want, pay in their own currency and follow the order to their door without calling anyone"
+                sprint_goal "A shopper can check out as a guest and still receive every email about the order"
+        background
+            color "#ffffff"
