@@ -2136,6 +2136,18 @@
       "name": "Product backlog",
       "summary": "Lists what the team may build, in priority order, with the items chosen for a sprint.",
       "third": "sketch"
+    },
+    {
+      "id": "daily.board@1",
+      "title": "Online shop: daily inspection",
+      "entry": "examples/basics/165-daily.ddn",
+      "view": "daily",
+      "svg": "gallery/profiles/daily-board-1.svg",
+      "description": "daily.board@1: the sprint goal and day, with columns of work in progress, impediments and updates, and a line from an impediment to the work it blocks.",
+      "audience": "proc",
+      "name": "Daily progress board",
+      "summary": "Shows one day of a sprint: the goal, the work, what is in the way and updates.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4563,6 +4575,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-164-backlog.ddn.svg"
+    },
+    {
+      "id": "examples-basics-165-daily.ddn",
+      "entry": "examples/basics/165-daily.ddn",
+      "title": "Online shop: daily inspection",
+      "views": [
+        {
+          "id": "daily",
+          "title": "Online shop: daily inspection",
+          "profile": "daily.board@1",
+          "elements": 7,
+          "relations": 2
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-165-daily.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8344,10 +8371,10 @@
     }
   ],
   "counts": {
-    "profiles": 178,
+    "profiles": 179,
     "sheets": 9,
-    "entries": 218,
-    "views": 530,
+    "entries": 219,
+    "views": 531,
     "audiences": 7
   },
   "audiences": [

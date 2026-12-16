@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Saved card form"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress"
+                owner "Dana"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Said at the stand-up"
+        metadata
+            x_daily
+                kind "standup"
+
+element "conf::u1" as "object"
+    with
+        id "conf::u1"
+        title "Plan changed to a smaller first step"
+        metadata
+            x_daily
+                kind "update"
+                note "Agreed with the product owner"
+
+view "view" as "daily.board@1"
+    with
+        id "view"
+        title "A kind that is not work, impediment or update is an error; the entry stands in the column Unsorted"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::u1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                day "Day 4 of 10"
+        background
+            color "#ffffff"

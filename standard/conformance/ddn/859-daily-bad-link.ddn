@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Saved card form"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress"
+                owner "Dana"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Payment sandbox is down"
+        metadata
+            x_daily
+                kind "impediment"
+                status "open"
+                raised "Day 3"
+                owner "Dana"
+
+element "conf::u1" as "object"
+    with
+        id "conf::u1"
+        title "Plan changed to a smaller first step"
+        metadata
+            x_daily
+                kind "update"
+                note "Agreed with the product owner"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::w1"
+            item
+                definition
+                    id "conf::i1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::i1"
+            item
+                definition
+                    id "conf::u1"
+
+view "view" as "daily.board@1"
+    with
+        id "view"
+        title "A link that does not run from an impediment to a work item is an error; it is drawn dashed and red"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::u1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                day "Day 4 of 10"
+        background
+            color "#ffffff"

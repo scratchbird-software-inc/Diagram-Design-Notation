@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Saved card form"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress"
+                owner "Dana and Sam"
+                note "Pairing until Thursday"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Receipt email"
+        metadata
+            x_daily
+                kind "work"
+                owner "Sam"
+
+element "conf::u1" as "object"
+    with
+        id "conf::u1"
+        title "Support will test the receipt wording"
+        metadata
+            x_daily
+                kind "update"
+                owner "Priya"
+
+view "view" as "daily.board@1"
+    with
+        id "view"
+        title "Owners, states and notes are drawn exactly as written, in small type under the title; nobody is assigned"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::u1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                day "Day 4 of 10"
+        background
+            color "#ffffff"
