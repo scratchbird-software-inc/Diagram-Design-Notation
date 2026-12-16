@@ -2063,6 +2063,18 @@
       "name": "Eight disciplines report",
       "summary": "Tracks a corrective-action investigation in eight panels, from team to prevention.",
       "third": "sketch"
+    },
+    {
+      "id": "whys.tree@1",
+      "title": "Why do delivery trucks leave the yard late?",
+      "entry": "examples/basics/159-whys-tree.ddn",
+      "view": "tree",
+      "svg": "gallery/profiles/whys-tree-1.svg",
+      "description": "whys.tree@1: a why-tree for late delivery trucks, with competing explanations, a supported chain four levels deep, evidence, one action and a rejected explanation.",
+      "audience": "proc",
+      "name": "Five whys tree",
+      "summary": "Follows a problem through the answers to why, with evidence and actions on each branch.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4400,6 +4412,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-158-eightd-report.ddn.svg"
+    },
+    {
+      "id": "examples-basics-159-whys-tree.ddn",
+      "entry": "examples/basics/159-whys-tree.ddn",
+      "title": "Why do delivery trucks leave the yard late?",
+      "views": [
+        {
+          "id": "tree",
+          "title": "Why do delivery trucks leave the yard late?",
+          "profile": "whys.tree@1",
+          "elements": 10,
+          "relations": 9
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-159-whys-tree.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8181,10 +8208,10 @@
     }
   ],
   "counts": {
-    "profiles": 172,
+    "profiles": 173,
     "sheets": 9,
-    "entries": 212,
-    "views": 524,
+    "entries": 213,
+    "views": 525,
     "audiences": 7
   },
   "audiences": [
