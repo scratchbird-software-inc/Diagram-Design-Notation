@@ -14,6 +14,7 @@ import { computeSipoc } from '../../profiles/src/sipoc.js';
 import { computePdca, pdcaStageTitle, pdcaFigure, PDCA_DECISIONS, type PdcaStage } from '../../profiles/src/pdca.js';
 import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES, type DmaicPhase, type DmaicKind } from '../../profiles/src/dmaic.js';
 import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCauseText, EIGHTD_DISCIPLINES, type EightdDiscipline, type EightdKind } from '../../profiles/src/eightd.js';
+import { computeWhys, whysCaption, type WhysKind } from '../../profiles/src/whys.js';
 import type { ProjectedRecord } from './project-core.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
@@ -1323,6 +1324,99 @@ function eightdReport(entries: readonly ProjectedRecord[], all: readonly Located
     return out;
 }
 /**
+ * whys.tree@1 (catalogue C062): one why-tree, from the problem at the left to the answers, evidence and actions to its right. The levels, the checks and the
+ * figures come from computeWhys (the rules are in WHYS-RULES.md). The nodes are objects with x_whys.kind, status, owner and note; the links are assoc connectors
+ * from the node that is explained to the node that answers it. The cells are placed by the tree layout of the standard (rendering-layout.md, section 5: direction
+ * right, the node sizes below, gap 56 and row gap 16); each node is then moved to the left side of its cell and each link is drawn as a bar-and-elbow connector.
+ * Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in
+ * rendering-five-whys.md. Notes stand to the right.
+ */
+function whysTree(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, view: LocatedRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_whys')), key = (e: ProjectedRecord) => refKey(e.definition.ref);
+    const byKey = new Map(objects.map(n => [key(n), n] as const));
+    const ends = (edge: ProjectedRecord): [ProjectedRecord, ProjectedRecord] | undefined => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b && a !== b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)] as const);
+    const result = computeWhys(objects.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, status: x.status, owner: x.owner, note: x.note }; }), linkEnds.flatMap(([, p]) => p ? [{ from: key(p[0]), to: key(p[1]) }] : []));
+    const PAD = 10, GAP = 56, ROW_GAP = 16, NOTE_LINE = 14, ICON_CY = 11;
+    const KINDS: Record<WhysKind, { W: number; size: number; line: number; minH: number; icon: number; right: number }> = {
+        problem: { W: 250, size: 14, line: 18, minH: 52, icon: 24, right: 0 }, why: { W: 250, size: 13, line: 17, minH: 52, icon: 24, right: 26 },
+        evidence: { W: 190, size: 12, line: 15, minH: 34, icon: 18, right: 0 }, action: { W: 220, size: 13, line: 17, minH: 44, icon: 18, right: 0 } };
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', green = '#15803d', red = '#b91c1c', violet = '#6d28d9', teal = '#0f766e';
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    interface Placed { node: (typeof result.nodes)[number]; entry: ProjectedRecord; titleLines: string[]; noteLines: string[]; ownerLines: string[]; width: number; height: number; limit: number }
+    const placed: Placed[] = result.nodes.flatMap(node => {
+        const entry = byKey.get(node.key); if (!entry) return [];
+        const k = KINDS[node.kind], limit = k.W - PAD - k.icon - 8 - PAD - k.right;
+        const titleLines = wrap(node.title, limit, k.size), noteLines = node.note ? wrap(node.note, limit, 11) : [], ownerLines = node.kind === 'action' && node.owner ? wrap('Owner: ' + node.owner, limit, 11) : [];
+        const c = PAD + k.line * titleLines.length + (noteLines.length ? 4 + NOTE_LINE * noteLines.length : 0) + (ownerLines.length ? 4 + NOTE_LINE * ownerLines.length : 0) + PAD;
+        return [{ node, entry, titleLines, noteLines, ownerLines, width: k.W, height: Math.max(k.minH, c), limit }];
+    });
+    const out: ProjectedRecord[] = [];
+    if (!placed.length) { for (const e of edges) out.push(e); return [...out, ...notesIn]; }
+    const maxW = Math.max(...placed.map(p => p.width));
+    const positions = graphLayout(placed.map(p => ({ id: key(p.entry), bounds: { x: 0, y: 0, width: p.width, height: p.height } })), linkEnds.flatMap(([, p]) => p ? [{ from: key(p[0]), to: key(p[1]) }] : []), { algorithm: 'tree', direction: 'right', gap: GAP, row_gap: ROW_GAP });
+    // Each node is moved to the left side of its cell.
+    const boxes = new Map<string, Bounds>(placed.map(p => { const at = positions.get(key(p.entry))!; return [key(p.entry), { x: frame.x + at.x - (maxW - p.width) / 2, y: frame.y + at.y, width: p.width, height: p.height }] as const; }));
+    const owner = placed[0]!.entry;
+    for (const p of placed) {
+        const { node } = p, b = boxes.get(key(p.entry))!, k = KINDS[node.kind], tx = b.x + PAD + k.icon + 8, icx = b.x + PAD + k.icon / 2, icy = b.y + PAD + (node.kind === 'evidence' || node.kind === 'action' ? 9 : ICON_CY);
+        const stroke = node.kind === 'problem' ? '#dc2626' : node.kind === 'why' ? (node.status === 'supported' ? green : node.status === 'rejected' ? red : slate) : node.kind === 'evidence' ? line_ : teal;
+        const fill = node.kind === 'problem' ? '#fef2f2' : node.kind === 'evidence' ? '#f1f5f9' : node.kind === 'action' ? '#f0fdfa' : '#ffffff';
+        const prims: Primitive[] = [rounded(b, fill, stroke, 8, node.kind === 'problem' ? 2.5 : 1.5)];
+        if (node.kind === 'problem') prims.push(oval({ x: icx - 12, y: icy - 12, width: 24, height: 24 }, '#ffffff', '#dc2626', 2), label('?', icx, icy + 5, 15, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+        if (node.kind === 'why') {
+            prims.push(oval({ x: icx - 11, y: icy - 11, width: 22, height: 22 }, '#ffffff', violet, 1.5), label(node.level ? String(node.level) : '–', icx, icy + 4.5, 12, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+            const mx = b.x + b.width - PAD - 9, my = b.y + PAD + ICON_CY, R = 9;
+            prims.push(oval({ x: mx - R, y: my - R, width: 2 * R, height: 2 * R }, node.status === 'supported' ? green : '#ffffff', node.status === 'supported' ? green : node.status === 'rejected' ? red : slate, 2));
+            if (node.status === 'supported') prims.push(line([mx - 5, my], [mx - 1.5, my + 4], '#ffffff', 2.5), line([mx - 1.5, my + 4], [mx + 5, my - 4], '#ffffff', 2.5));
+            if (node.status === 'rejected') prims.push(line([mx - 4, my - 4], [mx + 4, my + 4], red, 2), line([mx - 4, my + 4], [mx + 4, my - 4], red, 2));
+        }
+        if (node.kind === 'evidence') {
+            const x0 = icx - 6, y0 = icy - 8;
+            prims.push(path(`M${x0},${y0}H${x0 + 8}L${x0 + 12},${y0 + 4}V${y0 + 15}H${x0}Z`, '#ffffff', slate, 1.2), line([x0 + 2, y0 + 8], [x0 + 10, y0 + 8], slate, 1), line([x0 + 2, y0 + 11], [x0 + 10, y0 + 11], slate, 1));
+        }
+        if (node.kind === 'action') prims.push(line([icx - 8, icy], [icx + 4, icy], teal, 2), polygon([[icx + 9, icy], [icx + 3, icy - 4.5], [icx + 3, icy + 4.5]], teal, teal, 1));
+        let c = b.y + PAD;
+        p.titleLines.forEach((l, i) => {
+            const base = c + k.size + k.line * i;
+            if (l) prims.push(label(l, tx, base, k.size, ink, { 'font-weight': node.kind === 'problem' ? 700 : 400, ...(node.status === 'rejected' ? { opacity: .75, 'text-decoration': 'line-through' } : {}) }));
+        });
+        c += k.line * p.titleLines.length;
+        if (p.noteLines.length) { p.noteLines.forEach((l, i) => prims.push(label(l, tx, c + 4 + 11 + NOTE_LINE * i, 11, ink, { opacity: .7 }))); c += 4 + NOTE_LINE * p.noteLines.length; }
+        if (p.ownerLines.length) { p.ownerLines.forEach((l, i) => prims.push(label(l, tx, c + 4 + 11 + NOTE_LINE * i, 11, ink, { 'font-weight': 600, opacity: .85 }))); c += 4 + NOTE_LINE * p.ownerLines.length; }
+        const description = node.kind === 'problem' ? 'Problem: ' + node.title : node.kind === 'why' ? `Why, level ${node.level || 'unknown'}, ${node.status}: ${node.title}` : (node.kind === 'evidence' ? 'Evidence: ' : 'Action: ') + node.title + (p.ownerLines.length ? ', owner ' + node.owner : '');
+        out.push(changed(p.entry, b, prims, description + (node.note ? ': ' + node.note : '')));
+    }
+    const linkOut: ProjectedRecord[] = [];
+    // Each link: from the right side of the node that is explained, along a bar GAP / 2 left of the column of the answers, into the left side of the answer.
+    for (const [edge, pair] of linkEnds) {
+        const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
+        if (!a || !z) continue;
+        const sx = a.x + a.width, sy = a.y + a.height / 2, bar = z.x - GAP / 2, ey = z.y + z.height / 2;
+        const bounds = { x: Math.min(sx, bar, z.x), y: Math.min(sy, ey), width: Math.max(sx, bar, z.x) - Math.min(sx, bar, z.x), height: Math.abs(ey - sy) };
+        linkOut.push(changed(edge, bounds, [path(`M${sx},${sy}H${bar}V${ey}H${z.x}`, 'none', slate, 1.5)], 'Link from ' + titleOf(pair![0].definition.record) + ' to ' + titleOf(pair![1].definition.record)));
+    }
+    const left = Math.min(...[...boxes.values()].map(b => b.x)), right = Math.max(...[...boxes.values()].map(b => b.x + b.width)), top = Math.min(...[...boxes.values()].map(b => b.y)), bottom = Math.max(...[...boxes.values()].map(b => b.y + b.height));
+    const caption = whysCaption(result.deepest, result.supported, result.rejected), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'whys-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...linkOut, ...out];
+}
+/**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
  * estimate (graphLabelBounds), so each program can compute the same picture; the formulas are in rendering-kanban.md.
@@ -2458,6 +2552,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(dmaicProject(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'eightd.report@1')
         return { entries: resolvedText(eightdReport(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'whys.tree@1')
+        return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'incident.timeline@1')
         return { entries: resolvedText(incidentTimeline(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')

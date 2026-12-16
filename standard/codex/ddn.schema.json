@@ -12529,6 +12529,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "whys.tree@1",
             "eightd.report@1",
             "dmaic.project@1",
             "pdca.cycle@1",
@@ -43436,6 +43437,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "whys.tree@1",
             "eightd.report@1",
             "dmaic.project@1",
             "pdca.cycle@1",
@@ -48209,6 +48211,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "whys.tree@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_whys.tree@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -61732,6 +61773,9 @@
         },
         "x_eightd": {
           "$ref": "#/$defs/meta_x_eightd_object"
+        },
+        "x_whys": {
+          "$ref": "#/$defs/meta_x_whys_object"
         }
       },
       "required": [],
@@ -62775,6 +62819,9 @@
         },
         "x_eightd": {
           "$ref": "#/$defs/partial_meta_x_eightd_object"
+        },
+        "x_whys": {
+          "$ref": "#/$defs/partial_meta_x_whys_object"
         }
       },
       "required": [],
@@ -230208,6 +230255,98 @@
             "yes",
             "no"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_whys.tree@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_whys_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "problem",
+            "why",
+            "evidence",
+            "action"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "supported",
+            "rejected"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_whys_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "problem",
+            "why",
+            "evidence",
+            "action"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "supported",
+            "rejected"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false
