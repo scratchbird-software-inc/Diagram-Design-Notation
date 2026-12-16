@@ -1,0 +1,38 @@
+DDN RECIPE whys.tree@1: Five whys tree
+USE FOR: Why did a problem happen? Record each answer, what supports it and what to do, without deciding the root cause for the team.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Whys as whys.tree@1
+    element Late as object : Trucks leave the yard late
+        with
+            metadata.x_whys.kind problem
+    element Load as object : Loading takes too long
+        with
+            metadata.x_whys.kind why
+            metadata.x_whys.status supported
+    element Weather as object : Bad weather slows the trucks
+        with
+            metadata.x_whys.kind why
+            metadata.x_whys.status rejected
+    element Log as object : Dock log for the week
+        with
+            metadata.x_whys.kind evidence
+    element Sort as object : Sort the pick sheet by aisle
+        with
+            metadata.x_whys.kind action
+            metadata.x_whys.owner Omar
+    connect Late to Load as assoc
+    connect Late to Weather as assoc
+    connect Load to Log as assoc
+    connect Load to Sort as assoc
+
+NOTES:
+- Every node is an `object` with x_whys.kind: problem (exactly one), why, evidence or action. No kind means why.
+- Write each link from the node that is explained to the node that answers it, with `connect A to B as assoc`. Several children are competing explanations.
+- x_whys.status (proposed, supported, rejected) is for a why. owner is for an action. note works on any node.
+- Warnings: supported why with no evidence, action not under a supported why. Errors: two problems, a cycle, a node with two parents.
+- Levels, "Deepest level: n" and the counts are drawn for you. There is no depth rule. Leave out scores and categories.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
