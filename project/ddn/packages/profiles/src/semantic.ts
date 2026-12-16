@@ -18,6 +18,7 @@ import { computeWhys } from './whys.js';
 import { computeIrel } from './irel.js';
 import { computePdpc } from './pdpc.js';
 import { computeBacklog } from './backlog.js';
+import { computeDaily } from './daily.js';
 import { computeLineage } from './lineage.js';
 const object = (v: unknown): Record<string, Json> => isRecord(v) ? v : {};
 const array = (v: unknown): Json[] => Array.isArray(v) ? v as Json[] : [];
@@ -393,6 +394,12 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeIrel(objects.map(n => { const x = object(meta(n, 'x_irel')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note }; }), mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to) })));
         const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.code === 'DDN-IREL-SELF' ? 'error' : 'warning');
+    }
+    if (profileId === 'daily.board@1') {
+        // A sprint goal (a missing one is a warning while drafting, an error in a review); every entry has a kind (a missing kind likewise, an unknown one always an error); a status on an impediment is open or resolved; a link goes from an impediment to a work item (an error); an open impediment says when it was raised (the columns and counts are in daily.ts).
+        const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n] as const));
+        const found = computeDaily(objects.map(n => { const x = object(meta(n, 'x_daily')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, state: x.state, owner: x.owner, note: x.note, raised: x.raised, status: x.status }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.sprint_goal'), getPath(view.record, 'projection.options.day'));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'backlog.list@1') {
         // A product goal (a missing one is a warning while drafting, an error in a review); items; an item selected into a sprint is ready; ready is yes or no; no two items share a title. All the others are warnings (the groups and ranks are in backlog.ts).

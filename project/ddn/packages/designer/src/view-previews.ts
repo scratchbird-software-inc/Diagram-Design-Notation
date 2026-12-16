@@ -90,6 +90,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'irel.diagram@1': ['irel'],
     'pdpc.chart@1': ['pdpc'],
     'backlog.list@1': ['backlog'],
+    'daily.board@1': ['daily'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -343,6 +344,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'irel': {
             const at=[[60,8],[104,40],[88,76],[32,76],[16,40]];at.forEach(([x,y],i)=>rect(x!-12,y!-6,24,14,colours[i%4]!,3));arrow(60,22,92,38);arrow(98,54,92,74);arrow(76,82,44,82);arrow(28,76,22,54);arrow(26,38,50,18);arrow(60,26,36,72);break;
+        }
+        case 'daily': {
+            rect(6,2,108,12,colours[0]!,3);[6,44,82].forEach((x,i)=>{rect(x,20,32,70,muted,3);line(x+4,26,x+28,26,muted,1.2);[0,1].forEach(j=>{if(i===1&&j===1)return;rect(x+3,32+j*24,26,18,colours[(i+1)%4]!,3);});});circle(60,41,3,colours[2]!,true);line(38,41,44,41,muted,1);
+            break;
         }
         case 'backlog': {
             rect(6,2,108,14,colours[0]!,3);[22,42,62].forEach((y,i)=>{rect(6,y,108,16,colours[(i+1)%4]!,3);circle(14,y+8,3,colours[(i+1)%4]!,true);line(24,y+8,70,y+8,muted,1.2);rect(80,y+4,16,8,colours[(i+1)%4]!,4);if(i<2)path(`M102,${y+8}L105,${y+11}L110,${y+5}`,colours[2]!,1.5);else circle(106,y+8,3,muted);});line(6,84,114,84,muted,1);
