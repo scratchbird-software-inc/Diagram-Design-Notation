@@ -1,0 +1,39 @@
+DDN RECIPE dod.sheet@1: Definition of Done sheet
+USE FOR: What the team agreed "done" means, which criteria the author says were checked for one increment, and what evidence they cite.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Done as dod.sheet@1
+    with
+        title "Online shop: Definition of Done"
+        projection
+            options
+                version "3.2"
+                increment "Release 12"
+    element Checkout as object : Express checkout
+        with
+            metadata.x_dod.kind scope
+    element Tested as object : Automated tests pass
+        with
+            metadata.x_dod.kind criterion
+            metadata.x_dod.checked yes
+    element Docs as object : Help pages are updated
+        with
+            metadata.x_dod.kind criterion
+            metadata.x_dod.checked no
+    element Run as object : Test run 482 passed
+        with
+            metadata.x_dod.kind evidence
+            metadata.x_dod.source "build server, run 482"
+    connect Checkout to Tested as assoc
+    connect Run to Tested as assoc
+
+NOTES:
+- Each entry is an `object` with metadata.x_dod.kind: scope, criterion or evidence. Each kind has its own column.
+- Links: `connect Evidence to Criterion as assoc` or `connect Scope to Criterion as assoc`. No other pair or direction is valid.
+- Optional: note on any entry; checked (yes or no) on a criterion; source (text) on evidence. The view options version and increment are text.
+- Errors: an unknown kind, a link between another pair. Warnings: no version, a bad checked word, a criterion checked yes with no evidence, no criteria.
+- Left out: verification, a done verdict, percentages, differences between versions.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

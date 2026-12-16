@@ -18,6 +18,7 @@ import { computeBacklog, backlogCount } from '../../profiles/src/backlog.js';
 import { computeDaily, dailyCount, dailyCaption } from '../../profiles/src/daily.js';
 import { computeReview, reviewCount, reviewCaption, REVIEW_LINKS } from '../../profiles/src/review.js';
 import { computeRetro, retroCount, retroCaption, RETRO_LINKS } from '../../profiles/src/retro.js';
+import { computeDod, dodCount, dodCaption, DOD_LINKS } from '../../profiles/src/dod.js';
 import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles/src/irel.js';
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS } from '../../profiles/src/a3.js';
@@ -2689,6 +2690,119 @@ function retroBoard(entries, all, frame, viewProperties, view) {
     return [...out, ...columnOut, ...linkOut, ...cardOut, captionOut, ...noteOut];
 }
 /**
+ * dod.sheet@1 (catalogue C045): one Definition of Done sheet, a header band with the version and the increment label as written, then three columns left
+ * to right, "Scope", "Criteria" and "Evidence", each listing its entries in the order written as cards. An entry with no valid kind stands in a fourth column,
+ * "Unsorted". A criterion card shows the author's own claim as an open box or a ticked box; an evidence card shows its source as written; a link from an
+ * evidence item or a scope item to a criterion is a plain line between the two cards. The columns, the counts and the checks come from computeDod (the
+ * rules are in DOD-RULES.md); every other number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same
+ * picture: the formulas are in rendering-dod.md. Nothing here says that anything is verified or done. Notes stand to the right.
+ */
+function dodSheet(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e) => object(metadata(e.definition.record, 'x_dod')), key = (e) => refKey(e.definition.ref);
+    const byKey = new Map(objects.map(n => [key(n), n]));
+    const ends = (edge) => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)]);
+    const result = computeDod(objects.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, note: x.note, checked: x.checked, source: x.source }; }), linkEnds.flatMap(([, p]) => p ? [{ from: key(p[0]), to: key(p[1]) }] : []), options.version, options.increment);
+    const COL_W = 224, GAP = 24, PAD = 10, CPAD = 8, HEAD = 46, CARD_GAP = 8, MIN_CARD = 44, EMPTY = 40, LEFT_MAX = 380, RIGHT_MAX = 260, BAND_GAP = 20, HEADER_H = 40, CARD_W = COL_W - 2 * CPAD, MARK = 14, MARK_ROOM = MARK + 8;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', red = '#b91c1c', blue = '#1d4ed8', violet = '#7e22ce', pale = '#f8fafc', rule = '#cbd5e1', paleBlue = '#eff6ff';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const cut = (text, limit, size) => { let shown = text; while (shown.length > 1 && graphLabelBounds(shown, 0, 0, size).width > limit)
+        shown = shown.slice(0, -2) + '…'; return shown; };
+    const left = frame.x + 20, top = frame.y + 64, W = 3 * COL_W + 2 * GAP;
+    const out = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    // The header band: a fixed-height band as wide as the three columns, "Definition of Done" with the version (as written) at the left and the increment label (as written) at the right.
+    const header = { x: left, y: top, width: W, height: HEADER_H };
+    const headWords = 'Definition of Done' + (result.version ? ': ' + result.version : '');
+    const headPrims = [rounded(header, paleBlue, blue, 8, 1.5), label(cut(headWords, LEFT_MAX, 15), left + PAD, top + 25, 15, ink, { 'font-weight': 700 })];
+    if (result.increment)
+        headPrims.push(label(cut(result.increment, RIGHT_MAX, 13), left + W - PAD, top + 25, 13, ink, { 'text-anchor': 'end', 'font-weight': 700 }));
+    out.push(mark(owner, view, 'dod-header', header, headPrims, headWords + (result.increment ? ', increment ' + result.increment : '')));
+    const cardsOf = (list) => list.flatMap(entry => {
+        const node = byKey.get(entry.key);
+        if (!node)
+            return [];
+        const titleLines = wrap(entry.title, CARD_W - 2 * PAD - (entry.checked ? MARK_ROOM : 0), 14), limit = CARD_W - 2 * PAD;
+        const lines = [...entry.source ? ['Source: ' + entry.source] : [], ...entry.note ? [entry.note] : []];
+        const small = lines.flatMap(l => wrap(l, limit, 11));
+        return [{ entry, node, titleLines, small, height: Math.max(MIN_CARD, PAD + 18 * titleLines.length + (small.length ? 4 + 14 * small.length : 0) + PAD) }];
+    });
+    const columns = result.columns.map(c => ({ column: c, cards: cardsOf(c.entries) }));
+    const body = (cards) => cards.length ? cards.reduce((n, c) => n + c.height + CARD_GAP, 0) : EMPTY;
+    const columnHeight = HEAD + CARD_GAP + Math.max(...columns.map(c => body(c.cards))), colTop = top + HEADER_H + BAND_GAP;
+    const boxes = new Map(), cardOut = [], columnOut = [];
+    columns.forEach(({ column, cards }, index) => {
+        const x = left + index * (COL_W + GAP), b = { x, y: colTop, width: COL_W, height: columnHeight }, count = dodCount(column.entries.length);
+        const prims = [rounded(b, pale, rule, 8, 1, column.kind ? undefined : '4 3'), label(column.heading, x + PAD, colTop + 21, 13, ink, { 'font-weight': 600 }), label(count, x + PAD, colTop + 39, 12, ink, { opacity: .8 })];
+        if (!cards.length)
+            prims.push(label('No entries written', x + COL_W / 2, colTop + HEAD + CARD_GAP + 25, 12, ink, { 'text-anchor': 'middle', opacity: .7 }));
+        columnOut.push(mark(owner, view, 'dod-column-' + (index + 1), b, prims, `${column.heading}: ${count}`));
+        let y = colTop + HEAD + CARD_GAP;
+        for (const card of cards) {
+            const { entry } = card, cb = { x: x + CPAD, y, width: CARD_W, height: card.height };
+            boxes.set(entry.key, cb);
+            const fill = entry.kind === 'scope' ? '#faf5ff' : entry.kind === 'evidence' ? paleBlue : '#ffffff';
+            const stroke = entry.kind === 'scope' ? violet : entry.kind === 'evidence' ? blue : line_;
+            const cp = [rounded(cb, fill, stroke, 6, 1.5, entry.kind ? undefined : '4 3')];
+            if (entry.checked) {
+                const mx = cb.x + CARD_W - PAD - MARK, my = y + PAD;
+                cp.push(box({ x: mx, y: my, width: MARK, height: MARK }, '#ffffff', ink, 1.5));
+                if (entry.checked === 'yes')
+                    cp.push(path(`M${mx + 3},${my + 7}L${mx + 6},${my + 10}L${mx + 11},${my + 4}`, 'none', ink, 2));
+            }
+            card.titleLines.forEach((l, i) => { if (l)
+                cp.push(label(l, cb.x + PAD, y + PAD + 14 + 18 * i, 14, ink, { 'font-weight': 600 })); });
+            card.small.forEach((l, i) => cp.push(label(l, cb.x + PAD, y + PAD + 18 * card.titleLines.length + 4 + 11 + 14 * i, 11, ink, { opacity: .7 })));
+            const kindWord = entry.kind === 'scope' ? 'Scope item' : entry.kind === 'criterion' ? 'Criterion' : entry.kind === 'evidence' ? 'Evidence' : 'Entry with no valid kind';
+            cardOut.push(changed(card.node, cb, cp, `${kindWord}: ${entry.title}` + (entry.checked === 'yes' ? ', marked checked by the author' : entry.checked === 'no' ? ', marked not checked by the author' : '') + (entry.source ? ', source ' + entry.source : '') + (entry.note ? ': ' + entry.note : '')));
+            y += card.height + CARD_GAP;
+        }
+    });
+    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (DDN-DOD-LINK) is drawn dashed and red.
+    const linkOut = [];
+    const kindOfKey = new Map(result.entries.map(e => [e.key, e.kind]));
+    for (const [edge, pair] of linkEnds) {
+        const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
+        if (!pair || !a || !z)
+            continue;
+        const allowed = DOD_LINKS.some(([from, to]) => kindOfKey.get(key(pair[0])) === from && kindOfKey.get(key(pair[1])) === to);
+        const sx = a.x > z.x ? a.x : a.x < z.x ? a.x + a.width : a.x + a.width / 2, ex = a.x > z.x ? z.x + z.width : a.x < z.x ? z.x : z.x + z.width / 2;
+        const sy = a.y + a.height / 2, ey = z.y + z.height / 2;
+        linkOut.push(changed(edge, { x: Math.min(sx, ex), y: Math.min(sy, ey), width: Math.abs(ex - sx), height: Math.abs(ey - sy) }, [line([sx, sy], [ex, ey], allowed ? slate : red, 1.5, allowed ? undefined : '4 3')], 'Link from ' + titleOf(pair[0].definition.record) + ' to ' + titleOf(pair[1].definition.record)));
+    }
+    // The caption under the columns.
+    const caption = dodCaption(result.scope, result.criteria, result.checked, result.evidence), strip = { x: left, y: colTop + columnHeight + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'dod-summary', strip, [rounded(strip, pale, line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const rightAll = left + columns.length * COL_W + (columns.length - 1) * GAP;
+    let noteY = top;
+    const noteOut = [];
+    for (const note of notesIn) {
+        const b = { x: rightAll + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...columnOut, ...linkOut, ...cardOut, captionOut, ...noteOut];
+}
+/**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
  * estimate (graphLabelBounds), so each program can compute the same picture; the formulas are in rendering-kanban.md.
@@ -4132,6 +4246,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'irel.diagram@1')
         return { entries: resolvedText(irelDiagram(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'dod.sheet@1')
+        return { entries: resolvedText(dodSheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'retro.board@1')
         return { entries: resolvedText(retroBoard(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'review.sheet@1')
