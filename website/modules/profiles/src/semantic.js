@@ -18,6 +18,7 @@ import { computeIrel } from './irel.js';
 import { computePdpc } from './pdpc.js';
 import { computeBacklog } from './backlog.js';
 import { computeDaily } from './daily.js';
+import { computeReview } from './review.js';
 import { computeLineage } from './lineage.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
@@ -699,6 +700,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
         // A sprint goal (a missing one is a warning while drafting, an error in a review); every entry has a kind (a missing kind likewise, an unknown one always an error); a status on an impediment is open or resolved; a link goes from an impediment to a work item (an error); an open impediment says when it was raised (the columns and counts are in daily.ts).
         const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n]));
         const found = computeDaily(objects.map(n => { const x = object(meta(n, 'x_daily')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, state: x.state, owner: x.owner, note: x.note, raised: x.raised, status: x.status }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.sprint_goal'), getPath(view.record, 'projection.options.day'));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'review.sheet@1') {
+        // A sprint goal (a missing one is a warning while drafting, an error in a review); every entry has a kind (a missing kind likewise, an unknown one always an error); a status is read on a change and is proposed, accepted or declined; a link goes from evidence to an outcome or from feedback to a change (an error); an outcome has linked evidence (the columns and counts are in review.ts).
+        const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n]));
+        const found = computeReview(objects.map(n => { const x = object(meta(n, 'x_review')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, note: x.note, source: x.source, status: x.status }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.sprint_goal'), getPath(view.record, 'projection.options.sprint'));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

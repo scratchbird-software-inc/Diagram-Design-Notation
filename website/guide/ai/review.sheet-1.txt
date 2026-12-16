@@ -1,0 +1,39 @@
+DDN RECIPE review.sheet@1: Sprint review sheet
+USE FOR: What the team showed at the end of a sprint, what stakeholders said and which backlog changes were proposed as a result.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Review as review.sheet@1
+    with
+        title "Online shop: sprint review"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                sprint "Sprint 7"
+    element Demo as object : Saved card paid in the demo
+        with
+            metadata.x_review.kind evidence
+            metadata.x_review.source "Live demo"
+    element Paid as object : A saved card can pay for an order
+        with
+            metadata.x_review.kind outcome
+    element Wording as object : The receipt wording is confusing
+        with
+            metadata.x_review.kind feedback
+            metadata.x_review.source "Shop owner"
+    element Rewrite as object : Rewrite the receipt wording
+        with
+            metadata.x_review.kind change
+            metadata.x_review.status proposed
+    connect Demo to Paid as assoc
+    connect Wording to Rewrite as assoc
+
+NOTES:
+- Each entry is an `object` with metadata.x_review.kind: evidence, outcome, feedback or change. Each kind has its own column, in the order written.
+- View options: sprint_goal (always give it) and optional sprint (a label). Optional fields: note, source (evidence and feedback) and status on a change (proposed, accepted or declined).
+- Links: `connect Evidence to Outcome as assoc` and `connect Feedback to Change as assoc`. No other pair is valid. Give every outcome some evidence.
+- Errors: an unknown kind, a link between another pair. Warnings: a wrong status word, an outcome with no evidence.
+- Left out: marking the review done or the increment accepted, goal met, attendance, scores.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

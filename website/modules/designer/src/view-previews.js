@@ -89,6 +89,7 @@ const profiles = {
     'pdpc.chart@1': ['pdpc'],
     'backlog.list@1': ['backlog'],
     'daily.board@1': ['daily'],
+    'review.sheet@1': ['review'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -589,6 +590,14 @@ function preview(document, example) {
                 return; rect(x + 3, 32 + j * 24, 26, 18, colours[(i + 1) % 4], 3); }); });
             circle(60, 41, 3, colours[2], true);
             line(38, 41, 44, 41, muted, 1);
+            break;
+        }
+        case 'review': {
+            rect(6, 2, 108, 12, colours[0], 3);
+            [6, 34, 62, 90].forEach((x, i) => { rect(x, 20, 24, 70, muted, 3); line(x + 3, 26, x + 21, 26, muted, 1.2); rect(x + 3, 32, 18, 18, colours[(i + 1) % 4], 3); if (i !== 1)
+                rect(x + 3, 56, 18, 18, colours[(i + 2) % 4], 3); });
+            line(30, 41, 37, 41, muted, 1);
+            line(86, 65, 93, 65, muted, 1);
             break;
         }
         case 'backlog': {
