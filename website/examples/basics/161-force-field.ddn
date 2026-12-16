@@ -1,0 +1,38 @@
+version ddn-next-1
+
+view field as force.field@1
+    with
+        id "field"
+        title "Should the shop open on Sundays?"
+        projection
+            options
+                change "Open the shop on Sundays"
+                goal "Raise monthly sales by one tenth"
+    element Driving as container : Pushing for the change
+        with
+            metadata.x_force.side driving
+        element Footfall as object : Many shoppers come to town on Sundays
+            with
+                metadata.x_force.score 4
+                metadata.x_force.evidence "Footfall count, last six Sundays"
+                metadata.x_force.note "Market day brings visitors"
+        element Rivals as object : The shop across the road already opens
+            with
+                metadata.x_force.score 3
+                metadata.x_force.evidence "Seen on their window sign"
+        element Asked as object : Regular customers keep asking for it
+            with
+                metadata.x_force.score 5
+                metadata.x_force.evidence "Eleven requests in the suggestion box"
+    element Restraining as container : Pushing against the change
+        with
+            metadata.x_force.side restraining
+        element Staff as object : Staff want their Sundays free
+            with
+                metadata.x_force.score 4
+                metadata.x_force.evidence "Survey of the team in October"
+        element Cost as object : Opening costs extra in wages
+            with
+                metadata.x_force.score 2
+                metadata.x_force.evidence "Rota drawn up by the manager"
+                metadata.x_force.note "Cost is higher than a weekday"
