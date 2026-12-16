@@ -1,0 +1,46 @@
+version ddn-next-1
+
+view review as review.sheet@1
+    with
+        id "review"
+        title "Online shop: sprint review"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                sprint "Sprint 7"
+    element Demo as object : Saved card paid in the demo
+        with
+            metadata.x_review.kind evidence
+            metadata.x_review.source "Live demo"
+    element Report as object : Test report for the receipt email
+        with
+            metadata.x_review.kind evidence
+            metadata.x_review.source "Support team"
+    element Paid as object : A saved card can pay for an order
+        with
+            metadata.x_review.kind outcome
+            metadata.x_review.note "Refunds are not part of this outcome"
+    element Receipt as object : Receipt email is sent after payment
+        with
+            metadata.x_review.kind outcome
+    element Wording as object : The receipt wording is confusing
+        with
+            metadata.x_review.kind feedback
+            metadata.x_review.source "Shop owner"
+    element Delete as object : Customers want to delete a saved card
+        with
+            metadata.x_review.kind feedback
+            metadata.x_review.source "Customer interview"
+    element Rewrite as object : Rewrite the receipt wording
+        with
+            metadata.x_review.kind change
+            metadata.x_review.status accepted
+    element Remove as object : Add a screen to delete a saved card
+        with
+            metadata.x_review.kind change
+            metadata.x_review.status proposed
+            metadata.x_review.note "Needs sizing"
+    connect Demo to Paid as assoc
+    connect Report to Receipt as assoc
+    connect Wording to Rewrite as assoc
+    connect Delete to Remove as assoc

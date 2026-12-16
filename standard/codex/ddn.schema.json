@@ -12113,6 +12113,9 @@
         },
         "day": {
           "$ref": "#/$defs/text"
+        },
+        "sprint": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12550,6 +12553,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "review.sheet@1",
             "daily.board@1",
             "backlog.list@1",
             "pdpc.chart@1",
@@ -43464,6 +43468,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "review.sheet@1",
             "daily.board@1",
             "backlog.list@1",
             "pdpc.chart@1",
@@ -44619,12 +44624,17 @@
                 },
                 "sprint_goal": {
                   "$ref": "#/$defs/text",
-                  "x-ddn-property": "P06976",
+                  "x-ddn-property": "P06978",
                   "x-ddn-storage": "authored"
                 },
                 "day": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06977",
+                  "x-ddn-storage": "authored"
+                },
+                "sprint": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06979",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48279,6 +48289,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "review.sheet@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_review.sheet@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -54616,12 +54665,17 @@
                 },
                 "sprint_goal": {
                   "$ref": "#/$defs/text",
-                  "x-ddn-property": "P06976",
+                  "x-ddn-property": "P06978",
                   "x-ddn-storage": "authored"
                 },
                 "day": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06977",
+                  "x-ddn-storage": "authored"
+                },
+                "sprint": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06979",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -62131,6 +62185,9 @@
         },
         "x_daily": {
           "$ref": "#/$defs/meta_x_daily_object"
+        },
+        "x_review": {
+          "$ref": "#/$defs/meta_x_review_object"
         }
       },
       "required": [],
@@ -63195,6 +63252,9 @@
         },
         "x_daily": {
           "$ref": "#/$defs/partial_meta_x_daily_object"
+        },
+        "x_review": {
+          "$ref": "#/$defs/partial_meta_x_review_object"
         }
       },
       "required": [],
@@ -231311,6 +231371,86 @@
           "minLength": 1
         },
         "raised": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_review.sheet@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "sprint_goal": {
+          "$ref": "#/$defs/text"
+        },
+        "sprint": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_review_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_review_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
           "type": "string",
           "minLength": 1
         },
