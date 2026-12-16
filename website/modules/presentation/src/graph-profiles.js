@@ -13,6 +13,7 @@ import { computePdca, pdcaStageTitle, pdcaFigure, PDCA_DECISIONS } from '../../p
 import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES } from '../../profiles/src/dmaic.js';
 import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCauseText, EIGHTD_DISCIPLINES } from '../../profiles/src/eightd.js';
 import { computeWhys, whysCaption } from '../../profiles/src/whys.js';
+import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS } from '../../profiles/src/a3.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
@@ -1542,6 +1543,174 @@ function eightdReport(entries, all, frame, view) {
     let noteY = top;
     for (const note of notesIn) {
         const b = { x: left + 4 * W + 3 * GX + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+/**
+ * a3.sheet@1 (catalogue C057): one A3 problem-solving sheet: a bordered sheet with an optional header strip (the view options owner and date, as written) and seven
+ * numbered sections, the first four down the left column and the last three down the right. A section is a container with x_a3.section, its entries are the
+ * objects indented under it, in the order written; each section is as high as its own content and the columns are equally wide. The placing and the checks come from
+ * computeA3 (the rules are in A3-RULES.md). Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same
+ * picture: the formulas are in rendering-a3.md. Entries in no section are listed under the sheet; notes stand to the right.
+ */
+function a3Sheet(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), containers = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const byKey = new Map(objects.map(n => [refKey(n.definition.ref), n])), containerByKey = new Map(containers.map(c => [refKey(c.definition.ref), c]));
+    const setting = (e) => object(metadata(e.definition.record, 'x_a3'));
+    const result = computeA3(containers.map(c => ({ key: refKey(c.definition.ref), title: titleOf(c.definition.record), section: setting(c).section, members: memberRecords(c, all).map(m => refKey(m.ref)) })), objects.map(n => { const x = setting(n); return { key: refKey(n.definition.ref), title: titleOf(n.definition.record), note: x.note, kind: x.kind, owner: x.owner, due: x.due, baseline: x.baseline, target: x.target, unit: x.unit }; }));
+    const COL = 390, GX = 16, GY = 16, SP = 12, STRIP_H = 32, STRIP_GAP = 12, PAD = 10, HEAD = 60, COUNT_H = 22, NUM_W = 28, NUM_H = 24;
+    const ENTRY_GAP = 8, EPAD = 10, LINE = 17, SMALL = 14, MIN_ENTRY = 36, BADGE_H = 16, ROW_GAP = 6;
+    const ENTRY_W = COL - 2 * PAD, LIMIT = ENTRY_W - 2 * EPAD, SHEET_W = 2 * SP + 2 * COL + GX;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8';
+    const COLOURS = { background: ['#eff6ff', '#3b82f6'], current: ['#fef2f2', '#dc2626'], target: ['#f0fdfa', '#0d9488'], analysis: ['#f5f3ff', '#7c3aed'], countermeasures: ['#fffbeb', '#d97706'], plan: ['#ecfeff', '#0891b2'], followup: ['#f7fee7', '#65a30d'] };
+    const KIND_COLOURS = { fact: ['#f1f5f9', '#475569'], measure: ['#fffbeb', '#b45309'], action: ['#f0fdfa', '#0f766e'], evidence: ['#fef9c3', '#a16207'] };
+    const text = (value) => typeof value === 'string' ? value.trim() : '';
+    const ownerText = text(options.owner), dateText = text(options.date);
+    const left = frame.x + 20, top = frame.y + 64, stripped = !!(ownerText || dateText), colTop = top + SP + (stripped ? STRIP_H + STRIP_GAP : 0);
+    const wrap = (value, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of value.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const chipWidth = (word, size) => graphLabelBounds(word, 0, 0, size).width + (size === 10 ? 10 : 12);
+    const placedBy = new Map();
+    for (const { section, entries: list } of result.sections) {
+        placedBy.set(section, list.map(e => {
+            const titleLines = wrap(e.title, LIMIT, 13), noteLines = e.note ? wrap(e.note, LIMIT, 11) : [], figures = a3MeasureText(e), figureLines = figures ? wrap(figures, LIMIT, 12) : [];
+            const ownerLines = e.owner ? wrap('Owner: ' + e.owner, LIMIT, 11) : [], dueLines = e.due ? wrap('Due: ' + e.due, LIMIT, 11) : [];
+            const badge = e.kind ? chipWidth(e.kind, 10) : 0;
+            let c = EPAD;
+            if (e.kind)
+                c += BADGE_H + 4;
+            c += LINE * titleLines.length;
+            if (noteLines.length)
+                c += 4 + SMALL * noteLines.length;
+            if (figureLines.length)
+                c += ROW_GAP + SMALL * figureLines.length + 4;
+            if (ownerLines.length)
+                c += 4 + SMALL * ownerLines.length;
+            if (dueLines.length)
+                c += 4 + SMALL * dueLines.length;
+            return { entry: e, badge, titleLines, noteLines, figureLines, ownerLines, dueLines, height: Math.max(MIN_ENTRY, c + EPAD) };
+        }));
+    }
+    const headOf = (s) => HEAD + (a3CountsActions(s) && result.sections[A3_SECTIONS.indexOf(s)].actions > 0 ? COUNT_H : 0);
+    const heightOf = (s) => { const list = placedBy.get(s); return headOf(s) + (list.length ? list.reduce((sum, p) => sum + p.height, 0) + ENTRY_GAP * (list.length - 1) : MIN_ENTRY) + PAD; };
+    // Left column: sections 1 to 4, right column: sections 5 to 7. Each section is as high as its own content.
+    const place = new Map();
+    const columnBottom = [0, 1].map(col => {
+        let y = colTop;
+        A3_SECTIONS.forEach((s, i) => { if ((i < 4 ? 0 : 1) !== col)
+            return; const h = heightOf(s); place.set(s, { x: left + SP + col * (COL + GX), y, h }); y += h + GY; });
+        return y - GY;
+    });
+    const sheetBottom = Math.max(...columnBottom) + SP, sheetH = sheetBottom - top;
+    const out = [];
+    const owner = objects[0] ?? containers[0] ?? nodes[0];
+    const claimed = new Map();
+    for (const c of containers) {
+        const s = text(setting(c).section);
+        if (s && !claimed.has(s) && A3_SECTIONS.includes(s))
+            claimed.set(s, refKey(c.definition.ref));
+    }
+    // The sheet, then the header strip.
+    if (owner)
+        out.push(mark(owner, view, 'a3-sheet', { x: left, y: top, width: SHEET_W, height: sheetH }, [rounded({ x: left, y: top, width: SHEET_W, height: sheetH }, '#ffffff', slate, 10, 2)], 'A3 problem-solving sheet'));
+    if (owner && stripped) {
+        const b = { x: left + SP, y: top + SP, width: SHEET_W - 2 * SP, height: STRIP_H }, prims = [rounded(b, '#f8fafc', line_, 6, 1)];
+        if (ownerText)
+            prims.push(label('Owner: ' + ownerText, b.x + 12, b.y + 21, 14, ink, { 'font-weight': 600 }));
+        if (dateText)
+            prims.push(label('Date: ' + dateText, b.x + b.width - 12, b.y + 21, 14, ink, { 'text-anchor': 'end', 'font-weight': 600 }));
+        out.push(mark(owner, view, 'a3-header', b, prims, `A3 header${ownerText ? ', owner ' + ownerText : ''}${dateText ? ', date ' + dateText : ''}`));
+    }
+    result.sections.forEach(({ section, actions, owned }, i) => {
+        const { x, y, h } = place.get(section), list = placedBy.get(section);
+        const [pale, strong] = COLOURS[section], name = a3Name(section), head = headOf(section), bounds = { x, y, width: COL, height: h };
+        const prims = [rounded(bounds, pale, strong, 8, 1.5),
+            rounded({ x: x + PAD, y: y + PAD, width: NUM_W, height: NUM_H }, '#ffffff', strong, 6, 1.5), label(String(i + 1), x + PAD + NUM_W / 2, y + PAD + 17, 14, ink, { 'text-anchor': 'middle', 'font-weight': 700 }),
+            label(name, x + PAD + NUM_W + 8, y + PAD + 17, 15, ink, { 'font-weight': 600 }),
+            label(a3Description(section), x + PAD, y + PAD + 40, 11, ink, { opacity: .7 })];
+        if (head > HEAD)
+            prims.push(label(a3OwnerText(owned, actions), x + PAD, y + HEAD + 14, 12, ink, { 'font-weight': 600, opacity: .9 }));
+        const containerKey = claimed.get(section), container = containerKey ? containerByKey.get(containerKey) : undefined;
+        const description = `${i + 1}. ${name}: ${list.length} ${list.length === 1 ? 'entry' : 'entries'}`;
+        if (container)
+            out.push(changed(container, bounds, prims, description));
+        else if (owner)
+            out.push(mark(owner, view, 'a3-section-' + section, bounds, prims, description));
+        let ey = y + head;
+        if (!list.length) {
+            const b = { x: x + PAD, y: ey, width: ENTRY_W, height: MIN_ENTRY };
+            if (owner)
+                out.push(mark(owner, view, 'a3-none-' + section, b, [rounded(b, 'none', line_, 4, 1, '4 3'), label('None written', x + COL / 2, ey + 23, 12, ink, { 'text-anchor': 'middle', opacity: .7 })], `${name}: no entries`));
+        }
+        for (const p of list) {
+            const e = p.entry, node = byKey.get(e.key);
+            if (!node)
+                continue;
+            const x0 = x + PAD + EPAD, b = { x: x + PAD, y: ey, width: ENTRY_W, height: p.height }, ps = [box(b, '#ffffff', line_, 1)];
+            let c = ey + EPAD;
+            if (e.kind) {
+                const [kindFill, kindStroke] = KIND_COLOURS[e.kind];
+                ps.push(rounded({ x: x0, y: c, width: p.badge, height: BADGE_H }, kindFill, kindStroke, 8, 1), label(e.kind, x0 + p.badge / 2, c + 12, 10, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+                c += BADGE_H + 4;
+            }
+            p.titleLines.forEach((l, k) => { if (l)
+                ps.push(label(l, x0, c + 13 + LINE * k, 13, ink)); });
+            c += LINE * p.titleLines.length;
+            if (p.noteLines.length) {
+                p.noteLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { opacity: .7 })));
+                c += 4 + SMALL * p.noteLines.length;
+            }
+            if (p.figureLines.length) {
+                const fy = c + ROW_GAP;
+                p.figureLines.forEach((l, k) => ps.push(label(l, x0, fy + 13 + SMALL * k, 12, ink, { 'font-weight': 600, opacity: .9 })));
+                c = fy + SMALL * p.figureLines.length + 4;
+            }
+            if (p.ownerLines.length) {
+                p.ownerLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { 'font-weight': 600, opacity: .85 })));
+                c += 4 + SMALL * p.ownerLines.length;
+            }
+            if (p.dueLines.length) {
+                p.dueLines.forEach((l, k) => ps.push(label(l, x0, c + 4 + 11 + SMALL * k, 11, ink, { 'font-weight': 600, opacity: .85 })));
+                c += 4 + SMALL * p.dueLines.length;
+            }
+            out.push(changed(node, b, ps, (e.kind ? e.kind + ': ' : '') + e.title + (e.note ? ': ' + e.note : '') + (p.figureLines.length ? ', ' + a3MeasureText(e) : '') + (e.owner ? ', owner ' + e.owner : '') + (e.due ? ', due ' + e.due : '')));
+            ey += p.height + ENTRY_GAP;
+        }
+    });
+    // Entries in no section are listed under the sheet.
+    result.unplaced.forEach((e, i) => {
+        const entry = byKey.get(e.key);
+        if (!entry)
+            return;
+        const y = sheetBottom + 28 + i * 22, label_ = e.title + ' (no section)';
+        out.push(changed(entry, { x: left, y: y - 14, width: graphLabelBounds(label_, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', line_, 1.2), label(label_, left + 16, y, 13, ink)], e.title));
+    });
+    // A container that names no section, an unknown one or a second one for a section is not a panel: it is listed at the foot of the sheet.
+    containers.filter(c => !Array.from(claimed.values()).includes(refKey(c.definition.ref))).forEach((c, i) => {
+        const written = text(setting(c).section);
+        const y = sheetBottom + 28 + (result.unplaced.length + i) * 22, label_ = titleOf(c.definition.record) + (!written ? ' (no section set)' : A3_SECTIONS.includes(written) ? ' (a second ' + written + ')' : ' (not a section)');
+        out.push(changed(c, { x: left, y: y - 14, width: graphLabelBounds(label_, 0, 0, 13).width + 22, height: 18 }, [box({ x: left, y: y - 10, width: 10, height: 10 }, 'none', '#dc2626', 1.2), label(label_, left + 16, y, 13, ink)], titleOf(c.definition.record)));
+    });
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: left + SHEET_W + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
         noteY += b.height + 20;
         out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(p => p) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
     }
@@ -3107,6 +3276,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(eightdReport(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'whys.tree@1')
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'a3.sheet@1')
+        return { entries: resolvedText(a3Sheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'incident.timeline@1')
         return { entries: resolvedText(incidentTimeline(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'packet.layout@1')
