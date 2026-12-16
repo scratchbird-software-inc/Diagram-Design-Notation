@@ -1,0 +1,1056 @@
+{
+ "case": "790-force-weights",
+ "title": "All five line weights: scores 1 to 5 on the driving side, and no score on the restraining side (drawn with the weight of score 1 and no badge)",
+ "rules": [
+  "rendering-force-field"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1524.509,
+    "height": 613
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1524.509,
+      "height": 613
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / force.field@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "All five line weights: scores 1 to 5 on the driving side, and no score on the restraining side (drawn with the weight of score 1 and no badge)",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,583H1504.509",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "force.field@1",
+       "x": 20,
+       "y": 601,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 380,
+    "y": 64,
+    "width": 200,
+    "height": 487
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M390,64H570Q580,64 580,74V541Q580,551 570,551H390Q380,551 380,541V74Q380,64 390,64Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Change being considered",
+       "x": 480,
+       "y": 288.5,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Open the shop on",
+       "x": 480,
+       "y": 312.5,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Sundays",
+       "x": 480,
+       "y": 332.5,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::s1",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 280,
+    "height": 487
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M28,64H292Q300,64 300,72V543Q300,551 292,551H28Q20,551 20,543V72Q20,64 28,64Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Driving forces",
+       "x": 30,
+       "y": 91,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "5 forces",
+       "x": 30,
+       "y": 108,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "opacity": 0.8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::d1",
+   "layer": "content",
+   "bounds": {
+    "x": 30,
+    "y": 118,
+    "width": 260,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 30,
+      "y": 118,
+      "width": 260,
+      "height": 75
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M48,128H69.5Q77.5,128 77.5,136V136Q77.5,144 69.5,144H48Q40,144 40,136V136Q40,128 48,128Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1/5",
+       "x": 58.75,
+       "y": 140,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Force scored 1",
+       "x": 40,
+       "y": 161,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Evidence: Written down",
+       "x": 40,
+       "y": 180,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.85
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::d2",
+   "layer": "content",
+   "bounds": {
+    "x": 30,
+    "y": 205,
+    "width": 260,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 30,
+      "y": 205,
+      "width": 260,
+      "height": 75
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M48,215H69.5Q77.5,215 77.5,223V223Q77.5,231 69.5,231H48Q40,231 40,223V223Q40,215 48,215Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2/5",
+       "x": 58.75,
+       "y": 227,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Force scored 2",
+       "x": 40,
+       "y": 248,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Evidence: Written down",
+       "x": 40,
+       "y": 267,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.85
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::d3",
+   "layer": "content",
+   "bounds": {
+    "x": 30,
+    "y": 292,
+    "width": 260,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 30,
+      "y": 292,
+      "width": 260,
+      "height": 75
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M48,302H69.5Q77.5,302 77.5,310V310Q77.5,318 69.5,318H48Q40,318 40,310V310Q40,302 48,302Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "3/5",
+       "x": 58.75,
+       "y": 314,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Force scored 3",
+       "x": 40,
+       "y": 335,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Evidence: Written down",
+       "x": 40,
+       "y": 354,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.85
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::d4",
+   "layer": "content",
+   "bounds": {
+    "x": 30,
+    "y": 379,
+    "width": 260,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 30,
+      "y": 379,
+      "width": 260,
+      "height": 75
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M48,389H69.5Q77.5,389 77.5,397V397Q77.5,405 69.5,405H48Q40,405 40,397V397Q40,389 48,389Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "4/5",
+       "x": 58.75,
+       "y": 401,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Force scored 4",
+       "x": 40,
+       "y": 422,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Evidence: Written down",
+       "x": 40,
+       "y": 441,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.85
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::d5",
+   "layer": "content",
+   "bounds": {
+    "x": 30,
+    "y": 466,
+    "width": 260,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 30,
+      "y": 466,
+      "width": 260,
+      "height": 75
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M48,476H69.5Q77.5,476 77.5,484V484Q77.5,492 69.5,492H48Q40,492 40,484V484Q40,476 48,476Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "5/5",
+       "x": 58.75,
+       "y": 488,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Force scored 5",
+       "x": 40,
+       "y": 509,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Evidence: Written down",
+       "x": 40,
+       "y": 528,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.85
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::s2",
+   "layer": "content",
+   "bounds": {
+    "x": 660,
+    "y": 64,
+    "width": 280,
+    "height": 487
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M668,64H932Q940,64 940,72V543Q940,551 932,551H668Q660,551 660,543V72Q660,64 668,64Z",
+     "paint": {
+      "fill": "#fef2f2",
+      "stroke": "#dc2626",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Restraining forces",
+       "x": 670,
+       "y": 91,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1 force",
+       "x": 670,
+       "y": 108,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "opacity": 0.8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 670,
+    "y": 118,
+    "width": 260,
+    "height": 55
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 670,
+      "y": 118,
+      "width": 260,
+      "height": 55
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A force with no score",
+       "x": 680,
+       "y": 141,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Evidence: Written down",
+       "x": 680,
+       "y": 160,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.85
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 290,
+    "y": 151,
+    "width": 90,
+    "height": 9
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M290,155.5L371,155.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#15803d",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M380,155.5L371,151L371,160Z",
+     "paint": {
+      "fill": "#15803d",
+      "stroke": "#15803d",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 290,
+    "y": 237,
+    "width": 90,
+    "height": 11
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M290,242.5L369,242.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#15803d",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M380,242.5L369,237L369,248Z",
+     "paint": {
+      "fill": "#15803d",
+      "stroke": "#15803d",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 290,
+    "y": 322.5,
+    "width": 90,
+    "height": 14
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M290,329.5L366,329.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#15803d",
+      "stroke-width": 4
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M380,329.5L366,322.5L366,336.5Z",
+     "paint": {
+      "fill": "#15803d",
+      "stroke": "#15803d",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 290,
+    "y": 408,
+    "width": 90,
+    "height": 17
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M290,416.5L363,416.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#15803d",
+      "stroke-width": 5.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M380,416.5L363,408L363,425Z",
+     "paint": {
+      "fill": "#15803d",
+      "stroke": "#15803d",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 290,
+    "y": 493.5,
+    "width": 90,
+    "height": 20
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M290,503.5L360,503.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#15803d",
+      "stroke-width": 7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M380,503.5L360,493.5L360,513.5Z",
+     "paint": {
+      "fill": "#15803d",
+      "stroke": "#15803d",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 580,
+    "y": 141,
+    "width": 90,
+    "height": 9
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M670,145.5L589,145.5",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M580,145.5L589,141L589,150Z",
+     "paint": {
+      "fill": "#b91c1c",
+      "stroke": "#b91c1c",
+      "stroke-width": 1
+     }
+    }
+   ]
+  }
+ ]
+}

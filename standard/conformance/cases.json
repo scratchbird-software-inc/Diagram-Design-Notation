@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 788,
+ "count": 806,
  "cases": [
   {
    "name": "001-card-short",
@@ -6316,6 +6316,150 @@
     "rendering-a3"
    ],
    "items": 20
+  },
+  {
+   "name": "789-force-full",
+   "title": "A balanced picture: scored forces on both sides, each arrow drawn with the weight of its score, the counts under each heading",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "790-force-weights",
+   "title": "All five line weights: scores 1 to 5 on the driving side, and no score on the restraining side (drawn with the weight of score 1 and no badge)",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 16
+  },
+  {
+   "name": "791-force-unscored",
+   "title": "Forces with no scores: every arrow has the same thin weight and no force has a badge",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 12
+  },
+  {
+   "name": "792-force-mixed",
+   "title": "Some forces on a side have a score and some do not: a warning, since an unscored force looks weaker; the picture is drawn as written",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "793-force-uneven",
+   "title": "An uneven count: three driving forces and one restraining force; the counts say 3 forces and 1 force",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 12
+  },
+  {
+   "name": "794-force-no-evidence",
+   "title": "A force with no evidence text is a warning; it is drawn without an Evidence line",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "795-force-score-six",
+   "title": "A score of 6 is an error; the force is drawn with the weight of score 1 and no badge",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "796-force-score-decimal",
+   "title": "A score of 2.5 is an error; the force is drawn with the weight of score 1 and no badge",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "797-force-no-change",
+   "title": "No change option is a warning in a draft and an error in a review; the centre box says No change written",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "798-force-no-side",
+   "title": "A container with no side is an error in a review; it is listed under the picture and its side is drawn empty",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "799-force-duplicate-side",
+   "title": "Two containers for the driving side are an error; their forces are drawn together on the one side",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 17
+  },
+  {
+   "name": "800-force-unknown-side",
+   "title": "A container that names a side that does not exist is an error; it is listed under the picture",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 16
+  },
+  {
+   "name": "801-force-unplaced",
+   "title": "A force on no side is listed under the picture",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 15
+  },
+  {
+   "name": "802-force-empty",
+   "title": "A side with no forces is a warning; it shows a dashed box saying None written and the count 0 forces",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 9
+  },
+  {
+   "name": "803-force-goal",
+   "title": "The goal is drawn under the change, in the centre box",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "804-force-long-titles",
+   "title": "Long titles, notes and evidence wrap at spaces; each force box grows and the picture takes the height of the taller side",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 8
+  },
+  {
+   "name": "805-force-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 15
+  },
+  {
+   "name": "806-force-dark",
+   "title": "The force field under the night theme",
+   "rules": [
+    "rendering-force-field"
+   ],
+   "items": 14
   }
  ]
 }

@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "driving"
+        metadata
+            x_force
+                side "driving"
+        members
+            item
+                id "conf::d1"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "restraining"
+        metadata
+            x_force
+                side "restraining"
+        members
+            item
+                id "conf::r1"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Customers in the north and east of the town have asked for Sunday opening every week since the market moved to Sundays in September"
+        metadata
+            x_force
+                score 4
+                note "From the suggestion box kept by the counter staff since the first of September"
+                evidence "The suggestion box log, kept by the shop manager and checked by the owner each Monday morning"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Staff"
+        metadata
+            x_force
+                score 2
+                evidence "Survey"
+
+view "view" as "force.field@1"
+    with
+        id "view"
+        title "Long titles, notes and evidence wrap at spaces; each force box grows and the picture takes the height of the taller side"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::r1"
+        projection
+            options
+                change "Open the shop on Sundays throughout the whole of the winter season and the spring holidays"
+        background
+            color "#ffffff"
