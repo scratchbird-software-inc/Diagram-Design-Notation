@@ -92,6 +92,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'backlog.list@1': ['backlog'],
     'daily.board@1': ['daily'],
     'review.sheet@1': ['review'],
+    'retro.board@1': ['retro'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -352,6 +353,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'review': {
             rect(6,2,108,12,colours[0]!,3);[6,34,62,90].forEach((x,i)=>{rect(x,20,24,70,muted,3);line(x+3,26,x+21,26,muted,1.2);rect(x+3,32,18,18,colours[(i+1)%4]!,3);if(i!==1)rect(x+3,56,18,18,colours[(i+2)%4]!,3);});line(30,41,37,41,muted,1);line(86,65,93,65,muted,1);
+            break;
+        }
+        case 'retro': {
+            rect(6,2,108,12,colours[0]!,3);[6,34,62,90].forEach((x,i)=>{rect(x,20,24,70,muted,3);line(x+3,26,x+21,26,muted,1.2);rect(x+3,32,18,18,colours[(i+1)%4]!,3);if(i!==2)rect(x+3,56,18,18,colours[(i+2)%4]!,3);});line(30,41,37,41,muted,1);line(58,41,65,41,muted,1);line(86,65,93,65,muted,1);
             break;
         }
         case 'backlog': {
