@@ -87,6 +87,7 @@ const profiles = {
     'whys.tree@1': ['whys'],
     'irel.diagram@1': ['irel'],
     'pdpc.chart@1': ['pdpc'],
+    'backlog.list@1': ['backlog'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -579,6 +580,15 @@ function preview(document, example) {
             arrow(28, 76, 22, 54);
             arrow(26, 38, 50, 18);
             arrow(60, 26, 36, 72);
+            break;
+        }
+        case 'backlog': {
+            rect(6, 2, 108, 14, colours[0], 3);
+            [22, 42, 62].forEach((y, i) => { rect(6, y, 108, 16, colours[(i + 1) % 4], 3); circle(14, y + 8, 3, colours[(i + 1) % 4], true); line(24, y + 8, 70, y + 8, muted, 1.2); rect(80, y + 4, 16, 8, colours[(i + 1) % 4], 4); if (i < 2)
+                path(`M102,${y + 8}L105,${y + 11}L110,${y + 5}`, colours[2], 1.5);
+            else
+                circle(106, y + 8, 3, muted); });
+            line(6, 84, 114, 84, muted, 1);
             break;
         }
         case 'pdpc': {

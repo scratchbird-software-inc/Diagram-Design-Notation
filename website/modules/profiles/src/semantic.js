@@ -16,6 +16,7 @@ import { computeForce } from './force.js';
 import { computeWhys } from './whys.js';
 import { computeIrel } from './irel.js';
 import { computePdpc } from './pdpc.js';
+import { computeBacklog } from './backlog.js';
 import { computeLineage } from './lineage.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
@@ -692,6 +693,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.code === 'DDN-IREL-SELF' ? 'error' : 'warning');
+    }
+    if (profileId === 'backlog.list@1') {
+        // A product goal (a missing one is a warning while drafting, an error in a review); items; an item selected into a sprint is ready; ready is yes or no; no two items share a title. All the others are warnings (the groups and ranks are in backlog.ts).
+        const items = nodes.filter(n => role(n) === 'object'), byKey = new Map(items.map(n => [key(n), n]));
+        const found = computeBacklog(items.map(n => { const x = object(meta(n, 'x_backlog')); return { key: key(n), title: text(n.record.title) || text(n.record.name), size: x.size, ready: x.ready, sprint: x.sprint, note: x.note, evidence: x.evidence, owner: x.owner }; }), getPath(view.record, 'projection.options.product_goal'), getPath(view.record, 'projection.options.sprint_goal'));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-BACKLOG-GOAL' && !(f.incomplete && !review) ? 'error' : 'warning');
     }
     if (profileId === 'pdpc.chart@1') {
         // One objective (a missing one is a warning while drafting, an error in a review), the right kind of parent, no cycle; a failure with no countermeasure, a feasible mark that is not yes or no on a countermeasure, and a node with no parent are warnings (the kinds and counts are in pdpc.ts).
