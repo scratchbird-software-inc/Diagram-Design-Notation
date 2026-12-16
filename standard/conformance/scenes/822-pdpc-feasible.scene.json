@@ -1,0 +1,673 @@
+{
+ "case": "822-pdpc-feasible",
+ "title": "The three feasible marks on a countermeasure: a circle for yes, a cross for no, and nothing when it is absent",
+ "rules": [
+  "rendering-pdpc"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1202.396,
+    "height": 608
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1202.396,
+      "height": 608
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / pdpc.chart@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The three feasible marks on a countermeasure: a circle for yes, a cross for no, and nothing when it is absent",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,578H1182.396",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "pdpc.chart@1",
+       "x": 20,
+       "y": 596,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::l1",
+   "layer": "relations",
+   "bounds": {
+    "x": 170,
+    "y": 122,
+    "width": 0,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M148,122V150H148V178",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l2",
+   "layer": "relations",
+   "bounds": {
+    "x": 66,
+    "y": 234,
+    "width": 12,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M44,234V282H56",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l3",
+   "layer": "relations",
+   "bounds": {
+    "x": 90,
+    "y": 302,
+    "width": 12,
+    "height": 39
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M68,302V341H80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l4",
+   "layer": "relations",
+   "bounds": {
+    "x": 90,
+    "y": 302,
+    "width": 12,
+    "height": 103
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M68,302V405H80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l5",
+   "layer": "relations",
+   "bounds": {
+    "x": 90,
+    "y": 302,
+    "width": 12,
+    "height": 167
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M68,302V469H80",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::o",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 300,
+    "height": 58
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M6,64H290Q298,64 298,72V114Q298,122 290,122H6Q-2,122 -2,114V72Q-2,64 6,64Z",
+     "paint": {
+      "fill": "#eff6ff",
+      "stroke": "#1d4ed8",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Open the new warehouse on 1",
+       "x": 8,
+       "y": 89,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "March",
+       "x": 8,
+       "y": 108,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::s1",
+   "layer": "content",
+   "bounds": {
+    "x": 54,
+    "y": 178,
+    "width": 232,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40,178H256Q264,178 264,186V226Q264,234 256,234H40Q32,234 32,226V186Q32,178 40,178Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Sign the lease",
+       "x": 42,
+       "y": 202,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Failures listed: 1",
+       "x": 42,
+       "y": 221,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.85
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::f1",
+   "layer": "content",
+   "bounds": {
+    "x": 78,
+    "y": 262,
+    "width": 208,
+    "height": 40
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M64,262H256Q264,262 264,270V294Q264,302 256,302H64Q56,302 56,294V270Q56,262 64,262Z",
+     "paint": {
+      "fill": "#fef2f2",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The landlord signs late",
+       "x": 66,
+       "y": 285,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c1",
+   "layer": "content",
+   "bounds": {
+    "x": 102,
+    "y": 316,
+    "width": 184,
+    "height": 50
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M88,316H256Q264,316 264,324V358Q264,366 256,366H88Q80,366 80,358V324Q80,316 88,316Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#15803d",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 237,
+      "y": 327,
+      "width": 16,
+      "height": 16
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#15803d",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Pay the deposit",
+       "x": 90,
+       "y": 338,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "early",
+       "x": 90,
+       "y": 353,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c2",
+   "layer": "content",
+   "bounds": {
+    "x": 102,
+    "y": 380,
+    "width": 184,
+    "height": 50
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M88,380H256Q264,380 264,388V422Q264,430 256,430H88Q80,430 80,422V388Q80,380 88,380Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#15803d",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M239,393L251,405",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M239,405L251,393",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Change the",
+       "x": 90,
+       "y": 402,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "landlord",
+       "x": 90,
+       "y": 417,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c3",
+   "layer": "content",
+   "bounds": {
+    "x": 102,
+    "y": 444,
+    "width": 184,
+    "height": 50
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M88,444H256Q264,444 264,452V486Q264,494 256,494H88Q80,494 80,486V452Q80,444 88,444Z",
+     "paint": {
+      "fill": "#f0fdf4",
+      "stroke": "#15803d",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ask the bank for a",
+       "x": 90,
+       "y": 466,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "letter",
+       "x": 90,
+       "y": 481,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 400
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 518,
+    "width": 365.25,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    22,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M4,518H357.25Q363.25,518 363.25,524V540Q363.25,546 357.25,546H4Q-2,546 -2,540V524Q-2,518 4,518Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1 step, 1 possible failure, 3 countermeasures",
+       "x": 6,
+       "y": 537,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -2111,6 +2111,18 @@
       "name": "Interrelationship diagram",
       "summary": "Shows which issues the author says influence which others, with the arrows out and in.",
       "third": "sketch"
+    },
+    {
+      "id": "pdpc.chart@1",
+      "title": "Opening the new warehouse on 1 March",
+      "entry": "examples/basics/163-pdpc.ddn",
+      "view": "chart",
+      "svg": "gallery/profiles/pdpc-chart-1.svg",
+      "description": "pdpc.chart@1: an objective, three steps in a row, and under each step the failures the author listed and the countermeasures chosen, with O and X marks.",
+      "audience": "proc",
+      "name": "Process decision program chart",
+      "summary": "Shows the plan's steps, what could go wrong at each, and the countermeasures chosen.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4508,6 +4520,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-162-interrelationship.ddn.svg"
+    },
+    {
+      "id": "examples-basics-163-pdpc.ddn",
+      "entry": "examples/basics/163-pdpc.ddn",
+      "title": "Opening the new warehouse on 1 March",
+      "views": [
+        {
+          "id": "chart",
+          "title": "Opening the new warehouse on 1 March",
+          "profile": "pdpc.chart@1",
+          "elements": 13,
+          "relations": 12
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-163-pdpc.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8289,10 +8316,10 @@
     }
   ],
   "counts": {
-    "profiles": 176,
+    "profiles": 177,
     "sheets": 9,
-    "entries": 216,
-    "views": 528,
+    "entries": 217,
+    "views": 529,
     "audiences": 7
   },
   "audiences": [

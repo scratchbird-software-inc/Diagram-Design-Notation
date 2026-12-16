@@ -1,0 +1,78 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Open the new warehouse on 1 March"
+        metadata
+            x_pdpc
+                kind "objective"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Sign the lease"
+        metadata
+            x_pdpc
+                kind "step"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Keep the old warehouse open"
+        metadata
+            x_pdpc
+                kind "objective"
+
+element "conf::s9" as "object"
+    with
+        id "conf::s9"
+        title "Keep the old lease"
+        metadata
+            x_pdpc
+                kind "step"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::s1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o2"
+            item
+                definition
+                    id "conf::s9"
+
+view "view" as "pdpc.chart@1"
+    with
+        id "view"
+        title "Two objectives are an error; the first stands at the top and the second in the extra column"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"
