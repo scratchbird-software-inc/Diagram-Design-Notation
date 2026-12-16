@@ -1,0 +1,38 @@
+DDN RECIPE pdpc.chart@1: Process decision program chart
+USE FOR: A plan with an objective, its steps in order, what could go wrong at each step, and what the team will do about each failure.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Chart as pdpc.chart@1
+    with
+        title "Opening the new warehouse"
+    element Open as object : Open the new warehouse on 1 March
+        with
+            metadata.x_pdpc.kind objective
+    element Lease as object : Sign the lease
+        with
+            metadata.x_pdpc.kind step
+    element Move as object : Move the stock
+        with
+            metadata.x_pdpc.kind step
+    element Late as object : The landlord signs late
+        with
+            metadata.x_pdpc.kind failure
+    element Deposit as object : Pay the deposit early
+        with
+            metadata.x_pdpc.kind countermeasure
+            metadata.x_pdpc.feasible yes
+    connect Open to Lease as assoc
+    connect Open to Move as assoc
+    connect Lease to Late as assoc
+    connect Late to Deposit as assoc
+
+NOTES:
+- Each node is an `object` with metadata.x_pdpc.kind: objective, step, failure or countermeasure. Link parent to child: `connect Parent to Child as assoc` (objective to step, step to failure, failure to countermeasure).
+- Steps are drawn in a row in the order written. Optional note on any node: metadata.x_pdpc.note "text".
+- metadata.x_pdpc.feasible yes or no: only on a countermeasure; it is the author's judgement.
+- Errors: wrong kind of parent, two parents, a cycle, two objectives. Warnings: failure with no countermeasure, node with no parent.
+- Left out: completeness checks, scores, proof that a countermeasure works.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

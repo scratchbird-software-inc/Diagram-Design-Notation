@@ -86,6 +86,7 @@ const profiles = {
     'eightd.report@1': ['eightd'],
     'whys.tree@1': ['whys'],
     'irel.diagram@1': ['irel'],
+    'pdpc.chart@1': ['pdpc'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -578,6 +579,21 @@ function preview(document, example) {
             arrow(28, 76, 22, 54);
             arrow(26, 38, 50, 18);
             arrow(60, 26, 36, 72);
+            break;
+        }
+        case 'pdpc': {
+            rect(36, 2, 48, 14, colours[0], 3);
+            [[4, 34], [48, 34], [92, 34]].forEach(([x, y], i) => rect(x, y, 24, 14, colours[i + 1], 3));
+            arrow(60, 16, 16, 34);
+            arrow(60, 16, 60, 34);
+            arrow(60, 16, 104, 34);
+            arrow(28, 41, 48, 41);
+            arrow(72, 41, 92, 41);
+            [[10, 60], [54, 60]].forEach(([x, y], i) => rect(x, y, 20, 12, colours[(i + 2) % 4], 3));
+            arrow(16, 48, 18, 60);
+            arrow(60, 48, 62, 60);
+            rect(16, 80, 18, 10, colours[3], 3);
+            arrow(20, 72, 24, 80);
             break;
         }
         case 'whys': {
