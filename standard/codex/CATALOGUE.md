@@ -87,7 +87,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C041 | Sprint planning and backlog | GO | backlog.list@1 | 34 / 23 |
 | C042 | Daily progress inspection | GO | daily.board@1 | 35 / 23 |
 | C043 | Sprint review | GO | review.sheet@1 | 30 / 21 |
-| C044 | Retrospectives | GO |  | 38 / 28 |
+| C044 | Retrospectives | GO | retro.board@1 | 38 / 28 |
 | C045 | Definition of Done and increment evidence | GO |  | 28 / 19 |
 | C046 | Story mapping | GO | matrix.storymap@1 | 29 / 20 |
 | C047 | Kanban workflow | GO | kanban.board@1 | 34 / 25 |

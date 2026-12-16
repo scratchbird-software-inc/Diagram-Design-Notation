@@ -563322,5 +563322,414 @@
     ],
     "derivation": [],
     "nested_children": {}
+  },
+  "retro.board@1": {
+    "id": "retro.board@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "Retrospective board: the prompts the team used, the contributions made against them, the themes grouped from those contributions and the improvement actions with owners and later follow-through, as the team wrote them down. A header band carries the sprint label as written; four columns, \"Prompts\", \"Contributions\", \"Themes\" and \"Actions\", list their entries in the order written as cards. An action card shows its status and owner as written, a link from a contribution to the prompt it answers or the theme it was grouped into, or from a theme to an action, is drawn as a plain line between the two cards, and a caption gives \"p prompts, c contributions, t themes, a actions (d done)\". It records what the team wrote down: it never claims anything about the team's psychological safety, an author marked anonymous is only labelled anonymous (never treated as cryptographically anonymous), and it has no score, no mood measure and no participation rate.",
+    "projection": "graph",
+    "diagram_families": [
+      "Retrospective"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C044"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "assoc"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "retro.board@1",
+        "role": "assoc",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": true,
+        "self_allowed": true,
+        "canonical_pattern": "RL17",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "assoc": {
+        "pattern": "RL17",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL17"
+    ],
+    "metadata_editor_fields": [
+      "x_retro"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "retro.board@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "The view option sprint (text, optional) is a label for the sprint, drawn at the right of the header band exactly as written, for example \"Sprint 7\", and is never computed. There is no other view option and no check on it.",
+      "Each entry is an element with the role object and x_retro.kind: prompt (a question the team used), contribution (what a person wrote against a prompt), theme (a group of contributions) or action (an improvement the team agreed). x_retro.note (text) is drawn in small type; x_retro.author (text, read on a contribution) is drawn as written, and the author-chosen word anonymous is drawn as written and nothing more: it is a label and never a guarantee. On an action, x_retro.owner (text), x_retro.due (a date as text, never computed), x_retro.status (open, done or dropped, the author\\'s own words) and x_retro.followup (text recording what happened later) are drawn exactly as written. Nothing is inferred or computed. An entry with no kind, or with a kind that is none of the four, is drawn in an extra column \"Unsorted\" after the four.",
+      "A link is a connect with the relation role assoc, written from a contribution to the prompt it answers, from a contribution to the theme it was grouped into, or from a theme to the action it led to. assoc is used, as in the daily and review profiles, because it is a plain line that points nowhere: the board records what the author wrote and claims no cause and no flow. A link from an action to a contribution (or any other pair or direction) is not allowed. The columns list their entries in the order written; the only derived values are the number of entries in each column (\"n entries\") and the caption \"p prompts, c contributions, t themes, a actions (d done)\", where d counts the actions whose status is done as written.",
+      "A missing x_retro.kind is the warning DDN-RETRO-KIND while drafting and an error in a review; a kind that is not prompt, contribution, theme or action is always the error DDN-RETRO-KIND. A status on an entry that is not an action, or a status other than open, done or dropped, is the warning DDN-RETRO-STATUS. A link that is not contribution to prompt, contribution to theme or theme to action is the error DDN-RETRO-LINK. An action whose status is open and that has no owner is the warning DDN-RETRO-OWNER. An action whose status is done and that has no followup text is the warning DDN-RETRO-FOLLOWUP (claimed done without a recorded follow-up). A theme with no contribution linked into it is the warning DDN-RETRO-THEME. There is deliberately no diagnostic about anonymity, participation or the number of contributions. Not in version 1: any anonymity guarantee, safety or mood scoring, voting, time arithmetic from due, scheduling retrospectives, several sprints on one page."
+    ],
+    "baseline_declared_validation": [
+      "every entry has a kind (DDN-RETRO-KIND: a warning while drafting and an error in a review when missing, an error when it is not prompt, contribution, theme or action)",
+      "status is open, done or dropped and is set on an action (warning DDN-RETRO-STATUS)",
+      "a link goes from a contribution to a prompt, from a contribution to a theme or from a theme to an action (DDN-RETRO-LINK: an error)",
+      "an open action has an owner (warning DDN-RETRO-OWNER)",
+      "a done action has a recorded follow-up (warning DDN-RETRO-FOLLOWUP)",
+      "a theme has contributions linked into it (warning DDN-RETRO-THEME)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "any anonymity guarantee",
+      "safety or mood scoring",
+      "voting",
+      "time arithmetic from due",
+      "scheduling retrospectives",
+      "several sprints on one page"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Create the prompt, contribution, theme and action entries and set each one's kind and note; on a contribution set the author; on an action set the owner, due date, status and follow-up; connect a contribution to a prompt or a theme and a theme to an action; set the view's sprint label."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "retro"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "object"
+      ],
+      "relations": [
+        "assoc"
+      ],
+      "object_properties": [
+        "x_retro"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [],
+      "diagnostics": [
+        "DDN-RETRO-KIND",
+        "DDN-RETRO-STATUS",
+        "DDN-RETRO-LINK",
+        "DDN-RETRO-OWNER",
+        "DDN-RETRO-FOLLOWUP",
+        "DDN-RETRO-THEME"
+      ]
+    },
+    "witness": "examples/retro-v1/witness.json",
+    "example_entry": "examples/retro-v1/retro.ddn",
+    "example_files": [
+      "examples/retro-v1/retro.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "retro",
+        "source": "project/tests/ddn/verification/retro.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C044): profile contract, x_retro metadata on entries, the sprint option, header band, four columns of cards and links between them.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_retro.board@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "assoc": "relation_assoc"
+    },
+    "label": "Retrospective board",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "retro.board@1"
+    ],
+    "derivation": [],
+    "nested_children": {}
   }
 }

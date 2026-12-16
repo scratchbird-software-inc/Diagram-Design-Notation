@@ -1,0 +1,53 @@
+version ddn-next-1
+
+view retro as retro.board@1
+    with
+        id "retro"
+        title "Online shop: sprint retrospective"
+        projection
+            options
+                sprint "Sprint 7"
+    element WentWell as object : What went well?
+        with
+            metadata.x_retro.kind prompt
+    element Better as object : What should we change?
+        with
+            metadata.x_retro.kind prompt
+    element Pairing as object : Pairing on the payment code was a big help
+        with
+            metadata.x_retro.kind contribution
+            metadata.x_retro.author Priya
+    element Reviews as object : Code reviews waited two days for a reply
+        with
+            metadata.x_retro.kind contribution
+            metadata.x_retro.author anonymous
+    element Handover as object : The handover notes left out the test accounts
+        with
+            metadata.x_retro.kind contribution
+            metadata.x_retro.author Tom
+            metadata.x_retro.note "Raised again from Sprint 5"
+    element Collab as object : Working together
+        with
+            metadata.x_retro.kind theme
+    element Speed as object : Review speed
+        with
+            metadata.x_retro.kind theme
+    element Pair as object : Pair on every payment story
+        with
+            metadata.x_retro.kind action
+            metadata.x_retro.owner Priya
+            metadata.x_retro.due "2027-01-15"
+            metadata.x_retro.status done
+            metadata.x_retro.followup "Started in Sprint 8 and used on three stories"
+    element Rota as object : Set up a review rota
+        with
+            metadata.x_retro.kind action
+            metadata.x_retro.owner Tom
+            metadata.x_retro.status open
+    connect Pairing to WentWell as assoc
+    connect Reviews to Better as assoc
+    connect Handover to Better as assoc
+    connect Pairing to Collab as assoc
+    connect Reviews to Speed as assoc
+    connect Collab to Pair as assoc
+    connect Speed to Rota as assoc

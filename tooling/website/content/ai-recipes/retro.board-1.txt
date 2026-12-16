@@ -1,0 +1,35 @@
+TITLE: Retrospective board
+USE FOR: What the team wrote in a retrospective: the prompts, what people said, the themes grouped from it and the actions agreed, with owners and follow-up.
+EXAMPLE:
+version ddn-next-1
+
+view Retro as retro.board@1
+    with
+        title "Online shop: retrospective"
+        projection
+            options
+                sprint "Sprint 7"
+    element Better as object : What should we change?
+        with
+            metadata.x_retro.kind prompt
+    element Waits as object : Code reviews waited two days
+        with
+            metadata.x_retro.kind contribution
+            metadata.x_retro.author anonymous
+    element Speed as object : Review speed
+        with
+            metadata.x_retro.kind theme
+    element Rota as object : Set up a review rota
+        with
+            metadata.x_retro.kind action
+            metadata.x_retro.owner Tom
+            metadata.x_retro.status open
+    connect Waits to Better as assoc
+    connect Waits to Speed as assoc
+    connect Speed to Rota as assoc
+NOTES:
+- Each entry is an `object` with metadata.x_retro.kind: prompt, contribution, theme or action. Each kind has its own column, in the order written.
+- Links: `connect Contribution to Prompt as assoc`, `connect Contribution to Theme as assoc`, `connect Theme to Action as assoc`. No other pair or direction is valid.
+- Optional: note; author on a contribution (the word anonymous is only a label); owner, due (text), status (open, done, dropped) and followup on an action.
+- Errors: an unknown kind, a link between another pair. Warnings: a bad status word, an open action with no owner, a done action with no followup, a theme with no contributions.
+- Left out: anonymity guarantees, mood or safety scores, voting, dates worked out from due.
