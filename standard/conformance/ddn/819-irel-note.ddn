@@ -1,0 +1,145 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Late deliveries"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Staff turnover"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Rushed packing"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Unclear schedules"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Customer complaints"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Drawn up with the shift leads in March"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::d"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l5" as "sysml.trace"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::l6" as "sysml.trace"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::l7" as "sysml.trace"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+
+view "view" as "irel.diagram@1"
+    with
+        id "view"
+        title "A note stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Late deliveries"
+
+view "view" as "irel.diagram@1"
+    with
+        id "view"
+        title "One issue is a warning; it is drawn in the middle with out 0 and in 0"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+        background
+            color "#ffffff"

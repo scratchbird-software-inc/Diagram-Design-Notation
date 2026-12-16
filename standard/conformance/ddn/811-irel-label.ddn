@@ -1,0 +1,101 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Late deliveries"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Staff turnover"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Rushed packing"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Unclear schedules"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Customer complaints"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        title "plans change"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::d"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        title "damaged parcels"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::e"
+
+view "view" as "irel.diagram@1"
+    with
+        id "view"
+        title "A label is drawn on its arrow, in a small white box at the middle of the line"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"
