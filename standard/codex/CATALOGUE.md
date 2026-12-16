@@ -100,7 +100,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C054 | Resource assignments | GO | resource.load@1 | 33 / 24 |
 | C055 | Task dependency diagrams | GO |  | 32 / 25 |
 | C056 | Plan contingencies | GO |  | 31 / 21 |
-| C057 | A3 problem solving | GO |  | 37 / 25 |
+| C057 | A3 problem solving | GO | a3.sheet@1 | 37 / 25 |
 | C058 | Value-stream mapping | GO |  | 35 / 27 |
 | C059 | PDCA and PDSA | GO | pdca.cycle@1 | 35 / 24 |
 | C060 | DMAIC | GO | dmaic.project@1 | 37 / 28 |
