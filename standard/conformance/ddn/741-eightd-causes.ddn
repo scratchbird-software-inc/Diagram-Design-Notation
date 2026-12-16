@@ -1,0 +1,167 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "d1"
+        metadata
+            x_eightd
+                discipline "d1"
+                status "done"
+        members
+            item
+                id "conf::m1"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "d2"
+        metadata
+            x_eightd
+                discipline "d2"
+        members
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "d3"
+        metadata
+            x_eightd
+                discipline "d3"
+        members
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "d4"
+        metadata
+            x_eightd
+                discipline "d4"
+                status "active"
+        members
+            item
+                id "conf::k1"
+            item
+                id "conf::k2"
+            item
+                id "conf::k3"
+            item
+                id "conf::k4"
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "d5"
+        metadata
+            x_eightd
+                discipline "d5"
+        members
+
+element "conf::s6" as "container"
+    with
+        id "conf::s6"
+        title "d6"
+        metadata
+            x_eightd
+                discipline "d6"
+        members
+
+element "conf::s7" as "container"
+    with
+        id "conf::s7"
+        title "d7"
+        metadata
+            x_eightd
+                discipline "d7"
+        members
+
+element "conf::s8" as "container"
+    with
+        id "conf::s8"
+        title "d8"
+        metadata
+            x_eightd
+                discipline "d8"
+        members
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Dana Reyes"
+        metadata
+            x_eightd
+                kind "member"
+                verified "yes"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "Screw torque set too high"
+        metadata
+            x_eightd
+                kind "cause"
+                verified "yes"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Mould temperature drifts"
+        metadata
+            x_eightd
+                kind "cause"
+                verified "no"
+
+element "conf::k3" as "object"
+    with
+        id "conf::k3"
+        title "Operators skip the torque check"
+        metadata
+            x_eightd
+                kind "cause"
+
+element "conf::k4" as "object"
+    with
+        id "conf::k4"
+        title "Supplier changed the resin"
+        metadata
+            x_eightd
+                kind "cause"
+                verified "yes"
+                note "Lot numbers match"
+
+view "view" as "eightd.report@1"
+    with
+        id "view"
+        title "In D4 the count says how many causes are verified: a verified cause has a filled tick, an unverified or unmarked cause an outlined circle; verified on another kind is not drawn"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+                item
+                    id "conf::k4"
+        projection
+            options
+        background
+            color "#ffffff"

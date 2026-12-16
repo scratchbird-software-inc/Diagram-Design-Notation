@@ -1,0 +1,208 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "d1"
+        metadata
+            x_eightd
+                discipline "d1"
+                status "done"
+        members
+            item
+                id "conf::m1"
+            item
+                id "conf::m2"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "d2"
+        metadata
+            x_eightd
+                discipline "d2"
+                status "done"
+        members
+            item
+                id "conf::f1"
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "d3"
+        metadata
+            x_eightd
+                discipline "d3"
+                status "done"
+        members
+            item
+                id "conf::c1"
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "d4"
+        metadata
+            x_eightd
+                discipline "d4"
+                status "active"
+        members
+            item
+                id "conf::k1"
+            item
+                id "conf::k2"
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "d5"
+        metadata
+            x_eightd
+                discipline "d5"
+                status "active"
+        members
+            item
+                id "conf::a1"
+
+element "conf::s6" as "container"
+    with
+        id "conf::s6"
+        title "d6"
+        metadata
+            x_eightd
+                discipline "d6"
+        members
+
+element "conf::s7" as "container"
+    with
+        id "conf::s7"
+        title "d7"
+        metadata
+            x_eightd
+                discipline "d7"
+        members
+            item
+                id "conf::p1"
+
+element "conf::s8" as "container"
+    with
+        id "conf::s8"
+        title "d8"
+        metadata
+            x_eightd
+                discipline "d8"
+        members
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Dana Reyes, quality lead"
+        metadata
+            x_eightd
+                kind "fact"
+                owner "Dana"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Omar Haddad, line supervisor"
+        metadata
+            x_eightd
+                kind "fact"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Housings cracked at the side screw"
+        metadata
+            x_eightd
+                kind "fact"
+                note "14 of 600 units in one week"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Sort the stock in the warehouse"
+        metadata
+            x_eightd
+                kind "containment"
+                owner "Omar"
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "Screw torque set too high"
+        metadata
+            x_eightd
+                kind "cause"
+                verified "yes"
+                note "Tested at three settings"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Mould temperature drifts"
+        metadata
+            x_eightd
+                kind "cause"
+                verified "no"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Lower the torque limit"
+        metadata
+            x_eightd
+                kind "action"
+                owner "Dana"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Add a torque check to the work sheet"
+        metadata
+            x_eightd
+                kind "prevention"
+
+view "view" as "eightd.report@1"
+    with
+        id "view"
+        title "D1 with no entry of kind member is a warning"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::p1"
+        projection
+            options
+        background
+            color "#ffffff"

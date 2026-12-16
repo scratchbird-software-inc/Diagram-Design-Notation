@@ -1,0 +1,196 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "d1"
+        metadata
+            x_eightd
+                discipline "d1"
+        members
+            item
+                id "conf::e1"
+            item
+                id "conf::e2"
+            item
+                id "conf::e3"
+            item
+                id "conf::e4"
+            item
+                id "conf::e5"
+            item
+                id "conf::e6"
+            item
+                id "conf::e7"
+            item
+                id "conf::e8"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "d2"
+        metadata
+            x_eightd
+                discipline "d2"
+        members
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "d3"
+        metadata
+            x_eightd
+                discipline "d3"
+        members
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "d4"
+        metadata
+            x_eightd
+                discipline "d4"
+        members
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "d5"
+        metadata
+            x_eightd
+                discipline "d5"
+        members
+
+element "conf::s6" as "container"
+    with
+        id "conf::s6"
+        title "d6"
+        metadata
+            x_eightd
+                discipline "d6"
+        members
+
+element "conf::s7" as "container"
+    with
+        id "conf::s7"
+        title "d7"
+        metadata
+            x_eightd
+                discipline "d7"
+        members
+
+element "conf::s8" as "container"
+    with
+        id "conf::s8"
+        title "d8"
+        metadata
+            x_eightd
+                discipline "d8"
+        members
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Dana Reyes"
+        metadata
+            x_eightd
+                kind "member"
+                owner "Dana"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Housings cracked"
+        metadata
+            x_eightd
+                kind "fact"
+                note "Two weeks of reports"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Sort the stock"
+        metadata
+            x_eightd
+                kind "containment"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        title "Torque too high"
+        metadata
+            x_eightd
+                kind "cause"
+                verified "yes"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        title "Lower the limit"
+        metadata
+            x_eightd
+                kind "action"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        title "Test a hundred units"
+        metadata
+            x_eightd
+                kind "validation"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        title "Add a torque check"
+        metadata
+            x_eightd
+                kind "prevention"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        title "A thought with no kind"
+
+view "view" as "eightd.report@1"
+    with
+        id "view"
+        title "The seven kinds, each a small word badge; an entry with no kind has no badge; a note and an owner are drawn under the title"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+        projection
+            options
+        background
+            color "#ffffff"

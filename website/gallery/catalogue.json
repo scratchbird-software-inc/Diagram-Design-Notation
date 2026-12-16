@@ -2051,6 +2051,18 @@
       "name": "DMAIC project",
       "summary": "Shows one improvement project in five phases: define, measure, analyze, improve and control.",
       "third": "sketch"
+    },
+    {
+      "id": "eightd.report@1",
+      "title": "Cracked housings on line 2",
+      "entry": "examples/basics/158-eightd-report.ddn",
+      "view": "report",
+      "svg": "gallery/profiles/eightd-report-1.svg",
+      "description": "eightd.report@1: an investigation into cracked housings in eight panels, with the team, the problem, containment, two causes (one verified) and the first action.",
+      "audience": "proc",
+      "name": "Eight disciplines report",
+      "summary": "Tracks a corrective-action investigation in eight panels, from team to prevention.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4373,6 +4385,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-157-dmaic-project.ddn.svg"
+    },
+    {
+      "id": "examples-basics-158-eightd-report.ddn",
+      "entry": "examples/basics/158-eightd-report.ddn",
+      "title": "Cracked housings on line 2",
+      "views": [
+        {
+          "id": "report",
+          "title": "Cracked housings on line 2",
+          "profile": "eightd.report@1",
+          "elements": 16,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-158-eightd-report.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8154,10 +8181,10 @@
     }
   ],
   "counts": {
-    "profiles": 171,
+    "profiles": 172,
     "sheets": 9,
-    "entries": 211,
-    "views": 523,
+    "entries": 212,
+    "views": 524,
     "audiences": 7
   },
   "audiences": [
