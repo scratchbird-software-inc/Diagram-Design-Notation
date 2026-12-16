@@ -1,0 +1,66 @@
+version ddn-next-1
+
+view report as eightd.report@1
+    with
+        id "report"
+        title "Cracked housings on line 2"
+    element Team as container : Team
+        with
+            metadata.x_eightd.discipline d1
+            metadata.x_eightd.status done
+        element Lead as object : Dana Reyes, quality lead
+            with
+                metadata.x_eightd.kind member
+                metadata.x_eightd.owner "Dana"
+        element Shift as object : Omar Haddad, line supervisor
+            with
+                metadata.x_eightd.kind member
+    element Problem as container : Problem
+        with
+            metadata.x_eightd.discipline d2
+            metadata.x_eightd.status done
+        element Cracks as object : Housings cracked at the side screw
+            with
+                metadata.x_eightd.kind fact
+                metadata.x_eightd.note "14 of 600 units in one week"
+    element Contain as container : Contain
+        with
+            metadata.x_eightd.discipline d3
+            metadata.x_eightd.status done
+        element Sort as object : Sort the stock in the warehouse
+            with
+                metadata.x_eightd.kind containment
+                metadata.x_eightd.owner Omar
+    element Causes as container : Causes
+        with
+            metadata.x_eightd.discipline d4
+            metadata.x_eightd.status active
+        element Torque as object : Screw torque set too high
+            with
+                metadata.x_eightd.kind cause
+                metadata.x_eightd.verified yes
+                metadata.x_eightd.note "Tested at three settings"
+        element Mould as object : Mould temperature drifts
+            with
+                metadata.x_eightd.kind cause
+                metadata.x_eightd.verified no
+    element Actions as container : Actions
+        with
+            metadata.x_eightd.discipline d5
+            metadata.x_eightd.status active
+        element Limit as object : Lower the torque limit
+            with
+                metadata.x_eightd.kind action
+                metadata.x_eightd.owner Dana
+    element Fix as container : Fix
+        with
+            metadata.x_eightd.discipline d6
+    element Prevent as container : Prevent
+        with
+            metadata.x_eightd.discipline d7
+        element Check as object : Add a torque check to the work sheet
+            with
+                metadata.x_eightd.kind prevention
+    element Close as container : Close
+        with
+            metadata.x_eightd.discipline d8

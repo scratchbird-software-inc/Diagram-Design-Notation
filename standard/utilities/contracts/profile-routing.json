@@ -16059,6 +16059,63 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "eightd.report@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/eightd.report@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/eightd.report@1",
+      "schema_definition": "profile_eightd.report@1",
+      "catalogue": [
+        "C061"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "Each discipline is an element with the role container and x_eightd.discipline: d1 (team), d2 (problem), d3 (containment), d4 (causes), d5 (corrective actions), d6 (implementation and validation), d7 (prevention) or d8 (closure). The eight panels are always drawn in two rows of four, in that order, whatever order the containers are written in; a container's own title is not drawn. Each entry is an element with the role object written indented under its discipline, in the order written; x_eightd.note is a short text drawn under the entry's title, x_eightd.owner is drawn as written, and x_eightd.kind (member, fact, containment, cause, action, validation or prevention) is drawn as a small word badge. Nothing is inferred.",
+        "A discipline may set x_eightd.status: open (the default), active or done, drawn as an outlined, half-filled or filled marker. An entry of kind cause may set x_eightd.verified: yes or no (the default), drawn as a mark with the word verified or not verified; it is not read on any other kind. The only derived values are the strip \"n of 8 disciplines done\" and, in D4, \"k of m causes verified\" (m counts the entries of kind cause in D4).",
+        "A container with no discipline is a warning while drafting and an error in a review; an unknown discipline, two containers for the same discipline and an entry in two disciplines are errors (all DDN-8D-DISCIPLINE). An entry in no discipline is listed under the picture with the same code. A discipline that is active or done with no entries is the warning DDN-8D-EMPTY. A later discipline that is done while an earlier one is not is the warning DDN-8D-ORDER. D5 with an entry of kind action while D4 has no cause marked verified yes is the warning DDN-8D-CAUSE. D6 done with no entry of kind validation is the warning DDN-8D-VALIDATION: completing the form does not prove the fix worked. D1 with no entry of kind member is the warning DDN-8D-MEMBER. Not in version 1: a D0 emergency-response step, effectiveness statistics, sign-off workflow, cost, several reports on one page, automatic root-cause discovery."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Eight disciplines report: a one-page record of one corrective-action investigation, drawn as eight numbered panels in two rows of four (D1 team, D2 problem, D3 containment, D4 causes, D5 corrective actions, D6 fix and validation, D7 prevention, D8 closure), each with a status (open, active or done) and what the team wrote under it. A cause may be marked verified or not; the drawing counts the disciplines done and the causes verified. It records an investigation; it proves nothing about whether a fix works.",
+      "exclusions": [
+        "D0 emergency-response step",
+        "effectiveness statistics",
+        "sign-off workflow",
+        "cost",
+        "several reports on one page",
+        "automatic root-cause discovery"
+      ],
+      "editor_requirements": [
+        "Create the eight disciplines and set each one's discipline and status; add entries under them and set each one's kind, note and owner; on a cause entry set verified."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "eightd"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/eightd-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "dmaic.project@1",
       "method": "MT01",
       "workarea": "WA01",

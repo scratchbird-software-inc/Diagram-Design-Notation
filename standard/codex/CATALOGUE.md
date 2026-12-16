@@ -104,7 +104,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C058 | Value-stream mapping | GO |  | 35 / 27 |
 | C059 | PDCA and PDSA | GO | pdca.cycle@1 | 35 / 24 |
 | C060 | DMAIC | GO | dmaic.project@1 | 37 / 28 |
-| C061 | Eight disciplines | GO |  | 35 / 24 |
+| C061 | Eight disciplines | GO | eightd.report@1 | 35 / 24 |
 | C062 | Five whys | GO |  | 27 / 19 |
 | C063 | Fishbone analysis | GO | fishbone.basic@1 | 28 / 19 |
 | C064 | Pareto analysis | GO | chart.quality@1 | 31 / 24 |
