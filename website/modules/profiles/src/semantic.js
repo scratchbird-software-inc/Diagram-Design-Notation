@@ -11,6 +11,7 @@ import { computeSipoc } from './sipoc.js';
 import { computePdca } from './pdca.js';
 import { computeDmaic } from './dmaic.js';
 import { computeEightd } from './eightd.js';
+import { computeA3 } from './a3.js';
 import { computeWhys } from './whys.js';
 import { computeLineage } from './lineage.js';
 const object = (v) => isRecord(v) ? v : {};
@@ -656,6 +657,14 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const found = computeEightd(containers, entries.map(n => { const x = object(meta(n, 'x_eightd')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note, kind: x.kind, owner: x.owner, verified: x.verified }; }));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, (f.code === 'DDN-8D-DISCIPLINE' && !(f.incomplete && !review)) ? 'error' : 'warning');
+    }
+    if (profileId === 'a3.sheet@1') {
+        // Seven sections, each named once (a missing name or placing is a warning while drafting, an error in a review); empty, target, analysis and owner warnings; due dates and numbers are errors when wrong (the placing is in a3.ts).
+        const entries = nodes.filter(n => role(n) === 'object'), byKey = new Map(nodes.map(n => [key(n), n]));
+        const containers = nodes.filter(n => role(n) === 'container').map(c => { const x = object(meta(c, 'x_a3')); return { key: key(c), title: text(c.record.title) || text(c.record.name), section: x.section, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; });
+        const found = computeA3(containers, entries.map(n => { const x = object(meta(n, 'x_a3')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note, kind: x.kind, owner: x.owner, due: x.due, baseline: x.baseline, target: x.target, unit: x.unit }; }));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, (f.code === 'DDN-A3-SECTION' && !(f.incomplete && !review)) || f.code === 'DDN-A3-DATE' || f.code === 'DDN-A3-NUMBER' ? 'error' : 'warning');
     }
     if (profileId === 'whys.tree@1') {
         // One problem, no cycle, one parent for every other node (a missing problem or parent is a warning while drafting, an error in a review); a supported why has evidence, an action follows a supported why, a status is read on a why only (the levels and figures are in whys.ts).
