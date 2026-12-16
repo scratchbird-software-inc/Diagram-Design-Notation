@@ -465,6 +465,7 @@ RENDERING = [
         ('rendering-sipoc.md', 'sipoc', 'SIPOC table: five fixed columns, a numbered chain of steps and links between neighbouring columns.'),
         ('rendering-pdca.md', 'pdca', 'PDCA cycle: four stages in a loop, four arrows, and a met or not met mark on measured entries.'),
         ('rendering-dmaic.md', 'dmaic', 'DMAIC project: five chevrons, a column of entries under each, and a review gate between phases.'),
+        ('rendering-eight-disciplines.md', 'eight-disciplines', 'Eight disciplines report: two rows of four numbered panels, a status marker on each, and a count of disciplines done.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
         ('rendering-trees.md', 'trees', 'Organisation, work breakdown, family, fault and event trees, and event modeling.'),

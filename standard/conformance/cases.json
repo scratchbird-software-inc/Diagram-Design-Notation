@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 737,
+ "count": 753,
  "cases": [
   {
    "name": "001-card-short",
@@ -5906,6 +5906,134 @@
    "title": "The DMAIC project under the night theme",
    "rules": [
     "rendering-dmaic"
+   ],
+   "items": 20
+  },
+  {
+   "name": "738-eightd-full",
+   "title": "A complete eight disciplines report: two rows of four panels, three done, two active, three open, a verified and an unverified cause",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 20
+  },
+  {
+   "name": "739-eightd-status",
+   "title": "The three statuses: open is an outlined circle, active a half-filled circle, done a filled circle with a tick",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 18
+  },
+  {
+   "name": "740-eightd-kinds",
+   "title": "The seven kinds, each a small word badge; an entry with no kind has no badge; a note and an owner are drawn under the title",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 25
+  },
+  {
+   "name": "741-eightd-causes",
+   "title": "In D4 the count says how many causes are verified: a verified cause has a filled tick, an unverified or unmarked cause an outlined circle; verified on another kind is not drawn",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 21
+  },
+  {
+   "name": "742-eightd-cause-warning",
+   "title": "Corrective actions with no verified cause are a warning; both are drawn as written",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 20
+  },
+  {
+   "name": "743-eightd-validation",
+   "title": "D6 done with no validation entry is a warning: completing the form does not prove the fix worked",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 20
+  },
+  {
+   "name": "744-eightd-order",
+   "title": "A later discipline done while an earlier one is not is a warning; both are drawn as written",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 20
+  },
+  {
+   "name": "745-eightd-no-member",
+   "title": "D1 with no entry of kind member is a warning",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 20
+  },
+  {
+   "name": "746-eightd-empty-active",
+   "title": "A discipline that is active with no entries is a warning and shows a dashed box saying None written",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 20
+  },
+  {
+   "name": "747-eightd-no-discipline",
+   "title": "A container with no discipline is an error in a review; it is listed under the picture and its panel is drawn empty",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 22
+  },
+  {
+   "name": "748-eightd-duplicate",
+   "title": "Two containers for the same discipline are an error; their entries are drawn together in the one panel",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 22
+  },
+  {
+   "name": "749-eightd-unknown",
+   "title": "A container that names a discipline that does not exist is an error; it is listed under the picture",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 22
+  },
+  {
+   "name": "750-eightd-unplaced",
+   "title": "An entry in no discipline is listed under the picture",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 21
+  },
+  {
+   "name": "751-eightd-long-titles",
+   "title": "Long titles, notes and owners wrap at spaces; both rows grow with the tallest panel in them",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 18
+  },
+  {
+   "name": "752-eightd-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-eight-disciplines"
+   ],
+   "items": 21
+  },
+  {
+   "name": "753-eightd-dark",
+   "title": "The eight disciplines report under the night theme",
+   "rules": [
+    "rendering-eight-disciplines"
    ],
    "items": 20
   }
