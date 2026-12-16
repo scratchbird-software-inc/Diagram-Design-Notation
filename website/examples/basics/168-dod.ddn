@@ -1,0 +1,45 @@
+version ddn-next-1
+
+view dod as dod.sheet@1
+    with
+        id "dod"
+        title "Online shop: Definition of Done"
+        projection
+            options
+                version "3.2"
+                increment "Release 12"
+    element Checkout as object : Express checkout
+        with
+            metadata.x_dod.kind scope
+    element Refunds as object : Refund by email
+        with
+            metadata.x_dod.kind scope
+            metadata.x_dod.note "Added late in the sprint"
+    element Tested as object : Automated tests pass
+        with
+            metadata.x_dod.kind criterion
+            metadata.x_dod.checked yes
+    element Reviewed as object : A second person reviewed the change
+        with
+            metadata.x_dod.kind criterion
+            metadata.x_dod.checked yes
+    element Docs as object : Help pages are updated
+        with
+            metadata.x_dod.kind criterion
+            metadata.x_dod.checked no
+    element Access as object : Checked with a screen reader
+        with
+            metadata.x_dod.kind criterion
+    element Run as object : Test run 482 passed
+        with
+            metadata.x_dod.kind evidence
+            metadata.x_dod.source "build server, run 482"
+    element Review as object : Review comments resolved
+        with
+            metadata.x_dod.kind evidence
+            metadata.x_dod.source "pull request 311"
+    connect Checkout to Tested as assoc
+    connect Refunds to Tested as assoc
+    connect Checkout to Reviewed as assoc
+    connect Run to Tested as assoc
+    connect Review to Reviewed as assoc

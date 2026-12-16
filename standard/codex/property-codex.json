@@ -154351,6 +154351,34 @@
       "css": false,
       "storage": "authored",
       "meaning": "Retrospective board: a label for the sprint as written, for example Sprint 7. Never computed; drawn at the right of the header band."
+    },
+    {
+      "id": "P06981",
+      "owner": "view_definition",
+      "path": "projection.options.version",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Definition of Done sheet: the version of the Definition of Done as written, for example 3.2. Never computed; drawn in the header band."
+    },
+    {
+      "id": "P06982",
+      "owner": "view_definition",
+      "path": "projection.options.increment",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Definition of Done sheet: a label for the increment as written, for example Release 12. Never computed; drawn at the right of the header band."
     }
   ],
   "structured_properties": [
@@ -156251,6 +156279,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "dod.sheet@1",
           "retro.board@1",
           "review.sheet@1",
           "daily.board@1",
@@ -163411,6 +163440,66 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_dod_object",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_dod_object",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_dod_object",
+      "path": "checked",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_dod_object",
+      "path": "source",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -163463,13 +163552,13 @@
     }
   },
   "counts": {
-    "properties": 6980,
-    "structured_properties": 523,
+    "properties": 6982,
+    "structured_properties": 527,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 183,
+    "profiles": 184,
     "catalogue": 308
   }
 }
