@@ -1,0 +1,241 @@
+{
+ "case": "816-irel-one",
+ "title": "One issue is a warning; it is drawn in the middle with out 0 and in 0",
+ "rules": [
+  "rendering-interrelationship"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 759.31,
+    "height": 242
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 759.31,
+      "height": 242
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / irel.diagram@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "One issue is a warning; it is drawn in the middle with out 0 and in 0",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,212H739.31",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "irel.diagram@1",
+       "x": 20,
+       "y": 230,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::a",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 168,
+    "height": 64
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M8,0H160Q168,0 168,8V56Q168,64 160,64H8Q0,64 0,56V8Q0,0 8,0Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Late deliveries",
+       "x": 10,
+       "y": 23,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M19,36H53Q62,36 62,45V45Q62,54 53,54H19Q10,54 10,45V45Q10,36 19,36Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "out 0",
+       "x": 36,
+       "y": 49,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M115,36H149Q158,36 158,45V45Q158,54 149,54H115Q106,54 106,45V45Q106,36 115,36Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "in 0",
+       "x": 132,
+       "y": 49,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 152,
+    "width": 178.7,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M6,88H172.7Q178.7,88 178.7,94V110Q178.7,116 172.7,116H6Q0,116 0,110V94Q0,88 6,88Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1 issue, 0 influences",
+       "x": 8,
+       "y": 107,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

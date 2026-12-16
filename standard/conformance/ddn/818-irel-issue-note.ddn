@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Staff turnover"
+        metadata
+            x_irel
+                note "Eight leavers this year"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Rushed packing"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Late deliveries"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_irel
+                note "New staff pack more slowly"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+
+view "view" as "irel.diagram@1"
+    with
+        id "view"
+        title "A note on an issue is drawn under its title; a note on an influence is not drawn"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

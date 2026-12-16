@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Staff turnover"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Rushed packing"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Late deliveries"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        title "slower work"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        title "stress"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+
+view "view" as "irel.diagram@1"
+    with
+        id "view"
+        title "Two issues that influence each other: two separate arcs, each bulging to the right of the way it goes, with a label each"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

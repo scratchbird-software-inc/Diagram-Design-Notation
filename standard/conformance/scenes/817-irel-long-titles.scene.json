@@ -1,0 +1,827 @@
+{
+ "case": "817-irel-long-titles",
+ "title": "Long titles and notes wrap at spaces; each box grows, and the radius follows the tallest box",
+ "rules": [
+  "rendering-interrelationship"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1026.65,
+    "height": 775
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1026.65,
+      "height": 775
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / irel.diagram@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Long titles and notes wrap at spaces; each box grows, and the radius follows the tallest box",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,745H1006.65",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "irel.diagram@1",
+       "x": 20,
+       "y": 763,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::l1",
+   "layer": "relations",
+   "bounds": {
+    "x": 406,
+    "y": 252,
+    "width": 102,
+    "height": 102
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M488,290L386,188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M386,188L395.9,192.24L390.24,197.9Z",
+     "paint": {
+      "fill": "#64748b",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l2",
+   "layer": "relations",
+   "bounds": {
+    "x": 322,
+    "y": 272,
+    "width": 0,
+    "height": 275
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M302,483L302,208",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M302,208L306,218L298,218Z",
+     "paint": {
+      "fill": "#64748b",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l3",
+   "layer": "relations",
+   "bounds": {
+    "x": 188,
+    "y": 386,
+    "width": 268,
+    "height": 0
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M168,322L436,322",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M436,322L426,326L426,318Z",
+     "paint": {
+      "fill": "#64748b",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::a",
+   "layer": "content",
+   "bounds": {
+    "x": 238,
+    "y": 64,
+    "width": 168,
+    "height": 208
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M226,0H378Q386,0 386,8V200Q386,208 378,208H226Q218,208 218,200V8Q218,0 226,0Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Customers in the",
+       "x": 228,
+       "y": 23,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "north and east of",
+       "x": 228,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "the town wait far",
+       "x": 228,
+       "y": 57,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "too long for a",
+       "x": 228,
+       "y": 74,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "reply to a simple",
+       "x": 228,
+       "y": 91,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "question",
+       "x": 228,
+       "y": 108,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Taken from the",
+       "x": 228,
+       "y": 127,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "complaints log kept",
+       "x": 228,
+       "y": 141,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "by the counter staff",
+       "x": 228,
+       "y": 155,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "since September",
+       "x": 228,
+       "y": 169,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M237,180H271Q280,180 280,189V189Q280,198 271,198H237Q228,198 228,189V189Q228,180 237,180Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "out 0",
+       "x": 254,
+       "y": 193,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M333,180H367Q376,180 376,189V189Q376,198 367,198H333Q324,198 324,189V189Q324,180 333,180Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "in 2",
+       "x": 350,
+       "y": 193,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::b",
+   "layer": "content",
+   "bounds": {
+    "x": 456,
+    "y": 354,
+    "width": 168,
+    "height": 64
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M444,290H596Q604,290 604,298V346Q604,354 596,354H444Q436,354 436,346V298Q436,290 444,290Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Staff turnover",
+       "x": 446,
+       "y": 313,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M455,326H489Q498,326 498,335V335Q498,344 489,344H455Q446,344 446,335V335Q446,326 455,326Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "out 1",
+       "x": 472,
+       "y": 339,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M551,326H585Q594,326 594,335V335Q594,344 585,344H551Q542,344 542,335V335Q542,326 551,326Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "in 1",
+       "x": 568,
+       "y": 339,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c",
+   "layer": "content",
+   "bounds": {
+    "x": 238,
+    "y": 547,
+    "width": 168,
+    "height": 114
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M226,483H378Q386,483 386,491V589Q386,597 378,597H226Q218,597 218,589V491Q218,483 226,483Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A very long word:",
+       "x": 228,
+       "y": 506,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "internationalisation",
+       "x": 228,
+       "y": 523,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "of the invoicing",
+       "x": 228,
+       "y": 540,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "system",
+       "x": 228,
+       "y": 557,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M237,569H271Q280,569 280,578V578Q280,587 271,587H237Q228,587 228,578V578Q228,569 237,569Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "out 1",
+       "x": 254,
+       "y": 582,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M333,569H367Q376,569 376,578V578Q376,587 367,587H333Q324,587 324,578V578Q324,569 333,569Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "in 0",
+       "x": 350,
+       "y": 582,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::d",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 354,
+    "width": 168,
+    "height": 64
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M8,290H160Q168,290 168,298V346Q168,354 160,354H8Q0,354 0,346V298Q0,290 8,290Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Short",
+       "x": 10,
+       "y": 313,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M19,326H53Q62,326 62,335V335Q62,344 53,344H19Q10,344 10,335V335Q10,326 19,326Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "out 1",
+       "x": 36,
+       "y": 339,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M115,326H149Q158,326 158,335V335Q158,344 149,344H115Q106,344 106,335V335Q106,326 115,326Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "in 0",
+       "x": 132,
+       "y": 339,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 685,
+    "width": 187.15,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    64
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M6,621H181.15Q187.15,621 187.15,627V643Q187.15,649 181.15,649H6Q0,649 0,643V627Q0,621 6,621Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "4 issues, 3 influences",
+       "x": 8,
+       "y": 640,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

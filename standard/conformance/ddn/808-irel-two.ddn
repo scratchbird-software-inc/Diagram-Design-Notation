@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Staff turnover"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Rushed packing"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "irel.diagram@1"
+    with
+        id "view"
+        title "The smallest case: two issues, one above the other, and one influence"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

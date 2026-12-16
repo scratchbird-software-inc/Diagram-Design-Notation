@@ -2099,6 +2099,18 @@
       "name": "Force-field analysis",
       "summary": "Shows the forces for a change and the forces against it, with the evidence for each.",
       "third": "sketch"
+    },
+    {
+      "id": "irel.diagram@1",
+      "title": "What is behind our late deliveries?",
+      "entry": "examples/basics/162-interrelationship.ddn",
+      "view": "issues",
+      "svg": "gallery/profiles/irel-diagram-1.svg",
+      "description": "irel.diagram@1: six issues on a circle with the influences the author declared between them, and the number of arrows out and in on each issue.",
+      "audience": "proc",
+      "name": "Interrelationship diagram",
+      "summary": "Shows which issues the author says influence which others, with the arrows out and in.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4481,6 +4493,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-161-force-field.ddn.svg"
+    },
+    {
+      "id": "examples-basics-162-interrelationship.ddn",
+      "entry": "examples/basics/162-interrelationship.ddn",
+      "title": "What is behind our late deliveries?",
+      "views": [
+        {
+          "id": "issues",
+          "title": "What is behind our late deliveries?",
+          "profile": "irel.diagram@1",
+          "elements": 6,
+          "relations": 8
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-162-interrelationship.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8262,10 +8289,10 @@
     }
   ],
   "counts": {
-    "profiles": 175,
+    "profiles": 176,
     "sheets": 9,
-    "entries": 215,
-    "views": 527,
+    "entries": 216,
+    "views": 528,
     "audiences": 7
   },
   "audiences": [

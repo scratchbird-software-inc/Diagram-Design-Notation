@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 806,
+ "count": 820,
  "cases": [
   {
    "name": "001-card-short",
@@ -6458,6 +6458,118 @@
    "title": "The force field under the night theme",
    "rules": [
     "rendering-force-field"
+   ],
+   "items": 14
+  },
+  {
+   "name": "807-irel-five",
+   "title": "Five issues on the circle with seven influences: the first at the top, the others clockwise, and the badges out n and in m on every box",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 14
+  },
+  {
+   "name": "808-irel-two",
+   "title": "The smallest case: two issues, one above the other, and one influence",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 5
+  },
+  {
+   "name": "809-irel-twelve",
+   "title": "Twelve issues, the largest allowed with no warning: each influences the next one",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 26
+  },
+  {
+   "name": "810-irel-opposite",
+   "title": "Two issues that influence each other: two separate arcs, each bulging to the right of the way it goes, with a label each",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 8
+  },
+  {
+   "name": "811-irel-label",
+   "title": "A label is drawn on its arrow, in a small white box at the middle of the line",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 11
+  },
+  {
+   "name": "812-irel-orphan",
+   "title": "An issue with no influence at all is a warning; it is drawn with out 0 and in 0",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 11
+  },
+  {
+   "name": "813-irel-self",
+   "title": "An influence from an issue to itself is an error; it is not drawn and not counted",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 14
+  },
+  {
+   "name": "814-irel-duplicate",
+   "title": "The same influence written twice is a warning; it is drawn once and counted once",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 14
+  },
+  {
+   "name": "815-irel-thirteen",
+   "title": "Thirteen issues are a warning, because the circle is hard to read; the picture is drawn as written",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 28
+  },
+  {
+   "name": "816-irel-one",
+   "title": "One issue is a warning; it is drawn in the middle with out 0 and in 0",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 3
+  },
+  {
+   "name": "817-irel-long-titles",
+   "title": "Long titles and notes wrap at spaces; each box grows, and the radius follows the tallest box",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 9
+  },
+  {
+   "name": "818-irel-issue-note",
+   "title": "A note on an issue is drawn under its title; a note on an influence is not drawn",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 7
+  },
+  {
+   "name": "819-irel-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-interrelationship"
+   ],
+   "items": 15
+  },
+  {
+   "name": "820-irel-dark",
+   "title": "The interrelationship diagram under the night theme",
+   "rules": [
+    "rendering-interrelationship"
    ],
    "items": 14
   }

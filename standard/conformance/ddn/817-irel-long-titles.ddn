@@ -1,0 +1,82 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Customers in the north and east of the town wait far too long for a reply to a simple question"
+        metadata
+            x_irel
+                note "Taken from the complaints log kept by the counter staff since September"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Staff turnover"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A very long word: internationalisation of the invoicing system"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Short"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "irel.diagram@1"
+    with
+        id "view"
+        title "Long titles and notes wrap at spaces; each box grows, and the radius follows the tallest box"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,252 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Issue 1"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Issue 2"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Issue 3"
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Issue 4"
+
+element "conf::i5" as "object"
+    with
+        id "conf::i5"
+        title "Issue 5"
+
+element "conf::i6" as "object"
+    with
+        id "conf::i6"
+        title "Issue 6"
+
+element "conf::i7" as "object"
+    with
+        id "conf::i7"
+        title "Issue 7"
+
+element "conf::i8" as "object"
+    with
+        id "conf::i8"
+        title "Issue 8"
+
+element "conf::i9" as "object"
+    with
+        id "conf::i9"
+        title "Issue 9"
+
+element "conf::i10" as "object"
+    with
+        id "conf::i10"
+        title "Issue 10"
+
+element "conf::i11" as "object"
+    with
+        id "conf::i11"
+        title "Issue 11"
+
+element "conf::i12" as "object"
+    with
+        id "conf::i12"
+        title "Issue 12"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::i1"
+            item
+                definition
+                    id "conf::i2"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::i2"
+            item
+                definition
+                    id "conf::i3"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::i3"
+            item
+                definition
+                    id "conf::i4"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::i4"
+            item
+                definition
+                    id "conf::i5"
+
+relation "conf::l5" as "sysml.trace"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::i5"
+            item
+                definition
+                    id "conf::i6"
+
+relation "conf::l6" as "sysml.trace"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::i6"
+            item
+                definition
+                    id "conf::i7"
+
+relation "conf::l7" as "sysml.trace"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::i7"
+            item
+                definition
+                    id "conf::i8"
+
+relation "conf::l8" as "sysml.trace"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::i8"
+            item
+                definition
+                    id "conf::i9"
+
+relation "conf::l9" as "sysml.trace"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::i9"
+            item
+                definition
+                    id "conf::i10"
+
+relation "conf::l10" as "sysml.trace"
+    with
+        id "conf::l10"
+        endpoints
+            item
+                definition
+                    id "conf::i10"
+            item
+                definition
+                    id "conf::i11"
+
+relation "conf::l11" as "sysml.trace"
+    with
+        id "conf::l11"
+        endpoints
+            item
+                definition
+                    id "conf::i11"
+            item
+                definition
+                    id "conf::i12"
+
+relation "conf::l12" as "sysml.trace"
+    with
+        id "conf::l12"
+        endpoints
+            item
+                definition
+                    id "conf::i12"
+            item
+                definition
+                    id "conf::i1"
+
+view "view" as "irel.diagram@1"
+    with
+        id "view"
+        title "Twelve issues, the largest allowed with no warning: each influences the next one"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+                item
+                    id "conf::i7"
+                item
+                    id "conf::i8"
+                item
+                    id "conf::i9"
+                item
+                    id "conf::i10"
+                item
+                    id "conf::i11"
+                item
+                    id "conf::i12"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+                item
+                    id "conf::l10"
+                item
+                    id "conf::l11"
+                item
+                    id "conf::l12"
+        projection
+            options
+        background
+            color "#ffffff"
