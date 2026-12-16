@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Saved card paid in the demo"
+        metadata
+            x_review
+                kind "evidence"
+                source "Live demo"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "A saved card can pay for an order"
+        metadata
+            x_review
+                kind "outcome"
+                note "Refunds are not part of this outcome"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Rewrite the receipt wording"
+        metadata
+            x_review
+                kind "change"
+                status "accepted"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::o1"
+
+view "view" as "review.sheet@1"
+    with
+        id "view"
+        title "An empty column is drawn and is not a diagnostic: no feedback was received"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::s1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 865,
+ "count": 880,
  "cases": [
   {
    "name": "001-card-short",
@@ -6932,6 +6932,126 @@
     "rendering-daily"
    ],
    "items": 14
+  },
+  {
+   "name": "866-review-full",
+   "title": "A full review: the sprint goal and the sprint label in the header, evidence, outcomes with evidence linked, feedback and changes with each status in their columns; the caption counts them",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 18
+  },
+  {
+   "name": "867-review-link",
+   "title": "Evidence linked to outcomes and feedback linked to changes: a plain line between each pair of cards, between the facing edges of the cards",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 21
+  },
+  {
+   "name": "868-review-empty-column",
+   "title": "An empty column is drawn and is not a diagnostic: no feedback was received",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 11
+  },
+  {
+   "name": "869-review-no-goal",
+   "title": "No sprint goal is a warning while drafting and an error in a review; the band is dashed and says so",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 10
+  },
+  {
+   "name": "870-review-no-kind",
+   "title": "An entry with no kind is a warning while drafting and an error in a review; it stands in a dashed column Unsorted after the four, and the caption does not count it",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 11
+  },
+  {
+   "name": "871-review-unknown-kind",
+   "title": "A kind that is not evidence, outcome, feedback or change is an error; the entry stands in the column Unsorted",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 11
+  },
+  {
+   "name": "872-review-status-on-feedback",
+   "title": "A status on something that is not a change is a warning; it is not drawn",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 9
+  },
+  {
+   "name": "873-review-bad-status",
+   "title": "A status other than proposed, accepted or declined is a warning; it is not drawn",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 10
+  },
+  {
+   "name": "874-review-bad-link",
+   "title": "A link between any other pair of kinds is an error; it is drawn dashed and red",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 14
+  },
+  {
+   "name": "875-review-no-evidence",
+   "title": "An outcome with no evidence linked to it is a warning: outcome claimed without linked evidence; the card is drawn as any other",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 11
+  },
+  {
+   "name": "876-review-sources",
+   "title": "Sources and notes are drawn exactly as written, in small type under the title; nothing says who attended",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 10
+  },
+  {
+   "name": "877-review-long-titles",
+   "title": "Long titles, sources, notes and a long goal wrap at spaces; each card grows with its lines and the columns are as tall as the tallest",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 10
+  },
+  {
+   "name": "878-review-many",
+   "title": "Many entries stack down their column with a gap of 8; the other columns stay as tall as the longest",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 15
+  },
+  {
+   "name": "879-review-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 19
+  },
+  {
+   "name": "880-review-dark",
+   "title": "The sprint review sheet under the night theme",
+   "rules": [
+    "rendering-review"
+   ],
+   "items": 19
   }
  ]
 }

@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "The receipt wording is confusing"
+        metadata
+            x_review
+                kind "feedback"
+                source "Shop owner"
+                status "accepted"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Rewrite the receipt wording"
+        metadata
+            x_review
+                kind "change"
+                status "accepted"
+
+view "view" as "review.sheet@1"
+    with
+        id "view"
+        title "A status on something that is not a change is a warning; it is not drawn"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::c1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

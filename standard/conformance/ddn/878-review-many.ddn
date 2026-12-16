@@ -1,0 +1,102 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Feedback item 1"
+        metadata
+            x_review
+                kind "feedback"
+                source "Customer"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Feedback item 2"
+        metadata
+            x_review
+                kind "feedback"
+                source "Shop owner"
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        title "Feedback item 3"
+        metadata
+            x_review
+                kind "feedback"
+                source "Customer"
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        title "Feedback item 4"
+        metadata
+            x_review
+                kind "feedback"
+                source "Shop owner"
+
+element "conf::f5" as "object"
+    with
+        id "conf::f5"
+        title "Feedback item 5"
+        metadata
+            x_review
+                kind "feedback"
+                source "Customer"
+
+element "conf::f6" as "object"
+    with
+        id "conf::f6"
+        title "Feedback item 6"
+        metadata
+            x_review
+                kind "feedback"
+                source "Shop owner"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Saved card paid in the demo"
+        metadata
+            x_review
+                kind "evidence"
+                source "Live demo"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Rewrite the receipt wording"
+        metadata
+            x_review
+                kind "change"
+                status "accepted"
+
+view "view" as "review.sheet@1"
+    with
+        id "view"
+        title "Many entries stack down their column with a gap of 8; the other columns stay as tall as the longest"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::c1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"
