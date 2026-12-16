@@ -2172,6 +2172,18 @@
       "name": "Retrospective board",
       "summary": "Records the prompts, what people wrote, the themes and the actions agreed with owners.",
       "third": "sketch"
+    },
+    {
+      "id": "dod.sheet@1",
+      "title": "Online shop: Definition of Done",
+      "entry": "examples/basics/168-dod.ddn",
+      "view": "dod",
+      "svg": "gallery/profiles/dod-sheet-1.svg",
+      "description": "dod.sheet@1: the Definition of Done version and increment, with columns of scope, criteria and evidence, and lines from evidence and scope to the criteria.",
+      "audience": "proc",
+      "name": "Definition of Done sheet",
+      "summary": "Lists the done criteria, what the author ticked, and the evidence recorded for each.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4644,6 +4656,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-167-retro.ddn.svg"
+    },
+    {
+      "id": "examples-basics-168-dod.ddn",
+      "entry": "examples/basics/168-dod.ddn",
+      "title": "Online shop: Definition of Done",
+      "views": [
+        {
+          "id": "dod",
+          "title": "Online shop: Definition of Done",
+          "profile": "dod.sheet@1",
+          "elements": 8,
+          "relations": 5
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-168-dod.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8425,10 +8452,10 @@
     }
   ],
   "counts": {
-    "profiles": 181,
+    "profiles": 182,
     "sheets": 9,
-    "entries": 221,
-    "views": 533,
+    "entries": 222,
+    "views": 534,
     "audiences": 7
   },
   "audiences": [
