@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Let a shopper who is not signed in finish an order by giving only an email address and a delivery address"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress, but the address form is not finished"
+                owner "Dana Whitfield-Okafor"
+                note "The payment provider asked for a written description of how the address is stored"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Short"
+        metadata
+            x_daily
+                kind "work"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "The staging server has been unavailable since the certificate was renewed on Monday"
+        metadata
+            x_daily
+                kind "impediment"
+                status "open"
+                raised "Day 3 of 10, found at the morning check"
+
+view "view" as "daily.board@1"
+    with
+        id "view"
+        title "Long titles, states, notes and a long goal wrap at spaces; each card grows with its lines and the columns are as tall as the tallest"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::i1"
+        projection
+            options
+                sprint_goal "A shopper can check out as a guest and still receive every email about the order, in their own language and currency"
+                day "Day 4 of 10"
+        background
+            color "#ffffff"

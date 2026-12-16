@@ -1,0 +1,32 @@
+TITLE: Daily progress board
+USE FOR: One day's look at how the sprint is going: the sprint goal, the work in progress, what is in the way and the updates the team chose to record.
+EXAMPLE:
+version ddn-next-1
+
+view Daily as daily.board@1
+    with
+        title "Online shop: daily inspection"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                day "Day 4 of 10"
+    element Card as object : Saved card form
+        with
+            metadata.x_daily.kind work
+            metadata.x_daily.state "in progress"
+            metadata.x_daily.owner Dana
+    element Sandbox as object : Payment sandbox is down
+        with
+            metadata.x_daily.kind impediment
+            metadata.x_daily.status open
+            metadata.x_daily.raised "Day 3"
+    element Plan as object : Plan changed to a smaller first step
+        with
+            metadata.x_daily.kind update
+    connect Sandbox to Card as assoc
+NOTES:
+- Each entry is an `object` with metadata.x_daily.kind: work, impediment or update. Each kind has its own column; the order written is the order drawn.
+- View options: sprint_goal (always give it) and optional day (text, shown as written). Optional fields: state (work), owner, note, and on an impediment raised (text) and status (open or resolved).
+- Link an impediment to the work it blocks: `connect Impediment to WorkItem as assoc`. No other link is valid.
+- Errors: a kind that is not one of the three, a link not from an impediment to a work item. Warnings: a status that is not open or resolved, an open impediment with no raised text.
+- Left out: a yesterday, today and blockers form, attendance, velocity, burndown, assigning work.

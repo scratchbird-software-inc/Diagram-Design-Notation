@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Saved card form"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress"
+                status "open"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Payment sandbox is down"
+        metadata
+            x_daily
+                kind "impediment"
+                status "open"
+                raised "Day 3"
+                owner "Dana"
+
+view "view" as "daily.board@1"
+    with
+        id "view"
+        title "A status on something that is not an impediment is a warning; it draws no mark"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::i1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                day "Day 4 of 10"
+        background
+            color "#ffffff"

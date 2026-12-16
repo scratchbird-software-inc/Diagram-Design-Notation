@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 850,
+ "count": 865,
  "cases": [
   {
    "name": "001-card-short",
@@ -6812,6 +6812,126 @@
     "rendering-backlog"
    ],
    "items": 9
+  },
+  {
+   "name": "851-daily-full",
+   "title": "A full board: the sprint goal and the day in the header, three work items, an open and a resolved impediment and two updates in their columns; the caption counts them",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 13
+  },
+  {
+   "name": "852-daily-link",
+   "title": "Impediments linked to the work items they block: a plain line between each pair of cards; the lines run between the facing edges of the cards",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 16
+  },
+  {
+   "name": "853-daily-empty-column",
+   "title": "An empty column is drawn and is not a diagnostic: no impediments today",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 9
+  },
+  {
+   "name": "854-daily-no-goal",
+   "title": "No sprint goal is a warning while drafting and an error in a review; the band is dashed and says so",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 8
+  },
+  {
+   "name": "855-daily-no-kind",
+   "title": "An entry with no kind is a warning while drafting and an error in a review; it stands in a dashed column Unsorted after the three, and the caption does not count it",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 10
+  },
+  {
+   "name": "856-daily-unknown-kind",
+   "title": "A kind that is not work, impediment or update is an error; the entry stands in the column Unsorted",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 10
+  },
+  {
+   "name": "857-daily-status-on-work",
+   "title": "A status on something that is not an impediment is a warning; it draws no mark",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 8
+  },
+  {
+   "name": "858-daily-bad-status",
+   "title": "A status other than open or resolved is a warning; it draws no mark",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 9
+  },
+  {
+   "name": "859-daily-bad-link",
+   "title": "A link that does not run from an impediment to a work item is an error; it is drawn dashed and red",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 11
+  },
+  {
+   "name": "860-daily-stale",
+   "title": "An open impediment with no raised text is a warning; the card shows Open and no date",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 9
+  },
+  {
+   "name": "861-daily-owners",
+   "title": "Owners, states and notes are drawn exactly as written, in small type under the title; nobody is assigned",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 9
+  },
+  {
+   "name": "862-daily-long-titles",
+   "title": "Long titles, states, notes and a long goal wrap at spaces; each card grows with its lines and the columns are as tall as the tallest",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 9
+  },
+  {
+   "name": "863-daily-many",
+   "title": "Many entries stack down their column with a gap of 8; the other columns stay as tall as the longest",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 14
+  },
+  {
+   "name": "864-daily-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 15
+  },
+  {
+   "name": "865-daily-dark",
+   "title": "The daily progress inspection under the night theme",
+   "rules": [
+    "rendering-daily"
+   ],
+   "items": 14
   }
  ]
 }

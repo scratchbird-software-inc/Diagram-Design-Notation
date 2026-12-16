@@ -471,6 +471,7 @@ RENDERING = [
         ('rendering-interrelationship.md', 'interrelationship', 'Interrelationship diagram: issues as boxes on a circle with an arrow for each declared influence, and the number of arrows out and in on each box.'),
         ('rendering-pdpc.md', 'pdpc', 'Process decision program chart: the objective at the top, a row of steps, and under each step the failures and countermeasures the author listed, with feasible marks.'),
         ('rendering-backlog.md', 'backlog', 'Product backlog: a header band with the product goal, the items in priority order as numbered rows with a size, a ready mark and notes, grouped under the sprint they were selected into.'),
+        ('rendering-daily.md', 'daily', 'Daily progress board: a header band with the sprint goal and the day, then columns of cards for work in progress, impediments and updates, with a link from an impediment to the work it blocks.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),

@@ -1,0 +1,112 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Saved card form"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress"
+                owner "Dana"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Receipt email"
+        metadata
+            x_daily
+                kind "work"
+                state "waiting for review"
+                owner "Sam"
+                note "Wording is with support"
+
+element "conf::w3" as "object"
+    with
+        id "conf::w3"
+        title "Refund screen"
+        metadata
+            x_daily
+                kind "work"
+                state "not started"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Payment sandbox is down"
+        metadata
+            x_daily
+                kind "impediment"
+                status "open"
+                raised "Day 3"
+                owner "Dana"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Test licence expired"
+        metadata
+            x_daily
+                kind "impediment"
+                status "resolved"
+                raised "Day 2"
+
+element "conf::u1" as "object"
+    with
+        id "conf::u1"
+        title "Plan changed to a smaller first step"
+        metadata
+            x_daily
+                kind "update"
+                note "Agreed with the product owner"
+
+element "conf::u2" as "object"
+    with
+        id "conf::u2"
+        title "Support will test the receipt wording"
+        metadata
+            x_daily
+                kind "update"
+                owner "Sam"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::i1"
+            item
+                definition
+                    id "conf::w1"
+
+view "view" as "daily.board@1"
+    with
+        id "view"
+        title "The daily progress inspection under the night theme"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::w3"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::u1"
+                item
+                    id "conf::u2"
+                item
+                    id "conf::l1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                day "Day 4 of 10"
+        style
+            theme "night"
+        background
+            color "#ffffff"

@@ -1,0 +1,104 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Work item 1"
+        metadata
+            x_daily
+                kind "work"
+                state "not started"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Work item 2"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress"
+
+element "conf::w3" as "object"
+    with
+        id "conf::w3"
+        title "Work item 3"
+        metadata
+            x_daily
+                kind "work"
+                state "not started"
+
+element "conf::w4" as "object"
+    with
+        id "conf::w4"
+        title "Work item 4"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress"
+
+element "conf::w5" as "object"
+    with
+        id "conf::w5"
+        title "Work item 5"
+        metadata
+            x_daily
+                kind "work"
+                state "not started"
+
+element "conf::w6" as "object"
+    with
+        id "conf::w6"
+        title "Work item 6"
+        metadata
+            x_daily
+                kind "work"
+                state "in progress"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Payment sandbox is down"
+        metadata
+            x_daily
+                kind "impediment"
+                status "open"
+                raised "Day 3"
+                owner "Dana"
+
+element "conf::u1" as "object"
+    with
+        id "conf::u1"
+        title "Plan changed to a smaller first step"
+        metadata
+            x_daily
+                kind "update"
+                note "Agreed with the product owner"
+
+view "view" as "daily.board@1"
+    with
+        id "view"
+        title "Many entries stack down their column with a gap of 8; the other columns stay as tall as the longest"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::w3"
+                item
+                    id "conf::w4"
+                item
+                    id "conf::w5"
+                item
+                    id "conf::w6"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::u1"
+        projection
+            options
+                sprint_goal "Customers can pay with a saved card"
+                day "Day 4 of 10"
+        background
+            color "#ffffff"
