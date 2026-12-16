@@ -560143,5 +560143,414 @@
     "nested_children": {
       "container": "object"
     }
+  },
+  "whys.tree@1": {
+    "id": "whys.tree@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "Why-tree: one problem at the left, and to its right the answers the team gave to \"why?\", branching where there are competing explanations, with evidence and actions attached. Each why shows its level (1 is the answer to the problem, 2 the answer to that, and so on) and a mark: proposed, supported or rejected. A caption gives the deepest level and the counts of supported and rejected explanations. It records the team's reasoning; it never decides the true root cause and has no fixed depth.",
+    "projection": "graph",
+    "diagram_families": [
+      "Five whys"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C062"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "assoc"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "whys.tree@1",
+        "role": "assoc",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": true,
+        "self_allowed": true,
+        "canonical_pattern": "RL17",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "assoc": {
+        "pattern": "RL17",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL17"
+    ],
+    "metadata_editor_fields": [
+      "x_whys"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "whys.tree@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "Each node is an element with the role object and x_whys.kind: problem (the one problem, drawn at the left), why (an answer to \"why?\"), evidence (something that supports or refutes an explanation) or action (something to do about an explanation). A node with no kind is a why. x_whys.note is a short text drawn under the title, x_whys.owner is drawn on an action as \"Owner: ...\" and x_whys.status (proposed, the default, supported or rejected) is read on a why: an outlined mark, a filled tick, or a cross with the title struck through. Nothing is inferred.",
+      "A link is a connect with the relation role assoc, written from the node that is explained to the node that answers it: from the problem to a why, from a why to a why that explains it further (several children are competing explanations), from a why to its evidence or to an action. assoc is used because it is a plain line that points nowhere: the picture records reasoning and claims no cause. The tree is laid out from left to right with the tree layout of the standard; a node with no parent is laid out as a tree of its own.",
+      "The only derived values are the level of each why (the number of whys on the way from the problem to it, itself included: 1 is an answer to the problem, 2 an answer to that, and so on), the deepest level reached (caption \"Deepest level: n\") and the counts of supported and rejected whys. There is deliberately no depth rule: five levels are not required, and the last answer is not claimed to be the root cause.",
+      "Not exactly one problem is the error DDN-WHYS-PROBLEM (two or more always; none is a warning while drafting and an error in a review). A cycle among the links is the error DDN-WHYS-CYCLE. A node that has two parents, or the problem with a parent, is the error DDN-WHYS-PARENT; a node other than the problem with no parent is the same code, a warning while drafting and an error in a review. A supported why with no evidence child is the warning DDN-WHYS-EVIDENCE. An action whose parent is not a supported why is the warning DDN-WHYS-ACTION. A status on a node that is not a why is the warning DDN-WHYS-STATUS. Not in version 1: automatic root-cause suggestion, ranking or scoring of explanations, links between several trees, cause categories as in a fishbone (a different profile), time ordering."
+    ],
+    "baseline_declared_validation": [
+      "exactly one problem (DDN-WHYS-PROBLEM: an error; for none an error in a review and a warning while drafting)",
+      "no cycle among the links (DDN-WHYS-CYCLE)",
+      "every node but the problem has exactly one parent (DDN-WHYS-PARENT: an error; for none an error in a review and a warning while drafting)",
+      "a supported why has evidence (warning DDN-WHYS-EVIDENCE)",
+      "an action follows a supported why (warning DDN-WHYS-ACTION)",
+      "status is set only on a why (warning DDN-WHYS-STATUS)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "automatic root-cause suggestion",
+      "ranking or scoring of explanations",
+      "links between several trees",
+      "fishbone or cause-effect categories",
+      "time ordering",
+      "a required number of levels"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Create the problem, the whys, their evidence and the actions and set each one's kind; connect each answer to the node it explains; on a why set the status; on an action set the owner; add a note to any node."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "whys"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "object"
+      ],
+      "relations": [
+        "assoc"
+      ],
+      "object_properties": [
+        "x_whys"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [],
+      "diagnostics": [
+        "DDN-WHYS-PROBLEM",
+        "DDN-WHYS-CYCLE",
+        "DDN-WHYS-PARENT",
+        "DDN-WHYS-EVIDENCE",
+        "DDN-WHYS-ACTION",
+        "DDN-WHYS-STATUS"
+      ]
+    },
+    "witness": "examples/whys-v1/witness.json",
+    "example_entry": "examples/whys-v1/whys.ddn",
+    "example_files": [
+      "examples/whys-v1/whys.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "whys",
+        "source": "project/tests/ddn/verification/whys.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C062): profile contract, x_whys metadata on nodes, left-to-right why-tree drawing.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_whys.tree@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "assoc": "relation_assoc"
+    },
+    "label": "Five whys",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "whys.tree@1"
+    ],
+    "derivation": [],
+    "nested_children": {}
   }
 }

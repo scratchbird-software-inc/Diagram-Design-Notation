@@ -14,7 +14,7 @@ test('the wiki gallery page lists every diagram type by audience, with no search
         execFileSync('python3',['tooling/wiki/build-wiki.py','--out',out],{cwd:root,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
         const gallery=readFileSync(join(out,'DDN-gallery.md'),'utf8');
         assert.match(gallery,/## Business and strategy/);
-        assert.equal((gallery.match(/\[!\[/g)||[]).length,172,'one picture for each diagram type');
+        assert.equal((gallery.match(/\[!\[/g)||[]).length,173,'one picture for each diagram type');
         assert.doesNotMatch(gallery,/SearchFamily|Loading the local catalogue/);
         assert.ok(readFileSync(join(out,'DDN-guide-free-fonts-and-icons.md'),'utf8').includes('Check the licence'));
     }finally{rmSync(out,{recursive:true,force:true});}
