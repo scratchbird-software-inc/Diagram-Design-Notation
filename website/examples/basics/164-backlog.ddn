@@ -1,0 +1,38 @@
+version ddn-next-1
+
+view backlog as backlog.list@1
+    with
+        id "backlog"
+        title "Online shop: product backlog"
+        projection
+            options
+                product_goal "Shoppers can find, buy and track an order without help"
+                sprint_goal "Customers can pay with a saved card"
+    element Card as object : Pay with a saved card
+        with
+            metadata.x_backlog.size 5
+            metadata.x_backlog.ready yes
+            metadata.x_backlog.sprint "Sprint 12"
+            metadata.x_backlog.owner Dana
+            metadata.x_backlog.note "Card details stay with the payment provider"
+            metadata.x_backlog.evidence "Support tickets 410 to 436"
+    element Receipt as object : Email a receipt after payment
+        with
+            metadata.x_backlog.size 2
+            metadata.x_backlog.ready yes
+            metadata.x_backlog.sprint "Sprint 12"
+            metadata.x_backlog.owner Sam
+    element Track as object : Track a parcel from the order page
+        with
+            metadata.x_backlog.size 8
+            metadata.x_backlog.ready no
+            metadata.x_backlog.note "Waiting for the courier's data feed"
+            metadata.x_backlog.evidence "Courier call, 3 March"
+    element Search as object : Search the shop by colour
+        with
+            metadata.x_backlog.size 3
+            metadata.x_backlog.ready yes
+    element Wish as object : Keep a wish list
+        with
+            metadata.x_backlog.size 13
+            metadata.x_backlog.note "Ask shoppers what they want to save"

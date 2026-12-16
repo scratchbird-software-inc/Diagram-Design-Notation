@@ -12104,6 +12104,12 @@
         },
         "goal": {
           "$ref": "#/$defs/text"
+        },
+        "product_goal": {
+          "$ref": "#/$defs/text"
+        },
+        "sprint_goal": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12541,6 +12547,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "backlog.list@1",
             "pdpc.chart@1",
             "irel.diagram@1",
             "force.field@1",
@@ -43453,6 +43460,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "backlog.list@1",
             "pdpc.chart@1",
             "irel.diagram@1",
             "force.field@1",
@@ -44597,6 +44605,16 @@
                 "goal": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06973",
+                  "x-ddn-storage": "authored"
+                },
+                "product_goal": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06974",
+                  "x-ddn-storage": "authored"
+                },
+                "sprint_goal": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06975",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48251,6 +48269,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "backlog.list@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_backlog.list@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -54501,6 +54558,16 @@
                 "goal": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06973",
+                  "x-ddn-storage": "authored"
+                },
+                "product_goal": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06974",
+                  "x-ddn-storage": "authored"
+                },
+                "sprint_goal": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06975",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -62004,6 +62071,9 @@
         },
         "x_pdpc": {
           "$ref": "#/$defs/meta_x_pdpc_object"
+        },
+        "x_backlog": {
+          "$ref": "#/$defs/meta_x_backlog_object"
         }
       },
       "required": [],
@@ -63062,6 +63132,9 @@
         },
         "x_pdpc": {
           "$ref": "#/$defs/partial_meta_x_pdpc_object"
+        },
+        "x_backlog": {
+          "$ref": "#/$defs/partial_meta_x_backlog_object"
         }
       },
       "required": [],
@@ -230990,6 +231063,102 @@
           "minLength": 1
         },
         "feasible": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_backlog.list@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "product_goal": {
+          "$ref": "#/$defs/text"
+        },
+        "sprint_goal": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_backlog_object": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ready": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_backlog_object": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ready": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
           "type": "string",
           "minLength": 1
         }

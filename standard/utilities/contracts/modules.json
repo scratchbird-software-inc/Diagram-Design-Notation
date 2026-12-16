@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/backlog.list@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "backlog.list@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/pdpc.chart@1",
       "dependencies": [
         "rules-common"
@@ -2321,6 +2331,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "backlog.list@1",
     "pdpc.chart@1",
     "irel.diagram@1",
     "force.field@1",

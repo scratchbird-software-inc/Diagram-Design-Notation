@@ -16059,6 +16059,66 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "backlog.list@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/backlog.list@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/backlog.list@1",
+      "schema_definition": "profile_backlog.list@1",
+      "catalogue": [
+        "C040",
+        "C041"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view option product_goal (text) is the goal of the product and is drawn in a header band above the items; the option sprint_goal (text, optional) is drawn under it. A missing product goal is the warning DDN-BACKLOG-GOAL while drafting and an error in a review.",
+        "Each item is an element with the role object, written in priority order: the order written is the priority order, and an item's rank is its position in that order, counted from 1. x_backlog.size is free text drawn as a badge exactly as written (points, T-shirt sizes or anything else: the profile mandates no scale and adds nothing up). x_backlog.ready is yes or no, the author's own judgement, drawn as a tick (yes) or an open circle (no); absent means no mark. x_backlog.sprint is the text name of the sprint the item is selected into; x_backlog.owner, x_backlog.note and x_backlog.evidence are text drawn as written. Nothing is inferred and nobody is assigned.",
+        "Items with the same sprint name are drawn together under a heading that carries the name, the sprints in the order their names first appear in the written items, followed by the items with no sprint under the heading \"Backlog\". Each heading shows \"n items\". Rank numbers are the written positions, so they do not restart in a group. Derived values: only the number of items in each group. There is no capacity, velocity, forecast or total.",
+        "An empty backlog is the warning DDN-BACKLOG-EMPTY. An item selected into a sprint whose ready is not yes (including no ready at all) is the warning DDN-BACKLOG-READY: selecting an item that is not ready. A ready that is neither yes nor no is the warning DDN-BACKLOG-VALUE (it draws no mark). Two items with the same title (after trimming) are the warning DDN-BACKLOG-DUPLICATE. Not in version 1: sprint capacity or velocity arithmetic, a scope freeze, automatic assignment, estimation scales, dependencies between items, burn charts, several products on one page."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Product backlog: an ordered list of the items the team may build, under the product goal. The items are drawn in the order written, which is their priority order, each with a rank number, a size as written, a mark for whether the author judges it ready, an owner as written, a refinement note and a pointer to evidence. Items the author selected into a sprint are drawn together under that sprint's name, with an optional sprint goal in the header; the rest stand under \"Backlog\". Each group shows how many items it holds. It records what the team wrote: it never assigns people, never decides what fits in a sprint and adds up nothing.",
+      "exclusions": [
+        "sprint capacity or velocity arithmetic",
+        "a sprint scope freeze",
+        "automatic assignment of people",
+        "a mandated estimation scale",
+        "dependencies between items",
+        "burn charts",
+        "several products on one page",
+        "fulfilling the Product Owner role"
+      ],
+      "editor_requirements": [
+        "Create the items in priority order and set each one's size, ready, sprint, owner, note and evidence; set the view's product goal and sprint goal."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "backlog"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/backlog-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "pdpc.chart@1",
       "method": "MT01",
       "workarea": "WA01",
