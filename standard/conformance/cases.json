@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 896,
+ "count": 913,
  "cases": [
   {
    "name": "001-card-short",
@@ -7180,6 +7180,142 @@
     "rendering-retro"
    ],
    "items": 24
+  },
+  {
+   "name": "897-dod-full",
+   "title": "A full sheet: the version and increment in the header, scope items, criteria with a ticked box, an open box and no mark, evidence with its source; the caption counts them",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 19
+  },
+  {
+   "name": "898-dod-checked-evidence",
+   "title": "A criterion the author marked checked, with evidence linked to it: a ticked box and no warning",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 9
+  },
+  {
+   "name": "899-dod-checked-no-evidence",
+   "title": "A criterion marked checked with no evidence linked to it is a warning, checked without recorded evidence; the card is drawn as any other",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 9
+  },
+  {
+   "name": "900-dod-unchecked",
+   "title": "An open box for no and no mark when nothing was written; neither is a diagnostic",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 11
+  },
+  {
+   "name": "901-dod-scope-links",
+   "title": "Scope items linked to the criteria they are checked against: plain lines from the Scope column to the Criteria column",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 15
+  },
+  {
+   "name": "902-dod-bad-link",
+   "title": "A link in the wrong direction, or between another pair of kinds, is an error; it is drawn dashed and red",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 14
+  },
+  {
+   "name": "903-dod-unknown-kind",
+   "title": "A kind that is not scope, criterion or evidence is an error; the entry stands in the column Unsorted",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 11
+  },
+  {
+   "name": "904-dod-no-kind",
+   "title": "An entry with no kind is a warning while drafting and an error in a review; it stands in a dashed column Unsorted after the three, and the caption does not count it",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 11
+  },
+  {
+   "name": "905-dod-bad-checked",
+   "title": "A checked that is not yes or no, or is written on something that is not a criterion, is a warning; it is not drawn",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 9
+  },
+  {
+   "name": "906-dod-no-version",
+   "title": "A sheet with no version is a warning while drafting and an error in a review; the header says only Definition of Done",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 9
+  },
+  {
+   "name": "907-dod-no-criteria",
+   "title": "A sheet with no criteria is a warning; the Criteria column says no entries were written",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 8
+  },
+  {
+   "name": "908-dod-empty-column",
+   "title": "An empty column is drawn and is not a diagnostic: no evidence was written yet",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 10
+  },
+  {
+   "name": "909-dod-source",
+   "title": "The source of evidence is drawn as written, a link or a test name, and is never followed",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 11
+  },
+  {
+   "name": "910-dod-long-titles",
+   "title": "Long titles, sources and notes wrap at spaces; a criterion with a box wraps earlier to leave room for it; each card grows with its lines and the columns are as tall as the tallest",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 12
+  },
+  {
+   "name": "911-dod-many",
+   "title": "Many entries stack down their column with a gap of 8; the other columns stay as tall as the longest",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 15
+  },
+  {
+   "name": "912-dod-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 20
+  },
+  {
+   "name": "913-dod-dark",
+   "title": "The Definition of Done sheet under the night theme",
+   "rules": [
+    "rendering-dod"
+   ],
+   "items": 19
   }
  ]
 }

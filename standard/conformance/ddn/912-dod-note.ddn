@@ -1,0 +1,172 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Express checkout"
+        metadata
+            x_dod
+                kind "scope"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Refund by email"
+        metadata
+            x_dod
+                kind "scope"
+                note "Added late in the sprint"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Automated tests pass"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "yes"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "A second person reviewed the change"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "yes"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Help pages are updated"
+        metadata
+            x_dod
+                kind "criterion"
+                checked "no"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Checked with a screen reader"
+        metadata
+            x_dod
+                kind "criterion"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Test run 482 passed"
+        metadata
+            x_dod
+                kind "evidence"
+                source "build server, run 482"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Review comments resolved"
+        metadata
+            x_dod
+                kind "evidence"
+                source "pull request 311"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Agreed with the whole team on Monday"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::c1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::c1"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::c2"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::c1"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::e2"
+            item
+                definition
+                    id "conf::c2"
+
+view "view" as "dod.sheet@1"
+    with
+        id "view"
+        title "A note stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+        projection
+            options
+                version "3.2"
+                increment "Release 12"
+        background
+            color "#ffffff"
