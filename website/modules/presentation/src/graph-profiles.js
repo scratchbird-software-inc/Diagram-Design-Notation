@@ -16,6 +16,7 @@ import { computeWhys, whysCaption } from '../../profiles/src/whys.js';
 import { computePdpc, pdpcCaption, pdpcFailureText } from '../../profiles/src/pdpc.js';
 import { computeBacklog, backlogCount } from '../../profiles/src/backlog.js';
 import { computeDaily, dailyCount, dailyCaption } from '../../profiles/src/daily.js';
+import { computeReview, reviewCount, reviewCaption, REVIEW_LINKS } from '../../profiles/src/review.js';
 import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles/src/irel.js';
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS } from '../../profiles/src/a3.js';
@@ -2469,6 +2470,116 @@ function dailyBoard(entries, all, frame, viewProperties, view) {
     return [...out, ...columnOut, ...linkOut, ...cardOut, captionOut, ...noteOut];
 }
 /**
+ * review.sheet@1 (catalogue C043): one sprint review sheet, a header band with the sprint goal (and the sprint label as written), then four columns left to
+ * right, "Evidence", "Outcomes", "Feedback" and "Proposed backlog changes", each listing its entries in the order written as cards. An entry with no valid
+ * kind stands in a fifth column, "Unsorted". A change card shows its status as written; a link from evidence to an outcome or from feedback to a change is a
+ * plain line between the two cards. The columns, the counts and the checks come from computeReview (the rules are in REVIEW-RULES.md); every other number is
+ * a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in rendering-review.md. Notes
+ * stand to the right.
+ */
+function reviewSheet(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e) => object(metadata(e.definition.record, 'x_review')), key = (e) => refKey(e.definition.ref);
+    const byKey = new Map(objects.map(n => [key(n), n]));
+    const ends = (edge) => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)]);
+    const result = computeReview(objects.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, note: x.note, source: x.source, status: x.status }; }), linkEnds.flatMap(([, p]) => p ? [{ from: key(p[0]), to: key(p[1]) }] : []), options.sprint_goal, options.sprint);
+    const COL_W = 224, GAP = 24, PAD = 10, CPAD = 8, HEAD = 46, CARD_GAP = 8, MIN_CARD = 44, EMPTY = 40, SPRINT_MAX = 300, BAND_GAP = 20, CARD_W = COL_W - 2 * CPAD;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', red = '#b91c1c', green = '#15803d', blue = '#1d4ed8', amber = '#b45309', violet = '#7e22ce', pale = '#f8fafc', rule = '#cbd5e1', paleBlue = '#eff6ff';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const left = frame.x + 20, top = frame.y + 64, W = 4 * COL_W + 3 * GAP;
+    const out = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    // The header band: the sprint goal, with the sprint label at the right of the first line. The band is as wide as the four columns.
+    const goalLines = wrap(result.sprintGoal || 'No sprint goal written', W - 2 * PAD, 15);
+    const headerHeight = PAD + 15 + 19 * goalLines.length + PAD, header = { x: left, y: top, width: W, height: headerHeight };
+    const headPrims = [rounded(header, paleBlue, blue, 8, 1.5, result.sprintGoal ? undefined : '4 3'), label('Sprint goal', left + PAD, top + PAD + 11, 11, ink, { 'font-weight': 600, opacity: .7 })];
+    if (result.sprint) {
+        let shown = result.sprint;
+        while (shown.length > 1 && graphLabelBounds(shown, 0, 0, 13).width > SPRINT_MAX)
+            shown = shown.slice(0, -2) + '…';
+        headPrims.push(label(shown, left + W - PAD, top + PAD + 12, 13, ink, { 'text-anchor': 'end', 'font-weight': 700 }));
+    }
+    goalLines.forEach((l, i) => headPrims.push(label(l, left + PAD, top + PAD + 15 + 15 + 19 * i, 15, ink, { 'font-weight': result.sprintGoal ? 700 : 400, ...(result.sprintGoal ? {} : { opacity: .7 }) })));
+    out.push(mark(owner, view, 'review-header', header, headPrims, 'Sprint goal: ' + (result.sprintGoal || 'none written') + (result.sprint ? '. ' + result.sprint : '')));
+    const cardsOf = (list) => list.flatMap(entry => {
+        const node = byKey.get(entry.key);
+        if (!node)
+            return [];
+        const titleLines = wrap(entry.title, CARD_W - 2 * PAD, 14), limit = CARD_W - 2 * PAD;
+        const lines = [...entry.source ? ['Source: ' + entry.source] : [], ...entry.status ? ['Status: ' + entry.status] : [], ...entry.note ? [entry.note] : []];
+        const small = lines.flatMap(l => wrap(l, limit, 11));
+        return [{ entry, node, titleLines, small, height: Math.max(MIN_CARD, PAD + 18 * titleLines.length + (small.length ? 4 + 14 * small.length : 0) + PAD) }];
+    });
+    const columns = result.columns.map(c => ({ column: c, cards: cardsOf(c.entries) }));
+    const body = (cards) => cards.length ? cards.reduce((n, c) => n + c.height + CARD_GAP, 0) : EMPTY;
+    const columnHeight = HEAD + CARD_GAP + Math.max(...columns.map(c => body(c.cards))), colTop = top + headerHeight + BAND_GAP;
+    const boxes = new Map(), cardOut = [], columnOut = [];
+    columns.forEach(({ column, cards }, index) => {
+        const x = left + index * (COL_W + GAP), b = { x, y: colTop, width: COL_W, height: columnHeight }, count = reviewCount(column.entries.length);
+        const prims = [rounded(b, pale, rule, 8, 1, column.kind ? undefined : '4 3'), label(column.heading, x + PAD, colTop + 21, 13, ink, { 'font-weight': 600 }), label(count, x + PAD, colTop + 39, 12, ink, { opacity: .8 })];
+        if (!cards.length)
+            prims.push(label('No entries written', x + COL_W / 2, colTop + HEAD + CARD_GAP + 25, 12, ink, { 'text-anchor': 'middle', opacity: .7 }));
+        columnOut.push(mark(owner, view, 'review-column-' + (index + 1), b, prims, `${column.heading}: ${count}`));
+        let y = colTop + HEAD + CARD_GAP;
+        for (const card of cards) {
+            const { entry } = card, cb = { x: x + CPAD, y, width: CARD_W, height: card.height };
+            boxes.set(entry.key, cb);
+            const fill = entry.kind === 'outcome' ? paleBlue : entry.kind === 'feedback' ? '#fffbeb' : entry.kind === 'change' ? (entry.status === 'accepted' ? '#f0fdf4' : entry.status === 'declined' ? pale : '#faf5ff') : '#ffffff';
+            const stroke = entry.kind === 'outcome' ? blue : entry.kind === 'feedback' ? amber : entry.kind === 'change' ? (entry.status === 'accepted' ? green : entry.status === 'declined' ? slate : violet) : line_;
+            const cp = [rounded(cb, fill, stroke, 6, 1.5, entry.kind ? undefined : '4 3')];
+            card.titleLines.forEach((l, i) => { if (l)
+                cp.push(label(l, cb.x + PAD, y + PAD + 14 + 18 * i, 14, ink, { 'font-weight': 600 })); });
+            card.small.forEach((l, i) => cp.push(label(l, cb.x + PAD, y + PAD + 18 * card.titleLines.length + 4 + 11 + 14 * i, 11, ink, { opacity: .7 })));
+            const kindWord = entry.kind === 'evidence' ? 'Evidence' : entry.kind === 'outcome' ? 'Outcome' : entry.kind === 'feedback' ? 'Feedback' : entry.kind === 'change' ? 'Proposed backlog change' : 'Entry with no valid kind';
+            cardOut.push(changed(card.node, cb, cp, `${kindWord}: ${entry.title}` + (entry.source ? ', source ' + entry.source : '') + (entry.status ? ', ' + entry.status : '') + (entry.note ? ': ' + entry.note : '')));
+            y += card.height + CARD_GAP;
+        }
+    });
+    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (DDN-REVIEW-LINK) is drawn dashed and red.
+    const linkOut = [];
+    const kindOfKey = new Map(result.entries.map(e => [e.key, e.kind]));
+    for (const [edge, pair] of linkEnds) {
+        const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
+        if (!pair || !a || !z)
+            continue;
+        const allowed = REVIEW_LINKS.some(([from, to]) => kindOfKey.get(key(pair[0])) === from && kindOfKey.get(key(pair[1])) === to);
+        const sx = a.x > z.x ? a.x : a.x < z.x ? a.x + a.width : a.x + a.width / 2, ex = a.x > z.x ? z.x + z.width : a.x < z.x ? z.x : z.x + z.width / 2;
+        const sy = a.y + a.height / 2, ey = z.y + z.height / 2;
+        linkOut.push(changed(edge, { x: Math.min(sx, ex), y: Math.min(sy, ey), width: Math.abs(ex - sx), height: Math.abs(ey - sy) }, [line([sx, sy], [ex, ey], allowed ? slate : red, 1.5, allowed ? undefined : '4 3')], 'Link from ' + titleOf(pair[0].definition.record) + ' to ' + titleOf(pair[1].definition.record)));
+    }
+    // The caption under the columns.
+    const caption = reviewCaption(result.evidence, result.outcomes, result.feedback, result.changes), strip = { x: left, y: colTop + columnHeight + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'review-summary', strip, [rounded(strip, pale, line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const rightAll = left + columns.length * COL_W + (columns.length - 1) * GAP;
+    let noteY = top;
+    const noteOut = [];
+    for (const note of notesIn) {
+        const b = { x: rightAll + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...columnOut, ...linkOut, ...cardOut, captionOut, ...noteOut];
+}
+/**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
  * estimate (graphLabelBounds), so each program can compute the same picture; the formulas are in rendering-kanban.md.
@@ -3912,6 +4023,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'irel.diagram@1')
         return { entries: resolvedText(irelDiagram(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'review.sheet@1')
+        return { entries: resolvedText(reviewSheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'daily.board@1')
         return { entries: resolvedText(dailyBoard(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'backlog.list@1')
