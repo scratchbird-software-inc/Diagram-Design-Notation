@@ -1,0 +1,38 @@
+DDN RECIPE eightd.report@1: Eight disciplines report
+USE FOR: How far has the team got with a corrective-action investigation, from team to prevention?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Report as eightd.report@1
+    element Team as container : Team
+        with
+            metadata.x_eightd.discipline d1
+            metadata.x_eightd.status done
+        element Dana as object : Dana Reyes, quality lead
+            with
+                metadata.x_eightd.kind member
+    element Causes as container : Causes
+        with
+            metadata.x_eightd.discipline d4
+            metadata.x_eightd.status active
+        element Torque as object : Screw torque too high
+            with
+                metadata.x_eightd.kind cause
+                metadata.x_eightd.verified yes
+    element Actions as container : Actions
+        with
+            metadata.x_eightd.discipline d5
+        element Limit as object : Lower the torque limit
+            with
+                metadata.x_eightd.kind action
+                metadata.x_eightd.owner Dana
+
+NOTES:
+- Each panel is a container with x_eightd.discipline d1 to d8 (team, problem, containment, causes, corrective actions, fix and validate, prevention, closure), drawn in two rows of four.
+- Entries are `object` elements indented under their panel. Options: x_eightd.note, owner, kind (member, fact, containment, cause, action, validation, prevention).
+- status is open (default), active or done. verified yes or no applies to cause entries only.
+- Warnings: actions with no verified cause, D6 done with no validation entry, a later panel done before an earlier one.
+- Left out: D0, statistics, sign-off, cost.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
