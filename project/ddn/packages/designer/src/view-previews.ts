@@ -87,6 +87,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'dmaic.project@1': ['dmaic'],
     'eightd.report@1': ['eightd'],
     'whys.tree@1': ['whys'],
+    'irel.diagram@1': ['irel'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -337,6 +338,9 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'forcefield': {
             rect(48,26,24,38,muted,3);[[4,8],[4,38],[4,68]].forEach(([x,y],i)=>{rect(x!,y!,30,18,colours[0]!,2);arrow(34,y!+9,48,45);});[[86,20],[86,56]].forEach(([x,y])=>{rect(x!,y!,30,18,colours[1]!,2);arrow(86,y!+9,72,45);});break;
+        }
+        case 'irel': {
+            const at=[[60,8],[104,40],[88,76],[32,76],[16,40]];at.forEach(([x,y],i)=>rect(x!-12,y!-6,24,14,colours[i%4]!,3));arrow(60,22,92,38);arrow(98,54,92,74);arrow(76,82,44,82);arrow(28,76,22,54);arrow(26,38,50,18);arrow(60,26,36,72);break;
         }
         case 'whys': {
             rect(4,38,26,24,colours[0]!,3);[[44,14],[44,62]].forEach(([x,y],i)=>rect(x!,y!,30,22,colours[i+1]!,3));[[88,4],[88,32]].forEach(([x,y],i)=>rect(x!,y!,28,20,colours[(i+2)%4]!,3));rect(88,66,28,20,colours[3]!,3);arrow(30,50,44,25);arrow(30,50,44,73);arrow(74,25,88,14);arrow(74,25,88,42);arrow(74,73,88,76);break;

@@ -84,6 +84,7 @@
 | whys.tree@1 | graph | MT01 | {} |
 | a3.sheet@1 | graph | MT01 | {} |
 | force.field@1 | graph | MT01 | {} |
+| irel.diagram@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -365,3 +366,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | whys.tree@1 | Five whys | DDN (MT01) | Board and structured canvas (VW05) | — |
 | a3.sheet@1 | A3 problem solving | DDN (MT01) | Board and structured canvas (VW05) | — |
 | force.field@1 | Force-field analysis | DDN (MT01) | Board and structured canvas (VW05) | — |
+| irel.diagram@1 | Interrelationship diagram | DDN (MT01) | Board and structured canvas (VW05) | — |
