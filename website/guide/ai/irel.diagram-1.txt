@@ -1,0 +1,28 @@
+DDN RECIPE irel.diagram@1: Interrelationship diagram
+USE FOR: Which of our issues does the author say influence which others, and how many influences go out of and into each one?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Issues as irel.diagram@1
+    with
+        title "What is behind our late deliveries?"
+    element Late as object : Late deliveries
+    element Turnover as object : Staff turnover
+        with
+            metadata.x_irel.note "Eight leavers this year"
+    element Rushed as object : Rushed packing
+    element Schedules as object : Unclear schedules
+    connect Turnover to Rushed as sysml.trace : slower work
+    connect Rushed to Turnover as sysml.trace : stress
+    connect Turnover to Schedules as sysml.trace
+    connect Schedules to Late as sysml.trace
+
+NOTES:
+- Each issue is an `object` element. Each influence is `connect A to B as sysml.trace`: it says A influences B. A label is optional.
+- Issues are drawn on a circle in the order written. Each box shows "out n" and "in m". Only these counts are worked out.
+- Optional note on an issue or an influence: metadata.x_irel.note "text".
+- Warnings: repeated influence, issue with no influence, fewer than two issues, more than twelve. Error: an issue influencing itself.
+- Left out: ranking, drivers or outcomes, causes, weights.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

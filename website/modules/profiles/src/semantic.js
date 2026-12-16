@@ -14,6 +14,7 @@ import { computeEightd } from './eightd.js';
 import { computeA3 } from './a3.js';
 import { computeForce } from './force.js';
 import { computeWhys } from './whys.js';
+import { computeIrel } from './irel.js';
 import { computeLineage } from './lineage.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
@@ -681,6 +682,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const found = computeWhys(objects.map(n => { const x = object(meta(n, 'x_whys')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, status: x.status, owner: x.owner, note: x.note }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, ['DDN-WHYS-PROBLEM', 'DDN-WHYS-CYCLE', 'DDN-WHYS-PARENT'].includes(f.code) && !(f.incomplete && !review) ? 'error' : 'warning');
+    }
+    if (profileId === 'irel.diagram@1') {
+        // No issue influences itself (an error); a repeated influence, an issue with no influence, fewer than two issues and more than twelve are warnings (the counts are in irel.ts).
+        const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n]));
+        const mine = links.filter(l => role(l.item) === 'sysml.trace' && byKey.has(key(l.from)) && byKey.has(key(l.to)));
+        const found = computeIrel(objects.map(n => { const x = object(meta(n, 'x_irel')); return { key: key(n), title: text(n.record.title) || text(n.record.name), note: x.note }; }), mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to) })));
+        const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.code === 'DDN-IREL-SELF' ? 'error' : 'warning');
     }
     if (profileId === 'dmaic.project@1') {
         // Five phases, each named once (a missing name is a warning while drafting, an error in a review); a phase has entries; baseline and target are numbers; a passed gate does not follow an open one and has something to review (the placing is in dmaic.ts).
