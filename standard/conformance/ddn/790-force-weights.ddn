@@ -1,0 +1,112 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "driving"
+        metadata
+            x_force
+                side "driving"
+        members
+            item
+                id "conf::d1"
+            item
+                id "conf::d2"
+            item
+                id "conf::d3"
+            item
+                id "conf::d4"
+            item
+                id "conf::d5"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "restraining"
+        metadata
+            x_force
+                side "restraining"
+        members
+            item
+                id "conf::r1"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Force scored 1"
+        metadata
+            x_force
+                score 1
+                evidence "Written down"
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Force scored 2"
+        metadata
+            x_force
+                score 2
+                evidence "Written down"
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Force scored 3"
+        metadata
+            x_force
+                score 3
+                evidence "Written down"
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Force scored 4"
+        metadata
+            x_force
+                score 4
+                evidence "Written down"
+
+element "conf::d5" as "object"
+    with
+        id "conf::d5"
+        title "Force scored 5"
+        metadata
+            x_force
+                score 5
+                evidence "Written down"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "A force with no score"
+        metadata
+            x_force
+                evidence "Written down"
+
+view "view" as "force.field@1"
+    with
+        id "view"
+        title "All five line weights: scores 1 to 5 on the driving side, and no score on the restraining side (drawn with the weight of score 1 and no badge)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+                item
+                    id "conf::r1"
+        projection
+            options
+                change "Open the shop on Sundays"
+        background
+            color "#ffffff"

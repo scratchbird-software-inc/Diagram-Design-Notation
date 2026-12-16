@@ -1,0 +1,127 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "driving"
+        metadata
+            x_force
+                side "driving"
+        members
+            item
+                id "conf::d1"
+            item
+                id "conf::d2"
+            item
+                id "conf::d3"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "restraining"
+        metadata
+            x_force
+                side "restraining"
+        members
+            item
+                id "conf::r1"
+            item
+                id "conf::r2"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Many shoppers come to town on Sundays"
+        metadata
+            x_force
+                score 4
+                evidence "Footfall count, last six Sundays"
+                note "Market day brings visitors"
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "The shop across the road already opens"
+        metadata
+            x_force
+                score 3
+                evidence "Seen on their window sign"
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Regular customers keep asking for it"
+        metadata
+            x_force
+                score 5
+                evidence "Eleven requests in the suggestion box"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Staff want their Sundays free"
+        metadata
+            x_force
+                score 4
+                evidence "Survey of the team in October"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Opening costs extra in wages"
+        metadata
+            x_force
+                score 2
+                evidence "Rota drawn up by the manager"
+                note "More than on a weekday"
+
+element "conf::s1b" as "container"
+    with
+        id "conf::s1b"
+        title "driving"
+        metadata
+            x_force
+                side "driving"
+        members
+            item
+                id "conf::d4"
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Online orders ask for Sunday delivery"
+        metadata
+            x_force
+                score 2
+                evidence "Orders page"
+
+view "view" as "force.field@1"
+    with
+        id "view"
+        title "Two containers for the driving side are an error; their forces are drawn together on the one side"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::s1b"
+                item
+                    id "conf::d4"
+        projection
+            options
+                change "Open the shop on Sundays"
+                goal "Raise monthly sales by one tenth"
+        background
+            color "#ffffff"
