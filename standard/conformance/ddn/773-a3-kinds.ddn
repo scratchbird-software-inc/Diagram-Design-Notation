@@ -1,0 +1,153 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "background"
+        metadata
+            x_a3
+                section "background"
+        members
+            item
+                id "conf::k1"
+            item
+                id "conf::k2"
+            item
+                id "conf::k3"
+            item
+                id "conf::k4"
+            item
+                id "conf::k5"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "current"
+        metadata
+            x_a3
+                section "current"
+        members
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "target"
+        metadata
+            x_a3
+                section "target"
+        members
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "analysis"
+        metadata
+            x_a3
+                section "analysis"
+        members
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "countermeasures"
+        metadata
+            x_a3
+                section "countermeasures"
+        members
+
+element "conf::s6" as "container"
+    with
+        id "conf::s6"
+        title "plan"
+        metadata
+            x_a3
+                section "plan"
+        members
+
+element "conf::s7" as "container"
+    with
+        id "conf::s7"
+        title "followup"
+        metadata
+            x_a3
+                section "followup"
+        members
+
+element "conf::k1" as "object"
+    with
+        id "conf::k1"
+        title "Customers have complained about late orders"
+        metadata
+            x_a3
+                kind "fact"
+                owner "Priya"
+
+element "conf::k2" as "object"
+    with
+        id "conf::k2"
+        title "Orders delivered late"
+        metadata
+            x_a3
+                kind "measure"
+                baseline 18
+                target 5
+                unit "percent"
+
+element "conf::k3" as "object"
+    with
+        id "conf::k3"
+        title "Stagger the first pick of the shift"
+        metadata
+            x_a3
+                kind "action"
+                owner "Omar"
+                due "2026-12-15"
+                note "Trial on the early shift"
+
+element "conf::k4" as "object"
+    with
+        id "conf::k4"
+        title "Time study on four mornings"
+        metadata
+            x_a3
+                kind "evidence"
+
+element "conf::k5" as "object"
+    with
+        id "conf::k5"
+        title "A thought with no kind"
+
+view "view" as "a3.sheet@1"
+    with
+        id "view"
+        title "The four kinds, each a small word badge; an entry with no kind has no badge; a note, an owner and a due date are drawn under the title"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::k1"
+                item
+                    id "conf::k2"
+                item
+                    id "conf::k3"
+                item
+                    id "conf::k4"
+                item
+                    id "conf::k5"
+        projection
+            options
+        background
+            color "#ffffff"

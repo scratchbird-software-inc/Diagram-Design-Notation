@@ -1,0 +1,146 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "background"
+        metadata
+            x_a3
+                section "background"
+        members
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "current"
+        metadata
+            x_a3
+                section "current"
+        members
+            item
+                id "conf::m1"
+            item
+                id "conf::m2"
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "target"
+        metadata
+            x_a3
+                section "target"
+        members
+            item
+                id "conf::m3"
+            item
+                id "conf::m4"
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "analysis"
+        metadata
+            x_a3
+                section "analysis"
+        members
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "countermeasures"
+        metadata
+            x_a3
+                section "countermeasures"
+        members
+
+element "conf::s6" as "container"
+    with
+        id "conf::s6"
+        title "plan"
+        metadata
+            x_a3
+                section "plan"
+        members
+
+element "conf::s7" as "container"
+    with
+        id "conf::s7"
+        title "followup"
+        metadata
+            x_a3
+                section "followup"
+        members
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Time to pick an order"
+        metadata
+            x_a3
+                kind "measure"
+                baseline 12.5
+                target 8
+                unit "min"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Orders delivered late"
+        metadata
+            x_a3
+                kind "measure"
+                baseline 18
+                unit "percent"
+
+element "conf::m3" as "object"
+    with
+        id "conf::m3"
+        title "Time to pick an order"
+        metadata
+            x_a3
+                kind "measure"
+                baseline 12.5
+                target 8
+                unit "min"
+
+element "conf::m4" as "object"
+    with
+        id "conf::m4"
+        title "Orders delivered late"
+        metadata
+            x_a3
+                kind "measure"
+                target 5
+
+view "view" as "a3.sheet@1"
+    with
+        id "view"
+        title "A measure is drawn as written: baseline and target with the unit, a baseline alone, a target alone; no arithmetic"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::m4"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -467,6 +467,7 @@ RENDERING = [
         ('rendering-dmaic.md', 'dmaic', 'DMAIC project: five chevrons, a column of entries under each, and a review gate between phases.'),
         ('rendering-eight-disciplines.md', 'eight-disciplines', 'Eight disciplines report: two rows of four numbered panels, a status marker on each, and a count of disciplines done.'),
         ('rendering-five-whys.md', 'five-whys', 'Five whys: a why-tree from the problem at the left, with a numbered level, a status mark, evidence and actions on each branch.'),
+        ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
         ('rendering-trees.md', 'trees', 'Organisation, work breakdown, family, fault and event trees, and event modeling.'),

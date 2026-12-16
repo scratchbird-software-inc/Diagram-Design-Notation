@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "background"
+        metadata
+            x_a3
+                section "background"
+        members
+            item
+                id "conf::f1"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Customers have complained about late orders"
+        metadata
+            x_a3
+                kind "fact"
+
+view "view" as "a3.sheet@1"
+    with
+        id "view"
+        title "The header strip shows the owner and the date as written, the owner at the left and the date at the right"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::f1"
+        projection
+            options
+                owner "Priya Nair, operations"
+                date "First week of December"
+        background
+            color "#ffffff"
