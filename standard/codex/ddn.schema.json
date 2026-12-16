@@ -12541,6 +12541,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "pdpc.chart@1",
             "irel.diagram@1",
             "force.field@1",
             "a3.sheet@1",
@@ -43452,6 +43453,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "pdpc.chart@1",
             "irel.diagram@1",
             "force.field@1",
             "a3.sheet@1",
@@ -48249,6 +48251,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "pdpc.chart@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_pdpc.chart@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -61960,6 +62001,9 @@
         },
         "x_irel": {
           "$ref": "#/$defs/meta_x_irel_object"
+        },
+        "x_pdpc": {
+          "$ref": "#/$defs/meta_x_pdpc_object"
         }
       },
       "required": [],
@@ -63015,6 +63059,9 @@
         },
         "x_irel": {
           "$ref": "#/$defs/partial_meta_x_irel_object"
+        },
+        "x_pdpc": {
+          "$ref": "#/$defs/partial_meta_x_pdpc_object"
         }
       },
       "required": [],
@@ -230867,6 +230914,82 @@
       "type": "object",
       "properties": {
         "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_pdpc.chart@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_pdpc_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "objective",
+            "step",
+            "failure",
+            "countermeasure"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feasible": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_pdpc_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "objective",
+            "step",
+            "failure",
+            "countermeasure"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feasible": {
           "type": "string",
           "minLength": 1
         }

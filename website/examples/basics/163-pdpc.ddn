@@ -1,0 +1,63 @@
+version ddn-next-1
+
+view chart as pdpc.chart@1
+    with
+        id "chart"
+        title "Opening the new warehouse on 1 March"
+    element Open as object : Open the new warehouse on 1 March
+        with
+            metadata.x_pdpc.kind objective
+    element Lease as object : Sign the lease
+        with
+            metadata.x_pdpc.kind step
+    element Fit as object : Fit out the racking
+        with
+            metadata.x_pdpc.kind step
+    element Move as object : Move the stock over a weekend
+        with
+            metadata.x_pdpc.kind step
+    element Late as object : The landlord signs late
+        with
+            metadata.x_pdpc.kind failure
+    element Deposit as object : Pay the deposit before the final papers
+        with
+            metadata.x_pdpc.kind countermeasure
+            metadata.x_pdpc.feasible yes
+    element Delay as object : The racking arrives two weeks late
+        with
+            metadata.x_pdpc.kind failure
+    element Second as object : Order from a second supplier now
+        with
+            metadata.x_pdpc.kind countermeasure
+            metadata.x_pdpc.feasible yes
+            metadata.x_pdpc.note "Costs about 8% more"
+    element Rent as object : Rent loose racking for the first month
+        with
+            metadata.x_pdpc.kind countermeasure
+            metadata.x_pdpc.feasible no
+            metadata.x_pdpc.note "No supplier has enough in stock"
+    element Rain as object : Rain on moving day
+        with
+            metadata.x_pdpc.kind failure
+    element Bay as object : Book a covered loading bay
+        with
+            metadata.x_pdpc.kind countermeasure
+    element Crew as object : Too few people to carry the stock
+        with
+            metadata.x_pdpc.kind failure
+    element Agency as object : Ask a temp agency for six extra workers
+        with
+            metadata.x_pdpc.kind countermeasure
+            metadata.x_pdpc.feasible yes
+    connect Open to Lease as assoc
+    connect Open to Fit as assoc
+    connect Open to Move as assoc
+    connect Lease to Late as assoc
+    connect Late to Deposit as assoc
+    connect Fit to Delay as assoc
+    connect Delay to Second as assoc
+    connect Delay to Rent as assoc
+    connect Move to Rain as assoc
+    connect Rain to Bay as assoc
+    connect Move to Crew as assoc
+    connect Crew to Agency as assoc
