@@ -112,7 +112,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C066 | Control charts | GO |  | 32 / 25 |
 | C067 | Quality function deployment | GO |  | 31 / 23 |
 | C068 | Kano model | GO |  | 31 / 23 |
-| C069 | Force-field analysis | GO |  | 32 / 23 |
+| C069 | Force-field analysis | GO | force.field@1 | 32 / 23 |
 | C070 | Spaghetti diagrams | GO |  | 35 / 27 |
 | C071 | Quality plans | GO |  | 29 / 19 |
 | C072 | Flowcharts | GO | flow.basic@1, flow.documented@2, flow.iso5807@1 | 27 / 19 |
