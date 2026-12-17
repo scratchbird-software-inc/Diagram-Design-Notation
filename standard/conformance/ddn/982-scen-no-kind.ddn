@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Today"
+        metadata
+            x_scen
+                kind "baseline"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+
+element "conf::s" as "container"
+    with
+        id "conf::s"
+        title "Later"
+        metadata
+            x_scen
+        members
+            item
+                id "conf::a1"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "4 bakers"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Mood"
+        metadata
+            x_scen
+                label "Mood"
+                value "Calm"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "6 bakers"
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "A column or an entry with no kind is a warning while drafting and an error in a review; both are drawn, the column with no tag and the entry under Other entries"
+        selection
+            include
+                item
+                    id "conf::b"
+                item
+                    id "conf::s"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::a1"
+        projection
+            options
+        background
+            color "#ffffff"

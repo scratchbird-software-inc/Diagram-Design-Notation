@@ -1,0 +1,103 @@
+version ddn-next-1
+
+element "conf::b1" as "container"
+    with
+        id "conf::b1"
+        title "Today"
+        metadata
+            x_scen
+                kind "baseline"
+        members
+            item
+                id "conf::x1"
+
+element "conf::b2" as "container"
+    with
+        id "conf::b2"
+        title "Last year"
+        metadata
+            x_scen
+                kind "baseline"
+        members
+            item
+                id "conf::y1"
+
+element "conf::s" as "container"
+    with
+        id "conf::s"
+        title "Later"
+        metadata
+            x_scen
+                kind "scenario"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Monthly sales"
+        metadata
+            x_scen
+                kind "measure"
+                label "Monthly sales"
+                value 42000
+                unit "euros"
+
+element "conf::y1" as "object"
+    with
+        id "conf::y1"
+        title "Monthly sales"
+        metadata
+            x_scen
+                kind "measure"
+                label "Monthly sales"
+                value 39000
+                unit "euros"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Monthly sales"
+        metadata
+            x_scen
+                kind "measure"
+                label "Monthly sales"
+                value 58500
+                unit "euros"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "Later"
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "More than one baseline is a warning while drafting and an error in a review; the differences are taken from the first baseline and the second baseline shows none"
+        selection
+            include
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::s"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::y1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Today"
+        metadata
+            x_scen
+                kind "baseline"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+
+element "conf::s" as "container"
+    with
+        id "conf::s"
+        title "Same again"
+        metadata
+            x_scen
+                kind "scenario"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "4 bakers"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Sales"
+        metadata
+            x_scen
+                kind "measure"
+                label "Sales"
+                value 42000
+                unit "euros"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "4 bakers"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "Only the sales differ"
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "A scenario whose assumptions are all equal to the baseline's is a warning (nothing changed); it is drawn as written"
+        selection
+            include
+                item
+                    id "conf::b"
+                item
+                    id "conf::s"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+        projection
+            options
+        background
+            color "#ffffff"

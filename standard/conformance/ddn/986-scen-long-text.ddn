@@ -1,0 +1,122 @@
+version ddn-next-1
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Today in the whole of the northern region"
+        metadata
+            x_scen
+                kind "baseline"
+                owner "Maria and the whole regional sales team"
+                note "Agreed with the board in November"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+            item
+                id "conf::b3"
+
+element "conf::s" as "container"
+    with
+        id "conf::s"
+        title "A very long word: internationalisation"
+        metadata
+            x_scen
+                kind "scenario"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "The number of bakers that we plan to employ in the main bakery"
+        metadata
+            x_scen
+                kind "assumption"
+                label "The number of bakers that we plan to employ in the main bakery"
+                value "4 full-time bakers and two apprentices who work in the mornings"
+                note "Counted in November"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Monthly sales across every shop and every online order"
+        metadata
+            x_scen
+                kind "measure"
+                label "Monthly sales across every shop and every online order"
+                value 42000
+                unit "euros earned every month"
+
+element "conf::b3" as "object"
+    with
+        id "conf::b3"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "We bake for one street and sell out most days, and the queue at the door shows that more people would like to buy our bread than we can make with one oven."
+                owner "Tom"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "The number of bakers that we plan to employ in the main bakery"
+        metadata
+            x_scen
+                kind "assumption"
+                label "The number of bakers that we plan to employ in the main bakery"
+                value "Six bakers"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Monthly sales across every shop and every online order"
+        metadata
+            x_scen
+                kind "measure"
+                label "Monthly sales across every shop and every online order"
+                value 58500
+                unit "euros earned every month"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "A second shop by the station, open from six in the morning, serving commuters who now buy breakfast on the way to the train."
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "Long narratives, long labels, long values, owners and notes wrap at spaces; the label column and the cells keep their width and every row grows to the tallest cell"
+        selection
+            include
+                item
+                    id "conf::b"
+                item
+                    id "conf::s"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::b3"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+        projection
+            options
+        background
+            color "#ffffff"

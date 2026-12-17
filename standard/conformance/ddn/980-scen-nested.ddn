@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Today"
+        metadata
+            x_scen
+                kind "baseline"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::s"
+
+element "conf::s" as "container"
+    with
+        id "conf::s"
+        title "Inside"
+        metadata
+            x_scen
+                kind "scenario"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "4 bakers"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "6 bakers"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "x"
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "A column inside another column is an error; both are drawn as columns, the inner one after the outer one, with the entries each holds"
+        selection
+            include
+                item
+                    id "conf::b"
+                item
+                    id "conf::s"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+        projection
+            options
+        background
+            color "#ffffff"
