@@ -1,0 +1,104 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Money and the long-term health of the whole business"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Customers"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::c"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Become the first choice for small shops in the whole of the northern region by the end of the year"
+        metadata
+            x_smap
+                kind "objective"
+                owner "Maria and the whole regional sales team"
+                note "Agreed with the board in November"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Short"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A very long word: internationalisation of the invoicing system"
+        metadata
+            x_smap
+                kind "objective"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_smap
+                hypothesis "More orders"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_smap
+                hypothesis "Fewer returns"
+
+view "view" as "smap.map@1"
+    with
+        id "view"
+        title "Long perspective names, titles, owners and notes wrap at spaces; the label column and the boxes keep their width, and every box in a row grows to the tallest"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

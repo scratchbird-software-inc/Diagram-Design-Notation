@@ -1,0 +1,118 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Money"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::a"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Daily work"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::b"
+            item
+                id "conf::c"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Grow shop revenue"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Bake to order"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Serve in two minutes"
+        metadata
+            x_smap
+                kind "objective"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_smap
+                hypothesis "Fresh bread sells"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_smap
+                hypothesis "More money pays for a second till"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_smap
+                hypothesis "A calm kitchen is quicker"
+
+view "view" as "smap.map@1"
+    with
+        id "view"
+        title "A hypothesis may run up, down or sideways: upward (a daily task helps a result), downward (a result is believed to help a daily task) and sideways in one band; none is a warning"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

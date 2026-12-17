@@ -1,0 +1,266 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Money"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::o1"
+            item
+                id "conf::o2"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Customers"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::o3"
+            item
+                id "conf::o4"
+
+element "conf::p3" as "container"
+    with
+        id "conf::p3"
+        title "Daily work"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::o5"
+            item
+                id "conf::o6"
+
+element "conf::p4" as "container"
+    with
+        id "conf::p4"
+        title "Team"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::o7"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Grow shop revenue"
+        metadata
+            x_smap
+                kind "objective"
+                owner "Maria"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Keep waste low"
+        metadata
+            x_smap
+                kind "objective"
+                owner "Tom"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "More repeat customers"
+        metadata
+            x_smap
+                kind "objective"
+                note "Measured by the loyalty card"
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "Be known in the street"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "Bake to order"
+        metadata
+            x_smap
+                kind "objective"
+                owner "Sam"
+
+element "conf::o6" as "object"
+    with
+        id "conf::o6"
+        title "Serve in under two minutes"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::o7" as "object"
+    with
+        id "conf::o7"
+        title "Train every baker on the new oven"
+        metadata
+            x_smap
+                kind "objective"
+                owner "Priya"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Agreed with the whole team on Monday"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o3"
+            item
+                definition
+                    id "conf::o1"
+        metadata
+            x_smap
+                hypothesis "Regulars spend more"
+                strength "strong"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o4"
+            item
+                definition
+                    id "conf::o3"
+        metadata
+            x_smap
+                hypothesis "People who know us come back"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::o5"
+            item
+                definition
+                    id "conf::o3"
+        metadata
+            x_smap
+                hypothesis "Fresh bread draws regulars"
+                strength "medium"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::o5"
+            item
+                definition
+                    id "conf::o2"
+        metadata
+            x_smap
+                hypothesis "Less is left over"
+
+relation "conf::l5" as "sysml.trace"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::o6"
+            item
+                definition
+                    id "conf::o4"
+        metadata
+            x_smap
+                hypothesis "Queues put people off"
+
+relation "conf::l6" as "sysml.trace"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::o7"
+            item
+                definition
+                    id "conf::o5"
+        metadata
+            x_smap
+                hypothesis "The new oven needs skill"
+
+relation "conf::l7" as "sysml.trace"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::o7"
+            item
+                definition
+                    id "conf::o6"
+        metadata
+            x_smap
+                hypothesis "Trained bakers work faster"
+
+view "view" as "smap.map@1"
+    with
+        id "view"
+        title "A note stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+                item
+                    id "conf::o6"
+                item
+                    id "conf::o7"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+        projection
+            options
+        background
+            color "#ffffff"
