@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 931,
+ "count": 952,
  "cases": [
   {
    "name": "001-card-short",
@@ -7460,6 +7460,174 @@
     "rendering-burndown"
    ],
    "items": 16
+  },
+  {
+   "name": "932-okr-full",
+   "title": "Two objectives with key results and initiatives: the period band above, the progress under each measured key result, the caption counts the nodes of each kind",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 19
+  },
+  {
+   "name": "933-okr-small",
+   "title": "The smallest tree: one objective and one key result",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 6
+  },
+  {
+   "name": "934-okr-progress-values",
+   "title": "Progress by the linear formula for a positive value (50%), no movement (0%), more than the target (150%) and a value that went the wrong way (-20%): nothing is clamped",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 12
+  },
+  {
+   "name": "935-okr-rounding",
+   "title": "Rounding to a whole number, a half rounding up: 1 of 3 is 33%, 2 of 3 is 67%, 12.5 is 13% and -12.5 is -12%",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 12
+  },
+  {
+   "name": "936-okr-decreasing",
+   "title": "A target below the start (errors reduced from 40 to 10): the same formula gives 50% at 25 errors",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 6
+  },
+  {
+   "name": "937-okr-no-numbers",
+   "title": "A key result with no numbers draws no progress line and no numbers line, and says nothing about it",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 8
+  },
+  {
+   "name": "938-okr-no-target",
+   "title": "A key result with no target is a warning (not measurable as written); the numbers it has are drawn and no progress line",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 6
+  },
+  {
+   "name": "939-okr-target-equals-start",
+   "title": "A target equal to the start is an error: the formula would divide by zero, and no progress line is drawn",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 6
+  },
+  {
+   "name": "940-okr-bad-number",
+   "title": "A current value that is not a number is an error: the numbers line leaves it out and no progress line is drawn",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 6
+  },
+  {
+   "name": "941-okr-initiative-under-objective",
+   "title": "An initiative may hang directly under an objective: it stands in the stack in the order written, with its rail running to its own left edge",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 10
+  },
+  {
+   "name": "942-okr-result-under-result",
+   "title": "A key result under a key result is an error; it stands in the extra column and its link is a dashed red line",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 8
+  },
+  {
+   "name": "943-okr-two-parents",
+   "title": "A key result linked from two objectives is an error; it hangs under the first and both links are drawn",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 8
+  },
+  {
+   "name": "944-okr-cycle",
+   "title": "Links that go round in a circle are an error; the drawing still finishes",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 11
+  },
+  {
+   "name": "945-okr-no-owner",
+   "title": "An objective with no owner is a warning; nothing is drawn for the missing owner",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 6
+  },
+  {
+   "name": "946-okr-orphan",
+   "title": "A key result and an initiative with no parent are warnings; they stand in the extra column, the initiative under its key result",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 9
+  },
+  {
+   "name": "947-okr-no-period",
+   "title": "No review period is a warning while drafting and an error in a review; there is no band and the objectives start higher",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 11
+  },
+  {
+   "name": "948-okr-unknown-kind",
+   "title": "A kind that is not objective, result or initiative is an error; the node is drawn as a key result",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 6
+  },
+  {
+   "name": "949-okr-no-kind",
+   "title": "A node with no kind is a warning while drafting and an error in a review; it is drawn as a key result",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 6
+  },
+  {
+   "name": "950-okr-long-titles",
+   "title": "Long titles, owners, notes and statuses wrap at spaces inside boxes of fixed width; every box grows to fit",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 8
+  },
+  {
+   "name": "951-okr-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 20
+  },
+  {
+   "name": "952-okr-dark",
+   "title": "The OKR tree under the night theme",
+   "rules": [
+    "rendering-okr"
+   ],
+   "items": 19
   }
  ]
 }

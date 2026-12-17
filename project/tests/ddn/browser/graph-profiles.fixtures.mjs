@@ -48,6 +48,7 @@ export function createGraphFixture(profile) {
     if (profile === 'dod.sheet@1') { definitions[0].metadata = { x_dod: { kind: 'evidence' } }; definitions[1].metadata = { x_dod: { kind: 'criterion' } }; }
     if (profile === 'retro.board@1') { definitions[0].metadata = { x_retro: { kind: 'contribution' } }; definitions[1].metadata = { x_retro: { kind: 'prompt' } }; }
     if (profile === 'daily.board@1') { definitions[0].metadata = { x_daily: { kind: 'impediment', status: 'open', raised: 'Day 1' } }; definitions[1].metadata = { x_daily: { kind: 'work' } }; }
+    if (profile === 'okr.tree@1') { definitions[0].metadata = { x_okr: { kind: 'objective', owner: 'Team' } }; definitions[1].metadata = { x_okr: { kind: 'result', start: 0, current: 5, target: 10 } }; }
     if (profile === 'pdpc.chart@1') { definitions[0].metadata = { x_pdpc: { kind: 'objective' } }; definitions[1].metadata = { x_pdpc: { kind: 'step' } }; }
     nodes = [...definitions];
     if (contract.projection === 'sequence') { definitions = nodes = nodes.slice(0, 3); const participants = nodes.filter(node => node.role !== 'msc.hmscref'); addEdge(participants[0], participants[1], 'uml.message', { x_message: { sort: 'synch', seq: '1' } }); addEdge(participants[1], participants[0], 'uml.message', { x_message: { sort: 'reply', seq: '2' } }); }

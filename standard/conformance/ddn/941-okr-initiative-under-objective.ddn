@@ -1,0 +1,98 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Keep customers longer"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Maria"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Raise renewals"
+        metadata
+            x_okr
+                kind "result"
+                start 40
+                current 50
+                target 60
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Call every lapsed customer"
+        metadata
+            x_okr
+                kind "initiative"
+                status "Started"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Send a thank-you card"
+        metadata
+            x_okr
+                kind "initiative"
+                status "Planned"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::i1"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::i2"
+
+view "view" as "okr.tree@1"
+    with
+        id "view"
+        title "An initiative may hang directly under an objective: it stands in the stack in the order written, with its rail running to its own left edge"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+                period "2026 Q1"
+        background
+            color "#ffffff"

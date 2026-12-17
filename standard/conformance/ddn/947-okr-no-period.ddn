@@ -1,0 +1,127 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Make checkout quick and easy"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Maria"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Cut the median checkout time"
+        metadata
+            x_okr
+                kind "result"
+                start 90
+                current 63
+                target 45
+                unit "seconds"
+                owner "Tom"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Raise the share of paid orders"
+        metadata
+            x_okr
+                kind "result"
+                start 62
+                current 68
+                target 80
+                unit "percent"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Remove the address step"
+        metadata
+            x_okr
+                kind "initiative"
+                status "In progress"
+                owner "Tom"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Offer saved cards"
+        metadata
+            x_okr
+                kind "initiative"
+                status "Planned"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o1"
+            item
+                definition
+                    id "conf::r1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o1"
+            item
+                definition
+                    id "conf::r2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::i1"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::i2"
+
+view "view" as "okr.tree@1"
+    with
+        id "view"
+        title "No review period is a warning while drafting and an error in a review; there is no band and the objectives start higher"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"

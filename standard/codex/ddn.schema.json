@@ -12122,6 +12122,9 @@
         },
         "increment": {
           "$ref": "#/$defs/text"
+        },
+        "period": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12559,6 +12562,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "okr.tree@1",
             "burndown.chart@1",
             "dod.sheet@1",
             "retro.board@1",
@@ -43477,6 +43481,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "okr.tree@1",
             "burndown.chart@1",
             "dod.sheet@1",
             "retro.board@1",
@@ -44657,6 +44662,11 @@
                 "increment": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06982",
+                  "x-ddn-storage": "authored"
+                },
+                "period": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06985",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48311,6 +48321,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "okr.tree@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_okr.tree@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -54825,6 +54874,11 @@
                 "increment": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06982",
+                  "x-ddn-storage": "authored"
+                },
+                "period": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06985",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -62346,6 +62400,9 @@
         },
         "x_burndown": {
           "$ref": "#/$defs/meta_x_burndown_object"
+        },
+        "x_okr": {
+          "$ref": "#/$defs/meta_x_okr_object"
         }
       },
       "required": [],
@@ -63422,6 +63479,9 @@
         },
         "x_burndown": {
           "$ref": "#/$defs/partial_meta_x_burndown_object"
+        },
+        "x_okr": {
+          "$ref": "#/$defs/partial_meta_x_okr_object"
         }
       },
       "required": [],
@@ -231919,6 +231979,157 @@
               "minLength": 1
             }
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_okr.tree@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "period": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_okr_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "current": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_okr_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "current": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false

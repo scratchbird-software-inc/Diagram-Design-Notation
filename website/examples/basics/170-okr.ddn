@@ -1,0 +1,67 @@
+version ddn-next-1
+
+view okr as okr.tree@1
+    with
+        id "okr"
+        title "Shop team goals"
+        projection
+            options
+                period "2026 Q1"
+    element Fast as object : Make checkout quick and easy
+        with
+            metadata.x_okr.kind objective
+            metadata.x_okr.owner "Maria"
+    element Time as object : Cut the median checkout time
+        with
+            metadata.x_okr.kind result
+            metadata.x_okr.start 90
+            metadata.x_okr.current 63
+            metadata.x_okr.target 45
+            metadata.x_okr.unit seconds
+            metadata.x_okr.owner "Tom"
+    element Paid as object : Raise the share of paid orders
+        with
+            metadata.x_okr.kind result
+            metadata.x_okr.start 62
+            metadata.x_okr.current 68
+            metadata.x_okr.target 80
+            metadata.x_okr.unit "percent"
+    element Address as object : Remove the address step
+        with
+            metadata.x_okr.kind initiative
+            metadata.x_okr.status "In progress"
+            metadata.x_okr.owner "Tom"
+    element Cards as object : Offer saved cards
+        with
+            metadata.x_okr.kind initiative
+            metadata.x_okr.status "Planned"
+    element Help as object : Make support easy to reach
+        with
+            metadata.x_okr.kind objective
+            metadata.x_okr.owner "Priya"
+    element Tickets as object : Reduce old open tickets
+        with
+            metadata.x_okr.kind result
+            metadata.x_okr.start 120
+            metadata.x_okr.current 66
+            metadata.x_okr.target 30
+            metadata.x_okr.unit tickets
+    element Rating as object : Reach a better customer rating
+        with
+            metadata.x_okr.kind result
+            metadata.x_okr.start 3.8
+            metadata.x_okr.current 4
+            metadata.x_okr.target 4.5
+            metadata.x_okr.unit stars
+    element Hire as object : Hire two support agents
+        with
+            metadata.x_okr.kind initiative
+            metadata.x_okr.status "Done"
+            metadata.x_okr.note "Both started in January"
+    connect Fast to Time as assoc
+    connect Fast to Paid as assoc
+    connect Time to Address as assoc
+    connect Paid to Cards as assoc
+    connect Help to Tickets as assoc
+    connect Help to Rating as assoc
+    connect Help to Hire as assoc

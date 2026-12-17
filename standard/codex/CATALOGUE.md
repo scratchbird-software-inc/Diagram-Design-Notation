@@ -57,7 +57,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C011 | Enterprise risk and resilience | NO-GO |  | 3 / 2 |
 | C012 | External relationships | NO-GO |  | 3 / 2 |
 | C013 | Business capability development | NO-GO |  | 3 / 2 |
-| C014 | Objectives and key results | GO |  | 36 / 27 |
+| C014 | Objectives and key results | GO | okr.tree@1 | 36 / 27 |
 | C015 | Strategy maps | GO |  | 31 / 23 |
 | C016 | Balanced scorecards | GO | canvas.scorecard@1 | 36 / 27 |
 | C017 | Hoshin Kanri | GO | matrix.crud@1, matrix.relations@1 | 37 / 29 |

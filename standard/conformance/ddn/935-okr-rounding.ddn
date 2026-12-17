@@ -1,0 +1,128 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Keep customers longer"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Maria"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "One third"
+        metadata
+            x_okr
+                kind "result"
+                start 0
+                current 1
+                target 3
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Two thirds"
+        metadata
+            x_okr
+                kind "result"
+                start 0
+                current 2
+                target 3
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Twelve and a half"
+        metadata
+            x_okr
+                kind "result"
+                start 0
+                current 1
+                target 8
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Minus twelve and a half"
+        metadata
+            x_okr
+                kind "result"
+                start 0
+                current -1
+                target 8
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r3"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r4"
+
+view "view" as "okr.tree@1"
+    with
+        id "view"
+        title "Rounding to a whole number, a half rounding up: 1 of 3 is 33%, 2 of 3 is 67%, 12.5 is 13% and -12.5 is -12%"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+                period "2026 Q1"
+        background
+            color "#ffffff"
