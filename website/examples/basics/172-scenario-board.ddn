@@ -1,0 +1,102 @@
+version ddn-next-1
+
+view board as scen.board@1
+    with
+        id "board"
+        title "Opening a second bakery: three ways it could go"
+    element Today as container : Today
+        with
+            metadata.x_scen.kind baseline
+            metadata.x_scen.owner "Maria"
+        element TodayRent as object : Rent
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "One shop on Main Street"
+        element TodayStaff as object : Staff
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "4 bakers"
+        element TodaySales as object : Monthly sales
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 42000
+                metadata.x_scen.unit "euros"
+        element TodayWaste as object : Bread thrown away
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 6.5
+                metadata.x_scen.unit "percent"
+        element TodayStory as object : Story
+            with
+                metadata.x_scen.kind narrative
+                metadata.x_scen.text "We bake for one street and sell out most days."
+    element Second as container : Second shop
+        with
+            metadata.x_scen.kind scenario
+        element SecondRent as object : Rent
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "Two shops, the new one by the station"
+        element SecondStaff as object : Staff
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "6 bakers"
+        element SecondSales as object : Monthly sales
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 58500
+                metadata.x_scen.unit "euros"
+        element SecondWaste as object : Bread thrown away
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 8.25
+                metadata.x_scen.unit "percent"
+        element SecondStory as object : Story
+            with
+                metadata.x_scen.kind narrative
+                metadata.x_scen.text "Commuters buy breakfast on the way to the train, but the second kitchen is harder to run well."
+    element Online as container : Online orders
+        with
+            metadata.x_scen.kind scenario
+        element OnlineRent as object : Rent
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "One shop on Main Street"
+        element OnlineStaff as object : Staff
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "5 bakers"
+        element OnlineDelivery as object : Delivery
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "A van and a part-time driver"
+        element OnlineSales as object : Monthly sales
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 45300
+                metadata.x_scen.unit "euros"
+        element OnlineWaste as object : Bread thrown away
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 6.5
+                metadata.x_scen.unit "percent"
+        element OnlineStory as object : Story
+            with
+                metadata.x_scen.kind narrative
+                metadata.x_scen.text "Orders are placed the night before, so we bake only what is ordered."
+    element Quiet as container : Quiet year
+        with
+            metadata.x_scen.kind scenario
+        element QuietStaff as object : Staff
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "3 bakers"
+        element QuietSales as object : Monthly sales
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 37800
+                metadata.x_scen.unit "euros"
+        element QuietStory as object : Story
+            with
+                metadata.x_scen.kind narrative
+                metadata.x_scen.text "Fewer people walk past because of the road works."

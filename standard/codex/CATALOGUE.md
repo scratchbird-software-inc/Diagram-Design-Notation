@@ -65,7 +65,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C019 | Value Proposition Canvas | GO | canvas.empathy@1 | 30 / 20 |
 | C020 | Portfolio maps | GO | matrix.crud@1, matrix.relations@1, matrix.bcg@1, matrix.ansoff@1, matrix.tows@1 | 36 / 25 |
 | C021 | Wardley Mapping | GO |  | 31 / 20 |
-| C022 | Scenario exploration | GO |  | 32 / 20 |
+| C022 | Scenario exploration | GO | scen.board@1 | 32 / 20 |
 | C023 | Double Diamond | GO |  | 31 / 20 |
 | C024 | Opportunity solution trees | GO |  | 30 / 20 |
 | C025 | Impact mapping | GO |  | 29 / 20 |

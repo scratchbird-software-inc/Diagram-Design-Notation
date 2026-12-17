@@ -17,6 +17,7 @@ import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCau
 import { computeWhys, whysCaption, type WhysKind } from '../../profiles/src/whys.js';
 import { computePdpc, pdpcCaption, pdpcFailureText, type PdpcKind } from '../../profiles/src/pdpc.js';
 import { computeSmap, smapCaption, SMAP_NOTE, SMAP_PER_ROW } from '../../profiles/src/smap.js';
+import { computeScen, scenCaption, type ScenEntry } from '../../profiles/src/scen.js';
 import { computeOkr, okrCaption, okrPeriodText, okrOwnerText, okrStatusText, okrProgressText, type OkrKind } from '../../profiles/src/okr.js';
 import { computeBacklog, backlogCount } from '../../profiles/src/backlog.js';
 import { computeDaily, dailyCount, dailyCaption } from '../../profiles/src/daily.js';
@@ -2023,6 +2024,108 @@ function smapMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
     return [...bandOut, ...linkOut, ...boxOut, ...out];
 }
 /**
+ * scen.board@1 (catalogue C022): one scenario board. The columns (containers of kind baseline or scenario) stand left to right in the order written, each with a header; the entries
+ * (objects) held by a column are its assumptions, measures and narratives. Rows are the labels in order of first appearance, in three groups with a heading each (Assumptions, Measures,
+ * Narratives; entries of no known kind go in a fourth, Other entries); a cell with no entry shows "-". A measure cell of a scenario shows the plain difference from the baseline's measure
+ * on the same row. The rows, the differences, the checks and the caption come from computeScen (the rules are in SCEN-RULES.md). All text is drawn: cells wrap and rows grow. Every number is a
+ * fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-scenario.md. Notes stand to the right.
+ */
+function scenBoard(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, view: LocatedRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), columnsIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const)), columnByKey = new Map(columnsIn.map(c => [key(c), c] as const));
+    const result = computeScen(columnsIn.map(c => { const x = object(metadata(c.definition.record, 'x_scen')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, note: x.note, owner: x.owner, members: memberRecords(c, all).map(m => refKey(m.ref)) }; }),
+        objects.map(n => { const x = object(metadata(n.definition.record, 'x_scen')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, label: x.label, value: x.value, unit: x.unit, text: x.text, note: x.note, owner: x.owner }; }));
+    const LEFT = 32, TOP = 64, LABEL_W = 156, COL_W = 216, GAP = 8, PAD = 8, HEAD_MIN = 48, NAME = 14, NAME_LINE = 18, MAIN = 12, MAIN_LINE = 16, SMALL = 11, SMALL_LINE = 14, ROW_MIN = 32, GROUP_H = 26, ROW_GAP = 4, GROUP_GAP = 12, BLOCK_GAP = 6;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1';
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? columnsIn[0] ?? nodes[0];
+    const left = frame.x + LEFT, top = frame.y + TOP, n = result.columns.length;
+    if (!n || !owner) { for (const e of edges) out.push(e); return [...out, ...nodes]; }
+    const colX = (i: number) => left + LABEL_W + GAP + i * (COL_W + GAP), tableW = LABEL_W + n * (COL_W + GAP), right = left + tableW;
+    const limit = COL_W - 2 * PAD;
+    // The headers: the title, then the tag, the owner and the note in small type.
+    const heads = result.columns.map(c => {
+        const titleLines = wrap(c.title, limit, NAME), details = [c.tag, c.owner ? 'Owner: ' + c.owner : '', c.note].filter(Boolean).flatMap(d => wrap(d, limit, SMALL));
+        return { c, titleLines, details, height: PAD + NAME_LINE * titleLines.length + (details.length ? 4 + SMALL_LINE * details.length : 0) + PAD };
+    });
+    const headH = Math.max(HEAD_MIN, ...heads.map(h => h.height));
+    const marks: ProjectedRecord[] = [], headOut: ProjectedRecord[] = [], entryOut: ProjectedRecord[] = [];
+    heads.forEach((h, i) => {
+        const b = { x: colX(i), y: top, width: COL_W, height: headH }, c = h.c;
+        const prims: Primitive[] = [rounded(b, c.kind === 'baseline' ? '#eff6ff' : c.loose ? '#ffffff' : '#f1f5f9', c.kind === 'baseline' ? slate : line_, 6, c.kind === 'baseline' ? 1.5 : 1, c.loose ? '6 4' : undefined)];
+        h.titleLines.forEach((l, j) => { if (l) prims.push(label(l, b.x + PAD, top + PAD + NAME + NAME_LINE * j, NAME, ink, { 'font-weight': 600 })); });
+        const base = top + PAD + NAME_LINE * h.titleLines.length;
+        h.details.forEach((l, j) => prims.push(label(l, b.x + PAD, base + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .7 })));
+        const description = c.loose ? 'Entries in no column' : `${c.tag || 'Column'} ${i + 1} of ${n}: ${c.title}`;
+        const entry = columnByKey.get(c.key);
+        headOut.push(entry ? changed(entry, b, prims, description) : mark(owner, view, 'scen-loose', b, prims, description));
+    });
+    // The rows. A cell holds blocks: one per entry (a "-" block when it holds none).
+    interface Block { readonly entry: ScenEntry | undefined; readonly main: string[]; readonly diff: string | undefined; readonly details: string[]; readonly height: number }
+    const blockOf = (entry: ScenEntry | undefined, diff: string | undefined): Block => {
+        if (!entry) return { entry, main: ['-'], diff: undefined, details: [], height: MAIN_LINE };
+        const text = [entry.text, entry.group === 'measure' ? entry.unit : ''].filter(Boolean).join(' ') || '-';
+        const main = wrap(text, limit, MAIN), details = [entry.owner ? 'Owner: ' + entry.owner : '', entry.note].filter(Boolean).flatMap(d => wrap(d, limit, SMALL));
+        return { entry, main, diff, details, height: MAIN_LINE * main.length + (diff ? MAIN_LINE : 0) + (details.length ? 4 + SMALL_LINE * details.length : 0) };
+    };
+    let y = top + headH + 8, bottom = top + headH;
+    for (const g of result.groups) {
+        const bar = { x: left, y, width: tableW, height: GROUP_H };
+        marks.push(mark(owner, view, 'scen-group-' + g.id, bar, [rounded(bar, '#e2e8f0', line_, 4, 1), label(g.heading, bar.x + PAD, y + 18, 13, ink, { 'font-weight': 600 })], g.heading));
+        y += GROUP_H + ROW_GAP;
+        const one = g.id === 'other' ? 'Entry' : g.id[0]!.toUpperCase() + g.id.slice(1);
+        g.rows.forEach((row, ri) => {
+            const labelLines = wrap(row.label, LABEL_W - 2 * PAD, MAIN);
+            const cells = row.cells.map(c => c.entries.length ? c.entries.map(e => blockOf(e, c.difference)) : [blockOf(undefined, undefined)]);
+            const heights = cells.map(blocks => 2 * PAD + blocks.reduce((sum, b) => sum + b.height, 0) + BLOCK_GAP * (blocks.length - 1));
+            const height = Math.max(ROW_MIN, 2 * PAD + MAIN_LINE * labelLines.length, ...heights);
+            const lb = { x: left, y, width: LABEL_W, height };
+            marks.push(mark(owner, view, `scen-row-${g.id}-${ri}`, lb, [rounded(lb, '#f8fafc', pale, 4, 1), ...labelLines.map((l, j) => label(l, left + PAD, y + PAD + MAIN + MAIN_LINE * j, MAIN, ink, { 'font-weight': 600 }))], `${one}: ${row.label}`));
+            cells.forEach((blocks, ci) => {
+                const b = { x: colX(ci), y, width: COL_W, height }, empty = !blocks[0]!.entry;
+                const prims: Primitive[] = [rounded(b, '#ffffff', pale, 4, 1)];
+                if (empty) prims.push(label('-', b.x + PAD, y + PAD + MAIN, MAIN, ink, { opacity: .7 }));
+                marks.push(mark(owner, view, `scen-cell-${g.id}-${ri}-${ci}`, b, prims, empty ? `${row.label}: nothing in ${result.columns[ci]!.title}` : `${row.label}: ${result.columns[ci]!.title}`));
+                let cy = y + PAD;
+                for (const block of blocks) {
+                    if (block.entry) {
+                        const bp: Primitive[] = [];
+                        block.main.forEach((l, j) => { if (l) bp.push(label(l, b.x + PAD, cy + MAIN + MAIN_LINE * j, MAIN, ink)); });
+                        let c = cy + MAIN_LINE * block.main.length;
+                        if (block.diff) { bp.push(label(block.diff, b.x + PAD, c + MAIN, MAIN, ink, { 'font-weight': 600 })); c += MAIN_LINE; }
+                        block.details.forEach((l, j) => bp.push(label(l, b.x + PAD, c + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .7 })));
+                        const eb = { x: b.x, y: cy, width: COL_W, height: block.height };
+                        const e = byKey.get(block.entry.key);
+                        const description = `${one}${block.entry.label ? ' ' + block.entry.label : ''}: ${block.main.join(' ')}${block.diff ? ', difference from the baseline ' + block.diff : ''}`;
+                        if (e) entryOut.push(changed(e, eb, bp, description));
+                    }
+                    cy += block.height + BLOCK_GAP;
+                }
+            });
+            y += height + ROW_GAP; bottom = y - ROW_GAP;
+        });
+        y += GROUP_GAP - ROW_GAP;
+    }
+    const caption = scenCaption(result.scenarios, result.assumptions, result.measures), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'scen-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...headOut, ...marks, ...entryOut, ...out];
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -3836,6 +3939,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(irelDiagram(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'smap.map@1')
         return { entries: resolvedText(smapMap(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'scen.board@1')
+        return { entries: resolvedText(scenBoard(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'okr.tree@1')
         return { entries: resolvedText(okrTree(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'burndown.chart@1')
