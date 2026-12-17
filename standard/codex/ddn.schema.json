@@ -12562,6 +12562,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "smap.map@1",
             "okr.tree@1",
             "burndown.chart@1",
             "dod.sheet@1",
@@ -43481,6 +43482,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "smap.map@1",
             "okr.tree@1",
             "burndown.chart@1",
             "dod.sheet@1",
@@ -48321,6 +48323,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "smap.map@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_smap.map@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -62403,6 +62444,9 @@
         },
         "x_okr": {
           "$ref": "#/$defs/meta_x_okr_object"
+        },
+        "x_smap": {
+          "$ref": "#/$defs/meta_x_smap_objective"
         }
       },
       "required": [],
@@ -63482,6 +63526,9 @@
         },
         "x_okr": {
           "$ref": "#/$defs/partial_meta_x_okr_object"
+        },
+        "x_smap": {
+          "$ref": "#/$defs/partial_meta_x_smap_objective"
         }
       },
       "required": [],
@@ -94988,6 +95035,9 @@
         },
         "x_force": {
           "$ref": "#/$defs/meta_x_force_container"
+        },
+        "x_smap": {
+          "$ref": "#/$defs/meta_x_smap_perspective"
         }
       },
       "required": [],
@@ -95067,6 +95117,9 @@
         },
         "x_force": {
           "$ref": "#/$defs/partial_meta_x_force_container"
+        },
+        "x_smap": {
+          "$ref": "#/$defs/partial_meta_x_smap_perspective"
         }
       },
       "required": [],
@@ -195811,6 +195864,9 @@
         },
         "x_irel": {
           "$ref": "#/$defs/meta_x_irel_influence"
+        },
+        "x_smap": {
+          "$ref": "#/$defs/meta_x_smap_hypothesis"
         }
       },
       "required": [],
@@ -195839,6 +195895,9 @@
         },
         "x_irel": {
           "$ref": "#/$defs/partial_meta_x_irel_influence"
+        },
+        "x_smap": {
+          "$ref": "#/$defs/partial_meta_x_smap_hypothesis"
         }
       },
       "required": [],
@@ -232128,6 +232187,122 @@
           "minLength": 1
         },
         "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_smap.map@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_smap_perspective": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_smap_perspective": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_smap_objective": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_smap_objective": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_smap_hypothesis": {
+      "type": "object",
+      "properties": {
+        "hypothesis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strength": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_smap_hypothesis": {
+      "type": "object",
+      "properties": {
+        "hypothesis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strength": {
           "type": "string",
           "minLength": 1
         }

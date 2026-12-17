@@ -2208,6 +2208,18 @@
       "name": "OKR tree",
       "summary": "Shows objectives, their measurable key results and initiatives, with the progress of each result.",
       "third": "sketch"
+    },
+    {
+      "id": "smap.map@1",
+      "title": "How we grow the neighbourhood bakery",
+      "entry": "examples/basics/171-strategy-map.ddn",
+      "view": "map",
+      "svg": "gallery/profiles/smap-map-1.svg",
+      "description": "smap.map@1: objectives placed in named perspectives, joined by arrows that are the author's own hypotheses, never proven causes.",
+      "audience": "proc",
+      "name": "Strategy map",
+      "summary": "Shows objectives in perspectives and the author's beliefs about which ones help the others.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4725,6 +4737,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-170-okr.ddn.svg"
+    },
+    {
+      "id": "examples-basics-171-strategy-map.ddn",
+      "entry": "examples/basics/171-strategy-map.ddn",
+      "title": "How we grow the neighbourhood bakery",
+      "views": [
+        {
+          "id": "map",
+          "title": "How we grow the neighbourhood bakery",
+          "profile": "smap.map@1",
+          "elements": 11,
+          "relations": 7
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-171-strategy-map.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8506,10 +8533,10 @@
     }
   ],
   "counts": {
-    "profiles": 184,
+    "profiles": 185,
     "sheets": 9,
-    "entries": 224,
-    "views": 536,
+    "entries": 225,
+    "views": 537,
     "audiences": 7
   },
   "audiences": [

@@ -477,6 +477,7 @@ RENDERING = [
         ('rendering-dod.md', 'dod', 'Definition of Done sheet: a header band with the version and the increment, then columns of cards for scope, criteria and evidence, with links from evidence and scope to the criteria they support.'),
         ('rendering-burndown.md', 'burndown', 'Burndown chart: a plot of the work remaining on each day against the author\'s own ideal line, with the axis rule, the points, the legend and the day count.'),
         ('rendering-okr.md', 'okr', 'OKR tree: a review-period band, the objectives in a row, and under each its key results with the one linear progress formula and its initiatives.'),
+        ('rendering-strategy-map.md', 'strategy-map', 'Strategy map: perspective bands stacked top to bottom, the objectives inside them, and the arrows that are the author\'s own hypotheses.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),

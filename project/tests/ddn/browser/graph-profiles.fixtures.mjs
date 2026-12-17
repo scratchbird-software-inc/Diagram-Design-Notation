@@ -49,6 +49,7 @@ export function createGraphFixture(profile) {
     if (profile === 'retro.board@1') { definitions[0].metadata = { x_retro: { kind: 'contribution' } }; definitions[1].metadata = { x_retro: { kind: 'prompt' } }; }
     if (profile === 'daily.board@1') { definitions[0].metadata = { x_daily: { kind: 'impediment', status: 'open', raised: 'Day 1' } }; definitions[1].metadata = { x_daily: { kind: 'work' } }; }
     if (profile === 'okr.tree@1') { definitions[0].metadata = { x_okr: { kind: 'objective', owner: 'Team' } }; definitions[1].metadata = { x_okr: { kind: 'result', start: 0, current: 5, target: 10 } }; }
+    if (profile === 'smap.map@1') { const second = { ...definitions[1], id: 'node-3', name: 'objective 2', metadata: { x_smap: { kind: 'objective' } } }; definitions[0].metadata = { x_smap: { kind: 'perspective' } }; definitions[1].metadata = { x_smap: { kind: 'objective', owner: 'Team' } }; definitions[0].members = [ref(definitions[1].id), ref(second.id)]; definitions.push(second); }
     if (profile === 'pdpc.chart@1') { definitions[0].metadata = { x_pdpc: { kind: 'objective' } }; definitions[1].metadata = { x_pdpc: { kind: 'step' } }; }
     nodes = [...definitions];
     if (contract.projection === 'sequence') { definitions = nodes = nodes.slice(0, 3); const participants = nodes.filter(node => node.role !== 'msc.hmscref'); addEdge(participants[0], participants[1], 'uml.message', { x_message: { sort: 'synch', seq: '1' } }); addEdge(participants[1], participants[0], 'uml.message', { x_message: { sort: 'reply', seq: '2' } }); }
@@ -58,6 +59,7 @@ export function createGraphFixture(profile) {
         const source = nodes.find(n => relation.source_roles.includes(n.role)), target = nodes.find(n => relation.target_roles.includes(n.role) && n !== source) ?? nodes.find(n => relation.target_roles.includes(n.role));
         if (source && target && (source !== target || relation.self_allowed)) { const edge = addEdge(source, target, relation.role); if (profile === 'erd.crowfoot@1') edge.properties = { source_mark: 'one', target_mark: 'zeromany' }; }
     }
+    if (profile === 'smap.map@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_smap: { hypothesis: 'supplied belief' } };
     if (contract.projection === 'chen') {
         nodes.forEach((node, i) => { const field = { id: 'field-' + i, name: 'identifier ' + i, category: 'element', role: 'field', content: { parent: ref(node.id), ordinal: 0 }, metadata: { x_chen: { key: true } } }; node.members = [ref(field.id)]; definitions.push(field); });
     }
