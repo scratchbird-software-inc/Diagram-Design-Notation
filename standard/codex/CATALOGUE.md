@@ -85,7 +85,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C039 | Process decision program charts | GO | pdpc.chart@1 | 30 / 21 |
 | C040 | Product backlog | GO | backlog.list@1 | 30 / 20 |
 | C041 | Sprint planning and backlog | GO | backlog.list@1 | 34 / 23 |
-| C042 | Daily progress inspection | GO | daily.board@1 | 35 / 23 |
+| C042 | Daily progress inspection | GO | daily.board@1, burndown.chart@1 | 35 / 23 |
 | C043 | Sprint review | GO | review.sheet@1 | 30 / 21 |
 | C044 | Retrospectives | GO | retro.board@1 | 38 / 28 |
 | C045 | Definition of Done and increment evidence | GO | dod.sheet@1 | 28 / 19 |

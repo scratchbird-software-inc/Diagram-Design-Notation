@@ -94,6 +94,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'review.sheet@1': ['review'],
     'retro.board@1': ['retro'],
     'dod.sheet@1': ['dod'],
+    'burndown.chart@1': ['burndown'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -362,6 +363,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'dod': {
             rect(6,2,108,12,colours[0]!,3);[6,46,86].forEach((x,i)=>{rect(x,20,28,70,muted,3);line(x+3,26,x+25,26,muted,1.2);rect(x+3,32,22,18,colours[(i+1)%4]!,3);if(i!==2)rect(x+3,56,22,18,colours[(i+2)%4]!,3);});path('M50,38L53,41L58,35',colours[2]!,1.5);line(34,41,43,41,muted,1);line(74,41,83,41,muted,1);
+            break;
+        }
+        case 'burndown': {
+            line(10,6,10,86,muted,1);line(10,86,114,86,muted,1);line(10,22,114,86,muted,1.2);path('M10,22L24,28L38,40L52,44L66,60L80,66L94,76L108,82',colours[0]!,2);[[24,28],[52,44],[80,66],[108,82]].forEach(([x,y])=>circle(x!,y!,2.5,colours[0]!,true));
             break;
         }
         case 'backlog': {

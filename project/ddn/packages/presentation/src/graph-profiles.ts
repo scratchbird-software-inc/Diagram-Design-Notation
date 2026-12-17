@@ -21,6 +21,8 @@ import { computeDaily, dailyCount, dailyCaption } from '../../profiles/src/daily
 import { computeReview, reviewCount, reviewCaption, REVIEW_LINKS } from '../../profiles/src/review.js';
 import { computeRetro, retroCount, retroCaption, RETRO_LINKS } from '../../profiles/src/retro.js';
 import { computeDod, dodCount, dodCaption, DOD_LINKS } from '../../profiles/src/dod.js';
+import { computeBurndown, burndownCaption } from '../../profiles/src/burndown.js';
+import { numberLabel, pointsPath, colors } from './data-common.js';
 import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles/src/irel.js';
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES, type ForceSide } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS, type A3Section, type A3Kind } from '../../profiles/src/a3.js';
@@ -2362,6 +2364,87 @@ function dodSheet(entries: readonly ProjectedRecord[], all: readonly LocatedReco
     return [...out, ...columnOut, ...linkOut, ...cardOut, captionOut, ...noteOut];
 }
 /**
+ * burndown.chart@1 (added to catalogue entry C042): one plot of the work remaining on each day of a sprint, from numbers the author wrote. One element (object)
+ * for each day, in the order written, evenly spaced along the horizontal axis; the remaining series is a solid line with a point and its number at each day, the
+ * ideal series is a dashed line. The axis, the day labels and the checks come from computeBurndown (the rules are in BURNDOWN-RULES.md); every other number is a
+ * fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in rendering-burndown.md. The grid,
+ * the tick labels, the line colour and the label sizes are those of the line chart (data-charts.ts, via data-common.ts). Nothing here forecasts, extends or
+ * smooths anything: a day with no valid remaining leaves a gap. Notes stand to the right.
+ */
+function burndownChart(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_burndown')), key = (e: ProjectedRecord) => refKey(e.definition.ref);
+    const result = computeBurndown(objects.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), day: x.day, remaining: x.remaining, ideal: x.ideal }; }), options.unit, options.sprint);
+    const SLOT = 56, MIN_W = 280, H = 240, AXIS_W = 56, PLOT_TOP = 58, LEGEND_GAP = 16, SAMPLE = 24, R = 4;
+    const ink = '#1e293b', grid = '#e2e8f0', axisColour = '#64748b', pale = '#f8fafc', line_ = '#94a3b8', blue = colors[0]!;
+    const cut = (text: string, limit: number, size: number): string => { let shown = text; while (shown.length > 1 && graphLabelBounds(shown, 0, 0, size).width > limit) shown = shown.slice(0, -2) + '…'; return shown; };
+    const left = frame.x + 20, top = frame.y + 64, n = result.days.length, W = Math.max(MIN_W, SLOT * n), slot = W / Math.max(1, n);
+    const PX = left + AXIS_W, plotTop = top + PLOT_TOP, plotBottom = plotTop + H, plotRight = PX + W;
+    const yOf = (value: number) => plotBottom - value / result.max * H, xOf = (index: number) => PX + (index + .5) * slot;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    // The legend: a sample line and a word for each series drawn, right-aligned to the right end of the plot; "Ideal" only when some ideal value is plotted.
+    const hasIdeal = result.days.some(d => d.ideal !== undefined);
+    const words = hasIdeal ? ['Remaining', 'Ideal'] : ['Remaining'], widths = words.map(w => SAMPLE + 6 + graphLabelBounds(w, 0, 0, 12).width);
+    const legendW = widths.reduce((a, b) => a + b, 0) + LEGEND_GAP * (words.length - 1);
+    // The plot: horizontal grid lines and tick labels (one for each tick), the two axes, the unit above the vertical axis and the day labels.
+    const plot: Primitive[] = [];
+    result.ticks.forEach(tick => {
+        const y = yOf(tick);
+        if (tick > 0) plot.push(path(`M${PX},${y}H${plotRight}`, 'none', grid, 1));
+        plot.push(label(numberLabel(tick), PX - 6, y + 4, 10, ink, { 'text-anchor': 'end' }));
+    });
+    plot.push(path(`M${PX},${plotTop}V${plotBottom}H${plotRight}`, 'none', axisColour, 1.5));
+    if (result.unit) plot.push(label(cut(result.unit, W, 12), PX, top + 40, 12, ink));
+    if (!n) plot.push(label('No days written', PX + W / 2, plotTop + H / 2, 14, ink, { 'text-anchor': 'middle', opacity: .7 }));
+    out.push(mark(owner, view, 'burndown-plot', { x: left, y: top, width: AXIS_W + W, height: PLOT_TOP + H + 24 }, plot, `Work remaining${result.unit ? ' in ' + result.unit : ''}, axis from 0 to ${numberLabel(result.max)}`));
+    // The series: one path for each run of days next to each other that have a value; nothing joins two runs, and nothing is added before the first or after the last.
+    const runs = (pick: (d: (typeof result.days)[number]) => number | undefined): number[][] => {
+        const found: number[][] = []; let run: number[] = [];
+        result.days.forEach((d, i) => { if (pick(d) !== undefined) run.push(i); else { if (run.length) found.push(run); run = []; } });
+        if (run.length) found.push(run);
+        return found;
+    };
+    const idealPrims: Primitive[] = runs(d => d.ideal).map(run => run.length > 1
+        ? path(pointsPath(run.map(i => [xOf(i), yOf(result.days[i]!.ideal!)] as const)), 'none', axisColour, 2, '6 4')
+        : line([xOf(run[0]!) - 4, yOf(result.days[run[0]!]!.ideal!)], [xOf(run[0]!) + 4, yOf(result.days[run[0]!]!.ideal!)], axisColour, 2));
+    if (idealPrims.length) out.push(mark(owner, view, 'burndown-ideal', { x: PX, y: plotTop, width: W, height: H }, idealPrims, 'Ideal line, as written'));
+    const remainingPrims: Primitive[] = runs(d => d.remaining).filter(run => run.length > 1).map(run => path(pointsPath(run.map(i => [xOf(i), yOf(result.days[i]!.remaining!)] as const)), 'none', blue, 2.5));
+    if (remainingPrims.length) out.push(mark(owner, view, 'burndown-remaining', { x: PX, y: plotTop, width: W, height: H }, remainingPrims, 'Remaining line'));
+    // The days: the point and the number of the remaining series, and the day label under the axis; one item for each element, as wide as its slot.
+    const byKey = new Map(objects.map(o => [key(o), o] as const));
+    result.days.forEach((d, i) => {
+        const node = byKey.get(d.key); if (!node) return;
+        const x = xOf(i), prims: Primitive[] = [];
+        if (d.remaining !== undefined) {
+            const y = yOf(d.remaining);
+            prims.push(oval({ x: x - R, y: y - R, width: 2 * R, height: 2 * R }, blue, '#ffffff', 1.5), label(String(d.remaining), x, y - 9, 11, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
+        }
+        if (d.label) prims.push(label(cut(d.label, slot - 4, 10), x, plotBottom + 18, 10, ink, { 'text-anchor': 'middle' }));
+        out.push(changed(node, { x: PX + i * slot, y: plotTop, width: slot, height: H + 24 }, prims, `Day ${d.label || '(no label)'}: ${d.remaining === undefined ? 'no remaining value' : d.remaining + (result.unit ? ' ' + result.unit : '') + ' remaining'}${d.ideal === undefined ? '' : ', ideal ' + d.ideal}`));
+    });
+    // The legend and the caption.
+    const legend: Primitive[] = []; let lx = plotRight - legendW;
+    words.forEach((w, i) => {
+        legend.push(i === 0 ? line([lx, top + 12], [lx + SAMPLE, top + 12], blue, 2.5) : line([lx, top + 12], [lx + SAMPLE, top + 12], axisColour, 2, '6 4'), label(w, lx + SAMPLE + 6, top + 16, 12, ink));
+        lx += widths[i]! + LEGEND_GAP;
+    });
+    if (result.sprint) legend.push(label(cut(result.sprint, Math.max(W - legendW - 16, 40), 14), PX, top + 16, 14, ink, { 'font-weight': 700 }));
+    out.push(mark(owner, view, 'burndown-legend', { x: PX, y: top, width: W, height: 24 }, legend, 'Legend: ' + words.join(', ') + (result.sprint ? '; ' + result.sprint : '')));
+    const caption = burndownCaption(result.count), strip = { x: left, y: plotBottom + 34, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'burndown-summary', strip, [rounded(strip, pale, line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: plotRight + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+/**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
  * estimate (graphLabelBounds), so each program can compute the same picture; the formulas are in rendering-kanban.md.
@@ -3501,6 +3584,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'irel.diagram@1')
         return { entries: resolvedText(irelDiagram(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'burndown.chart@1')
+        return { entries: resolvedText(burndownChart(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'dod.sheet@1')
         return { entries: resolvedText(dodSheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'retro.board@1')
