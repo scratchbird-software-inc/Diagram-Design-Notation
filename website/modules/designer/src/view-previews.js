@@ -86,6 +86,7 @@ const profiles = {
     'eightd.report@1': ['eightd'],
     'whys.tree@1': ['whys'],
     'irel.diagram@1': ['irel'],
+    'smap.map@1': ['smap'],
     'pdpc.chart@1': ['pdpc'],
     'backlog.list@1': ['backlog'],
     'daily.board@1': ['daily'],
@@ -575,6 +576,14 @@ function preview(document, example) {
             rect(48, 26, 24, 38, muted, 3);
             [[4, 8], [4, 38], [4, 68]].forEach(([x, y], i) => { rect(x, y, 30, 18, colours[0], 2); arrow(34, y + 9, 48, 45); });
             [[86, 20], [86, 56]].forEach(([x, y]) => { rect(x, y, 30, 18, colours[1], 2); arrow(86, y + 9, 72, 45); });
+            break;
+        }
+        case 'smap': {
+            rect(4, 6, 112, 34, muted, 3);
+            rect(4, 50, 112, 34, muted, 3);
+            [[12, 12], [76, 12], [44, 56]].forEach(([x, y], i) => rect(x, y, 32, 22, colours[i % 4], 3));
+            arrow(28, 34, 52, 56);
+            arrow(92, 34, 72, 56);
             break;
         }
         case 'irel': {
