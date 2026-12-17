@@ -75,3 +75,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Burndown chart (added with `burndown.chart@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.burndown.chart@1.name` and `.summary` ("Courbe d’avancement (burndown)", "Burndown-Diagramm", "Gráfico de burndown", "バーンダウンチャート" are the drafter's choices), and the changed counts `c.5acb3735` and `c.4d720d4d` (185 profiles) and `c.92bf888b` / `c.705522e9` (931 test cases). The words drawn inside the picture (`Remaining`, `Ideal`, `No days written`, `n days`) are fixed English words: DDN cannot yet translate words drawn inside a picture (the same open point as for the earlier boards).
+
+**OKR tree (added with `okr.tree@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.okr.tree@1.name` and `.summary` ("Arbre d’objectifs et résultats clés (OKR)", "OKR-Baum", "Árbol de OKR", "OKRツリー" are the drafter's choices), and the changed counts `c.e995c6b7` and `c.f91afdc8` (186 profiles) and `c.650c1164` / `c.2dcaef7e` (952 test cases). The words drawn inside the picture (`Review period:`, `Owner:`, `Status:`, `Progress:`, `start`, `now`, `target`, the caption words) are fixed English words: DDN cannot yet translate words drawn inside a picture (the same open point as for the earlier types), and no new mechanism was built for it.
