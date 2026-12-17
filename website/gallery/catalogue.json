@@ -2196,6 +2196,18 @@
       "name": "Burndown chart",
       "summary": "Shows the work left on each day of a sprint against the ideal line.",
       "third": "sketch"
+    },
+    {
+      "id": "okr.tree@1",
+      "title": "Shop team goals",
+      "entry": "examples/basics/170-okr.ddn",
+      "view": "okr",
+      "svg": "gallery/profiles/okr-tree-1.svg",
+      "description": "okr.tree@1: objectives with their measurable key results and initiatives, the owners, the review period and the progress of each key result by one stated formula.",
+      "audience": "proc",
+      "name": "OKR tree",
+      "summary": "Shows objectives, their measurable key results and initiatives, with the progress of each result.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4698,6 +4710,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-169-burndown.ddn.svg"
+    },
+    {
+      "id": "examples-basics-170-okr.ddn",
+      "entry": "examples/basics/170-okr.ddn",
+      "title": "Shop team goals",
+      "views": [
+        {
+          "id": "okr",
+          "title": "Shop team goals",
+          "profile": "okr.tree@1",
+          "elements": 9,
+          "relations": 7
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-170-okr.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8479,10 +8506,10 @@
     }
   ],
   "counts": {
-    "profiles": 183,
+    "profiles": 184,
     "sheets": 9,
-    "entries": 223,
-    "views": 535,
+    "entries": 224,
+    "views": 536,
     "audiences": 7
   },
   "audiences": [
