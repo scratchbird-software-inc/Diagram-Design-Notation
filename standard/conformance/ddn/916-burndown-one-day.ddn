@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Day d1"
+        metadata
+            x_burndown
+                day "1"
+                remaining 12
+                ideal 12
+
+view "view" as "burndown.chart@1"
+    with
+        id "view"
+        title "One day: one point in the middle of a plot 280 wide, no line, the caption says 1 day"
+        selection
+            include
+                item
+                    id "conf::d1"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

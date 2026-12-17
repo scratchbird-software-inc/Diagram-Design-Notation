@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Day d1"
+        metadata
+            x_burndown
+                day "1"
+                remaining 12
+                ideal 12
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Day d2"
+        metadata
+            x_burndown
+                day "2"
+                remaining 10
+                ideal 9
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Day d3"
+        metadata
+            x_burndown
+                day "3"
+                remaining 9
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Day d4"
+        metadata
+            x_burndown
+                day "4"
+                remaining 6
+                ideal 4
+
+element "conf::d5" as "object"
+    with
+        id "conf::d5"
+        title "Day d5"
+        metadata
+            x_burndown
+                day "5"
+                remaining 3
+
+element "conf::d6" as "object"
+    with
+        id "conf::d6"
+        title "Day d6"
+        metadata
+            x_burndown
+                day "6"
+                remaining 1
+                ideal 0
+
+element "conf::d7" as "object"
+    with
+        id "conf::d7"
+        title "Day d7"
+        metadata
+            x_burndown
+                day "7"
+                remaining 0
+                ideal 0
+
+view "view" as "burndown.chart@1"
+    with
+        id "view"
+        title "Ideal values on some days only are a warning: the dashed line is drawn in runs and a single value is a short dash"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+                item
+                    id "conf::d6"
+                item
+                    id "conf::d7"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

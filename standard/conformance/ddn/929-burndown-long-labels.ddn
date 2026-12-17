@@ -1,0 +1,158 @@
+version ddn-next-1
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Day d1"
+        metadata
+            x_burndown
+                day "Monday the first"
+                remaining 24
+                ideal 24
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Day d2"
+        metadata
+            x_burndown
+                day "Tue"
+                remaining 22
+                ideal 22
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Day d3"
+        metadata
+            x_burndown
+                day "Wednesday"
+                remaining 20
+                ideal 20
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Day d4"
+        metadata
+            x_burndown
+                day "Thursday the fourth"
+                remaining 18
+                ideal 18
+
+element "conf::d5" as "object"
+    with
+        id "conf::d5"
+        title "Day d5"
+        metadata
+            x_burndown
+                day "5"
+                remaining 16
+                ideal 16
+
+element "conf::d6" as "object"
+    with
+        id "conf::d6"
+        title "Day d6"
+        metadata
+            x_burndown
+                day "6"
+                remaining 14
+                ideal 14
+
+element "conf::d7" as "object"
+    with
+        id "conf::d7"
+        title "Day d7"
+        metadata
+            x_burndown
+                day "Weekend"
+                remaining 12
+                ideal 12
+
+element "conf::d8" as "object"
+    with
+        id "conf::d8"
+        title "Day d8"
+        metadata
+            x_burndown
+                day "8"
+                remaining 10
+                ideal 10
+
+element "conf::d9" as "object"
+    with
+        id "conf::d9"
+        title "Day d9"
+        metadata
+            x_burndown
+                day "9"
+                remaining 8
+                ideal 8
+
+element "conf::d10" as "object"
+    with
+        id "conf::d10"
+        title "Day d10"
+        metadata
+            x_burndown
+                day "The tenth working day"
+                remaining 6
+                ideal 6
+
+element "conf::d11" as "object"
+    with
+        id "conf::d11"
+        title "Day d11"
+        metadata
+            x_burndown
+                day "11"
+                remaining 4
+                ideal 4
+
+element "conf::d12" as "object"
+    with
+        id "conf::d12"
+        title "Day d12"
+        metadata
+            x_burndown
+                day "12"
+                remaining 2
+                ideal 2
+
+view "view" as "burndown.chart@1"
+    with
+        id "view"
+        title "A day label longer than its slot is cut with an ellipsis; the narrow slots of a long sprint do not overlap"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+                item
+                    id "conf::d6"
+                item
+                    id "conf::d7"
+                item
+                    id "conf::d8"
+                item
+                    id "conf::d9"
+                item
+                    id "conf::d10"
+                item
+                    id "conf::d11"
+                item
+                    id "conf::d12"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

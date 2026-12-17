@@ -1,0 +1,134 @@
+version ddn-next-1
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Day d1"
+        metadata
+            x_burndown
+                day "1"
+                remaining 40
+                ideal 40
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Day d2"
+        metadata
+            x_burndown
+                day "2"
+                remaining 38
+                ideal 36
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Day d3"
+        metadata
+            x_burndown
+                day "3"
+                remaining 35
+                ideal 32
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Day d4"
+        metadata
+            x_burndown
+                day "4"
+                remaining 36
+                ideal 28
+
+element "conf::d5" as "object"
+    with
+        id "conf::d5"
+        title "Day d5"
+        metadata
+            x_burndown
+                day "5"
+                remaining 28
+                ideal 24
+
+element "conf::d6" as "object"
+    with
+        id "conf::d6"
+        title "Day d6"
+        metadata
+            x_burndown
+                day "6"
+                remaining 22
+                ideal 20
+
+element "conf::d7" as "object"
+    with
+        id "conf::d7"
+        title "Day d7"
+        metadata
+            x_burndown
+                day "7"
+                remaining 17
+                ideal 16
+
+element "conf::d8" as "object"
+    with
+        id "conf::d8"
+        title "Day d8"
+        metadata
+            x_burndown
+                day "8"
+                remaining 9
+                ideal 12
+
+element "conf::d9" as "object"
+    with
+        id "conf::d9"
+        title "Day d9"
+        metadata
+            x_burndown
+                day "9"
+                remaining 4
+                ideal 8
+
+element "conf::d10" as "object"
+    with
+        id "conf::d10"
+        title "Day d10"
+        metadata
+            x_burndown
+                day "10"
+                remaining 0
+                ideal 4
+
+view "view" as "burndown.chart@1"
+    with
+        id "view"
+        title "A ten-day sprint with the remaining and the ideal series: the axis goes from 0 to 40 in steps of 10, the points and their numbers lie where the numbers say, the ideal line is dashed, the caption says 10 days"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+                item
+                    id "conf::d6"
+                item
+                    id "conf::d7"
+                item
+                    id "conf::d8"
+                item
+                    id "conf::d9"
+                item
+                    id "conf::d10"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

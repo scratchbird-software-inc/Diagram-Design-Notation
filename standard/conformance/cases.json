@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 913,
+ "count": 931,
  "cases": [
   {
    "name": "001-card-short",
@@ -7316,6 +7316,150 @@
     "rendering-dod"
    ],
    "items": 19
+  },
+  {
+   "name": "914-burndown-full",
+   "title": "A ten-day sprint with the remaining and the ideal series: the axis goes from 0 to 40 in steps of 10, the points and their numbers lie where the numbers say, the ideal line is dashed, the caption says 10 days",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 16
+  },
+  {
+   "name": "915-burndown-no-ideal",
+   "title": "A chart with no ideal series: one solid line, and the legend names only Remaining",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 11
+  },
+  {
+   "name": "916-burndown-one-day",
+   "title": "One day: one point in the middle of a plot 280 wide, no line, the caption says 1 day",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 6
+  },
+  {
+   "name": "917-burndown-goes-up",
+   "title": "The remaining numbers go up on day 3: drawn as written, no diagnostic",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 10
+  },
+  {
+   "name": "918-burndown-bad-remaining",
+   "title": "A remaining that is not a number is an error and the day is not plotted: the line has a gap and nothing is interpolated",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 11
+  },
+  {
+   "name": "919-burndown-negative",
+   "title": "A negative number is an error and is not plotted, whether it is a remaining or an ideal value",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 10
+  },
+  {
+   "name": "920-burndown-no-day",
+   "title": "A day with no label is a warning while drafting and an error in a review; it is still plotted and its slot has no label",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 8
+  },
+  {
+   "name": "921-burndown-empty",
+   "title": "A chart with no days is a warning: the empty plot says No days written and the caption says 0 days",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 5
+  },
+  {
+   "name": "922-burndown-duplicate",
+   "title": "Two days with the same label are a warning; both are plotted in the order written",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 9
+  },
+  {
+   "name": "923-burndown-partial-ideal",
+   "title": "Ideal values on some days only are a warning: the dashed line is drawn in runs and a single value is a short dash",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 13
+  },
+  {
+   "name": "924-burndown-future",
+   "title": "Days still to come have no remaining: they are not plotted, they are not an error, and their ideal values are still drawn",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 12
+  },
+  {
+   "name": "925-burndown-large",
+   "title": "Large numbers: the largest is 1234, so the step is 500 and the axis goes to 1500; the numbers are shown as written",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 11
+  },
+  {
+   "name": "926-burndown-zero",
+   "title": "Every number is zero: the step is 1 and the axis goes from 0 to 1; the points lie on the bottom line",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 9
+  },
+  {
+   "name": "927-burndown-decimal",
+   "title": "Small numbers: the largest is 0.3, so the step is 0.1 and the axis goes to 0.3; the tick labels are the numbers as written",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 9
+  },
+  {
+   "name": "928-burndown-unit",
+   "title": "A unit label is drawn as written above the vertical axis; with no sprint label the header row holds only the legend",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 11
+  },
+  {
+   "name": "929-burndown-long-labels",
+   "title": "A day label longer than its slot is cut with an ellipsis; the narrow slots of a long sprint do not overlap",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 18
+  },
+  {
+   "name": "930-burndown-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 12
+  },
+  {
+   "name": "931-burndown-dark",
+   "title": "The burndown chart under the night theme",
+   "rules": [
+    "rendering-burndown"
+   ],
+   "items": 16
   }
  ]
 }

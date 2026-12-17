@@ -1,0 +1,73 @@
+version ddn-next-1
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Day d1"
+        metadata
+            x_burndown
+                day "1"
+                remaining 20
+                ideal 20
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Day d2"
+        metadata
+            x_burndown
+                day "2"
+                remaining 16
+                ideal 15
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Day d3"
+        metadata
+            x_burndown
+                day "3"
+                remaining 11
+                ideal 10
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Day d4"
+        metadata
+            x_burndown
+                day "4"
+                remaining 7
+                ideal 5
+
+element "conf::d5" as "object"
+    with
+        id "conf::d5"
+        title "Day d5"
+        metadata
+            x_burndown
+                day "5"
+                remaining 2
+                ideal 0
+
+view "view" as "burndown.chart@1"
+    with
+        id "view"
+        title "A unit label is drawn as written above the vertical axis; with no sprint label the header row holds only the legend"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+        projection
+            options
+                unit "hours"
+        background
+            color "#ffffff"

@@ -1,0 +1,21 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this sprint yet"
+
+view "view" as "burndown.chart@1"
+    with
+        id "view"
+        title "A chart with no days is a warning: the empty plot says No days written and the caption says 0 days"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"
