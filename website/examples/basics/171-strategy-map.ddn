@@ -1,0 +1,67 @@
+version ddn-next-1
+
+view map as smap.map@1
+    with
+        id "map"
+        title "How we grow the neighbourhood bakery"
+    element Finance as container : Money
+        with
+            metadata.x_smap.kind perspective
+        element Revenue as object : Grow shop revenue
+            with
+                metadata.x_smap.kind objective
+                metadata.x_smap.owner "Maria"
+        element Costs as object : Keep waste low
+            with
+                metadata.x_smap.kind objective
+                metadata.x_smap.owner "Tom"
+    element Customers as container : Customers
+        with
+            metadata.x_smap.kind perspective
+        element Loyal as object : More repeat customers
+            with
+                metadata.x_smap.kind objective
+                metadata.x_smap.note "Measured by the loyalty card"
+        element Reach as object : Be known in the street
+            with
+                metadata.x_smap.kind objective
+    element Process as container : Daily work
+        with
+            metadata.x_smap.kind perspective
+        element Fresh as object : Bake to order
+            with
+                metadata.x_smap.kind objective
+                metadata.x_smap.owner "Sam"
+        element Quick as object : Serve in under two minutes
+            with
+                metadata.x_smap.kind objective
+    element People as container : Team
+        with
+            metadata.x_smap.kind perspective
+        element Skills as object : Train every baker on the new oven
+            with
+                metadata.x_smap.kind objective
+                metadata.x_smap.owner "Priya"
+    connect Loyal to Revenue as sysml.trace
+        with
+            metadata.x_smap.hypothesis "Regulars spend more"
+            metadata.x_smap.strength "strong"
+    connect Reach to Loyal as sysml.trace
+        with
+            metadata.x_smap.hypothesis "People who know us come back"
+    connect Fresh to Loyal as sysml.trace
+        with
+            metadata.x_smap.hypothesis "Fresh bread brings people back"
+            metadata.x_smap.strength "medium"
+    connect Fresh to Costs as sysml.trace
+        with
+            metadata.x_smap.hypothesis "Less is left over"
+    connect Quick to Reach as sysml.trace
+        with
+            metadata.x_smap.hypothesis "Queues put people off"
+    connect Skills to Fresh as sysml.trace
+        with
+            metadata.x_smap.hypothesis "The new oven needs skill"
+    connect Skills to Quick as sysml.trace
+        with
+            metadata.x_smap.hypothesis "Trained bakers work faster"
