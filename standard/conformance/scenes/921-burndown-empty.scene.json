@@ -1,0 +1,388 @@
+{
+ "case": "921-burndown-empty",
+ "title": "A chart with no days is a warning: the empty plot says No days written and the caption says 0 days",
+ "rules": [
+  "rendering-burndown"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1105.824,
+    "height": 486
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1105.824,
+      "height": 486
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / burndown.chart@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A chart with no days is a warning: the empty plot says No days written and the caption says 0 days",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,456H1085.824",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "burndown.chart@1",
+       "x": 20,
+       "y": 474,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 336,
+    "height": 322
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "0",
+       "x": 70,
+       "y": 366,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M76,122H356",
+     "paint": {
+      "fill": "none",
+      "stroke": "#e2e8f0",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 70,
+       "y": 126,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M76,122V362H356",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "story points",
+       "x": 76,
+       "y": 104,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "No days written",
+       "x": 216,
+       "y": 242,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "opacity": 0.7
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 76,
+    "y": 64,
+    "width": 280,
+    "height": 24
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M253.8,76L277.8,76",
+     "paint": {
+      "fill": "none",
+      "stroke": "#337DB7",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Remaining",
+       "x": 283.8,
+       "y": 80,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Sprint 7",
+       "x": 76,
+       "y": 80,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 396,
+    "width": 71.45,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M26,396H85.45Q91.45,396 91.45,402V418Q91.45,424 85.45,424H26Q20,424 20,418V402Q20,396 26,396Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "0 days",
+       "x": 28,
+       "y": 415,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::n1",
+   "layer": "content",
+   "bounds": {
+    "x": 380,
+    "y": 64,
+    "width": 220,
+    "height": 66
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 64,
+      "width": 360,
+      "height": 66
+     },
+     "paint": {
+      "fill": "#F2F4F5",
+      "stroke": "#525E65",
+      "stroke-width": 1.2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Nothing was written for this sprint",
+       "x": 84,
+       "y": 94.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "yet",
+       "x": 84,
+       "y": 114.8,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 375,
+      "y": 73,
+      "width": 7,
+      "height": 7
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#ffffff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  }
+ ]
+}

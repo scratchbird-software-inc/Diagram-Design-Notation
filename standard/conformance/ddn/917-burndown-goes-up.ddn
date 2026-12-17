@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Day d1"
+        metadata
+            x_burndown
+                day "1"
+                remaining 20
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Day d2"
+        metadata
+            x_burndown
+                day "2"
+                remaining 15
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Day d3"
+        metadata
+            x_burndown
+                day "3"
+                remaining 18
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Day d4"
+        metadata
+            x_burndown
+                day "4"
+                remaining 10
+
+element "conf::d5" as "object"
+    with
+        id "conf::d5"
+        title "Day d5"
+        metadata
+            x_burndown
+                day "5"
+                remaining 6
+
+view "view" as "burndown.chart@1"
+    with
+        id "view"
+        title "The remaining numbers go up on day 3: drawn as written, no diagnostic"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

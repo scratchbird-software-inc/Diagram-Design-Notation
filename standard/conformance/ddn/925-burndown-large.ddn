@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Day d1"
+        metadata
+            x_burndown
+                day "Mon"
+                remaining 1234
+                ideal 1200
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Day d2"
+        metadata
+            x_burndown
+                day "Tue"
+                remaining 980
+                ideal 900
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Day d3"
+        metadata
+            x_burndown
+                day "Wed"
+                remaining 760
+                ideal 600
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Day d4"
+        metadata
+            x_burndown
+                day "Thu"
+                remaining 410
+                ideal 300
+
+element "conf::d5" as "object"
+    with
+        id "conf::d5"
+        title "Day d5"
+        metadata
+            x_burndown
+                day "Fri"
+                remaining 120
+                ideal 0
+
+view "view" as "burndown.chart@1"
+    with
+        id "view"
+        title "Large numbers: the largest is 1234, so the step is 500 and the axis goes to 1500; the numbers are shown as written"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+        background
+            color "#ffffff"

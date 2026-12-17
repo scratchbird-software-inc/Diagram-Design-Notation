@@ -2184,6 +2184,18 @@
       "name": "Definition of Done sheet",
       "summary": "Lists the done criteria, what the author ticked, and the evidence recorded for each.",
       "third": "sketch"
+    },
+    {
+      "id": "burndown.chart@1",
+      "title": "Sprint 7: work remaining",
+      "entry": "examples/basics/169-burndown.ddn",
+      "view": "burndown",
+      "svg": "gallery/profiles/burndown-chart-1.svg",
+      "description": "burndown.chart@1: the work remaining on each day of a sprint as a line of points, against the ideal line the author wrote, with a labelled axis.",
+      "audience": "proc",
+      "name": "Burndown chart",
+      "summary": "Shows the work left on each day of a sprint against the ideal line.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4671,6 +4683,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-168-dod.ddn.svg"
+    },
+    {
+      "id": "examples-basics-169-burndown.ddn",
+      "entry": "examples/basics/169-burndown.ddn",
+      "title": "Sprint 7: work remaining",
+      "views": [
+        {
+          "id": "burndown",
+          "title": "Sprint 7: work remaining",
+          "profile": "burndown.chart@1",
+          "elements": 10,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-169-burndown.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8452,10 +8479,10 @@
     }
   ],
   "counts": {
-    "profiles": 182,
+    "profiles": 183,
     "sheets": 9,
-    "entries": 222,
-    "views": 534,
+    "entries": 223,
+    "views": 535,
     "audiences": 7
   },
   "audiences": [
