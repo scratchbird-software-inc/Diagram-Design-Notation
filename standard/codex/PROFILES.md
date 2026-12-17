@@ -94,6 +94,7 @@
 | burndown.chart@1 | graph | MT01 | {} |
 | okr.tree@1 | graph | MT01 | {} |
 | smap.map@1 | graph | MT01 | {} |
+| scen.board@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -385,3 +386,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | burndown.chart@1 | Burndown chart | DDN (MT01) | Board and structured canvas (VW05) | — |
 | okr.tree@1 | OKR tree | DDN (MT01) | Board and structured canvas (VW05) | — |
 | smap.map@1 | Strategy map | DDN (MT01) | Board and structured canvas (VW05) | — |
+| scen.board@1 | Scenario board | DDN (MT01) | Board and structured canvas (VW05) | — |

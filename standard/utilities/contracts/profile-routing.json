@@ -16059,6 +16059,68 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "scen.board@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/scen.board@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/scen.board@1",
+      "schema_definition": "profile_scen.board@1",
+      "catalogue": [
+        "C022"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "Each column is an element with the role container and x_scen.kind baseline or scenario, drawn left to right in the order written with a header (its name and the tag \"Baseline\" or \"Scenario\"). The baseline is written first. Each assumption, measure and narrative is an element with the role object, written indented under the column it belongs to, so it is a member of that column (the same way a Kanban card is in its column). x_scen.kind on an object is assumption, measure or narrative. The roles container and object are used because they already mean \"a group that holds things\" and \"a plain box\"; DDN has no role named scenario or assumption, and none is added. x_scen.note and x_scen.owner on a column or an entry are drawn as small text in its cell.",
+        "An assumption has x_scen.label (the row key; the element title when absent) and x_scen.value (text as written). A measure has x_scen.label, x_scen.value (a finite number) and an optional x_scen.unit. A narrative has x_scen.text (the story in words, drawn wrapped, not parsed; the element title when absent). Rows are the labels in order of first appearance, one group each for Assumptions, Measures and Narratives, each group with a heading; the same label in different columns lines up on one row, and a cell with no entry shows \"-\". The same label twice in one column gives one more row (the second occurrence lines up with the second occurrence in the other columns). All text is drawn: cells wrap and rows grow.",
+        "The only computed values are, for each scenario column and each measure row, the difference scenario minus baseline (written with an explicit sign, at most 4 decimals with trailing zeros removed, 0 when it is zero, \"-\" when either side is absent), and the caption \"n scenarios, a assumptions, m measures\". When the unit of the scenario's measure differs from the baseline's the difference is still drawn but marked \"?\". There are no percentages, no ranking, no probabilities and no \"best scenario\" marker; nothing says that a scenario is true or likely.",
+        "No baseline, or more than one, is DDN-SCEN-BASELINE (a warning while drafting, an error in a review). An unknown kind is always the error DDN-SCEN-KIND; a missing kind is a warning while drafting and an error in a review. An assumption, measure or narrative outside a column, or a column inside another, or a known kind in the wrong place, is the error DDN-SCEN-PARENT. A measure value that is not a finite number is the error DDN-SCEN-NUMBER. A measure whose unit differs between columns is the warning DDN-SCEN-UNIT. The same label twice in one column and kind is the warning DDN-SCEN-DUPLICATE. A scenario with no narrative is the warning DDN-SCEN-NARRATIVE. A scenario whose assumptions all equal the baseline's is the warning DDN-SCEN-CHANGE. No rule judges probability, plausibility or the number of scenarios. Not in version 1: probabilities, probabilistic forecasts, models that compute a measure from assumptions, percentages, ranking, charts, scenario trees, time axes, links between scenarios."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Scenario board: one baseline and several named scenarios side by side as columns. Rows are the assumptions that change between them and the measures the author supplies for each, with a linked narrative per scenario. The only computed values are the plain differences between each scenario's supplied measure and the baseline's supplied measure, and a caption \"n scenarios, a assumptions, m measures\". It never assigns probabilities, never forecasts and never says a scenario is true or likely.",
+      "exclusions": [
+        "probabilities",
+        "probabilistic forecasts",
+        "models that compute a measure from assumptions",
+        "percentages",
+        "ranking",
+        "charts",
+        "scenario trees",
+        "time axes",
+        "links between scenarios",
+        "scenario truth claims"
+      ],
+      "editor_requirements": [
+        "Create the baseline and the scenarios as columns; write the assumptions, measures and narrative of each inside it; set the label, value and unit of each entry."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "scen"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/scen-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "smap.map@1",
       "method": "MT01",
       "workarea": "WA01",

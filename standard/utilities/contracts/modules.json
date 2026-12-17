@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/scen.board@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "scen.board@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/smap.map@1",
       "dependencies": [
         "rules-common"
@@ -2401,6 +2411,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "scen.board@1",
     "smap.map@1",
     "okr.tree@1",
     "burndown.chart@1",
