@@ -1902,7 +1902,7 @@ function smapMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
     const result = computeSmap(bandsIn.map(c => ({ key: key(c), title: titleOf(c.definition.record), kind: object(metadata(c.definition.record, 'x_smap')).kind, members: memberRecords(c, all).map(m => refKey(m.ref)) })),
         objects.map(n => { const x = object(metadata(n.definition.record, 'x_smap')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, owner: x.owner, note: x.note }; }),
         linkEnds.flatMap(([e, p]) => { if (!p) return []; const x = object(metadata(e.definition.record, 'x_smap')); return [{ key: key(e), from: key(p[0]), to: key(p[1]), hypothesis: x.hypothesis, strength: x.strength }]; }));
-    const W = 184, GAP_X = 48, GAP_Y = 32, PAD = 10, BAND_PAD = 16, LABEL_W = 148, BAND_GAP = 40, MIN_BAND = 72, MIN_H = 56, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14;
+    const W = 184, GAP_X = 48, GAP_Y = 48, PAD = 10, BAND_PAD = 16, LABEL_W = 148, BAND_GAP = 40, MIN_BAND = 72, MIN_H = 56, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14;
     const HEAD = 10, HEAD_HALF = 4, SHIFT = 6, PILL_H = 18, PILL_MAX = 240;
     const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1';
     const wrap = (text: string, limit: number, size: number): string[] => {
@@ -1939,7 +1939,7 @@ function smapMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
         const b = { x: left, y: top, width: bandW, height }, prims: Primitive[] = [rounded(b, g.loose ? '#ffffff' : '#f1f5f9', line_, 6, 1, g.loose ? '6 4' : undefined), line([left + LABEL_W, top], [left + LABEL_W, top + height], pale, 1)];
         labelLines.forEach((l, i) => { if (l) { prims.push(label(l, left + 12, top + 24 + 18 * i, 14, ink, { 'font-weight': 600 })); labelBoxes.push({ x: left + 12, y: top + 10 + 18 * i, width: graphLabelBounds(l, 0, 0, 14).width, height: 18 }); } });
         const description = g.loose ? 'Objectives in no perspective' : `Perspective ${g.index + 1} of ${result.bands.length}: ${g.title}, ${g.keys.length} ${g.keys.length === 1 ? 'objective' : 'objectives'}`;
-        if (g.entry) bandOut.push(changed(g.entry, b, prims, description)); else out.push(mark(owner, view, 'smap-loose', b, prims, description));
+        bandOut.push(g.entry ? changed(g.entry, b, prims, description) : mark(owner, view, 'smap-loose', b, prims, description));
         top += height + BAND_GAP;
     }
     const bottom = top - BAND_GAP, right = left + bandW;
@@ -1955,7 +1955,7 @@ function smapMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
         boxOut.push(changed(info.entry, b, prims, `Objective: ${o.title}` + (o.owner ? ', owner ' + o.owner : '') + (o.note ? ': ' + o.note : '')));
     }
     // The hypotheses: along the line between the centres of the two boxes, from the edge of the first to the edge of the second; two hypotheses between the same two objectives
-    // (one each way) are each moved 6 to the right of the way they go. The text sits on the arrow when it fits in free space (at most 240 wide, and not within 4 of a box, a perspective label or another text), else only in the description.
+    // (one each way) are each moved 6 to the right of the way they go. The text sits on the arrow when it fits in free space (at most 240 wide, and not within 4 of a box, a perspective label, another text, an arrowhead or another arrow), else only in the description.
     const edgePoint = (b: Bounds, toward: Point): Point => {
         const mx = b.x + b.width / 2, my = b.y + b.height / 2, dx = toward[0] - mx, dy = toward[1] - my;
         const t = Math.min(dx ? b.width / 2 / Math.abs(dx) : Infinity, dy ? b.height / 2 / Math.abs(dy) : Infinity);
@@ -1963,7 +1963,20 @@ function smapMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
     };
     const centreOf = (b: Bounds): Point => [b.x + b.width / 2, b.y + b.height / 2];
     const hit = (a: Bounds, b: Bounds, grow: number) => a.x < b.x + b.width + grow && b.x < a.x + a.width + grow && a.y < b.y + b.height + grow && b.y < a.y + a.height + grow;
-    const linkOut: ProjectedRecord[] = [], drawn = new Set<string>(), byPair = new Map(result.links.map(l => [l.from + '\u0000' + l.to, l] as const)), pills: Bounds[] = [];
+    // A segment meets a rectangle (Liang-Barsky), the rectangle grown by `grow`.
+    const meets = (p: Point, q: Point, r: Bounds, grow: number): boolean => {
+        const x0 = r.x - grow, x1 = r.x + r.width + grow, y0 = r.y - grow, y1 = r.y + r.height + grow, dx = q[0] - p[0], dy = q[1] - p[1];
+        let t0 = 0, t1 = 1;
+        for (const [pp, qq] of [[-dx, p[0] - x0], [dx, x1 - p[0]], [-dy, p[1] - y0], [dy, y1 - p[1]]] as const) {
+            if (pp === 0) { if (qq < 0) return false; continue; }
+            const s = qq / pp;
+            if (pp < 0) { if (s > t1) return false; if (s > t0) t0 = s; } else { if (s < t0) return false; if (s < t1) t1 = s; }
+        }
+        return true;
+    };
+    const drawn = new Set<string>(), byPair = new Map(result.links.map(l => [l.from + '\u0000' + l.to, l] as const));
+    interface Arrow { edge: ProjectedRecord; pair: [ProjectedRecord, ProjectedRecord]; link: (typeof result.links)[number]; p0: Point; p1: Point; d: Point }
+    const arrows: Arrow[] = [];
     for (const [edge, pair] of linkEnds) {
         const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
         if (!a || !z || !pair) continue;
@@ -1973,14 +1986,21 @@ function smapMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
         const ca = centreOf(a), cz = centreOf(z), len = Math.hypot(cz[0] - ca[0], cz[1] - ca[1]), ux = (cz[0] - ca[0]) / len, uy = (cz[1] - ca[1]) / len;
         const sx = link.opposite ? -SHIFT * uy : 0, sy = link.opposite ? SHIFT * ux : 0;
         const e0 = edgePoint(a, cz), e1 = edgePoint(z, ca), p0: Point = [round(e0[0] + sx), round(e0[1] + sy)], p1: Point = [round(e1[0] + sx), round(e1[1] + sy)];
-        const l2 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), d: Point = [(p1[0] - p0[0]) / l2, (p1[1] - p0[1]) / l2], base: Point = [p1[0] - HEAD * d[0], p1[1] - HEAD * d[1]];
+        const l2 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+        arrows.push({ edge, pair, link, p0, p1, d: [(p1[0] - p0[0]) / l2, (p1[1] - p0[1]) / l2] });
+    }
+    const headBox = (k: Arrow): Bounds => ({ x: k.p1[0] - HEAD, y: k.p1[1] - HEAD, width: 2 * HEAD, height: 2 * HEAD });
+    const linkOut: ProjectedRecord[] = [], pills: Bounds[] = [];
+    for (const k of arrows) {
+        const { edge, pair, link, p0, p1, d } = k, base: Point = [p1[0] - HEAD * d[0], p1[1] - HEAD * d[1]];
         const prims: Primitive[] = [line(p0, p1, slate, 1.5), polygon([p1, [round(base[0] - HEAD_HALF * d[1]), round(base[1] + HEAD_HALF * d[0])], [round(base[0] + HEAD_HALF * d[1]), round(base[1] - HEAD_HALF * d[0])]], slate, slate, 1)];
         let bounds: Bounds = { x: Math.min(p0[0], p1[0]), y: Math.min(p0[1], p1[1]), width: Math.abs(p1[0] - p0[0]), height: Math.abs(p1[1] - p0[1]) };
         const text = [link.hypothesis, link.strength ? `(${link.strength})` : ''].filter(Boolean).join(' ');
         if (text) {
             const tw = graphLabelBounds(text, 0, 0, SMALL).width, mid: Point = [round((p0[0] + p1[0]) / 2), round((p0[1] + p1[1]) / 2)];
             const pill = { x: round(mid[0] - (tw + 10) / 2), y: round(mid[1] - PILL_H / 2), width: round(tw + 10), height: PILL_H };
-            if (tw <= PILL_MAX && ![...boxes.values(), ...labelBoxes, ...pills].some(b => hit(pill, b, 4))) {
+            const free = tw <= PILL_MAX && ![...boxes.values(), ...labelBoxes, ...pills, ...arrows.map(headBox)].some(b => hit(pill, b, 4)) && !arrows.some(o => o !== k && meets(o.p0, o.p1, pill, 4));
+            if (free) {
                 pills.push(pill);
                 prims.push(rounded(pill, '#ffffff', pale, 4, 1), label(text, mid[0], mid[1] + 4, SMALL, ink, { 'text-anchor': 'middle' }));
                 const l = Math.min(bounds.x, pill.x), t = Math.min(bounds.y, pill.y), r = Math.max(bounds.x + bounds.width, pill.x + pill.width), bt = Math.max(bounds.y + bounds.height, pill.y + pill.height);

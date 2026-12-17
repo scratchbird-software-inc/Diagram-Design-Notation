@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Money"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+            item
+                id "conf::c"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Grow shop revenue"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Keep waste low"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Win a local award"
+        metadata
+            x_smap
+                kind "objective"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_smap
+                hypothesis "Savings pay for growth"
+
+view "view" as "smap.map@1"
+    with
+        id "view"
+        title "An objective with no hypothesis in or out is a warning when there are two or more objectives; it is drawn like any other"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

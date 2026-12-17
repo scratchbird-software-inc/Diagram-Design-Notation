@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 952,
+ "count": 970,
  "cases": [
   {
    "name": "001-card-short",
@@ -7628,6 +7628,150 @@
     "rendering-okr"
    ],
    "items": 19
+  },
+  {
+   "name": "953-smap-full",
+   "title": "Four perspectives with seven objectives and seven hypotheses: the bands in the order written, the fixed note under the title, the text on each arrow that has room, and the caption counts",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "954-smap-small",
+   "title": "The smallest map: one perspective with one objective, no hypothesis and no warning about it",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 5
+  },
+  {
+   "name": "955-smap-wrap",
+   "title": "A perspective with six objectives: four in the first row, the fifth and sixth in a second row; every band is as wide as the widest",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 15
+  },
+  {
+   "name": "956-smap-directions",
+   "title": "A hypothesis may run up, down or sideways: upward (a daily task helps a result), downward (a result is believed to help a daily task) and sideways in one band; none is a warning",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 11
+  },
+  {
+   "name": "957-smap-text",
+   "title": "The text on a hypothesis: the belief with its strength as written (nothing computed or coloured), the strength alone, a text too long for the arrow (kept only in the description) and a text with no room beside two boxes",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 13
+  },
+  {
+   "name": "958-smap-no-hypothesis",
+   "title": "A link with no hypothesis text is a warning while drafting and an error in a review, because a bare arrow could be read as proven; the arrow is drawn with no text",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 8
+  },
+  {
+   "name": "959-smap-outside",
+   "title": "An objective inside no perspective is an error; it is drawn in a dashed band marked No perspective under the others, and its arrows are drawn",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 8
+  },
+  {
+   "name": "960-smap-self",
+   "title": "A hypothesis from an objective to itself is an error; it is not drawn and not counted",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 7
+  },
+  {
+   "name": "961-smap-duplicate",
+   "title": "The same hypothesis written twice in the same direction is a warning; it is drawn once and counted once",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 7
+  },
+  {
+   "name": "962-smap-opposite",
+   "title": "Two hypotheses between the same two objectives, one each way, are not an error: each is moved 6 to the right of the way it goes, so the two arrows run side by side",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 9
+  },
+  {
+   "name": "963-smap-empty",
+   "title": "A perspective with no objectives is a warning; its band is drawn at the least height with its label",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 8
+  },
+  {
+   "name": "964-smap-orphan",
+   "title": "An objective with no hypothesis in or out is a warning when there are two or more objectives; it is drawn like any other",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 8
+  },
+  {
+   "name": "965-smap-unknown-kind",
+   "title": "A kind that is not perspective or objective is an error; the element is drawn in its place all the same",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 7
+  },
+  {
+   "name": "966-smap-wrong-kind",
+   "title": "A kind that is known but in the wrong place is an error: an objective that says it is a perspective, and a perspective that says it is an objective",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 7
+  },
+  {
+   "name": "967-smap-no-kind",
+   "title": "A perspective or an objective with no kind is a warning while drafting and an error in a review; both are drawn as usual",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 7
+  },
+  {
+   "name": "968-smap-long-titles",
+   "title": "Long perspective names, titles, owners and notes wrap at spaces; the label column and the boxes keep their width, and every box in a row grows to the tallest",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 10
+  },
+  {
+   "name": "969-smap-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "970-smap-dark",
+   "title": "The strategy map under the night theme",
+   "rules": [
+    "rendering-strategy-map"
+   ],
+   "items": 21
   }
  ]
 }

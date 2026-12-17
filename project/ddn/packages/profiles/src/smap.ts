@@ -11,7 +11,7 @@ export const SMAP_KINDS: readonly SmapKind[] = ['perspective', 'objective'];
 /** More objectives than this in one perspective wrap to a second row. */
 export const SMAP_PER_ROW = 4;
 /** The fixed note under the title (drawn text). */
-export const SMAP_NOTE = 'Arrows show the author’s hypotheses, not proven causes';
+export const SMAP_NOTE = "Arrows show the author's hypotheses, not proven causes";
 
 export interface SmapBandInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly members: readonly string[] }
 export interface SmapObjectiveInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly owner?: unknown; readonly note?: unknown }
@@ -66,7 +66,7 @@ function judge(kind: unknown, want: SmapKind, what: string, key: string, issues:
     const written = typeof kind === 'string' ? kind.trim() : kind;
     if (written === undefined || written === null || written === '') { issues.push({ code: 'DDN-SMAP-KIND', message: `This ${what} has no kind: write x_smap.kind ${want}`, key, incomplete: true }); return; }
     if (written === want) return;
-    if (written === 'perspective' || written === 'objective') issues.push({ code: 'DDN-SMAP-PERSPECTIVE', message: `A ${what} must be of kind ${want}, not ${written}`, key, error: true });
+    if (written === 'perspective' || written === 'objective') issues.push({ code: 'DDN-SMAP-PERSPECTIVE', message: `${what === 'objective' ? 'An' : 'A'} ${what} must be of kind ${want}, not ${written}`, key, error: true });
     else issues.push({ code: 'DDN-SMAP-KIND', message: `The kind of this ${what} must be perspective or objective`, key, error: true });
 }
 

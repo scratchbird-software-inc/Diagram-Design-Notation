@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Money"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::a"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Customers"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Grow shop revenue"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "More repeat customers"
+        metadata
+            x_smap
+                kind "objective"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_smap
+                hypothesis "Regulars spend more"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_smap
+                hypothesis "A bigger shop draws people"
+
+view "view" as "smap.map@1"
+    with
+        id "view"
+        title "Two hypotheses between the same two objectives, one each way, are not an error: each is moved 6 to the right of the way it goes, so the two arrows run side by side"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

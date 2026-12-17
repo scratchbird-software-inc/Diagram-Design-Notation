@@ -1,0 +1,147 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Money"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Daily work"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::c"
+            item
+                id "conf::d"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Grow shop revenue"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Keep waste low"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Bake to order"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Serve in two minutes"
+        metadata
+            x_smap
+                kind "objective"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_smap
+                hypothesis "Fresh bread sells"
+                strength "strong"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_smap
+                strength "weak"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_smap
+                hypothesis "Baking only what has been ordered means that very little is left over at the end of the day"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_smap
+                hypothesis "Calm kitchen"
+
+view "view" as "smap.map@1"
+    with
+        id "view"
+        title "The text on a hypothesis: the belief with its strength as written (nothing computed or coloured), the strength alone, a text too long for the arrow (kept only in the description) and a text with no room beside two boxes"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"

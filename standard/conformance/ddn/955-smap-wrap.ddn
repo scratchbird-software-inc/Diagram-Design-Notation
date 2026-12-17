@@ -1,0 +1,166 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Customers"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+            item
+                id "conf::c"
+            item
+                id "conf::d"
+            item
+                id "conf::e"
+            item
+                id "conf::f"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Team"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::g"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "More repeat customers"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Be known in the street"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Happy regulars"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Fewer complaints"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "A loyalty card"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::f" as "object"
+    with
+        id "conf::f"
+        title "A friendly welcome"
+        metadata
+            x_smap
+                kind "objective"
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Train every baker"
+        metadata
+            x_smap
+                kind "objective"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::e"
+        metadata
+            x_smap
+                hypothesis "Training helps"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_smap
+                hypothesis "Cards bring people back"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::f"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_smap
+                hypothesis "Kind words"
+
+view "view" as "smap.map@1"
+    with
+        id "view"
+        title "A perspective with six objectives: four in the first row, the fifth and sixth in a second row; every band is as wide as the widest"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::f"
+                item
+                    id "conf::g"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

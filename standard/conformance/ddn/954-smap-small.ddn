@@ -1,0 +1,35 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Money"
+        metadata
+            x_smap
+                kind "perspective"
+        members
+            item
+                id "conf::o1"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Grow shop revenue"
+        metadata
+            x_smap
+                kind "objective"
+
+view "view" as "smap.map@1"
+    with
+        id "view"
+        title "The smallest map: one perspective with one objective, no hypothesis and no warning about it"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::o1"
+        projection
+            options
+        background
+            color "#ffffff"
