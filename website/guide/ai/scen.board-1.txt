@@ -1,0 +1,43 @@
+DDN RECIPE scen.board@1: Scenario board
+USE FOR: How does each "what if" compare with today: what changes and by how much do the supplied numbers differ?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Board as scen.board@1
+    element Today as container : Today
+        with
+            metadata.x_scen.kind baseline
+        element S0 as object : Staff
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "4 bakers"
+        element M0 as object : Monthly sales
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 42000
+                metadata.x_scen.unit "euros"
+    element Second as container : Second shop
+        with
+            metadata.x_scen.kind scenario
+        element S1 as object : Staff
+            with
+                metadata.x_scen.kind assumption
+                metadata.x_scen.value "6 bakers"
+        element M1 as object : Monthly sales
+            with
+                metadata.x_scen.kind measure
+                metadata.x_scen.value 58500
+                metadata.x_scen.unit "euros"
+        element N1 as object : Story
+            with
+                metadata.x_scen.kind narrative
+                metadata.x_scen.text "Commuters buy breakfast."
+
+NOTES:
+- Baseline column first, then scenarios: each a `container` with `metadata.x_scen.kind`; entries are `object`s indented inside.
+- Entry kind: assumption (`label`, `value` text), measure (`label`, `value` number, optional `unit`), narrative (`text`). Equal labels share a row.
+- A scenario measure shows its plain difference from the baseline (+16500). Nothing is forecast, ranked or given a probability.
+- Errors: entry outside a column, unknown kind, measure not a number. Warnings: no baseline, no narrative.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

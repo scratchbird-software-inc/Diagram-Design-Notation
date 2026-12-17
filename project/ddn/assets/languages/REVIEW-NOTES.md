@@ -81,3 +81,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Strategy map (added with `smap.map@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.smap.map@1.name` and `.summary` ("Carte stratégique", "Strategiekarte", "Mapa estratégico", "戦略マップ" are the drafter's choices), and the changed counts `c.a35ead58` and `c.500e6adf` (187 profiles) and `c.d2317d08` / `c.a8883fa5` (970 test cases). The words drawn inside the picture (the note `Arrows show the author's hypotheses, not proven causes`, `Owner:`, `No perspective` and the caption words) are fixed English words: DDN cannot yet translate words drawn inside a picture (the same open point as for the earlier types), and none was added here.
+
+**Scenario board (added with `scen.board@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.scen.board@1.name` and `.summary` ("Tableau de scénarios", "Szenario-Tafel", "Tablero de escenarios", "シナリオボード" are the drafter's choices), and the changed counts `c.ec54ce29` and `c.b9cd4c94` (188 profiles) and `c.6edc0d96` / `c.e54ae6ad` (988 test cases). The words drawn inside the picture (the group headings, the tags `Baseline` and `Scenario`, `Narrative`, `Owner:`, `No column` and the caption) are fixed English words and are not translated.
