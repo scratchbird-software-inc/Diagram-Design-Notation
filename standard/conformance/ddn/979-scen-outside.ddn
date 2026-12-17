@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Today"
+        metadata
+            x_scen
+                kind "baseline"
+        members
+            item
+                id "conf::b1"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "4 bakers"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "9 bakers"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "This note belongs in a column"
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "An entry that is in no column is an error; it is drawn in a dashed column marked No column after the others, and its text is not hidden"
+        selection
+            include
+                item
+                    id "conf::b"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+        background
+            color "#ffffff"

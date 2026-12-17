@@ -1,0 +1,117 @@
+version ddn-next-1
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Today"
+        metadata
+            x_scen
+                kind "baseline"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+
+element "conf::s" as "container"
+    with
+        id "conf::s"
+        title "Later"
+        metadata
+            x_scen
+                kind "scenario"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+            item
+                id "conf::a4"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "4 bakers"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "Today"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "6 bakers"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "and a trainee"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Sales"
+        metadata
+            x_scen
+                kind "measure"
+                label "Sales"
+                value 58500
+                unit "euros"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "Later"
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "The same label twice in one column is a warning; the second one is drawn on a row of its own, lined up with the second occurrence of that label in the other columns"
+        selection
+            include
+                item
+                    id "conf::b"
+                item
+                    id "conf::s"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+        projection
+            options
+        background
+            color "#ffffff"

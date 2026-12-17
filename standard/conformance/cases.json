@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 970,
+ "count": 988,
  "cases": [
   {
    "name": "001-card-short",
@@ -7772,6 +7772,150 @@
     "rendering-strategy-map"
    ],
    "items": 21
+  },
+  {
+   "name": "971-scen-full",
+   "title": "A baseline with three scenarios: shared assumption and measure rows, differences with plus, minus and zero signs, a row (Delivery) written in one scenario and not in the baseline, cells that are absent shown as a dash, and the caption counts",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 66
+  },
+  {
+   "name": "972-scen-baseline-only",
+   "title": "The smallest board: only a baseline with one assumption; no difference, no warning, and the caption counts no scenario",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 7
+  },
+  {
+   "name": "973-scen-one-scenario",
+   "title": "One scenario only: the baseline and one scenario side by side, with one assumption row and one measure row",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 22
+  },
+  {
+   "name": "974-scen-differences",
+   "title": "The difference is the scenario number minus the baseline number, with an explicit sign and at most four decimals with no trailing zeros: +0.2 (0.3 minus 0.1, not 0.19999999999999998), a difference too small to show (0.00004) is 0, +1.2654 (rounded to four decimals), -2.75, +0.5 and a zero difference is 0 with no sign",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 45
+  },
+  {
+   "name": "975-scen-unit-differs",
+   "title": "A measure with different units in different columns is a warning; the difference is still drawn but marked with a question mark, and a measure with the same unit is not marked",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 20
+  },
+  {
+   "name": "976-scen-not-number",
+   "title": "A measure value that is not a finite number is an error; it is drawn as written, with a dash for its difference",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 20
+  },
+  {
+   "name": "977-scen-no-baseline",
+   "title": "No baseline column is a warning while drafting and an error in a review; the columns are drawn and every difference is a dash",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 22
+  },
+  {
+   "name": "978-scen-two-baselines",
+   "title": "More than one baseline is a warning while drafting and an error in a review; the differences are taken from the first baseline and the second baseline shows none",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 19
+  },
+  {
+   "name": "979-scen-outside",
+   "title": "An entry that is in no column is an error; it is drawn in a dashed column marked No column after the others, and its text is not hidden",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 15
+  },
+  {
+   "name": "980-scen-nested",
+   "title": "A column inside another column is an error; both are drawn as columns, the inner one after the outer one, with the entries each holds",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 15
+  },
+  {
+   "name": "981-scen-unknown-kind",
+   "title": "A kind that is not known is an error: a column of kind plan has no tag, and an entry of kind forecast is drawn under Other entries with its text",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 20
+  },
+  {
+   "name": "982-scen-no-kind",
+   "title": "A column or an entry with no kind is a warning while drafting and an error in a review; both are drawn, the column with no tag and the entry under Other entries",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 15
+  },
+  {
+   "name": "983-scen-duplicate",
+   "title": "The same label twice in one column is a warning; the second one is drawn on a row of its own, lined up with the second occurrence of that label in the other columns",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 25
+  },
+  {
+   "name": "984-scen-no-narrative",
+   "title": "A scenario with no narrative is a warning; its narrative cell shows a dash",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 15
+  },
+  {
+   "name": "985-scen-no-change",
+   "title": "A scenario whose assumptions are all equal to the baseline's is a warning (nothing changed); it is drawn as written",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 20
+  },
+  {
+   "name": "986-scen-long-text",
+   "title": "Long narratives, long labels, long values, owners and notes wrap at spaces; the label column and the cells keep their width and every row grows to the tallest cell",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 22
+  },
+  {
+   "name": "987-scen-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 67
+  },
+  {
+   "name": "988-scen-dark",
+   "title": "The scenario board under the night theme",
+   "rules": [
+    "rendering-scenario"
+   ],
+   "items": 66
   }
  ]
 }

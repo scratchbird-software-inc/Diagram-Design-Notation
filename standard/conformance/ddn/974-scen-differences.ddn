@@ -1,0 +1,243 @@
+version ddn-next-1
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Today"
+        metadata
+            x_scen
+                kind "baseline"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+            item
+                id "conf::b3"
+            item
+                id "conf::b4"
+            item
+                id "conf::b5"
+            item
+                id "conf::b6"
+            item
+                id "conf::b7"
+
+element "conf::s" as "container"
+    with
+        id "conf::s"
+        title "Later"
+        metadata
+            x_scen
+                kind "scenario"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+            item
+                id "conf::a4"
+            item
+                id "conf::a5"
+            item
+                id "conf::a6"
+            item
+                id "conf::a7"
+            item
+                id "conf::a8"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "A"
+        metadata
+            x_scen
+                kind "measure"
+                label "A"
+                value 0.1
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "B"
+        metadata
+            x_scen
+                kind "measure"
+                label "B"
+                value 10
+
+element "conf::b3" as "object"
+    with
+        id "conf::b3"
+        title "C"
+        metadata
+            x_scen
+                kind "measure"
+                label "C"
+                value 1.23456
+
+element "conf::b4" as "object"
+    with
+        id "conf::b4"
+        title "D"
+        metadata
+            x_scen
+                kind "measure"
+                label "D"
+                value 5
+
+element "conf::b5" as "object"
+    with
+        id "conf::b5"
+        title "E"
+        metadata
+            x_scen
+                kind "measure"
+                label "E"
+                value 1000000
+
+element "conf::b6" as "object"
+    with
+        id "conf::b6"
+        title "F"
+        metadata
+            x_scen
+                kind "measure"
+                label "F"
+                value 7
+
+element "conf::b7" as "object"
+    with
+        id "conf::b7"
+        title "G"
+        metadata
+            x_scen
+                kind "measure"
+                label "G"
+                value -4
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "A"
+        metadata
+            x_scen
+                kind "measure"
+                label "A"
+                value 0.3
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "B"
+        metadata
+            x_scen
+                kind "measure"
+                label "B"
+                value 10.00004
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "C"
+        metadata
+            x_scen
+                kind "measure"
+                label "C"
+                value 2.5
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "D"
+        metadata
+            x_scen
+                kind "measure"
+                label "D"
+                value 2.25
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "E"
+        metadata
+            x_scen
+                kind "measure"
+                label "E"
+                value 1000000.5
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "F"
+        metadata
+            x_scen
+                kind "measure"
+                label "F"
+                value 7
+
+element "conf::a7" as "object"
+    with
+        id "conf::a7"
+        title "G"
+        metadata
+            x_scen
+                kind "measure"
+                label "G"
+                value -9.5
+
+element "conf::a8" as "object"
+    with
+        id "conf::a8"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "Numbers only"
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "The difference is the scenario number minus the baseline number, with an explicit sign and at most four decimals with no trailing zeros: +0.2 (0.3 minus 0.1, not 0.19999999999999998), a difference too small to show (0.00004) is 0, +1.2654 (rounded to four decimals), -2.75, +0.5 and a zero difference is 0 with no sign"
+        selection
+            include
+                item
+                    id "conf::b"
+                item
+                    id "conf::s"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::b3"
+                item
+                    id "conf::b4"
+                item
+                    id "conf::b5"
+                item
+                    id "conf::b6"
+                item
+                    id "conf::b7"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::a7"
+                item
+                    id "conf::a8"
+        projection
+            options
+        background
+            color "#ffffff"

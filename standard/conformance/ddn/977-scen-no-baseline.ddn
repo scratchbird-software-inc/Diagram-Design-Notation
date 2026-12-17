@@ -1,0 +1,118 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "First idea"
+        metadata
+            x_scen
+                kind "scenario"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Second idea"
+        metadata
+            x_scen
+                kind "scenario"
+        members
+            item
+                id "conf::c1"
+            item
+                id "conf::c2"
+            item
+                id "conf::c3"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "6 bakers"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Monthly sales"
+        metadata
+            x_scen
+                kind "measure"
+                label "Monthly sales"
+                value 58500
+                unit "euros"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "The first idea"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Staff"
+        metadata
+            x_scen
+                kind "assumption"
+                label "Staff"
+                value "5 bakers"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Monthly sales"
+        metadata
+            x_scen
+                kind "measure"
+                label "Monthly sales"
+                value 45300
+                unit "euros"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Story"
+        metadata
+            x_scen
+                kind "narrative"
+                text "The second idea"
+
+view "view" as "scen.board@1"
+    with
+        id "view"
+        title "No baseline column is a warning while drafting and an error in a review; the columns are drawn and every difference is a dash"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+        projection
+            options
+        background
+            color "#ffffff"

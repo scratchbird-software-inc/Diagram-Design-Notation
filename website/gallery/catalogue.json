@@ -2220,6 +2220,18 @@
       "name": "Strategy map",
       "summary": "Shows objectives in perspectives and the author's beliefs about which ones help the others.",
       "third": "sketch"
+    },
+    {
+      "id": "scen.board@1",
+      "title": "Opening a second bakery: three ways it could go",
+      "entry": "examples/basics/172-scenario-board.ddn",
+      "view": "board",
+      "svg": "gallery/profiles/scen-board-1.svg",
+      "description": "scen.board@1: a baseline and named scenarios side by side, with the assumptions that change, supplied measures and plain differences from the baseline.",
+      "audience": "proc",
+      "name": "Scenario board",
+      "summary": "Compares a baseline with named scenarios: changed assumptions, supplied measures and plain differences.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4752,6 +4764,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-171-strategy-map.ddn.svg"
+    },
+    {
+      "id": "examples-basics-172-scenario-board.ddn",
+      "entry": "examples/basics/172-scenario-board.ddn",
+      "title": "Opening a second bakery: three ways it could go",
+      "views": [
+        {
+          "id": "board",
+          "title": "Opening a second bakery: three ways it could go",
+          "profile": "scen.board@1",
+          "elements": 23,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-172-scenario-board.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8533,10 +8560,10 @@
     }
   ],
   "counts": {
-    "profiles": 185,
+    "profiles": 186,
     "sheets": 9,
-    "entries": 225,
-    "views": 537,
+    "entries": 226,
+    "views": 538,
     "audiences": 7
   },
   "audiences": [
