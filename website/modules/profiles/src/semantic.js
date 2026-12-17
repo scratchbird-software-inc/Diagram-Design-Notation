@@ -21,6 +21,7 @@ import { computeDaily } from './daily.js';
 import { computeReview } from './review.js';
 import { computeRetro } from './retro.js';
 import { computeDod } from './dod.js';
+import { computeBurndown } from './burndown.js';
 import { computeLineage } from './lineage.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
@@ -723,6 +724,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
         // The sheet has a version (missing is a warning while drafting, an error in a review); every entry has a kind (missing likewise; an unknown one always an error); checked is read on a criterion and is yes or no; a link goes from an evidence item or a scope item to a criterion (an error); a criterion marked checked yes has evidence linked to it; the sheet has criteria (the columns and counts are in dod.ts). Nothing computes whether the increment is done.
         const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n]));
         const found = computeDod(objects.map(n => { const x = object(meta(n, 'x_dod')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, note: x.note, checked: x.checked, source: x.source }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.version'), getPath(view.record, 'projection.options.increment'));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'burndown.chart@1') {
+        // Every day has a label (missing is a warning while drafting, an error in a review); remaining and ideal, when written, are numbers that are not negative (an error); the chart has days; no two days share a label; the ideal series is on every day or on none (the days, the axis and the checks are in burndown.ts). Nothing here says whether the sprint is on track.
+        const days = nodes.filter(n => role(n) === 'object'), byKey = new Map(days.map(n => [key(n), n]));
+        const found = computeBurndown(days.map(n => { const x = object(meta(n, 'x_burndown')); return { key: key(n), title: text(n.record.title) || text(n.record.name), day: x.day, remaining: x.remaining, ideal: x.ideal }; }), getPath(view.record, 'projection.options.unit'), getPath(view.record, 'projection.options.sprint'));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

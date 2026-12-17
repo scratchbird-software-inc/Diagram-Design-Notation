@@ -1,0 +1,42 @@
+DDN RECIPE burndown.chart@1: Burndown chart
+USE FOR: How much work was left at the end of each day of a sprint, compared with the line the team hoped to follow.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Sprint as burndown.chart@1
+    with
+        title "Sprint 7: work remaining"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+    element D1 as object : Day 1
+        with
+            metadata.x_burndown.day "1"
+            metadata.x_burndown.remaining 20
+            metadata.x_burndown.ideal 20
+    element D2 as object : Day 2
+        with
+            metadata.x_burndown.day "2"
+            metadata.x_burndown.remaining 17
+            metadata.x_burndown.ideal 15
+    element D3 as object : Day 3
+        with
+            metadata.x_burndown.day "3"
+            metadata.x_burndown.remaining 12
+            metadata.x_burndown.ideal 10
+    element D4 as object : Day 4
+        with
+            metadata.x_burndown.day "4"
+            metadata.x_burndown.remaining 6
+            metadata.x_burndown.ideal 5
+
+NOTES:
+- One `object` for each day, in the order they should appear. `metadata.x_burndown.day` is the label shown (text, never read as a date).
+- `remaining` is the work left at the end of that day; `ideal` is your own ideal value. Both are plain numbers, 0 or more, and nothing is worked out.
+- Leave `remaining` out for a day still to come. A value that is not a number is an error; the day is left as a gap.
+- Options: `unit` (axis label) and `sprint` (label), both text. Give `ideal` on every day or on none.
+- Left out: forecast, velocity, trend lines, computed ideal lines, links.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
