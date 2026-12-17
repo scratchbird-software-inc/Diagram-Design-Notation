@@ -1,0 +1,37 @@
+DDN RECIPE okr.tree@1: OKR tree
+USE FOR: Which objectives a team set for a period, the measurable key results under each, and the work planned for them.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Goals as okr.tree@1
+    with
+        title "Shop team goals"
+        projection
+            options
+                period "2026 Q1"
+    element Fast as object : Make checkout quick
+        with
+            metadata.x_okr.kind objective
+            metadata.x_okr.owner "Maria"
+    element Time as object : Cut the median checkout time
+        with
+            metadata.x_okr.kind result
+            metadata.x_okr.start 90
+            metadata.x_okr.current 63
+            metadata.x_okr.target 45
+            metadata.x_okr.unit seconds
+    element Cards as object : Offer saved cards
+        with
+            metadata.x_okr.kind initiative
+            metadata.x_okr.status "Planned"
+    connect Fast to Time as assoc
+    connect Time to Cards as assoc
+
+NOTES:
+- One `object` for each node. `metadata.x_okr.kind` is `objective`, `result` or `initiative`. Link parent to child with `assoc`: objective to result, result to initiative (an initiative may hang under an objective).
+- A result with `start`, `current` and `target` (plain numbers, target not equal to start) shows its progress, (current - start) / (target - start), as a whole percent. Nothing is scored or rolled up.
+- Give each objective an `owner`, each result a `target`, and the view a `period` (text, never read as dates); a missing one is a warning.
+- Left out: score grades, traffic lights, weights, averages, other formulas.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
