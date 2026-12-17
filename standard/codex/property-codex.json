@@ -154379,6 +154379,34 @@
       "css": false,
       "storage": "authored",
       "meaning": "Definition of Done sheet: a label for the increment as written, for example Release 12. Never computed; drawn at the right of the header band."
+    },
+    {
+      "id": "P06983",
+      "owner": "view_definition",
+      "path": "projection.options.unit",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Burndown chart: the label of the vertical axis, for example story points, shown as written. Never computed."
+    },
+    {
+      "id": "P06984",
+      "owner": "view_definition",
+      "path": "projection.options.sprint",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Burndown chart: a label for the sprint as written, for example Sprint 7. Never computed; drawn at the left of the header row."
     }
   ],
   "structured_properties": [
@@ -156279,6 +156307,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "burndown.chart@1",
           "dod.sheet@1",
           "retro.board@1",
           "review.sheet@1",
@@ -163500,6 +163529,72 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_burndown_object",
+      "path": "day",
+      "type": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_burndown_object",
+      "path": "remaining",
+      "type": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_burndown_object",
+      "path": "ideal",
+      "type": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -163552,13 +163647,13 @@
     }
   },
   "counts": {
-    "properties": 6982,
-    "structured_properties": 527,
+    "properties": 6984,
+    "structured_properties": 530,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 184,
+    "profiles": 185,
     "catalogue": 308
   }
 }

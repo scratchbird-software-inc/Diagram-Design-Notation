@@ -44,6 +44,7 @@ export function createGraphFixture(profile) {
     });
     if (nodes.length === 1) { definitions.push({ ...nodes[0], id: 'node-1', name: nodes[0].name + ' child', metadata: structuredClone(nodes[0].metadata) }); }
     if (profile === 'review.sheet@1') { definitions[0].metadata = { x_review: { kind: 'evidence' } }; definitions[1].metadata = { x_review: { kind: 'outcome' } }; }
+    if (profile === 'burndown.chart@1') { definitions[0].metadata = { x_burndown: { day: '1', remaining: 8 } }; definitions[1].metadata = { x_burndown: { day: '2', remaining: 5 } }; }
     if (profile === 'dod.sheet@1') { definitions[0].metadata = { x_dod: { kind: 'evidence' } }; definitions[1].metadata = { x_dod: { kind: 'criterion' } }; }
     if (profile === 'retro.board@1') { definitions[0].metadata = { x_retro: { kind: 'contribution' } }; definitions[1].metadata = { x_retro: { kind: 'prompt' } }; }
     if (profile === 'daily.board@1') { definitions[0].metadata = { x_daily: { kind: 'impediment', status: 'open', raised: 'Day 1' } }; definitions[1].metadata = { x_daily: { kind: 'work' } }; }

@@ -91,6 +91,7 @@
 | review.sheet@1 | graph | MT01 | {} |
 | retro.board@1 | graph | MT01 | {} |
 | dod.sheet@1 | graph | MT01 | {} |
+| burndown.chart@1 | graph | MT01 | {} |
 | panels.pyramid@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | panels.venn@1 | panels | MT01 | {"projection.options.columns":{"kind":"literal","value":1}} |
 | uml.sequence@1 | sequence | MT02 | {} |
@@ -379,3 +380,4 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | review.sheet@1 | Sprint review | DDN (MT01) | Board and structured canvas (VW05) | — |
 | retro.board@1 | Retrospective board | DDN (MT01) | Board and structured canvas (VW05) | — |
 | dod.sheet@1 | Definition of Done sheet | DDN (MT01) | Board and structured canvas (VW05) | — |
+| burndown.chart@1 | Burndown chart | DDN (MT01) | Board and structured canvas (VW05) | — |

@@ -1,0 +1,60 @@
+version ddn-next-1
+
+view burndown as burndown.chart@1
+    with
+        id "burndown"
+        title "Sprint 7: work remaining"
+        projection
+            options
+                unit "story points"
+                sprint "Sprint 7"
+    element D1 as object : Day 1
+        with
+            metadata.x_burndown.day "1"
+            metadata.x_burndown.remaining 40
+            metadata.x_burndown.ideal 40
+    element D2 as object : Day 2
+        with
+            metadata.x_burndown.day "2"
+            metadata.x_burndown.remaining 38
+            metadata.x_burndown.ideal 36
+    element D3 as object : Day 3
+        with
+            metadata.x_burndown.day "3"
+            metadata.x_burndown.remaining 35
+            metadata.x_burndown.ideal 32
+    element D4 as object : Day 4
+        with
+            metadata.x_burndown.day "4"
+            metadata.x_burndown.remaining 36
+            metadata.x_burndown.ideal 28
+    element D5 as object : Day 5
+        with
+            metadata.x_burndown.day "5"
+            metadata.x_burndown.remaining 28
+            metadata.x_burndown.ideal 24
+    element D6 as object : Day 6
+        with
+            metadata.x_burndown.day "6"
+            metadata.x_burndown.remaining 22
+            metadata.x_burndown.ideal 20
+    element D7 as object : Day 7
+        with
+            metadata.x_burndown.day "7"
+            metadata.x_burndown.remaining 17
+            metadata.x_burndown.ideal 16
+    element D8 as object : Day 8
+        with
+            metadata.x_burndown.day "8"
+            metadata.x_burndown.remaining 9
+            metadata.x_burndown.ideal 12
+    element D9 as object : Day 9
+        with
+            metadata.x_burndown.day "9"
+            metadata.x_burndown.remaining 4
+            metadata.x_burndown.ideal 8
+    element D10 as object : Day 10
+        with
+            metadata.x_burndown.day "10"
+            metadata.x_burndown.remaining 0
+            metadata.x_burndown.ideal 4
