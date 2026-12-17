@@ -782,7 +782,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 186 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 187 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 ddn@1 graph E1 L1 opts_ddn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_ddn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_ddn@1 R8,R9,R10
@@ -969,6 +969,7 @@ retro.board@1 graph E57 L23 opts_retro.board@1 R386,R387,R388,R389
 dod.sheet@1 graph E57 L23 opts_dod.sheet@1 R390,R391,R392,R393
 burndown.chart@1 graph E57 L13 opts_burndown.chart@1 R394,R395,R396,R397
 okr.tree@1 graph E57 L23 opts_okr.tree@1 R398,R399,R400,R401,R402
+smap.map@1 graph E59 L63 opts_ddn@1 R403,R404,R405,R406
 ROLE SETS
 + adds names; - removes names; recursively expand referenced sets.
 L13=(none)
@@ -1500,6 +1501,10 @@ R399 Each node is an element with the role object and x_okr.kind: objective (wha
 R400 A link is a connect with the relation role assoc, written from the parent to the child: from an objective to a result, from a result to an initiative. An initiative may also hang directly under an objective. assoc is used because it is a plain line that points nowhere: the tree records what the author wrote and claims no cause. The objectives stand in a row in the order written under the period band, and under each objective its results and initiatives are stacked in the order written, each result followed by its initiatives.
 R401 The one computed value is the progress of a key result, by the linear formula: progress = (current - start) / (target - start), shown as a whole-number percentage (the ratio times 100, rounded half up). The formula is written once, applies to every key result and has no alternative in version 1. It is drawn only when start, current and target are all finite numbers and the target differs from the start; values below 0 or above 100 are drawn as they come, with no clamping. The other derived value is the caption "o objectives, r key results, i initiatives". There is no objective score, no average, no traffic-light colour and no pass or fail.
 R402 A kind that is not objective, result or initiative is the error DDN-OKR-KIND (a missing kind is a warning while drafting and an error in a review). A node with the wrong kind of parent (a result under anything but an objective, an initiative under anything but a result or an objective, an objective under anything) or with two parents is the error DDN-OKR-PARENT. A cycle among the links is the error DDN-OKR-CYCLE. A start, current or target that is present but not a finite number is the error DDN-OKR-NUMBER. A target equal to the start is the error DDN-OKR-TARGET (the formula would divide by zero). A key result with no target is the warning DDN-OKR-MEASURE. An objective with no owner is the warning DDN-OKR-OWNER. A result or initiative with no parent is the warning DDN-OKR-ORPHAN. A view with no period is the warning DDN-OKR-PERIOD while drafting and an error in a review. There is deliberately no diagnostic about quality, ambition or how many key results an objective has. Not in version 1: scoring conventions (0.0 to 1.0, traffic lights), roll-ups, weights, alternative formulas, dates parsed from the period, objectives cascading between teams, confidence ratings.
+R403 Each perspective is an element with the role container, drawn as a horizontal band labelled on the left; the bands are stacked top to bottom in the order written. Each objective is an element with the role object, written indented under the perspective that holds it, so it is a member of that perspective, and drawn as a box inside the band, left to right in the order written (at most four to a row; a fifth starts a second row). x_smap.kind is perspective on a perspective and objective on an objective; x_smap.owner and x_smap.note on an objective are drawn under its title. The roles container and object are used because they already mean "a group that holds things" and "a plain box"; DDN has no role named perspective or objective, and none is added.
+R404 Each hypothesis is a connect with the relation role sysml.trace, written from the objective believed to help to the objective it helps (A to B says the author believes achieving A helps achieve B), drawn as a straight arrow between the edges of the two boxes with the arrowhead at B; arrows may cross each other and may run through other boxes (the boxes are drawn on top). sysml.trace is used because it is an existing directed link between any two elements that claims nothing stronger than "is connected to"; DDN has no relation role named hypothesis or causes, and none is added. x_smap.hypothesis is the belief in words, drawn on the arrow when it fits in free space and otherwise kept only in the arrow's description; x_smap.strength is the author's own word for how strong the belief is, as written, never computed, coloured or compared. A hypothesis may run in any direction between perspectives: up, down or sideways.
+R405 The drawing carries the fixed note "Arrows show the author's hypotheses, not proven causes" under the title. The only derived values are the caption "p perspectives, o objectives, h hypotheses" (a repeated hypothesis counts once). There is no count of causes or effects for an objective, no score, no critical path and no strength arithmetic.
+R406 An objective of the wrong or unknown kind, or outside a perspective, is an error: DDN-SMAP-KIND (an unknown kind is always an error, a missing kind is a warning while drafting and an error in a review) and DDN-SMAP-PERSPECTIVE (an objective in no perspective is drawn under the map in a band marked "No perspective"; an objective of kind perspective or a perspective of kind objective). A hypothesis from an objective to itself is the error DDN-SMAP-SELF (not drawn, not counted). The same hypothesis written twice in the same direction is the warning DDN-SMAP-DUPLICATE. A hypothesis with no text is DDN-SMAP-HYPOTHESIS (a warning while drafting, an error in a review), because a bare arrow could be read as proven. A perspective with no objective is the warning DDN-SMAP-EMPTY. An objective with no hypothesis in or out, when there are two or more objectives, is the warning DDN-SMAP-ORPHAN. No rule judges the direction of a hypothesis and no rule checks that a hypothesis is true. Not in version 1: any test or measure of a hypothesis, weights, automatic perspective names (the four perspectives of the Balanced Scorecard are not built in), critical paths, rollups, time, several maps on one page.
 PROJECTION RULES
 These rules narrow the property schemas. A schema accepting a value does not make it valid for every profile/mark. Use the exact profile ID; there is no chart.bar@1, chart.line@1 or electrical profile. Bar/line/area/point/pie/donut use chart.basic@1 with mark. A profile does not gain another method's permissions by reusing its renderer.
 
@@ -1855,7 +1860,7 @@ meta_analysis.task=meta_cmmn.task+{x_estimate:num}
 meta_api=meta_msc.hmscref+{x_chen:partial_x_chen_object;x_instance:partial_x_instance_object;x_states:meta_x_states_object}
 meta_c4.person=meta_em.view+{x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_cmmn.task=meta_dfd.store+{x_sentry:partial_x_sentry_object;x_cmmn:partial_x_cmmn_object;x_planning:partial_x_planning_object}
-meta_container=meta_api+{x_grid:partial_x_grid_container;x_kanban:partial_x_kanban_container;x_load:partial_x_load_container;x_sipoc:partial_x_sipoc_container;x_pdca:partial_x_pdca_container;x_dmaic:partial_x_dmaic_container;x_eightd:partial_x_eightd_container;x_a3:partial_x_a3_container;x_force:partial_x_force_container}
+meta_container=meta_api+{x_grid:partial_x_grid_container;x_kanban:partial_x_kanban_container;x_load:partial_x_load_container;x_sipoc:partial_x_sipoc_container;x_pdca:partial_x_pdca_container;x_dmaic:partial_x_dmaic_container;x_eightd:partial_x_eightd_container;x_a3:partial_x_a3_container;x_force:partial_x_force_container;x_smap:partial_x_smap_perspective}
 meta_dataset=meta_api+{x_lineage:partial_x_lineage_dataset}
 meta_dfd.store={x_requirement:partial_x_requirement_object;x_record:typed_metadata;x_category:partial_x_category_object;x_diagram:meta_x_diagram_object;x_sets:meta_x_sets_object;x_icon:partial_x_icon_object}
 meta_dmn.bkm=meta_uaf.post+{x_boxed:partial_x_boxed_object}
@@ -1873,7 +1878,7 @@ meta_flow.offpage={x_pin:meta_x_pin_port;x_continuation:partial_x_continuation_o
 meta_idef0.activity=meta_uaf.post+{x_idef0:partial_x_idef0_object}
 meta_msc.hmscref=meta_uaf.post+{x_invariant:partial_x_invariant_object;x_activation:partial_x_activation_object;x_hmscref:meta_x_hmscref_object;x_timeconstraint:meta_x_timeconstraint_object;x_duration:partial_x_duration_object}
 meta_network.bus=meta_dfd.store+{x_rack:meta_x_rack_object}
-meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object;x_flow:partial_x_flow_object;x_load:partial_x_load_object;x_incident:partial_x_incident_object;x_sipoc:partial_x_irel_object;x_pdca:partial_x_pdca_object;x_dmaic:partial_x_dmaic_object;x_eightd:partial_x_eightd_object;x_whys:partial_x_whys_object;x_a3:partial_x_a3_object;x_force:partial_x_force_object;x_irel:partial_x_irel_object;x_pdpc:partial_x_pdpc_object;x_backlog:partial_x_backlog_object;x_daily:partial_x_daily_object;x_review:partial_x_review_object;x_retro:partial_x_retro_object;x_dod:partial_x_dod_object;x_burndown:partial_x_burndown_object;x_okr:partial_x_okr_object}
+meta_object=meta_api+{x_partition:partial_x_em_em_event;x_quadrant:partial_x_quadrant_object;x_cynefin:partial_x_cynefin_object;x_grid:partial_x_grid_object;x_git:partial_x_git_object;x_kanban:partial_x_kanban_object;x_flow:partial_x_flow_object;x_load:partial_x_load_object;x_incident:partial_x_incident_object;x_sipoc:partial_x_irel_object;x_pdca:partial_x_pdca_object;x_dmaic:partial_x_dmaic_object;x_eightd:partial_x_eightd_object;x_whys:partial_x_whys_object;x_a3:partial_x_a3_object;x_force:partial_x_force_object;x_irel:partial_x_irel_object;x_pdpc:partial_x_pdpc_object;x_backlog:partial_x_backlog_object;x_daily:partial_x_daily_object;x_review:partial_x_review_object;x_retro:partial_x_retro_object;x_dod:partial_x_dod_object;x_burndown:partial_x_burndown_object;x_okr:partial_x_okr_object;x_smap:partial_x_smap_objective}
 meta_orm.facttype=meta_dfd.store+{x_role:meta_x_role_object;x_values:partial_x_values_object;x_objectified:partial_x_objectified_object;x_derive:partial_x_derive_object}
 meta_petri.place=meta_dfd.store+{x_petri:meta_x_petri_object}
 meta_req.implementation=meta_dfd.store+{x_evidence:partial_x_evidence_object}
@@ -2001,7 +2006,7 @@ partial_x_compatibility_relation={mode:"same"|"specialization"|"realization"|"op
 partial_x_continuation_object={key:id;side:"in"|"out"}
 partial_x_continuation_relation={key:id}
 partial_x_cynefin_object={domain:"clear"|"complicated"|"complex"|"chaotic"|"confusion"}
-partial_x_daily_object=partial_x_whys_object+{kind:text len>=1;state:text len>=1;raised:text len>=1;status:text len>=1}
+partial_x_daily_object=partial_x_smap_objective+{state:text len>=1;raised:text len>=1;status:text len>=1}
 partial_x_derive_object={text:text len>=1}
 partial_x_dim_field={kind:"measure"|"key"|"level"|"attribute"|"degenerate";additivity:"additive"|"semi"|"non";scd:0|1|2|3|4|5|6|7}
 partial_x_dim_object={grain:text}
@@ -2041,7 +2046,7 @@ partial_x_load_container={capacity:num>=0;unit:text len>=1}
 partial_x_load_object={from:text len>=1;to:text len>=1;amount:num>=0}
 partial_x_nary_relation={ends:list<{element:{*:json_value};role:text len>=1;multiplicity:text len>=1}>(1..6)}
 partial_x_objectified_object={name:text len>=1}
-partial_x_okr_object=partial_x_whys_object+{kind:text len>=1;start:(num|text len>=1);current:(num|text len>=1);target:(num|text len>=1);unit:text len>=1;status:text len>=1}
+partial_x_okr_object=partial_x_smap_objective+{start:(num|text len>=1);current:(num|text len>=1);target:(num|text len>=1);unit:text len>=1;status:text len>=1}
 partial_x_pdca_container={stage:text len>=1}
 partial_x_pdca_object={note:text len>=1;measure:text len>=1;target:(number|string);observed:(number|string);direction:"higher"|"lower";decision:text len>=1}
 partial_x_pdpc_object={kind:"objective"|"step"|"failure"|"countermeasure";note:text len>=1;feasible:text len>=1}
@@ -2049,12 +2054,15 @@ partial_x_planning_object={items:list<text len>=1>(1..10)}
 partial_x_port_port={type:"proxy"|"full";conjugated:bool;multiplicity:text len>=1;nested:list<{name:text len>=1;direction:"in"|"out"|"inout";type:"proxy"|"full"}>(1..4)}
 partial_x_quadrant_object={x:num>=0<=1;y:num>=0<=1}
 partial_x_requirement_object={id:id;owner:ref_or_text;acceptance:ref_or_text;state:"proposed"|"required"|"accepted"|"rejected"|"waived";evidence:refs}
-partial_x_retro_object=partial_x_whys_object+{kind:text len>=1;author:text len>=1;due:text len>=1;status:text len>=1;followup:text len>=1}
+partial_x_retro_object=partial_x_smap_objective+{author:text len>=1;due:text len>=1;status:text len>=1;followup:text len>=1}
 partial_x_review_object={kind:text len>=1;note:text len>=1;source:text len>=1;status:text len>=1}
 partial_x_rule_object={inputs:json_record;outputs:json_record;priority:integer;condition:guard;annotation:text}
 partial_x_sentry_object={on:"entry"|"exit";attach:{*:json_value};on_part:{*:json_value};if_part:text len>=1}
 partial_x_service_port={kind:"service"|"request"}
 partial_x_sipoc_container={column:text len>=1}
+partial_x_smap_hypothesis={hypothesis:text len>=1;strength:text len>=1}
+partial_x_smap_objective={kind:text len>=1;owner:text len>=1;note:text len>=1}
+partial_x_smap_perspective={kind:text len>=1}
 partial_x_story_relation={task:reference}
 partial_x_subdiagram_object={view:text len>=1;display:"badge"|"inline"|"thumbnail";frozen:bool;snapshot:text len>=1;snapshot_at:text len>=1}
 partial_x_template_object={parameters:list<text len>=1>(1..8)}
@@ -2189,7 +2197,7 @@ relmeta_req.derives=relmeta_ack+{x_requirement:partial_x_requirement_object;x_ev
 relmeta_sdl.links=relmeta_ack+{x_sdl:meta_x_sdl_object}
 relmeta_state.transition=relmeta_sdl.links+{x_transition:meta_x_transition_relation}
 relmeta_sysml.copy=relmeta_req.derives+{x_flow:meta_x_flow_relation}
-relmeta_sysml.trace=relmeta_sysml.copy+{x_irel:partial_x_irel_object}
+relmeta_sysml.trace=relmeta_sysml.copy+{x_irel:partial_x_irel_object;x_smap:partial_x_smap_hypothesis}
 relmeta_uml.assembly=relmeta_uml.link+{x_compatibility:partial_x_compatibility_relation}
 relmeta_uml.flow=relmeta_ack+{x_interrupt:bool;x_exception:bool;x_flow:meta_x_flow_relation}
 relmeta_uml.generalization=relmeta_uml.provided+{x_requirement:partial_x_requirement_object;x_evidence:partial_x_evidence_object;x_usecase:partial_x_usecase_relation;x_flow:meta_x_flow_relation}
