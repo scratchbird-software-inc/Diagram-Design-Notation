@@ -1,0 +1,128 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Keep customers longer"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Maria"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Halfway there"
+        metadata
+            x_okr
+                kind "result"
+                start 0
+                current 30
+                target 60
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Not started"
+        metadata
+            x_okr
+                kind "result"
+                start 20
+                current 20
+                target 80
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Beyond the target"
+        metadata
+            x_okr
+                kind "result"
+                start 0
+                current 150
+                target 100
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Moved backwards"
+        metadata
+            x_okr
+                kind "result"
+                start 50
+                current 40
+                target 100
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r3"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r4"
+
+view "view" as "okr.tree@1"
+    with
+        id "view"
+        title "Progress by the linear formula for a positive value (50%), no movement (0%), more than the target (150%) and a value that went the wrong way (-20%): nothing is clamped"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+                period "2026 Q1"
+        background
+            color "#ffffff"

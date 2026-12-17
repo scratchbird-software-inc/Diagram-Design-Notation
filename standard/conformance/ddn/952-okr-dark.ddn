@@ -1,0 +1,220 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Make checkout quick and easy"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Maria"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Cut the median checkout time"
+        metadata
+            x_okr
+                kind "result"
+                start 90
+                current 63
+                target 45
+                unit "seconds"
+                owner "Tom"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Raise the share of paid orders"
+        metadata
+            x_okr
+                kind "result"
+                start 62
+                current 68
+                target 80
+                unit "percent"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Remove the address step"
+        metadata
+            x_okr
+                kind "initiative"
+                status "In progress"
+                owner "Tom"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Offer saved cards"
+        metadata
+            x_okr
+                kind "initiative"
+                status "Planned"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Make support easy to reach"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Priya"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Reduce old open tickets"
+        metadata
+            x_okr
+                kind "result"
+                start 120
+                current 66
+                target 30
+                unit "tickets"
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Reach a better customer rating"
+        metadata
+            x_okr
+                kind "result"
+                start 3.8
+                current 4
+                target 4.5
+                unit "stars"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Hire two support agents"
+        metadata
+            x_okr
+                kind "initiative"
+                status "Done"
+                note "Both started in January"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o1"
+            item
+                definition
+                    id "conf::r1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o1"
+            item
+                definition
+                    id "conf::r2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::i1"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::i2"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::o2"
+            item
+                definition
+                    id "conf::r3"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::o2"
+            item
+                definition
+                    id "conf::r4"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::o2"
+            item
+                definition
+                    id "conf::i3"
+
+view "view" as "okr.tree@1"
+    with
+        id "view"
+        title "The OKR tree under the night theme"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+        projection
+            options
+                period "2026 Q1"
+        style
+            theme "night"
+        background
+            color "#ffffff"

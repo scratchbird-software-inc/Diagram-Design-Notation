@@ -1,0 +1,78 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Become the first choice for small shops in the whole of the northern region by the end of the year"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Maria and the whole regional sales team"
+                note "Agreed with the board in November"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Raise the number of shops that order every single month without being reminded by our team"
+        metadata
+            x_okr
+                kind "result"
+                start 120
+                current 210
+                target 400
+                unit "shops that order every month"
+                owner "Tom"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Visit every shop that has not ordered in the last three months and ask why"
+        metadata
+            x_okr
+                kind "initiative"
+                status "Started in January, two thirds finished"
+                note "Two visits a week"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::i1"
+
+view "view" as "okr.tree@1"
+    with
+        id "view"
+        title "Long titles, owners, notes and statuses wrap at spaces inside boxes of fixed width; every box grows to fit"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+                period "2026 Q1"
+        background
+            color "#ffffff"

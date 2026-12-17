@@ -564512,5 +564512,423 @@
     ],
     "derivation": [],
     "nested_children": {}
+  },
+  "okr.tree@1": {
+    "id": "okr.tree@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "OKR tree: the objectives in a row under one band that names the review period, under each objective its measurable key results, and under each key result the initiatives that serve it, with the owners the author wrote. Each key result may carry the author's start, current and target numbers and a unit; when all three are present and the target differs from the start, one explicit formula is drawn under it, progress by the linear formula (current minus start) divided by (target minus start), as a whole-number percentage, with no clamping. A caption gives \"o objectives, r key results, i initiatives\". It records what the author wrote: it never scores strategic merit, never rolls key results up into an objective, and uses no universal OKR scoring convention.",
+    "projection": "graph",
+    "diagram_families": [
+      "OKR tree"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C014"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "assoc"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "okr.tree@1",
+        "role": "assoc",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": true,
+        "self_allowed": true,
+        "canonical_pattern": "RL17",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "assoc": {
+        "pattern": "RL17",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL17"
+    ],
+    "metadata_editor_fields": [
+      "x_okr"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "okr.tree@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "The view option period (text, optional) is the review period as written, for example \"2026 Q1\", drawn in a band above the objectives. It is never parsed, never turned into dates and never computed. There is no other view option. The view title is the normal view title.",
+      "Each node is an element with the role object and x_okr.kind: objective (what the team wants to achieve), result (a measurable key result under an objective) or initiative (work that serves a key result). x_okr.owner (text as written) and x_okr.note (text) may be set on any node. A result may set x_okr.start, x_okr.current and x_okr.target (numbers, the author's own) and x_okr.unit (text as written). An initiative may set x_okr.status (free text as written). A node with no kind, or an unknown kind, is drawn as a result and is reported by DDN-OKR-KIND. Elements with the role note stand to the right.",
+      "A link is a connect with the relation role assoc, written from the parent to the child: from an objective to a result, from a result to an initiative. An initiative may also hang directly under an objective. assoc is used because it is a plain line that points nowhere: the tree records what the author wrote and claims no cause. The objectives stand in a row in the order written under the period band, and under each objective its results and initiatives are stacked in the order written, each result followed by its initiatives.",
+      "The one computed value is the progress of a key result, by the linear formula: progress = (current - start) / (target - start), shown as a whole-number percentage (the ratio times 100, rounded half up). The formula is written once, applies to every key result and has no alternative in version 1. It is drawn only when start, current and target are all finite numbers and the target differs from the start; values below 0 or above 100 are drawn as they come, with no clamping. The other derived value is the caption \"o objectives, r key results, i initiatives\". There is no objective score, no average, no traffic-light colour and no pass or fail.",
+      "A kind that is not objective, result or initiative is the error DDN-OKR-KIND (a missing kind is a warning while drafting and an error in a review). A node with the wrong kind of parent (a result under anything but an objective, an initiative under anything but a result or an objective, an objective under anything) or with two parents is the error DDN-OKR-PARENT. A cycle among the links is the error DDN-OKR-CYCLE. A start, current or target that is present but not a finite number is the error DDN-OKR-NUMBER. A target equal to the start is the error DDN-OKR-TARGET (the formula would divide by zero). A key result with no target is the warning DDN-OKR-MEASURE. An objective with no owner is the warning DDN-OKR-OWNER. A result or initiative with no parent is the warning DDN-OKR-ORPHAN. A view with no period is the warning DDN-OKR-PERIOD while drafting and an error in a review. There is deliberately no diagnostic about quality, ambition or how many key results an objective has. Not in version 1: scoring conventions (0.0 to 1.0, traffic lights), roll-ups, weights, alternative formulas, dates parsed from the period, objectives cascading between teams, confidence ratings."
+    ],
+    "baseline_declared_validation": [
+      "kind is objective, result or initiative (DDN-OKR-KIND: an error; a missing kind is an error in a review and a warning while drafting)",
+      "every node has the right kind of parent and at most one (DDN-OKR-PARENT: an error)",
+      "no cycle among the links (DDN-OKR-CYCLE: an error)",
+      "start, current and target are finite numbers (DDN-OKR-NUMBER: an error)",
+      "target differs from start (DDN-OKR-TARGET: an error)",
+      "a key result has a target (warning DDN-OKR-MEASURE)",
+      "an objective has an owner (warning DDN-OKR-OWNER)",
+      "a key result or initiative has a parent (warning DDN-OKR-ORPHAN)",
+      "the view has a period (DDN-OKR-PERIOD: a warning while drafting, an error in a review)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "scoring conventions (0.0 to 1.0, traffic lights)",
+      "roll-ups of key results into an objective",
+      "weights",
+      "alternative progress formulas",
+      "dates parsed from the period",
+      "objectives cascading between teams",
+      "confidence ratings",
+      "judging the merit of an objective"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Create the objectives, key results and initiatives and set each one's kind and owner; connect each node to the node above it; on a key result set start, current, target and unit; on an initiative set status; set the view's period."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "okr"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "object"
+      ],
+      "relations": [
+        "assoc"
+      ],
+      "object_properties": [
+        "x_okr"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [],
+      "diagnostics": [
+        "DDN-OKR-KIND",
+        "DDN-OKR-PARENT",
+        "DDN-OKR-CYCLE",
+        "DDN-OKR-NUMBER",
+        "DDN-OKR-TARGET",
+        "DDN-OKR-MEASURE",
+        "DDN-OKR-OWNER",
+        "DDN-OKR-ORPHAN",
+        "DDN-OKR-PERIOD"
+      ]
+    },
+    "witness": "examples/okr-v1/witness.json",
+    "example_entry": "examples/okr-v1/okr.ddn",
+    "example_files": [
+      "examples/okr-v1/okr.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "okr",
+        "source": "project/tests/ddn/verification/okr.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C014): profile contract, x_okr metadata on nodes, the period option, objectives in a row with key results and initiatives stacked beneath and the linear progress formula.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_okr.tree@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "assoc": "relation_assoc"
+    },
+    "label": "OKR tree",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "okr.tree@1"
+    ],
+    "derivation": [],
+    "nested_children": {}
   }
 }

@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Keep customers longer"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Maria"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Open the new shop"
+        metadata
+            x_okr
+                kind "milestone"
+                owner "Tom"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r1"
+
+view "view" as "okr.tree@1"
+    with
+        id "view"
+        title "A kind that is not objective, result or initiative is an error; the node is drawn as a key result"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::l1"
+        projection
+            options
+                period "2026 Q1"
+        background
+            color "#ffffff"

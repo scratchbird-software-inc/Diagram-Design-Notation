@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Keep customers longer"
+        metadata
+            x_okr
+                kind "objective"
+                owner "Maria"
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Raise renewals"
+        metadata
+            x_okr
+                kind "result"
+                start 40
+                current 50
+                target 60
+                unit "percent"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::r"
+
+view "view" as "okr.tree@1"
+    with
+        id "view"
+        title "The smallest tree: one objective and one key result"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::r"
+                item
+                    id "conf::l1"
+        projection
+            options
+                period "2026 Q1"
+        background
+            color "#ffffff"
