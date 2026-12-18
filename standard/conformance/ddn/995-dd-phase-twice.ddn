@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Discover"
+        metadata
+            x_dd
+                kind "phase"
+                phase "discover"
+        members
+            item
+                id "conf::a"
+
+element "conf::p1b" as "container"
+    with
+        id "conf::p1b"
+        title "More discovery"
+        metadata
+            x_dd
+                kind "phase"
+                phase "discover"
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Customers forget their cards"
+        metadata
+            x_dd
+                kind "research"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Staff say the same"
+        metadata
+            x_dd
+                kind "research"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_dd
+                why "The staff confirmed it"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "A phase written twice is an error; the first one is the column, the second one stands in a dashed extra column after the four with its own title and records"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p1b"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

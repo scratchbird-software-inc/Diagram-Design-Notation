@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 988,
+ "count": 1010,
  "cases": [
   {
    "name": "001-card-short",
@@ -7916,6 +7916,182 @@
     "rendering-scenario"
    ],
    "items": 66
+  },
+  {
+   "name": "989-dd-full",
+   "title": "All four phases with seven records and six arrows: the columns in the fixed order under the two diamonds, kind words and stripes, rounds, sources and notes on the cards, number badges on the arrows, the caption counts and the numbered list of the reasons",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 32
+  },
+  {
+   "name": "990-dd-small",
+   "title": "The smallest record: one phase with one record and no arrow; the other three phases are empty dashed columns labelled with their phase word, and nothing is warned about",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 8
+  },
+  {
+   "name": "991-dd-iteration",
+   "title": "An arrow that goes back to an earlier phase (arrow 3, from a concept to the problem) is iteration and is not a warning; it is drawn like any other, with its own badge and its line in the list",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 19
+  },
+  {
+   "name": "992-dd-skip",
+   "title": "An arrow that skips a phase (arrow 2, from research straight to a concept) is not a warning either",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 16
+  },
+  {
+   "name": "993-dd-missing-phase",
+   "title": "A phase that is not written (Develop) is drawn as an empty dashed column labelled with its phase word; the diamonds and the order do not change and nothing is warned about",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 16
+  },
+  {
+   "name": "994-dd-out-of-order",
+   "title": "Phases written in the order Deliver, Discover, Develop, Define are drawn in the fixed order Discover, Define, Develop, Deliver; the arrows are numbered in the order written",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 20
+  },
+  {
+   "name": "995-dd-phase-twice",
+   "title": "A phase written twice is an error; the first one is the column, the second one stands in a dashed extra column after the four with its own title and records",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 13
+  },
+  {
+   "name": "996-dd-unknown-phase",
+   "title": "A phase word that is not discover, define, develop or deliver is an error; the phase stands in a dashed extra column after the four with its own title and records, and the four stay empty",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 9
+  },
+  {
+   "name": "997-dd-outside",
+   "title": "A record inside no phase is an error; it is drawn in a dashed column marked No phase after the four, and its arrow is drawn",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 13
+  },
+  {
+   "name": "998-dd-rounds",
+   "title": "Rounds are shown on the cards as written and counted as different non-empty texts: the texts 1, 1 and round 2 are two rounds, and a card with no round counts for none",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 20
+  },
+  {
+   "name": "999-dd-no-why",
+   "title": "An arrow with no why text is a warning while drafting and an error in a review; it has its badge and no line in the list",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1000-dd-self",
+   "title": "An arrow from a record to itself is an error; it is not drawn, not numbered and not counted",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1001-dd-duplicate",
+   "title": "The same arrow written twice in the same direction is a warning; it is drawn, numbered and counted once",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1002-dd-no-evidence",
+   "title": "A Deliver phase with records but no evidence record is a warning; it is drawn as written",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1003-dd-orphan",
+   "title": "A record with no arrow in or out is a warning when there are two or more records; it is drawn like any other",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1004-dd-unknown-kind",
+   "title": "A record kind that is not research, problem, concept or evidence is an error; the card is drawn with the kind word as written and a grey stripe",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1005-dd-no-kind",
+   "title": "A phase or a record with no kind is a warning while drafting and an error in a review; the card has no kind line and a grey stripe",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1006-dd-opposite",
+   "title": "Two arrows between the same two records, one each way, are not an error: each is moved 6 to the right of the way it goes, so the two run side by side, each with its own badge",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1007-dd-crowded",
+   "title": "Many arrows leaving one card: a badge that would touch an earlier badge is moved 20 further along its arrow; every badge stays apart",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 24
+  },
+  {
+   "name": "1008-dd-long-text",
+   "title": "Long titles, sources, notes, rounds, phase titles and reasons wrap at spaces; the cards and the columns keep their width, every column grows to the longest, and the numbered list wraps and grows",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1009-dd-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 33
+  },
+  {
+   "name": "1010-dd-dark",
+   "title": "The Double Diamond under the night theme",
+   "rules": [
+    "rendering-double-diamond"
+   ],
+   "items": 32
   }
  ]
 }

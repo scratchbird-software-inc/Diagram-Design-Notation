@@ -1,0 +1,123 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Define"
+        metadata
+            x_dd
+                kind "phase"
+                phase "define"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+            item
+                id "conf::c"
+            item
+                id "conf::d"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "First problem"
+        metadata
+            x_dd
+                kind "problem"
+                round "1"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Second problem"
+        metadata
+            x_dd
+                kind "problem"
+                round "1"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Third problem"
+        metadata
+            x_dd
+                kind "problem"
+                round "round 2"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Fourth problem"
+        metadata
+            x_dd
+                kind "problem"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_dd
+                why "The first led to the second"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_dd
+                why "The second led to the third"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_dd
+                why "The third led to the fourth"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "Rounds are shown on the cards as written and counted as different non-empty texts: the texts 1, 1 and round 2 are two rounds, and a card with no round counts for none"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

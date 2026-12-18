@@ -1,0 +1,160 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Discover"
+        metadata
+            x_dd
+                kind "phase"
+                phase "discover"
+        members
+            item
+                id "conf::a"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Define"
+        metadata
+            x_dd
+                kind "phase"
+                phase "define"
+        members
+            item
+                id "conf::b"
+            item
+                id "conf::c"
+            item
+                id "conf::d"
+            item
+                id "conf::e"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "A long interview with the owner"
+        metadata
+            x_dd
+                kind "research"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "First finding"
+        metadata
+            x_dd
+                kind "problem"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Second finding"
+        metadata
+            x_dd
+                kind "problem"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Third finding"
+        metadata
+            x_dd
+                kind "problem"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Fourth finding"
+        metadata
+            x_dd
+                kind "problem"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_dd
+                why "The owner raised it first"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_dd
+                why "The owner raised it second"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_dd
+                why "The owner raised it third"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::e"
+        metadata
+            x_dd
+                why "The owner raised it last"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "Many arrows leaving one card: a badge that would touch an earlier badge is moved 20 further along its arrow; every badge stays apart"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"
