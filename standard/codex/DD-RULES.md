@@ -74,7 +74,7 @@ The drawing arithmetic is in `standard/presentation/rendering-double-diamond.md`
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-DD-PHASE` | error | a phase word that is not one of the four (or missing); a phase written twice; a record held by no phase |
+| `DDN-DD-PHASE` | error, or warning while drafting | a phase word that is not one of the four, a phase written twice, and a record held by no phase are always errors; a missing phase word is a warning while drafting and an error in a review |
 | `DDN-DD-KIND` | error, or warning while drafting | a record kind that is not one of the four, or a phase kind that is not `phase`, is always an error; a missing kind is a warning while drafting and an error in a review |
 | `DDN-DD-SELF` | error | an arrow runs from a record to itself |
 | `DDN-DD-DUPLICATE` | warning | the same arrow (the same two records, the same direction) is written twice |
