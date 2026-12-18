@@ -71,7 +71,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C025 | Impact mapping | GO | impact.map@1 | 29 / 20 |
 | C026 | Customer experience mapping | GO | panels.journey@1 | 34 / 23 |
 | C027 | Service blueprinting | GO | panels.journey@1 | 37 / 27 |
-| C028 | Experiment and assumption records | GO |  | 37 / 24 |
+| C028 | Experiment and assumption records | GO | exp.record@1 | 37 / 24 |
 | C029 | Voice of customer | GO | canvas.empathy@1 | 31 / 22 |
 | C030 | Brainstorming | GO |  | 29 / 20 |
 | C031 | Affinity grouping | GO |  | 28 / 21 |
