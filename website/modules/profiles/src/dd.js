@@ -39,7 +39,7 @@ export function computeDd(phases, inputs, links) {
         }
         const word = clean(phase.phase), known = DD_PHASES.includes(word) ? word : undefined;
         if (!known) {
-            issues.push({ code: 'DDN-DD-PHASE', message: word ? `The phase word "${word}" is not discover, define, develop or deliver: this phase is drawn after the four` : 'This phase has no x_dd.phase: write discover, define, develop or deliver; it is drawn after the four', key: phase.key, error: true });
+            issues.push(word ? { code: 'DDN-DD-PHASE', message: `The phase word "${word}" is not discover, define, develop or deliver: this phase is drawn after the four`, key: phase.key, error: true } : { code: 'DDN-DD-PHASE', message: 'This phase has no x_dd.phase: write discover, define, develop or deliver; it is drawn after the four', key: phase.key, incomplete: true });
             extras.push({ input: phase, role: 'unknown', records: mine });
             continue;
         }
