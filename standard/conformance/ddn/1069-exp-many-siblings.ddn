@@ -1,0 +1,214 @@
+version ddn-next-1
+
+element "conf::h" as "object"
+    with
+        id "conf::h"
+        title "Reminder texts cut missed visits"
+        metadata
+            x_exp
+                kind "hypothesis"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Text the day before"
+        metadata
+            x_exp
+                kind "experiment"
+                status "done"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Text two days before"
+        metadata
+            x_exp
+                kind "experiment"
+                status "running"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Text in the morning"
+        metadata
+            x_exp
+                kind "experiment"
+                status "planned"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        title "Text in the evening"
+        metadata
+            x_exp
+                kind "experiment"
+                status "done"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        title "Phone call"
+        metadata
+            x_exp
+                kind "experiment"
+                status "running"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        title "Printed card"
+        metadata
+            x_exp
+                kind "experiment"
+                status "planned"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        title "Email"
+        metadata
+            x_exp
+                kind "experiment"
+                status "done"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        title "Letter"
+        metadata
+            x_exp
+                kind "experiment"
+                status "running"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e3"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e4"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e5"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e6"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e7"
+
+relation "conf::l8" as "assoc"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e8"
+
+view "view" as "exp.record@1"
+    with
+        id "view"
+        title "Eight experiments under one hypothesis stand side by side, each cell as wide as the widest card; a parent is centred over its children"
+        selection
+            include
+                item
+                    id "conf::h"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+        projection
+            options
+        background
+            color "#ffffff"

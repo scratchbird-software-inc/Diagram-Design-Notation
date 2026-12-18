@@ -1,0 +1,95 @@
+version ddn-next-1
+
+element "conf::h" as "object"
+    with
+        id "conf::h"
+        title "Evening texts get more replies"
+        metadata
+            x_exp
+                kind "hypothesis"
+                decision "inconclusive"
+                reason "Too few replies to say"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Text at 6 pm for two weeks"
+        metadata
+            x_exp
+                kind "experiment"
+                status "done"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Twice as many replies"
+        metadata
+            x_exp
+                kind "criterion"
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "11 replies, against 9 before"
+        metadata
+            x_exp
+                kind "observation"
+                date "Week 2"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::o"
+
+view "view" as "exp.record@1"
+    with
+        id "view"
+        title "A hypothesis the author marks inconclusive: the badge shows the word as written, in grey, with the reason beneath"
+        selection
+            include
+                item
+                    id "conf::h"
+                item
+                    id "conf::e"
+                item
+                    id "conf::c"
+                item
+                    id "conf::o"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

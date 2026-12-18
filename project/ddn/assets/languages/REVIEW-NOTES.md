@@ -91,3 +91,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Impact map (added with `impact.map@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.impact.map@1.name` and `.summary` ("Carte d'impact", "Wirkungsplan", "Mapa de impacto", "インパクトマップ" are the drafter's choices), and the changed counts `c.e6085689` and `c.1d683571` (191 profiles) and `c.b09e43a6` / `c.11632e54` (1048 test cases). The words drawn inside the picture (the kind names Goal, Actor, Impact and Deliverable, the margin words Goal, Who, How and What, `Owner:`, `Measure:`, `Status:`, `Evidence:` and the caption) are fixed English words and are not translated: the same open point as for the earlier types.
+
+**Experiment record (added with `exp.record@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.exp.record@1.name` and `.summary` ("Fiche d'expérience", "Experimentprotokoll", "Registro de experimento", "実験記録" are the drafter's choices), and the changed counts `c.ac4bfac4` and `c.88acafe4` (192 profiles) and `c.a7cd97e3` / `c.80368bff` (1071 test cases). The words drawn inside the diagram (`Decision:`, `Reason:`, `Method:`, `Status:`, `Date:`, `Source:`, the kind names and the caption) cannot be translated yet (the open point of the earlier process types).

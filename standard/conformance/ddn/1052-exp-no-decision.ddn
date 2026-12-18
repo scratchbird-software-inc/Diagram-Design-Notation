@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::h" as "object"
+    with
+        id "conf::h"
+        title "Reminder texts cut missed visits"
+        metadata
+            x_exp
+                kind "hypothesis"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Send a text to one clinic"
+        metadata
+            x_exp
+                kind "experiment"
+                status "planned"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Missed visits drop by at least a fifth"
+        metadata
+            x_exp
+                kind "criterion"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::c"
+
+view "view" as "exp.record@1"
+    with
+        id "view"
+        title "A hypothesis with no decision is fine: no badge is drawn and there is no warning"
+        selection
+            include
+                item
+                    id "conf::h"
+                item
+                    id "conf::e"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"
