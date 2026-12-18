@@ -97,6 +97,7 @@ const profiles = {
     'dod.sheet@1': ['dod'],
     'burndown.chart@1': ['burndown'],
     'okr.tree@1': ['okr'],
+    'ost.tree@1': ['ost'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -656,6 +657,11 @@ function preview(document, example) {
         case 'okr': {
             rect(6, 2, 108, 10, muted, 3);
             [6, 64].forEach((x, i) => { rect(x, 18, 50, 14, colours[0], 3); rect(x + 8, 38, 42, 12, colours[(i + 1) % 4], 3); rect(x + 16, 56, 34, 10, colours[2], 3); rect(x + 8, 72, 42, 12, colours[(i + 1) % 4], 3); line(x + 4, 32, x + 4, 44, muted, 1); line(x + 4, 44, x + 8, 44, muted, 1); line(x + 12, 50, x + 12, 61, muted, 1); line(x + 12, 61, x + 16, 61, muted, 1); line(x + 4, 44, x + 4, 78, muted, 1); line(x + 4, 78, x + 8, 78, muted, 1); });
+            break;
+        }
+        case 'ost': {
+            rect(40, 2, 40, 12, colours[0], 3);
+            [8, 44, 80].forEach((x, i) => { rect(x, 26, 32, 12, colours[(i + 1) % 4], 3); line(60, 14, x + 16, 26, muted, 1); rect(x, 50, 32, 12, colours[2], 3); line(x + 16, 38, x + 16, 50, muted, 1); rect(x, 74, 32, 12, colours[3], 3); line(x + 16, 62, x + 16, 74, muted, 1); });
             break;
         }
         case 'backlog': {
