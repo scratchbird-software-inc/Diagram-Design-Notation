@@ -1,0 +1,70 @@
+version ddn-next-1
+
+view diamond as dd.diamond@1
+    with
+        id "diamond"
+        title "A new loyalty card for the bakery"
+    element Discover as container : Discover
+        with
+            metadata.x_dd.kind phase
+            metadata.x_dd.phase discover
+        element Chat as object : Customers say they forget their cards
+            with
+                metadata.x_dd.kind research
+                metadata.x_dd.source "Ten street interviews"
+        element Counts as object : Half the stamps are never used
+            with
+                metadata.x_dd.kind research
+                metadata.x_dd.source "Till records for March"
+    element Define as container : Define
+        with
+            metadata.x_dd.kind phase
+            metadata.x_dd.phase define
+        element Need as object : Regulars want a reward that needs no card
+            with
+                metadata.x_dd.kind problem
+                metadata.x_dd.round "1"
+        element Sharper as object : The reward must be easy to explain at the till
+            with
+                metadata.x_dd.kind problem
+                metadata.x_dd.round "2"
+                metadata.x_dd.note "Added after the first test"
+    element Develop as container : Develop
+        with
+            metadata.x_dd.kind phase
+            metadata.x_dd.phase develop
+        element Phone as object : Phone number as the card
+            with
+                metadata.x_dd.kind concept
+                metadata.x_dd.round "1"
+        element Coffee as object : Every tenth coffee is free
+            with
+                metadata.x_dd.kind concept
+                metadata.x_dd.round "2"
+    element Deliver as container : Deliver
+        with
+            metadata.x_dd.kind phase
+            metadata.x_dd.phase deliver
+        element Trial as object : Two-week trial in the Main Street shop
+            with
+                metadata.x_dd.kind evidence
+                metadata.x_dd.round "2"
+                metadata.x_dd.note "Sales of coffee rose by a tenth"
+    connect Chat to Need as sysml.trace
+        with
+            metadata.x_dd.why "Forgotten cards showed what regulars need"
+    connect Counts to Need as sysml.trace
+        with
+            metadata.x_dd.why "Unused stamps show the card is a burden"
+    connect Need to Phone as sysml.trace
+        with
+            metadata.x_dd.why "A phone number is always with the customer"
+    connect Phone to Sharper as sysml.trace
+        with
+            metadata.x_dd.why "Staff found the phone idea hard to explain, so we went back and sharpened the problem"
+    connect Sharper to Coffee as sysml.trace
+        with
+            metadata.x_dd.why "A free coffee is easy to say at the till"
+    connect Coffee to Trial as sysml.trace
+        with
+            metadata.x_dd.why "We tested it for two weeks"
