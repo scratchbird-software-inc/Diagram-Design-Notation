@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1029,
+ "count": 1048,
  "cases": [
   {
    "name": "001-card-short",
@@ -8244,6 +8244,158 @@
     "rendering-opportunity-tree"
    ],
    "items": 37
+  },
+  {
+   "name": "1030-impact-full",
+   "title": "A map of a goal with a measure, three actors, four impacts and five deliverables with each status word and evidence text; the caption counts each kind and the shipped deliverables",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 28
+  },
+  {
+   "name": "1031-impact-small",
+   "title": "The smallest useful map: a goal with one actor and one impact",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1032-impact-shipped",
+   "title": "A shipped deliverable with evidence text and one without: the one without is a warning that says no evidence was recorded and does not say whether the impact was realised; the picture shows only the words the author wrote",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1033-impact-unknown-status",
+   "title": "A status word other than idea, planned, building or shipped is a warning; it is drawn as written and the deliverable is not counted as shipped",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1034-impact-status-on-actor",
+   "title": "A status written on a node that is not a deliverable is a warning; it is still drawn",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1035-impact-no-goal",
+   "title": "A map with no goal is a warning while drafting and an error in a review; the actors stand in the top row",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1036-impact-two-goals",
+   "title": "Two goals are a warning while drafting and an error in a review; each is the top of a map of its own",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1037-impact-empty",
+   "title": "An actor with no impact and an impact with no deliverable are warnings; the picture is the same",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1038-impact-wrong-parent",
+   "title": "A deliverable under an actor is an error; the link is drawn as a dashed red line and the deliverable stands in the top row",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1039-impact-two-parents",
+   "title": "A deliverable under two impacts is an error; it hangs under the first and the second link is a dashed red line",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1040-impact-cycle",
+   "title": "An actor and an impact linked in a circle are an error; the link that closes the circle is a dashed red line and the drawing still finishes",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1041-impact-orphan",
+   "title": "An impact with no parent is a warning; it stands in the top row as a map of its own, with its deliverable under it",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1042-impact-unknown-kind",
+   "title": "A kind that is not one of the four is an error; the node is drawn plain with no kind name; a node with no kind is the same, as a warning while drafting",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1043-impact-no-measure",
+   "title": "A goal with no measure is a warning; the picture shows no Measure line",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1044-impact-long-text",
+   "title": "Long titles, owners, measures, notes and evidence wrap at spaces; every card keeps its width and grows, and a row is as tall as its tallest card",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1045-impact-long-word",
+   "title": "A word wider than the space inside a card is never split: the card is made wide enough for it",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1046-impact-many-siblings",
+   "title": "Eight actors under one goal stand side by side, each cell as wide as the widest card; a parent is centred over its children",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "1047-impact-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1048-impact-dark",
+   "title": "The impact map under the night theme",
+   "rules": [
+    "rendering-impact-map"
+   ],
+   "items": 28
   }
  ]
 }

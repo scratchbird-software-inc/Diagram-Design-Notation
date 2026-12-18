@@ -1,0 +1,366 @@
+{
+ "case": "1043-impact-no-measure",
+ "title": "A goal with no measure is a warning; the picture shows no Measure line",
+ "rules": [
+  "rendering-impact-map"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 812.74,
+    "height": 358
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 812.74,
+      "height": 358
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / impact.map@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A goal with no measure is a warning; the picture shows no Measure line",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,328H792.74",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "impact.map@1",
+       "x": 20,
+       "y": 346,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::l1",
+   "layer": "relations",
+   "bounds": {
+    "x": 224,
+    "y": 140,
+    "width": 0,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M204,140V164H204V188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::g",
+   "layer": "content",
+   "bounds": {
+    "x": 108,
+    "y": 64,
+    "width": 232,
+    "height": 76
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M96,64H312Q320,64 320,72V132Q320,140 312,140H96Q88,140 88,132V72Q88,64 96,64Z",
+     "paint": {
+      "fill": "#eff6ff",
+      "stroke": "#1d4ed8",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Goal",
+       "x": 98,
+       "y": 85,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cut missed clinic visits",
+       "x": 98,
+       "y": 107,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "by a quarter",
+       "x": 98,
+       "y": 126,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::a1",
+   "layer": "content",
+   "bounds": {
+    "x": 108,
+    "y": 188,
+    "width": 232,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M96,188H312Q320,188 320,196V236Q320,244 312,244H96Q88,244 88,236V196Q88,188 96,188Z",
+     "paint": {
+      "fill": "#f5f3ff",
+      "stroke": "#6d28d9",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Actor",
+       "x": 98,
+       "y": 209,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Patients",
+       "x": 98,
+       "y": 230,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 108,
+    "y": 268,
+    "width": 367.2,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M94,268H449.2Q455.2,268 455.2,274V290Q455.2,296 449.2,296H94Q88,296 88,290V274Q88,268 94,268Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1 actor, 0 impacts, 0 deliverables (0 shipped)",
+       "x": 96,
+       "y": 287,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 48,
+    "height": 180
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Goal",
+       "x": 0,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Who",
+       "x": 0,
+       "y": 210,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

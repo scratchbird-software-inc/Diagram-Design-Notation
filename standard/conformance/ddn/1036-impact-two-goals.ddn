@@ -1,0 +1,81 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Cut missed clinic visits by a quarter"
+        metadata
+            x_impact
+                kind "goal"
+                measure "Missed visits each month"
+                owner "Clinic manager"
+
+element "conf::g2" as "object"
+    with
+        id "conf::g2"
+        title "Fewer calls to the front desk"
+        metadata
+            x_impact
+                kind "goal"
+                measure "Calls each day"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Patients"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Reception staff"
+        metadata
+            x_impact
+                kind "actor"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::g2"
+            item
+                definition
+                    id "conf::a2"
+
+view "view" as "impact.map@1"
+    with
+        id "view"
+        title "Two goals are a warning while drafting and an error in a review; each is the top of a map of its own"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

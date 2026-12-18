@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Patients"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Reception staff"
+        metadata
+            x_impact
+                kind "actor"
+
+view "view" as "impact.map@1"
+    with
+        id "view"
+        title "A map with no goal is a warning while drafting and an error in a review; the actors stand in the top row"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+        projection
+            options
+        background
+            color "#ffffff"

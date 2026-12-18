@@ -1,0 +1,147 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Cut missed clinic visits by a quarter"
+        metadata
+            x_impact
+                kind "goal"
+                measure "Missed visits each month"
+                owner "Clinic manager"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Patients"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Reception staff"
+        metadata
+            x_impact
+                kind "actor"
+                owner "Front desk lead"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Doctors"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Remember the visit the day before"
+        metadata
+            x_impact
+                kind "impact"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Cancel early when they cannot come"
+        metadata
+            x_impact
+                kind "impact"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Agreed with the whole team on Monday"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a3"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::i1"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::i2"
+
+view "view" as "impact.map@1"
+    with
+        id "view"
+        title "A note stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+        projection
+            options
+        background
+            color "#ffffff"

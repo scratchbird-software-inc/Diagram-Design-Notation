@@ -1,0 +1,208 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Cut missed clinic visits by a quarter"
+        metadata
+            x_impact
+                kind "goal"
+                measure "Missed visits each month"
+                owner "Clinic manager"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Patients"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Reception staff"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Doctors"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Nurses"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Pharmacists"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Cleaners"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a7" as "object"
+    with
+        id "conf::a7"
+        title "Drivers"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a8" as "object"
+    with
+        id "conf::a8"
+        title "Volunteers"
+        metadata
+            x_impact
+                kind "actor"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a3"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a4"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a5"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a6"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a7"
+
+relation "conf::l8" as "assoc"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a8"
+
+view "view" as "impact.map@1"
+    with
+        id "view"
+        title "Eight actors under one goal stand side by side, each cell as wide as the widest card; a parent is centred over its children"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::a7"
+                item
+                    id "conf::a8"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+        projection
+            options
+        background
+            color "#ffffff"

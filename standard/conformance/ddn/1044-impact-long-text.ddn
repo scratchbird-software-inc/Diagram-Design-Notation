@@ -1,0 +1,99 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make the whole of the northern region the first choice for small shops by the end of the year"
+        metadata
+            x_impact
+                kind "goal"
+                measure "The number of shops that order every month for six months in a row, counted by the sales team in the first week of each month"
+                owner "The whole regional sales team and the board"
+                note "Agreed with the board in November"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Shop owners who currently order from three or four different suppliers every week"
+        metadata
+            x_impact
+                kind "actor"
+                owner "Maria"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Send us one order a week instead of ordering the same goods from many suppliers"
+        metadata
+            x_impact
+                kind "impact"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "A single weekly order form that remembers what each shop ordered last time"
+        metadata
+            x_impact
+                kind "deliverable"
+                status "shipped"
+                evidence "Nine of the twelve shops in the pilot used the form for the whole two weeks and three stopped after the first week"
+                owner "The field team"
+                note "Built by two people in March"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::i1"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::i1"
+            item
+                definition
+                    id "conf::d1"
+
+view "view" as "impact.map@1"
+    with
+        id "view"
+        title "Long titles, owners, measures, notes and evidence wrap at spaces; every card keeps its width and grows, and a row is as tall as its tallest card"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"
