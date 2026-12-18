@@ -1,0 +1,93 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Cut missed clinic visits by a quarter"
+        metadata
+            x_impact
+                kind "goal"
+                measure "Missed visits each month"
+                owner "Clinic manager"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Patients"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Reception staff"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Remember the visit the day before"
+        metadata
+            x_impact
+                kind "impact"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::i1"
+
+view "view" as "impact.map@1"
+    with
+        id "view"
+        title "An actor with no impact and an impact with no deliverable are warnings; the picture is the same"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

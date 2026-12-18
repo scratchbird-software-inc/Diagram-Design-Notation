@@ -1,0 +1,537 @@
+{
+ "case": "1031-impact-small",
+ "title": "The smallest useful map: a goal with one actor and one impact",
+ "rules": [
+  "rendering-impact-map"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 715.622,
+    "height": 526
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 715.622,
+      "height": 526
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / impact.map@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The smallest useful map: a goal with one actor and one impact",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,496H695.622",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "impact.map@1",
+       "x": 20,
+       "y": 514,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::l1",
+   "layer": "relations",
+   "bounds": {
+    "x": 224,
+    "y": 186,
+    "width": 0,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M204,186V210H204V234",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l2",
+   "layer": "relations",
+   "bounds": {
+    "x": 224,
+    "y": 290,
+    "width": 0,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M204,290V314H204V338",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::g",
+   "layer": "content",
+   "bounds": {
+    "x": 108,
+    "y": 64,
+    "width": 232,
+    "height": 122
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M96,64H312Q320,64 320,72V178Q320,186 312,186H96Q88,186 88,178V72Q88,64 96,64Z",
+     "paint": {
+      "fill": "#eff6ff",
+      "stroke": "#1d4ed8",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Goal",
+       "x": 98,
+       "y": 85,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cut missed clinic visits",
+       "x": 98,
+       "y": 107,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "by a quarter",
+       "x": 98,
+       "y": 126,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Owner: Clinic manager",
+       "x": 98,
+       "y": 145,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Measure: Missed visits each",
+       "x": 98,
+       "y": 159,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "month",
+       "x": 98,
+       "y": 173,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.7
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::a1",
+   "layer": "content",
+   "bounds": {
+    "x": 108,
+    "y": 234,
+    "width": 232,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M96,234H312Q320,234 320,242V282Q320,290 312,290H96Q88,290 88,282V242Q88,234 96,234Z",
+     "paint": {
+      "fill": "#f5f3ff",
+      "stroke": "#6d28d9",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Actor",
+       "x": 98,
+       "y": 255,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Patients",
+       "x": 98,
+       "y": 276,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::i1",
+   "layer": "content",
+   "bounds": {
+    "x": 108,
+    "y": 338,
+    "width": 232,
+    "height": 74
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M96,338H312Q320,338 320,346V404Q320,412 312,412H96Q88,412 88,404V346Q88,338 96,338Z",
+     "paint": {
+      "fill": "#f0fdfa",
+      "stroke": "#0f766e",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Impact",
+       "x": 98,
+       "y": 359,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Remember the visit the",
+       "x": 98,
+       "y": 380,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "day before",
+       "x": 98,
+       "y": 398,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 108,
+    "y": 436,
+    "width": 358.75,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M94,436H440.75Q446.75,436 446.75,442V458Q446.75,464 440.75,464H94Q88,464 88,458V442Q88,436 94,436Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1 actor, 1 impact, 0 deliverables (0 shipped)",
+       "x": 96,
+       "y": 455,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 20,
+    "y": 64,
+    "width": 48,
+    "height": 348
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    20,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Goal",
+       "x": 0,
+       "y": 86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Who",
+       "x": 0,
+       "y": 256,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "How",
+       "x": 0,
+       "y": 360,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

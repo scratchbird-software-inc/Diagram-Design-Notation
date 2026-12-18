@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Cut missed clinic visits by a quarter"
+        metadata
+            x_impact
+                kind "goal"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Patients"
+        metadata
+            x_impact
+                kind "actor"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a1"
+
+view "view" as "impact.map@1"
+    with
+        id "view"
+        title "A goal with no measure is a warning; the picture shows no Measure line"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

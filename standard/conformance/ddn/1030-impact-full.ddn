@@ -1,0 +1,310 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Cut missed clinic visits by a quarter"
+        metadata
+            x_impact
+                kind "goal"
+                measure "Missed visits each month"
+                owner "Clinic manager"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Patients"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Reception staff"
+        metadata
+            x_impact
+                kind "actor"
+                owner "Front desk lead"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Doctors"
+        metadata
+            x_impact
+                kind "actor"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Remember the visit the day before"
+        metadata
+            x_impact
+                kind "impact"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Cancel early when they cannot come"
+        metadata
+            x_impact
+                kind "impact"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Rebook a freed slot the same day"
+        metadata
+            x_impact
+                kind "impact"
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Plan the day knowing who will arrive"
+        metadata
+            x_impact
+                kind "impact"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        title "Reminder text message"
+        metadata
+            x_impact
+                kind "deliverable"
+                status "shipped"
+                evidence "Pilot in March: missed visits fell from 40 to 31"
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        title "Cancel link in the text"
+        metadata
+            x_impact
+                kind "deliverable"
+                status "building"
+
+element "conf::d3" as "object"
+    with
+        id "conf::d3"
+        title "Waiting list screen"
+        metadata
+            x_impact
+                kind "deliverable"
+                status "planned"
+                owner "Sam"
+
+element "conf::d4" as "object"
+    with
+        id "conf::d4"
+        title "Daily arrivals board"
+        metadata
+            x_impact
+                kind "deliverable"
+                status "idea"
+                note "Ask the doctors first"
+
+element "conf::d5" as "object"
+    with
+        id "conf::d5"
+        title "Printed appointment card"
+        metadata
+            x_impact
+                kind "deliverable"
+                status "shipped"
+                evidence "Card survey: 12 of 20 kept it"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a2"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::g"
+            item
+                definition
+                    id "conf::a3"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::i1"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::i2"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::i3"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::a3"
+            item
+                definition
+                    id "conf::i4"
+
+relation "conf::l8" as "assoc"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::i1"
+            item
+                definition
+                    id "conf::d1"
+
+relation "conf::l9" as "assoc"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::i2"
+            item
+                definition
+                    id "conf::d2"
+
+relation "conf::l10" as "assoc"
+    with
+        id "conf::l10"
+        endpoints
+            item
+                definition
+                    id "conf::i3"
+            item
+                definition
+                    id "conf::d3"
+
+relation "conf::l11" as "assoc"
+    with
+        id "conf::l11"
+        endpoints
+            item
+                definition
+                    id "conf::i4"
+            item
+                definition
+                    id "conf::d4"
+
+relation "conf::l12" as "assoc"
+    with
+        id "conf::l12"
+        endpoints
+            item
+                definition
+                    id "conf::i1"
+            item
+                definition
+                    id "conf::d5"
+
+view "view" as "impact.map@1"
+    with
+        id "view"
+        title "A map of a goal with a measure, three actors, four impacts and five deliverables with each status word and evidence text; the caption counts each kind and the shipped deliverables"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+                item
+                    id "conf::l10"
+                item
+                    id "conf::l11"
+                item
+                    id "conf::l12"
+        projection
+            options
+        background
+            color "#ffffff"
