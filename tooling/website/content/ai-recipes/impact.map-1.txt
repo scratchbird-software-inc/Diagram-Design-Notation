@@ -1,0 +1,30 @@
+TITLE: Impact map
+USE FOR: Which people could help or hinder a goal, the change in behaviour wanted from each, and what will be built to bring that change about.
+EXAMPLE:
+version ddn-next-1
+
+view Map as impact.map@1
+    with
+        title "Fewer missed visits"
+    element Goal as object : Cut missed visits by a quarter
+        with
+            metadata.x_impact.kind goal
+            metadata.x_impact.measure "Missed visits each month"
+    element Patients as object : Patients
+        with
+            metadata.x_impact.kind actor
+    element Remember as object : Remember the visit the day before
+        with
+            metadata.x_impact.kind impact
+    element Text as object : Reminder text message
+        with
+            metadata.x_impact.kind deliverable
+            metadata.x_impact.status shipped
+            metadata.x_impact.evidence "Pilot in March: 40 missed visits fell to 31"
+    connect Goal to Patients as assoc
+    connect Patients to Remember as assoc
+    connect Remember to Text as assoc
+NOTES:
+- One `object` for each node; `metadata.x_impact.kind` is `goal` (exactly one), `actor`, `impact` or `deliverable`. Link parent to child with `assoc`: goal to actor, actor to impact, impact to deliverable. Each node has one parent.
+- On the goal, `measure` is free text: how you will know. On a deliverable, `status` is `idea`, `planned`, `building` or `shipped`, and `evidence` is free text, for example "A/B test 12".
+- Give each actor an impact and each impact a deliverable; give a shipped deliverable its evidence. Left out: scores, estimates, dates, and any claim that an impact was realised.

@@ -481,6 +481,7 @@ RENDERING = [
         ('rendering-scenario.md', 'scenario', 'Scenario board: a baseline and scenarios side by side, the assumptions and measures that change, and the plain differences from the baseline.'),
         ('rendering-double-diamond.md', 'double-diamond', 'Double Diamond: four phase columns under two diamonds, the records in their phase as cards, and numbered arrows with the reason for each listed below.'),
         ('rendering-opportunity-tree.md', 'opportunity-tree', 'Opportunity solution tree: an outcome at the top, then opportunities, solutions, assumptions and tests row by row, with evidence marks and test status and result as written.'),
+        ('rendering-impact-map.md', 'impact-map', 'Impact map: a goal at the top, then the actors, the intended changes in behaviour and the deliverables row by row, with status and evidence as written.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),

@@ -566577,5 +566577,421 @@
     ],
     "derivation": [],
     "nested_children": {}
+  },
+  "impact.map@1": {
+    "id": "impact.map@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "Impact map: one goal at the top; under it the actors who can help or hinder it (who); under each actor the impacts, the changes in behaviour the author intends in that actor (how); and under each impact the deliverables the author plans to support that change (what). A goal may carry a measure, the author's words for how they will know. A deliverable shows its status word and the evidence text the author wrote, both as written. The margin carries the words Goal, Who, How and What. A caption gives \"a actors, i impacts, d deliverables (s shipped)\". It records the author's intent: a deliverable is never counted as a realised impact, the evidence text is never judged, and nothing is scored, ranked or prioritised.",
+    "projection": "graph",
+    "diagram_families": [
+      "Impact map"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C025"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "assoc"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "impact.map@1",
+        "role": "assoc",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": true,
+        "self_allowed": true,
+        "canonical_pattern": "RL17",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "assoc": {
+        "pattern": "RL17",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL17"
+    ],
+    "metadata_editor_fields": [
+      "x_impact"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "impact.map@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "There are no view options. Each node is an element with the role object and x_impact.kind: goal (the one goal at the top), actor (a person or group who can help or hinder the goal), impact (a change in behaviour the author intends in an actor) or deliverable (something the author plans to build or do to support an impact). x_impact.owner (text as written) and x_impact.note (text) may be set on any node. A goal may set x_impact.measure (text as written: how the author will know). A deliverable may set x_impact.status (idea, planned, building or shipped, the author's words, shown as written) and x_impact.evidence (free text as written, for example \"A/B test 12\", cited for whether the intended change was observed and never judged). A node with no kind, or an unknown kind, is drawn plain with no kind name. Elements with the role note stand to the right.",
+      "A link is a connect with the relation role assoc, written from the parent to the child: goal to actor, actor to impact, impact to deliverable. Each node has one parent. assoc is used (as in the opportunity solution tree) because it is a plain line that points nowhere: the map records what the author intends and claims no cause. The map is drawn top to bottom with the goal at the top, one row for each step down, the children of a node in the order their links are written, each parent centred over its children, and the words Goal, Who, How and What in the left margin level with their rows.",
+      "The derived values are the counts of the caption \"a actors, i impacts, d deliverables (s shipped)\" (s is the number of deliverables whose status is written exactly shipped). There is no realised-impact count, no coverage percentage and no score. A deliverable is never counted as a realised impact, and no mark says that an impact was realised. Every authored text (titles, owners, notes, measures, statuses and evidence) is drawn: a card grows to hold it.",
+      "DDN-IMPACT-KIND: an unknown kind is always an error; a missing kind is a warning while drafting and an error in a review. DDN-IMPACT-GOAL: not exactly one goal is a warning while drafting and an error in a review. DDN-IMPACT-PARENT (error): a node under a wrong kind of parent (an actor under anything but the goal, an impact under anything but an actor, a deliverable under anything but an impact, a goal under anything) or with two parents. DDN-IMPACT-CYCLE (error): the links go round in a circle. DDN-IMPACT-STATUS (warning): a status on a node that is not a deliverable, or a status other than idea, planned, building or shipped. DDN-IMPACT-MEASURE (warning): a goal with no measure. DDN-IMPACT-EVIDENCE (warning): a deliverable whose status is shipped and that has no evidence text; the message says it is shipped with no recorded evidence of the intended change and does not claim the impact was or was not realised. DDN-IMPACT-EMPTY (warning): an actor with no impact, or an impact with no deliverable. DDN-IMPACT-ORPHAN (warning): a node with no parent that is not the goal. There is deliberately no diagnostic about how many actors, impacts or deliverables there are. Not in version 1: any automatic claim that an impact was realised, scoring, prioritisation, estimates, dates, several goals on one page, links across branches."
+    ],
+    "baseline_declared_validation": [
+      "kind is goal, actor, impact or deliverable (DDN-IMPACT-KIND: an error; a missing kind is an error in a review and a warning while drafting)",
+      "exactly one goal (DDN-IMPACT-GOAL: a warning while drafting, an error in a review)",
+      "every node has the right kind of parent and at most one (DDN-IMPACT-PARENT: an error)",
+      "no cycle among the links (DDN-IMPACT-CYCLE: an error)",
+      "status is idea, planned, building or shipped and only on a deliverable (warning DDN-IMPACT-STATUS)",
+      "a goal has a measure (warning DDN-IMPACT-MEASURE)",
+      "a shipped deliverable has evidence text (warning DDN-IMPACT-EVIDENCE)",
+      "every actor has an impact and every impact has a deliverable (warning DDN-IMPACT-EMPTY)",
+      "every node but the goal has a parent (warning DDN-IMPACT-ORPHAN)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "any automatic claim that an impact was realised",
+      "scoring or prioritisation",
+      "estimates",
+      "dates",
+      "several goals on one page",
+      "links across branches",
+      "counting a deliverable as a realised impact"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Create the goal, actors, impacts and deliverables and set each one's kind and owner; connect each node to the node above it; on the goal set the measure; on a deliverable set status and evidence."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "impact"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "object"
+      ],
+      "relations": [
+        "assoc"
+      ],
+      "object_properties": [
+        "x_impact"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [],
+      "diagnostics": [
+        "DDN-IMPACT-KIND",
+        "DDN-IMPACT-GOAL",
+        "DDN-IMPACT-PARENT",
+        "DDN-IMPACT-CYCLE",
+        "DDN-IMPACT-STATUS",
+        "DDN-IMPACT-MEASURE",
+        "DDN-IMPACT-EVIDENCE",
+        "DDN-IMPACT-EMPTY",
+        "DDN-IMPACT-ORPHAN"
+      ]
+    },
+    "witness": "examples/impact-v1/witness.json",
+    "example_entry": "examples/impact-v1/impact.ddn",
+    "example_files": [
+      "examples/impact-v1/impact.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "impact",
+        "source": "project/tests/ddn/verification/impact.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C025): profile contract, x_impact metadata on nodes, the goal at the top with actors, impacts and deliverables beneath, the margin words and the caption counts.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_impact.map@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "assoc": "relation_assoc"
+    },
+    "label": "Impact map",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "impact.map@1"
+    ],
+    "derivation": [],
+    "nested_children": {}
   }
 }
