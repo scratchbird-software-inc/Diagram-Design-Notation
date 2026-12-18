@@ -479,6 +479,7 @@ RENDERING = [
         ('rendering-okr.md', 'okr', 'OKR tree: a review-period band, the objectives in a row, and under each its key results with the one linear progress formula and its initiatives.'),
         ('rendering-strategy-map.md', 'strategy-map', 'Strategy map: perspective bands stacked top to bottom, the objectives inside them, and the arrows that are the author\'s own hypotheses.'),
         ('rendering-scenario.md', 'scenario', 'Scenario board: a baseline and scenarios side by side, the assumptions and measures that change, and the plain differences from the baseline.'),
+        ('rendering-double-diamond.md', 'double-diamond', 'Double Diamond: four phase columns under two diamonds, the records in their phase as cards, and numbered arrows with the reason for each listed below.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),

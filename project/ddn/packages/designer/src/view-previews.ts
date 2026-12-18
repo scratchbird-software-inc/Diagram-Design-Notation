@@ -90,6 +90,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'irel.diagram@1': ['irel'],
     'smap.map@1': ['smap'],
     'scen.board@1': ['scen'],
+    'dd.diamond@1': ['dd'],
     'pdpc.chart@1': ['pdpc'],
     'backlog.list@1': ['backlog'],
     'daily.board@1': ['daily'],
@@ -354,6 +355,9 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'scen': {
             [[4,4],[44,4],[84,4]].forEach(([x,y],i)=>rect(x!,y!,32,14,colours[i%4]!,2));[[4,24],[44,24],[84,24],[4,46],[44,46],[84,46],[4,68],[44,68],[84,68]].forEach(([x,y])=>rect(x!,y!,32,16,muted,2));break;
+        }
+        case 'dd': {
+            [[6,10],[62,10]].forEach(([x,y])=>rect(x!,y!,52,28,muted,3));[[4,50],[32,50],[62,50],[90,50]].forEach(([x,y],i)=>rect(x!,y!,26,22,colours[i%4]!,3));arrow(30,61,60,61);arrow(90,71,60,76);break;
         }
         case 'irel': {
             const at=[[60,8],[104,40],[88,76],[32,76],[16,40]];at.forEach(([x,y],i)=>rect(x!-12,y!-6,24,14,colours[i%4]!,3));arrow(60,22,92,38);arrow(98,54,92,74);arrow(76,82,44,82);arrow(28,76,22,54);arrow(26,38,50,18);arrow(60,26,36,72);break;

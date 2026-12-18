@@ -16,6 +16,7 @@ import { computeDmaic, dmaicPhaseTitle, dmaicMeasureText, DMAIC_PHASES, type Dma
 import { computeEightd, eightdName, eightdDescription, eightdDoneText, eightdCauseText, EIGHTD_DISCIPLINES, type EightdDiscipline, type EightdKind } from '../../profiles/src/eightd.js';
 import { computeWhys, whysCaption, type WhysKind } from '../../profiles/src/whys.js';
 import { computePdpc, pdpcCaption, pdpcFailureText, type PdpcKind } from '../../profiles/src/pdpc.js';
+import { computeDd, ddCaption, ddPhaseName, ddKindName } from '../../profiles/src/dd.js';
 import { computeSmap, smapCaption, SMAP_NOTE, SMAP_PER_ROW } from '../../profiles/src/smap.js';
 import { computeScen, scenCaption, type ScenEntry } from '../../profiles/src/scen.js';
 import { computeOkr, okrCaption, okrPeriodText, okrOwnerText, okrStatusText, okrProgressText, type OkrKind } from '../../profiles/src/okr.js';
@@ -1886,6 +1887,149 @@ function pdpcChart(entries: readonly ProjectedRecord[], all: readonly LocatedRec
     return [...linkOut, ...marks, ...out];
 }
 
+/**
+ * dd.diamond@1 (catalogue C023): one Double Diamond record. Four phase columns stand left to right in the fixed order discover, define, develop, deliver (a phase that was not written is
+ * an empty dashed column), under a strip with two diamond outlines and the phase names. The records (objects) held by a phase are cards stacked in its column in the order written, each
+ * with a coloured stripe for its kind. The arrows (sysml.trace connectors, written from the earlier record to the record it led to) are straight, drawn under the cards, each with a small
+ * number badge near its start; the reason of each arrow is listed under the picture as "n. why text", so no authored text is ever left out for lack of room. A phase with an unknown or
+ * repeated word and the records in no phase stand in dashed extra columns after the four. The columns, the numbers, the checks and the caption come from computeDd (the rules are in
+ * DD-RULES.md); nothing says that a phase is ready or finished. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture:
+ * the arithmetic is in rendering-double-diamond.md. Notes stand to the right.
+ */
+function ddDiamond(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, view: LocatedRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), phasesIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const)), phaseByKey = new Map(phasesIn.map(c => [key(c), c] as const));
+    const ends = (edge: ProjectedRecord): [ProjectedRecord, ProjectedRecord] | undefined => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)] as const);
+    const result = computeDd(phasesIn.map(c => { const x = object(metadata(c.definition.record, 'x_dd')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, phase: x.phase, note: x.note, members: memberRecords(c, all).map(m => refKey(m.ref)) }; }),
+        objects.map(n => { const x = object(metadata(n.definition.record, 'x_dd')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, round: x.round, source: x.source, note: x.note }; }),
+        linkEnds.flatMap(([e, p]) => { if (!p) return []; const x = object(metadata(e.definition.record, 'x_dd')); return [{ key: key(e), from: key(p[0]), to: key(p[1]), why: x.why }]; }));
+    const COL_W = 208, COL_GAP = 16, COL_PAD = 12, CARD_W = 184, PAD = 10, STRIPE = 5, GAP_Y = 40, MIN_H = 56, MIN_COL = 120, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, NAME = 14, NAME_LINE = 17;
+    const MIN_STRIP = 64, STRIP_GAP = 12, BADGE_R = 9, BADGE_AT = 24, BADGE_STEP = 20, HEAD = 10, HEAD_HALF = 4, SHIFT = 6, LIST_LINE = 17, LIST_GAP = 6, LIST_INDENT = 28, LIST_SIZE = 13;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1';
+    const stripes: Record<string, string> = { research: '#3b82f6', problem: '#f59e0b', concept: '#8b5cf6', evidence: '#10b981' };
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const round = (v: number) => Math.round(v * 100) / 100;
+    const out: ProjectedRecord[] = [];
+    const left = frame.x + 32, stripTop = frame.y + 64;
+    const owner = objects[0] ?? phasesIn[0] ?? nodes[0];
+    if (!owner) { for (const e of edges) out.push(e); return [...out, ...nodes]; }
+    const n = result.columns.length, totalW = n * COL_W + (n - 1) * COL_GAP, right = left + totalW, colX = (i: number) => left + i * (COL_W + COL_GAP);
+    // The strip: the phase names, wrapped inside each column, centred on the middle line of the strip.
+    const names = result.columns.slice(0, 4).map(c => wrap(c.title || ddPhaseName(c.phase!), COL_W - 32, NAME));
+    const stripH = Math.max(MIN_STRIP, 24 + NAME_LINE * Math.max(...names.map(l => l.length)));
+    const colsTop = stripTop + stripH + STRIP_GAP;
+    // The cards.
+    const info = new Map(result.records.flatMap(r => {
+        const entry = byKey.get(r.key); if (!entry) return [];
+        const titleLines = wrap(r.title, CARD_W - 2 * PAD - STRIPE, TITLE);
+        const details = [r.round ? 'Round: ' + r.round : '', r.source ? 'Source: ' + r.source : '', r.note].filter(Boolean).flatMap(d => wrap(d, CARD_W - 2 * PAD - STRIPE, SMALL));
+        const head = r.kind ? SMALL_LINE + 2 : 0;
+        return [[r.key, { r, entry, titleLines, details, head, height: Math.max(MIN_H, PAD + head + TITLE_LINE * titleLines.length + (details.length ? 4 + SMALL_LINE * details.length : 0) + PAD) }] as const];
+    }));
+    // The column headers inside the columns: the note of a written phase; the phase word of one that was not written; the title (or "No phase") and the note of an extra column.
+    const heads = result.columns.map(c => {
+        const lines: { text: string; size: number; weight: number; italic: boolean }[] = [];
+        const add = (text: string, size: number, weight: number, italic: boolean) => { for (const l of wrap(text, CARD_W, size)) lines.push({ text: l, size, weight, italic }); };
+        if (c.role === 'fixed') { if (!c.written) add(c.phase!, NAME, 600, false); else if (c.note) add(c.note, SMALL, 400, true); }
+        else { add(c.role === 'loose' ? 'No phase' : c.title || '-', NAME, 600, false); if (c.note) add(c.note, SMALL, 400, true); }
+        const height = lines.reduce((s, l) => s + (l.size === NAME ? NAME_LINE : SMALL_LINE), 0);
+        return { lines, height };
+    });
+    const colInner = result.columns.map((c, i) => 12 + (heads[i]!.height ? heads[i]!.height + 8 : 0) + c.records.filter(k => info.has(k)).reduce((s, k, j) => s + (j ? GAP_Y : 0) + info.get(k)!.height, 0) + 12);
+    const colH = Math.max(MIN_COL, ...colInner);
+    const boxes = new Map<string, Bounds>(), colOut: ProjectedRecord[] = [];
+    result.columns.forEach((c, i) => {
+        const x = colX(i), b = { x, y: colsTop, width: COL_W, height: colH };
+        const prims: Primitive[] = [rounded(b, '#f1f5f9', line_, 6, 1, c.role === 'fixed' && c.written ? undefined : '6 4')];
+        let y = colsTop + 12;
+        for (const l of heads[i]!.lines) { const step = l.size === NAME ? NAME_LINE : SMALL_LINE; prims.push(label(l.text, x + COL_PAD, y + l.size, l.size, ink, { ...(l.weight === 600 ? { 'font-weight': 600 } : {}), ...(l.italic ? { 'font-style': 'italic' } : {}) })); y += step; }
+        if (heads[i]!.height) y += 8;
+        for (const k of c.records) { const card = info.get(k); if (!card) continue; boxes.set(k, { x: x + COL_PAD, y, width: CARD_W, height: card.height }); y += card.height + GAP_Y; }
+        const description = c.role === 'fixed' ? `Phase ${i + 1} of 4: ${c.title || ddPhaseName(c.phase!)}${c.written ? '' : ' (not written)'}, ${c.records.length} ${c.records.length === 1 ? 'record' : 'records'}`
+            : c.role === 'loose' ? 'Records in no phase' : `${c.role === 'repeat' ? 'Phase written twice' : 'Phase with an unknown word'}: ${c.title}, ${c.records.length} ${c.records.length === 1 ? 'record' : 'records'}`;
+        const entry = c.key ? phaseByKey.get(c.key) : undefined;
+        colOut.push(entry ? changed(entry, b, prims, description) : mark(owner, view, 'dd-column-' + (c.phase ?? (c.role === 'loose' ? 'none' : i)), b, prims, description));
+    });
+    const colsBottom = colsTop + colH;
+    // The strip with its two diamonds and the names.
+    const dTop = stripTop, dMid = stripTop + stripH / 2, dBottom = stripTop + stripH;
+    const diamond = (i: number): Primitive => { const x0 = colX(i), x1 = colX(i + 1) + COL_W; return polygon([[x0, dMid], [round((x0 + x1) / 2), dTop], [x1, dMid], [round((x0 + x1) / 2), dBottom]], '#f8fafc', slate, 1.5); };
+    const stripPrims: Primitive[] = [diamond(0), diamond(2)];
+    names.forEach((lines, i) => lines.forEach((l, j) => stripPrims.push(label(l, colX(i) + COL_W / 2, round(dMid - NAME_LINE * (lines.length - 1) / 2 + NAME_LINE * j + 5), NAME, ink, { 'font-weight': 600, 'text-anchor': 'middle' }))));
+    out.push(mark(owner, view, 'dd-strip', { x: left, y: stripTop, width: 4 * COL_W + 3 * COL_GAP, height: stripH }, stripPrims, 'Double Diamond: discover and define, then develop and deliver'));
+    // The cards.
+    const cardOut: ProjectedRecord[] = [];
+    for (const r of result.records) {
+        const card = info.get(r.key), b = boxes.get(r.key); if (!card || !b) continue;
+        const known = stripes[r.kind] ?? '#94a3b8', tx = b.x + PAD + STRIPE;
+        const prims: Primitive[] = [rounded(b, '#ffffff', slate, 8, 1.5), box({ x: b.x + 1, y: b.y + 8, width: STRIPE, height: b.height - 16 }, known, 'none', 0)];
+        let c = b.y + PAD;
+        if (r.kind) { prims.push(label(ddKindName(r.kind), tx, c + SMALL, SMALL, ink, { 'font-weight': 600, opacity: .75 })); c += SMALL_LINE + 2; }
+        card.titleLines.forEach((l, i) => { if (l) prims.push(label(l, tx, c + TITLE + TITLE_LINE * i, TITLE, ink, { 'font-weight': 600 })); });
+        c += TITLE_LINE * card.titleLines.length;
+        card.details.forEach((l, i) => prims.push(label(l, tx, c + 4 + SMALL + SMALL_LINE * i, SMALL, ink, { opacity: .7 })));
+        cardOut.push(changed(card.entry, b, prims, `Record: ${r.title}` + (r.kind ? ', ' + r.kind : '') + (r.round ? ', ' + r.round : '') + (r.source ? ', source ' + r.source : '') + (r.note ? ': ' + r.note : '')));
+    }
+    // The arrows: along the line between the centres of the two cards, from the edge of the first to the edge of the second; two arrows between the same two records (one each way) are each
+    // moved 6 to the right of the way they go. The badge stands on the arrow 24 from its start (half the length of a short arrow), and is moved 20 further on when it would touch another badge.
+    const edgePoint = (b: Bounds, toward: Point): Point => {
+        const mx = b.x + b.width / 2, my = b.y + b.height / 2, dx = toward[0] - mx, dy = toward[1] - my;
+        const t = Math.min(dx ? b.width / 2 / Math.abs(dx) : Infinity, dy ? b.height / 2 / Math.abs(dy) : Infinity);
+        return [round(mx + dx * t), round(my + dy * t)];
+    };
+    const centreOf = (b: Bounds): Point => [b.x + b.width / 2, b.y + b.height / 2];
+    const linkOut: ProjectedRecord[] = [], badgeOut: ProjectedRecord[] = [], drawn = new Set<string>(), byPair = new Map(result.links.map(l => [l.from + '\u0000' + l.to, l] as const)), badges: Point[] = [];
+    const opposite = (l: { from: string; to: string }) => byPair.has(l.to + '\u0000' + l.from);
+    for (const [edge, pair] of linkEnds) {
+        const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
+        if (!a || !z || !pair) continue;
+        const id = key(pair[0]) + '\u0000' + key(pair[1]), link = byPair.get(id);
+        if (!link || drawn.has(id)) continue;
+        drawn.add(id);
+        const ca = centreOf(a), cz = centreOf(z), len = Math.hypot(cz[0] - ca[0], cz[1] - ca[1]), ux = (cz[0] - ca[0]) / len, uy = (cz[1] - ca[1]) / len;
+        const sx = opposite(link) ? -SHIFT * uy : 0, sy = opposite(link) ? SHIFT * ux : 0;
+        const e0 = edgePoint(a, cz), e1 = edgePoint(z, ca), p0: Point = [round(e0[0] + sx), round(e0[1] + sy)], p1: Point = [round(e1[0] + sx), round(e1[1] + sy)];
+        const l2 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), d: Point = [(p1[0] - p0[0]) / l2, (p1[1] - p0[1]) / l2], base: Point = [p1[0] - HEAD * d[0], p1[1] - HEAD * d[1]];
+        const prims: Primitive[] = [line(p0, p1, slate, 1.5), polygon([p1, [round(base[0] - HEAD_HALF * d[1]), round(base[1] + HEAD_HALF * d[0])], [round(base[0] + HEAD_HALF * d[1]), round(base[1] - HEAD_HALF * d[0])]], slate, slate, 1)];
+        const bounds: Bounds = { x: Math.min(p0[0], p1[0]), y: Math.min(p0[1], p1[1]), width: Math.abs(p1[0] - p0[0]), height: Math.abs(p1[1] - p0[1]) };
+        linkOut.push(changed(edge, bounds, prims, `Arrow ${link.number}: ${titleOf(pair[0].definition.record)} led to ${titleOf(pair[1].definition.record)}` + (link.why ? ': ' + link.why : '')));
+        const d0 = Math.min(BADGE_AT, l2 / 2); let at: Point = [round(p0[0] + d[0] * d0), round(p0[1] + d[1] * d0)];
+        for (let step = 0; step < 4; step++) {
+            const dist = d0 + BADGE_STEP * step, c: Point = [round(p0[0] + d[0] * dist), round(p0[1] + d[1] * dist)];
+            if (step && dist > l2 - HEAD - BADGE_R) break;
+            if (!badges.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < 2 * BADGE_R + 2)) { at = c; break; }
+        }
+        badges.push(at);
+        const text = String(link.number), bb = { x: round(at[0] - BADGE_R), y: round(at[1] - BADGE_R), width: 2 * BADGE_R, height: 2 * BADGE_R };
+        badgeOut.push(mark(owner, view, 'dd-badge-' + link.number, bb, [oval(bb, '#ffffff', ink, 1.5), label(text, at[0], round(at[1] + 4), SMALL, ink, { 'font-weight': 600, 'text-anchor': 'middle' })], `Arrow ${link.number}`));
+    }
+    // The caption under the columns, the numbered list under the caption, and the notes to the right.
+    const caption = ddCaption(result.records.length, result.links.length, result.rounds), strip = { x: left, y: colsBottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'dd-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let y = strip.y + strip.height + 20;
+    for (const link of result.links) {
+        if (!link.why) continue;
+        const lines = wrap(link.why, totalW - LIST_INDENT, LIST_SIZE), b = { x: left, y, width: totalW, height: LIST_LINE * lines.length };
+        out.push(mark(owner, view, 'dd-list-' + link.number, b, [label(`${link.number}.`, left, y + 13, LIST_SIZE, ink, { 'font-weight': 600 }), ...lines.map((l, i) => label(l, left + LIST_INDENT, y + 13 + LIST_LINE * i, LIST_SIZE, ink))], `${link.number}. ${link.why}`));
+        y += b.height + LIST_GAP;
+    }
+    let noteY = colsTop;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...colOut, ...linkOut, ...cardOut, ...badgeOut, ...out];
+}
 /**
  * smap.map@1 (catalogue C015): one strategy map. The perspectives (containers) are horizontal bands stacked top to bottom in the order written, each labelled on the left;
  * the objectives (objects) held by a perspective stand inside its band, left to right in the order written, four to a row. The hypotheses (sysml.trace connectors, written
@@ -3937,6 +4081,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(whysTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'irel.diagram@1')
         return { entries: resolvedText(irelDiagram(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'dd.diamond@1')
+        return { entries: resolvedText(ddDiamond(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'smap.map@1')
         return { entries: resolvedText(smapMap(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'scen.board@1')
