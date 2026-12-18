@@ -94,6 +94,7 @@
 | burndown.chart@1 | graph | MT01 | {} |
 | okr.tree@1 | graph | MT01 | {} |
 | ost.tree@1 | graph | MT01 | {} |
+| impact.map@1 | graph | MT01 | {} |
 | smap.map@1 | graph | MT01 | {} |
 | scen.board@1 | graph | MT01 | {} |
 | dd.diamond@1 | graph | MT01 | {} |
@@ -388,6 +389,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | burndown.chart@1 | Burndown chart | DDN (MT01) | Board and structured canvas (VW05) | — |
 | okr.tree@1 | OKR tree | DDN (MT01) | Board and structured canvas (VW05) | — |
 | ost.tree@1 | Opportunity solution tree | DDN (MT01) | Board and structured canvas (VW05) | — |
+| impact.map@1 | Impact map | DDN (MT01) | Board and structured canvas (VW05) | — |
 | smap.map@1 | Strategy map | DDN (MT01) | Board and structured canvas (VW05) | — |
 | scen.board@1 | Scenario board | DDN (MT01) | Board and structured canvas (VW05) | — |
 | dd.diamond@1 | Double Diamond | DDN (MT01) | Board and structured canvas (VW05) | — |

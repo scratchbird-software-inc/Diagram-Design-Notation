@@ -100,6 +100,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'burndown.chart@1': ['burndown'],
     'okr.tree@1': ['okr'],
     'ost.tree@1': ['ost'],
+    'impact.map@1': ['impact'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -389,6 +390,11 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'ost': {
             rect(40,2,40,12,colours[0]!,3);[8,44,80].forEach((x,i)=>{rect(x,26,32,12,colours[(i+1)%4]!,3);line(60,14,x+16,26,muted,1);rect(x,50,32,12,colours[2]!,3);line(x+16,38,x+16,50,muted,1);rect(x,74,32,12,colours[3]!,3);line(x+16,62,x+16,74,muted,1);});
+            break;
+        }
+        case 'impact': {
+            rect(40,2,40,12,colours[0]!,3);[8,44,80].forEach((x,i)=>{rect(x,26,32,12,colours[(i+1)%4]!,3);line(60,14,x+16,26,muted,1);rect(x,50,32,12,colours[2]!,3);line(x+16,38,x+16,50,muted,1);rect(x,74,32,12,colours[3]!,3);line(x+16,62,x+16,74,muted,1);});
+            line(2,8,2,80,muted,1);
             break;
         }
         case 'backlog': {

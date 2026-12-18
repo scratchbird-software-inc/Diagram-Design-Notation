@@ -1,0 +1,62 @@
+version ddn-next-1
+
+view Map as impact.map@1
+    with
+        id "map"
+        title "Fewer missed clinic visits"
+    element Goal as object : Cut missed visits by a quarter this year
+        with
+            metadata.x_impact.kind goal
+            metadata.x_impact.measure "Missed visits each month, from the booking system"
+            metadata.x_impact.owner "Clinic manager"
+    element Patients as object : Patients
+        with
+            metadata.x_impact.kind actor
+    element Reception as object : Reception staff
+        with
+            metadata.x_impact.kind actor
+            metadata.x_impact.owner "Front desk lead"
+    element Doctors as object : Doctors
+        with
+            metadata.x_impact.kind actor
+    element Remember as object : Remember the visit the day before
+        with
+            metadata.x_impact.kind impact
+    element Cancel as object : Cancel early when they cannot come
+        with
+            metadata.x_impact.kind impact
+    element Rebook as object : Rebook a freed slot the same day
+        with
+            metadata.x_impact.kind impact
+    element Plan as object : Plan the day knowing who will arrive
+        with
+            metadata.x_impact.kind impact
+    element Text as object : Reminder text message
+        with
+            metadata.x_impact.kind deliverable
+            metadata.x_impact.status shipped
+            metadata.x_impact.evidence "Pilot in March: missed visits fell from 40 to 31"
+    element Link as object : Cancel link in the text
+        with
+            metadata.x_impact.kind deliverable
+            metadata.x_impact.status building
+    element Waitlist as object : Waiting list screen
+        with
+            metadata.x_impact.kind deliverable
+            metadata.x_impact.status planned
+    element Board as object : Daily arrivals board
+        with
+            metadata.x_impact.kind deliverable
+            metadata.x_impact.status idea
+            metadata.x_impact.note "Ask the doctors first"
+    connect Goal to Patients as assoc
+    connect Goal to Reception as assoc
+    connect Goal to Doctors as assoc
+    connect Patients to Remember as assoc
+    connect Patients to Cancel as assoc
+    connect Reception to Rebook as assoc
+    connect Doctors to Plan as assoc
+    connect Remember to Text as assoc
+    connect Cancel to Link as assoc
+    connect Rebook to Waitlist as assoc
+    connect Plan to Board as assoc

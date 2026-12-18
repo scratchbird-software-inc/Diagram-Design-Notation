@@ -117,6 +117,9 @@ the numbered arrows with their reasons, the `x_dd` metadata and the seven diagno
 The [opportunity solution tree rules](OST-RULES.md) specify `ost.tree@1` (catalogue entry C024): the outcome, opportunities, solutions, assumptions and tests, the evidence marks,
 the `x_ost` metadata and the nine diagnostics.
 
+The [impact map rules](IMPACT-RULES.md) specify `impact.map@1` (catalogue entry C025): the goal, actors, impacts and deliverables, the margin words,
+the `x_impact` metadata and the nine diagnostics.
+
 ## Reading the codex
 
 A property is identified by **owner plus path**, not by its path alone. Each entry supplies its schema, default or absence rule, CSS eligibility, persistence class, meaning, version and provenance. Limits and enum values are in the referenced JSON Schema definition. Structured members, such as a column's `min_chars`, have their own index. A `literal` value may be omitted from source; an explicit equal value is still retained when saving. `absent` is a deliberate specification choice: no value or semantic assertion is manufactured. `context`, `generated` and `derived` identify the stated calculation instead of pretending there is one universal literal.
@@ -128,7 +131,7 @@ The maps are exhaustive over the fixed inventory:
 - `core-contracts.json`: all 55 core types, typed payloads, completion constraints and property IDs.
 - `relation-contracts.json`: all 94 patterns, typed qualifiers and endpoint semantics.
 - `role-contracts.json`: all 375 retained element roles and 185 retained connector roles, exact metadata targets, payload bindings and registered rendering defaults.
-- `profile-contracts.json`: all 190 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts. In an endpoint contract, `*` in `source_roles` or `target_roles` admits any element or member; the native `ddn@1` `binds` contract uses it for data bindings. An endpoint naming a member presents both the member's role and its owner's role, and is admitted when either is listed; a dataset column presents `field` and a whole dataset presents `dataset`.
+- `profile-contracts.json`: all 191 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts. In an endpoint contract, `*` in `source_roles` or `target_roles` admits any element or member; the native `ddn@1` `binds` contract uses it for data bindings. An endpoint naming a member presents both the member's role and its owner's role, and is admitted when either is listed; a dataset column presents `field` and a whole dataset presents `dataset`.
 - `catalogue-contracts.json`: all 308 catalogue entries, their decisions, selected core types/relations, available profiles, view contracts, workarea routes and application modules. Empty catalogue overrides explicitly mean that the referenced complete defaults apply. They do not mean an omitted design decision or permission to use every role.
 - `view-workarea-application.json`: the 22 view contracts, method/workarea alternatives and open/closed application requirements inherited from that inventory.
 

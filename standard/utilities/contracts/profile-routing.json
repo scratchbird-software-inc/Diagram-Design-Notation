@@ -16059,6 +16059,66 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "impact.map@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/impact.map@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/impact.map@1",
+      "schema_definition": "profile_impact.map@1",
+      "catalogue": [
+        "C025"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "There are no view options. Each node is an element with the role object and x_impact.kind: goal (the one goal at the top), actor (a person or group who can help or hinder the goal), impact (a change in behaviour the author intends in an actor) or deliverable (something the author plans to build or do to support an impact). x_impact.owner (text as written) and x_impact.note (text) may be set on any node. A goal may set x_impact.measure (text as written: how the author will know). A deliverable may set x_impact.status (idea, planned, building or shipped, the author's words, shown as written) and x_impact.evidence (free text as written, for example \"A/B test 12\", cited for whether the intended change was observed and never judged). A node with no kind, or an unknown kind, is drawn plain with no kind name. Elements with the role note stand to the right.",
+        "A link is a connect with the relation role assoc, written from the parent to the child: goal to actor, actor to impact, impact to deliverable. Each node has one parent. assoc is used (as in the opportunity solution tree) because it is a plain line that points nowhere: the map records what the author intends and claims no cause. The map is drawn top to bottom with the goal at the top, one row for each step down, the children of a node in the order their links are written, each parent centred over its children, and the words Goal, Who, How and What in the left margin level with their rows.",
+        "The derived values are the counts of the caption \"a actors, i impacts, d deliverables (s shipped)\" (s is the number of deliverables whose status is written exactly shipped). There is no realised-impact count, no coverage percentage and no score. A deliverable is never counted as a realised impact, and no mark says that an impact was realised. Every authored text (titles, owners, notes, measures, statuses and evidence) is drawn: a card grows to hold it.",
+        "DDN-IMPACT-KIND: an unknown kind is always an error; a missing kind is a warning while drafting and an error in a review. DDN-IMPACT-GOAL: not exactly one goal is a warning while drafting and an error in a review. DDN-IMPACT-PARENT (error): a node under a wrong kind of parent (an actor under anything but the goal, an impact under anything but an actor, a deliverable under anything but an impact, a goal under anything) or with two parents. DDN-IMPACT-CYCLE (error): the links go round in a circle. DDN-IMPACT-STATUS (warning): a status on a node that is not a deliverable, or a status other than idea, planned, building or shipped. DDN-IMPACT-MEASURE (warning): a goal with no measure. DDN-IMPACT-EVIDENCE (warning): a deliverable whose status is shipped and that has no evidence text; the message says it is shipped with no recorded evidence of the intended change and does not claim the impact was or was not realised. DDN-IMPACT-EMPTY (warning): an actor with no impact, or an impact with no deliverable. DDN-IMPACT-ORPHAN (warning): a node with no parent that is not the goal. There is deliberately no diagnostic about how many actors, impacts or deliverables there are. Not in version 1: any automatic claim that an impact was realised, scoring, prioritisation, estimates, dates, several goals on one page, links across branches."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Impact map: one goal at the top; under it the actors who can help or hinder it (who); under each actor the impacts, the changes in behaviour the author intends in that actor (how); and under each impact the deliverables the author plans to support that change (what). A goal may carry a measure, the author's words for how they will know. A deliverable shows its status word and the evidence text the author wrote, both as written. The margin carries the words Goal, Who, How and What. A caption gives \"a actors, i impacts, d deliverables (s shipped)\". It records the author's intent: a deliverable is never counted as a realised impact, the evidence text is never judged, and nothing is scored, ranked or prioritised.",
+      "exclusions": [
+        "any automatic claim that an impact was realised",
+        "scoring or prioritisation",
+        "estimates",
+        "dates",
+        "several goals on one page",
+        "links across branches",
+        "counting a deliverable as a realised impact"
+      ],
+      "editor_requirements": [
+        "Create the goal, actors, impacts and deliverables and set each one's kind and owner; connect each node to the node above it; on the goal set the measure; on a deliverable set status and evidence."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "impact"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/impact-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "ost.tree@1",
       "method": "MT01",
       "workarea": "WA01",
