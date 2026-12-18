@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Develop"
+        metadata
+            x_dd
+                kind "phase"
+                phase "develop"
+        members
+            item
+                id "conf::a"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Deliver"
+        metadata
+            x_dd
+                kind "phase"
+                phase "deliver"
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Every tenth coffee is free"
+        metadata
+            x_dd
+                kind "concept"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Launch in all shops"
+        metadata
+            x_dd
+                kind "concept"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_dd
+                why "We went ahead"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "A Deliver phase with records but no evidence record is a warning; it is drawn as written"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

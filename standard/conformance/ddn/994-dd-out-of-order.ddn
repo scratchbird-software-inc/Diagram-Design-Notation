@@ -1,0 +1,156 @@
+version ddn-next-1
+
+element "conf::p4" as "container"
+    with
+        id "conf::p4"
+        title "Deliver"
+        metadata
+            x_dd
+                kind "phase"
+                phase "deliver"
+        members
+            item
+                id "conf::d"
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Discover"
+        metadata
+            x_dd
+                kind "phase"
+                phase "discover"
+        members
+            item
+                id "conf::a"
+
+element "conf::p3" as "container"
+    with
+        id "conf::p3"
+        title "Develop"
+        metadata
+            x_dd
+                kind "phase"
+                phase "develop"
+        members
+            item
+                id "conf::c"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Define"
+        metadata
+            x_dd
+                kind "phase"
+                phase "define"
+        members
+            item
+                id "conf::b"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Trial in the Main Street shop"
+        metadata
+            x_dd
+                kind "evidence"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Customers forget their cards"
+        metadata
+            x_dd
+                kind "research"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Every tenth coffee is free"
+        metadata
+            x_dd
+                kind "concept"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Regulars want a card-free reward"
+        metadata
+            x_dd
+                kind "problem"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_dd
+                why "We tested it for two weeks"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_dd
+                why "The interviews named the problem"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_dd
+                why "A free coffee is easy to say at the till"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "Phases written in the order Deliver, Discover, Develop, Define are drawn in the fixed order Discover, Define, Develop, Deliver; the arrows are numbered in the order written"
+        selection
+            include
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::d"
+                item
+                    id "conf::a"
+                item
+                    id "conf::c"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

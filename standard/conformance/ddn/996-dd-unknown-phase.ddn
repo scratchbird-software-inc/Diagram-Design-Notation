@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Explore"
+        metadata
+            x_dd
+                kind "phase"
+                phase "explore"
+        members
+            item
+                id "conf::a"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Customers forget their cards"
+        metadata
+            x_dd
+                kind "research"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "A phase word that is not discover, define, develop or deliver is an error; the phase stands in a dashed extra column after the four with its own title and records, and the four stay empty"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a"
+        projection
+            options
+        background
+            color "#ffffff"

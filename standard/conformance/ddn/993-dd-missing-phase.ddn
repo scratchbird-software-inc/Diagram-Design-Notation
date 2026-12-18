@@ -1,0 +1,116 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Discover"
+        metadata
+            x_dd
+                kind "phase"
+                phase "discover"
+        members
+            item
+                id "conf::a"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Define"
+        metadata
+            x_dd
+                kind "phase"
+                phase "define"
+        members
+            item
+                id "conf::b"
+
+element "conf::p4" as "container"
+    with
+        id "conf::p4"
+        title "Deliver"
+        metadata
+            x_dd
+                kind "phase"
+                phase "deliver"
+        members
+            item
+                id "conf::c"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Customers forget their cards"
+        metadata
+            x_dd
+                kind "research"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Regulars want a card-free reward"
+        metadata
+            x_dd
+                kind "problem"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Trial in the Main Street shop"
+        metadata
+            x_dd
+                kind "evidence"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_dd
+                why "The interviews named the problem"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_dd
+                why "We went straight to a trial"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "A phase that is not written (Develop) is drawn as an empty dashed column labelled with its phase word; the diamonds and the order do not change and nothing is warned about"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

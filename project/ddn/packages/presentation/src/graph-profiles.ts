@@ -1906,7 +1906,7 @@ function ddDiamond(entries: readonly ProjectedRecord[], all: readonly LocatedRec
         objects.map(n => { const x = object(metadata(n.definition.record, 'x_dd')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, round: x.round, source: x.source, note: x.note }; }),
         linkEnds.flatMap(([e, p]) => { if (!p) return []; const x = object(metadata(e.definition.record, 'x_dd')); return [{ key: key(e), from: key(p[0]), to: key(p[1]), why: x.why }]; }));
     const COL_W = 208, COL_GAP = 16, COL_PAD = 12, CARD_W = 184, PAD = 10, STRIPE = 5, GAP_Y = 40, MIN_H = 56, MIN_COL = 120, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, NAME = 14, NAME_LINE = 17;
-    const MIN_STRIP = 64, STRIP_GAP = 12, BADGE_R = 9, BADGE_AT = 24, BADGE_STEP = 20, HEAD = 10, HEAD_HALF = 4, SHIFT = 6, LIST_LINE = 17, LIST_GAP = 6, LIST_INDENT = 28, LIST_SIZE = 13;
+    const DIAMOND_H = 36, STRIP_GAP = 12, BADGE_R = 9, BADGE_AT = 24, BADGE_STEP = 20, HEAD = 10, HEAD_HALF = 4, SHIFT = 6, LIST_LINE = 17, LIST_GAP = 6, LIST_INDENT = 28, LIST_SIZE = 13;
     const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1';
     const stripes: Record<string, string> = { research: '#3b82f6', problem: '#f59e0b', concept: '#8b5cf6', evidence: '#10b981' };
     const wrap = (text: string, limit: number, size: number): string[] => {
@@ -1923,9 +1923,9 @@ function ddDiamond(entries: readonly ProjectedRecord[], all: readonly LocatedRec
     const owner = objects[0] ?? phasesIn[0] ?? nodes[0];
     if (!owner) { for (const e of edges) out.push(e); return [...out, ...nodes]; }
     const n = result.columns.length, totalW = n * COL_W + (n - 1) * COL_GAP, right = left + totalW, colX = (i: number) => left + i * (COL_W + COL_GAP);
-    // The strip: the phase names, wrapped inside each column, centred on the middle line of the strip.
+    // The strip: the two diamonds on top (36 high), the phase names under them, wrapped inside each column, so no text touches an outline.
     const names = result.columns.slice(0, 4).map(c => wrap(c.title || ddPhaseName(c.phase!), COL_W - 32, NAME));
-    const stripH = Math.max(MIN_STRIP, 24 + NAME_LINE * Math.max(...names.map(l => l.length)));
+    const stripH = DIAMOND_H + 8 + NAME_LINE * Math.max(...names.map(l => l.length)) + 6;
     const colsTop = stripTop + stripH + STRIP_GAP;
     // The cards.
     const info = new Map(result.records.flatMap(r => {
@@ -1961,10 +1961,10 @@ function ddDiamond(entries: readonly ProjectedRecord[], all: readonly LocatedRec
     });
     const colsBottom = colsTop + colH;
     // The strip with its two diamonds and the names.
-    const dTop = stripTop, dMid = stripTop + stripH / 2, dBottom = stripTop + stripH;
+    const dTop = stripTop, dMid = stripTop + DIAMOND_H / 2, dBottom = stripTop + DIAMOND_H;
     const diamond = (i: number): Primitive => { const x0 = colX(i), x1 = colX(i + 1) + COL_W; return polygon([[x0, dMid], [round((x0 + x1) / 2), dTop], [x1, dMid], [round((x0 + x1) / 2), dBottom]], '#f8fafc', slate, 1.5); };
     const stripPrims: Primitive[] = [diamond(0), diamond(2)];
-    names.forEach((lines, i) => lines.forEach((l, j) => stripPrims.push(label(l, colX(i) + COL_W / 2, round(dMid - NAME_LINE * (lines.length - 1) / 2 + NAME_LINE * j + 5), NAME, ink, { 'font-weight': 600, 'text-anchor': 'middle' }))));
+    names.forEach((lines, i) => lines.forEach((l, j) => stripPrims.push(label(l, colX(i) + COL_W / 2, stripTop + DIAMOND_H + 8 + NAME + NAME_LINE * j, NAME, ink, { 'font-weight': 600, 'text-anchor': 'middle' }))));
     out.push(mark(owner, view, 'dd-strip', { x: left, y: stripTop, width: 4 * COL_W + 3 * COL_GAP, height: stripH }, stripPrims, 'Double Diamond: discover and define, then develop and deliver'));
     // The cards.
     const cardOut: ProjectedRecord[] = [];
@@ -1980,7 +1980,7 @@ function ddDiamond(entries: readonly ProjectedRecord[], all: readonly LocatedRec
         cardOut.push(changed(card.entry, b, prims, `Record: ${r.title}` + (r.kind ? ', ' + r.kind : '') + (r.round ? ', ' + r.round : '') + (r.source ? ', source ' + r.source : '') + (r.note ? ': ' + r.note : '')));
     }
     // The arrows: along the line between the centres of the two cards, from the edge of the first to the edge of the second; two arrows between the same two records (one each way) are each
-    // moved 6 to the right of the way they go. The badge stands on the arrow 24 from its start (half the length of a short arrow), and is moved 20 further on when it would touch another badge.
+    // moved 6 to the right of the way they go. The badge stands on the arrow 24 from its start (half the length of a short arrow), moved a further 6 to the right when the arrow has one the other way; when it would touch an earlier badge or a card it is moved 20 at a time along the arrow, first on from the start and then back from the end.
     const edgePoint = (b: Bounds, toward: Point): Point => {
         const mx = b.x + b.width / 2, my = b.y + b.height / 2, dx = toward[0] - mx, dy = toward[1] - my;
         const t = Math.min(dx ? b.width / 2 / Math.abs(dx) : Infinity, dy ? b.height / 2 / Math.abs(dy) : Infinity);
@@ -2002,12 +2002,9 @@ function ddDiamond(entries: readonly ProjectedRecord[], all: readonly LocatedRec
         const prims: Primitive[] = [line(p0, p1, slate, 1.5), polygon([p1, [round(base[0] - HEAD_HALF * d[1]), round(base[1] + HEAD_HALF * d[0])], [round(base[0] + HEAD_HALF * d[1]), round(base[1] - HEAD_HALF * d[0])]], slate, slate, 1)];
         const bounds: Bounds = { x: Math.min(p0[0], p1[0]), y: Math.min(p0[1], p1[1]), width: Math.abs(p1[0] - p0[0]), height: Math.abs(p1[1] - p0[1]) };
         linkOut.push(changed(edge, bounds, prims, `Arrow ${link.number}: ${titleOf(pair[0].definition.record)} led to ${titleOf(pair[1].definition.record)}` + (link.why ? ': ' + link.why : '')));
-        const d0 = Math.min(BADGE_AT, l2 / 2); let at: Point = [round(p0[0] + d[0] * d0), round(p0[1] + d[1] * d0)];
-        for (let step = 0; step < 4; step++) {
-            const dist = d0 + BADGE_STEP * step, c: Point = [round(p0[0] + d[0] * dist), round(p0[1] + d[1] * dist)];
-            if (step && dist > l2 - HEAD - BADGE_R) break;
-            if (!badges.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < 2 * BADGE_R + 2)) { at = c; break; }
-        }
+        const d0 = Math.min(BADGE_AT, l2 / 2), at0: Point = [round(p0[0] + d[0] * d0 + sx), round(p0[1] + d[1] * d0 + sy)];
+        const at = [...Array(4).keys()].flatMap(k => [d0 + BADGE_STEP * k, l2 - d0 - BADGE_STEP * k]).filter(dist => dist > 0 && dist < l2).map((dist): Point => [round(p0[0] + d[0] * dist + sx), round(p0[1] + d[1] * dist + sy)])
+            .find(c => !badges.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < 2 * BADGE_R + 2) && ![...boxes.values()].some(r => Math.hypot(c[0] - Math.min(Math.max(c[0], r.x), r.x + r.width), c[1] - Math.min(Math.max(c[1], r.y), r.y + r.height)) < BADGE_R + 2)) ?? at0;
         badges.push(at);
         const text = String(link.number), bb = { x: round(at[0] - BADGE_R), y: round(at[1] - BADGE_R), width: 2 * BADGE_R, height: 2 * BADGE_R };
         badgeOut.push(mark(owner, view, 'dd-badge-' + link.number, bb, [oval(bb, '#ffffff', ink, 1.5), label(text, at[0], round(at[1] + 4), SMALL, ink, { 'font-weight': 600, 'text-anchor': 'middle' })], `Arrow ${link.number}`));

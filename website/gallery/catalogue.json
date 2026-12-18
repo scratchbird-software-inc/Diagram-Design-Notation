@@ -2232,6 +2232,18 @@
       "name": "Scenario board",
       "summary": "Compares a baseline with named scenarios: changed assumptions, supplied measures and plain differences.",
       "third": "sketch"
+    },
+    {
+      "id": "dd.diamond@1",
+      "title": "A new loyalty card for the bakery",
+      "entry": "examples/basics/173-double-diamond.ddn",
+      "view": "diamond",
+      "svg": "gallery/profiles/dd-diamond-1.svg",
+      "description": "dd.diamond@1: the four Double Diamond phases left to right, with the records in each phase and numbered arrows for what led to what, including going back.",
+      "audience": "proc",
+      "name": "Double Diamond record",
+      "summary": "Shows research, problems, ideas and evidence in four phases, with numbered arrows and their reasons.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -4779,6 +4791,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-172-scenario-board.ddn.svg"
+    },
+    {
+      "id": "examples-basics-173-double-diamond.ddn",
+      "entry": "examples/basics/173-double-diamond.ddn",
+      "title": "A new loyalty card for the bakery",
+      "views": [
+        {
+          "id": "diamond",
+          "title": "A new loyalty card for the bakery",
+          "profile": "dd.diamond@1",
+          "elements": 11,
+          "relations": 6
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-173-double-diamond.ddn.svg"
     },
     {
       "id": "examples-basics-12-nested-fields.ddn",
@@ -8560,10 +8587,10 @@
     }
   ],
   "counts": {
-    "profiles": 186,
+    "profiles": 187,
     "sheets": 9,
-    "entries": 226,
-    "views": 538,
+    "entries": 227,
+    "views": 539,
     "audiences": 7
   },
   "audiences": [

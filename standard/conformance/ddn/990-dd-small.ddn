@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Discover"
+        metadata
+            x_dd
+                kind "phase"
+                phase "discover"
+        members
+            item
+                id "conf::r1"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Customers say they forget their cards"
+        metadata
+            x_dd
+                kind "research"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "The smallest record: one phase with one record and no arrow; the other three phases are empty dashed columns labelled with their phase word, and nothing is warned about"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::r1"
+        projection
+            options
+        background
+            color "#ffffff"

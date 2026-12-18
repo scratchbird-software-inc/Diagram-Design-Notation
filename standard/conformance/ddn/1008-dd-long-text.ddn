@@ -1,0 +1,108 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Discover and listen to everyone in the northern region"
+        metadata
+            x_dd
+                kind "phase"
+                phase "discover"
+                note "Run in March by the whole regional sales team"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Define"
+        metadata
+            x_dd
+                kind "phase"
+                phase "define"
+        members
+            item
+                id "conf::c"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Become the first choice for small shops in the whole of the northern region by the end of the year"
+        metadata
+            x_dd
+                kind "research"
+                source "Forty interviews with shop owners across the whole of the northern region"
+                round "The first round of interviews in the spring"
+                note "Agreed with the board in November"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Short"
+        metadata
+            x_dd
+                kind "research"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A very long word: internationalisation of the invoicing system"
+        metadata
+            x_dd
+                kind "problem"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_dd
+                why "The interviews with the shop owners across the whole of the northern region showed again and again that the invoicing system was the first thing they wanted changed, ahead of price and delivery times, and that no other topic came close."
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_dd
+                why "Short reason"
+
+view "view" as "dd.diamond@1"
+    with
+        id "view"
+        title "Long titles, sources, notes, rounds, phase titles and reasons wrap at spaces; the cards and the columns keep their width, every column grows to the longest, and the numbered list wraps and grows"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"
