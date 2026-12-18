@@ -566162,5 +566162,420 @@
     "nested_children": {
       "container": "object"
     }
+  },
+  "ost.tree@1": {
+    "id": "ost.tree@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "Opportunity solution tree: one desired outcome at the top; under it the opportunities (needs, pain points or desires the author has identified, with sub-opportunities allowed); under each opportunity the candidate solutions; under each solution the assumptions that must hold; and under each assumption the tests the author plans or has run. Each opportunity may carry the source the author wrote and an evidence mark: customer (the author states it was observed from customers directly, drawn with a solid outline) or inferred (the author states it is inferred or machine suggested, drawn dashed). A test shows its status and its result text as written. A caption gives \"o opportunities, s solutions, a assumptions, t tests (d done)\". It records what the author wrote and where each opportunity came from: it never treats an opportunity as a validated customer fact merely because it is drawn, never reports a test result as proof, and never scores, ranks or prioritises anything.",
+    "projection": "graph",
+    "diagram_families": [
+      "Opportunity solution tree"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C024"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "assoc"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "ost.tree@1",
+        "role": "assoc",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": true,
+        "self_allowed": true,
+        "canonical_pattern": "RL17",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "assoc": {
+        "pattern": "RL17",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL17"
+    ],
+    "metadata_editor_fields": [
+      "x_ost"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "ost.tree@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "There are no view options. Each node is an element with the role object and x_ost.kind: outcome (the one desired outcome at the top), opportunity (a need, pain point or desire the author has identified), solution (a candidate solution), assumption (something that must hold for the solution to work) or test (a test the author plans or has run). x_ost.owner (text as written) and x_ost.note (text) may be set on any node. An opportunity may set x_ost.source (free text as written, for example \"interview 4\", \"support tickets\" or \"AI summary of reviews\") and x_ost.evidence: customer (the author states it was observed from customers directly) or inferred (the author states it is inferred or machine suggested); with no evidence word no mark is drawn. A test may set x_ost.status (planned, running or done) and x_ost.result (free text as written, shown as written and never judged). A node with no kind, or an unknown kind, is drawn plain with no kind name. Elements with the role note stand to the right.",
+      "A link is a connect with the relation role assoc, written from the parent to the child: outcome to opportunity, opportunity to opportunity (a sub-opportunity), opportunity to solution, solution to assumption, assumption to test. assoc is used (as in the five whys, PDPC and OKR trees) because it is a plain line that points nowhere: the tree records what the author wrote and claims no cause. The tree is drawn top to bottom with the outcome at the top, one row for each step down, the children of a node in the order their links are written, each parent centred over its children.",
+      "The derived values are the counts of the caption \"o opportunities, s solutions, a assumptions, t tests (d done)\" (d is the number of tests whose status is done). There is no score, no ranking, no prioritisation, no count of evidence and no pass or fail. Every authored text (titles, owners, notes, sources, evidence words, statuses and results) is drawn: a card grows to hold it.",
+      "DDN-OST-KIND: an unknown kind is always an error; a missing kind is a warning while drafting and an error in a review. DDN-OST-OUTCOME: not exactly one outcome is a warning while drafting and an error in a review. DDN-OST-PARENT (error): a node under a wrong kind of parent (an opportunity under anything but the outcome or an opportunity, a solution under anything but an opportunity, an assumption under anything but a solution, a test under anything but an assumption, an outcome under anything) or with two parents. DDN-OST-CYCLE (error): the links go round in a circle. DDN-OST-EVIDENCE (warning): an evidence word other than customer or inferred, or evidence on a node that is not an opportunity. DDN-OST-SOURCE (warning): an opportunity with evidence customer and no source, a claimed customer evidence without a recorded source. DDN-OST-STATUS (warning): a status on a node that is not a test, or a status other than planned, running or done. DDN-OST-UNTESTED (warning): an assumption with no test. DDN-OST-ORPHAN (warning): a node with no parent that is not the outcome. There is deliberately no diagnostic about how many opportunities or solutions there are and no rule that test results must pass. Not in version 1: scoring or ranking opportunities, judging a test as passed or failed, confidence ratings, several outcomes on one page, links between branches."
+    ],
+    "baseline_declared_validation": [
+      "kind is outcome, opportunity, solution, assumption or test (DDN-OST-KIND: an error; a missing kind is an error in a review and a warning while drafting)",
+      "exactly one outcome (DDN-OST-OUTCOME: a warning while drafting, an error in a review)",
+      "every node has the right kind of parent and at most one (DDN-OST-PARENT: an error)",
+      "no cycle among the links (DDN-OST-CYCLE: an error)",
+      "evidence is customer or inferred and only on an opportunity (warning DDN-OST-EVIDENCE)",
+      "customer evidence has a recorded source (warning DDN-OST-SOURCE)",
+      "status is planned, running or done and only on a test (warning DDN-OST-STATUS)",
+      "every assumption has a test (warning DDN-OST-UNTESTED)",
+      "every node but the outcome has a parent (warning DDN-OST-ORPHAN)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "scoring or ranking opportunities",
+      "judging a test as passed or failed",
+      "confidence ratings",
+      "several outcomes on one page",
+      "links between branches",
+      "treating an opportunity as a validated customer fact because it is drawn"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Create the outcome, opportunities, solutions, assumptions and tests and set each one's kind and owner; connect each node to the node above it; on an opportunity set source and evidence; on a test set status and result."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "ost"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "object"
+      ],
+      "relations": [
+        "assoc"
+      ],
+      "object_properties": [
+        "x_ost"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [],
+      "diagnostics": [
+        "DDN-OST-KIND",
+        "DDN-OST-OUTCOME",
+        "DDN-OST-PARENT",
+        "DDN-OST-CYCLE",
+        "DDN-OST-EVIDENCE",
+        "DDN-OST-SOURCE",
+        "DDN-OST-STATUS",
+        "DDN-OST-UNTESTED",
+        "DDN-OST-ORPHAN"
+      ]
+    },
+    "witness": "examples/ost-v1/witness.json",
+    "example_entry": "examples/ost-v1/ost.ddn",
+    "example_files": [
+      "examples/ost-v1/ost.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "ost",
+        "source": "project/tests/ddn/verification/ost.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C024): profile contract, x_ost metadata on nodes, the outcome at the top with opportunities, solutions, assumptions and tests beneath, evidence marks and the caption counts.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_ost.tree@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "assoc": "relation_assoc"
+    },
+    "label": "Opportunity solution tree",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "ost.tree@1"
+    ],
+    "derivation": [],
+    "nested_children": {}
   }
 }

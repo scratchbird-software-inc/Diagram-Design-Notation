@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "More new customers finish setting up their account"
+        metadata
+            x_ost
+                kind "outcome"
+                owner "Onboarding team"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Interoperability-requirements between the pharmacy-management-systems"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "inferred"
+                source "AI summary of the supplier-correspondence"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::a"
+
+view "view" as "ost.tree@1"
+    with
+        id "view"
+        title "A word wider than the space inside a card is never split: the card is made wide enough for it"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::a"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,105 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "More new customers finish setting up their account"
+        metadata
+            x_ost
+                kind "outcome"
+                owner "Onboarding team"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "People get stuck on the identity check"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "customer"
+                source "Interview 2"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Show a sample photo before the upload"
+        metadata
+            x_ost
+                kind "solution"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "People look at the sample"
+        metadata
+            x_ost
+                kind "assumption"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Show the sample to ten new users"
+        metadata
+            x_ost
+                kind "test"
+                status "planned"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::x1"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::x1"
+            item
+                definition
+                    id "conf::t1"
+
+view "view" as "ost.tree@1"
+    with
+        id "view"
+        title "A solution with no parent is a warning; it stands in the top row as a tree of its own, with its assumption under it"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::a"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "More new customers finish setting up their account"
+        metadata
+            x_ost
+                kind "outcome"
+                owner "Onboarding team"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "People get stuck on the identity check"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "customer"
+                source "Interview 2"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "The welcome email lands in the spam folder"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "inferred"
+                source "AI summary of complaints"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "People do not know what to do first"
+        metadata
+            x_ost
+                kind "opportunity"
+                source "Team workshop"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::c"
+
+view "view" as "ost.tree@1"
+    with
+        id "view"
+        title "Three opportunities: a customer one has a solid outline and the tag customer, an inferred one has a dashed outline and the tag inferred, and one with no evidence word has a solid outline and no tag"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

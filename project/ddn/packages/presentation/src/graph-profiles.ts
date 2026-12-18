@@ -19,6 +19,7 @@ import { computePdpc, pdpcCaption, pdpcFailureText, type PdpcKind } from '../../
 import { computeDd, ddCaption, ddPhaseName, ddKindName } from '../../profiles/src/dd.js';
 import { computeSmap, smapCaption, SMAP_NOTE, SMAP_PER_ROW } from '../../profiles/src/smap.js';
 import { computeScen, scenCaption, type ScenEntry } from '../../profiles/src/scen.js';
+import { computeOst, ostCaption, ostKindName, ostOwnerText, ostSourceText, ostEvidenceText, ostStatusText, ostResultText, type OstKind } from '../../profiles/src/ost.js';
 import { computeOkr, okrCaption, okrPeriodText, okrOwnerText, okrStatusText, okrProgressText, type OkrKind } from '../../profiles/src/okr.js';
 import { computeBacklog, backlogCount } from '../../profiles/src/backlog.js';
 import { computeDaily, dailyCount, dailyCaption } from '../../profiles/src/daily.js';
@@ -2378,6 +2379,110 @@ function okrTree(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
 }
 
 /**
+ * ost.tree@1 (catalogue C024): one opportunity solution tree, from the outcome at the top to the opportunities beneath it, then under each opportunity its solutions, under each
+ * solution its assumptions and under each assumption its tests, one row for each step down. The kinds, the checks, the tree (each node under its first allowed parent) and the
+ * counts come from computeOst (the rules are in OST-RULES.md). The nodes are objects with x_ost; the links are assoc connectors from the parent to the child. The places across
+ * the page come from the tree layout of the standard (rendering-layout.md, section 5: direction down, a cell as wide as the widest card, gap 24, each parent centred on its
+ * children); the rows are stacked by the arithmetic of rendering-opportunity-tree.md. Every authored text is drawn and a card grows to hold it. Every number is a fixed
+ * constant or the label estimate (graphLabelBounds), so each program can compute the same picture. Notes stand to the right.
+ */
+function ostTree(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, view: LocatedRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_ost')), key = (e: ProjectedRecord) => refKey(e.definition.ref);
+    const byKey = new Map(objects.map(n => [key(n), n] as const));
+    const ends = (edge: ProjectedRecord): [ProjectedRecord, ProjectedRecord] | undefined => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)] as const);
+    const result = computeOst(objects.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, note: x.note, owner: x.owner, source: x.source, evidence: x.evidence, status: x.status, result: x.result }; }), linkEnds.flatMap(([, p]) => p ? [{ from: key(p[0]), to: key(p[1]) }] : []));
+    const PAD = 10, MIN_W = 232, GAP = 24, LEVEL = 48, HEAD = 16, DETAIL = 14, TAG_PAD = 6;
+    const KINDS: Record<OstKind | 'plain', { size: number; line: number; minH: number; weight: number; stroke: string; fill: string; width: number }> = {
+        outcome: { size: 15, line: 19, minH: 56, weight: 700, stroke: '#1d4ed8', fill: '#eff6ff', width: 2.5 }, opportunity: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#6d28d9', fill: '#f5f3ff', width: 1.5 },
+        solution: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#0f766e', fill: '#f0fdfa', width: 1.5 }, assumption: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#b45309', fill: '#fffbeb', width: 1.5 },
+        test: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#15803d', fill: '#f0fdf4', width: 1.5 }, plain: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#64748b', fill: '#ffffff', width: 1.5 } };
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', red = '#b91c1c', tagInk = '#4c1d95';
+    const wordsOf = (text: string) => text.split(/\s+/).filter(Boolean);
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of wordsOf(text)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    interface Placed { node: (typeof result.nodes)[number]; entry: ProjectedRecord; style: (typeof KINDS)['plain']; titleLines: string[]; detailLines: string[]; head: number; width: number; height: number }
+    const placed: Placed[] = result.nodes.flatMap(node => {
+        const entry = byKey.get(node.key); if (!entry) return [];
+        const style = KINDS[node.kind || 'plain'];
+        // The details in a fixed order; an evidence word that is not customer or inferred is written out as a detail, so that no authored text is left out.
+        const details = [node.owner ? ostOwnerText(node.owner) : '', node.source ? ostSourceText(node.source) : '', node.evidence && !node.mark ? ostEvidenceText(node.evidence) : '', node.status ? ostStatusText(node.status) : '', node.result ? ostResultText(node.result) : '', node.note].filter(Boolean);
+        // The card is MIN_W wide, or wider when one word of its text is wider than the space inside it (a word is never split).
+        const widest = Math.max(0, ...wordsOf(node.title).map(w => graphLabelBounds(w, 0, 0, style.size).width), ...details.flatMap(d => wordsOf(d).map(w => graphLabelBounds(w, 0, 0, 11).width)));
+        const width = Math.max(MIN_W, Math.ceil(widest) + 2 * PAD), limit = width - 2 * PAD;
+        const titleLines = wrap(node.title, limit, style.size), detailLines = details.flatMap(d => wrap(d, limit, 11)), head = node.kind ? HEAD : 0;
+        const c = PAD + (head ? head + 2 : 0) + style.line * titleLines.length + (detailLines.length ? 4 + DETAIL * detailLines.length : 0) + PAD;
+        return [{ node, entry, style, titleLines, detailLines, head, width, height: Math.max(style.minH, c) }];
+    });
+    const out: ProjectedRecord[] = [];
+    if (!placed.length) { for (const e of edges) out.push(e); return [...out, ...notesIn]; }
+    const byNode = new Map(placed.map(p => [p.node.key, p] as const));
+    const cell = Math.max(...placed.map(p => p.width));
+    // The places across the page: the tree layout of the standard over the tree links (each node under its first allowed parent), the children in the order the links are written.
+    const treeLinks: { from: string; to: string }[] = [];
+    for (const [, pair] of linkEnds) { if (!pair) continue; const a = key(pair[0]), z = key(pair[1]); if (byNode.get(z)?.node.parent === a && !treeLinks.some(l => l.from === a && l.to === z)) treeLinks.push({ from: a, to: z }); }
+    const positions = graphLayout(placed.map(p => ({ id: p.node.key, bounds: { x: 0, y: 0, width: cell, height: 48 } })), treeLinks, { algorithm: 'tree', direction: 'down', gap: GAP, row_gap: 0 });
+    // The rows: row r starts LEVEL under the tallest card of row r - 1; the cards of a row are aligned at the top.
+    const top = frame.y + 64, rows = Math.max(...placed.map(p => p.node.depth)) + 1;
+    const rowHeight = Array.from({ length: rows }, (_, r) => Math.max(0, ...placed.filter(p => p.node.depth === r).map(p => p.height)));
+    const rowTop: number[] = []; rowHeight.forEach((h, r) => rowTop.push(r ? rowTop[r - 1]! + rowHeight[r - 1]! + LEVEL : top));
+    const boxes = new Map<string, Bounds>();
+    for (const p of placed) { const at = positions.get(p.node.key)!; boxes.set(p.node.key, { x: frame.x + at.x + (cell - p.width) / 2, y: rowTop[p.node.depth]!, width: p.width, height: p.height }); }
+    const owner = placed[0]!.entry;
+    const centreOf = (b: Bounds) => b.x + b.width / 2;
+    for (const p of placed) {
+        const { node, style } = p, b = boxes.get(node.key)!, tx = b.x + PAD;
+        const prims: Primitive[] = [rounded(b, style.fill, style.stroke, 8, style.width, node.mark === 'inferred' ? '6 4' : undefined)];
+        let c = b.y + PAD;
+        if (p.head) {
+            prims.push(label(ostKindName(node.kind as OstKind), tx, c + 11, 11, ink, { 'font-weight': 600, opacity: .75 }));
+            if (node.mark) {
+                const pill = { x: 0, y: c - 2, width: Math.ceil(graphLabelBounds(node.mark, 0, 0, 10).width) + 2 * TAG_PAD, height: 16 }; pill.x = b.x + b.width - PAD - pill.width;
+                prims.push(rounded(pill, '#ffffff', style.stroke, 8, 1, node.mark === 'inferred' ? '3 2' : undefined), label(node.mark, pill.x + TAG_PAD, pill.y + 12, 10, tagInk, { 'font-weight': 600 }));
+            }
+            c += p.head + 2;
+        }
+        p.titleLines.forEach((l, i) => { if (l) prims.push(label(l, tx, c + style.size + style.line * i, style.size, ink, { 'font-weight': style.weight })); });
+        c += style.line * p.titleLines.length;
+        if (p.detailLines.length) p.detailLines.forEach((l, i) => prims.push(label(l, tx, c + 4 + 11 + DETAIL * i, 11, ink, { opacity: .7 })));
+        const kindName = node.kind ? ostKindName(node.kind) : 'Node';
+        const description = `${kindName}: ${node.title}` + (node.mark ? `, ${node.mark} evidence` : '') + (node.source ? `, source ${node.source}` : '') + (node.status ? `, status ${node.status}` : '') + (node.result ? `, result ${node.result}` : '') + (node.owner ? `, owner ${node.owner}` : '') + (node.note ? ': ' + node.note : '');
+        out.push(changed(p.entry, b, prims, description));
+    }
+    // The links: a tree link runs from the middle of the bottom of the parent down to a bar half a level under the tallest card of the parent's row, along the bar to the middle of the child, and down to the top of the child.
+    // A link the rules do not allow, a second parent, or one that closes a circle (reported as DDN-OST-PARENT or DDN-OST-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
+    const linkOut: ProjectedRecord[] = [];
+    for (const [edge, pair] of linkEnds) {
+        const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
+        if (!pair || !a || !z) continue;
+        const description = 'Link from ' + titleOf(pair[0].definition.record) + ' to ' + titleOf(pair[1].definition.record);
+        const sx = centreOf(a), sy = a.y + a.height, ex = centreOf(z);
+        if (byNode.get(key(pair[1]))?.node.parent === key(pair[0])) {
+            const bar = rowTop[byNode.get(key(pair[0]))!.node.depth]! + rowHeight[byNode.get(key(pair[0]))!.node.depth]! + LEVEL / 2;
+            linkOut.push(changed(edge, { x: Math.min(sx, ex), y: sy, width: Math.abs(ex - sx), height: z.y - sy }, [path(`M${sx},${sy}V${bar}H${ex}V${z.y}`, 'none', slate, 1.5)], description));
+        } else linkOut.push(changed(edge, { x: Math.min(sx, ex), y: Math.min(sy, z.y), width: Math.abs(ex - sx), height: Math.abs(z.y - sy) }, [line([sx, sy], [ex, z.y], red, 1.5, '4 3')], description));
+    }
+    const everyBox = [...boxes.values()], leftAll = Math.min(...everyBox.map(b => b.x)), rightAll = Math.max(...everyBox.map(b => b.x + b.width)), topAll = Math.min(...everyBox.map(b => b.y)), bottomAll = Math.max(...everyBox.map(b => b.y + b.height));
+    const caption = ostCaption(result.opportunities, result.solutions, result.assumptions, result.tests, result.done), strip = { x: leftAll, y: bottomAll + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'ost-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = topAll;
+    for (const note of notesIn) {
+        const b = { x: rightAll + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...linkOut, ...out];
+}
+
+/**
  * backlog.list@1 (catalogues C040 and C041): one product backlog, a header band with the product goal (and the sprint goal), then the items in the order
  * written, drawn as numbered rows. Items with the same sprint name are drawn together under a heading with that name, the sprints in the order their names
  * first appear, followed by the items with no sprint under "Backlog"; rank numbers are the written positions. The groups, ranks and checks come from
@@ -4084,6 +4189,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(smapMap(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'scen.board@1')
         return { entries: resolvedText(scenBoard(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'ost.tree@1')
+        return { entries: resolvedText(ostTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'okr.tree@1')
         return { entries: resolvedText(okrTree(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'burndown.chart@1')

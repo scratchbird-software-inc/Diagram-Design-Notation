@@ -1,0 +1,74 @@
+version ddn-next-1
+
+view Tree as ost.tree@1
+    with
+        id "tree"
+        title "Getting members to borrow more"
+    element Goal as object : More members borrow a book each month
+        with
+            metadata.x_ost.kind outcome
+            metadata.x_ost.owner "Library team"
+    element Due as object : Members forget when books are due
+        with
+            metadata.x_ost.kind opportunity
+            metadata.x_ost.evidence customer
+            metadata.x_ost.source "Interview 4"
+    element Browse as object : The shelves are hard to browse
+        with
+            metadata.x_ost.kind opportunity
+            metadata.x_ost.evidence customer
+            metadata.x_ost.source "Visitor notes from May"
+    element Kids as object : Children's books are hard to find
+        with
+            metadata.x_ost.kind opportunity
+            metadata.x_ost.evidence inferred
+            metadata.x_ost.source "AI summary of comment cards"
+    element Evenings as object : Opening hours miss the evenings
+        with
+            metadata.x_ost.kind opportunity
+            metadata.x_ost.evidence inferred
+            metadata.x_ost.source "Support tickets"
+    element Remind as object : Text a reminder two days before
+        with
+            metadata.x_ost.kind solution
+    element Labels as object : Colour labels on the shelves
+        with
+            metadata.x_ost.kind solution
+    element Box as object : Evening drop-off box
+        with
+            metadata.x_ost.kind solution
+    element Reads as object : Members read texts from the library
+        with
+            metadata.x_ost.kind assumption
+    element Learn as object : Children can learn the colours quickly
+        with
+            metadata.x_ost.kind assumption
+    element Safe as object : Returned books stay safe overnight
+        with
+            metadata.x_ost.kind assumption
+    element Pilot as object : Send 50 test reminders
+        with
+            metadata.x_ost.kind test
+            metadata.x_ost.status done
+            metadata.x_ost.result "31 of 50 opened the text"
+    element Trial as object : Try the labels on one shelf
+        with
+            metadata.x_ost.kind test
+            metadata.x_ost.status running
+    element Night as object : Leave 5 books in the box for a night
+        with
+            metadata.x_ost.kind test
+            metadata.x_ost.status planned
+    connect Goal to Due as assoc
+    connect Goal to Browse as assoc
+    connect Goal to Evenings as assoc
+    connect Browse to Kids as assoc
+    connect Due to Remind as assoc
+    connect Kids to Labels as assoc
+    connect Evenings to Box as assoc
+    connect Remind to Reads as assoc
+    connect Labels to Learn as assoc
+    connect Box to Safe as assoc
+    connect Reads to Pilot as assoc
+    connect Learn to Trial as assoc
+    connect Safe to Night as assoc

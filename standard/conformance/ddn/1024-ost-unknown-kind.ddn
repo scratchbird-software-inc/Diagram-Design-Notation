@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "More new customers finish setting up their account"
+        metadata
+            x_ost
+                kind "outcome"
+                owner "Onboarding team"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "People get stuck on the identity check"
+        metadata
+            x_ost
+                kind "idea"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "The welcome email lands in the spam folder"
+        metadata
+            x_ost
+                note "No kind was written"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "ost.tree@1"
+    with
+        id "view"
+        title "A kind that is not one of the five is an error; the node is drawn plain with no kind name; a node with no kind is the same, as a warning while drafting"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"
