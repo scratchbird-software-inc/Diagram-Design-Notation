@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "People get stuck on the identity check"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "customer"
+                source "Interview 2"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "The welcome email lands in the spam folder"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "inferred"
+                source "AI summary of complaints"
+
+view "view" as "ost.tree@1"
+    with
+        id "view"
+        title "A tree with no outcome is a warning while drafting and an error in a review; the opportunities stand in the top row"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

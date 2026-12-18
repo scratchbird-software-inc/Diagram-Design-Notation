@@ -1,0 +1,83 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "More new customers finish setting up their account"
+        metadata
+            x_ost
+                kind "outcome"
+                owner "Onboarding team"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Fewer people ask for a refund"
+        metadata
+            x_ost
+                kind "outcome"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "People get stuck on the identity check"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "customer"
+                source "Interview 2"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Refunds are hard to find"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "inferred"
+                source "Support tickets"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::o2"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "ost.tree@1"
+    with
+        id "view"
+        title "Two outcomes are a warning while drafting and an error in a review; each is the top of a tree of its own"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

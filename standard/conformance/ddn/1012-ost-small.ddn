@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "More new customers finish setting up their account"
+        metadata
+            x_ost
+                kind "outcome"
+                owner "Onboarding team"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "People get stuck on the identity check"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "customer"
+                source "Interview 2"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::a"
+
+view "view" as "ost.tree@1"
+    with
+        id "view"
+        title "The smallest tree: an outcome with one opportunity"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::a"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

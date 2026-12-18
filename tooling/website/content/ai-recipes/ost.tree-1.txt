@@ -1,0 +1,36 @@
+TITLE: Opportunity solution tree
+USE FOR: Which customer needs a team is working on, the ideas for each, what must be true for them, and how each is being tested.
+EXAMPLE:
+version ddn-next-1
+
+view Tree as ost.tree@1
+    with
+        title "Fewer late returns"
+    element Goal as object : More books come back on time
+        with
+            metadata.x_ost.kind outcome
+    element Forget as object : Members forget the due date
+        with
+            metadata.x_ost.kind opportunity
+            metadata.x_ost.evidence customer
+            metadata.x_ost.source "Interview 4"
+    element Text as object : Text a reminder
+        with
+            metadata.x_ost.kind solution
+    element Reads as object : Members read the texts
+        with
+            metadata.x_ost.kind assumption
+    element Pilot as object : Send 50 test reminders
+        with
+            metadata.x_ost.kind test
+            metadata.x_ost.status done
+            metadata.x_ost.result "31 of 50 opened"
+    connect Goal to Forget as assoc
+    connect Forget to Text as assoc
+    connect Text to Reads as assoc
+    connect Reads to Pilot as assoc
+NOTES:
+- One `object` for each node; `metadata.x_ost.kind` is `outcome` (exactly one), `opportunity`, `solution`, `assumption` or `test`. Link parent to child with `assoc`: outcome to opportunity (or opportunity to opportunity), opportunity to solution, solution to assumption, assumption to test.
+- On an opportunity, `source` is free text and `evidence` is `customer` (seen from customers) or `inferred` (guessed or machine suggested). Customer evidence needs a `source`.
+- On a test, `status` is `planned`, `running` or `done`; `result` is free text, never judged.
+- Give each assumption a test. Left out: scores, ranking, pass or fail.

@@ -67,7 +67,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C021 | Wardley Mapping | GO |  | 31 / 20 |
 | C022 | Scenario exploration | GO | scen.board@1 | 32 / 20 |
 | C023 | Double Diamond | GO | dd.diamond@1 | 31 / 20 |
-| C024 | Opportunity solution trees | GO |  | 30 / 20 |
+| C024 | Opportunity solution trees | GO | ost.tree@1 | 30 / 20 |
 | C025 | Impact mapping | GO |  | 29 / 20 |
 | C026 | Customer experience mapping | GO | panels.journey@1 | 34 / 23 |
 | C027 | Service blueprinting | GO | panels.journey@1 | 37 / 27 |

@@ -480,6 +480,7 @@ RENDERING = [
         ('rendering-strategy-map.md', 'strategy-map', 'Strategy map: perspective bands stacked top to bottom, the objectives inside them, and the arrows that are the author\'s own hypotheses.'),
         ('rendering-scenario.md', 'scenario', 'Scenario board: a baseline and scenarios side by side, the assumptions and measures that change, and the plain differences from the baseline.'),
         ('rendering-double-diamond.md', 'double-diamond', 'Double Diamond: four phase columns under two diamonds, the records in their phase as cards, and numbered arrows with the reason for each listed below.'),
+        ('rendering-opportunity-tree.md', 'opportunity-tree', 'Opportunity solution tree: an outcome at the top, then opportunities, solutions, assumptions and tests row by row, with evidence marks and test status and result as written.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),

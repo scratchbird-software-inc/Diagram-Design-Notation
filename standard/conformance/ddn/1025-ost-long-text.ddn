@@ -1,0 +1,122 @@
+version ddn-next-1
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Become the first choice for small shops in the whole of the northern region by the end of the year"
+        metadata
+            x_ost
+                kind "outcome"
+                owner "The whole regional sales team and the board"
+                note "Agreed with the board in November"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Shop owners tell us again and again that the invoicing system is the first thing they want changed before they will order every month"
+        metadata
+            x_ost
+                kind "opportunity"
+                evidence "customer"
+                source "Forty interviews with shop owners across the whole of the northern region"
+                owner "Maria"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Let shop owners send a photo of a paper invoice and have it typed in for them"
+        metadata
+            x_ost
+                kind "solution"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Shop owners are willing to photograph every invoice they receive each week"
+        metadata
+            x_ost
+                kind "assumption"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Ask twelve shop owners to send invoice photos for two weeks"
+        metadata
+            x_ost
+                kind "test"
+                status "done"
+                result "Nine of the twelve kept sending photos for the whole two weeks and three stopped after the first week"
+                note "Run by the field team"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::a"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::s1"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::x1"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::x1"
+            item
+                definition
+                    id "conf::t1"
+
+view "view" as "ost.tree@1"
+    with
+        id "view"
+        title "Long titles, owners, sources, notes and results wrap at spaces; every card keeps its width and grows, and a row is as tall as its tallest card"
+        selection
+            include
+                item
+                    id "conf::o"
+                item
+                    id "conf::a"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"
