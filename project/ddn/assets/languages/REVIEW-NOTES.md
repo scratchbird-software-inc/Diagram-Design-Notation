@@ -84,3 +84,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Scenario board (added with `scen.board@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.scen.board@1.name` and `.summary` ("Tableau de scénarios", "Szenario-Tafel", "Tablero de escenarios", "シナリオボード" are the drafter's choices), and the changed counts `c.ec54ce29` and `c.b9cd4c94` (188 profiles) and `c.6edc0d96` / `c.e54ae6ad` (988 test cases). The words drawn inside the picture (the group headings, the tags `Baseline` and `Scenario`, `Narrative`, `Owner:`, `No column` and the caption) are fixed English words and are not translated.
+
+**Double Diamond (added with `dd.diamond@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.dd.diamond@1.name` and `.summary` ("Registre du Double Diamant", "Double-Diamond-Protokoll", "Registro del Doble Diamante", "ダブルダイヤモンド記録" are the drafter's choices; "Double Diamond" is the name of a design method and is kept), and the changed counts `c.125b6bac` and `c.412a4e0b` (189 profiles) and `c.5de35199` / `c.de75687a` (1010 test cases). The words drawn inside the picture (the kind words Research, Problem, Concept and Evidence, `Round:`, `Source:`, `No phase`, the lowercase phase words in an empty column and the caption) are fixed English for now, as for the earlier types.

@@ -1,0 +1,37 @@
+DDN RECIPE dd.diamond@1: Double Diamond record
+USE FOR: Which research, problems, ideas and evidence belong to each of the four design phases, and what led to what?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Diamond as dd.diamond@1
+    with
+        title "A new loyalty card"
+    element Find as container : Discover
+        with
+            metadata.x_dd.kind phase
+            metadata.x_dd.phase discover
+        element Talk as object : Customers forget their cards
+            with
+                metadata.x_dd.kind research
+                metadata.x_dd.source "Ten interviews"
+    element Frame as container : Define
+        with
+            metadata.x_dd.kind phase
+            metadata.x_dd.phase define
+        element Need as object : Regulars want a card-free reward
+            with
+                metadata.x_dd.kind problem
+                metadata.x_dd.round "1"
+    connect Talk to Need as sysml.trace
+        with
+            metadata.x_dd.why "Forgotten cards showed the need"
+
+NOTES:
+- Each phase is a `container` with `metadata.x_dd.kind phase` and `metadata.x_dd.phase` one of `discover`, `define`, `develop`, `deliver`. The four are always drawn in that order; one not written is an empty dashed column.
+- Each record is an `object` written indented inside its phase, with `metadata.x_dd.kind` research, problem, concept or evidence. Optional `round`, `source`, `note` (plain text).
+- `connect A to B as sysml.trace` says A led to B; write the reason in `metadata.x_dd.why`. Arrows may go back or skip a phase. Reasons are listed under the diagram.
+- Errors: unknown or repeated phase word, record outside a phase, arrow to itself, unknown kind. Warnings: no `why`, repeated arrow, no evidence in deliver, record with no arrow.
+- Left out: forced order, readiness or gates, dates, owners.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
