@@ -18,6 +18,7 @@ import { computeIrel } from './irel.js';
 import { computePdpc } from './pdpc.js';
 import { computeOkr } from './okr.js';
 import { computeSmap } from './smap.js';
+import { computeDd } from './dd.js';
 import { computeScen } from './scen.js';
 import { computeBacklog } from './backlog.js';
 import { computeDaily } from './daily.js';
@@ -763,6 +764,16 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const entries = nodes.filter(n => role(n) === 'object'), columns = nodes.filter(n => role(n) === 'container');
         const found = computeScen(columns.map(c => { const x = object(meta(c, 'x_scen')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, owner: x.owner, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; }), entries.map(n => { const x = object(meta(n, 'x_scen')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, label: x.label, value: x.value, unit: x.unit, text: x.text, note: x.note, owner: x.owner }; }));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'dd.diamond@1') {
+        // The phase word of each phase (unknown, repeated or missing is an error), the kind of a phase and of a record (an unknown one is an error, a missing one a warning while drafting and an error in a review), a record inside a phase, no arrow from a record to itself (errors); an arrow written twice, a deliver phase with no evidence record and a record with no arrow are warnings; an arrow with no why text is a warning while drafting and an error in a review (the checks are in dd.ts). Nothing here judges an arrow that goes back, skips a phase or a phase that is missing.
+        const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n]));
+        const phases = nodes.filter(n => role(n) === 'container');
+        const mine = links.filter(l => role(l.item) === 'sysml.trace' && byKey.has(key(l.from)) && byKey.has(key(l.to)));
+        const found = computeDd(phases.map(c => { const x = object(meta(c, 'x_dd')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, phase: x.phase, note: x.note, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; }), objects.map(n => { const x = object(meta(n, 'x_dd')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, round: x.round, source: x.source, note: x.note }; }), mine.map(l => { const x = object(meta(l.item, 'x_dd')); return { key: key(l.item), from: key(l.from), to: key(l.to), why: x.why }; }));
+        const targets = new Map([...nodes.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
