@@ -1,0 +1,497 @@
+{
+ "case": "1063-exp-cycle",
+ "title": "Two experiments linked in a circle are an error; the link that closes the circle is a dashed red line and the drawing still finishes",
+ "rules": [
+  "rendering-experiment"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1382.259,
+    "height": 376
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1382.259,
+      "height": 376
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / exp.record@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Two experiments linked in a circle are an error; the link that closes the circle is a dashed red line and the drawing still finishes",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,346H1362.259",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "exp.record@1",
+       "x": 20,
+       "y": 364,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::l1",
+   "layer": "relations",
+   "bounds": {
+    "x": 148,
+    "y": 140,
+    "width": 128,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M276,140V164H148V188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l2",
+   "layer": "relations",
+   "bounds": {
+    "x": 276,
+    "y": 140,
+    "width": 128,
+    "height": 48
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M276,140V164H404V188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l3",
+   "layer": "relations",
+   "bounds": {
+    "x": 148,
+    "y": 188,
+    "width": 256,
+    "height": 74
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M148,262L404,188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5,
+      "stroke-dasharray": "4 3"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l4",
+   "layer": "relations",
+   "bounds": {
+    "x": 148,
+    "y": 188,
+    "width": 256,
+    "height": 74
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M404,262L148,188",
+     "paint": {
+      "fill": "none",
+      "stroke": "#b91c1c",
+      "stroke-width": 1.5,
+      "stroke-dasharray": "4 3"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::h",
+   "layer": "content",
+   "bounds": {
+    "x": 160,
+    "y": 64,
+    "width": 232,
+    "height": 76
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M168,64H384Q392,64 392,72V132Q392,140 384,140H168Q160,140 160,132V72Q160,64 168,64Z",
+     "paint": {
+      "fill": "#eff6ff",
+      "stroke": "#1d4ed8",
+      "stroke-width": 2.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Hypothesis",
+       "x": 170,
+       "y": 85,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Reminder texts cut",
+       "x": 170,
+       "y": 107,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "missed visits",
+       "x": 170,
+       "y": 126,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::e",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 188,
+    "width": 232,
+    "height": 74
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40,188H256Q264,188 264,196V254Q264,262 256,262H40Q32,262 32,254V196Q32,188 40,188Z",
+     "paint": {
+      "fill": "#f5f3ff",
+      "stroke": "#6d28d9",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Experiment",
+       "x": 42,
+       "y": 209,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Send a text to one clinic",
+       "x": 42,
+       "y": 230,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Status: planned",
+       "x": 42,
+       "y": 249,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.7
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::e2",
+   "layer": "content",
+   "bounds": {
+    "x": 288,
+    "y": 188,
+    "width": 232,
+    "height": 74
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M296,188H512Q520,188 520,196V254Q520,262 512,262H296Q288,262 288,254V196Q288,188 296,188Z",
+     "paint": {
+      "fill": "#f5f3ff",
+      "stroke": "#6d28d9",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Experiment",
+       "x": 298,
+       "y": 209,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Try a different sending",
+       "x": 298,
+       "y": 230,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "time",
+       "x": 298,
+       "y": 248,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 286,
+    "width": 440,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38,286H466Q472,286 472,292V308Q472,314 466,314H38Q32,314 32,308V292Q32,286 38,286Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1 hypothesis, 2 experiments, 0 criteria, 0 observations",
+       "x": 40,
+       "y": 305,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

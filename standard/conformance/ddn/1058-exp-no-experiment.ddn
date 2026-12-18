@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::h" as "object"
+    with
+        id "conf::h"
+        title "Reminder texts cut missed visits"
+        metadata
+            x_exp
+                kind "hypothesis"
+
+view "view" as "exp.record@1"
+    with
+        id "view"
+        title "A hypothesis with no experiment is a warning; it stands alone at the top"
+        selection
+            include
+                item
+                    id "conf::h"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1048,
+ "count": 1071,
  "cases": [
   {
    "name": "001-card-short",
@@ -8396,6 +8396,190 @@
     "rendering-impact-map"
    ],
    "items": 28
+  },
+  {
+   "name": "1049-exp-full",
+   "title": "A record of two hypotheses, each with a decision and its reason, with experiments that show their status and method, criteria and observations with date and source; the caption counts each kind",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 22
+  },
+  {
+   "name": "1050-exp-small",
+   "title": "The smallest useful record: a hypothesis with one experiment and one criterion",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1051-exp-inconclusive",
+   "title": "A hypothesis the author marks inconclusive: the badge shows the word as written, in grey, with the reason beneath",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1052-exp-no-decision",
+   "title": "A hypothesis with no decision is fine: no badge is drawn and there is no warning",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1053-exp-no-observation",
+   "title": "A decision with no observation beneath its experiments is a warning that says it does not judge the decision; the picture shows only what the author wrote",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1054-exp-no-reason",
+   "title": "A decision with no reason is a warning; the badge is drawn and no Reason line",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1055-exp-bad-decision",
+   "title": "A decision word other than accept, reject or inconclusive is an error; the badge shows the word as written, in plain colours",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1056-exp-decision-on-experiment",
+   "title": "A decision written on a node that is not a hypothesis is a warning; it is still drawn as a badge",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1057-exp-no-criterion",
+   "title": "An experiment with no criterion is a warning; the picture is the same",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1058-exp-no-experiment",
+   "title": "A hypothesis with no experiment is a warning; it stands alone at the top",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 3
+  },
+  {
+   "name": "1059-exp-status-on-hypothesis",
+   "title": "A status written on a node that is not an experiment is a warning; it is still drawn",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1060-exp-unknown-status",
+   "title": "A status word other than planned, running or done is a warning; it is drawn as written",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1061-exp-wrong-parent",
+   "title": "An observation under a hypothesis is an error; the link is drawn as a dashed red line and the observation stands in the top row",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1062-exp-two-parents",
+   "title": "An observation under two experiments is an error; it hangs under the first and the second link is a dashed red line",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1063-exp-cycle",
+   "title": "Two experiments linked in a circle are an error; the link that closes the circle is a dashed red line and the drawing still finishes",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1064-exp-orphan",
+   "title": "An experiment with no parent is a warning; it stands in the top row as a tree of its own, with its criterion under it",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1065-exp-unknown-kind",
+   "title": "A kind that is not one of the four is an error; the node is drawn plain with no kind name; a node with no kind is the same, as a warning while drafting",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1066-exp-observation-details",
+   "title": "An observation shows its date and its source exactly as written; a date is never read or reformatted",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1067-exp-long-text",
+   "title": "Long titles, owners, methods, reasons, dates and sources wrap at spaces; every card keeps its width and grows, and a row is as tall as its tallest card",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1068-exp-long-word",
+   "title": "A word wider than the space inside a card is never split: the card is made wide enough for it",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1069-exp-many-siblings",
+   "title": "Eight experiments under one hypothesis stand side by side, each cell as wide as the widest card; a parent is centred over its children",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 19
+  },
+  {
+   "name": "1070-exp-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1071-exp-dark",
+   "title": "The experiment record under the night theme",
+   "rules": [
+    "rendering-experiment"
+   ],
+   "items": 22
   }
  ]
 }

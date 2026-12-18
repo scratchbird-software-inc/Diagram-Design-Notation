@@ -1,0 +1,100 @@
+version ddn-next-1
+
+element "conf::h" as "object"
+    with
+        id "conf::h"
+        title "Offering small shops one weekly order form in place of many separate supplier orders will make the northern region their first choice"
+        metadata
+            x_exp
+                kind "hypothesis"
+                decision "accept"
+                reason "Nine of the twelve shops in the pilot used the form for the whole two weeks and the three that stopped said they had moved premises"
+                owner "The whole regional sales team and the board"
+                note "Agreed with the board in November"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "A single weekly order form that remembers what each shop ordered last time, tried with twelve shops"
+        metadata
+            x_exp
+                kind "experiment"
+                status "done"
+                method "Twelve shops that currently order from three or four suppliers each week were given the form for two weeks and the field team visited each one on the last day"
+                owner "The field team"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "At least half of the shops use the form in both weeks without being reminded by the field team"
+        metadata
+            x_exp
+                kind "criterion"
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Nine shops used the form in both weeks and three stopped after the first week"
+        metadata
+            x_exp
+                kind "observation"
+                date "The last week of March and the first week of April"
+                source "Order system export checked by hand by two people from the field team"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::h"
+            item
+                definition
+                    id "conf::e"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::o"
+
+view "view" as "exp.record@1"
+    with
+        id "view"
+        title "Long titles, owners, methods, reasons, dates and sources wrap at spaces; every card keeps its width and grows, and a row is as tall as its tallest card"
+        selection
+            include
+                item
+                    id "conf::h"
+                item
+                    id "conf::e"
+                item
+                    id "conf::c"
+                item
+                    id "conf::o"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

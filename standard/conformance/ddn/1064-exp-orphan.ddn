@@ -1,0 +1,78 @@
+version ddn-next-1
+
+element "conf::h" as "object"
+    with
+        id "conf::h"
+        title "Reminder texts cut missed visits"
+        metadata
+            x_exp
+                kind "hypothesis"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Send a text to one clinic"
+        metadata
+            x_exp
+                kind "experiment"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Missed visits drop by at least a fifth"
+        metadata
+            x_exp
+                kind "criterion"
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Clinic A missed 31 visits"
+        metadata
+            x_exp
+                kind "observation"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::c"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::o"
+
+view "view" as "exp.record@1"
+    with
+        id "view"
+        title "An experiment with no parent is a warning; it stands in the top row as a tree of its own, with its criterion under it"
+        selection
+            include
+                item
+                    id "conf::h"
+                item
+                    id "conf::e"
+                item
+                    id "conf::c"
+                item
+                    id "conf::o"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

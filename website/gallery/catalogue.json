@@ -2268,6 +2268,18 @@
       "name": "Impact map",
       "summary": "Shows a goal, who can affect it, the changes wanted and what will be built.",
       "third": "sketch"
+    },
+    {
+      "id": "exp.record@1",
+      "title": "Do reminder texts help?",
+      "entry": "examples/basics/176-experiment-record.ddn",
+      "view": "record",
+      "svg": "gallery/profiles/exp-record-1.svg",
+      "description": "exp.record@1: hypotheses to test, the experiments run under each, their success criteria and observations, and the author's own decision.",
+      "audience": "proc",
+      "name": "Experiment record",
+      "summary": "Shows what you are testing, how you tested it, what you saw and what you decided.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8638,13 +8650,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-175-impact-map.ddn.svg"
+    },
+    {
+      "id": "examples-basics-176-experiment-record.ddn",
+      "entry": "examples/basics/176-experiment-record.ddn",
+      "title": "Do reminder texts help?",
+      "views": [
+        {
+          "id": "record",
+          "title": "Do reminder texts help?",
+          "profile": "exp.record@1",
+          "elements": 10,
+          "relations": 8
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-176-experiment-record.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 189,
+    "profiles": 190,
     "sheets": 9,
-    "entries": 229,
-    "views": 541,
+    "entries": 230,
+    "views": 542,
     "audiences": 7
   },
   "audiences": [
