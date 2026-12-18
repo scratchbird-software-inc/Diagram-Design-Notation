@@ -156321,6 +156321,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "exp.record@1",
           "impact.map@1",
           "ost.tree@1",
           "dd.diamond@1",
@@ -164318,6 +164319,141 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "owner",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "decision",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "reason",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "status",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "method",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "date",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_exp_object",
+      "path": "source",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -164371,12 +164507,12 @@
   },
   "counts": {
     "properties": 6985,
-    "structured_properties": 575,
+    "structured_properties": 584,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 191,
+    "profiles": 192,
     "catalogue": 308
   }
 }

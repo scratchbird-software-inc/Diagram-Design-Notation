@@ -1,0 +1,58 @@
+version ddn-next-1
+
+view Record as exp.record@1
+    with
+        id "record"
+        title "Do reminder texts help?"
+    element H1 as object : Reminder texts cut missed visits
+        with
+            metadata.x_exp.kind hypothesis
+            metadata.x_exp.decision "accept"
+            metadata.x_exp.reason "Both clinics saw fewer missed visits with the text."
+            metadata.x_exp.owner "Clinic manager"
+    element E1 as object : Send a reminder text to one clinic
+        with
+            metadata.x_exp.kind experiment
+            metadata.x_exp.status "done"
+            metadata.x_exp.method "Clinic A sends a text the day before; Clinic B does not"
+    element C1 as object : Missed visits drop by at least a fifth
+        with
+            metadata.x_exp.kind criterion
+    element O1 as object : Clinic A missed 31 visits; Clinic B missed 40
+        with
+            metadata.x_exp.kind observation
+            metadata.x_exp.date "March"
+            metadata.x_exp.source "Booking system"
+    element E2 as object : Try a different sending time
+        with
+            metadata.x_exp.kind experiment
+            metadata.x_exp.status "running"
+            metadata.x_exp.method "Text at 6 pm instead of 9 am"
+    element C2 as object : Fewer replies saying "too late"
+        with
+            metadata.x_exp.kind criterion
+    element O2 as object : Early results look the same so far
+        with
+            metadata.x_exp.kind observation
+            metadata.x_exp.date "Week 2"
+            metadata.x_exp.source "Front desk log"
+    element H2 as object : Patients prefer a phone call to a text
+        with
+            metadata.x_exp.kind hypothesis
+            metadata.x_exp.owner "Front desk lead"
+    element E3 as object : Ask 20 patients which they prefer
+        with
+            metadata.x_exp.kind experiment
+            metadata.x_exp.status "planned"
+            metadata.x_exp.method "Short question at check-in"
+    element C3 as object : More than half choose the call
+        with
+            metadata.x_exp.kind criterion
+    connect H1 to E1 as assoc
+    connect E1 to C1 as assoc
+    connect E1 to O1 as assoc
+    connect H1 to E2 as assoc
+    connect E2 to C2 as assoc
+    connect E2 to O2 as assoc
+    connect H2 to E3 as assoc
+    connect E3 to C3 as assoc

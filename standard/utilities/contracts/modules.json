@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/exp.record@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "exp.record@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/impact.map@1",
       "dependencies": [
         "rules-common"
@@ -2441,6 +2451,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "exp.record@1",
     "impact.map@1",
     "ost.tree@1",
     "dd.diamond@1",
