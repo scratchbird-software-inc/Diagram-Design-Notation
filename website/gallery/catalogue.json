@@ -2256,6 +2256,18 @@
       "name": "Opportunity solution tree",
       "summary": "Shows an outcome, its opportunities, solutions, assumptions and tests, and where each need came from.",
       "third": "sketch"
+    },
+    {
+      "id": "impact.map@1",
+      "title": "Fewer missed clinic visits",
+      "entry": "examples/basics/175-impact-map.ddn",
+      "view": "map",
+      "svg": "gallery/profiles/impact-map-1.svg",
+      "description": "impact.map@1: a goal with the actors who can help or hinder it, the changes in behaviour wanted, and the deliverables planned for each.",
+      "audience": "proc",
+      "name": "Impact map",
+      "summary": "Shows a goal, who can affect it, the changes wanted and what will be built.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8611,13 +8623,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-appearance-symbols.ddn.svg"
+    },
+    {
+      "id": "examples-basics-175-impact-map.ddn",
+      "entry": "examples/basics/175-impact-map.ddn",
+      "title": "Fewer missed clinic visits",
+      "views": [
+        {
+          "id": "map",
+          "title": "Fewer missed clinic visits",
+          "profile": "impact.map@1",
+          "elements": 12,
+          "relations": 11
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-175-impact-map.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 188,
+    "profiles": 189,
     "sheets": 9,
-    "entries": 228,
-    "views": 540,
+    "entries": 229,
+    "views": 541,
     "audiences": 7
   },
   "audiences": [
