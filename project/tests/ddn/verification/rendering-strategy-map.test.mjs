@@ -26,22 +26,10 @@ function wrap(text, limit, size) {
 }
 // Section 3: the constants.
 const W = 184, GAP_X = 48, GAP_Y = 48, PAD = 10, BAND_PAD = 16, LABEL_W = 148, BAND_GAP = 40, MIN_BAND = 72, MIN_H = 56, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, PER_ROW = 4;
-const HEAD = 10, HEAD_HALF = 4, SHIFT = 6, PILL_H = 18, PILL_MAX = 240, LEFT = 32, NOTE_TOP = 64, FIRST_TOP = NOTE_TOP + 20 + 16;
+const HEAD = 10, HEAD_HALF = 4, SHIFT = 6, BADGE_R = 9, BADGE_AT = 24, BADGE_STEP = 20, LIST_LINE = 17, LIST_GAP = 6, LIST_INDENT = 28, LIST_SIZE = 13, LEFT = 32, NOTE_TOP = 64, FIRST_TOP = NOTE_TOP + 20 + 16;
 const NOTE_TEXT = "Arrows show the author's hypotheses, not proven causes";
-// A segment meets a rectangle grown by `grow` (Liang-Barsky clipping).
-function meets(p, q, r, grow) {
-    const x0 = r.x - grow, x1 = r.x + r.w + grow, y0 = r.y - grow, y1 = r.y + r.h + grow, dx = q[0] - p[0], dy = q[1] - p[1];
-    let t0 = 0, t1 = 1;
-    for (const [pp, qq] of [[-dx, p[0] - x0], [dx, x1 - p[0]], [-dy, p[1] - y0], [dy, y1 - p[1]]]) {
-        if (pp === 0) { if (qq < 0) return false; continue; }
-        const s = qq / pp;
-        if (pp < 0) { if (s > t1) return false; if (s > t0) t0 = s; } else { if (s < t0) return false; if (s < t1) t1 = s; }
-    }
-    return true;
-}
 const roundedPath = (x, y, w, h, r) => `M${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x + r}Q${x},${y + h} ${x},${y + h - r}V${y + r}Q${x},${y} ${x + r},${y}Z`;
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-const hit = (a, b, grow) => a.x < b.x + b.w + grow && b.x < a.x + a.w + grow && a.y < b.y + b.h + grow && b.y < a.y + a.h + grow;
 // `bands`: [{id, title, members}] and `objects`: [{id, title, owner, note}] in the order written; `links`: [from, to, hypothesis, strength] in the order written.
 function model(bands, objects, links) {
     const info = new Map(objects.map(o => {
@@ -100,32 +88,44 @@ function check(slug, bands, objects, links, caption) {
         const a = m.boxes.get(from), z = m.boxes.get(to), ca = [a.x + W / 2, a.y + a.h / 2], cz = [z.x + W / 2, z.y + z.h / 2], len = Math.hypot(cz[0] - ca[0], cz[1] - ca[1]), ux = (cz[0] - ca[0]) / len, uy = (cz[1] - ca[1]) / len;
         const opposite = m.seen.has(to + '>' + from), sx = opposite ? -SHIFT * uy : 0, sy = opposite ? SHIFT * ux : 0;
         const e0 = edgePoint(a, ...cz), e1 = edgePoint(z, ...ca), p0 = [r2(e0[0] + sx), r2(e0[1] + sy)], p1 = [r2(e1[0] + sx), r2(e1[1] + sy)];
-        arrows.push({from, to, hyp, strength, p0, p1, head: {x: p1[0] - HEAD, y: p1[1] - HEAD, w: 2 * HEAD, h: 2 * HEAD}});
+        arrows.push({from, to, hyp, strength, p0, p1});
     }
-    const pills = [];
-    for (const k of arrows) {
+    // Section 7: the badges (placed in the order of the arrows, each clear of earlier badges, boxes and perspective titles), then section 8: the note, the caption and the numbered list.
+    const lastBox = scene.items.map(i => i.target.startsWith('conf::')).lastIndexOf(true), marks = scene.items.filter((i, k) => i.target === 'view' && k > lastBox), badges = marks.slice(0, arrows.length), badgeAt = [];
+    const dist = (c, r) => Math.hypot(c[0] - Math.min(Math.max(c[0], r.x), r.x + r.w), c[1] - Math.min(Math.max(c[1], r.y), r.y + r.h));
+    arrows.forEach((k, n) => {
         const id = 'l' + (links.findIndex(l => l[0] === k.from && l[1] === k.to) + 1), prims = item(scene, id).primitives, {p0, p1} = k;
         const l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), d = [(p1[0] - p0[0]) / l, (p1[1] - p0[1]) / l], base = [p1[0] - HEAD * d[0], p1[1] - HEAD * d[1]];
         sameNums(prims[0].d, [...p0, ...p1], slug + ' line ' + id);
         sameNums(prims[1].d, [...p1, r2(base[0] - HEAD_HALF * d[1]), r2(base[1] + HEAD_HALF * d[0]), r2(base[0] + HEAD_HALF * d[1]), r2(base[1] - HEAD_HALF * d[0])], slug + ' head ' + id);
         assert.equal(prims[1].paint.fill, '#64748b');
-        const text = [k.hyp ?? '', k.strength ? `(${k.strength})` : ''].filter(Boolean).join(' ');
-        let drawn = false;
-        if (text) {
-            const tw = estimate(text, SMALL), mid = [r2((p0[0] + p1[0]) / 2), r2((p0[1] + p1[1]) / 2)], pill = {x: r2(mid[0] - (tw + 10) / 2), y: r2(mid[1] - PILL_H / 2), w: r2(tw + 10), h: PILL_H};
-            const blocked = [...m.boxes.values(), ...m.labels, ...pills, ...arrows.map(o => o.head)].some(o => hit(pill, o, 4)) || arrows.some(o => o !== k && meets(o.p0, o.p1, pill, 4));
-            if (tw <= PILL_MAX && !blocked) {
-                drawn = true; pills.push(pill);
-                sameNums(prims[2].d, nums(roundedPath(pill.x, pill.y, pill.w, PILL_H, 4)), slug + ' pill ' + id);
-                const t = prims[3].runs[0]; assert.equal(t.text, text); near(t.x, mid[0], 'text x'); near(t.y, mid[1] + 4, 'text y'); assert.equal(t.style['text-anchor'], 'middle');
-            }
-        }
-        assert.equal(prims.length, drawn ? 4 : 2, slug + ' primitives of ' + id);
-    }
-    const cap = scene.items.at(-1).primitives, note = scene.items.at(-2).primitives;
+        assert.equal(prims.length, 2, slug + ' no text is drawn on the arrow ' + id);
+        const d0 = Math.min(BADGE_AT, l / 2), sh = m.seen.has(k.to + '>' + k.from) ? [-SHIFT * d[1], SHIFT * d[0]] : [0, 0], at = t => [r2(p0[0] + d[0] * t + sh[0]), r2(p0[1] + d[1] * t + sh[1])];
+        const cands = [0, 1, 2, 3].flatMap(j => [d0 + BADGE_STEP * j, l - d0 - BADGE_STEP * j]).filter(x => x > 0 && x < l).map(at);
+        const c = cands.find(x => !badgeAt.some(o => Math.hypot(o[0] - x[0], o[1] - x[1]) < 2 * BADGE_R + 2) && [...m.boxes.values(), ...m.labels].every(r => dist(x, r) >= BADGE_R + 2)) ?? at(d0);
+        badgeAt.push(c);
+        const b = badges[n]; assert.equal(b.primitives[0].kind, 'ellipse');
+        assert.deepEqual([b.bounds.width, b.bounds.height], [18, 18]); near(b.bounds.x, c[0] - BADGE_R, slug + ' badge x ' + (n + 1)); near(b.bounds.y, c[1] - BADGE_R, slug + ' badge y ' + (n + 1));
+        if (slug !== 'smap-dark') assert.equal(b.primitives[0].paint.fill, '#ffffff'); assert.equal(b.primitives[0].paint['stroke-width'], 1.5);
+        const t = b.primitives[1].runs[0]; assert.equal(t.text, String(n + 1)); near(t.x, c[0], 'badge text x'); near(t.y, r2(c[1] + 4), 'badge text y'); assert.equal(t.style['font-size'], 11); assert.equal(t.style['font-weight'], 600); assert.equal(t.style['text-anchor'], 'middle');
+    });
+    const note = marks[arrows.length].primitives, cap = marks[arrows.length + 1].primitives;
     assert.equal(note[0].runs[0].text, NOTE_TEXT); near(note[0].runs[0].x, LEFT, 'note x'); near(note[0].runs[0].y, NOTE_TOP + 15, 'note y'); assert.equal(note[0].runs[0].style['font-size'], 13);
     sameNums(cap[0].d, nums(roundedPath(LEFT, m.bottom + 24, r2(estimate(caption, 13) + 16), 28, 6)), 'caption box');
     assert.equal(cap[1].runs[0].text, caption); near(cap[1].runs[0].x, LEFT + 8, 'caption x'); near(cap[1].runs[0].y, m.bottom + 24 + 19, 'caption y');
+    // The numbered list: one entry for each arrow, with or without a hypothesis text, wrapped; the entries are 6 apart.
+    const entries = marks.slice(arrows.length + 2).filter(i => i.bounds.x === LEFT && i.bounds.width === m.bandW);
+    assert.equal(entries.length, arrows.length, slug + ' list entries');
+    let y = m.bottom + 24 + 28 + 20;
+    arrows.forEach((k, n) => {
+        const title = id => objects.find(o => o.id === id).title, text = `${title(k.from)} to ${title(k.to)}: ${k.hyp || '(no hypothesis written)'}${k.strength ? ` (${k.strength})` : ''}`;
+        const lines = wrap(text, m.bandW - LIST_INDENT, LIST_SIZE), e = entries[n], runs = e.primitives.flatMap(q => q.runs);
+        assert.deepEqual([e.bounds.x, e.bounds.y, e.bounds.width, e.bounds.height], [LEFT, y, m.bandW, LIST_LINE * lines.length], slug + ' entry ' + (n + 1));
+        assert.equal(runs[0].text, `${n + 1}.`); near(runs[0].x, LEFT, 'entry number x'); near(runs[0].y, y + 13, 'entry number y'); assert.equal(runs[0].style['font-weight'], 600); assert.equal(runs[0].style['font-size'], 13);
+        assert.deepEqual(runs.slice(1).map(r => r.text), lines, slug + ' entry text ' + (n + 1));
+        runs.slice(1).forEach((r, j) => { near(r.x, LEFT + LIST_INDENT, 'entry x'); near(r.y, y + 13 + LIST_LINE * j, 'entry y'); assert.equal(r.style['font-size'], 13); });
+        y += LIST_LINE * lines.length + LIST_GAP;
+    });
     return m;
 }
 const band = (id, title, members) => ({id, title, members});

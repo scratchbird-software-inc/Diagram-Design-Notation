@@ -1,6 +1,6 @@
 {
  "case": "958-smap-no-hypothesis",
- "title": "A link with no hypothesis text is a warning while drafting and an error in a review, because a bare arrow could be read as proven; the arrow is drawn with no text",
+ "title": "A link with no hypothesis text is a warning while drafting and an error in a review, because a bare arrow could be read as proven; the arrow is drawn with its badge and the list line says (no hypothesis written)",
  "rules": [
   "rendering-strategy-map"
  ],
@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 1759.27,
-    "height": 430
+    "width": 2262.283,
+    "height": 484
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 1759.27,
-      "height": 430
+      "width": 2262.283,
+      "height": 484
      },
      "paint": {
       "fill": "#ffffff",
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A link with no hypothesis text is a warning while drafting and an error in a review, because a bare arrow could be read as proven; the arrow is drawn with no text",
+       "text": "A link with no hypothesis text is a warning while drafting and an error in a review, because a bare arrow could be read as proven; the arrow is drawn with its badge and the list line says (no hypothesis written)",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,400H1739.27",
+     "d": "M20,454H2242.283",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "smap.map@1",
        "x": 20,
-       "y": 418,
+       "y": 472,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -336,6 +336,57 @@
    "target": "view",
    "layer": "content",
    "bounds": {
+    "x": 279,
+    "y": 211,
+    "width": 18,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 279,
+      "y": 211,
+      "width": 18,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#1e293b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 288,
+       "y": 224,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
     "x": 32,
     "y": 64,
     "width": 435.05,
@@ -407,6 +458,72 @@
         "font-size": 13,
         "fill": "#1f2933",
         "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 388,
+    "width": 364,
+    "height": 34
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1.",
+       "x": 32,
+       "y": 401,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Bake to order to Grow shop revenue: (no",
+       "x": 60,
+       "y": 401,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "hypothesis written)",
+       "x": 60,
+       "y": 418,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
        }
       }
      ]

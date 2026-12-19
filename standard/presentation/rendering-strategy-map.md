@@ -71,27 +71,30 @@ when the denominator is 0) and the point is `centre + s × (dx, dy)`, rounded to
 
 The arrows are not routed: an arrow may pass behind a box that lies between its ends and may cross other arrows. A hypothesis may run up, down or sideways; the drawing treats all alike.
 
-## 7. The text on an arrow
+## 7. The badges
 
-The text of a hypothesis is `x_smap.hypothesis` followed by a space and `(x_smap.strength)` when there is a strength; with no hypothesis the text is the strength in brackets alone; with neither, there is
-no text. The text is **always** in the arrow's description. It is also drawn on the arrow when it fits in free space: with `w` the estimate of the text at size 11 and `mid` the middle of `p0` and `p1`, rounded to
-two decimals, the **pill** is the rounded rectangle `(mid.x − (w + 10) / 2, mid.y − 9, w + 10, 18)`, corner radius 4, filled `#ffffff`, outlined `#cbd5e1`, 1 wide, with the text at `(mid.x, mid.y + 4)`,
-size 11, centred. The text is drawn only when **all** of these hold, otherwise the arrow has no text drawn (the check is made for the arrows in the order written):
+Each arrow has a **badge** that carries its number, the same badge as `rendering-double-diamond.md`, section 8. The arrows are numbered from 1 in the order written (a hypothesis repeated in the same direction takes no number,
+and a hypothesis from an objective to itself is neither drawn nor numbered). The badges are drawn after the boxes (so no box hides one). A badge is a circle of radius **9** (an ellipse, bounds `(cx − 9, cy − 9, 18, 18)`), filled `#ffffff`,
+outlined `#1e293b`, 1.5 wide, with the number centred in it: the text at `(cx, cy + 4)`, size 11, weight 600, `text-anchor` middle. The centre is on the arrow, at the distance `d0 = min(24, length / 2)` from `p0`
+(`length = |p1 − p0|`), rounded to two decimals; when the arrow has an arrow the other way, the centre is moved a further **6** to the right of the way it goes (the same vector `6 × (−uy, ux)` as the arrow, so the two badges of a pair stand 24 apart, as in the Double Diamond); the shift is applied to every candidate below.
 
-1. `w` is at most 240.
-2. The pill, grown by 4 on every side, meets no objective box, no perspective title (each title line is a rectangle `(44, top + 10 + 18 j, estimate at size 14, 18)`), no pill drawn before it and no arrowhead
-   (the square of side 20 centred on each arrow's tip, for every arrow).
-3. The pill, grown by 4 on every side, meets no other arrow's line (the segment `p0` to `p1`).
+A badge is **clear** when its centre is at least `2 × 9 + 2 = 20` from the centre of every earlier badge, at least `9 + 2 = 11` from every objective box (the distance from the centre to the box's rectangle) and at least 11 from every
+perspective title (each title line is a rectangle `(44, top + 10 + 18 j, estimate at size 14, 18)`). The candidate distances along the arrow are, in this order, `d0`, `length − d0`, `d0 + 20`, `length − d0 − 20`, `d0 + 40`, `length − d0 − 40`,
+`d0 + 60`, `length − d0 − 60` (a distance not between 0 and `length` is left out). The first clear candidate is taken; if none is clear, the badge stays at `d0`. The badges are placed in the order of the arrows.
+**No text is ever drawn on an arrow**; the text of every hypothesis is in the numbered list (section 8).
 
-The pills are drawn with their arrow, so they are behind the boxes. Two arrows that run side by side (section 6) therefore usually have no text drawn: each pill would meet the other line.
-
-## 8. The note under the title and the caption
+## 8. The note under the title, the caption and the numbered list
 
 The **note** is the fixed text `Arrows show the author's hypotheses, not proven causes`, drawn at `(32, 64 + 15)`, size 13, in italics, and cannot be changed or turned off. It says what the whole picture is.
 
 The **caption** is a rounded rectangle `(32, bottom + 24, estimate + 16, 28)`, corner radius 6, 1 wide, filled `#f8fafc`, outlined `#94a3b8`, where `bottom` is the bottom of the last band and `estimate` that of the text at size 13.
 The text is `p perspectives, o objectives, h hypotheses` (`1 perspective`, `1 objective`, `1 hypothesis` when the number is 1) at `(32 + 8, bottom + 24 + 19)`, size 13, weight 600. `p` counts the
 perspectives (not the loose band), `o` the objectives, and `h` the different hypotheses drawn. Nothing else is worked out: no count of causes or effects, no score, no critical path, no arithmetic on strengths.
+
+The **numbered list** starts at `y = bottom + 24 + 28 + 20` (under the caption). There is one entry for each drawn arrow, **including an arrow with no hypothesis text**, in the order written. The text of an entry is
+`from to to: hypothesis (strength)`, where `from` and `to` are the titles of the two objectives, `hypothesis` is `x_smap.hypothesis` (trimmed) or, when there is none, the words `(no hypothesis written)`, and ` (strength)` is added only when a
+strength is written (so a strength with no hypothesis reads `a to b: (no hypothesis written) (weak)`). An entry has the number and a full stop, `n.`, at `(32, y + 13)`, size 13, weight 600; and the text wrapped at size 13 with the limit
+`bandW − 28`, line `j` at `(32 + 28, y + 13 + 17 j)`, size 13. The entry is `17 × (lines)` high and the next one starts **6** below it. The list has no height limit: it makes the drawing as tall as it needs, and every text is drawn in full.
 
 ## 9. Colours and themes
 
@@ -117,15 +120,15 @@ All come from the conformance cases `smap-*`, tested by `rendering-strategy-map.
    `Train every baker on the new oven` (two lines and an owner) `10 + 34 + 4 + 14 + 10 = 72`. The widest band holds two objectives, so `cols = 2` and `bandW = 148 + 16 + 368 + 48 + 16 = 596`. The bands are
    `Money` at `(32, 100)`, height `16 + 56 + 16 = 88`; `Customers` at `(32, 228)` (`100 + 88 + 40`), height `16 + 86 + 16 = 118`; `Daily work` at `(32, 386)`, height 88; `Team` at `(32, 514)`,
    height `max(72, 16 + 72 + 16) = 104`. In the first band the boxes are at `(196, 116)` and `(428, 116)`. The arrow `More repeat customers` to `Grow shop revenue` runs from the edge point `(288, 244)` to `(288, 172)`; `d = (0, −1)`,
-   so the head is `M288,172 L292,182 L284,182 Z`. Its text, `Regulars spend more (strong)`, is `w = 197.2`, so the pill is `(184.4, 199, 207.2, 18)` with the text at `(288, 212)`. `Fresh bread draws regulars (medium)` is
-   `w = 241.75`, more than 240, so only its description has it. The caption box is at `(32, 642, 299.55, 28)` (`bottom = 618`) with the text `4 perspectives, 7 objectives, 7 hypotheses` at `(40, 661)`.
+   so the head is `M288,172 L292,182 L284,182 Z`. Its badge `1` (centre `(288, 220)`, 24 from the start of the 72-long arrow, which is the middle of it) is the circle `(279, 211, 18, 18)` with the text at `(288, 224)`; arrow 2, from `Be known in the street` to `More repeat customers`, is horizontal and 48 long, so `d0 = 24` and its badge is
+centred at `(404, 287)`. No text is on any arrow: the seven hypotheses are in the numbered list. The caption box is at `(32, 642, 349.65, 28)` (`bottom = 618`) with the text `4 perspectives, 7 objectives, 7 hypotheses` at `(40, 661)`. The list starts at `y = 642 + 28 + 20 = 690`: entry 1, `More repeat customers to Grow shop revenue: Regulars spend more (strong)`, wraps to two lines (the limit is `596 − 28 = 568`) and is 34 high, so entry 2 starts at `690 + 34 + 6 = 730`; entry 4 is one line (17 high); the last entry (7) ends at `y = 947`, and the drawing is 1009 high.
 2. **The smallest map** (`smap-small`): one perspective with one objective; no arrow, no warning; the caption `1 perspective, 1 objective, 0 hypotheses`.
 3. **Six objectives** (`smap-wrap`): the fifth and sixth wrap to a second row, 48 below the first row's boxes, at the same x as the first and second; the band is `148 + 16 + 4 × 184 + 3 × 48 + 16 = 1060` wide and so is the second band.
 4. **Up, down and sideways** (`smap-directions`): all three arrows are drawn alike; none is a warning.
-5. **Texts** (`smap-text`): a belief with its strength, a strength alone (`(weak)`), a text too long for the arrow and a text with no room beside two boxes.
-6. **Side by side** (`smap-opposite`): the two arrows are 12 apart, each moved 6 to the right of the way it goes.
+5. **Texts** (`smap-text`): a belief with its strength, a strength alone, a very long text and a text between two close boxes: all four are in the list in full (the long one on two lines).
+6. **Side by side** (`smap-opposite`): the two arrows are 12 apart (`x = 294` and `x = 282`), each moved 6 to the right of the way it goes; their badges are centred at `(300, 220)` and `(276, 196)`, 24 apart, because each badge is moved a further 6 the same way.
 7. **Loose** (`smap-outside`): the objective that no perspective holds stands in the dashed band `No perspective`, and its arrow is drawn.
-8. **The warnings and errors** (`smap-no-hypothesis`, `smap-self`, `smap-duplicate`, `smap-empty`, `smap-orphan`, `smap-unknown-kind`, `smap-wrong-kind`, `smap-no-kind`): drawn as written; the self hypothesis is not drawn, the repeated one is drawn once, an empty band is 72 high.
+8. **The warnings and errors** (`smap-no-hypothesis`, `smap-self`, `smap-duplicate`, `smap-empty`, `smap-orphan`, `smap-unknown-kind`, `smap-wrong-kind`, `smap-no-kind`): drawn as written; the self hypothesis is not drawn, the repeated one is drawn once, an empty band is 72 high. A hypothesis with no text (`smap-no-hypothesis`) has its badge `1` and the list line `1. Bake to order to Grow shop revenue: (no hypothesis written)`, which wraps to two lines.
 9. **Long text** (`smap-long-titles`), **a note** (`smap-note`) and **the night theme** (`smap-dark`): every text wraps, a row takes the height of its tallest box, the note stands at `x = 32 + bandW + 24`, and the night theme draws the same places.
 
 ## Open points for the owner
@@ -133,6 +136,5 @@ All come from the conformance cases `smap-*`, tested by `rendering-strategy-map.
 1. **Words in other languages.** The note under the title, `perspective(s)`, `objective(s)` and `hypothesis(es)` in the caption, `No perspective` and `Owner:` are fixed English words in the drawing. A reader's language is not
    yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
 2. **The picture is moved right when something lies left of the margin.** The picture starts at `x = 32`, so nothing is moved, but the rule for the amount belongs to the view and is not written here.
-3. **No routing.** Straight arrows may pass behind a box or cross each other. An arrow's text is drawn only when it has room, so a crowded map shows few texts on the arrows (all are in the descriptions); where to put
-   them in a crowded map (beside the arrow, or in a list under the map) may come later.
+3. **No routing.** Straight arrows may pass behind a box or cross each other. The texts are therefore always in the numbered list, never on the arrows; a reader follows a badge to its line in the list. A badge in a very crowded map may still touch another badge or a box when every candidate place was taken (section 7).
 4. **Not in this version:** testing or measuring a hypothesis, weights, automatic perspective names, critical paths, rollups, time, several maps on one page.

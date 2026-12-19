@@ -25,7 +25,7 @@ view Map as smap.map@1
             metadata.x_smap.strength "strong"
 NOTES:
 - Each perspective is a `container` with `metadata.x_smap.kind perspective`, drawn as a band, top to bottom in the order written. Each objective is an `object` written indented inside it, with kind `objective`; optional `owner` and `note`.
-- `connect A to B as sysml.trace` says: we believe achieving A helps achieve B. Write the belief in `metadata.x_smap.hypothesis`; `strength` is your own word. A link with no hypothesis text is a warning. Arrows may run in any direction.
+- `connect A to B as sysml.trace` says: we believe achieving A helps achieve B. Write the belief in `metadata.x_smap.hypothesis`; `strength` is your own word. Every arrow gets a number badge, and each belief is listed in full under the picture as `n. from to to: belief (strength)`. A link with no hypothesis text is a warning. Arrows may run in any direction.
 - The drawing always says the arrows are hypotheses, not proven causes. Nothing is tested, scored or ranked.
 - Errors: an objective outside every perspective, a link from an objective to itself, an unknown kind. Warnings: repeated link, empty perspective, objective with no link.
 - Left out: testing a hypothesis, weights, critical paths, built-in perspective names.

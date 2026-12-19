@@ -12,7 +12,7 @@
     "x": 0,
     "y": 0,
     "width": 1562.137,
-    "height": 430
+    "height": 484
    },
    "transform": [
     1,
@@ -29,7 +29,7 @@
       "x": 0,
       "y": 0,
       "width": 1562.137,
-      "height": 430
+      "height": 484
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,400H1542.137",
+     "d": "M20,454H1542.137",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "smap.map@1",
        "x": 20,
-       "y": 418,
+       "y": 472,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -225,9 +225,9 @@
    "target": "conf::l1",
    "layer": "relations",
    "bounds": {
-    "x": 205.85,
+    "x": 288,
     "y": 172,
-    "width": 164.3,
+    "width": 0,
     "height": 72
    },
    "transform": [
@@ -256,31 +256,6 @@
       "stroke": "#64748b",
       "stroke-width": 1
      }
-    },
-    {
-     "kind": "path",
-     "d": "M209.85,199H366.15Q370.15,199 370.15,203V213Q370.15,217 366.15,217H209.85Q205.85,217 205.85,213V203Q205.85,199 209.85,199Z",
-     "paint": {
-      "fill": "#ffffff",
-      "stroke": "#cbd5e1",
-      "stroke-width": 1
-     }
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "More shops, more sales",
-       "x": 288,
-       "y": 212,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 11,
-        "fill": "#1f2933",
-        "text-anchor": "middle"
-       }
-      }
-     ]
     }
    ]
   },
@@ -378,6 +353,57 @@
    "target": "view",
    "layer": "content",
    "bounds": {
+    "x": 279,
+    "y": 211,
+    "width": 18,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 279,
+      "y": 211,
+      "width": 18,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#1e293b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 288,
+       "y": 224,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
     "x": 32,
     "y": 64,
     "width": 435.05,
@@ -449,6 +475,72 @@
         "font-size": 13,
         "fill": "#1f2933",
         "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 388,
+    "width": 364,
+    "height": 34
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1.",
+       "x": 32,
+       "y": 401,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Open a second shop to Grow shop revenue:",
+       "x": 60,
+       "y": 401,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "More shops, more sales",
+       "x": 60,
+       "y": 418,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
        }
       }
      ]

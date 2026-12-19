@@ -29,8 +29,8 @@ function axis(largest) {
 }
 const tickText = t => String(Number(t.toPrecision(5)));
 // Constants (sections 3 to 7).
-const LEFT = 20, TOP = 64, SLOT = 56, MIN_W = 280, H = 240, AXIS_W = 56, PLOT_TOP = 58, SAMPLE = 24, LEGEND_GAP = 16, R = 4;
-const BLUE = '#337DB7', GREY = '#64748b', GRID = '#e2e8f0';
+const LEFT = 20, TOP = 64, UNIT_Y = 32, SLOT = 56, MIN_W = 280, H = 240, AXIS_W = 56, PLOT_TOP = 58, SAMPLE = 24, LEGEND_GAP = 16, R = 4;
+const NUM = 11, BLUE = '#337DB7', GREY = '#64748b', GRID = '#e2e8f0';
 const good = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 // `days`: {id, label, remaining, ideal} in the order written; a value that is not good is not plotted. `options`: {unit, sprint}.
 function model(days, options = {}) {
@@ -54,7 +54,7 @@ function check(slug, days, options = {}) {
         const r = prims[k++].runs[0]; assert.equal(r.text, tickText(t)); near(r.x, m.PX - 6, 'tick x'); near(r.y, y + 4, 'tick y'); assert.equal(r.style['font-size'], 10); assert.equal(r.style['text-anchor'], 'end');
     }
     const ax = prims[k++]; assert.equal(ax.kind, 'path'); sameNums(ax.d, [m.PX, m.plotTop, m.plotBottom, m.plotRight], slug + ' axes'); colour(ax.paint.stroke, GREY); assert.equal(ax.paint['stroke-width'], 1.5);
-    if (options.unit) { const r = prims[k++].runs[0]; assert.equal(r.text, cut(options.unit, m.W, 12)); near(r.x, m.PX, 'unit x'); near(r.y, TOP + 40, 'unit y'); assert.equal(r.style['font-size'], 12); }
+    if (options.unit) { const r = prims[k++].runs[0]; assert.equal(r.text, cut(options.unit, m.W, 12)); near(r.x, m.PX, 'unit x'); near(r.y, TOP + UNIT_Y, 'unit y'); assert.equal(r.style['font-size'], 12); }
     if (!m.n) { const r = prims[k++].runs[0]; assert.equal(r.text, 'No days written'); near(r.x, m.PX + m.W / 2, 'empty x'); near(r.y, m.plotTop + H / 2, 'empty y'); assert.equal(r.style['text-anchor'], 'middle'); }
     assert.equal(prims.length, k, slug + ' plot primitives');
     // The two series.
@@ -85,7 +85,7 @@ function check(slug, days, options = {}) {
         if (d.remaining !== undefined) {
             const y = m.yOf(d.remaining), o = p[q++];
             assert.equal(o.kind, 'ellipse'); near(o.bounds.x, x - R, 'point x'); near(o.bounds.y, y - R, 'point y'); assert.equal(o.bounds.width, 8); assert.equal(o.bounds.height, 8); colour(o.paint.fill, BLUE);
-            want.push([String(d.remaining), x, y - 9, 11, 'middle']);
+            want.push([String(d.remaining), Math.max(x, m.PX + 4 + estimate(String(d.remaining), 11) / 2), y - 9, 11, 'middle']);
         }
         if (d.label) want.push([cut(d.label, m.slot - 4, 10), x, m.plotBottom + 18, 10, 'middle']);
         assert.equal(rt.length, want.length, slug + ' texts of ' + d.id);
@@ -160,4 +160,19 @@ test('worked example 5: no day label, two days with one label, no days, long day
     check('burndown-note', five([20, 16, 11, 7, 2], [20, 15, 10, 5, 0]), OPT);
     const note = load('burndown-note').items.find(i => i.target === 'conf::n1'); assert.ok(note, 'the note is drawn');
     assert.deepEqual([note.bounds.x, note.bounds.y, note.bounds.width], [76 + 280 + 24, 64, 220]);
+});
+
+test('clear band: no number of a point can touch the unit or a tick label (section 6)', () => {
+    // The highest number: baseline 122 - 9 = 113, top 113 - 0.8 x 11; the unit: baseline 96, bottom 96 + 0.2 x 12. The sprint label ends above the unit starts.
+    const numberTop = 122 - 9 - 0.8 * NUM, unitBottom = TOP + UNIT_Y + 0.2 * 12, unitTop = TOP + UNIT_Y - 0.8 * 12, sprintBottom = TOP + 16 + 0.2 * 14;
+    assert.ok(numberTop - unitBottom >= 5, `number ${numberTop} vs unit ${unitBottom}`); assert.ok(unitTop - sprintBottom >= 3, `unit ${unitTop} vs sprint ${sprintBottom}`);
+    // Every drawn number in every burndown scene stands right of the tick labels and (when a unit is written) not level with it.
+    for (const f of readdirSync(dir).filter(f => /-burndown-.*\.scene\.json$/.test(f))) {
+        const scene = JSON.parse(readFileSync(path.join(dir, f), 'utf8')), runs = scene.items.flatMap(i => i.primitives.filter(p => p.kind === 'text').flatMap(p => p.runs.map(r => ({...r, item: i}))));
+        const unit = runs.find(r => r.style['font-size'] === 12 && r.x === 76 && r.y === TOP + UNIT_Y), numbers = runs.filter(r => r.style['font-size'] === 11 && r.style['font-weight'] === 600);
+        for (const n of numbers) {
+            assert.ok(n.x - estimate(n.text, 11) / 2 >= 76 + 4 - 0.011, `${f}: number ${n.text} reaches the axis`);
+            if (unit) assert.ok(n.y - 0.8 * 11 - (unit.y + 0.2 * 12) >= 5 - 0.011, `${f}: number ${n.text} touches the unit`);
+        }
+    }
 });
