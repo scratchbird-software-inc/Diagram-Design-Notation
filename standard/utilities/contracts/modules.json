@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/affinity.record@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "affinity.record@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/brain.record@1",
       "dependencies": [
         "rules-common"
@@ -2461,6 +2471,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "affinity.record@1",
     "brain.record@1",
     "exp.record@1",
     "impact.map@1",

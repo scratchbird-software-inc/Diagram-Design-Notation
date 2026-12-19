@@ -1,0 +1,56 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::g2" as "container"
+    with
+        id "conf::g2"
+        title "Easier to change"
+        metadata
+            x_affinity
+                kind "group"
+        members
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_affinity
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_affinity
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "A group with no note is a warning: it is drawn as its heading and 0 notes, after the groups before it"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

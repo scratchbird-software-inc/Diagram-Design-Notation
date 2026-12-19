@@ -1,0 +1,23 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+        members
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "A view with one group and no note is a warning (and so is the empty group): the heading, 0 notes and the caption"
+        selection
+            include
+                item
+                    id "conf::g1"
+        projection
+            options
+        background
+            color "#ffffff"

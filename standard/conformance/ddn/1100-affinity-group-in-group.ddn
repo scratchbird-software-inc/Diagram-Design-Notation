@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Outer group"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::g2"
+            item
+                id "conf::a"
+
+element "conf::g2" as "container"
+    with
+        id "conf::g2"
+        title "Inner group"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_affinity
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_affinity
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "A group inside a group is an error: the inner group is drawn as a group of its own after the others, with its own notes"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

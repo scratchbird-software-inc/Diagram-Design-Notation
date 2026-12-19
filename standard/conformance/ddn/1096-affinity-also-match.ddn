@@ -1,0 +1,79 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a"
+
+element "conf::g2" as "container"
+    with
+        id "conf::g2"
+        title "Easier to change"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::b"
+
+element "conf::g3" as "container"
+    with
+        id "conf::g3"
+        title "Getting there"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::c"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_affinity
+                also "  easier TO change , Getting there, EASIER to change "
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Let patients reply"
+        metadata
+            x_affinity
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Offer a lift"
+        metadata
+            x_affinity
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "An also name is matched ignoring capitals and spaces at the ends, a name written twice counts once, and several names are separate tags; the tags are drawn as written"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::g3"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+        background
+            color "#ffffff"

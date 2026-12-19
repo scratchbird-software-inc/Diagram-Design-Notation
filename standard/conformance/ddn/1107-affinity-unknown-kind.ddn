@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "theme"
+        members
+            item
+                id "conf::a"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_affinity
+                kind "idea"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_affinity
+                kind "note"
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "A kind other than group on a container, or other than note on an object, is an error; both are still drawn as a group and a note"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

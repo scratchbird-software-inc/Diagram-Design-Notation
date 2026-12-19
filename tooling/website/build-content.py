@@ -484,6 +484,7 @@ RENDERING = [
         ('rendering-impact-map.md', 'impact-map', 'Impact map: a goal at the top, then the actors, the intended changes in behaviour and the deliverables row by row, with status and evidence as written.'),
         ('rendering-experiment.md', 'experiment', 'Experiment record: hypotheses at the top, then their experiments, success criteria and observations row by row, with the decision and its reason as written.'),
         ('rendering-brainstorm.md', 'brainstorm', 'Brainstorm record: the prompt in a header band, then the ideas as cards in rounds, in the order written, with contributor and status as written.'),
+        ('rendering-affinity.md', 'affinity', 'Affinity grouping record: groups as blocks in a grid, numbered note cards stacked inside, also tags, pins that are not votes and an Ungrouped block.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),

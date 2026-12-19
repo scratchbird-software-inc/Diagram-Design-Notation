@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+            item
+                id "conf::c"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_affinity
+                contributor "Ana"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_affinity
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Fridge magnet"
+        metadata
+            x_affinity
+                contributor "anonymous"
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "Contributors are drawn as written under the note, From: and the name, in small type; a note without one has no line"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+        background
+            color "#ffffff"

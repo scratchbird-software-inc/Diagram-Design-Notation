@@ -2292,6 +2292,18 @@
       "name": "Brainstorm record",
       "summary": "Shows the question a group was asked and every idea written down.",
       "third": "sketch"
+    },
+    {
+      "id": "affinity.record@1",
+      "title": "Affinity grouping: fewer missed clinic visits",
+      "entry": "examples/basics/178-affinity-record.ddn",
+      "view": "grouping",
+      "svg": "gallery/profiles/affinity-record-1.svg",
+      "description": "affinity.record@1: the groups an author formed from notes, each note keeping its number, with tags for other groups and pins that are not votes.",
+      "audience": "proc",
+      "name": "Affinity grouping record",
+      "summary": "Shows the groups an author formed, each note numbered, with pins that are not votes.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8692,13 +8704,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-177-brainstorm-record.ddn.svg"
+    },
+    {
+      "id": "examples-basics-178-affinity-record.ddn",
+      "entry": "examples/basics/178-affinity-record.ddn",
+      "title": "Affinity grouping: fewer missed clinic visits",
+      "views": [
+        {
+          "id": "grouping",
+          "title": "Affinity grouping: fewer missed clinic visits",
+          "profile": "affinity.record@1",
+          "elements": 11,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-178-affinity-record.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 191,
+    "profiles": 192,
     "sheets": 9,
-    "entries": 231,
-    "views": 543,
+    "entries": 232,
+    "views": 544,
     "audiences": 7
   },
   "audiences": [

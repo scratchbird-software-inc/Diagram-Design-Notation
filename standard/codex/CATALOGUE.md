@@ -74,7 +74,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C028 | Experiment and assumption records | GO | exp.record@1 | 37 / 24 |
 | C029 | Voice of customer | GO | canvas.empathy@1 | 31 / 22 |
 | C030 | Brainstorming | GO | brain.record@1 | 29 / 20 |
-| C031 | Affinity grouping | GO |  | 28 / 21 |
+| C031 | Affinity grouping | GO | affinity.record@1 | 28 / 21 |
 | C032 | Nominal group technique | GO |  | 31 / 25 |
 | C033 | Multivoting | GO |  | 29 / 24 |
 | C034 | Decision matrices | GO | matrix.crud@1, matrix.relations@1 | 31 / 22 |
