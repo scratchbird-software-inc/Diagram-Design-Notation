@@ -227,8 +227,9 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
         // Regression ceilings for the new delivery layout, separate from the unchanged native gates.
         // Raised on 2026-12-09 (owner decision): designer bootstrap raw 1,200,000 to 1,210,000 (measured 1,206,367); the accidental local-only raised designer limits were removed.
         // Raised on 2026-12-05 (owner decision, interface languages: the English message catalogues): designer bootstrap 1,100,000/370,000 to 1,200,000/390,000, viewer startup gzip 365,199 to 380,000, verifier startup gzip 260,000 to 270,000.
+        // Raised on 2026-12-20 (owner decision, once for the whole of the missing-diagram-types programme, option 1): verifier startup gzip 270,000 to 282,000. Each new profile adds about 260 bytes of generated profile data to the verifier startup chunk (measured 270,171 with nominal group technique); about 40 more types are planned, so this single raise covers them. Not a precedent for further raises; the lazy per-type chunk study (per-type modules direction) remains open.
         // Raised on 2026-12-11 (owner decision, grid settings, option 1): bootstrap viewer raw 980,000 to 1,010,000; bootstrap designer 1,210,000/390,000 to 1,240,000/395,000; startup viewer gzip 400,000 to 405,000; startup designer gzip 472,266 to 480,000.
-        const limits={bootstrap:{viewer:[1010000,320000],designer:[1240000,395000],verifier:[660000,210000]},startup:{viewer:[1560000,405000],designer:[1800000,480000],verifier:[1250000,270000]}};
+        const limits={bootstrap:{viewer:[1010000,320000],designer:[1240000,395000],verifier:[660000,210000]},startup:{viewer:[1560000,405000],designer:[1800000,480000],verifier:[1250000,282000]}};
         report.sizeBudgets=Object.fromEntries(Object.entries(limits).map(([phase,modes])=>[phase,Object.fromEntries(Object.entries(modes).map(([mode,[rawLimit,gzipLimit]])=>[mode,{rawLimit,gzipLimit,pass:report[phase][mode].rawBytes<=rawLimit&&report[phase][mode].gzipBytes<=gzipLimit}]))]));
     }
     writeFileSync(join(destination, 'manifest.json'), JSON.stringify(report, null, 2) + '\n');
