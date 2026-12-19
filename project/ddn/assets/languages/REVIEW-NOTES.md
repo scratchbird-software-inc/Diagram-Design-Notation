@@ -94,3 +94,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 
 **Experiment record (added with `exp.record@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.exp.record@1.name` and `.summary` ("Fiche d'expérience", "Experimentprotokoll", "Registro de experimento", "実験記録" are the drafter's choices), and the changed counts `c.ac4bfac4` and `c.88acafe4` (192 profiles) and `c.a7cd97e3` / `c.80368bff` (1071 test cases). The words drawn inside the diagram (`Decision:`, `Reason:`, `Method:`, `Status:`, `Date:`, `Source:`, the kind names and the caption) cannot be translated yet (the open point of the earlier process types).
+
+**Brainstorm record (added with `brain.record@1`)**
+- New strings for native review in fr, de, es and ja: `gallery.brain.record@1.name` and `.summary` ("Fiche de remue-méninges", "Brainstorming-Protokoll", "Registro de lluvia de ideas", "ブレインストーミング記録" are the drafter's choices), and the changed counts `c.24304ba5` and `c.d8e990aa` (193 profiles) and `c.08ebc583` / `c.22d0b9d1` (1092 test cases). The words drawn inside the diagram (`Prompt`, `From:` and the caption) cannot be translated yet (the open point recorded in `standard/presentation/rendering-brainstorm.md`); the prompt, headings, ideas, contributors, notes and status words are the author's and are drawn as written.
