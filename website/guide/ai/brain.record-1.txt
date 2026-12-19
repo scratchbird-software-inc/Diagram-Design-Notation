@@ -1,0 +1,34 @@
+DDN RECIPE brain.record@1: Brainstorm record
+USE FOR: What question a group was asked and which ideas it wrote down, in the order written, in rounds if there were any.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Record as brain.record@1
+    with
+        title "Brainstorm: fewer missed visits"
+        projection
+            options
+                prompt "How might we help patients remember appointments?"
+    element Round1 as container : Round 1
+        with
+            metadata.x_brain.kind round
+        element Text as object : Send a text the day before
+            with
+                metadata.x_brain.contributor Ana
+                metadata.x_brain.status kept
+        element Call as object : Phone every patient
+            with
+                metadata.x_brain.contributor Lee
+                metadata.x_brain.status parked
+    element Card as object : Give a printed card at the desk
+        with
+            metadata.x_brain.contributor anonymous
+
+NOTES:
+- The question goes in the view option `prompt`. One `object` for each idea; its title is the idea. Optional `metadata.x_brain` fields on an idea: `contributor`, `note`, `status` (`kept` or `parked`; `parked` draws a dashed card) and `round` (a heading, used only for ideas outside a container).
+- A round is a `container` (`metadata.x_brain.kind round`) with its ideas written indented inside it. Ideas outside any container come first, with no heading. A round inside a round is an error.
+- Rounds hold at most four cards in a row. Give every record a prompt, and do not put the same idea twice.
+- Left out: ranking, voting, grouping into themes, and running a live session.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

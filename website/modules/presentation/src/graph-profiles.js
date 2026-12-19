@@ -17,6 +17,7 @@ import { computePdpc, pdpcCaption, pdpcFailureText } from '../../profiles/src/pd
 import { computeDd, ddCaption, ddPhaseName, ddKindName } from '../../profiles/src/dd.js';
 import { computeSmap, smapCaption, SMAP_NOTE, SMAP_PER_ROW } from '../../profiles/src/smap.js';
 import { computeScen, scenCaption } from '../../profiles/src/scen.js';
+import { computeBrain, brainCaption, BRAIN_PER_ROW } from '../../profiles/src/brain.js';
 import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText } from '../../profiles/src/exp.js';
 import { computeImpact, impactCaption, impactKindName, impactOwnerText, impactMeasureText, impactStatusText, impactEvidenceText, IMPACT_LEVELS } from '../../profiles/src/impact.js';
 import { computeOst, ostCaption, ostKindName, ostOwnerText, ostSourceText, ostEvidenceText, ostStatusText, ostResultText } from '../../profiles/src/ost.js';
@@ -2710,6 +2711,119 @@ function scenBoard(entries, all, frame, view) {
     return [...headOut, ...marks, ...entryOut, ...out];
 }
 /**
+ * brain.record@1 (catalogue C030): one brainstorm record. A header band holds the prompt (the view option, as written, wrapped); under it the blocks stand one below the other, each with its
+ * heading (the round's name) and its ideas as cards in a grid left to right, at most four in a row. The unlabelled block (ideas outside every round and with no round text) comes first, then
+ * the blocks made from round text, then the container rounds in the order written. A card shows the idea, then its contributor and note in small type, and its status word as written; a parked
+ * idea has a dashed outline. The blocks, the counts and the checks come from computeBrain (the rules are in BRAIN-RULES.md). All text is drawn: cards grow. Every number is a fixed constant or
+ * the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-brainstorm.md. Notes stand to the right.
+ */
+function brainRecord(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), roundsIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n])), roundByKey = new Map(roundsIn.map(c => [key(c), c]));
+    const members = (e) => memberRecords(e, all).map(m => refKey(m.ref));
+    const result = computeBrain(roundsIn.map(c => { const x = object(metadata(c.definition.record, 'x_brain')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, members: members(c) }; }), objects.map(n => { const x = object(metadata(n.definition.record, 'x_brain')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, contributor: x.contributor, round: x.round, note: x.note, status: x.status, members: members(n) }; }), options.prompt);
+    const LEFT = 32, TOP = 64, PAD = 12, CARD_W = 200, GAP = 12, CARD_PAD = 10, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, HEAD_LINE = 16, MIN_CARD = 48, HEAD_SIZE = 14, HEAD_LINE_H = 18, BLOCK_GAP = 16, PROMPT = 16, PROMPT_LINE = 20;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8', amber = '#b45309';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const out = [];
+    const owner = objects[0] ?? roundsIn[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const detailsOf = (idea) => [idea.contributor ? 'From: ' + idea.contributor : '', idea.note].filter(Boolean);
+    const ideas = result.blocks.flatMap(b => b.ideas);
+    // The width of a card: 200, or wide enough for the widest word of any card; the width of the blocks: four cards across, or wide enough for the widest word of the prompt or a heading.
+    let cardW = CARD_W;
+    for (const i of ideas)
+        for (const [text, size] of [[i.text, TITLE], [i.status, SMALL], ...detailsOf(i).map(d => [d, SMALL])])
+            cardW = Math.max(cardW, Math.ceil(widest(text, size)) + 2 * CARD_PAD);
+    let blockW = BRAIN_PER_ROW * cardW + (BRAIN_PER_ROW - 1) * GAP + 2 * PAD;
+    for (const [text, size] of [[result.prompt, PROMPT], ...result.blocks.map(b => [b.heading, HEAD_SIZE])])
+        blockW = Math.max(blockW, Math.ceil(widest(text, size)) + 2 * PAD);
+    const left = frame.x + LEFT, top = frame.y + TOP, textLimit = blockW - 2 * PAD, cardLimit = cardW - 2 * CARD_PAD;
+    let y = top;
+    // The header band: the word Prompt in small type, then the prompt as written.
+    if (result.prompt) {
+        const lines = wrap(result.prompt, textLimit, PROMPT), b = { x: left, y, width: blockW, height: CARD_PAD + HEAD_LINE + PROMPT_LINE * lines.length + CARD_PAD };
+        const prims = [rounded(b, '#eff6ff', blue, 8, 1.5), label('Prompt', left + PAD, y + CARD_PAD + SMALL, SMALL, ink, { 'font-weight': 600, opacity: .75 })];
+        lines.forEach((l, j) => { if (l)
+            prims.push(label(l, left + PAD, y + CARD_PAD + HEAD_LINE + PROMPT + PROMPT_LINE * j, PROMPT, ink, { 'font-weight': 700 })); });
+        out.push(mark(owner, view, 'brain-prompt', b, prims, 'Prompt: ' + result.prompt));
+        y += b.height + BLOCK_GAP;
+    }
+    const blockOut = [], cardOut = [];
+    let bottom = y - (result.prompt ? BLOCK_GAP : 0), right = left + blockW, roundNumber = 0;
+    result.blocks.forEach((block, bi) => {
+        const headLines = block.heading ? wrap(block.heading, textLimit, HEAD_SIZE) : [], headH = headLines.length ? CARD_PAD + HEAD_LINE_H * headLines.length + 6 : 0;
+        const cardsTop = y + (headLines.length ? headH + 4 : PAD);
+        // The cards of a row are as tall as the tallest of the row.
+        const cards = block.ideas.map(idea => {
+            const titleLines = wrap(idea.text, cardLimit, TITLE), small = detailsOf(idea).flatMap(d => wrap(d, cardLimit, SMALL));
+            return { idea, titleLines, small, height: Math.max(MIN_CARD, CARD_PAD + (idea.status ? HEAD_LINE : 0) + TITLE_LINE * titleLines.length + (small.length ? 4 + SMALL_LINE * small.length : 0) + CARD_PAD) };
+        });
+        const placedCards = [];
+        let rowTop = cardsTop;
+        for (let r = 0; r * BRAIN_PER_ROW < cards.length; r++) {
+            const row = cards.slice(r * BRAIN_PER_ROW, (r + 1) * BRAIN_PER_ROW), height = Math.max(...row.map(c => c.height));
+            row.forEach((card, c) => placedCards.push({ card, b: { x: left + PAD + c * (cardW + GAP), y: rowTop, width: cardW, height } }));
+            rowTop += height + GAP;
+        }
+        const blockBottom = (cards.length ? rowTop - GAP : cardsTop - 4) + PAD, bb = { x: left, y, width: blockW, height: blockBottom - y };
+        const prims = [rounded(bb, '#f8fafc', pale, 8, 1)];
+        headLines.forEach((l, j) => { if (l)
+            prims.push(label(l, left + PAD, y + CARD_PAD + HEAD_SIZE + HEAD_LINE_H * j, HEAD_SIZE, ink, { 'font-weight': 600 })); });
+        if (block.source !== 'unlabelled')
+            roundNumber++;
+        const description = block.source === 'unlabelled' ? 'Ideas in no round' : `Round ${roundNumber} of ${result.rounds}: ${block.heading}`;
+        const entry = block.key ? roundByKey.get(block.key) : undefined;
+        blockOut.push(entry ? changed(entry, bb, prims, description) : mark(owner, view, 'brain-block-' + bi, bb, prims, description));
+        for (const { card, b } of placedCards) {
+            const e = byKey.get(card.idea.key);
+            if (!e)
+                continue;
+            const p = [rounded(b, card.idea.parked ? '#f8fafc' : '#fffbeb', card.idea.parked ? slate : amber, 6, 1.5, card.idea.parked ? '4 3' : undefined)];
+            let c = b.y + CARD_PAD;
+            if (card.idea.status) {
+                p.push(label(card.idea.status, b.x + CARD_PAD, c + SMALL, SMALL, ink, { 'font-weight': 600, opacity: .75 }));
+                c += HEAD_LINE;
+            }
+            card.titleLines.forEach((l, j) => { if (l)
+                p.push(label(l, b.x + CARD_PAD, c + TITLE + TITLE_LINE * j, TITLE, ink)); });
+            c += TITLE_LINE * card.titleLines.length;
+            card.small.forEach((l, j) => p.push(label(l, b.x + CARD_PAD, c + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .7 })));
+            cardOut.push(changed(e, b, p, `Idea: ${[card.idea.text, ...detailsOf(card.idea), card.idea.status].filter(Boolean).join(', ')}`));
+        }
+        y = blockBottom + BLOCK_GAP;
+        bottom = blockBottom;
+    });
+    const caption = brainCaption(result.ideas, result.rounds, result.parked), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'brain-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const noteOut = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...blockOut, ...cardOut, captionOut, ...noteOut];
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -5344,6 +5458,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(scenBoard(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'ost.tree@1')
         return { entries: resolvedText(ostTree(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'brain.record@1')
+        return { entries: resolvedText(brainRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'exp.record@1')
         return { entries: resolvedText(expRecord(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'impact.map@1')

@@ -20,6 +20,7 @@ import { computeOkr } from './okr.js';
 import { computeOst } from './ost.js';
 import { computeImpact } from './impact.js';
 import { computeExp } from './exp.js';
+import { computeBrain } from './brain.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
 import { computeScen } from './scen.js';
@@ -766,6 +767,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         // The kind of each column and entry (an unknown one is an error, a missing one a warning while drafting and an error in a review), exactly one baseline (the same severities), every entry in a column, a finite number in every measure (errors); a measure with different units in different columns, a label twice in one column, a scenario with no narrative and a scenario that changes nothing are warnings (the checks are in scen.ts). Nothing here judges how likely a scenario is.
         const entries = nodes.filter(n => role(n) === 'object'), columns = nodes.filter(n => role(n) === 'container');
         const found = computeScen(columns.map(c => { const x = object(meta(c, 'x_scen')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, owner: x.owner, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; }), entries.map(n => { const x = object(meta(n, 'x_scen')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, label: x.label, value: x.value, unit: x.unit, text: x.text, note: x.note, owner: x.owner }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'brain.record@1') {
+        // The kind of an idea and of a round (a wrong word is an error; a missing kind is accepted), no round inside a round or an idea inside an idea (errors); a missing prompt is a warning while drafting and an error in a review; a status other than kept or parked, no idea in the record or in a round, and two ideas with the same text are warnings (the checks are in brain.ts). Nothing here judges, ranks or groups an idea.
+        const ideas = nodes.filter(n => role(n) === 'object'), rounds = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeBrain(rounds.map(c => { const x = object(meta(c, 'x_brain')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, members: membersOf(c) }; }), ideas.map(n => { const x = object(meta(n, 'x_brain')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, contributor: x.contributor, round: x.round, note: x.note, status: x.status, members: membersOf(n) }; }), getPath(view.record, 'projection.options.prompt'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
