@@ -2586,7 +2586,7 @@ function ngtRecord(entries: readonly ProjectedRecord[], all: readonly LocatedRec
             cx += colW[c]!;
         });
         const tb = { x: cx, y: regionTop, width: totalW, height: headRowH };
-        prims.push(rounded(tb, '#e2e8f0', pale, 4, 1), label('Total', cx + totalW / 2, regionTop + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' }));
+        prims.push(rounded(tb, '#f1f5f9', pale, 4, 1), label('Total', cx + totalW / 2, regionTop + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' }));
         tableOut.push(mark(owner, view, 'ngt-rank-head', { x: tableX, y: regionTop, width: tableW, height: headRowH }, prims, 'Ranking columns: ' + [...result.participants, 'Total'].join(', ')));
     }
     // The rows: the combined card, its clarification and its row of the table, as tall as the tallest of the three.

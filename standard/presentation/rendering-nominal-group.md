@@ -78,7 +78,7 @@ A private **card** is a rounded rectangle, corner radius 6, 1 wide, fill `#fffff
 `By: ` and the text, `Clarified: ` and the text, `Ranks: ` and the text (as written; they are in no table and no sum), the first at `(x + 8, y + 8 + 17 × t + 2 + 11)`. The card is `max(32, 16 + 17 × t + (2 + 14 × detail lines when there are some))` high.
 
 **The table header.** When the table is present, the header row is at `y₀`, as high as `max(30, 12 + 14 × the most lines of a participant name)`: for each participant a rounded rectangle (corner radius 4, 1 wide, fill `#f1f5f9`, outline `#cbd5e1`) of that column's width, with the name wrapped at size 11 with the limit `width − 12`, centred (text-anchor middle) at `x + width / 2`, line `j` at `y₀ + 6 + 11 + 14 × j`, weight 700;
-then the Total cell the same way (fill `#e2e8f0`) with the word `Total`. The rows start **8** below the header, or at `y₀` when there is no table.
+then the Total cell the same way with the word `Total`. The rows start **8** below the header, or at `y₀` when there is no table.
 
 **The rows.** One row for each combined idea, in order, stacked **8** apart. A row has a height `h`: the largest of **40**, the height of its card and the height of its note.
 
