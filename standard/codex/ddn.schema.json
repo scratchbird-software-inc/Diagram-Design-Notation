@@ -12128,6 +12128,15 @@
         },
         "prompt": {
           "$ref": "#/$defs/text"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "ranking_scale": {
+          "$ref": "#/$defs/text"
+        },
+        "participants": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12565,6 +12574,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "ngt.record@1",
             "affinity.record@1",
             "brain.record@1",
             "exp.record@1",
@@ -43492,6 +43502,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "ngt.record@1",
             "affinity.record@1",
             "brain.record@1",
             "exp.record@1",
@@ -44691,6 +44702,21 @@
                 "prompt": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06986",
+                  "x-ddn-storage": "authored"
+                },
+                "question": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06987",
+                  "x-ddn-storage": "authored"
+                },
+                "ranking_scale": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06988",
+                  "x-ddn-storage": "authored"
+                },
+                "participants": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06989",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48345,6 +48371,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "ngt.record@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_ngt.record@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -55220,6 +55285,21 @@
                 "prompt": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06986",
+                  "x-ddn-storage": "authored"
+                },
+                "question": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06987",
+                  "x-ddn-storage": "authored"
+                },
+                "ranking_scale": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06988",
+                  "x-ddn-storage": "authored"
+                },
+                "participants": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06989",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -62768,6 +62848,9 @@
         },
         "x_affinity": {
           "$ref": "#/$defs/meta_x_affinity_note"
+        },
+        "x_ngt": {
+          "$ref": "#/$defs/meta_x_ngt_note"
         }
       },
       "required": [],
@@ -63871,6 +63954,9 @@
         },
         "x_affinity": {
           "$ref": "#/$defs/partial_meta_x_affinity_note"
+        },
+        "x_ngt": {
+          "$ref": "#/$defs/partial_meta_x_ngt_note"
         }
       },
       "required": [],
@@ -95392,6 +95478,9 @@
         },
         "x_affinity": {
           "$ref": "#/$defs/meta_x_affinity_group"
+        },
+        "x_ngt": {
+          "$ref": "#/$defs/meta_x_ngt_group"
         }
       },
       "required": [],
@@ -95486,6 +95575,9 @@
         },
         "x_affinity": {
           "$ref": "#/$defs/partial_meta_x_affinity_group"
+        },
+        "x_ngt": {
+          "$ref": "#/$defs/partial_meta_x_ngt_group"
         }
       },
       "required": [],
@@ -233467,6 +233559,110 @@
           "minLength": 1
         },
         "contributor": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_ngt.record@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "ranking_scale": {
+          "$ref": "#/$defs/text"
+        },
+        "participants": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_ngt_group": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_ngt_group": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_ngt_note": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clarification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ranks": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_ngt_note": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clarification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ranks": {
           "type": "string",
           "minLength": 1
         }

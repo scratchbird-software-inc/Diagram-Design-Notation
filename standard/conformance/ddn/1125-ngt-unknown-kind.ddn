@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_ngt
+                kind "group"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Text them"
+        metadata
+            x_ngt
+                kind "note"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text them"
+        metadata
+            x_ngt
+                kind "thing"
+                ranks "Ana:3"
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "A kind other than private on a container, or other than idea on an object, is an error; both are still drawn as a private list and an idea"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::i1"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+                ranking_scale "5 points, 5 is best"
+                participants "Ana, Ben, Sam"
+        background
+            color "#ffffff"

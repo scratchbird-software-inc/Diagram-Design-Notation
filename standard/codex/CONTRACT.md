@@ -129,6 +129,9 @@ and the six diagnostics.
 The [affinity grouping record rules](AFFINITY-RULES.md) specify `affinity.record@1` (catalogue entry C031): the groups and numbered note cards, the `x_affinity` metadata
 and the six diagnostics.
 
+The [nominal group technique record rules](NGT-RULES.md) specify `ngt.record@1` (catalogue entry C032): the question, the four phases (private lists, round-robin list, clarification, ranking table with plain sums), the `x_ngt` metadata, the view options `question`, `ranking_scale` and `participants`
+and the eight diagnostics.
+
 ## Reading the codex
 
 A property is identified by **owner plus path**, not by its path alone. Each entry supplies its schema, default or absence rule, CSS eligibility, persistence class, meaning, version and provenance. Limits and enum values are in the referenced JSON Schema definition. Structured members, such as a column's `min_chars`, have their own index. A `literal` value may be omitted from source; an explicit equal value is still retained when saving. `absent` is a deliberate specification choice: no value or semantic assertion is manufactured. `context`, `generated` and `derived` identify the stated calculation instead of pretending there is one universal literal.

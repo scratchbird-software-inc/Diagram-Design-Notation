@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text them"
+        metadata
+            x_ngt
+                ranks "Ana:3"
+        members
+            item
+                id "conf::i2"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Card on the desk"
+        metadata
+            x_ngt
+                ranks "Ana:2"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Fridge magnet"
+        metadata
+            x_ngt
+                ranks "Ana:1"
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "An idea inside another idea is an error: the inner idea is drawn right after its holder, in the same list, with the next number"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+                ranking_scale "5 points, 5 is best"
+                participants "Ana, Ben, Sam"
+        background
+            color "#ffffff"

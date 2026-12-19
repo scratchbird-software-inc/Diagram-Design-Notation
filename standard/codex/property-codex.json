@@ -154435,6 +154435,48 @@
       "css": false,
       "storage": "authored",
       "meaning": "Brainstorm record: the question the group was asked, as written. Drawn in the header band above the rounds and wrapped; never computed."
+    },
+    {
+      "id": "P06987",
+      "owner": "view_definition",
+      "path": "projection.options.question",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Nominal group technique record: the question the group was asked, as written. Drawn in the header band above the four phases and wrapped; never computed."
+    },
+    {
+      "id": "P06988",
+      "owner": "view_definition",
+      "path": "projection.options.ranking_scale",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Nominal group technique record: the ranking convention exactly as the author wrote it, for example \"5 points, 5 is best\". Drawn in the header band as written; the profile does not interpret it."
+    },
+    {
+      "id": "P06989",
+      "owner": "view_definition",
+      "path": "projection.options.participants",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Nominal group technique record: the participants as one text exactly as written. Drawn in the header band; never parsed or counted."
     }
   ],
   "structured_properties": [
@@ -156335,6 +156377,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "ngt.record@1",
           "affinity.record@1",
           "brain.record@1",
           "exp.record@1",
@@ -164650,6 +164693,81 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ngt_group",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ngt_note",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ngt_note",
+      "path": "by",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ngt_note",
+      "path": "clarification",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ngt_note",
+      "path": "ranks",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -164702,13 +164820,13 @@
     }
   },
   "counts": {
-    "properties": 6986,
-    "structured_properties": 596,
+    "properties": 6989,
+    "structured_properties": 601,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 194,
+    "profiles": 195,
     "catalogue": 308
   }
 }

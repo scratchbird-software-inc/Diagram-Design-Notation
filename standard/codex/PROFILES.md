@@ -98,6 +98,7 @@
 | exp.record@1 | graph | MT01 | {} |
 | brain.record@1 | graph | MT01 | {} |
 | affinity.record@1 | graph | MT01 | {} |
+| ngt.record@1 | graph | MT01 | {} |
 | smap.map@1 | graph | MT01 | {} |
 | scen.board@1 | graph | MT01 | {} |
 | dd.diamond@1 | graph | MT01 | {} |
@@ -396,6 +397,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | exp.record@1 | Experiment record | DDN (MT01) | Board and structured canvas (VW05) | — |
 | brain.record@1 | Brainstorm record | DDN (MT01) | Board and structured canvas (VW05) | — |
 | affinity.record@1 | Affinity grouping record | DDN (MT01) | Board and structured canvas (VW05) | — |
+| ngt.record@1 | Nominal group technique record | DDN (MT01) | Board and structured canvas (VW05) | — |
 | smap.map@1 | Strategy map | DDN (MT01) | Board and structured canvas (VW05) | — |
 | scen.board@1 | Scenario board | DDN (MT01) | Board and structured canvas (VW05) | — |
 | dd.diamond@1 | Double Diamond | DDN (MT01) | Board and structured canvas (VW05) | — |

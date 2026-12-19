@@ -1,0 +1,44 @@
+version ddn-next-1
+
+view Session as ngt.record@1
+    with
+        id "session"
+        title "Nominal group: fewer missed clinic visits"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+                ranking_scale "5 points, 5 is best"
+                participants "Ana, Ben, Sam"
+    element AnaList as container : Ana
+        with
+            metadata.x_ngt.kind private
+        element AnaText as object : Send a text the day before
+        element AnaCard as object : Give a printed card at the desk
+    element BenList as container : Ben
+        with
+            metadata.x_ngt.kind private
+        element BenText as object : Send a text the day before
+        element BenCall as object : Phone every patient
+    element SamList as container : Sam
+        with
+            metadata.x_ngt.kind private
+        element SamMagnet as object : Fridge magnet with the date
+        element SamCard as object : Give a printed card at the desk
+    element Text as object : Send a text the day before
+        with
+            metadata.x_ngt.by "Ana"
+            metadata.x_ngt.clarification "Only to patients who gave a number"
+            metadata.x_ngt.ranks "Ana:5, Ben:4, Sam:3"
+    element Card as object : Give a printed card at the desk
+        with
+            metadata.x_ngt.by "Sam"
+            metadata.x_ngt.ranks "Ana:2, Ben:3, Sam:4"
+    element Call as object : Phone every patient
+        with
+            metadata.x_ngt.by "Ben"
+            metadata.x_ngt.clarification "Takes about ten minutes each"
+            metadata.x_ngt.ranks "Ana:1, Ben:2, Sam:1"
+    element Magnet as object : Fridge magnet with the date
+        with
+            metadata.x_ngt.by "Sam"
+            metadata.x_ngt.ranks "Ana:3, Ben:1, Sam:2.5"

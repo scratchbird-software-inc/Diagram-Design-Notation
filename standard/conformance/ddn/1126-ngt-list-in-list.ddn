@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_ngt
+                kind "private"
+        members
+            item
+                id "conf::p2"
+            item
+                id "conf::a1"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Ben"
+        metadata
+            x_ngt
+                kind "private"
+        members
+            item
+                id "conf::b1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Text them"
+        metadata
+            x_ngt
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Card on the desk"
+        metadata
+            x_ngt
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text them"
+        metadata
+            x_ngt
+                ranks "Ana:3, Ben:2"
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "A private list inside a private list is an error: the inner list is drawn as a list of its own after the others, with its own ideas"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::i1"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+                ranking_scale "5 points, 5 is best"
+                participants "Ana, Ben, Sam"
+        background
+            color "#ffffff"

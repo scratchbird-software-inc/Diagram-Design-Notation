@@ -1,0 +1,169 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_ngt
+                kind "private"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Text them"
+        metadata
+            x_ngt
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text them"
+        metadata
+            x_ngt
+                by "Ana"
+                ranks "Ana:1, Ben:3, Sam:5, Lee:2"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Card on the desk"
+        metadata
+            x_ngt
+                by "Ben"
+                ranks "Ana:4, Ben:1, Sam:3, Lee:5"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Fridge magnet"
+        metadata
+            x_ngt
+                by "Sam"
+                ranks "Ana:2, Ben:4, Sam:1, Lee:3"
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Call them"
+        metadata
+            x_ngt
+                by "Lee"
+                ranks "Ana:5, Ben:2, Sam:4, Lee:1"
+
+element "conf::i5" as "object"
+    with
+        id "conf::i5"
+        title "Letter"
+        metadata
+            x_ngt
+                by "Ana"
+                ranks "Ana:3, Ben:5, Sam:2, Lee:4"
+
+element "conf::i6" as "object"
+    with
+        id "conf::i6"
+        title "Email"
+        metadata
+            x_ngt
+                by "Ben"
+                ranks "Ana:1, Ben:3, Sam:5, Lee:2"
+
+element "conf::i7" as "object"
+    with
+        id "conf::i7"
+        title "Home visit"
+        metadata
+            x_ngt
+                by "Sam"
+                ranks "Ana:4, Ben:1, Sam:3, Lee:5"
+
+element "conf::i8" as "object"
+    with
+        id "conf::i8"
+        title "Radio"
+        metadata
+            x_ngt
+                by "Lee"
+                ranks "Ana:2, Ben:4, Sam:1, Lee:3"
+
+element "conf::i9" as "object"
+    with
+        id "conf::i9"
+        title "Poster"
+        metadata
+            x_ngt
+                by "Ana"
+                ranks "Ana:5, Ben:2, Sam:4, Lee:1"
+
+element "conf::i10" as "object"
+    with
+        id "conf::i10"
+        title "Phone app"
+        metadata
+            x_ngt
+                by "Ben"
+                ranks "Ana:3, Ben:5, Sam:2, Lee:4"
+
+element "conf::i11" as "object"
+    with
+        id "conf::i11"
+        title "Postcard"
+        metadata
+            x_ngt
+                by "Sam"
+                ranks "Ana:1, Ben:3, Sam:5, Lee:2"
+
+element "conf::i12" as "object"
+    with
+        id "conf::i12"
+        title "Neighbour"
+        metadata
+            x_ngt
+                by "Lee"
+                ranks "Ana:4, Ben:1, Sam:3, Lee:5"
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "Twelve combined ideas and four participants: the numbers #1 to #12 run in the order written, the table has four participant columns and the Total, and the rows stack top to bottom"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+                item
+                    id "conf::i7"
+                item
+                    id "conf::i8"
+                item
+                    id "conf::i9"
+                item
+                    id "conf::i10"
+                item
+                    id "conf::i11"
+                item
+                    id "conf::i12"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+                ranking_scale "5 points, 5 is best"
+                participants "Ana, Ben, Sam, Lee"
+        background
+            color "#ffffff"
