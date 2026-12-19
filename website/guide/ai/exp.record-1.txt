@@ -1,0 +1,35 @@
+DDN RECIPE exp.record@1: Experiment record
+USE FOR: Which assumptions are being tested, how each is tested, what was seen, and what the author decided.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Record as exp.record@1
+    with
+        title "Do reminder texts help?"
+    element Idea as object : Reminder texts cut missed visits
+        with
+            metadata.x_exp.kind hypothesis
+            metadata.x_exp.decision accept
+            metadata.x_exp.reason "Both clinics saw fewer missed visits"
+    element Trial as object : Send a text to one clinic
+        with
+            metadata.x_exp.kind experiment
+            metadata.x_exp.status done
+    element Goal as object : Missed visits drop by a fifth
+        with
+            metadata.x_exp.kind criterion
+    element Seen as object : Clinic A missed 31; Clinic B missed 40
+        with
+            metadata.x_exp.kind observation
+            metadata.x_exp.date March
+    connect Idea to Trial as assoc
+    connect Trial to Goal as assoc
+    connect Trial to Seen as assoc
+
+NOTES:
+- One `object` for each node; `metadata.x_exp.kind` is `hypothesis`, `experiment`, `criterion` or `observation`. Link parent to child with `assoc`: hypothesis to experiment, experiment to criterion, experiment to observation. One parent each; several hypotheses are fine.
+- On a hypothesis, `decision` is `accept`, `reject` or `inconclusive` (your own) and `reason` is text. On an experiment, `status` is `planned`, `running` or `done`, and `method` is text. On an observation, `date` and `source` are text.
+- Give each experiment a criterion, and each decision a reason and an observation. Left out: any claim a criterion was met or a hypothesis is proved.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

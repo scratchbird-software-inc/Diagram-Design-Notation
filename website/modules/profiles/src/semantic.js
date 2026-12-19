@@ -19,6 +19,7 @@ import { computePdpc } from './pdpc.js';
 import { computeOkr } from './okr.js';
 import { computeOst } from './ost.js';
 import { computeImpact } from './impact.js';
+import { computeExp } from './exp.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
 import { computeScen } from './scen.js';
@@ -800,6 +801,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
         // The kind (an unknown one is an error, a missing one a warning while drafting and an error in a review), exactly one goal (a warning while drafting, an error in a review), the right kind of parent and no cycle (errors); status, measure, evidence, an actor or impact with nothing under it and a node with no parent are warnings (the checks are in impact.ts). Nothing here scores anything or counts a deliverable as a realised impact.
         const nodesOf = nodes.filter(n => role(n) === 'object'), byKey = new Map(nodesOf.map(n => [key(n), n]));
         const found = computeImpact(nodesOf.map(n => { const x = object(meta(n, 'x_impact')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, note: x.note, owner: x.owner, measure: x.measure, status: x.status, evidence: x.evidence }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'exp.record@1') {
+        // The kind (an unknown one is an error, a missing one a warning while drafting and an error in a review), the right kind of parent and no cycle (errors); a decision word other than accept, reject or inconclusive is an error; the other checks are warnings (the checks are in exp.ts). Nothing here decides a hypothesis or says whether a criterion was met.
+        const nodesOf = nodes.filter(n => role(n) === 'object'), byKey = new Map(nodesOf.map(n => [key(n), n]));
+        const found = computeExp(nodesOf.map(n => { const x = object(meta(n, 'x_exp')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, note: x.note, owner: x.owner, decision: x.decision, reason: x.reason, status: x.status, method: x.method, date: x.date, source: x.source }; }), links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to))).map(l => ({ from: key(l.from), to: key(l.to) })));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
