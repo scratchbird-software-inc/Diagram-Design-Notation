@@ -98,7 +98,7 @@ function compare(slug) {
     });
     return m;
 }
-const SLUGS = ['brain-full', 'brain-small', 'brain-rounds-only', 'brain-round-text', 'brain-round-text-ignored', 'brain-anonymous', 'brain-details', 'brain-unknown-status', 'brain-unknown-kind', 'brain-no-prompt', 'brain-empty-round', 'brain-duplicate', 'brain-round-in-round', 'brain-idea-in-idea', 'brain-long-idea', 'brain-long-prompt', 'brain-long-word', 'brain-many-ideas'];
+const SLUGS = ['brain-full', 'brain-small', 'brain-rounds-only', 'brain-round-text', 'brain-round-text-ignored', 'brain-anonymous', 'brain-details', 'brain-unknown-status', 'brain-unknown-kind', 'brain-no-prompt', 'brain-no-ideas', 'brain-empty-round', 'brain-duplicate', 'brain-round-in-round', 'brain-idea-in-idea', 'brain-long-idea', 'brain-long-prompt', 'brain-long-word', 'brain-many-ideas'];
 
 test('every conformance case of the chapter is recomputed from the chapter: items, texts and outlines', () => { for (const slug of SLUGS) compare(slug); });
 test('worked example 1, the smallest record: the header, one unlabelled block of two cards and the caption', () => {

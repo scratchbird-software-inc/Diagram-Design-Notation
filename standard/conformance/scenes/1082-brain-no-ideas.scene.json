@@ -1,6 +1,6 @@
 {
  "case": "1082-brain-no-ideas",
- "title": "A record with a prompt and no idea is a warning: the header band and the caption only; the note is not an idea",
+ "title": "A record with a prompt and no idea is a warning (and so is its one empty round): the header band, the round heading alone and the caption",
  "rules": [
   "rendering-brainstorm"
  ],
@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 1224.57,
-    "height": 234
+    "width": 1537.236,
+    "height": 296
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 1224.57,
-      "height": 234
+      "width": 1537.236,
+      "height": 296
      },
      "paint": {
       "fill": "#ffffff",
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A record with a prompt and no idea is a warning: the header band and the caption only; the note is not an idea",
+       "text": "A record with a prompt and no idea is a warning (and so is its one empty round): the header band, the round heading alone and the caption",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,204H1204.57",
+     "d": "M20,266H1517.236",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "brain.record@1",
        "x": 20,
-       "y": 222,
+       "y": 284,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -159,12 +159,57 @@
    ]
   },
   {
+   "target": "conf::r1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 136,
+    "width": 860,
+    "height": 46
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40,136H884Q892,136 892,144V174Q892,182 884,182H40Q32,182 32,174V144Q32,136 40,136Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Round one",
+       "x": 44,
+       "y": 160,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "target": "view",
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 144,
-    "width": 251.5,
+    "y": 206,
+    "width": 243.05,
     "height": 28
    },
    "transform": [
@@ -178,7 +223,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M38,144H277.5Q283.5,144 283.5,150V166Q283.5,172 277.5,172H38Q32,172 32,166V150Q32,144 38,144Z",
+     "d": "M38,206H269.05Q275.05,206 275.05,212V228Q275.05,234 269.05,234H38Q32,234 32,228V212Q32,206 38,206Z",
      "paint": {
       "fill": "#f8fafc",
       "stroke": "#94a3b8",
@@ -189,9 +234,9 @@
      "kind": "text",
      "runs": [
       {
-       "text": "0 ideas in 0 rounds (0 parked)",
+       "text": "0 ideas in 1 round (0 parked)",
        "x": 40,
-       "y": 163,
+       "y": 225,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
@@ -200,71 +245,6 @@
        }
       }
      ]
-    }
-   ]
-  },
-  {
-   "target": "conf::n1",
-   "layer": "content",
-   "bounds": {
-    "x": 916,
-    "y": 64,
-    "width": 220,
-    "height": 60
-   },
-   "transform": [
-    1,
-    0,
-    0,
-    1,
-    0,
-    0
-   ],
-   "primitives": [
-    {
-     "kind": "rect",
-     "bounds": {
-      "x": 32,
-      "y": 64,
-      "width": 323.804,
-      "height": 60
-     },
-     "paint": {
-      "fill": "#F2F4F5",
-      "stroke": "#525E65",
-      "stroke-width": 1.2
-     }
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "Nobody has written an idea yet",
-       "x": 84,
-       "y": 94.8,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 16,
-        "fill": "#1f2933",
-        "font-weight": 600
-       }
-      }
-     ]
-    },
-    {
-     "kind": "ellipse",
-     "bounds": {
-      "x": 338.804,
-      "y": 73,
-      "width": 7,
-      "height": 7
-     },
-     "paint": {
-      "fill": "#d97706",
-      "stroke": "#ffffff",
-      "stroke-width": 1,
-      "ddn-design-status": "draft"
-     }
     }
    ]
   }
