@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_ngt
+                kind "private"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Text them"
+        metadata
+            x_ngt
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Ben"
+        metadata
+            x_ngt
+                kind "private"
+        members
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "A record with a question and private lists but no combined idea is a warning: the band, the private lists, the heading of the round-robin list and the caption"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+                ranking_scale "5 points, 5 is best"
+                participants "Ana, Ben, Sam"
+        background
+            color "#ffffff"

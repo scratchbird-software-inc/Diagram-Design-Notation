@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_ngt
+                kind "private"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Send every patient who has a visit booked in the next two weeks one short text the day before, with a link to move the visit if they cannot come"
+        metadata
+            x_ngt
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Send every patient who has a visit booked in the next two weeks one short text the day before, with a link to move the visit if they cannot come"
+        metadata
+            x_ngt
+                by "The whole front desk team and the practice manager"
+                clarification "Means every patient with a mobile number on file, not those who asked us for letters only, and it does not include the visits booked less than two days ahead"
+                ranks "Ana:5, Ben:4"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Card on the desk"
+        metadata
+            x_ngt
+                ranks "Ana:2, Ben:3"
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "A long idea, a long By line, a long clarification, a long scale and a long question wrap at spaces; the card, the note and the table row grow to the tallest of the three and the band grows"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+                question "Thinking about the patients who most often miss a booked visit without telling us, what could we change in the way we remind them, so that fewer visits are missed?"
+                ranking_scale "Each person gave 5 points to the idea they liked best down to 1 point for the idea they liked least, and every idea got a different number from each person"
+                participants "Ana from the front desk, Ben from the clinic and Sam, the practice manager"
+        background
+            color "#ffffff"

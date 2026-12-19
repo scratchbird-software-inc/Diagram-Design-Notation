@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1112,
+ "count": 1134,
  "cases": [
   {
    "name": "001-card-short",
@@ -8908,6 +8908,182 @@
     "rendering-affinity"
    ],
    "items": 13
+  },
+  {
+   "name": "1113-ngt-full",
+   "title": "A question, a scale and participants, three private lists, four combined ideas numbered #1 to #4 with By lines, two clarifications and ranks from three participants: the table with the plain sums as totals (12, 9, 4 and 6.5, no ordering by total) and the caption counts",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 27
+  },
+  {
+   "name": "1114-ngt-small",
+   "title": "The smallest record: a question and two combined ideas written outside every list, no ranks, so only the round-robin list is drawn under its heading",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1115-ngt-missing-cells",
+   "title": "An idea nobody ranked shows a dash in every cell and as its total; a participant who left one idea out (Ana ranked 2 of 3 ideas) is a warning and has a dash in that cell",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 20
+  },
+  {
+   "name": "1116-ngt-decimals",
+   "title": "Numbers are drawn with up to four decimals and the trailing zeros trimmed: 2.50 is 2.5, 3.14159 is 3.1416, 1e2 is 100, and the sum 0.1 + 0.2 is 0.3 and not 0.30000000000000004; negative numbers are summed as they are",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 19
+  },
+  {
+   "name": "1117-ngt-participant-partial",
+   "title": "A participant who ranks only some of the combined ideas is a warning (the message says Ben ranked only 1 of 2 ideas); the other cell shows a dash and the total counts what was written",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1118-ngt-private-unmatched",
+   "title": "A combined idea whose text is in no private list is a warning (the text is matched ignoring capitals and the spaces at the ends: TEXT THEM matches); it is drawn like any other idea",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1119-ngt-no-scale",
+   "title": "Ranks written with no ranking_scale are a warning while drafting and an error in a review: the band holds the question only and the table is drawn as usual",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1120-ngt-ranks-unparsable",
+   "title": "A ranks part that does not read as a name, a colon and a number is an error: the parts that do read are drawn, the part that does not is left out of the table and the sum",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1121-ngt-ranks-nonfinite",
+   "title": "A number that is not finite (1e999) is an error and is left out like a part that does not read; the others are drawn and summed",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1122-ngt-ranks-twice",
+   "title": "The same participant named twice in one idea is a warning: both numbers are drawn in the cell joined with a plus sign and both are added to the total (3 + 4 makes 7 with Ben:2 giving 9)",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1123-ngt-no-question",
+   "title": "No question is a warning while drafting and an error in a review: the band holds the scale and the participants and the phases start below it",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1124-ngt-no-ideas",
+   "title": "A record with a question and private lists but no combined idea is a warning: the band, the private lists, the heading of the round-robin list and the caption",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1125-ngt-unknown-kind",
+   "title": "A kind other than private on a container, or other than idea on an object, is an error; both are still drawn as a private list and an idea",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1126-ngt-list-in-list",
+   "title": "A private list inside a private list is an error: the inner list is drawn as a list of its own after the others, with its own ideas",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1127-ngt-idea-in-idea",
+   "title": "An idea inside another idea is an error: the inner idea is drawn right after its holder, in the same list, with the next number",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1128-ngt-private-details",
+   "title": "A private idea that carries by, clarification or ranks draws them as written in small type under the idea; they are not added to any total and the ranks written there do not make a table column",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1129-ngt-no-privates",
+   "title": "With no private list the first phase is left out: the round-robin list, the clarification and the ranking are drawn from the left and keep their phase numbers",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1130-ngt-privates-only",
+   "title": "Private lists and combined ideas with no clarification and no ranks: only the phases 1 and 2 are drawn, the caption counts the participants named by the lists (two) and no idea is ranked",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1131-ngt-long-text",
+   "title": "A long idea, a long By line, a long clarification, a long scale and a long question wrap at spaces; the card, the note and the table row grow to the tallest of the three and the band grows",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1132-ngt-long-word",
+   "title": "A word wider than the space inside a card is never split: the private column, the card and the clarification note are made wide enough for it",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1133-ngt-many-ideas",
+   "title": "Twelve combined ideas and four participants: the numbers #1 to #12 run in the order written, the table has four participant columns and the Total, and the rows stack top to bottom",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 33
+  },
+  {
+   "name": "1134-ngt-dark",
+   "title": "The nominal group technique record under the night theme",
+   "rules": [
+    "rendering-nominal-group"
+   ],
+   "items": 27
   }
  ]
 }

@@ -1,0 +1,99 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_ngt
+                kind "private"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Text them"
+        metadata
+            x_ngt
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Card on the desk"
+        metadata
+            x_ngt
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Ben"
+        metadata
+            x_ngt
+                kind "private"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Text them"
+        metadata
+            x_ngt
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Card on the desk"
+        metadata
+            x_ngt
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text them"
+        metadata
+            x_ngt
+                ranks "Ana:4, Ben:3"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Card on the desk"
+        metadata
+            x_ngt
+                ranks "Ana:2, Ben:5"
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "Ranks written with no ranking_scale are a warning while drafting and an error in a review: the band holds the question only and the table is drawn as usual"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+        background
+            color "#ffffff"

@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text them"
+        metadata
+            x_ngt
+                clarification "Day before"
+                ranks "Ana:3, Ben:4"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Card on the desk"
+        metadata
+            x_ngt
+                ranks "Ana:2, Ben:5"
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "With no private list the first phase is left out: the round-robin list, the clarification and the ranking are drawn from the left and keep their phase numbers"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+                ranking_scale "5 points, 5 is best"
+                participants "Ana, Ben, Sam"
+        background
+            color "#ffffff"

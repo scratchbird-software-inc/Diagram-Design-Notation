@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_ngt
+                kind "private"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Interoperability-requirements-between-the-pharmacy-management-systems"
+        metadata
+            x_ngt
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Interoperability-requirements-between-the-pharmacy-management-systems"
+        metadata
+            x_ngt
+                by "Ana"
+                clarification "Pharmacy-management-systems-interoperability-requirements-document"
+                ranks "Ana:3"
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "A word wider than the space inside a card is never split: the private column, the card and the clarification note are made wide enough for it"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::i1"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+                ranking_scale "5 points, 5 is best"
+                participants "Ana, Ben, Sam"
+        background
+            color "#ffffff"

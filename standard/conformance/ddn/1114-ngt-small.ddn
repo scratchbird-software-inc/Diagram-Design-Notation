@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_ngt
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_ngt
+
+view "view" as "ngt.record@1"
+    with
+        id "view"
+        title "The smallest record: a question and two combined ideas written outside every list, no ranks, so only the round-robin list is drawn under its heading"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                question "What would help patients remember their appointments?"
+        background
+            color "#ffffff"

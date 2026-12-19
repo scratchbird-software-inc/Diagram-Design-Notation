@@ -104,6 +104,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'exp.record@1': ['exp'],
     'brain.record@1': ['brain'],
     'affinity.record@1': ['affinity'],
+    'ngt.record@1': ['ngt'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -410,6 +411,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'affinity': {
             [2,44].forEach((x,i)=>{rect(x,2,36,62,colours[1]!,3);rect(x+4,6,28,8,colours[0]!,2);rect(x+4,18,28,12,colours[2]!,2);rect(x+4,34,28,12,colours[3]!,2);if(i===0)rect(x+4,50,28,10,colours[2]!,2);});line(40,24,44,24,muted,1);
+            break;
+        }
+        case 'ngt': {
+            rect(2,2,78,10,colours[1]!,2);rect(2,16,22,46,colours[2]!,2);rect(28,16,28,46,colours[3]!,2);rect(60,16,20,46,colours[2]!,2);line(28,30,56,30,muted,1);line(28,44,56,44,muted,1);line(60,30,80,30,muted,1);line(60,44,80,44,muted,1);
             break;
         }
         case 'backlog': {
