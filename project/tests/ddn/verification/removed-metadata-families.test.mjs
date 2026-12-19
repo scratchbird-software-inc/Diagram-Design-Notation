@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
 const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(resolve(output,'ddn/packages/runtime/src/index.js')));
 const read=name=>JSON.parse(readFileSync(`standard/codex/${name}`,'utf8'));
-const removed=['x_custody','x_reconciliation','x_protocol','x_affinity','x_report','x_erp','x_constraint','x_workflow','x_boundary','x_protocol_role','x_zone','x_detail_steps','x_interaction','x_sequence','x_row_height','x_phases','x_source_fraction','x_target_fraction','x_sticky','x_art','x_link','x_mindmap'];
+const removed=['x_custody','x_reconciliation','x_protocol','x_report','x_erp','x_constraint','x_workflow','x_boundary','x_protocol_role','x_zone','x_detail_steps','x_interaction','x_sequence','x_row_height','x_phases','x_source_fraction','x_target_fraction','x_sticky','x_art','x_link','x_mindmap'];
 const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text){
  const runtime=createRuntime(createCompleteRuntimeOptions());
@@ -40,7 +40,8 @@ test('removed families are gone from every codex file',()=>{
   assert.ok(!roles.includes(`"${family}"`)&&!profiles.includes(`"${family}"`),family);
   assert.ok(!codex.structured_properties.some(row=>String(row.schema).includes(`meta_${family}_`)),family);
  }
- for(const kept of ['x_requirement','x_transition','x_record','x_ui','x_dim'])assert.ok(kept in index,kept);
+ // x_affinity was removed with these (2026-12-03) and returns in 2026-12 as the metadata of affinity.record@1 (container = group, object = note), which draws it.
+ for(const kept of ['x_requirement','x_transition','x_record','x_ui','x_dim','x_affinity'])assert.ok(kept in index,kept);
 });
 
 test('a file that still sets a removed family is rejected; the drawn equivalent verifies',async()=>{
