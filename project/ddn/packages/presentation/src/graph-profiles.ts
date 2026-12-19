@@ -2429,7 +2429,7 @@ function affinityRecord(entries: readonly ProjectedRecord[], all: readonly Locat
                 card.titleLines.forEach((l, j) => { if (l) p.push(label(l, b.x + CARD_PAD, c2 + TITLE + TITLE_LINE * j, TITLE, ink)); });
                 c2 += TITLE_LINE * card.titleLines.length;
                 if (card.fromLines.length) { card.fromLines.forEach((l, j) => p.push(label(l, b.x + CARD_PAD, c2 + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .7 }))); c2 += 4 + SMALL_LINE * card.fromLines.length; }
-                if (card.pinLines.length) { card.pinLines.forEach((l, j) => p.push(label(l, b.x + CARD_PAD, c2 + 4 + SMALL + SMALL_LINE * j, SMALL, rose, { 'font-weight': 600 }))); c2 += 4 + SMALL_LINE * card.pinLines.length; }
+                if (card.pinLines.length) { card.pinLines.forEach((l, j) => p.push(label(l, b.x + CARD_PAD, c2 + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 600 }))); c2 += 4 + SMALL_LINE * card.pinLines.length; }
                 if (card.tags.length) {
                     c2 += 4;
                     card.tags.forEach(t => {

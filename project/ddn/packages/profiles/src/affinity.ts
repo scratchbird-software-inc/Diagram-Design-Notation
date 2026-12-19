@@ -119,7 +119,7 @@ export function computeAffinity(groupsIn: readonly AffinityGroupInput[], notesIn
     // The other checks.
     const titles = new Set<string>();
     for (const b of groupBlocks) { const t = same(b.heading); if (!t) continue; if (titles.has(t)) issues.push({ code: 'DDN-AFFINITY-DUPLICATE', message: 'This group has the same title as an earlier group (ignoring capitals)', key: b.key }); titles.add(t); }
-    for (const b of blocks) {
+    for (const b of groupBlocks) {
         const seen = new Set<string>();
         for (const n of b.notes) { const t = same(n.text); if (!t) continue; if (seen.has(t)) issues.push({ code: 'DDN-AFFINITY-DUPLICATE', message: 'This note has the same text as an earlier note in the same group (ignoring capitals)', key: n.key }); seen.add(t); }
     }

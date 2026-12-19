@@ -44,7 +44,7 @@ The **count line** of a block is `n notes` (`1 note` when `n` is 1; `0 notes` wh
 ## 4. A card
 
 The padding is **10**. A card has, from the top down: the **number line** `#n` (size 11, 16 high, weight 700, opacity 0.75); the note (size 13, line 17, wrapped into `t` lines); the **contributor** when one is written
-(`From: ` and the contributor, size 11, line 14, opacity 0.7, `f` lines); the **pin** when one is written (`Pin: ` and the reason, size 11, line 14, weight 600, colour `#be123c`, `p` lines); and one **tag** for each name of section 3 (size 11).
+(`From: ` and the contributor, size 11, line 14, opacity 0.7, `f` lines); the **pin** when one is written (`Pin: ` and the reason, size 11, line 14, weight 600, `p` lines); and one **tag** for each name of section 3 (size 11).
 Only those that are written are present. There is no other text.
 
 The **card width** `w` is the same for every card of the record: 200, or, when one word of a note (at size 13), of a contributor line or a pin line (size 11) has an estimate wider than `200 − 2 × 10`, or one word of a tag text
