@@ -1,0 +1,41 @@
+version ddn-next-1
+
+view Record as brain.record@1
+    with
+        id "record"
+        title "Brainstorm: fewer missed clinic visits"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+    element Early as container : Round 1: first ideas
+        with
+            metadata.x_brain.kind round
+        element Text as object : Send a text the day before
+            with
+                metadata.x_brain.contributor "Ana"
+                metadata.x_brain.status "kept"
+        element Card as object : Give a printed card at the desk
+            with
+                metadata.x_brain.contributor "Sam"
+        element Call as object : Phone every patient personally
+            with
+                metadata.x_brain.contributor "Lee"
+                metadata.x_brain.note "Takes a lot of staff time"
+                metadata.x_brain.status "parked"
+        element Magnet as object : Fridge magnet with the date
+            with
+                metadata.x_brain.contributor "anonymous"
+    element Late as container : Round 2: building on round 1
+        with
+            metadata.x_brain.kind round
+        element Reply as object : Let patients reply to the text to move the visit
+            with
+                metadata.x_brain.contributor "Ana"
+                metadata.x_brain.status "kept"
+        element Map as object : Put a map link in the text
+            with
+                metadata.x_brain.contributor "Sam"
+        element Bus as object : Offer a lift for patients who cannot travel
+            with
+                metadata.x_brain.contributor "Lee"
+                metadata.x_brain.status "parked"
