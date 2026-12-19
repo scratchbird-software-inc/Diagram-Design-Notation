@@ -20,11 +20,8 @@ view Grouping as affinity.record@1
         with
             metadata.x_affinity.kind group
         element Reply as object : Let patients reply to the text
-            with
-                metadata.x_affinity.contributor Lee
 NOTES:
-- One `container` for each group (`metadata.x_affinity.kind group`, optional `metadata.x_affinity.note` for a short remark) with its notes written indented inside it. One `object` for each note; its title is the note.
-- Optional `metadata.x_affinity` fields on a note: `contributor`, `pin` (the reason for a discussion pin; it is never a vote) and `also` (the names of other groups, separated by commas, matched to the group titles ignoring capitals).
-- Each note is drawn with its number (#1, #2 and so on, in the order written for the whole view) and a group is drawn with its count, such as `2 notes (+1 also)`. A note outside every group goes in a dashed Ungrouped block: that is a warning in a draft and an error in a review.
-- A group inside a group, a note inside a note, a kind other than `group` or `note` and an `also` that names the note's own group are errors. An `also` that matches no group, two groups with one title and a group with no note are warnings. Groups stand in rows of at most four.
-- Left out: voting, ranking, claims that the groups are agreed, automatic grouping and running a live session.
+- One `container` for each group, with its notes written indented inside it. One `object` for each note; its title is the note. A note outside every group goes in a dashed Ungrouped block (a warning in a draft, an error in a review).
+- Optional `metadata.x_affinity` on a note: `contributor`, `pin` (a reason for discussion, never a vote) and `also` (other group names, separated by commas, matched to group titles). On a group: `kind group` and `note` (a short remark).
+- Each note is drawn with its number (#1, #2 ... in the order written for the whole view) and each group with its count, such as `2 notes (+1 also)`. Groups stand in rows of four.
+- Errors: a group inside a group, a note inside a note, a wrong `kind`, an `also` naming the note's own group. Left out: voting, ranking, agreement claims, live sessions.
