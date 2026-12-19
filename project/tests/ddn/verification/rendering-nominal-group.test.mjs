@@ -117,7 +117,7 @@ function model(slug) {
         const runs = []; let cx = tableX;
         participants.forEach((p, k) => { hls[k].forEach((l, j) => l && runs.push(text(l, cx + colW[k] / 2, regionTop + CELL + 11 + 14 * j, 11, 700, undefined, 'middle'))); cx += colW[k]; });
         runs.push(text('Total', cx + totalW / 2, regionTop + CELL + 11, 11, 700, undefined, 'middle'));
-        tableItems.push({b: [tableX, regionTop, tableW, headH], runs, shapes: [...participants.map(() => '#f1f5f9'), '#e2e8f0']});
+        tableItems.push({b: [tableX, regionTop, tableW, headH], runs, shapes: [...participants.map(() => '#f1f5f9'), '#f1f5f9']});
     }
     let ry = regionTop + (hasTable ? headH + ROW_GAP : 0), rowsBottom = regionTop;
     combined.forEach((o, j) => {
