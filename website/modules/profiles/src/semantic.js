@@ -21,6 +21,7 @@ import { computeOst } from './ost.js';
 import { computeImpact } from './impact.js';
 import { computeExp } from './exp.js';
 import { computeBrain } from './brain.js';
+import { computeAffinity } from './affinity.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
 import { computeScen } from './scen.js';
@@ -776,6 +777,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const ideas = nodes.filter(n => role(n) === 'object'), rounds = nodes.filter(n => role(n) === 'container');
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeBrain(rounds.map(c => { const x = object(meta(c, 'x_brain')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, members: membersOf(c) }; }), ideas.map(n => { const x = object(meta(n, 'x_brain')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, contributor: x.contributor, round: x.round, note: x.note, status: x.status, members: membersOf(n) }; }), getPath(view.record, 'projection.options.prompt'));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'affinity.record@1') {
+        // The kind of a group and of a note (a wrong word is an error; a missing kind is accepted), no group inside a group or a note, no note inside a note (errors), an also name that is the note's own group (an error) or matches no group (a warning), a note outside every group (a warning while drafting, an error in a review), two groups with the same title or two notes with the same text in one group, a group with no note and a view with no note (warnings); the checks are in affinity.ts. Nothing here ranks, scores, counts a pin as a vote or claims that the groups are agreed.
+        const notes = nodes.filter(n => role(n) === 'object'), groups = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeAffinity(groups.map(c => { const x = object(meta(c, 'x_affinity')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }), notes.map(n => { const x = object(meta(n, 'x_affinity')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, also: x.also, pin: x.pin, contributor: x.contributor, members: membersOf(n) }; }));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');

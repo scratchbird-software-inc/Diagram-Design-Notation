@@ -18,6 +18,7 @@ import { computeDd, ddCaption, ddPhaseName, ddKindName } from '../../profiles/sr
 import { computeSmap, smapCaption, SMAP_NOTE, SMAP_PER_ROW } from '../../profiles/src/smap.js';
 import { computeScen, scenCaption } from '../../profiles/src/scen.js';
 import { computeBrain, brainCaption, BRAIN_PER_ROW } from '../../profiles/src/brain.js';
+import { computeAffinity, affinityCaption, affinityCount, AFFINITY_PER_ROW } from '../../profiles/src/affinity.js';
 import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText } from '../../profiles/src/exp.js';
 import { computeImpact, impactCaption, impactKindName, impactOwnerText, impactMeasureText, impactStatusText, impactEvidenceText, IMPACT_LEVELS } from '../../profiles/src/impact.js';
 import { computeOst, ostCaption, ostKindName, ostOwnerText, ostSourceText, ostEvidenceText, ostStatusText, ostResultText } from '../../profiles/src/ost.js';
@@ -2824,6 +2825,138 @@ function brainRecord(entries, all, frame, viewProperties, view) {
     return [...out, ...blockOut, ...cardOut, captionOut, ...noteOut];
 }
 /**
+ * affinity.record@1 (catalogue C031): one affinity grouping record. The groups stand as blocks in a grid left to right, at most four in a row, wrapping to the next row, in the order written;
+ * the Ungrouped block (notes written outside every group, dashed) comes last. A block has a heading (the group's name), a count line ("n notes", with "(+m also)" when m notes elsewhere name
+ * this group in also), the group's remark in small type when it has one, and its note cards stacked under it in the order written. A card shows its original number (#n, the position of the
+ * note among all the notes of the view in the order written), a pin mark when the note has a pin, the note, the contributor, the pin reason and one tag for each group the note is also annotated
+ * with. The blocks, the numbers, the counts and the checks come from computeAffinity (the rules are in AFFINITY-RULES.md). All text is drawn: cards and blocks grow. Every number is a fixed
+ * constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-affinity.md. Notes stand to the right.
+ */
+function affinityRecord(entries, all, frame, view) {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), groupsIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n])), groupByKey = new Map(groupsIn.map(c => [key(c), c]));
+    const members = (e) => memberRecords(e, all).map(m => refKey(m.ref));
+    const result = computeAffinity(groupsIn.map(c => { const x = object(metadata(c.definition.record, 'x_affinity')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, note: x.note, members: members(c) }; }), objects.map(n => { const x = object(metadata(n.definition.record, 'x_affinity')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, also: x.also, pin: x.pin, contributor: x.contributor, members: members(n) }; }));
+    const LEFT = 32, TOP = 64, PAD = 12, CARD_W = 200, GAP = 8, CARD_PAD = 10, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, NUM_LINE = 16, MIN_CARD = 48, HEAD_SIZE = 14, HEAD_LINE_H = 18, BLOCK_GAP = 16, TAG_PAD = 6, TAG_GAP = 4;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1', amber = '#b45309', rose = '#be123c', sky = '#0369a1';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const out = [];
+    const owner = objects[0] ?? groupsIn[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const tagText = (name) => 'also: ' + name, pinText = (pin) => 'Pin: ' + pin, fromText = (who) => 'From: ' + who;
+    const notes = result.blocks.flatMap(b => b.notes);
+    // The width of a block: 224 (a card of 200 and 12 each side), or wide enough for the widest word of any card text, tag or block text; the cards fill the block.
+    let cardW = CARD_W;
+    for (const n of notes)
+        for (const [text, size, extra] of [[n.text, TITLE, 0], ...(n.contributor ? [[fromText(n.contributor), SMALL, 0]] : []), ...(n.pin ? [[pinText(n.pin), SMALL, 0]] : []), ...n.also.map(a => [tagText(a), SMALL, 2 * TAG_PAD])])
+            cardW = Math.max(cardW, Math.ceil(widest(text, size)) + 2 * CARD_PAD + extra);
+    let blockW = cardW + 2 * PAD;
+    for (const b of result.blocks)
+        blockW = Math.max(blockW, Math.ceil(widest(b.heading, HEAD_SIZE)) + 2 * PAD, Math.ceil(widest(b.remark, SMALL)) + 2 * PAD);
+    cardW = blockW - 2 * PAD;
+    const left = frame.x + LEFT, top = frame.y + TOP, textLimit = blockW - 2 * PAD, cardLimit = cardW - 2 * CARD_PAD;
+    // The cards: each is as tall as its text needs.
+    const layoutCard = (n) => {
+        const titleLines = wrap(n.text, cardLimit, TITLE), fromLines = n.contributor ? wrap(fromText(n.contributor), cardLimit, SMALL) : [], pinLines = n.pin ? wrap(pinText(n.pin), cardLimit, SMALL) : [];
+        const tags = n.also.map(a => { const lines = wrap(tagText(a), cardLimit - 2 * TAG_PAD, SMALL); return { lines, width: Math.ceil(Math.max(...lines.map(l => graphLabelBounds(l, 0, 0, SMALL).width))) + 2 * TAG_PAD, height: SMALL_LINE * lines.length + 6 }; });
+        const height = Math.max(MIN_CARD, CARD_PAD + NUM_LINE + TITLE_LINE * titleLines.length + (fromLines.length ? 4 + SMALL_LINE * fromLines.length : 0) + (pinLines.length ? 4 + SMALL_LINE * pinLines.length : 0)
+            + (tags.length ? 4 + tags.reduce((sum, t) => sum + t.height, 0) + TAG_GAP * (tags.length - 1) : 0) + CARD_PAD);
+        return { note: n, titleLines, fromLines, pinLines, tags, height };
+    };
+    const blockLayout = result.blocks.map(block => {
+        const headLines = block.heading ? wrap(block.heading, textLimit, HEAD_SIZE) : [], remarkLines = block.remark ? wrap(block.remark, textLimit, SMALL) : [];
+        const cardsTop = CARD_PAD + HEAD_LINE_H * headLines.length + 2 + SMALL_LINE + SMALL_LINE * remarkLines.length + 8;
+        const cards = block.notes.map(layoutCard);
+        return { block, headLines, remarkLines, cardsTop, cards, height: cardsTop + cards.reduce((sum, c) => sum + c.height, 0) + GAP * Math.max(0, cards.length - 1) + PAD };
+    });
+    const blockOut = [], cardOut = [];
+    let y = top, bottom = top, right = left + blockW, groupNumber = 0;
+    for (let r = 0; r * AFFINITY_PER_ROW < blockLayout.length; r++) {
+        const row = blockLayout.slice(r * AFFINITY_PER_ROW, (r + 1) * AFFINITY_PER_ROW), height = Math.max(...row.map(b => b.height));
+        row.forEach((layout, c) => {
+            const { block } = layout, bb = { x: left + c * (blockW + BLOCK_GAP), y, width: blockW, height };
+            right = Math.max(right, bb.x + blockW);
+            const ungrouped = block.source === 'ungrouped';
+            const prims = [rounded(bb, '#f8fafc', ungrouped ? slate : pale, 8, 1, ungrouped ? '4 3' : undefined)];
+            layout.headLines.forEach((l, j) => { if (l)
+                prims.push(label(l, bb.x + PAD, y + CARD_PAD + HEAD_SIZE + HEAD_LINE_H * j, HEAD_SIZE, ink, { 'font-weight': 600 })); });
+            const countY = y + CARD_PAD + HEAD_LINE_H * layout.headLines.length + 2 + SMALL;
+            prims.push(label(affinityCount(block.notes.length, block.alsoCount), bb.x + PAD, countY, SMALL, ink, { opacity: .75 }));
+            layout.remarkLines.forEach((l, j) => prims.push(label(l, bb.x + PAD, countY + SMALL_LINE * (j + 1), SMALL, ink, { opacity: .7 })));
+            if (!ungrouped)
+                groupNumber++;
+            const description = ungrouped ? `Notes in no group: ${affinityCount(block.notes.length, 0)}` : `Group ${groupNumber} of ${result.groups}: ${block.heading}, ${affinityCount(block.notes.length, block.alsoCount)}`;
+            const entry = block.key ? groupByKey.get(block.key) : undefined;
+            blockOut.push(entry ? changed(entry, bb, prims, description) : mark(owner, view, 'affinity-block-' + (r * AFFINITY_PER_ROW + c), bb, prims, description));
+            let cy = y + layout.cardsTop;
+            for (const card of layout.cards) {
+                const e = byKey.get(card.note.key);
+                const b = { x: bb.x + PAD, y: cy, width: cardW, height: card.height };
+                cy += card.height + GAP;
+                if (!e)
+                    continue;
+                const n = card.note, p = [rounded(b, '#fffbeb', amber, 6, 1.5)];
+                p.push(label('#' + n.number, b.x + CARD_PAD, b.y + CARD_PAD + SMALL, SMALL, ink, { 'font-weight': 700, opacity: .75 }));
+                if (n.pin) {
+                    const px = b.x + b.width - CARD_PAD - 5, py = b.y + CARD_PAD;
+                    p.push(oval({ x: px - 4, y: py, width: 8, height: 8 }, rose, rose, 1), line([px, py + 8], [px, py + 14], rose, 1.5));
+                }
+                let c2 = b.y + CARD_PAD + NUM_LINE;
+                card.titleLines.forEach((l, j) => { if (l)
+                    p.push(label(l, b.x + CARD_PAD, c2 + TITLE + TITLE_LINE * j, TITLE, ink)); });
+                c2 += TITLE_LINE * card.titleLines.length;
+                if (card.fromLines.length) {
+                    card.fromLines.forEach((l, j) => p.push(label(l, b.x + CARD_PAD, c2 + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .7 })));
+                    c2 += 4 + SMALL_LINE * card.fromLines.length;
+                }
+                if (card.pinLines.length) {
+                    card.pinLines.forEach((l, j) => p.push(label(l, b.x + CARD_PAD, c2 + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 600 })));
+                    c2 += 4 + SMALL_LINE * card.pinLines.length;
+                }
+                if (card.tags.length) {
+                    c2 += 4;
+                    card.tags.forEach(t => {
+                        const tb = { x: b.x + CARD_PAD, y: c2, width: t.width, height: t.height };
+                        p.push(rounded(tb, '#e0f2fe', sky, 8, 1));
+                        t.lines.forEach((l, j) => p.push(label(l, tb.x + TAG_PAD, tb.y + 2 + SMALL + SMALL_LINE * j, SMALL, ink)));
+                        c2 += t.height + TAG_GAP;
+                    });
+                }
+                cardOut.push(changed(e, b, p, `Note #${n.number}: ${[n.text, n.contributor ? fromText(n.contributor) : '', n.pin ? pinText(n.pin) : '', ...n.also.map(tagText)].filter(Boolean).join(', ')}`));
+            }
+        });
+        y += height + BLOCK_GAP;
+        bottom = y - BLOCK_GAP;
+    }
+    const caption = affinityCaption(result.groups, result.notes, result.pins), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'affinity-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const noteOut = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...blockOut, ...cardOut, captionOut, ...noteOut];
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -5458,6 +5591,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(scenBoard(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'ost.tree@1')
         return { entries: resolvedText(ostTree(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'affinity.record@1')
+        return { entries: resolvedText(affinityRecord(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')
         return { entries: resolvedText(brainRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'exp.record@1')
