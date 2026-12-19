@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Interoperability-requirements-between-the-pharmacy-management-systems"
+        metadata
+            x_affinity
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_affinity
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "A word wider than the space inside a card is never split: every card, and so every block, is made wide enough for it"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

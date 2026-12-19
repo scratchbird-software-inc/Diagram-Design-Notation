@@ -1,0 +1,147 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+                note "Ways to tell patients before the visit"
+        members
+            item
+                id "conf::n1"
+            item
+                id "conf::n2"
+            item
+                id "conf::n3"
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Send a text the day before"
+        metadata
+            x_affinity
+                contributor "Ana"
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Give a printed card at the desk"
+        metadata
+            x_affinity
+                contributor "Sam"
+                also "Easier to change"
+
+element "conf::n3" as "object"
+    with
+        id "conf::n3"
+        title "Fridge magnet with the date"
+        metadata
+            x_affinity
+                pin "Cheap, but does it work?"
+
+element "conf::g2" as "container"
+    with
+        id "conf::g2"
+        title "Easier to change"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::n4"
+            item
+                id "conf::n5"
+            item
+                id "conf::n6"
+
+element "conf::n4" as "object"
+    with
+        id "conf::n4"
+        title "Let patients reply to the text to move the visit"
+        metadata
+            x_affinity
+                contributor "Ana"
+                also "Reminders"
+
+element "conf::n5" as "object"
+    with
+        id "conf::n5"
+        title "Offer a page to book a new time"
+        metadata
+            x_affinity
+                contributor "Lee"
+
+element "conf::n6" as "object"
+    with
+        id "conf::n6"
+        title "Keep one phone line only for changes"
+        metadata
+            x_affinity
+
+element "conf::g3" as "container"
+    with
+        id "conf::g3"
+        title "Getting there"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::n7"
+            item
+                id "conf::n8"
+
+element "conf::n7" as "object"
+    with
+        id "conf::n7"
+        title "Offer a lift for patients who cannot travel"
+        metadata
+            x_affinity
+                contributor "Lee"
+                pin "Ask the transport office"
+
+element "conf::n8" as "object"
+    with
+        id "conf::n8"
+        title "Put a map link in the text"
+        metadata
+            x_affinity
+                contributor "Sam"
+                also "Reminders, Easier to change"
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "The affinity grouping record under the night theme"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::n3"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::n4"
+                item
+                    id "conf::n5"
+                item
+                    id "conf::n6"
+                item
+                    id "conf::g3"
+                item
+                    id "conf::n7"
+                item
+                    id "conf::n8"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

@@ -1,0 +1,42 @@
+version ddn-next-1
+
+view Grouping as affinity.record@1
+    with
+        id "grouping"
+        title "Affinity grouping: fewer missed clinic visits"
+    element Reminders as container : Reminders
+        with
+            metadata.x_affinity.kind group
+            metadata.x_affinity.note "Ways to tell patients before the visit"
+        element Text as object : Send a text the day before
+            with
+                metadata.x_affinity.contributor "Ana"
+        element Card as object : Give a printed card at the desk
+            with
+                metadata.x_affinity.contributor "Sam"
+                metadata.x_affinity.also "Easier to change"
+        element Magnet as object : Fridge magnet with the date
+            with
+                metadata.x_affinity.pin "Cheap, but does it work?"
+    element Changes as container : Easier to change
+        with
+            metadata.x_affinity.kind group
+        element Reply as object : Let patients reply to the text to move the visit
+            with
+                metadata.x_affinity.contributor "Ana"
+                metadata.x_affinity.also "Reminders"
+        element Online as object : Offer a page to book a new time
+            with
+                metadata.x_affinity.contributor "Lee"
+        element Phone as object : Keep one phone line only for changes
+    element Getting as container : Getting there
+        with
+            metadata.x_affinity.kind group
+        element Bus as object : Offer a lift for patients who cannot travel
+            with
+                metadata.x_affinity.contributor "Lee"
+                metadata.x_affinity.pin "Ask the transport office"
+        element Map as object : Put a map link in the text
+            with
+                metadata.x_affinity.contributor "Sam"
+                metadata.x_affinity.also "Reminders, Easier to change"

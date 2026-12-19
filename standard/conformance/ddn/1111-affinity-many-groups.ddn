@@ -1,0 +1,158 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Group one"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a1"
+
+element "conf::g2" as "container"
+    with
+        id "conf::g2"
+        title "Group two"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a2"
+            item
+                id "conf::b2"
+
+element "conf::g3" as "container"
+    with
+        id "conf::g3"
+        title "Group three"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a3"
+
+element "conf::g4" as "container"
+    with
+        id "conf::g4"
+        title "Group four"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a4"
+
+element "conf::g5" as "container"
+    with
+        id "conf::g5"
+        title "Group five"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a5"
+
+element "conf::g6" as "container"
+    with
+        id "conf::g6"
+        title "Group six"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a6"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Note 1"
+        metadata
+            x_affinity
+                contributor "Ana"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Note 2"
+        metadata
+            x_affinity
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "A second note in the second group, longer than the others so that the block is taller"
+        metadata
+            x_affinity
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Note 3"
+        metadata
+            x_affinity
+                contributor "Ana"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Note 4"
+        metadata
+            x_affinity
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Note 5"
+        metadata
+            x_affinity
+                contributor "Ana"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Note 6"
+        metadata
+            x_affinity
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "Six groups fill a row of four blocks and a second row of two: the grid wraps left to right, the blocks of a row are as tall as the tallest, and the numbers run on in the written order"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::g3"
+                item
+                    id "conf::g4"
+                item
+                    id "conf::g5"
+                item
+                    id "conf::g6"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+        projection
+            options
+        background
+            color "#ffffff"

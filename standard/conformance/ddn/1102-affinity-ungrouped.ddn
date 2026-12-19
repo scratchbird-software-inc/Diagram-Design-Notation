@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Written first, outside"
+        metadata
+            x_affinity
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::b"
+            item
+                id "conf::c"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Text them"
+        metadata
+            x_affinity
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Card on the desk"
+        metadata
+            x_affinity
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Written last, outside"
+        metadata
+            x_affinity
+                pin "Needs a group"
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "Notes outside every group are drawn in a dashed Ungrouped block after the groups, with their original numbers (a warning in a draft, an error in a review); the Ungrouped block is not a group in the caption"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::g1"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+        projection
+            options
+        background
+            color "#ffffff"

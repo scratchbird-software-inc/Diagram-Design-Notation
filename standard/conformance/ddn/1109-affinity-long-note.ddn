@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::g2" as "container"
+    with
+        id "conf::g2"
+        title "Easier to change"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::c"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Send every patient who has a visit booked in the next two weeks one short text the day before, with a link to move the visit if they cannot come"
+        metadata
+            x_affinity
+                contributor "The whole front desk team and the practice manager"
+                pin "Check that the phone numbers are right and that people who asked not to get texts are left out"
+                also "Easier to change"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_affinity
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Let patients reply"
+        metadata
+            x_affinity
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "A long note wraps at spaces inside its card, with a long contributor, pin reason and tag; the card grows and the block, and the blocks of its row, grow with it"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+        background
+            color "#ffffff"

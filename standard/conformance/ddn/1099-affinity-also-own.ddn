@@ -1,0 +1,57 @@
+version ddn-next-1
+
+element "conf::g1" as "container"
+    with
+        id "conf::g1"
+        title "Reminders"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::a"
+
+element "conf::g2" as "container"
+    with
+        id "conf::g2"
+        title "Easier to change"
+        metadata
+            x_affinity
+                kind "group"
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_affinity
+                also "reminders"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Let patients reply"
+        metadata
+            x_affinity
+
+view "view" as "affinity.record@1"
+    with
+        id "view"
+        title "An also that names the own group of the note is an error; the tag is drawn as written and the group does not count it"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

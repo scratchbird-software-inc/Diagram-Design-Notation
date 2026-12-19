@@ -1,0 +1,30 @@
+TITLE: Affinity grouping record
+USE FOR: The groups an author formed from a set of notes, each note keeping its number in the order written, with pins that are not votes.
+EXAMPLE:
+version ddn-next-1
+
+view Grouping as affinity.record@1
+    with
+        title "Affinity grouping: fewer missed visits"
+    element Reminders as container : Reminders
+        with
+            metadata.x_affinity.kind group
+        element Text as object : Send a text the day before
+            with
+                metadata.x_affinity.contributor Ana
+                metadata.x_affinity.also "Easier to change"
+        element Card as object : Give a printed card at the desk
+            with
+                metadata.x_affinity.pin "Does it work?"
+    element Changes as container : Easier to change
+        with
+            metadata.x_affinity.kind group
+        element Reply as object : Let patients reply to the text
+            with
+                metadata.x_affinity.contributor Lee
+NOTES:
+- One `container` for each group (`metadata.x_affinity.kind group`, optional `metadata.x_affinity.note` for a short remark) with its notes written indented inside it. One `object` for each note; its title is the note.
+- Optional `metadata.x_affinity` fields on a note: `contributor`, `pin` (the reason for a discussion pin; it is never a vote) and `also` (the names of other groups, separated by commas, matched to the group titles ignoring capitals).
+- Each note is drawn with its number (#1, #2 and so on, in the order written for the whole view) and a group is drawn with its count, such as `2 notes (+1 also)`. A note outside every group goes in a dashed Ungrouped block: that is a warning in a draft and an error in a review.
+- A group inside a group, a note inside a note, a kind other than `group` or `note` and an `also` that names the note's own group are errors. An `also` that matches no group, two groups with one title and a group with no note are warnings. Groups stand in rows of at most four.
+- Left out: voting, ranking, claims that the groups are agreed, automatic grouping and running a live session.
