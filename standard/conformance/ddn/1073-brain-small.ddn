@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_brain
+                contributor "Ana"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "The smallest record: a prompt and two ideas outside any round, in one unlabelled block"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"

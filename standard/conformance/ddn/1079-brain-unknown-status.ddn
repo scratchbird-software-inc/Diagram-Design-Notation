@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_brain
+                status "maybe"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+                status "Parked"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Fridge magnet"
+        metadata
+            x_brain
+                status "kept"
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "A status word other than kept or parked is a warning; it is drawn as written and the card has a plain outline"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"

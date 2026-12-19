@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1071,
+ "count": 1092,
  "cases": [
   {
    "name": "001-card-short",
@@ -8580,6 +8580,174 @@
     "rendering-experiment"
    ],
    "items": 22
+  },
+  {
+   "name": "1072-brain-full",
+   "title": "A prompt and two rounds of ideas, with ideas outside any round first: contributors and notes in small type, a kept and two parked ideas (dashed), an anonymous contributor drawn as written, and the caption counts",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1073-brain-small",
+   "title": "The smallest record: a prompt and two ideas outside any round, in one unlabelled block",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1074-brain-rounds-only",
+   "title": "Two rounds and no idea outside them: no unlabelled block, each round a block with its heading and ideas",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1075-brain-round-text",
+   "title": "Ideas outside every container with the same round text stand together under a heading made of that text, in the order of first appearance, after the unlabelled block; an idea with no round text is in the unlabelled block",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1076-brain-round-text-ignored",
+   "title": "An idea inside a container ignores its own round text: it stands under the container heading and the other words are not drawn",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1077-brain-anonymous",
+   "title": "The word anonymous is drawn as written, after From:, and is no guarantee of anonymity",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1078-brain-details",
+   "title": "One card with a status, a contributor and a note: the status word at the top, the idea, then the contributor and the note in small type; a card is as tall as the tallest card of its row",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1079-brain-unknown-status",
+   "title": "A status word other than kept or parked is a warning; it is drawn as written and the card has a plain outline",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1080-brain-unknown-kind",
+   "title": "A kind other than idea on an object, or other than round on a container, is an error; both are still drawn as an idea and a round",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1081-brain-no-prompt",
+   "title": "No prompt is a warning while drafting and an error in a review: no header band is drawn and the blocks start at the top",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1082-brain-no-ideas",
+   "title": "A record with a prompt and no idea is a warning: the header band and the caption only; the note is not an idea",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1083-brain-empty-round",
+   "title": "A round with no idea is a warning: it is drawn as its heading alone, below the rounds that hold ideas",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1084-brain-duplicate",
+   "title": "Two ideas with the same text, ignoring capitals and the spaces at the ends, are a warning on the later one; both are drawn",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1085-brain-round-in-round",
+   "title": "A round inside a round is an error: the inner round is drawn as a round of its own after the others, with its own ideas",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1086-brain-idea-in-idea",
+   "title": "An idea inside another idea is an error: the inner idea is drawn right after its holder, in the same block",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1087-brain-long-idea",
+   "title": "A long idea wraps at spaces inside its card; the cards of its row grow to the same height",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1088-brain-long-prompt",
+   "title": "A long prompt wraps at spaces inside the header band, which grows; the blocks start below it",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1089-brain-long-word",
+   "title": "A word wider than the space inside a card is never split: every card, and so every block, is made wide enough for it",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1090-brain-many-ideas",
+   "title": "Thirteen ideas in one round fill three full rows of four and a last row of one: the grid wraps left to right and the rows are stacked",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1091-brain-note",
+   "title": "A note stands to the right of the picture",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1092-brain-dark",
+   "title": "The brainstorm record under the night theme",
+   "rules": [
+    "rendering-brainstorm"
+   ],
+   "items": 15
   }
  ]
 }

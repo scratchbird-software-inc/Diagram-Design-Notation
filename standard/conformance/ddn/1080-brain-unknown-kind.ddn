@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round one"
+        metadata
+            x_brain
+                kind "phase"
+        members
+            item
+                id "conf::a"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_brain
+                kind "theme"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+                kind "idea"
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "A kind other than idea on an object, or other than round on a container, is an error; both are still drawn as an idea and a round"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"

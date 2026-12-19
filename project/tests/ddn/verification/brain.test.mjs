@@ -81,7 +81,8 @@ test('a round inside a round and an idea inside an idea are errors; the inner on
  const rr=view('Q',round('R','Outer',{kind:'round'},1,round('S','Inner',{kind:'round'},1,A)),B);
  const a=await verify(rr,'semantic');assert.equal(a.outcome,'invalid');assert.deepEqual(codes(a).sort(),['DDN-BRAIN-EMPTY','DDN-BRAIN-NEST']);
  const t=(await scene(rr)).upsert.flatMap(texts);for(const s of ['Outer','Inner','Text them','Card them'])assert.ok(t.includes(s),s);
- const ii=view('Q',idea('A','Outer idea',{},1,idea('B','Inner idea',{},1)));
+ // The compact syntax cannot write an element inside an object, so the nesting is written in the long form: a members list on the outer object.
+ const ii='version ddn-next-1\n\nelement "A" as "object"\n    with\n        id "A"\n        title "Outer idea"\n        members\n            item\n                id "B"\n\nelement "B" as "object"\n    with\n        id "B"\n        title "Inner idea"\n\nview "record" as "brain.record@1"\n    with\n        id "record"\n        selection\n            include\n                item\n                    id "A"\n                item\n                    id "B"\n        projection\n            options\n                prompt "Q"\n';
  const b=await verify(ii,'semantic');assert.equal(b.outcome,'invalid');assert.deepEqual(codes(b),['DDN-BRAIN-NEST']);
  const items=(await scene(ii)).upsert,o=find(items,'Outer idea'),i=find(items,'Inner idea');assert.ok(o&&i);assert.ok(i.bounds.x>o.bounds.x&&i.bounds.y===o.bounds.y,'the inner idea follows its holder in the same row');
 });

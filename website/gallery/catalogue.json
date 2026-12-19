@@ -2280,6 +2280,18 @@
       "name": "Experiment record",
       "summary": "Shows what you are testing, how you tested it, what you saw and what you decided.",
       "third": "sketch"
+    },
+    {
+      "id": "brain.record@1",
+      "title": "Brainstorm: fewer missed clinic visits",
+      "entry": "examples/basics/177-brainstorm-record.ddn",
+      "view": "record",
+      "svg": "gallery/profiles/brain-record-1.svg",
+      "description": "brain.record@1: the question a group was asked and the ideas it wrote down, in the order written, in rounds.",
+      "audience": "proc",
+      "name": "Brainstorm record",
+      "summary": "Shows the question a group was asked and every idea written down.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8665,13 +8677,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-176-experiment-record.ddn.svg"
+    },
+    {
+      "id": "examples-basics-177-brainstorm-record.ddn",
+      "entry": "examples/basics/177-brainstorm-record.ddn",
+      "title": "Brainstorm: fewer missed clinic visits",
+      "views": [
+        {
+          "id": "record",
+          "title": "Brainstorm: fewer missed clinic visits",
+          "profile": "brain.record@1",
+          "elements": 9,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-177-brainstorm-record.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 190,
+    "profiles": 191,
     "sheets": 9,
-    "entries": 230,
-    "views": 542,
+    "entries": 231,
+    "views": 543,
     "audiences": 7
   },
   "audiences": [

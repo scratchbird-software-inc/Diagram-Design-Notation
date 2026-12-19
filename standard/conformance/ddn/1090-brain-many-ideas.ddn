@@ -1,0 +1,170 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Everything we thought of"
+        metadata
+            x_brain
+                kind "round"
+        members
+            item
+                id "conf::i1"
+            item
+                id "conf::i2"
+            item
+                id "conf::i3"
+            item
+                id "conf::i4"
+            item
+                id "conf::i5"
+            item
+                id "conf::i6"
+            item
+                id "conf::i7"
+            item
+                id "conf::i8"
+            item
+                id "conf::i9"
+            item
+                id "conf::i10"
+            item
+                id "conf::i11"
+            item
+                id "conf::i12"
+            item
+                id "conf::i13"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text them"
+        metadata
+            x_brain
+                contributor "Ana"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Card on the desk"
+        metadata
+            x_brain
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Fridge magnet"
+        metadata
+            x_brain
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Call them"
+        metadata
+            x_brain
+
+element "conf::i5" as "object"
+    with
+        id "conf::i5"
+        title "Letter"
+        metadata
+            x_brain
+
+element "conf::i6" as "object"
+    with
+        id "conf::i6"
+        title "Email"
+        metadata
+            x_brain
+                contributor "Ana"
+
+element "conf::i7" as "object"
+    with
+        id "conf::i7"
+        title "Home visit"
+        metadata
+            x_brain
+
+element "conf::i8" as "object"
+    with
+        id "conf::i8"
+        title "Door knock"
+        metadata
+            x_brain
+
+element "conf::i9" as "object"
+    with
+        id "conf::i9"
+        title "Poster"
+        metadata
+            x_brain
+
+element "conf::i10" as "object"
+    with
+        id "conf::i10"
+        title "Radio spot"
+        metadata
+            x_brain
+
+element "conf::i11" as "object"
+    with
+        id "conf::i11"
+        title "Neighbour call"
+        metadata
+            x_brain
+                contributor "Ana"
+
+element "conf::i12" as "object"
+    with
+        id "conf::i12"
+        title "App alert"
+        metadata
+            x_brain
+
+element "conf::i13" as "object"
+    with
+        id "conf::i13"
+        title "Phone tree"
+        metadata
+            x_brain
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "Thirteen ideas in one round fill three full rows of four and a last row of one: the grid wraps left to right and the rows are stacked"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+                item
+                    id "conf::i7"
+                item
+                    id "conf::i8"
+                item
+                    id "conf::i9"
+                item
+                    id "conf::i10"
+                item
+                    id "conf::i11"
+                item
+                    id "conf::i12"
+                item
+                    id "conf::i13"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"
