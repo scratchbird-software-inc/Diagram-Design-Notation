@@ -40,7 +40,7 @@ any two elements that claims nothing stronger than "is connected to", with the a
 | objective | `kind` | `objective` |
 | objective | `owner` | who owns it, drawn under the title as `Owner: ...` |
 | objective | `note` | a short text drawn under the title in small type |
-| hypothesis | `hypothesis` | the belief in words, drawn on the arrow when there is room, and always kept in the arrow's description |
+| hypothesis | `hypothesis` | the belief in words. It is listed under the picture as `n. from to to: text`, where n is the number on the arrow's badge, and is always kept in the arrow's description. A hypothesis with no text is listed as `(no hypothesis written)` |
 | hypothesis | `strength` | the author's own word for how strong the belief is (for example `strong`), as written. It is drawn after the hypothesis in brackets and never computed, compared or coloured |
 
 There are no view options.
@@ -55,6 +55,9 @@ There are no view options.
 - The **hypotheses** as straight arrows between the edges of the two boxes, the arrowhead at the objective that is helped. The arrows
   are drawn under the boxes: they may cross each other and may pass behind other boxes. Two hypotheses between the same two objectives,
   one each way, are drawn side by side.
+- A small **number badge** on each arrow (1, 2, 3 ... in the order written; the badge of the Double Diamond), and under the caption a **numbered list**, one line for each hypothesis in the order written:
+  `n. <from objective> to <to objective>: <hypothesis> (<strength>)`, wrapped, with the strength only when written. A hypothesis with no text is listed as `(no hypothesis written)` (the warning `DDN-SMAP-HYPOTHESIS` is unchanged).
+  The list grows the drawing's height, so no authored text is ever hidden for lack of room. The text is never drawn on the arrows.
 - A **caption** under the last band: `p perspectives, o objectives, h hypotheses`.
 
 **Counts.** A hypothesis written twice in the same direction counts once. A hypothesis from an objective to itself is not drawn and not

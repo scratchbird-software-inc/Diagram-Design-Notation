@@ -52,7 +52,7 @@ relation "conf::l1" as "sysml.trace"
 view "view" as "smap.map@1"
     with
         id "view"
-        title "A link with no hypothesis text is a warning while drafting and an error in a review, because a bare arrow could be read as proven; the arrow is drawn with no text"
+        title "A link with no hypothesis text is a warning while drafting and an error in a review, because a bare arrow could be read as proven; the arrow is drawn with its badge and the list line says (no hypothesis written)"
         selection
             include
                 item

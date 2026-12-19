@@ -57,7 +57,7 @@ The plot is one item (bounds `(20, 64, 56 + W, 58 + 240 + 24)`) with, in this or
 
 1. for each tick, from 0 up: a **grid line** (not for 0) `M PX,y H plotRight`, no fill, `#e2e8f0`, 1 wide; then its **tick label**, the tick as a number with at most 5 significant digits, at `(76 − 6, y + 4)`, size 10, anchored at its end;
 2. the **axes**: `M PX,plotTop V plotBottom H plotRight`, no fill, `#64748b`, 1.5 wide;
-3. when a unit is written, the **unit** at `(76, 64 + 40)`, size 12, cut to `W`;
+3. when a unit is written, the **unit** at `(76, 64 + 32)`, size 12, cut to `W`;
 4. when there is no day, the words `No days written` at `(76 + W / 2, plotTop + 120)`, size 14, opacity 0.7, anchored in the middle.
 
 ## 5. The series
@@ -75,8 +75,15 @@ The ideal item stands before the remaining item, and both stand before the days,
 
 Each day is one item, bounds `(76 + i × slot, 122, slot, 264)`, with in this order:
 
-- when the day has a valid `remaining`: its **point**, an ellipse 8 by 8 centred on `(x(i), y(remaining))`, filled `#337DB7`, outlined `#ffffff`, 1.5 wide; then its **number**, as written (`String`, never rounded), at `(x(i), y − 9)`, size 11, weight 600, anchored in the middle;
+- when the day has a valid `remaining`: its **point**, an ellipse 8 by 8 centred on `(x(i), y(remaining))`, filled `#337DB7`, outlined `#ffffff`, 1.5 wide; then its **number**, as written (`String`, never rounded), at `(nx, y − 9)`, size 11, weight 600, anchored in the middle,
+  where `nx = max(x(i), 76 + 4 + estimate(number, 11) / 2)` (the number is moved right only when it is so wide that it would reach within 4 of the vertical axis; with a slot of 56 that needs a number of about nine digits);
 - when the day has a label: the **label**, cut to `slot − 4`, at `(x(i), 362 + 18)`, size 10, anchored in the middle.
+
+**The clear band (no number touches the unit or a tick label).** A point's number is drawn over its point, and the highest a point can stand is `plotTop = 122`, so the highest a number can reach is its baseline `113`
+and its top about `113 − 0.8 × 11 = 104`. The unit therefore stands in the band above the plot, with its baseline at `64 + 32 = 96` (size 12, so its glyphs end at about `98.4`): at least 5 above the top of any number. The sprint
+label (baseline `80`, size 14, glyphs ending at about `82.8`) stands above the unit, which starts at about `86.4`, so the three texts keep apart. Seen from the side, the tick labels stand left of the vertical axis (their right end is `76 − 6 = 70`)
+and the numbers never reach left of `76 + 4 = 80` (the move `nx` above), so no number touches a tick label. Before this rule the unit stood at `64 + 40 = 104`, level with the number of a point on the top gridline (the first point of
+a sprint that starts at the maximum), and the two touched.
 
 ## 7. The legend and the caption
 
@@ -111,7 +118,7 @@ All come from the conformance cases `burndown-*`, tested by `rendering-burndown.
 2. **No ideal, one day, numbers that go up** (`burndown-no-ideal`, `burndown-one-day`, `burndown-goes-up`): with no ideal value the legend has only `Remaining` and there is no ideal item. One day gives `W = 280`, `slot = 280` and its point at `x = 76 + 140 = 216`, with no line. A remaining that goes up is drawn as written.
 3. **Gaps** (`burndown-bad-remaining`, `burndown-negative`, `burndown-future`, `burndown-partial-ideal`): a remaining that is not a number or is negative leaves its day with no point and no number, only its label, and splits the line in two runs; an ideal that is not valid does the same to the dashed line.
    Days still to come (no `remaining`) are not plotted; their ideal values are drawn. In `burndown-partial-ideal` the ideal runs are days 1 and 2, day 4 alone (a short dash), and days 6 and 7.
-4. **The axis rule** (`burndown-large`, `burndown-zero`, `burndown-decimal`, `burndown-unit`): 1234 gives step 500 and maximum 1500; all zeros give step 1 and maximum 1 (the points lie on the bottom line); 0.3 gives step 0.1 and ticks `0, 0.1, 0.2, 0.3`. A unit is drawn as written at `(76, 104)`.
+4. **The axis rule** (`burndown-large`, `burndown-zero`, `burndown-decimal`, `burndown-unit`): 1234 gives step 500 and maximum 1500; all zeros give step 1 and maximum 1 (the points lie on the bottom line); 0.3 gives step 0.1 and ticks `0, 0.1, 0.2, 0.3`. A unit is drawn as written at `(76, 96)`.
 5. **Labels and gaps in the row** (`burndown-no-day`, `burndown-duplicate`, `burndown-empty`, `burndown-long-labels`): a day with no label has no label text; duplicate labels are both drawn. With no day the plot says `No days written` and the caption `0 days`.
    Twelve days make `W = 672`; a label longer than `slot − 4 = 52` is cut with `…`. **A note** (`burndown-note`) stands at `x = 380`. **The night theme** (`burndown-dark`): the same places.
 
@@ -120,5 +127,5 @@ All come from the conformance cases `burndown-*`, tested by `rendering-burndown.
 1. **Words in other languages.** `Remaining`, `Ideal`, `No days written` and the caption words (`n days`) are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has no general way to translate words drawn
    inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Definition of Done words and the earlier boards).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.
-3. **Points and numbers may touch.** A number is drawn above its point and is not moved away from the line or from a neighbour; with very close days or values, texts can overlap.
+3. **Numbers may touch the line or each other.** A number is drawn above its point; it keeps clear of the unit and of the tick labels (section 6) but is not moved away from the lines or from a neighbour, so with very close days or values, numbers can overlap each other.
 4. **Not in this version:** any forecast, velocity, trend or projection, a computed ideal line, scope-change markers, a burnup chart, several sprints on one chart, dates parsed from labels.
