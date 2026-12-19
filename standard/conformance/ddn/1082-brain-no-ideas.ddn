@@ -1,18 +1,22 @@
 version ddn-next-1
 
-element "conf::n1" as "note"
+element "conf::r1" as "container"
     with
-        id "conf::n1"
-        title "Nobody has written an idea yet"
+        id "conf::r1"
+        title "Round one"
+        metadata
+            x_brain
+                kind "round"
+        members
 
 view "view" as "brain.record@1"
     with
         id "view"
-        title "A record with a prompt and no idea is a warning: the header band and the caption only; the note is not an idea"
+        title "A record with a prompt and no idea is a warning (and so is its one empty round): the header band, the round heading alone and the caption"
         selection
             include
                 item
-                    id "conf::n1"
+                    id "conf::r1"
         projection
             options
                 prompt "How might we help patients remember their appointments?"
