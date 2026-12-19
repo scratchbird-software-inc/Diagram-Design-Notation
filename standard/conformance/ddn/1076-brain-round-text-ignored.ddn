@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round one"
+        metadata
+            x_brain
+                kind "round"
+        members
+            item
+                id "conf::a"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_brain
+                round "Some other round"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+                round "Some other round"
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "An idea inside a container ignores its own round text: it stands under the container heading and the other words are not drawn"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"

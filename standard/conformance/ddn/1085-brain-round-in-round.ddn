@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Outer round"
+        metadata
+            x_brain
+                kind "round"
+        members
+            item
+                id "conf::r2"
+            item
+                id "conf::a"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Inner round"
+        metadata
+            x_brain
+                kind "round"
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_brain
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "A round inside a round is an error: the inner round is drawn as a round of its own after the others, with its own ideas"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"

@@ -123,6 +123,9 @@ the `x_impact` metadata and the nine diagnostics.
 The [experiment record rules](EXP-RULES.md) specify `exp.record@1` (catalogue entry C028): hypotheses, experiments, criteria and observations, the decision badge,
 the `x_exp` metadata and the ten diagnostics.
 
+The [brainstorm record rules](BRAIN-RULES.md) specify `brain.record@1` (catalogue entry C030): the prompt, the rounds and idea cards, the `x_brain` metadata
+and the six diagnostics.
+
 ## Reading the codex
 
 A property is identified by **owner plus path**, not by its path alone. Each entry supplies its schema, default or absence rule, CSS eligibility, persistence class, meaning, version and provenance. Limits and enum values are in the referenced JSON Schema definition. Structured members, such as a column's `min_chars`, have their own index. A `literal` value may be omitted from source; an explicit equal value is still retained when saving. `absent` is a deliberate specification choice: no value or semantic assertion is manufactured. `context`, `generated` and `derived` identify the stated calculation instead of pretending there is one universal literal.

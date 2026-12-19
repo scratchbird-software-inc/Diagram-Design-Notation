@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_brain
+                contributor "Ana"
+                note "Quick to try"
+                status "kept"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Fridge magnet"
+        metadata
+            x_brain
+                status "parked"
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "One card with a status, a contributor and a note: the status word at the top, the idea, then the contributor and the note in small type; a card is as tall as the tallest card of its row"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"

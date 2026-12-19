@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_brain
+                round "Warm-up"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Fridge magnet"
+        metadata
+            x_brain
+                round "Second go"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Call them"
+        metadata
+            x_brain
+                round "Warm-up"
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "Ideas outside every container with the same round text stand together under a heading made of that text, in the order of first appearance, after the unlabelled block; an idea with no round text is in the unlabelled block"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"

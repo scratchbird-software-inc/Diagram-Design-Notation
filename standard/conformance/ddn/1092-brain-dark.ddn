@@ -1,0 +1,147 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text them"
+        metadata
+            x_brain
+                contributor "Ana"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Ask at the desk"
+        metadata
+            x_brain
+                contributor "Sam"
+                note "Quick to try"
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round 1: first ideas"
+        metadata
+            x_brain
+                kind "round"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+            item
+                id "conf::a4"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Send a text the day before"
+        metadata
+            x_brain
+                contributor "Ana"
+                status "kept"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Give a printed card at the desk"
+        metadata
+            x_brain
+                contributor "Sam"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Phone every patient"
+        metadata
+            x_brain
+                contributor "Lee"
+                note "Takes a lot of staff time"
+                status "parked"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Fridge magnet with the date"
+        metadata
+            x_brain
+                contributor "anonymous"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Round 2: building on round 1"
+        metadata
+            x_brain
+                kind "round"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+            item
+                id "conf::b3"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Let patients reply to the text to move the visit"
+        metadata
+            x_brain
+                contributor "Ana"
+                status "kept"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Put a map link in the text"
+        metadata
+            x_brain
+                contributor "Sam"
+
+element "conf::b3" as "object"
+    with
+        id "conf::b3"
+        title "Offer a lift for patients who cannot travel"
+        metadata
+            x_brain
+                contributor "Lee"
+                status "parked"
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "The brainstorm record under the night theme"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::b3"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        style
+            theme "night"
+        background
+            color "#ffffff"

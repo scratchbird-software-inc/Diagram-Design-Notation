@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Send every patient who has a visit booked in the next two weeks one short text the day before, with a link to move the visit if they cannot come"
+        metadata
+            x_brain
+                contributor "The whole front desk team and the practice manager"
+                note "Needs the phone numbers to be checked first, and a way to stop texts going to people who asked not to get them"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Fridge magnet"
+        metadata
+            x_brain
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "A long idea wraps at spaces inside its card; the cards of its row grow to the same height"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+                prompt "How might we help patients remember their appointments?"
+        background
+            color "#ffffff"

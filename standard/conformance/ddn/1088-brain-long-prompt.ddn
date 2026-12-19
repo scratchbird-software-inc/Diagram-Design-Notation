@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_brain
+                contributor "Ana"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_brain
+
+view "view" as "brain.record@1"
+    with
+        id "view"
+        title "A long prompt wraps at spaces inside the header band, which grows; the blocks start below it"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                prompt "Thinking about the patients who most often miss a booked visit without telling us, what could we change in the way we remind them, book them and follow them up, so that fewer visits are missed and more patients get seen when they need to be?"
+        background
+            color "#ffffff"
