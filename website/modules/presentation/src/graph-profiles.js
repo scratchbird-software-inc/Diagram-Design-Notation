@@ -17,6 +17,7 @@ import { computePdpc, pdpcCaption, pdpcFailureText } from '../../profiles/src/pd
 import { computeDd, ddCaption, ddPhaseName, ddKindName } from '../../profiles/src/dd.js';
 import { computeSmap, smapCaption, SMAP_NOTE, SMAP_PER_ROW } from '../../profiles/src/smap.js';
 import { computeScen, scenCaption } from '../../profiles/src/scen.js';
+import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText } from '../../profiles/src/exp.js';
 import { computeImpact, impactCaption, impactKindName, impactOwnerText, impactMeasureText, impactStatusText, impactEvidenceText, IMPACT_LEVELS } from '../../profiles/src/impact.js';
 import { computeOst, ostCaption, ostKindName, ostOwnerText, ostSourceText, ostEvidenceText, ostStatusText, ostResultText } from '../../profiles/src/ost.js';
 import { computeOkr, okrCaption, okrPeriodText, okrOwnerText, okrStatusText, okrProgressText } from '../../profiles/src/okr.js';
@@ -3136,6 +3137,142 @@ function impactMap(entries, all, frame, view) {
     return [...linkOut, ...out];
 }
 /**
+ * exp.record@1 (catalogue C028): one experiment record, a tree for each hypothesis: the hypothesis at the top, under it its experiments, and under each experiment its success criteria and
+ * its observations, one row for each step down. A decision is a badge on the hypothesis card, with its reason beneath. The kinds, the checks, the trees (each node under its first allowed parent) and the
+ * counts come from computeExp (the rules are in EXP-RULES.md). The nodes are objects with x_exp; the links are assoc connectors from the parent to the child. The places across
+ * the page come from the tree layout of the standard (rendering-layout.md, section 5: direction down, a cell as wide as the widest card, gap 24, each parent centred on its
+ * children); the rows are stacked by the arithmetic of rendering-experiment.md. Every authored text is drawn and a card grows to hold it. Every number is a fixed
+ * constant or the label estimate (graphLabelBounds), so each program can compute the same picture. Nothing here decides a hypothesis or says whether a criterion was met. Notes stand to the right.
+ */
+function expRecord(entries, all, frame, view) {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e) => object(metadata(e.definition.record, 'x_exp')), key = (e) => refKey(e.definition.ref);
+    const byKey = new Map(objects.map(n => [key(n), n]));
+    const ends = (edge) => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)]);
+    const result = computeExp(objects.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, note: x.note, owner: x.owner, decision: x.decision, reason: x.reason, status: x.status, method: x.method, date: x.date, source: x.source }; }), linkEnds.flatMap(([, p]) => p ? [{ from: key(p[0]), to: key(p[1]) }] : []));
+    const PAD = 10, MIN_W = 232, GAP = 24, LEVEL = 48, HEAD = 16, DETAIL = 14, BADGE_PAD = 6, BADGE_LINE = 14;
+    const KINDS = {
+        hypothesis: { size: 15, line: 19, minH: 56, weight: 700, stroke: '#1d4ed8', fill: '#eff6ff', width: 2.5 }, experiment: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#6d28d9', fill: '#f5f3ff', width: 1.5 },
+        criterion: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#0f766e', fill: '#f0fdfa', width: 1.5 }, observation: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#b45309', fill: '#fffbeb', width: 1.5 },
+        plain: { size: 14, line: 18, minH: 52, weight: 600, stroke: '#64748b', fill: '#ffffff', width: 1.5 }
+    };
+    const BADGES = { accept: { fill: '#dcfce7', stroke: '#15803d' }, reject: { fill: '#fee2e2', stroke: '#b91c1c' }, inconclusive: { fill: '#f1f5f9', stroke: '#64748b' } };
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', red = '#b91c1c';
+    const wordsOf = (text) => text.split(/\s+/).filter(Boolean);
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of wordsOf(text)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const placed = result.nodes.flatMap(node => {
+        const entry = byKey.get(node.key);
+        if (!entry)
+            return [];
+        const style = KINDS[node.kind || 'plain'];
+        // The details in a fixed order: every authored text is drawn, so that none is left out. The decision is a badge, drawn between the title and the details.
+        const details = [node.owner ? expOwnerText(node.owner) : '', node.method ? expMethodText(node.method) : '', node.status ? expStatusText(node.status) : '', node.date ? expDateText(node.date) : '', node.source ? expSourceText(node.source) : '', node.reason ? expReasonText(node.reason) : '', node.note].filter(Boolean);
+        const badgeText = node.decision ? expDecisionText(node.decision) : '';
+        // The card is MIN_W wide, or wider when one word of its text is wider than the space inside it (a word is never split).
+        const widest = Math.max(0, ...wordsOf(node.title).map(w => graphLabelBounds(w, 0, 0, style.size).width), ...details.flatMap(d => wordsOf(d).map(w => graphLabelBounds(w, 0, 0, 11).width)), ...wordsOf(badgeText).map(w => graphLabelBounds(w, 0, 0, 11).width + 2 * BADGE_PAD));
+        const width = Math.max(MIN_W, Math.ceil(widest) + 2 * PAD), limit = width - 2 * PAD;
+        const titleLines = wrap(node.title, limit, style.size), detailLines = details.flatMap(d => wrap(d, limit, 11)), head = node.kind ? HEAD : 0;
+        const badgeLines = badgeText ? wrap(badgeText, limit - 2 * BADGE_PAD, 11) : [];
+        const c = PAD + (head ? head + 2 : 0) + style.line * titleLines.length + (badgeLines.length ? 4 + 2 * BADGE_PAD + BADGE_LINE * badgeLines.length : 0) + (detailLines.length ? 4 + DETAIL * detailLines.length : 0) + PAD;
+        return [{ node, entry, style, titleLines, badgeLines, detailLines, head, width, height: Math.max(style.minH, c) }];
+    });
+    const out = [];
+    if (!placed.length) {
+        for (const e of edges)
+            out.push(e);
+        return [...out, ...notesIn];
+    }
+    const byNode = new Map(placed.map(p => [p.node.key, p]));
+    const cell = Math.max(...placed.map(p => p.width));
+    // The places across the page: the tree layout of the standard over the tree links (each node under its first allowed parent), the children in the order the links are written.
+    const treeLinks = [];
+    for (const [, pair] of linkEnds) {
+        if (!pair)
+            continue;
+        const a = key(pair[0]), z = key(pair[1]);
+        if (byNode.get(z)?.node.parent === a && !treeLinks.some(l => l.from === a && l.to === z))
+            treeLinks.push({ from: a, to: z });
+    }
+    const positions = graphLayout(placed.map(p => ({ id: p.node.key, bounds: { x: 0, y: 0, width: cell, height: 48 } })), treeLinks, { algorithm: 'tree', direction: 'down', gap: GAP, row_gap: 0 });
+    // The rows: row r starts LEVEL under the tallest card of row r - 1; the cards of a row are aligned at the top.
+    const top = frame.y + 64, rows = Math.max(...placed.map(p => p.node.depth)) + 1;
+    const rowHeight = Array.from({ length: rows }, (_, r) => Math.max(0, ...placed.filter(p => p.node.depth === r).map(p => p.height)));
+    const rowTop = [];
+    rowHeight.forEach((h, r) => rowTop.push(r ? rowTop[r - 1] + rowHeight[r - 1] + LEVEL : top));
+    const boxes = new Map();
+    for (const p of placed) {
+        const at = positions.get(p.node.key);
+        boxes.set(p.node.key, { x: frame.x + at.x + (cell - p.width) / 2, y: rowTop[p.node.depth], width: p.width, height: p.height });
+    }
+    const owner = placed[0].entry;
+    const centreOf = (b) => b.x + b.width / 2;
+    for (const p of placed) {
+        const { node, style } = p, b = boxes.get(node.key), tx = b.x + PAD;
+        const prims = [rounded(b, style.fill, style.stroke, 8, style.width, undefined)];
+        let c = b.y + PAD;
+        if (p.head) {
+            prims.push(label(expKindName(node.kind), tx, c + 11, 11, ink, { 'font-weight': 600, opacity: .75 }));
+            c += p.head + 2;
+        }
+        p.titleLines.forEach((l, i) => { if (l)
+            prims.push(label(l, tx, c + style.size + style.line * i, style.size, ink, { 'font-weight': style.weight })); });
+        c += style.line * p.titleLines.length;
+        if (p.badgeLines.length) {
+            const colours = BADGES[node.decision] ?? { fill: '#ffffff', stroke: '#64748b' }, badge = { x: tx, y: c + 4, width: Math.min(b.width - 2 * PAD, Math.ceil(Math.max(...p.badgeLines.map(l => graphLabelBounds(l, 0, 0, 11).width))) + 2 * BADGE_PAD), height: 2 * BADGE_PAD + BADGE_LINE * p.badgeLines.length };
+            prims.push(rounded(badge, colours.fill, colours.stroke, 6, 1, undefined));
+            p.badgeLines.forEach((l, i) => prims.push(label(l, badge.x + BADGE_PAD, badge.y + BADGE_PAD + 11 + BADGE_LINE * i, 11, ink, { 'font-weight': 700 })));
+            c += 4 + badge.height;
+        }
+        if (p.detailLines.length)
+            p.detailLines.forEach((l, i) => prims.push(label(l, tx, c + 4 + 11 + DETAIL * i, 11, ink, { opacity: .7 })));
+        const kindName = node.kind ? expKindName(node.kind) : 'Node';
+        const description = `${kindName}: ${node.title}` + (node.decision ? `, decision ${node.decision}` : '') + (node.reason ? `, reason ${node.reason}` : '') + (node.status ? `, status ${node.status}` : '') + (node.method ? `, method ${node.method}` : '') + (node.date ? `, date ${node.date}` : '') + (node.source ? `, source ${node.source}` : '') + (node.owner ? `, owner ${node.owner}` : '') + (node.note ? ': ' + node.note : '');
+        out.push(changed(p.entry, b, prims, description));
+    }
+    // The links: a tree link runs from the middle of the bottom of the parent down to a bar half a level under the tallest card of the parent's row, along the bar to the middle of the child, and down to the top of the child.
+    // A link the rules do not allow, a second parent, or one that closes a circle (reported as DDN-EXP-PARENT or DDN-EXP-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
+    const linkOut = [];
+    for (const [edge, pair] of linkEnds) {
+        const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
+        if (!pair || !a || !z)
+            continue;
+        const description = 'Link from ' + titleOf(pair[0].definition.record) + ' to ' + titleOf(pair[1].definition.record);
+        const sx = centreOf(a), sy = a.y + a.height, ex = centreOf(z);
+        if (byNode.get(key(pair[1]))?.node.parent === key(pair[0])) {
+            const bar = rowTop[byNode.get(key(pair[0])).node.depth] + rowHeight[byNode.get(key(pair[0])).node.depth] + LEVEL / 2;
+            linkOut.push(changed(edge, { x: Math.min(sx, ex), y: sy, width: Math.abs(ex - sx), height: z.y - sy }, [path(`M${sx},${sy}V${bar}H${ex}V${z.y}`, 'none', slate, 1.5)], description));
+        }
+        else
+            linkOut.push(changed(edge, { x: Math.min(sx, ex), y: Math.min(sy, z.y), width: Math.abs(ex - sx), height: Math.abs(z.y - sy) }, [line([sx, sy], [ex, z.y], red, 1.5, '4 3')], description));
+    }
+    const everyBox = [...boxes.values()], leftAll = Math.min(...everyBox.map(b => b.x)), rightAll = Math.max(...everyBox.map(b => b.x + b.width)), topAll = Math.min(...everyBox.map(b => b.y)), bottomAll = Math.max(...everyBox.map(b => b.y + b.height));
+    const caption = expCaption(result.hypotheses, result.experiments, result.criteria, result.observations), strip = { x: leftAll, y: bottomAll + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'exp-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = topAll;
+    for (const note of notesIn) {
+        const b = { x: rightAll + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...linkOut, ...out];
+}
+/**
  * backlog.list@1 (catalogues C040 and C041): one product backlog, a header band with the product goal (and the sprint goal), then the items in the order
  * written, drawn as numbered rows. Items with the same sprint name are drawn together under a heading with that name, the sprints in the order their names
  * first appear, followed by the items with no sprint under "Backlog"; rank numbers are the written positions. The groups, ranks and checks come from
@@ -5234,6 +5371,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(scenBoard(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'ost.tree@1')
         return { entries: resolvedText(ostTree(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'exp.record@1')
+        return { entries: resolvedText(expRecord(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'impact.map@1')
         return { entries: resolvedText(impactMap(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'okr.tree@1')
