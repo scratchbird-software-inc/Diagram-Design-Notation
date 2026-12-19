@@ -19,6 +19,7 @@ import { computeSmap, smapCaption, SMAP_NOTE, SMAP_PER_ROW } from '../../profile
 import { computeScen, scenCaption } from '../../profiles/src/scen.js';
 import { computeBrain, brainCaption, BRAIN_PER_ROW } from '../../profiles/src/brain.js';
 import { computeAffinity, affinityCaption, affinityCount, AFFINITY_PER_ROW } from '../../profiles/src/affinity.js';
+import { computeNgt, ngtCaption, ngtCount, ngtNumber, ngtPeople } from '../../profiles/src/ngt.js';
 import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText } from '../../profiles/src/exp.js';
 import { computeImpact, impactCaption, impactKindName, impactOwnerText, impactMeasureText, impactStatusText, impactEvidenceText, IMPACT_LEVELS } from '../../profiles/src/impact.js';
 import { computeOst, ostCaption, ostKindName, ostOwnerText, ostSourceText, ostEvidenceText, ostStatusText, ostResultText } from '../../profiles/src/ost.js';
@@ -2957,6 +2958,229 @@ function affinityRecord(entries, all, frame, view) {
     return [...blockOut, ...cardOut, captionOut, ...noteOut];
 }
 /**
+ * ngt.record@1 (catalogue C032): one nominal group technique record. A header band holds the question, the scale and the participants as written; under it the four phases stand left to
+ * right, each under its own heading: (1) the private lists, one small column for each participant, the ideas stacked in the order written; (2) the combined list, one card for each idea in the
+ * round-robin order, each with its number #n and its "By" line; (3) the clarification, a note beside each idea that has one; (4) the ranking, a table with a header row and one row for each
+ * combined idea, a column for each participant and a Total column holding the plain sum. The rows of the phases 2, 3 and 4 are as tall as the tallest of the three, so one idea reads straight
+ * across. The lists, the sums and the checks come from computeNgt (the rules are in NGT-RULES.md). All text is drawn: cards, columns and the band grow. Every number is a fixed constant or the
+ * label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-nominal-group.md. Notes stand to the right.
+ */
+function ngtRecord(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), listsIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n])), listByKey = new Map(listsIn.map(c => [key(c), c]));
+    const members = (e) => memberRecords(e, all).map(m => refKey(m.ref));
+    const result = computeNgt(listsIn.map(c => { const x = object(metadata(c.definition.record, 'x_ngt')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, members: members(c) }; }), objects.map(n => { const x = object(metadata(n.definition.record, 'x_ngt')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, by: x.by, clarification: x.clarification, ranks: x.ranks, members: members(n) }; }), options.question, options.ranking_scale);
+    const trimmed = (v) => typeof v === 'string' ? v.trim() : '', question = trimmed(options.question), scaleText = trimmed(options.ranking_scale), peopleText = trimmed(options.participants);
+    const LEFT = 32, TOP = 64, PAD = 12, GAP = 16, COL_GAP = 8, COL_PAD = 8, CARD_PAD = 8, ROW_GAP = 8, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, HEAD_LINE = 17, HEAD_SIZE = 13, PHASE = 12, PHASE_LINE = 16, PROMPT = 16, PROMPT_LINE = 20, MIN_ROW = 40, BLOCK_GAP = 16, CELL_PAD = 6;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8', amber = '#b45309', green = '#047857';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const whole = (text, size) => graphLabelBounds(text, 0, 0, size).width;
+    const out = [];
+    const owner = objects[0] ?? listsIn[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const detailsOf = (i) => [i.by ? 'By: ' + i.by : '', i.clarification ? 'Clarified: ' + i.clarification : '', i.ranks ? 'Ranks: ' + i.ranks : ''].filter(Boolean);
+    const byText = (who) => 'By: ' + who;
+    const cellTexts = result.ideas.map(i => result.participants.map(p => { const mine = i.ranks.filter(r => r.name.trim().toLowerCase().replace(/\s+/g, ' ') === p.trim().toLowerCase().replace(/\s+/g, ' ')); return mine.length ? mine.map(r => ngtNumber(r.value)).join(' + ') : '-'; }));
+    const totalTexts = result.ideas.map(i => i.total === undefined ? '-' : ngtNumber(i.total));
+    const hasPrivates = result.privates.length > 0, hasClar = result.ideas.some(i => i.clarification), hasTable = result.participants.length > 0;
+    // The widths: the private column, the combined card, the clarification note, the ranking columns.
+    let privW = 160;
+    for (const p of result.privates) {
+        privW = Math.max(privW, Math.ceil(widest(p.heading, HEAD_SIZE)) + 2 * COL_PAD);
+        for (const i of p.ideas)
+            for (const [text, size] of [[i.text, TITLE], ...detailsOf(i).map(d => [d, SMALL])])
+                privW = Math.max(privW, Math.ceil(widest(text, size)) + 2 * COL_PAD + 2 * CARD_PAD);
+    }
+    const numW = Math.max(34, Math.ceil(whole('#' + result.ideas.length, SMALL)) + 10);
+    let combW = 240;
+    for (const i of result.ideas)
+        for (const [text, size] of [[i.text, TITLE], ...(i.by ? [[byText(i.by), SMALL]] : [])])
+            combW = Math.max(combW, Math.ceil(widest(text, size)) + 2 * CARD_PAD + numW);
+    let clarW = 200;
+    for (const i of result.ideas)
+        if (i.clarification)
+            clarW = Math.max(clarW, Math.ceil(widest(i.clarification, SMALL)) + 2 * CARD_PAD);
+    const colW = result.participants.map((p, c) => Math.max(56, Math.ceil(Math.max(widest(p, SMALL), ...cellTexts.map(r => whole(r[c], TITLE)))) + 2 * CELL_PAD));
+    const totalW = Math.max(56, Math.ceil(Math.max(whole('Total', SMALL), ...totalTexts.map(t => whole(t, TITLE)))) + 2 * CELL_PAD);
+    const tableW = hasTable ? colW.reduce((a, b) => a + b, 0) + totalW : 0;
+    const privRegionW = hasPrivates ? result.privates.length * privW + (result.privates.length - 1) * COL_GAP : 0;
+    // The regions, left to right.
+    const left = frame.x + LEFT, top = frame.y + TOP;
+    let x = left;
+    const privX = x;
+    if (hasPrivates)
+        x += privRegionW + GAP;
+    const combX = x;
+    x += combW + GAP;
+    const clarX = x;
+    if (hasClar)
+        x += clarW + GAP;
+    const tableX = x;
+    if (hasTable)
+        x += tableW + GAP;
+    const contentW = x - GAP - left;
+    const phases = [];
+    if (hasPrivates)
+        phases.push(['1. Private idea capture', privX, privRegionW]);
+    phases.push(['2. Round-robin recording', combX, combW]);
+    if (hasClar)
+        phases.push(['3. Clarification', clarX, clarW]);
+    if (hasTable)
+        phases.push(['4. Individual ranking', tableX, tableW]);
+    // The header band: the question, then the scale and the participants as written.
+    const bandW = Math.max(contentW, 360), textLimit = bandW - 2 * PAD;
+    const questionLines = question ? wrap(question, textLimit, PROMPT) : [], scaleLines = scaleText ? wrap('Scale: ' + scaleText, textLimit, TITLE) : [], peopleLines = peopleText ? wrap('Participants: ' + peopleText, textLimit, TITLE) : [];
+    let y = top;
+    if (questionLines.length || scaleLines.length || peopleLines.length) {
+        const prims = [];
+        let cy = top + CARD_PAD;
+        const heightOf = CARD_PAD + (questionLines.length ? 16 + PROMPT_LINE * questionLines.length : 0) + (scaleLines.length ? 4 + TITLE_LINE * scaleLines.length : 0) + (peopleLines.length ? 4 + TITLE_LINE * peopleLines.length : 0) + CARD_PAD;
+        const b = { x: left, y: top, width: bandW, height: heightOf };
+        prims.push(rounded(b, '#eff6ff', blue, 8, 1.5));
+        if (questionLines.length) {
+            prims.push(label('Question', left + PAD, cy + SMALL, SMALL, ink, { 'font-weight': 600, opacity: .75 }));
+            cy += 16;
+            questionLines.forEach((l, j) => { if (l)
+                prims.push(label(l, left + PAD, cy + PROMPT + PROMPT_LINE * j, PROMPT, ink, { 'font-weight': 700 })); });
+            cy += PROMPT_LINE * questionLines.length;
+        }
+        if (scaleLines.length) {
+            scaleLines.forEach((l, j) => prims.push(label(l, left + PAD, cy + 4 + TITLE + TITLE_LINE * j, TITLE, ink)));
+            cy += 4 + TITLE_LINE * scaleLines.length;
+        }
+        if (peopleLines.length) {
+            peopleLines.forEach((l, j) => prims.push(label(l, left + PAD, cy + 4 + TITLE + TITLE_LINE * j, TITLE, ink)));
+            cy += 4 + TITLE_LINE * peopleLines.length;
+        }
+        out.push(mark(owner, view, 'ngt-question', b, prims, [question ? 'Question: ' + question : '', scaleText ? 'Scale: ' + scaleText : '', peopleText ? 'Participants: ' + peopleText : ''].filter(Boolean).join('. ')));
+        y = top + heightOf + BLOCK_GAP;
+    }
+    // The phase headings.
+    const phaseLines = phases.map(([text, , w]) => wrap(text, w, PHASE));
+    const phaseH = PHASE_LINE * Math.max(...phaseLines.map(l => l.length)) + 6;
+    phases.forEach(([text, px], i) => {
+        const lines = phaseLines[i], b = { x: px, y, width: phases[i][2], height: phaseH };
+        out.push(mark(owner, view, 'ngt-phase-' + i, b, lines.map((l, j) => label(l, px, y + PHASE + PHASE_LINE * j, PHASE, ink, { 'font-weight': 700 })), text));
+    });
+    const regionTop = y + phaseH;
+    // The private columns: the participant's name, the count, the cards stacked in the order written.
+    const privLayout = result.privates.map(p => {
+        const headLines = wrap(p.heading, privW - 2 * COL_PAD, HEAD_SIZE), cardsTop = COL_PAD + HEAD_LINE * headLines.length + 2 + SMALL_LINE + 8;
+        const cards = p.ideas.map(i => {
+            const titleLines = wrap(i.text, privW - 2 * COL_PAD - 2 * CARD_PAD, TITLE), detailLines = detailsOf(i).flatMap(d => wrap(d, privW - 2 * COL_PAD - 2 * CARD_PAD, SMALL));
+            return { idea: i, titleLines, detailLines, height: Math.max(32, 2 * CARD_PAD + TITLE_LINE * titleLines.length + (detailLines.length ? 2 + SMALL_LINE * detailLines.length : 0)) };
+        });
+        return { list: p, headLines, cardsTop, cards, height: cardsTop + cards.reduce((s, c) => s + c.height, 0) + ROW_GAP * Math.max(0, cards.length - 1) + COL_PAD };
+    });
+    const privH = Math.max(0, ...privLayout.map(l => l.height));
+    const listOut = [], cardOut = [], tableOut = [];
+    privLayout.forEach((layout, c) => {
+        const bb = { x: privX + c * (privW + COL_GAP), y: regionTop, width: privW, height: privH }, p = layout.list;
+        const prims = [rounded(bb, '#f8fafc', pale, 8, 1)];
+        layout.headLines.forEach((l, j) => { if (l)
+            prims.push(label(l, bb.x + COL_PAD, regionTop + COL_PAD + HEAD_SIZE + HEAD_LINE * j, HEAD_SIZE, ink, { 'font-weight': 600 })); });
+        prims.push(label(ngtCount(p.ideas.length), bb.x + COL_PAD, regionTop + COL_PAD + HEAD_LINE * layout.headLines.length + 2 + SMALL, SMALL, ink, { opacity: .75 }));
+        const description = `Private list ${c + 1} of ${result.privates.length}: ${p.heading}, ${ngtCount(p.ideas.length)}`, entry = listByKey.get(p.key);
+        listOut.push(entry ? changed(entry, bb, prims, description) : mark(owner, view, 'ngt-private-' + c, bb, prims, description));
+        let cy = regionTop + layout.cardsTop;
+        for (const card of layout.cards) {
+            const b = { x: bb.x + COL_PAD, y: cy, width: privW - 2 * COL_PAD, height: card.height };
+            cy += card.height + ROW_GAP;
+            const e = byKey.get(card.idea.key);
+            if (!e)
+                continue;
+            const q = [rounded(b, '#ffffff', line_, 6, 1)];
+            card.titleLines.forEach((l, j) => { if (l)
+                q.push(label(l, b.x + CARD_PAD, b.y + CARD_PAD + TITLE + TITLE_LINE * j, TITLE, ink)); });
+            card.detailLines.forEach((l, j) => q.push(label(l, b.x + CARD_PAD, b.y + CARD_PAD + TITLE_LINE * card.titleLines.length + 2 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .7 })));
+            cardOut.push(changed(e, b, q, `Private idea of ${p.heading}: ${card.idea.text}`));
+        }
+    });
+    // The table header.
+    const headLinesOf = result.participants.map((p, c) => wrap(p, colW[c] - 2 * CELL_PAD, SMALL).concat([]));
+    const headRowH = hasTable ? Math.max(30, 2 * CELL_PAD + SMALL_LINE * Math.max(1, ...headLinesOf.map(l => l.length))) : 0;
+    if (hasTable) {
+        const prims = [];
+        let cx = tableX;
+        result.participants.forEach((p, c) => {
+            const b = { x: cx, y: regionTop, width: colW[c], height: headRowH };
+            prims.push(rounded(b, '#f1f5f9', pale, 4, 1));
+            headLinesOf[c].forEach((l, j) => { if (l)
+                prims.push(label(l, cx + colW[c] / 2, regionTop + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' })); });
+            cx += colW[c];
+        });
+        const tb = { x: cx, y: regionTop, width: totalW, height: headRowH };
+        prims.push(rounded(tb, '#f1f5f9', pale, 4, 1), label('Total', cx + totalW / 2, regionTop + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' }));
+        tableOut.push(mark(owner, view, 'ngt-rank-head', { x: tableX, y: regionTop, width: tableW, height: headRowH }, prims, 'Ranking columns: ' + [...result.participants, 'Total'].join(', ')));
+    }
+    // The rows: the combined card, its clarification and its row of the table, as tall as the tallest of the three.
+    let ry = regionTop + (hasTable ? headRowH + ROW_GAP : 0), rowsBottom = regionTop;
+    result.ideas.forEach((idea, j) => {
+        const titleLines = wrap(idea.text, combW - 2 * CARD_PAD - numW, TITLE), byLines = idea.by ? wrap(byText(idea.by), combW - 2 * CARD_PAD - numW, SMALL) : [];
+        const clarLines = idea.clarification ? wrap(idea.clarification, clarW - 2 * CARD_PAD, SMALL) : [];
+        const cardH = 2 * CARD_PAD + TITLE_LINE * titleLines.length + (byLines.length ? 2 + SMALL_LINE * byLines.length : 0), clarH = clarLines.length ? 2 * CARD_PAD + SMALL_LINE * clarLines.length : 0;
+        const height = Math.max(MIN_ROW, cardH, clarH);
+        const b = { x: combX, y: ry, width: combW, height }, e = byKey.get(idea.key);
+        if (e) {
+            const p = [rounded(b, '#fffbeb', amber, 6, 1.5), label('#' + idea.number, b.x + CARD_PAD, b.y + CARD_PAD + SMALL, SMALL, ink, { 'font-weight': 700, opacity: .75 })];
+            titleLines.forEach((l, k) => { if (l)
+                p.push(label(l, b.x + CARD_PAD + numW, b.y + CARD_PAD + TITLE + TITLE_LINE * k, TITLE, ink)); });
+            byLines.forEach((l, k) => p.push(label(l, b.x + CARD_PAD + numW, b.y + CARD_PAD + TITLE_LINE * titleLines.length + 2 + SMALL + SMALL_LINE * k, SMALL, ink, { opacity: .7 })));
+            cardOut.push(changed(e, b, p, `Idea #${idea.number}: ${[idea.text, idea.by ? byText(idea.by) : ''].filter(Boolean).join(', ')}`));
+        }
+        if (clarLines.length) {
+            const cb = { x: clarX, y: ry, width: clarW, height }, p = [rounded(cb, '#ecfdf5', green, 6, 1)];
+            clarLines.forEach((l, k) => { if (l)
+                p.push(label(l, cb.x + CARD_PAD, cb.y + CARD_PAD + SMALL + SMALL_LINE * k, SMALL, ink)); });
+            tableOut.push(mark(owner, view, 'ngt-clarification-' + j, cb, p, `Clarification of idea #${idea.number}: ${idea.clarification}`));
+        }
+        if (hasTable) {
+            const p = [];
+            let cx = tableX;
+            result.participants.forEach((_, c) => {
+                const cb = { x: cx, y: ry, width: colW[c], height }, text = cellTexts[j][c];
+                p.push(rounded(cb, '#ffffff', pale, 4, 1), label(text, cx + colW[c] / 2, ry + height / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', ...(text === '-' ? { opacity: .7 } : {}) }));
+                cx += colW[c];
+            });
+            const text = totalTexts[j];
+            p.push(rounded({ x: cx, y: ry, width: totalW, height }, '#f1f5f9', pale, 4, 1), label(text, cx + totalW / 2, ry + height / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700, ...(text === '-' ? { opacity: .7 } : {}) }));
+            const said = result.participants.map((n, c) => `${n} ${cellTexts[j][c]}`).join(', ');
+            tableOut.push(mark(owner, view, 'ngt-rank-' + j, { x: tableX, y: ry, width: tableW, height }, p, `Ranks of idea #${idea.number}: ${said}; total ${text}`));
+        }
+        ry += height + ROW_GAP;
+        rowsBottom = ry - ROW_GAP;
+    });
+    const bottom = Math.max(rowsBottom, regionTop + privH), right = left + Math.max(bandW, contentW);
+    const caption = ngtCaption(ngtPeople(result), result.ideas.length, result.ideas.filter(i => i.ranks.length).length), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'ngt-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const noteOut = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...listOut, ...cardOut, ...tableOut, captionOut, ...noteOut];
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -5593,6 +5817,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(ostTree(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'affinity.record@1')
         return { entries: resolvedText(affinityRecord(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'ngt.record@1')
+        return { entries: resolvedText(ngtRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')
         return { entries: resolvedText(brainRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'exp.record@1')
