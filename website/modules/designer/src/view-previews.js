@@ -101,6 +101,7 @@ const profiles = {
     'impact.map@1': ['impact'],
     'exp.record@1': ['exp'],
     'brain.record@1': ['brain'],
+    'affinity.record@1': ['affinity'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -685,6 +686,12 @@ function preview(document, example) {
             rect(2, 42, 78, 22, colours[1], 3);
             [6, 30, 54].forEach(x => { rect(x, 19, 20, 16, colours[2], 2); });
             [6, 30].forEach(x => { rect(x, 45, 20, 16, colours[3], 2); });
+            break;
+        }
+        case 'affinity': {
+            [2, 44].forEach((x, i) => { rect(x, 2, 36, 62, colours[1], 3); rect(x + 4, 6, 28, 8, colours[0], 2); rect(x + 4, 18, 28, 12, colours[2], 2); rect(x + 4, 34, 28, 12, colours[3], 2); if (i === 0)
+                rect(x + 4, 50, 28, 10, colours[2], 2); });
+            line(40, 24, 44, 24, muted, 1);
             break;
         }
         case 'backlog': {
