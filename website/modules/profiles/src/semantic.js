@@ -22,6 +22,7 @@ import { computeImpact } from './impact.js';
 import { computeExp } from './exp.js';
 import { computeBrain } from './brain.js';
 import { computeAffinity } from './affinity.js';
+import { computeNgt } from './ngt.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
 import { computeScen } from './scen.js';
@@ -777,6 +778,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const ideas = nodes.filter(n => role(n) === 'object'), rounds = nodes.filter(n => role(n) === 'container');
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeBrain(rounds.map(c => { const x = object(meta(c, 'x_brain')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, members: membersOf(c) }; }), ideas.map(n => { const x = object(meta(n, 'x_brain')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, contributor: x.contributor, round: x.round, note: x.note, status: x.status, members: membersOf(n) }; }), getPath(view.record, 'projection.options.prompt'));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'ngt.record@1') {
+        // The kind of a private list and of an idea (a wrong word is an error; a missing kind is accepted), no list inside a list or an idea, no idea inside an idea (errors); a ranks part that does not read as name:number or whose number is not finite (an error), a participant named twice in one idea (a warning), a participant who ranked only some of the ideas, a combined idea in no private list and a record with no combined idea (warnings); a missing question, and ranks with no ranking_scale, are warnings while drafting and errors in a review (the checks are in ngt.ts). Nothing here interprets the scale, orders or ranks an idea or names a winner.
+        const ideas = nodes.filter(n => role(n) === 'object'), lists = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeNgt(lists.map(c => { const x = object(meta(c, 'x_ngt')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, members: membersOf(c) }; }), ideas.map(n => { const x = object(meta(n, 'x_ngt')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, by: x.by, clarification: x.clarification, ranks: x.ranks, members: membersOf(n) }; }), getPath(view.record, 'projection.options.question'), getPath(view.record, 'projection.options.ranking_scale'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
