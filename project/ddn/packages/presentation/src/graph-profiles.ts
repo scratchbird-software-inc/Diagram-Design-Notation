@@ -2348,8 +2348,8 @@ function adrLog(entries: readonly ProjectedRecord[], all: readonly LocatedRecord
     const PAD = 12, CARD_PAD = 8, CARD_MIN = 520, CARD_GAP = 16, CHIP_H = 20, CHIP_GAP = 10, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, TITLE = 14, TITLE_LINE = 18, NUM = 13, NUM_LINE = 17, BULLET = 14, SECTION_GAP = 8, MIN_CARD = 40;
     const LANE0 = 16, LANE_STEP = 22, BADGE_R = 9, HEAD = 10, HEAD_HALF = 4, LIST_LINE = 17, LIST_GAP = 6, LIST_INDENT = 28, LIST_SIZE = 13;
     const ink = '#1e293b', slate = '#64748b', label_ = '#475569', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
-    // The chip of each status word: fill and outline (the outline is saturated so that the chip is seen on any background); any other word has a plain chip.
-    const chips: Record<string, readonly [string, string]> = { proposed: ['#fde68a', '#b45309'], accepted: ['#bbf7d0', '#15803d'], rejected: ['#fecaca', '#b91c1c'], deprecated: ['#e2e8f0', '#475569'], superseded: ['#ddd6fe', '#6d28d9'] };
+    // The chip of each status word: a white chip (the night theme turns it into the surface colour, and the word takes the ink of the theme) with an outline and a dot of one mid-tone colour that is seen on both a light and a dark surface; any other word has a grey chip.
+    const chips: Record<string, string> = { proposed: '#d97706', accepted: '#16a34a', rejected: '#dc2626', deprecated: '#94a3b8', superseded: '#8b5cf6' };
     const wrap = (text: string, limit: number, size: number): string[] => {
         const lines: string[] = []; let current = '';
         for (const word of text.split(/\s+/).filter(Boolean)) {
@@ -2364,7 +2364,7 @@ function adrLog(entries: readonly ProjectedRecord[], all: readonly LocatedRecord
     const owner = objects[0] ?? nodes[0];
     if (!owner) return out;
     const records = result.records, left = frame.x + 32, top = frame.y + 64;
-    const chipW = (status: string) => status ? Math.ceil(graphLabelBounds(status, 0, 0, SMALL).width) + 16 : 0;
+    const chipW = (status: string) => status ? Math.ceil(graphLabelBounds(status, 0, 0, SMALL).width) + 26 : 0;
     const sections = (r: (typeof records)[number]) => ([['Context', r.context], ['Decision', r.decision], ['Alternatives', ''], ['Rationale', r.rationale], ['Consequences', r.consequences]] as const).filter(([n, t]) => n === 'Alternatives' ? r.alternatives.length : t);
     // The width of every card: at least 520, or more when one word of any card needs it.
     const need = (r: (typeof records)[number]) => Math.max(chipW(r.status) + (r.status ? CHIP_GAP : 0) + widest(r.number, NUM), widest(r.title, TITLE), widest(r.date, TEXT), widest(r.context, TEXT), widest(r.decision, TEXT), widest(r.rationale, TEXT), widest(r.consequences, TEXT), ...r.alternatives.map(a => BULLET + widest(a, TEXT)), 90) + 2 * PAD;
@@ -2390,7 +2390,7 @@ function adrLog(entries: readonly ProjectedRecord[], all: readonly LocatedRecord
         const numLines = r.number ? wrap(r.number, textW - ox, NUM) : [], titleLines = r.title ? wrap(r.title, textW, TITLE) : [], dateLines = r.date ? wrap(r.date, textW, TEXT) : [];
         const headH = Math.max(cw ? CHIP_H : 0, NUM_LINE * numLines.length);
         let cy = y + PAD; const body: Primitive[] = [];
-        if (cw) { const [fill, stroke] = chips[r.status] ?? ['#f1f5f9', '#94a3b8']; body.push(rounded({ x: x0, y: cy, width: cw, height: CHIP_H }, fill, stroke, 10, 1.5), label(r.status, x0 + 8, cy + 14, SMALL, ink, { 'font-weight': 700 })); }
+        if (cw) { const colour = chips[r.status] ?? '#94a3b8'; body.push(rounded({ x: x0, y: cy, width: cw, height: CHIP_H }, '#ffffff', colour, 10, 1.5), oval({ x: x0 + 6, y: cy + 6, width: 8, height: 8 }, colour, colour, 1), label(r.status, x0 + 18, cy + 14, SMALL, ink, { 'font-weight': 700 })); }
         numLines.forEach((l, j) => body.push(label(l, x0 + ox, cy + 15 + NUM_LINE * j, NUM, ink, { 'font-weight': 700 })));
         cy += headH;
         if (titleLines.length) { cy += headH ? 6 : 0; titleLines.forEach((l, j) => body.push(label(l, x0, cy + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 600 }))); cy += TITLE_LINE * titleLines.length; }
@@ -2399,7 +2399,7 @@ function adrLog(entries: readonly ProjectedRecord[], all: readonly LocatedRecord
             cy += cy > y + PAD ? SECTION_GAP : 0;
             body.push(label(name, x0, cy + SMALL, SMALL, label_, { 'font-weight': 700 })); cy += SMALL_LINE;
             if (name === 'Alternatives') {
-                r.alternatives.forEach(a => { wrap(a, textW - BULLET, TEXT).forEach((l, j) => { if (!j) body.push(oval({ x: x0 + 1.5, y: cy + TEXT - 8.5, width: 5, height: 5 }, ink, ink, 1)); body.push(label(l, x0 + BULLET, cy + TEXT, TEXT, ink)); cy += LINE; }); });
+                r.alternatives.forEach(a => { wrap(a, textW - BULLET, TEXT).forEach((l, j) => { if (!j) body.push(oval({ x: x0 + 1.5, y: cy + TEXT - 8.5, width: 5, height: 5 }, line_, line_, 1)); body.push(label(l, x0 + BULLET, cy + TEXT, TEXT, ink)); cy += LINE; }); });
             } else { wrap(text, textW, TEXT).forEach(l => { body.push(label(l, x0, cy + TEXT, TEXT, ink)); cy += LINE; }); }
         }
         const height = Math.max(cy + PAD - y, MIN_CARD), b = { x: cardX, y, width: cardW, height };
