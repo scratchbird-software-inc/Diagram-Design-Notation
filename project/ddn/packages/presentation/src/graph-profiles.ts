@@ -25,6 +25,7 @@ import { computeAffinity, affinityCaption, affinityCount, AFFINITY_PER_ROW } fro
 import { computeNgt, ngtCaption, ngtCount, ngtNumber, ngtPeople } from '../../profiles/src/ngt.js';
 import { computeOoo, oooCaption, oooStageName } from '../../profiles/src/ooo.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
+import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
 import { computeMvote, mvoteCaption, mvoteItemCount, mvoteVoterCount, mvoteNumber } from '../../profiles/src/mvote.js';
 import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText, type ExpKind } from '../../profiles/src/exp.js';
@@ -3247,6 +3248,152 @@ function mvoteRecord(entries: readonly ProjectedRecord[], all: readonly LocatedR
     return [...out, ...panelOut, ...cellOut, captionOut, ...noteOut];
 }
 /**
+ * kano.model@1 (catalogue C068): one Kano model record. At the top the author's classification table (kano_table) stands as a 5 x 5 grid (the functional answers as rows, the dysfunctional answers as columns,
+ * both in the fixed order like, expect, neutral, tolerate, dislike, the category word in each cell the author wrote and a blank cell for each cell not written), then a key of the six category colours.
+ * Under it each feature stands as a panel in the order written: its name and note, a stacked horizontal bar of its six category counts (the categories in the fixed order, segments of zero omitted, all bars on one
+ * scale, no segment narrower than the minimum), the six counts written as text under the bar, the number of responses, the most common category and the list of the who and note texts. The responses are
+ * not drawn one by one except as counts. The categories, the counts and the checks come from computeKano (the rules are in KANO-RULES.md). All text is drawn: what has no place in the picture is drawn as written
+ * under the panels. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-kano.md. Notes stand to the right.
+ */
+function kanoModel(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), featuresIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), featureByKey = new Map(featuresIn.map(c => [key(c), c] as const));
+    const members = (e: ProjectedRecord) => memberRecords(e, all).map(m => refKey(m.ref));
+    const result = computeKano(featuresIn.map(c => { const x = object(metadata(c.definition.record, 'x_kano')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, note: x.note, members: members(c) }; }),
+        objects.map(n => { const x = object(metadata(n.definition.record, 'x_kano')); return { key: key(n), title: typeof n.definition.record.title === 'string' ? n.definition.record.title : '', kind: x.kind, functional: x.functional, dysfunctional: x.dysfunctional, who: x.who, note: x.note, members: members(n) }; }), options.kano_table);
+    const LEFT = 32, TOP = 64, PAD = 8, CELL_PAD = 6, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, BLOCK_GAP = 16, COL_GAP = 16, NAME_MIN = 180, BAR_W = 360, BAR_H = 24, MIN_SEG = 24, HEAD_H = 40, ROW_H = 28, MIN_COL = 64, SWATCH = 12, INFO_MIN = 96;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1';
+    // The colour of each category: a strong outline colour (kept by the dark theme) and a pale fill (mapped to the theme's background by the dark theme; the number and the words are text and take the theme's ink).
+    const strong = ['#15803d', '#1d4ed8', '#b91c1c', '#64748b', '#a16207', '#7e22ce'], tint = ['#dcfce7', '#eff6ff', '#fef2f2', '#f1f5f9', '#fef3c7', '#f5f3ff'];
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const whole = (text: string, size: number) => graphLabelBounds(text, 0, 0, size).width;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? featuresIn[0] ?? nodes[0];
+    if (!owner) return out;
+    const features = result.features, table = result.table;
+    // The table: a corner cell, the five answers as column heads and as row heads, 25 cells.
+    const answers = KANO_ANSWERS, left = frame.x + LEFT, top = frame.y + TOP;
+    const rowHeadW = Math.ceil(Math.max(whole('Dysfunctional', SMALL), ...answers.map(a => whole(a, SMALL)))) + 2 * CELL_PAD;
+    const colW = Math.max(MIN_COL, Math.ceil(Math.max(...KANO_CATEGORIES.map(c => whole(c, SMALL)), ...answers.map(a => whole(a, SMALL)))) + 2 * CELL_PAD);
+    const tableW = rowHeadW + 5 * colW, gridH = HEAD_H + 5 * ROW_H;
+    const countsOf = (f: (typeof features)[number]) => f.counts.map((c, i) => `${KANO_CATEGORIES[i]} ${c}`).join(', ');
+    const classifiedOf = (f: (typeof features)[number]) => f.counts.reduce((a, b) => a + b, 0);
+    const maxN = Math.max(0, ...features.map(f => f.responses.length)), unit = maxN ? BAR_W / maxN : 0;
+    // The segments of every bar: the width of a segment is the larger of the minimum and count x unit; the minimum also holds the digits of the number.
+    const segmentsOf = (f: (typeof features)[number]) => { let x = 0; return f.counts.flatMap((c, i) => { if (!c) return []; const w = Math.max(MIN_SEG, Math.ceil(whole(String(c), SMALL)) + 8, c * unit), s = { i, c, x, w }; x += w; return [s]; }); };
+    const segs = features.map(segmentsOf), barLen = segs.map(s => s.reduce((a, b) => a + b.w, 0));
+    const barArea = Math.max(BAR_W, ...barLen);
+    const nameW = Math.max(NAME_MIN, Math.ceil(Math.max(0, ...features.map(f => Math.max(widest(f.title, TITLE), widest(f.note, SMALL), widest(f.badKind ? 'Kind not read: ' + f.badKind : '', SMALL))))));
+    const countText = (n: number) => `${n} ${n === 1 ? 'response' : 'responses'}`, unclassifiedOf = (f: (typeof features)[number]) => f.responses.length - classifiedOf(f);
+    const infoLines = (f: (typeof features)[number]) => [countText(f.responses.length), f.mostCommon, ...(unclassifiedOf(f) ? [`not classified: ${unclassifiedOf(f)}`] : [])];
+    const infoW = Math.max(INFO_MIN, Math.ceil(Math.max(0, ...features.flatMap(f => infoLines(f).map((l, j) => whole(l, j === 2 ? SMALL : TITLE))))));
+    const panelW = PAD + nameW + COL_GAP + barArea + COL_GAP + infoW + PAD, contentW = Math.max(tableW, panelW), textLimit = Math.max(contentW, 360);
+    const cellOut: ProjectedRecord[] = [], panelOut: ProjectedRecord[] = [];
+    // The heading and the grid.
+    const headLines = [...wrap('Classification table', textLimit, TITLE), ...wrap(table.written ? 'Rows: the functional answer (how it feels if the feature is present). Columns: the dysfunctional answer (how it feels if the feature is absent).' : 'No kano_table is written, so no cell is filled. Rows: the functional answer. Columns: the dysfunctional answer.', textLimit, SMALL)];
+    const headTitleLines = wrap('Classification table', textLimit, TITLE).length;
+    const headH = TITLE_LINE * headTitleLines + SMALL_LINE * (headLines.length - headTitleLines);
+    const hp: Primitive[] = headLines.map((l, j) => j < headTitleLines ? label(l, left, top + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 }) : label(l, left, top + TITLE_LINE * headTitleLines + SMALL + SMALL_LINE * (j - headTitleLines), SMALL, ink, { opacity: .8 }));
+    cellOut.push(mark(owner, view, 'kano-heading', { x: left, y: top, width: textLimit, height: headH }, hp, headLines.join(' ')));
+    const gridTop = top + headH + 8, gp: Primitive[] = [];
+    const cell = (x: number, y: number, w: number, h: number, fill: string) => rounded({ x, y, width: w, height: h }, fill, pale, 4, 1);
+    gp.push(cell(left, gridTop, rowHeadW, HEAD_H, '#f1f5f9'), label('Dysfunctional', left + rowHeadW - CELL_PAD, gridTop + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'end' }), label('Functional', left + CELL_PAD, gridTop + HEAD_H - CELL_PAD - 2, SMALL, ink, { 'font-weight': 700 }));
+    answers.forEach((a, c) => gp.push(cell(left + rowHeadW + c * colW, gridTop, colW, HEAD_H, '#f1f5f9'), label(a, left + rowHeadW + c * colW + colW / 2, gridTop + HEAD_H / 2 + SMALL / 3, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' })));
+    const written: string[] = [];
+    answers.forEach((f, r) => {
+        const y = gridTop + HEAD_H + r * ROW_H;
+        gp.push(cell(left, y, rowHeadW, ROW_H, '#f1f5f9'), label(f, left + CELL_PAD, y + ROW_H / 2 + SMALL / 3, SMALL, ink, { 'font-weight': 700 }));
+        answers.forEach((d, c) => {
+            const category = table.cells.get(f + '/' + d), at = category ? KANO_CATEGORIES.indexOf(category as (typeof KANO_CATEGORIES)[number]) : -1, x = left + rowHeadW + c * colW;
+            gp.push(cell(x, y, colW, ROW_H, at >= 0 ? tint[at]! : '#ffffff'));
+            if (at >= 0) { gp.push(label(category!, x + colW / 2, y + ROW_H / 2 + SMALL / 3, SMALL, ink, { 'text-anchor': 'middle' })); written.push(`${f}/${d} ${category}`); }
+        });
+    });
+    cellOut.push(mark(owner, view, 'kano-table', { x: left, y: gridTop, width: tableW, height: gridH }, gp, 'Classification table: ' + (written.join(', ') || 'no cell written')));
+    // The key: a swatch and the word of each category, in the fixed order, wrapped at the text limit.
+    const keyTop = gridTop + gridH + BLOCK_GAP, kp: Primitive[] = [];
+    let kx = left + whole('Bar colours, in this order:', SMALL) + 8, ky = keyTop;
+    kp.push(label('Bar colours, in this order:', left, ky + SMALL, SMALL, ink, { opacity: .8 }));
+    KANO_CATEGORIES.forEach((c, i) => {
+        const w = SWATCH + 4 + whole(c, SMALL);
+        if (kx + w > left + textLimit && kx > left) { kx = left; ky += SMALL_LINE + 4; }
+        kp.push(box({ x: kx, y: ky + SMALL - SWATCH + 2, width: SWATCH, height: SWATCH }, tint[i]!, strong[i]!, 2), label(c, kx + SWATCH + 4, ky + SMALL, SMALL, ink));
+        kx += w + 14;
+    });
+    const keyLines = wrap(`Each bar counts the responses of a feature in these categories, left to right; a category with no response is left out of the bar. A segment is at least ${MIN_SEG} wide. All bars use one scale: the feature with the most responses is ${BAR_W} wide.`, textLimit, SMALL);
+    const keyNoteTop = ky + SMALL_LINE + 6;
+    keyLines.forEach((l, j) => kp.push(label(l, left, keyNoteTop + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })));
+    const keyH = keyNoteTop + SMALL_LINE * keyLines.length - keyTop;
+    cellOut.push(mark(owner, view, 'kano-key', { x: left, y: keyTop, width: textLimit, height: keyH }, kp, 'Bar colours in order: ' + KANO_CATEGORIES.join(', ')));
+    // The panels.
+    let y = keyTop + keyH + BLOCK_GAP, bottom = y - BLOCK_GAP;
+    features.forEach((f, k) => {
+        const nameLines = f.title ? wrap(f.title, nameW, TITLE) : [], noteLines = f.note ? wrap(f.note, nameW, SMALL) : [], kindLines = f.badKind ? wrap('Kind not read: ' + f.badKind, nameW, SMALL) : [];
+        const leftH = TITLE_LINE * nameLines.length + (noteLines.length || kindLines.length ? 4 : 0) + SMALL_LINE * (noteLines.length + kindLines.length);
+        const countLines = wrap(countsOf(f), barArea, SMALL), midH = BAR_H + 6 + SMALL_LINE * countLines.length, info = infoLines(f), rightH = TITLE_LINE * Math.min(2, info.length) + (info.length > 2 ? SMALL_LINE : 0);
+        const topH = Math.max(leftH, midH, rightH, BAR_H);
+        const listLines = f.responses.flatMap(r => {
+            const lines: string[] = [];
+            if (r.category === undefined) lines.push(...wrap(`Not classified, ${r.who || r.title || 'a response'}: ${r.functional || '-'}/${r.dysfunctional || '-'}`, panelW - 2 * PAD, SMALL));
+            const text = [r.title, [r.who, r.note].filter(Boolean).join(': ')].filter(Boolean).join(' - ');
+            if (text) lines.push(...wrap(text, panelW - 2 * PAD, SMALL));
+            return lines;
+        });
+        const panelH = PAD + topH + (listLines.length ? 8 + SMALL_LINE * listLines.length : 0) + PAD, pb = { x: left, y, width: panelW, height: panelH };
+        const barX = left + PAD + nameW + COL_GAP, infoX = barX + barArea + COL_GAP, ty = y + PAD;
+        const prims: Primitive[] = [rounded(pb, '#f8fafc', pale, 8, 1)];
+        nameLines.forEach((l, j) => { if (l) prims.push(label(l, left + PAD, ty + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 })); });
+        [...noteLines, ...kindLines].forEach((l, j) => { if (l) prims.push(label(l, left + PAD, ty + TITLE_LINE * nameLines.length + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })); });
+        countLines.forEach((l, j) => prims.push(label(l, barX, ty + BAR_H + 6 + SMALL + SMALL_LINE * j, SMALL, ink)));
+        info.forEach((l, j) => prims.push(j < 2 ? label(l, infoX, ty + TITLE + TITLE_LINE * j, TITLE, ink, j === 0 ? { 'font-weight': 700 } : {}) : label(l, infoX, ty + TITLE_LINE * 2 + SMALL, SMALL, ink, { opacity: .8 })));
+        listLines.forEach((l, j) => prims.push(label(l, left + PAD, ty + topH + 8 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })));
+        const entry = featureByKey.get(f.key), description = `Feature ${k + 1} of ${features.length}: ${f.title || '-'}, ${countText(f.responses.length)}, ${f.mostCommon}`;
+        panelOut.push(entry ? changed(entry, pb, prims, description) : mark(owner, view, 'kano-feature-' + k, pb, prims, description));
+        // The bar: one segment for each category with a response, the number inside, and a short rule at its start so that an empty bar still shows where it begins.
+        const bp: Primitive[] = [line([barX, ty], [barX, ty + BAR_H], line_, 1)];
+        segs[k]!.forEach(s => {
+            bp.push(box({ x: barX + s.x, y: ty, width: s.w, height: BAR_H }, tint[s.i]!, strong[s.i]!, 2), label(String(s.c), barX + s.x + s.w / 2, ty + BAR_H / 2 + SMALL / 3, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' }));
+        });
+        cellOut.push(mark(owner, view, 'kano-bar-' + k, { x: barX, y: ty, width: Math.max(1, barLen[k]!), height: BAR_H }, bp, `Bar of ${f.title || '-'}: ${countsOf(f)}`));
+        y += panelH + BLOCK_GAP; bottom = y - BLOCK_GAP;
+    });
+    // What has no place in the picture, as written.
+    const title_ = (t: string) => t || '-', extra: string[] = [];
+    for (const part of table.bad) extra.push(...wrap(`Table part not read: ${part}`, textLimit, SMALL));
+    for (const part of table.repeated) extra.push(...wrap(`Table cell written twice, not used: ${part}`, textLimit, SMALL));
+    for (const r of result.outside) extra.push(...wrap(`Outside every feature, ${[r.title, [r.who, r.note].filter(Boolean).join(': ')].filter(Boolean).join(' - ') || '-'}: ${r.functional || '-'}/${r.dysfunctional || '-'}`, textLimit, SMALL));
+    for (const o of result.other) extra.push(...wrap(`Not a response, ${title_(o.title)}: kind ${o.kind}`, textLimit, SMALL));
+    if (extra.length) {
+        const ey = bottom + BLOCK_GAP;
+        cellOut.push(mark(owner, view, 'kano-extra', { x: left, y: ey, width: textLimit, height: SMALL_LINE * extra.length }, extra.map((l, j) => label(l, left, ey + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })), extra.join(' ')));
+        bottom = ey + SMALL_LINE * extra.length;
+    }
+    const right = left + Math.max(contentW, textLimit);
+    const caption = kanoCaption(features.length, features.reduce((a, f) => a + f.responses.length, 0)), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'kano-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const noteOut: ProjectedRecord[] = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the picture (text, rectangles and ellipses; other shapes are not moved).
+        const dx = b.x - note.item.bounds.x, dy = b.y - note.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...cellOut.slice(0, 3), ...panelOut, ...cellOut.slice(3), captionOut, ...noteOut];
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -5516,6 +5663,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(qfdHouse(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'check.sheet@1')
         return { entries: resolvedText(checkSheet(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'kano.model@1')
+        return { entries: resolvedText(kanoModel(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')
         return { entries: resolvedText(mvoteRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')

@@ -1,0 +1,263 @@
+version ddn-next-1
+
+view Survey as kano.model@1
+    with
+        id "survey"
+        title "Shopping list app: which features do people want"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+    element F1 as container : Works without a connection
+        with
+            metadata.x_kano.kind feature
+            metadata.x_kano.note "Reading and ticking items on a train or in a lift."
+        element R1 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Ana"
+        element R2 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Ben"
+        element R3 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Chen"
+                metadata.x_kano.note "On the train every day"
+        element R4 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Dina"
+        element R5 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+        element R6 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+        element R7 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Eli"
+        element R8 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Fay"
+        element R9 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+        element R10 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Gus"
+        element R11 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional neutral
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Hana"
+    element F2 as container : Password reset by email
+        with
+            metadata.x_kano.kind feature
+        element R12 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Ana"
+        element R13 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Ben"
+        element R14 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+        element R15 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+        element R16 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Dina"
+        element R17 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Eli"
+        element R18 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+        element R19 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Gus"
+                metadata.x_kano.note "Locked out twice last month"
+        element R20 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+        element R21 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Hana"
+        element R22 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional neutral
+                metadata.x_kano.dysfunctional neutral
+    element F3 as container : Dark theme
+        with
+            metadata.x_kano.kind feature
+            metadata.x_kano.note "Colours that suit the night."
+        element R23 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional neutral
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Ana"
+        element R24 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional neutral
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Ben"
+        element R25 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional neutral
+                metadata.x_kano.dysfunctional neutral
+        element R26 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional neutral
+                metadata.x_kano.dysfunctional neutral
+        element R27 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional neutral
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Eli"
+        element R28 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Fay"
+        element R29 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+        element R30 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.note "Only in the evening"
+        element R31 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional dislike
+                metadata.x_kano.dysfunctional like
+                metadata.x_kano.who "Gus"
+                metadata.x_kano.note "Finds it hard to read"
+        element R32 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional dislike
+                metadata.x_kano.dysfunctional like
+        element R33 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional like
+                metadata.x_kano.who "Hana"
+                metadata.x_kano.note "Answered both questions the same way"
+    element F4 as container : Share a list with a friend
+        with
+            metadata.x_kano.kind feature
+        element R34 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Ana"
+        element R35 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+        element R36 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Chen"
+        element R37 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+        element R38 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Dina"
+        element R39 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+        element R40 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+        element R41 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional dislike
+                metadata.x_kano.who "Gus"
+        element R42 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional neutral
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Hana"

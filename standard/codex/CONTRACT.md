@@ -117,6 +117,8 @@ The [control chart rules](SPC-RULES.md) specify `spc.chart@1` (catalogue entry C
 
 The [house of quality rules](QFD-RULES.md) specify `qfd.house@1` (catalogue entry C067): one house with need rows and weights, characteristic columns with a direction, strength cells from the `links` text of each need, the roof of correlations (`assoc` connects with `x_qfd.correlation`), the importance row (the sum of weight times number), the `x_qfd` metadata, the view option `qfd_strengths` and the eight diagnostics.
 
+The [Kano model rules](KANO-RULES.md) specify `kano.model@1` (catalogue entry C068): the author's classification table (the view option `kano_table`, drawn as a 5 x 5 grid), features (containers) holding responses (objects with a functional and a dysfunctional answer), a stacked bar of the six category counts for each feature, the most common category only when exactly one category has the highest count, the `x_kano` metadata and the seven diagnostics.
+
 The [Double Diamond rules](DD-RULES.md) specify `dd.diamond@1` (catalogue entry C023): the four phase columns under two diamonds, the records held by them,
 the numbered arrows with their reasons, the `x_dd` metadata and the seven diagnostics.
 
