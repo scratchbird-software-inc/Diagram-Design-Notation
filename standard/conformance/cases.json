@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1326,
+ "count": 1351,
  "cases": [
   {
    "name": "001-card-short",
@@ -10618,6 +10618,206 @@
    "title": "The quality plan under the night theme: the band, the table cells, the arrows and the badges keep their contrast",
    "rules": [
     "rendering-quality-plan"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1327-adr-full",
+   "title": "A full log: the band with the log name and the note, six records with the five statuses (accepted twice), every section, two supersession links with number badges in the left column, the numbered list and the caption 6 records: 2 accepted, 1 proposed, 1 rejected, 1 deprecated, 1 superseded",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1328-adr-proposed-only",
+   "title": "Only proposed records: the caption names only proposed; a proposed record needs no decision and no warning is given for its missing decision",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1329-adr-title-only",
+   "title": "A record with only a title and a status: the chip, the title and nothing else (no section is drawn and nothing is invented); the missing context is a warning",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1330-adr-alternatives",
+   "title": "Several alternatives: one line each with a bullet; a long item wraps with its bullet on the first line; empty items between semicolons are dropped",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1331-adr-long-text",
+   "title": "Long text wraps at spaces in every field (log name, note, number, title, date, context, decision, alternatives, rationale, consequences), the card grows and a word wider than the card widens every card; nothing is cut",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1332-adr-status-unknown",
+   "title": "An unknown status word (approved) is an error: the word is still drawn in a plain chip and the record is counted in the total only",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1333-adr-status-case",
+   "title": "The right word in other capitals (Accepted) is an error too: only the five lowercase words are statuses",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1334-adr-status-missing",
+   "title": "A missing status is a warning while drafting and an error in a review: no chip is drawn and the record is counted in the total only",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1335-adr-no-decision",
+   "title": "An accepted record with no decision text is a warning: the Decision section is simply absent",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1336-adr-no-context",
+   "title": "A record with no context is a warning for every status: the Context section is absent",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1337-adr-superseded-no-link",
+   "title": "A record with the status superseded that no link supersedes is a warning: it is drawn as written, without an arrow",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1338-adr-link-target-active",
+   "title": "A record that a link supersedes but whose status is not superseded is a warning: the link is drawn and counted",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1339-adr-link-to-note",
+   "title": "A link to something that is not a record (a note) is an error: it is not drawn and not counted (the note is needed as the other end of the link)",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1340-adr-link-self",
+   "title": "A link from a record to itself is an error: it is not drawn and not counted",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1341-adr-link-cycle",
+   "title": "A link that closes a cycle is an error: the third link (r1 supersedes r3) would close the cycle r3, r1 and is not drawn and not counted",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1342-adr-link-twice",
+   "title": "The same link written twice is a warning: it is drawn and counted once, with one badge and one list line",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1343-adr-link-up",
+   "title": "The newer record may be written first: the arrow runs upward from the newer card to the older one, and the badge stands on the middle of its lane",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1344-adr-link-shared",
+   "title": "Several links that start or end at one card are drawn 8 apart around the middle of the card, each with its own lane and badge",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 20
+  },
+  {
+   "name": "1345-adr-number-twice",
+   "title": "Two records with the same number text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1346-adr-number-unquoted",
+   "title": "A number written without quotes (7) is drawn as its digits; a record with no number is drawn with the chip and the title only and is named by its title in the list",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1347-adr-no-log",
+   "title": "No log name is a warning while drafting and an error in a review: with a note only, the band holds the note; with neither there is no band (this case has a note)",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1348-adr-no-records",
+   "title": "A log with no record is a warning: the band and the caption 0 records (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1349-adr-many-records",
+   "title": "Twelve records stacked in the order written with the statuses in turn: the page grows downward and the caption counts them",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 18
+  },
+  {
+   "name": "1350-adr-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the cards",
+   "rules": [
+    "rendering-adr"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1351-adr-dark",
+   "title": "The decision log under the night theme: the band, the cards, the status chips, the arrows and the badges keep their contrast",
+   "rules": [
+    "rendering-adr"
    ],
    "items": 15
   }

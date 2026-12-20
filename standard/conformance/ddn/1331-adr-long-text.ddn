@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Replace the nightly export job with a continuously running change feed for every downstream consumer"
+        metadata
+            x_adr
+                number "ADR-030 revised after the architecture review of the second quarter"
+                status "accepted"
+                date "Decided on the second Tuesday of March 2026 after two weeks of discussion"
+                context "The nightly export job takes five hours, fails about once a month and delivers data that is a day old when the first analyst arrives in the morning."
+                decision "Every table that is exported today publishes its changes to a change feed, and each downstream consumer reads the feed and keeps its own copy up to date."
+                alternatives "Make the nightly job faster by adding more workers and splitting the largest tables into slices; Run the nightly job twice a day"
+                rationale "A feed removes the one big job, lets each consumer decide its own pace and makes the age of the data visible."
+                consequences "Consumers must handle repeated and late messages; the platform team now operates the feed and its retention."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Internationalisation"
+        metadata
+            x_adr
+                number "Supercalifragilisticexpialidocious"
+                status "proposed"
+                context "Pneumonoultramicroscopicsilicovolcanoconiosis"
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every field (log name, note, number, title, date, context, decision, alternatives, rationale, consequences), the card grows and a word wider than the card widens every card; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                adr_log "A long log name that has many words and must wrap in the header band whatever the width of the band"
+                adr_note "A long note that has many words and must wrap in the header band whatever the width of the band, and still be drawn in full"
+        background
+            color "#ffffff"

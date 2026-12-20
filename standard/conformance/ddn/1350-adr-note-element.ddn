@@ -1,0 +1,79 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Keep billing inside the monolith"
+        metadata
+            x_adr
+                number "ADR-001"
+                status "superseded"
+                date "2025-02-11"
+                context "Billing and invoicing share one database and one release train."
+                decision "Billing stays inside the main application."
+                alternatives "Split billing into its own service; Buy a billing product"
+                rationale "The team is small and the two parts change together."
+                consequences "One deploy for everything; releases wait for the slowest part."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Use a message queue between orders and billing"
+        metadata
+            x_adr
+                number "ADR-002"
+                status "accepted"
+                date "2025-06-03"
+                context "Order spikes on sale days slow down invoicing."
+                decision "Orders publish events to a queue and billing reads them at its own pace."
+                alternatives "Call billing directly; Poll the orders table every minute; Run a nightly batch only"
+                rationale "The queue absorbs spikes and keeps the two parts apart."
+                consequences "Invoices can lag a few seconds; the team must watch the queue depth."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed by the architecture group"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::r1"
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the cards"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::l1"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

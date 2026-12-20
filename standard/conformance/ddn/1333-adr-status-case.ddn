@@ -1,0 +1,27 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Use a queue"
+        metadata
+            x_adr
+                number "ADR-042"
+                status "Accepted"
+                context "Spikes."
+                decision "Queue."
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "The right word in other capitals (Accepted) is an error too: only the five lowercase words are statuses"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"

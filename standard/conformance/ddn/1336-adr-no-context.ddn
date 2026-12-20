@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Use a queue"
+        metadata
+            x_adr
+                number "ADR-046"
+                status "accepted"
+                decision "Queue."
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "A record with no context is a warning for every status: the Context section is absent"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"
