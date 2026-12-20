@@ -1,0 +1,44 @@
+DDN RECIPE qfd.house@1: House of quality
+USE FOR: Which technical features matter most for what customers want, and how do they pull against each other?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Mug as qfd.house@1
+    with
+        title "Travel mug"
+        projection
+            options
+                qfd_strengths "blank 0, weak 1, medium 3, strong 9"
+    element Hot as object : Keeps drinks hot
+        with
+            metadata.x_qfd.kind need
+            metadata.x_qfd.weight 5
+            metadata.x_qfd.links "Wall thickness:9"
+    element Light as object : Light to carry
+        with
+            metadata.x_qfd.kind need
+            metadata.x_qfd.weight 2
+            metadata.x_qfd.links "Empty mass:9"
+    element Wall as object : Wall thickness
+        with
+            metadata.x_qfd.kind characteristic
+            metadata.x_qfd.unit mm
+            metadata.x_qfd.direction up
+    element Mass as object : Empty mass
+        with
+            metadata.x_qfd.kind characteristic
+            metadata.x_qfd.unit g
+            metadata.x_qfd.direction down
+    connect Wall to Mass as assoc
+        with
+            metadata.x_qfd.correlation negative
+
+NOTES:
+- Needs and characteristics are `object`s; `metadata.x_qfd.kind` is `need` or `characteristic`. A need has a `weight` (number, not negative).
+- A need's `links` reads `Characteristic title:number, ...` (number after the last colon). 1, 3 and 9 get ring symbols.
+- `direction` is `up`, `down` or `target`. A roof mark is `connect A to B as assoc` between two characteristics with `correlation` `positive` or `negative`.
+- Importance = sum of weight x number; nothing is ranked. The option is `qfd_strengths`, not `scale`.
+- Errors: a link to a missing characteristic, a bad number or word. Left out: targets, benchmarks, several houses.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
