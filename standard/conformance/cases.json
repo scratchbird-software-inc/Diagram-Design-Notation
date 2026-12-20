@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1134,
+ "count": 1158,
  "cases": [
   {
    "name": "001-card-short",
@@ -9084,6 +9084,198 @@
     "rendering-nominal-group"
    ],
    "items": 27
+  },
+  {
+   "name": "1135-mvote-full",
+   "title": "A question and an allowance, one round of six items and four ballots: the table with the plain sums as totals (9, 3, 3, 2, 1 and 2, no ordering by total), the votes used of each voter (5 each) and the caption counts",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1136-mvote-two-rounds",
+   "title": "A first round of six items and a runoff round of three items with the same voters: each round is its own block under its heading, one under the other, and the caption counts two rounds, six items and four voters",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 26
+  },
+  {
+   "name": "1137-mvote-over-allowance",
+   "title": "A voter who used more than the allowance (6 votes against 5 votes each) is a warning: votes used exceeds the allowance written; the table is drawn as written and the votes used cell is not coloured",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1138-mvote-no-allowance",
+   "title": "Ballots written with no allowance are a warning while drafting and an error in a review: the band holds the question only and the table is drawn as usual",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1139-mvote-allowance-no-number",
+   "title": "An allowance text with no number is drawn as written and turns the over-allowance check off: a voter with 12 votes draws no warning",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1140-mvote-unknown-item",
+   "title": "A vote for an item that is not in the round is an error: it is drawn as an extra row marked not in this round, counted in the totals and in the votes used",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1141-mvote-votes-unparsable",
+   "title": "A votes part that does not read as a title, a colon and a number is an error: the parts that do read are drawn, the part that does not is drawn under the table as written and is in no sum",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1142-mvote-nonfinite",
+   "title": "A number that is not finite (1e999) is an error and is left out like a part that does not read; it is drawn under the table",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1143-mvote-negative",
+   "title": "A negative number is an error and is left out of the table and the sums; it is drawn under the table as written",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1144-mvote-voter-twice",
+   "title": "The same voter on two ballots of one round is a warning (compared ignoring capitals): both ballots are drawn as two columns",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1145-mvote-item-twice",
+   "title": "Two items with the same title in one round are a warning: both rows are drawn and the votes go to the first of them",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1146-mvote-no-ballots",
+   "title": "A round with items and no ballot is a warning: the table has the Item and Total columns, every total is a dash and the votes used row has no voter",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1147-mvote-no-items",
+   "title": "A round with ballots and no item is a warning: the header row, the voters and the votes used row are drawn and the caption counts no item",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1148-mvote-no-question",
+   "title": "No question is a warning while drafting and an error in a review: the band holds the allowance only and the round starts below it",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1149-mvote-unknown-kind",
+   "title": "A kind other than round on a container, or other than item or ballot on an object, is an error; all three are still drawn",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1150-mvote-round-in-round",
+   "title": "A round inside a round is an error: the inner round is drawn as a block of its own after the outer one, with its own items",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1151-mvote-object-in-object",
+   "title": "An object inside another object is an error: the inner object is drawn right after its holder, in the same round",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1152-mvote-no-round",
+   "title": "Items and ballots written outside every container form one unnamed round: a block with no heading, and the caption counts one round",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1153-mvote-no-voter",
+   "title": "A ballot with no voter uses its own title as the column header; a title that differs from the voter is drawn under the voter in small type; a ballot with no voter is not counted in the caption",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1154-mvote-decimals",
+   "title": "Numbers are drawn with up to four decimals and the trailing zeros trimmed: 2.50 is 2.5, 3.14159 is 3.1416, 1e2 is 100, and the sum 0.1 + 0.2 is 0.3; the same item twice in one ballot shows both numbers joined with a plus sign",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1155-mvote-long-text",
+   "title": "A long item, a long voter name, a long round name, a long allowance and a long question wrap at spaces; the item column, the rows, the header and the band grow",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1156-mvote-long-word",
+   "title": "A word wider than the space is never split: the item column and the voter column are made wide enough for it",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1157-mvote-many",
+   "title": "Twelve items and eight voters: the rows stack top to bottom, the table has eight ballot columns and the Total, and the votes used row sums each column",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 26
+  },
+  {
+   "name": "1158-mvote-dark",
+   "title": "The multivoting record under the night theme",
+   "rules": [
+    "rendering-multivote"
+   ],
+   "items": 16
   }
  ]
 }

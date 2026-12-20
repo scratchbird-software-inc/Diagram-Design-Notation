@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round 1"
+        metadata
+            x_mvote
+                kind "round"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_mvote
+                kind "item"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "A round with items and no ballot is a warning: the table has the Item and Total columns, every total is a dash and the votes used row has no voter"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "5 votes each"
+        background
+            color "#ffffff"

@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round 1"
+        metadata
+            x_mvote
+                kind "group"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::p1"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_mvote
+                kind "thing"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_mvote
+                kind "vote"
+                voter "Ana"
+                votes "Text them:2"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "A kind other than round on a container, or other than item or ballot on an object, is an error; all three are still drawn"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::p1"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "5 votes each"
+        background
+            color "#ffffff"

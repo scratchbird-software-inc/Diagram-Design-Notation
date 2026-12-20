@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round 1"
+        metadata
+            x_mvote
+                kind "round"
+        members
+            item
+                id "conf::p1"
+            item
+                id "conf::p2"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ana"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Ben"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ben"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "A round with ballots and no item is a warning: the header row, the voters and the votes used row are drawn and the caption counts no item"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "5 votes each"
+        background
+            color "#ffffff"

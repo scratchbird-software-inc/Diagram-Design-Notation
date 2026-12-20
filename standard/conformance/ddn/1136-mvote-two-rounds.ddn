@@ -1,0 +1,256 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round 1"
+        metadata
+            x_mvote
+                kind "round"
+        members
+            item
+                id "conf::i1"
+            item
+                id "conf::i2"
+            item
+                id "conf::i3"
+            item
+                id "conf::i4"
+            item
+                id "conf::i5"
+            item
+                id "conf::i6"
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+            item
+                id "conf::b3"
+            item
+                id "conf::b4"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Text reminders"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Printed card"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Phone call"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Evening clinic"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::i5" as "object"
+    with
+        id "conf::i5"
+        title "Fridge magnet"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::i6" as "object"
+    with
+        id "conf::i6"
+        title "Same-day slots"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Ana"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ana"
+                votes "Text reminders:2, Printed card:2, Evening clinic:1"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Ben"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ben"
+                votes "Text reminders:3, Phone call:2"
+
+element "conf::b3" as "object"
+    with
+        id "conf::b3"
+        title "Sam"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Sam"
+                votes "Printed card:1, Phone call:1, Evening clinic:1, Fridge magnet:1, Same-day slots:1"
+
+element "conf::b4" as "object"
+    with
+        id "conf::b4"
+        title "Lee"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Lee"
+                votes "Text reminders:4, Same-day slots:1"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Runoff"
+        metadata
+            x_mvote
+                kind "round"
+        members
+            item
+                id "conf::j1"
+            item
+                id "conf::j2"
+            item
+                id "conf::j3"
+            item
+                id "conf::c1"
+            item
+                id "conf::c2"
+            item
+                id "conf::c3"
+            item
+                id "conf::c4"
+
+element "conf::j1" as "object"
+    with
+        id "conf::j1"
+        title "Text reminders"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::j2" as "object"
+    with
+        id "conf::j2"
+        title "Printed card"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::j3" as "object"
+    with
+        id "conf::j3"
+        title "Phone call"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Ana"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ana"
+                votes "Text reminders:3, Printed card:2"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Ben"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ben"
+                votes "Text reminders:2, Phone call:3"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Sam"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Sam"
+                votes "Printed card:3, Phone call:2"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Lee"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Lee"
+                votes "Text reminders:5"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "A first round of six items and a runoff round of three items with the same voters: each round is its own block under its heading, one under the other, and the caption counts two rounds, six items and four voters"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::b3"
+                item
+                    id "conf::b4"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j2"
+                item
+                    id "conf::j3"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "5 votes each"
+        background
+            color "#ffffff"

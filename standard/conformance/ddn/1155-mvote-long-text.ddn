@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "The first round of voting on the ways we could remind patients about their appointments"
+        metadata
+            x_mvote
+                kind "round"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+            item
+                id "conf::p1"
+            item
+                id "conf::p2"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Send every patient who has a visit booked in the next two weeks one short text the day before, with a link to move the visit if they cannot come"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The whole front desk team and the practice manager"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "The whole front desk team and the practice manager"
+                votes "Send every patient who has a visit booked in the next two weeks one short text the day before, with a link to move the visit if they cannot come:3, Card on the desk:2"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Ben from the clinic"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ben from the clinic"
+                votes "Card on the desk:5"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "A long item, a long voter name, a long round name, a long allowance and a long question wrap at spaces; the item column, the rows, the header and the band grow"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                question "Thinking about the patients who most often miss a booked visit without telling us, what could we change in the way we remind them, so that fewer visits are missed?"
+                allowance "Each person had 5 dots to spread over the ideas as they liked, all on one idea or one on each, and no more than 5 in all"
+        background
+            color "#ffffff"

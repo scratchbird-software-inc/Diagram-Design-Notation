@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round 1"
+        metadata
+            x_mvote
+                kind "round"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+            item
+                id "conf::p1"
+            item
+                id "conf::p2"
+            item
+                id "conf::p3"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Slip 7"
+        metadata
+            x_mvote
+                kind "ballot"
+                votes "Text them:2, Card on the desk:3"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Table two"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ana"
+                votes "Text them:1"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "anonymous"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "anonymous"
+                votes "Card on the desk:1"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "A ballot with no voter uses its own title as the column header; a title that differs from the voter is drawn under the voter in small type; a ballot with no voter is not counted in the caption"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "5 votes each"
+        background
+            color "#ffffff"
