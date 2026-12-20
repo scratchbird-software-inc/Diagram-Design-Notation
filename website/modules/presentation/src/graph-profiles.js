@@ -24,6 +24,7 @@ import { computeNgt, ngtCaption, ngtCount, ngtNumber, ngtPeople } from '../../pr
 import { computeOoo, oooCaption, oooStageName } from '../../profiles/src/ooo.js';
 import { computeQplan, qplanCaption } from '../../profiles/src/qplan.js';
 import { computeAdr, adrCaption } from '../../profiles/src/adr.js';
+import { computeTm, tmCaption } from '../../profiles/src/tm.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
@@ -2938,6 +2939,330 @@ function adrLog(entries, all, frame, viewProperties, view) {
         noteOut.push(changed(n, b, n.item.primitives.length ? n.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(n.definition.record)));
     }
     return [...out, ...cardOut, ...linkOut, ...badgeOut, ...noteOut];
+}
+/**
+ * tm.model@1 (catalogue C104): one threat model. A header band holds the checklist, the scope and the review as written. Under it the assets stand as rounded boxes at the positions and sizes the author gave
+ * them (as in the spaghetti diagram; an asset with no position stands in a row under the diagram), each trust boundary is a dashed rounded region drawn around the boxes (and regions) written inside it, each data
+ * flow is an arrow between the facing edges of two assets with its name (and data and protocol in a smaller line) written beside the line, and a flow carries a small bar across the line for each boundary it crosses. A
+ * threat is never drawn in the body: it is numbered in the order written and shown as a small numbered badge on every target it names (side by side); a table under the diagram lists every threat with all its
+ * text. The assets, flows, boundaries, threats and the checks come from computeTm (the rules are in TM-RULES.md); nothing here finds a threat, claims coverage or scores a risk. Every number is a fixed constant,
+ * the author's positions or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-threat-model.md. All text is drawn: what has no place in the picture
+ * is drawn as written under the table. Notes stand to the right.
+ */
+function tmModel(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), containers = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(nodes.map(n => [key(n), n]));
+    const members = (e) => memberRecords(e, all).map(m => refKey(m.ref));
+    const linkEnds = edges.filter(e => e.definition.record.role === 'assoc').map(e => [e, endEntry(e, 0, nodes, all), endEntry(e, 1, nodes, all)]);
+    const meta = (e) => object(metadata(e.definition.record, 'x_tm'));
+    const result = computeTm(objects.map(n => ({ key: key(n), title: titleOf(n.definition.record), ...meta(n), members: members(n) })), containers.map(c => ({ key: key(c), title: titleOf(c.definition.record), kind: meta(c).kind, members: members(c) })), linkEnds.flatMap(([e, a, b]) => a && b ? [{ key: key(e), from: key(a), to: key(b), ...meta(e) }] : []), options.tm_checklist, new Set(nodes.map(n => key(n))));
+    const DEF_W = 140, DEF_H = 56, LEFT = 32, TOP = 64, BOX_PAD = 8, NAME = 12, NAME_LINE = 15, TYPE = 11, TYPE_LINE = 14, ASSET_TOP = 14, BPAD = 20, BTITLE = 13, BLINE = 16, BTITLE_TOP = 12, BGAP = 14;
+    const BADGE_R = 9, BADGE_STEP = 22, FLOW_OFFSET = 20, HEAD = 10, HALF = 4, BAR = 8, FL_LIMIT = 150, FL_NAME = 12, FL_LINE = 14, FL_SMALL = 11, FL_SMALL_LINE = 13, FL_PAD_X = 4, FL_PAD_Y = 2, LABEL_GAP = 10, FALLBACK_DROP = 40, FALLBACK_GAP = 24, ROW_START = 20;
+    const SMALL = 11, SMALL_LINE = 14, TXT = 12, TXT_LINE = 15, CELL_PAD = 6, HEAD_H = 28, ROW_MIN = 28, BLOCK_GAP = 16, BULLET = 10, BAND_PAD = 12, STATUS_DOT = 14;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8', threatColour = '#dc2626', barColour = '#d97706';
+    const dot = { open: '#dc2626', mitigated: '#16a34a', accepted: '#d97706', transferred: '#2563eb' };
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines;
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text, size) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const finite = (v) => typeof v === 'number' && Number.isFinite(v);
+    const round = (v) => Math.round(v * 100) / 100;
+    const out = [];
+    const owner = objects[0] ?? containers[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const left = frame.x + LEFT, top = frame.y + TOP;
+    // The header band: the checklist, the scope and the review, as written.
+    const text = (v) => typeof v === 'string' ? v.trim() : '';
+    const checklist = text(options.tm_checklist), scope = text(options.tm_scope), review = text(options.tm_review);
+    const lineTexts = [checklist ? `Checklist: ${checklist}` : '', scope ? `Scope: ${scope}` : '', review ? `Review: ${review}` : ''];
+    // The diagram in plan coordinates: the drawn box of each asset, then the region of each boundary, then the row of what has no position.
+    const spec = new Map(result.assets.map(a => { const e = byKey.get(a.key), at = object(e.appearance?.record.position), size = object(e.appearance?.record.size), placed = finite(at.x) && finite(at.y); return [a.key, { x: placed ? at.x : 0, y: placed ? at.y : 0, w: finite(size.width) && size.width > 0 ? size.width : DEF_W, h: finite(size.height) && size.height > 0 ? size.height : DEF_H, placed }]; }));
+    const lines = new Map(result.assets.map(a => { const s = spec.get(a.key), w = Math.max(s.w, Math.max(widest(a.title, NAME), widest(a.type, TYPE)) + 2 * BOX_PAD), n = wrap(a.title, w - 2 * BOX_PAD, NAME), t = wrap(a.type, w - 2 * BOX_PAD, TYPE); return [a.key, { w, n, t, h: Math.max(s.h, ASSET_TOP + NAME_LINE * n.length + (t.length ? 2 + TYPE_LINE * t.length : 0) + BOX_PAD) }]; }));
+    const boxes = new Map(), rect = new Map();
+    for (const a of result.assets) {
+        const s = spec.get(a.key), l = lines.get(a.key);
+        if (s.placed)
+            boxes.set(a.key, { x: s.x + s.w / 2 - l.w / 2, y: s.y + s.h / 2 - l.h / 2, width: l.w, height: l.h });
+    }
+    const unionOf = (bs) => { const x0 = Math.min(...bs.map(b => b.x)), y0 = Math.min(...bs.map(b => b.y)), x1 = Math.max(...bs.map(b => b.x + b.width)), y1 = Math.max(...bs.map(b => b.y + b.height)); return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }; };
+    const btitle = new Map(), building = new Set();
+    const regionOf = (k) => {
+        if (rect.has(k))
+            return rect.get(k);
+        const b = result.boundaries.find(x => x.key === k);
+        if (!b || building.has(k))
+            return undefined;
+        building.add(k);
+        const parts = b.members.flatMap(m => { const r = boxes.get(m) ?? regionOf(m); return r ? [r] : []; });
+        building.delete(k);
+        if (!parts.length)
+            return undefined;
+        const u = unionOf(parts), width = Math.max(u.width + 2 * BPAD, widest(b.title, BTITLE) + 2 * BOX_PAD), t = wrap(b.title, width - 2 * BOX_PAD, BTITLE), height = BTITLE_TOP + BLINE * t.length;
+        btitle.set(k, t);
+        const r = { x: u.x - BPAD, y: u.y - height - BGAP, width, height: u.height + height + BGAP + BPAD };
+        rect.set(k, r);
+        return r;
+    };
+    for (const b of result.boundaries)
+        regionOf(b.key);
+    // What has no position stands in a row under everything drawn so far: the assets, then the boundaries with nothing placed inside them.
+    const placedAll = [...boxes.values(), ...rect.values()];
+    const baseLeft = placedAll.length ? Math.min(...placedAll.map(b => b.x)) : 0, baseBottom = placedAll.length ? Math.max(...placedAll.map(b => b.y + b.height)) : 0;
+    let fx = baseLeft;
+    const loose = [], looseBoundaries = [];
+    for (const a of result.assets)
+        if (!spec.get(a.key).placed) {
+            const l = lines.get(a.key), inside = a.chain[0] ? result.boundaries.find(b => b.key === a.chain[0])?.title : '';
+            boxes.set(a.key, { x: fx, y: baseBottom + FALLBACK_DROP, width: l.w, height: l.h });
+            fx += l.w + FALLBACK_GAP;
+            loose.push(inside ? `${a.title || '-'} (written inside ${inside})` : a.title || '-');
+        }
+    for (const b of result.boundaries)
+        if (!rect.has(b.key)) {
+            const w = Math.max(DEF_W, widest(b.title, BTITLE) + 2 * BOX_PAD), t = wrap(b.title, w - 2 * BOX_PAD, BTITLE), h = Math.max(DEF_H, BTITLE_TOP + BLINE * t.length + BPAD);
+            btitle.set(b.key, t);
+            rect.set(b.key, { x: fx, y: baseBottom + FALLBACK_DROP, width: w, height: h });
+            fx += w + FALLBACK_GAP;
+            looseBoundaries.push(b.title || '-');
+        }
+    const ext = [...boxes.values(), ...rect.values()];
+    // The badges of every target: along the top edge, from the left of an asset and from the right of a boundary; a full row is followed by a row above it.
+    const badgeSpots = new Map();
+    const topSpots = (r, count, fromRight) => { const cap = Math.max(1, Math.floor((r.width - 4) / BADGE_STEP)); return Array.from({ length: count }, (_, i) => ({ cx: fromRight ? r.x + r.width - BADGE_R - 4 - BADGE_STEP * (i % cap) : r.x + BADGE_R + 4 + BADGE_STEP * (i % cap), cy: r.y - BADGE_STEP * Math.floor(i / cap) })); };
+    for (const a of result.assets) {
+        const nums = result.badges.get(a.key);
+        if (nums)
+            badgeSpots.set(a.key, topSpots(boxes.get(a.key), nums.length, false));
+    }
+    for (const b of result.boundaries) {
+        const nums = result.badges.get(b.key);
+        if (nums)
+            badgeSpots.set(b.key, topSpots(rect.get(b.key), nums.length, true));
+    }
+    for (const spots of badgeSpots.values())
+        for (const s of spots)
+            ext.push({ x: s.cx - BADGE_R, y: s.cy - BADGE_R, width: 2 * BADGE_R, height: 2 * BADGE_R });
+    // The flows: a straight arrow between the facing edges of the two boxes; flows between the same two assets (in either direction) are side by side, FLOW_OFFSET apart, in the order written.
+    const order = new Map(result.assets.map((a, i) => [a.key, i])), pairKey = (f) => [order.get(f.from), order.get(f.to)].sort((x, y) => x - y).join('/');
+    const pairs = new Map();
+    for (const f of result.flows)
+        pairs.set(pairKey(f), [...(pairs.get(pairKey(f)) ?? []), f.key]);
+    const through = (p, d, r) => {
+        let lo = -Infinity, hi = Infinity;
+        for (const [o, v, a, b] of [[p[0], d[0], r.x, r.x + r.width], [p[1], d[1], r.y, r.y + r.height]]) {
+            if (Math.abs(v) < 1e-9) {
+                if (o < a || o > b)
+                    return undefined;
+            }
+            else {
+                const t1 = (a - o) / v, t2 = (b - o) / v;
+                lo = Math.max(lo, Math.min(t1, t2));
+                hi = Math.min(hi, Math.max(t1, t2));
+            }
+        }
+        return lo <= hi ? [lo, hi] : undefined;
+    };
+    // The label of each flow: the name, then data and protocol in a smaller line (data first, a vertical bar between them), each wrapped to FL_LIMIT.
+    const labelRows = new Map(result.flows.map(f => {
+        const small = [f.data, f.protocol].filter(Boolean).join(' | '), rows = [...wrap(f.name, FL_LIMIT, FL_NAME).map(s => ({ text: s, size: FL_NAME, weight: 600, h: FL_LINE })), ...wrap(small, FL_LIMIT, FL_SMALL).map(s => ({ text: s, size: FL_SMALL, weight: 400, h: FL_SMALL_LINE }))];
+        return [f.key, { rows, w: rows.length ? Math.max(...rows.map(r => whole(r.text, r.size))) + 2 * FL_PAD_X : 0, h: rows.length ? rows.reduce((t, r) => t + r.h, 0) + 2 * FL_PAD_Y : 0 }];
+    }));
+    // The distance between flows drawn side by side: FLOW_OFFSET, or for three or more flows the height of the tallest label plus LABEL_GAP on both sides, so that the label of a middle flow fits between two lines.
+    const spacing = new Map([...pairs].map(([k, group]) => [k, group.length < 3 ? FLOW_OFFSET : Math.max(FLOW_OFFSET, ...group.map(g => labelRows.get(g).h + 2 * LABEL_GAP))]));
+    const draws = [], samePlace = [], titleOfAsset = (k) => result.assets.find(a => a.key === k)?.title ?? '';
+    for (const f of result.flows) {
+        const ba = boxes.get(f.from), bb = boxes.get(f.to), a = [ba.x + ba.width / 2, ba.y + ba.height / 2], b = [bb.x + bb.width / 2, bb.y + bb.height / 2];
+        const group = pairs.get(pairKey(f)), k = group.indexOf(f.key), m = group.length, first = order.get(f.from) < order.get(f.to) ? a : b, second = first === a ? b : a, span = Math.hypot(second[0] - first[0], second[1] - first[1]);
+        if (span === 0) {
+            samePlace.push(`Flow ${f.name || '-'} joins two assets at the same position and is not drawn: ${titleOfAsset(f.from) || '-'} to ${titleOfAsset(f.to) || '-'}`);
+            continue;
+        }
+        const off = (k - (m - 1) / 2) * spacing.get(pairKey(f)), nx = -(second[1] - first[1]) / span, ny = (second[0] - first[0]) / span;
+        const p0 = [a[0] + nx * off, a[1] + ny * off], p1 = [b[0] + nx * off, b[1] + ny * off], len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), d = [(p1[0] - p0[0]) / len, (p1[1] - p0[1]) / len];
+        const grown = (r) => ({ x: r.x - Math.abs(off), y: r.y - Math.abs(off), width: r.width + 2 * Math.abs(off), height: r.height + 2 * Math.abs(off) });
+        const leave = through(p0, d, ba) ?? through(p0, d, grown(ba)), enter = through(p0, d, bb) ?? through(p0, d, grown(bb));
+        let t0 = leave ? Math.max(0, leave[1]) : 0, t1 = enter ? Math.min(len, enter[0]) : len;
+        if (t1 - t0 < 2 * HEAD) {
+            t0 = 0;
+            t1 = len;
+        }
+        const at = (t) => [p0[0] + d[0] * t, p0[1] + d[1] * t], start = at(t0), tip = at(t1), base = at(t1 - HEAD), L = t1 - t0, mid = at((t0 + t1) / 2);
+        // The label, beside the middle of the line.
+        const lr = labelRows.get(f.key);
+        let flowLabel;
+        if (lr.rows.length) {
+            const w = lr.w, h = lr.h;
+            let acc = 0;
+            // Beside the line: on the side of its normal that points up (right for a vertical line); the flows of one pair that are drawn side by side take opposite sides. The rectangle is moved away from the line by half its own extent along the normal, plus LABEL_GAP.
+            let ux = d[1], uy = -d[0];
+            if (uy > 1e-9 || (Math.abs(uy) <= 1e-9 && ux < 0)) {
+                ux = -ux;
+                uy = -uy;
+            }
+            const side = off === 0 ? 1 : Math.sign(off * (nx * ux + ny * uy)), away = Math.abs(ux) * w / 2 + Math.abs(uy) * h / 2 + LABEL_GAP, cx = mid[0] + side * ux * away, cy = mid[1] + side * uy * away;
+            flowLabel = { box: { x: cx - w / 2, y: cy - h / 2, width: w, height: h }, lines: lr.rows.map(r => { acc += r.h; return { text: r.text, size: r.size, weight: r.weight, dy: acc - r.h + FL_PAD_Y + r.size }; }) };
+            ext.push(flowLabel.box);
+        }
+        // The bars: one for each boundary the flow crosses, where the line meets the border of that boundary; with no such point the bar stands at 70% of the line, 14 apart.
+        const bars = [];
+        let fallback = 0;
+        for (const bk of f.crossings) {
+            const r = rect.get(bk), memberEnd = result.assets.find(x => x.key === f.from).chain.includes(bk) ? 0 : 1, hit = r ? through(p0, d, r) : undefined;
+            const cand = hit ? hit.filter(t => t >= t0 - 1e-6 && t <= t1 + 1e-6) : [];
+            bars.push(at(cand.length ? (memberEnd === 0 ? Math.min(...cand) : Math.max(...cand)) : t0 + L * 0.7 - 14 * fallback++));
+        }
+        const nums = result.badges.get(f.key) ?? [], badges = nums.map((_, i) => { const p = at(t0 + ROW_START + BADGE_STEP * i); return { cx: p[0], cy: p[1] }; });
+        for (const s of badges)
+            ext.push({ x: s.cx - BADGE_R, y: s.cy - BADGE_R, width: 2 * BADGE_R, height: 2 * BADGE_R });
+        for (const p of [start, tip])
+            ext.push({ x: p[0], y: p[1], width: 0, height: 0 });
+        for (const p of bars)
+            ext.push({ x: p[0] - BAR, y: p[1] - BAR, width: 2 * BAR, height: 2 * BAR });
+        draws.push({ f, start, tip, base, d, label: flowLabel, bars, badges });
+    }
+    const bbox = ext.length ? unionOf(ext) : { x: 0, y: 0, width: 0, height: 0 };
+    // The table: the columns No., Threat, Category, Target, Status, Mitigations, Evidence; every cell is wrapped to its column and the rows grow.
+    const heads = ['No.', 'Threat', 'Category', 'Target', 'Status', 'Mitigations', 'Evidence'], caps = [0, 220, 110, 130, 0, 200, 200];
+    const cellText = (t) => [[String(t.number)], [t.title], [t.category], [t.target], [t.status], [...t.mitigations], [t.evidence]];
+    const indent = (c) => c === 4 ? STATUS_DOT : c === 5 ? BULLET : 0;
+    const colW = heads.map((h, c) => {
+        const cells = result.threats.flatMap(t => cellText(t)[c].filter(Boolean));
+        const wMin = Math.max(widest(h, SMALL), ...cells.map(s => widest(s, TXT))) + indent(c) + 2 * CELL_PAD, wFull = Math.max(whole(h, SMALL), ...cells.map(s => whole(s, TXT))) + indent(c) + 2 * CELL_PAD;
+        return Math.max(c === 0 ? 40 : 0, wMin, caps[c] ? Math.min(wFull, caps[c]) : wFull);
+    });
+    const tableW = colW.reduce((a, b) => a + b, 0), textLimit = Math.max(bbox.width, tableW, 360);
+    let y = top;
+    const bandLines = lineTexts.flatMap(t => t ? wrap(t, textLimit - 2 * BAND_PAD, NAME + 1) : []);
+    if (bandLines.length) {
+        const height = 2 * BOX_PAD + 18 * bandLines.length, b = { x: left, y, width: textLimit, height }, prims = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        bandLines.forEach((l, j) => prims.push(label(l, left + BAND_PAD, y + BOX_PAD + 14 + 18 * j, NAME + 1, ink, { 'font-weight': j === 0 && checklist ? 700 : 400 })));
+        out.push(mark(owner, view, 'tm-band', b, prims, lineTexts.filter(Boolean).join('. ')));
+        y += height + BLOCK_GAP;
+    }
+    // The picture, emitted at its place: the plan coordinates are moved so that the top left of everything drawn is at (left, y).
+    const dx = left - bbox.x, dy = y - bbox.y, X = (v) => round(v + dx), Y = (v) => round(v + dy), P = (p) => [X(p[0]), Y(p[1])];
+    const moved = (b) => ({ x: X(b.x), y: Y(b.y), width: b.width, height: b.height });
+    const regionOut = [], assetOut = [], flowOut = [], badgeOut = [];
+    const badge = (spot, n, target, name) => {
+        const b = { x: X(spot.cx - BADGE_R), y: Y(spot.cy - BADGE_R), width: 2 * BADGE_R, height: 2 * BADGE_R };
+        badgeOut.push(mark(owner, view, `tm-badge-${n}-${target}`, b, [oval(b, '#ffffff', threatColour, 1.5), label(String(n), X(spot.cx), Y(spot.cy) + 3.5, 10, ink, { 'text-anchor': 'middle', 'font-weight': 700 })], `Threat ${n} on ${name || '-'}`));
+    };
+    for (const b of result.boundaries.slice().sort((p, q) => p.depth - q.depth)) {
+        const r = moved(rect.get(b.key)), e = byKey.get(b.key), prims = [rounded(r, 'none', slate, 12, 1.5, '6 4')];
+        (btitle.get(b.key) ?? []).forEach((l, j) => prims.push(label(l, r.x + BOX_PAD, r.y + BTITLE_TOP + BTITLE + BLINE * j - 2, BTITLE, ink, { 'font-weight': 700 })));
+        regionOut.push(e ? changed(e, r, prims, `Boundary ${b.title || '-'}`) : mark(owner, view, 'tm-boundary-' + b.key, r, prims, `Boundary ${b.title || '-'}`));
+        result.badges.get(b.key)?.forEach((n, i) => badge(badgeSpots.get(b.key)[i], n, b.key, b.title));
+    }
+    for (const a of result.assets) {
+        const r = moved(boxes.get(a.key)), l = lines.get(a.key), e = byKey.get(a.key), cx = r.x + r.width / 2, prims = [rounded(r, '#f8fafc', slate, 8, 1.5)];
+        l.n.forEach((s, j) => prims.push(label(s, cx, r.y + ASSET_TOP + NAME + NAME_LINE * j - 2, NAME, ink, { 'text-anchor': 'middle', 'font-weight': 600 })));
+        l.t.forEach((s, j) => prims.push(label(s, cx, r.y + ASSET_TOP + NAME_LINE * l.n.length + 2 + TYPE + TYPE_LINE * j - 2, TYPE, ink, { 'text-anchor': 'middle', opacity: .8 })));
+        assetOut.push(e ? changed(e, r, prims, `Asset ${a.title || '-'}`) : mark(owner, view, 'tm-asset-' + a.key, r, prims, `Asset ${a.title || '-'}`));
+        result.badges.get(a.key)?.forEach((n, i) => badge(badgeSpots.get(a.key)[i], n, a.key, a.title));
+    }
+    const edgeByKey = new Map(linkEnds.map(([e]) => [key(e), e]));
+    for (const w of draws) {
+        const s = P(w.start), tip = P(w.tip), base = P(w.base), d = w.d, prims = [line(s, base, slate, 2)];
+        const lb = w.label ? moved(w.label.box) : undefined;
+        if (w.label && lb) {
+            for (const l of w.label.lines)
+                prims.push(label(l.text, lb.x + lb.width / 2, round(lb.y + l.dy - 1), l.size, ink, { 'text-anchor': 'middle', 'font-weight': l.weight }));
+        }
+        prims.push(path(`M${tip[0]},${tip[1]}L${round(base[0] - d[1] * HALF)},${round(base[1] + d[0] * HALF)}L${round(base[0] + d[1] * HALF)},${round(base[1] - d[0] * HALF)}Z`, slate, slate, 1));
+        for (const q of w.bars) {
+            const p = P(q);
+            prims.push(line([round(p[0] - d[1] * BAR), round(p[1] + d[0] * BAR)], [round(p[0] + d[1] * BAR), round(p[1] - d[0] * BAR)], barColour, 3));
+        }
+        const xs = [s[0], tip[0], ...(lb ? [lb.x, lb.x + lb.width] : [])], ys = [s[1], tip[1], ...(lb ? [lb.y, lb.y + lb.height] : [])];
+        const bounds = { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) }, e = edgeByKey.get(w.f.key), desc = `Flow ${w.f.name || '-'}: ${titleOfAsset(w.f.from) || '-'} to ${titleOfAsset(w.f.to) || '-'}`;
+        flowOut.push(e ? changed(e, bounds, prims, desc) : mark(owner, view, 'tm-flow-' + w.f.key, bounds, prims, desc));
+        result.badges.get(w.f.key)?.forEach((n, i) => badge(w.badges[i], n, w.f.key, w.f.name));
+    }
+    let bottom = y + bbox.height;
+    const cells = [];
+    if (!result.assets.length) {
+        const my = bottom + BLOCK_GAP;
+        cells.push(mark(owner, view, 'tm-message', { x: left, y: my, width: whole('No asset is written', 14), height: 18 }, [label('No asset is written', left, my + 14, 14, ink, { opacity: .7 })], 'No asset is written'));
+        bottom = my + 18;
+    }
+    if (result.threats.length) {
+        const ty = bottom + BLOCK_GAP, tp = [], cell = (cx, cy, w, h, fill) => rounded({ x: cx, y: cy, width: w, height: h }, fill, pale, 4, 1);
+        let x = left;
+        heads.forEach((h, c) => { tp.push(cell(x, ty, colW[c], HEAD_H, '#f1f5f9'), label(h, x + CELL_PAD, ty + HEAD_H / 2 + SMALL / 3, SMALL, ink, { 'font-weight': 700 })); x += colW[c]; });
+        let ry = ty + HEAD_H;
+        for (const t of result.threats) {
+            // Each cell is a list of paragraphs (the mitigations are one paragraph each, the others one), each wrapped to the column; the status and the mitigations are indented for their dot or bullet.
+            const wrapped = cellText(t).map((paras, c) => paras.filter(Boolean).map(p => wrap(p, colW[c] - 2 * CELL_PAD - indent(c), TXT)));
+            const rowH = Math.max(ROW_MIN, TXT_LINE * Math.max(1, ...wrapped.map(w => w.reduce((n, l) => n + l.length, 0))) + 2 * CELL_PAD + 1);
+            let cx = left;
+            wrapped.forEach((paras, c) => {
+                tp.push(cell(cx, ry, colW[c], rowH, '#ffffff'));
+                let ly = ry + CELL_PAD;
+                paras.forEach(p => p.forEach((l, j) => {
+                    if (!j && c === 5)
+                        tp.push(oval({ x: cx + CELL_PAD + 1, y: ly + TXT - 8, width: 5, height: 5 }, line_, line_, 1));
+                    if (!j && c === 4)
+                        tp.push(oval({ x: cx + CELL_PAD, y: ly + TXT - 9, width: 8, height: 8 }, dot[t.status] ?? line_, dot[t.status] ?? line_, 1));
+                    tp.push(label(l, cx + CELL_PAD + indent(c), ly + TXT - 1, TXT, ink, c === 0 ? { 'font-weight': 700 } : {}));
+                    ly += TXT_LINE;
+                }));
+                cx += colW[c];
+            });
+            ry += rowH;
+        }
+        cells.push(mark(owner, view, 'tm-table', { x: left, y: ty, width: tableW, height: ry - ty }, tp, 'Threat table: ' + result.threats.map(t => `${t.number}. ${t.title}, ${t.category}, ${t.target}, ${t.status}`).join('; ')));
+        bottom = ry;
+    }
+    // What has no place in the picture, as written.
+    const extra = [];
+    for (const a of result.assets)
+        if (a.note)
+            extra.push(...wrap(`Asset ${a.title || '-'}: ${a.note}`, textLimit, SMALL));
+    for (const t of result.threats)
+        if (t.note)
+            extra.push(...wrap(`Threat ${t.number}: ${t.note}`, textLimit, SMALL));
+    for (const u of result.unread)
+        extra.push(...wrap(`Not read (${u.why}): ${u.title || '-'}`, textLimit, SMALL));
+    for (const s of samePlace)
+        extra.push(...wrap(s, textLimit, SMALL));
+    if (loose.length)
+        extra.push(...wrap(`No position is written, so these assets stand in a row under the diagram, outside every drawn boundary: ${loose.join(', ')}`, textLimit, SMALL));
+    if (looseBoundaries.length)
+        extra.push(...wrap(`These boundaries have no asset with a position inside them, so each stands as an empty region in the row: ${looseBoundaries.join(', ')}`, textLimit, SMALL));
+    if (extra.length) {
+        const ey = bottom + BLOCK_GAP;
+        cells.push(mark(owner, view, 'tm-extra', { x: left, y: ey, width: textLimit, height: SMALL_LINE * extra.length }, extra.map((l, j) => label(l, left, ey + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })), extra.join(' ')));
+        bottom = ey + SMALL_LINE * extra.length;
+    }
+    const caption = tmCaption(result), strip = { x: left, y: bottom + 24, width: whole(caption, 13) + 16, height: 28 };
+    const captionOut = mark(owner, view, 'tm-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const right = left + textLimit, noteOut = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the picture (text, rectangles and ellipses; other shapes are not moved).
+        const mx = b.x - note.item.bounds.x, my = b.y - note.item.bounds.y;
+        const shift = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + mx, y: r.y + my })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + mx, y: q.bounds.y + my } } : q;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(shift) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...regionOut, ...flowOut, ...assetOut, ...badgeOut, ...cells, captionOut, ...noteOut];
 }
 /**
  * smap.map@1 (catalogue C015): one strategy map. The perspectives (containers) are horizontal bands stacked top to bottom in the order written, each labelled on the left;
@@ -7428,6 +7753,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(qplanSheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'adr.log@1')
         return { entries: resolvedText(adrLog(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'tm.model@1')
+        return { entries: resolvedText(tmModel(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'spc.chart@1')
         return { entries: resolvedText(spcChart(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'qfd.house@1')

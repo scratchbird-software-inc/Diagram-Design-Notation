@@ -1,0 +1,45 @@
+DDN RECIPE tm.model@1: Threat model
+USE FOR: Which assets and data flows are exposed, where the trust boundaries lie, and which threats are open, mitigated, accepted or transferred?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Shop as tm.model@1
+    with
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout"
+    element Zone as container : Private network
+        element Web as object : Web shop
+            with
+                position.x 380
+                position.y 40
+                metadata.x_tm.type process
+        element Db as object : Orders database
+            with
+                position.x 380
+                position.y 220
+                metadata.x_tm.type store
+    element Spoof as object : Stolen session cookie
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category Spoofing
+            metadata.x_tm.target Web shop
+            metadata.x_tm.status mitigated
+            metadata.x_tm.mitigations "Short expiry"
+            metadata.x_tm.evidence "Test 3"
+    connect Web to Db as assoc
+        with
+            metadata.x_tm.name save
+            metadata.x_tm.data order
+            metadata.x_tm.protocol SQL
+
+NOTES:
+- Kinds: `object` is an asset (type is free text such as process, store, external); `container` holding assets is a trust boundary; a threat is an `object` with `x_tm.kind threat`.
+- A threat `target` is an asset, boundary or flow name (any case); it gets a number badge.
+- `status` is exactly open, mitigated, accepted or transferred; `mitigations` split at semicolons.
+- A flow is `connect A to B as assoc` between two assets; a flow crossing a boundary gets an orange bar.
+- Warnings: no checklist, unknown status, target matching nothing, mitigated with no evidence.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
