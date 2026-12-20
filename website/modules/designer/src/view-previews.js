@@ -106,6 +106,7 @@ const profiles = {
     'ngt.record@1': ['ngt'],
     'mvote.record@1': ['mvote'],
     'ooo.record@1': ['ooo'],
+    'qplan.sheet@1': ['qplan'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
@@ -763,6 +764,12 @@ function preview(document, example) {
             rect(48, 38, 18, 8, colours[1], 1);
             rect(2, 52, 20, 8, colours[3], 1);
             rect(22, 52, 34, 8, colours[1], 1);
+            break;
+        }
+        case 'qplan': {
+            rect(2, 2, 78, 10, colours[1], 2);
+            [16, 30, 44].forEach(y => { rect(2, y, 14, 12, colours[2], 1); [18, 34, 50, 66].forEach(x => rect(x, y, 13, 12, colours[3], 1)); });
+            arrow(0, 22, 2, 36, muted);
             break;
         }
         case 'ooo': {
