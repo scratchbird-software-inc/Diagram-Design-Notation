@@ -28,6 +28,7 @@ import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
+import { computeTm } from './tm.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
 import { computeQplan } from './qplan.js';
@@ -591,6 +592,17 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const mine = links.filter(l => role(l.item) === 'sysml.trace');
         const found = computeAdr(objects.map(n => { const x = object(meta(n, 'x_adr')); return { key: key(n), title: text(n.record.title) || text(n.record.name), number: x.number, status: x.status, date: x.date, context: x.context, decision: x.decision, alternatives: x.alternatives, rationale: x.rationale, consequences: x.consequences }; }),
             mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.adr_log'), new Set(nodes.map(n => key(n))));
+        const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'tm.model@1') {
+        // The checklist and a missing status (warnings while drafting, errors in a review), the kinds, an unknown status word, a target that is missing or matches nothing, a flow whose end is not an asset or that starts and ends at one asset, a boundary three deep, a threat or flow in a container and anything in an asset or a threat (errors); a target that matches more than one thing, a mitigated threat with no mitigations, a mitigated or accepted threat with no evidence, repeated assets, flows and threats and a model with no asset are warnings (the checks are in tm.ts). Nothing here finds a threat, claims coverage or scores a risk.
+        const objects = nodes.filter(n => role(n) === 'object'), boundaries = nodes.filter(n => role(n) === 'container'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeTm(objects.map(n => { const x = object(meta(n, 'x_tm')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, type: x.type, note: x.note, category: x.category, target: x.target, status: x.status, mitigations: x.mitigations, evidence: x.evidence, members: membersOf(n) }; }),
+            boundaries.map(c => ({ key: key(c), title: text(c.record.title) || text(c.record.name), kind: object(meta(c, 'x_tm')).kind, members: membersOf(c) })),
+            mine.map(l => { const x = object(meta(l.item, 'x_tm')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, name: x.name, data: x.data, protocol: x.protocol }; }),
+            getPath(view.record, 'projection.options.tm_checklist'), new Set(nodes.map(n => key(n))));
         const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

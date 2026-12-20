@@ -1,0 +1,167 @@
+version ddn-next-1
+
+view ShopThreats as tm.model@1
+    with
+        id "shop-threats"
+        title "Web shop checkout: threat model"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage; the product catalogue is not covered."
+                tm_review "Reviewed by Priya Nair and Tom Eze on 2026-11-20"
+    element CU as object : Customer
+        with
+            metadata.x_tm.kind asset
+            metadata.x_tm.type external
+            position.x 20
+            position.y 150
+    element ZP as container : Public zone
+        with
+            metadata.x_tm.kind boundary
+        element WS as object : Web shop
+            with
+                metadata.x_tm.kind asset
+                metadata.x_tm.type process
+                position.x 380
+                position.y 150
+    element ZN as container : Private network
+        with
+            metadata.x_tm.kind boundary
+        element DB as object : Orders database
+            with
+                metadata.x_tm.kind asset
+                metadata.x_tm.type store
+                position.x 740
+                position.y 30
+                size.width 260
+                size.height 56
+        element PW as object : Payment worker
+            with
+                metadata.x_tm.kind asset
+                metadata.x_tm.type process
+                position.x 740
+                position.y 260
+                size.width 260
+                size.height 56
+        element AL as object : Audit log
+            with
+                metadata.x_tm.kind asset
+                metadata.x_tm.type store
+                position.x 740
+                position.y 450
+                size.width 260
+                size.height 56
+    element PP as object : Payment provider
+        with
+            metadata.x_tm.kind asset
+            metadata.x_tm.type external
+            position.x 1160
+            position.y 260
+    connect CU to WS as assoc
+        with
+            metadata.x_tm.kind flow
+            metadata.x_tm.name "checkout request"
+            metadata.x_tm.data "order and address"
+            metadata.x_tm.protocol "HTTPS"
+    connect WS to CU as assoc
+        with
+            metadata.x_tm.kind flow
+            metadata.x_tm.name "order confirmation"
+            metadata.x_tm.data "order number"
+            metadata.x_tm.protocol "HTTPS"
+    connect WS to DB as assoc
+        with
+            metadata.x_tm.kind flow
+            metadata.x_tm.name "save order"
+            metadata.x_tm.data "order record"
+            metadata.x_tm.protocol "SQL over TLS"
+    connect WS to PW as assoc
+        with
+            metadata.x_tm.kind flow
+            metadata.x_tm.name "charge request"
+            metadata.x_tm.data "order total, card token"
+            metadata.x_tm.protocol "internal queue"
+    connect PW to PP as assoc
+        with
+            metadata.x_tm.kind flow
+            metadata.x_tm.name "card payment"
+            metadata.x_tm.data "card token"
+            metadata.x_tm.protocol "HTTPS"
+    connect PW to DB as assoc
+        with
+            metadata.x_tm.kind flow
+            metadata.x_tm.name "payment result"
+            metadata.x_tm.data "paid or failed"
+            metadata.x_tm.protocol "SQL over TLS"
+    connect PW to AL as assoc
+        with
+            metadata.x_tm.kind flow
+            metadata.x_tm.name "audit entry"
+            metadata.x_tm.data "who paid what and when"
+            metadata.x_tm.protocol "file append"
+    element T1 as object : Someone pretends to be a customer and places orders
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Spoofing"
+            metadata.x_tm.target "Customer"
+            metadata.x_tm.status open
+    element T2 as object : Order data is changed in transit to the shop
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Tampering"
+            metadata.x_tm.target "checkout request"
+            metadata.x_tm.status mitigated
+            metadata.x_tm.mitigations "HTTPS only; HSTS header"
+            metadata.x_tm.evidence "TLS scan 2026-11-04"
+    element T3 as object : Orders are changed in the database by a stolen login
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Tampering"
+            metadata.x_tm.target "Orders database"
+            metadata.x_tm.status open
+            metadata.x_tm.mitigations "Row-level audit trail; separate admin accounts"
+    element T4 as object : A customer denies placing an order
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Repudiation"
+            metadata.x_tm.target "Web shop"
+            metadata.x_tm.status accepted
+            metadata.x_tm.evidence "Risk accepted by the shop owner, review 2027-01"
+    element T5 as object : Card token is read from the queue
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Information disclosure"
+            metadata.x_tm.target "charge request"
+            metadata.x_tm.status mitigated
+            metadata.x_tm.mitigations "Queue is encrypted; tokens expire in 5 minutes"
+            metadata.x_tm.evidence "Pen-test report PT-14"
+    element T6 as object : Card payments are made to a fake provider address
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Spoofing"
+            metadata.x_tm.target "card payment"
+            metadata.x_tm.status transferred
+            metadata.x_tm.mitigations "Provider certificate is pinned"
+            metadata.x_tm.evidence "Contract clause 7 with the provider"
+    element T7 as object : The shop is flooded with checkout requests
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Denial of service"
+            metadata.x_tm.target "Web shop"
+            metadata.x_tm.status open
+            metadata.x_tm.mitigations "Rate limit per address; CDN in front"
+    element T8 as object : A worker process gains admin rights on the network
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Elevation of privilege"
+            metadata.x_tm.target "Private network"
+            metadata.x_tm.status mitigated
+            metadata.x_tm.mitigations "No shell on the worker; least-privilege service account"
+            metadata.x_tm.evidence "Config review 2026-10-19"
+    element T9 as object : Audit entries are deleted to hide a payment
+        with
+            metadata.x_tm.kind threat
+            metadata.x_tm.category "Tampering"
+            metadata.x_tm.target "Audit log"
+            metadata.x_tm.status open
+            metadata.x_tm.mitigations "Write-once storage; copy to a second site"
