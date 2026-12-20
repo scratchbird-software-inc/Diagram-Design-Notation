@@ -141,6 +141,13 @@ test('the ladder boxes are filled up to and including the state and empty after 
     assert.equal(boxes.length, 3 * 2 * 3);
     assert.deepEqual(boxes.slice(0, 6).map(b => b.fill !== 'none'), [true, true, false, true, true, true]);
 });
+test('under the night theme the filled boxes keep a fill that the dark-surface mapping leaves alone, so filled and empty boxes differ', () => {
+    const lightness = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+    const boxes = load('csf-dark').items.flatMap(it => it.primitives ?? []).filter(p => p.kind === 'path' && p.paint && /^M\d+(\.\d+)?,\d+(\.\d+)?H/.test(p.d) && (p.d.match(/Q/g) || []).length === 4 && (() => { const n = [...p.d.matchAll(/Q(-?[\d.]+),(-?[\d.]+)/g)].map(m => Number(m[1])); return Math.max(...n) - Math.min(...n) === 10; })());
+    const filled = boxes.filter(p => p.paint.fill !== 'none');
+    assert.ok(filled.length > 20 && boxes.length > filled.length);
+    for (const p of filled) assert.ok(lightness(p.paint.fill) <= .85, p.paint.fill);
+});
 test('every conformance case of the profile is recomputed from the chapter and found in its scene', () => {
     assert.equal(slugs.length, 27);
     for (const slug of slugs) check(slug);

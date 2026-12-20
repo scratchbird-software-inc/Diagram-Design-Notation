@@ -109,6 +109,7 @@ const profiles = {
     'qplan.sheet@1': ['qplan'],
     'adr.log@1': ['adr'],
     'tm.model@1': ['tm'],
+    'csf.profile@1': ['csf'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
@@ -790,6 +791,11 @@ function preview(document, example) {
             arrow(46, 17, 58, 17, muted);
             rect(8, 52, 70, 6, colours[1], 1);
             rect(8, 62, 70, 6, colours[1], 1);
+            break;
+        }
+        case 'csf': {
+            rect(2, 2, 78, 8, colours[1], 2);
+            [16, 34, 52].forEach(y => { rect(2, y, 24, 14, colours[2], 2); [0, 1, 2, 3].forEach(i => rect(30 + i * 6, y + 2, 5, 5, i < 2 ? colours[3] : colours[1], 1)); [0, 1, 2, 3].forEach(i => rect(58 + i * 5, y + 2, 4, 5, i < 3 ? colours[3] : colours[1], 1)); line(30, y + 12, 80, y + 12, muted, 1); });
             break;
         }
         case 'ooo': {

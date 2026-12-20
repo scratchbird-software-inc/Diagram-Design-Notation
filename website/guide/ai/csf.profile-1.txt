@@ -1,0 +1,35 @@
+DDN RECIPE csf.profile@1: Cybersecurity profile
+USE FOR: Which security outcomes are we at now, where do we want to be, what is the proof, and what will we do about the gap?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Payments as csf.profile@1
+    with
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+    element A as object : Suppliers that handle card data are listed.
+        with
+            metadata.x_csf.outcome "GV.SC-03"
+            metadata.x_csf.function "Govern"
+            metadata.x_csf.current "partial"
+            metadata.x_csf.target "implemented"
+            metadata.x_csf.evidence "Supplier sheet, May"
+            metadata.x_csf.action "List the three card processors"
+    element B as object : Stored card data is protected.
+        with
+            metadata.x_csf.outcome "PR.DS-01"
+            metadata.x_csf.function "Protect"
+            metadata.x_csf.current "verified"
+            metadata.x_csf.target "verified"
+            metadata.x_csf.evidence "Encryption check, June"
+
+NOTES:
+- Each outcome is an `object` (title = the outcome statement); all `x_csf` values are text drawn as written. Rows keep the order written; equal neighbouring `function` texts share one heading.
+- `csf_levels` lists the states from lowest to highest, separated by semicolons (at least two different names). `current` and `target` must be one of them (any capitals).
+- The Gap word (below target, at target, above target) and the caption counts are drawn for you. There is no score and no maturity rating.
+- Warnings: a state above the lowest with no `evidence`, below target with no `action`, a missing profile name or levels, a repeated outcome identifier.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

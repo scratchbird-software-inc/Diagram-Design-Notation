@@ -51,8 +51,7 @@ The columns are **Outcome**, **Current**, **Target**, **Gap**, **Evidence** and 
 function written again, not next to the first, gets a heading again. An outcome with no function stands under no heading, except that one that follows an outcome that has a function begins a
 heading of the fixed words `No function written`.
 
-The Current and Target cells hold the level name and, under it, the **ladder**: one small box for each level left to right, the boxes up to and including the level of the state filled with the ink
-of the theme and the others empty (an outline). It is the same ladder for both columns so the two can be compared by eye. A missing or unrecognised state gets a ladder of empty boxes. The header
+The Current and Target cells hold the level name and, under it, the **ladder**: one small box for each level left to right, the boxes up to and including the level of the state filled (with a dark ink, or with the accent of the theme under a dark theme, so that it stays visible) and the others empty (an outline). It is the same ladder for both columns so the two can be compared by eye. A missing or unrecognised state gets a ladder of empty boxes. The header
 band repeats the levels as a row of names, left to right.
 
 ## The only derived values
