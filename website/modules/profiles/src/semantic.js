@@ -35,6 +35,7 @@ import { computeReview } from './review.js';
 import { computeRetro } from './retro.js';
 import { computeDod } from './dod.js';
 import { computeBurndown } from './burndown.js';
+import { computeSpc } from './spc.js';
 import { computeLineage } from './lineage.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
@@ -791,6 +792,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeNgt(lists.map(c => { const x = object(meta(c, 'x_ngt')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, members: membersOf(c) }; }), ideas.map(n => { const x = object(meta(n, 'x_ngt')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, by: x.by, clarification: x.clarification, ranks: x.ranks, members: membersOf(n) }; }), getPath(view.record, 'projection.options.question'), getPath(view.record, 'projection.options.ranking_scale'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'spc.chart@1') {
+        // A value that is not a finite number (an error; a missing value is a warning), a spc_baseline that is not a whole number from 2 to the number of valid points (an error), fewer than 2 valid points in the baseline (a warning while drafting, an error in a review), no points and two points with the same label (warnings). A flagged point is never a diagnostic (the statistics are in spc.ts).
+        const points = nodes.filter(n => role(n) === 'object'), targets = new Map(points.map(n => [key(n), n.ref]));
+        const found = computeSpc(points.map(n => { const x = object(meta(n, 'x_spc')); return { key: key(n), title: text(n.record.title) || text(n.record.name), label: x.label, value: x.value, note: x.note }; }), getPath(view.record, 'projection.options.unit'), getPath(view.record, 'projection.options.spc_baseline'));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
