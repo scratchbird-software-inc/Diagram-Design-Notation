@@ -154744,6 +154744,48 @@
       "css": false,
       "storage": "authored",
       "meaning": "Threat model: an optional text as written that says who reviewed the model and when. It is never read as a date or a name; it is drawn in the header band as \"Review: \" followed by the text. (Prefixed because review is also the name of a verification level.)"
+    },
+    {
+      "id": "P07008",
+      "owner": "view_definition",
+      "path": "projection.options.csf_profile",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Cybersecurity profile: the name of the profile, for example \"Payments platform\", exactly as written. Drawn in the header band; required (a profile with no name is a warning while drafting and an error in a review). Prefixed so that it cannot be mistaken for another profile option."
+    },
+    {
+      "id": "P07009",
+      "owner": "view_definition",
+      "path": "projection.options.csf_levels",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Cybersecurity profile: the author's ordered list of state names from lowest to highest, separated by semicolons, for example \"not started; partial; implemented; verified\". At least two different names; required (without it no state can be read: a warning while drafting and an error in a review). The profile never supplies a scale of its own."
+    },
+    {
+      "id": "P07010",
+      "owner": "view_definition",
+      "path": "projection.options.csf_note",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Cybersecurity profile: an optional text as written, for example which version of the framework was used. Drawn in the header band; it is never read as a version or checked against a framework."
     }
   ],
   "structured_properties": [
@@ -156644,6 +156686,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "csf.profile@1",
           "tm.model@1",
           "adr.log@1",
           "qplan.sheet@1",
@@ -166054,6 +166097,141 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "outcome",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "function",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "category",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "current",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "target",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "evidence",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "action",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_csf_outcome",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -166106,13 +166284,13 @@
     }
   },
   "counts": {
-    "properties": 7007,
-    "structured_properties": 665,
+    "properties": 7010,
+    "structured_properties": 674,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 205,
+    "profiles": 206,
     "catalogue": 308
   }
 }

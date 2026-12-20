@@ -29,6 +29,7 @@ import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
 import { computeTm } from './tm.js';
+import { computeCsf } from './csf.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
 import { computeQplan } from './qplan.js';
@@ -604,6 +605,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             mine.map(l => { const x = object(meta(l.item, 'x_tm')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, name: x.name, data: x.data, protocol: x.protocol }; }),
             getPath(view.record, 'projection.options.tm_checklist'), new Set(nodes.map(n => key(n))));
         const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'csf.profile@1') {
+        // The profile name, the levels and a missing state (warnings while drafting, errors in a review), too few or repeated levels, a state that is not a level and an unknown kind (errors); a state claimed without evidence, an outcome below target with no action, an identifier written twice and no outcome are warnings (the checks are in csf.ts). Nothing here certifies a profile, scores it or says that it is complete.
+        const found = computeCsf(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_csf')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, outcome: x.outcome, function: x.function, category: x.category, current: x.current, target: x.target, evidence: x.evidence, action: x.action, note: x.note }; }),
+            getPath(view.record, 'projection.options.csf_profile'), getPath(view.record, 'projection.options.csf_levels'));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'smap.map@1') {
