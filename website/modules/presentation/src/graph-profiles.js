@@ -20,6 +20,7 @@ import { computeScen, scenCaption } from '../../profiles/src/scen.js';
 import { computeBrain, brainCaption, BRAIN_PER_ROW } from '../../profiles/src/brain.js';
 import { computeAffinity, affinityCaption, affinityCount, AFFINITY_PER_ROW } from '../../profiles/src/affinity.js';
 import { computeNgt, ngtCaption, ngtCount, ngtNumber, ngtPeople } from '../../profiles/src/ngt.js';
+import { computeMvote, mvoteCaption, mvoteItemCount, mvoteVoterCount, mvoteNumber } from '../../profiles/src/mvote.js';
 import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText } from '../../profiles/src/exp.js';
 import { computeImpact, impactCaption, impactKindName, impactOwnerText, impactMeasureText, impactStatusText, impactEvidenceText, IMPACT_LEVELS } from '../../profiles/src/impact.js';
 import { computeOst, ostCaption, ostKindName, ostOwnerText, ostSourceText, ostEvidenceText, ostStatusText, ostResultText } from '../../profiles/src/ost.js';
@@ -3181,6 +3182,171 @@ function ngtRecord(entries, all, frame, viewProperties, view) {
     return [...out, ...listOut, ...cardOut, ...tableOut, captionOut, ...noteOut];
 }
 /**
+ * mvote.record@1 (catalogue C033): one multivoting record. A header band holds the question and the allowance as written; under it each round stands as a block, one under the other, in the
+ * order written: its heading, then a table whose rows are the items in the order written, whose columns are the ballots in the order written (the header is the voter) and whose last column
+ * Total holds the plain sum of the row, and a footer row Votes used holding the plain sum of each ballot. A vote for a title that is in no item is drawn as an extra row marked "not in this round",
+ * and a votes part that does not read is drawn under the table as written. The rounds, the sums and the checks come from computeMvote (the rules are in MVOTE-RULES.md). All text is drawn:
+ * columns, rows and the band grow. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in
+ * rendering-multivote.md. Notes stand to the right.
+ */
+function mvoteRecord(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), roundsIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n])), roundByKey = new Map(roundsIn.map(c => [key(c), c]));
+    const members = (e) => memberRecords(e, all).map(m => refKey(m.ref));
+    const result = computeMvote(roundsIn.map(c => { const x = object(metadata(c.definition.record, 'x_mvote')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, members: members(c) }; }), objects.map(n => { const x = object(metadata(n.definition.record, 'x_mvote')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, voter: x.voter, votes: x.votes, members: members(n) }; }), options.question, options.allowance);
+    const trimmed = (v) => typeof v === 'string' ? v.trim() : '', question = trimmed(options.question), allowanceText = trimmed(options.allowance);
+    const LEFT = 32, TOP = 64, PAD = 12, COL_PAD = 8, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, HEAD_LINE = 17, PROMPT = 16, PROMPT_LINE = 20, MIN_ROW = 32, BLOCK_GAP = 16, CELL_PAD = 6;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const whole = (text, size) => graphLabelBounds(text, 0, 0, size).width;
+    const out = [];
+    const owner = objects[0] ?? roundsIn[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const cellText = (numbers) => numbers.length ? numbers.map(mvoteNumber).join(' + ') : '-';
+    const totalText = (total) => total === undefined ? '-' : mvoteNumber(total);
+    // The header of a ballot column: the voter as written, then the title of the ballot when it says something else.
+    const headerOf = (b) => {
+        const voter = b.voter, title = b.title && b.title.trim().toLowerCase().replace(/\s+/g, ' ') !== voter.trim().toLowerCase().replace(/\s+/g, ' ') ? b.title : '';
+        return voter ? { strong: voter, weak: title } : { strong: title || '-', weak: '' };
+    };
+    // The widths of every round: the item column, a column for each ballot, the Total column.
+    const layouts = result.rounds.map(round => {
+        const rows = [...round.items.map(i => ({ text: i.text, extra: false, cells: i.cells, total: i.total, key: i.key })), ...round.extras.map(x => ({ text: x.text, extra: true, cells: x.cells, total: x.total, key: undefined }))];
+        let itemW = Math.max(200, Math.ceil(whole('Votes used', TITLE)) + 2 * CELL_PAD, Math.ceil(whole('Item', SMALL)) + 2 * CELL_PAD);
+        for (const r of rows)
+            itemW = Math.max(itemW, Math.ceil(widest(r.text, TITLE)) + 2 * CELL_PAD, r.extra ? Math.ceil(widest('not in this round', SMALL)) + 2 * CELL_PAD : 0);
+        const usedTexts = round.ballots.map(b => totalText(b.used));
+        const colW = round.ballots.map((b, c) => { const h = headerOf(b); return Math.max(56, Math.ceil(Math.max(widest(h.strong, SMALL), widest(h.weak, SMALL), whole(usedTexts[c], TITLE), ...rows.map(r => whole(cellText(r.cells[c]), TITLE)))) + 2 * CELL_PAD); });
+        const totalW = Math.max(56, Math.ceil(Math.max(whole('Total', SMALL), ...rows.map(r => whole(totalText(r.total), TITLE)))) + 2 * CELL_PAD);
+        const tableW = itemW + colW.reduce((a, b) => a + b, 0) + totalW;
+        return { round, rows, itemW, colW, totalW, tableW, panelW: tableW + 2 * COL_PAD, usedTexts };
+    });
+    const left = frame.x + LEFT, top = frame.y + TOP;
+    const contentW = Math.max(0, ...layouts.map(l => l.panelW));
+    // The header band: the question, then the allowance as written.
+    const bandW = Math.max(contentW, 360), textLimit = bandW - 2 * PAD;
+    const questionLines = question ? wrap(question, textLimit, PROMPT) : [], allowanceLines = allowanceText ? wrap('Allowance: ' + allowanceText, textLimit, TITLE) : [];
+    let y = top;
+    if (questionLines.length || allowanceLines.length) {
+        const prims = [];
+        let cy = top + CARD_PAD;
+        const heightOf = CARD_PAD + (questionLines.length ? 16 + PROMPT_LINE * questionLines.length : 0) + (allowanceLines.length ? 4 + TITLE_LINE * allowanceLines.length : 0) + CARD_PAD;
+        const b = { x: left, y: top, width: bandW, height: heightOf };
+        prims.push(rounded(b, '#eff6ff', blue, 8, 1.5));
+        if (questionLines.length) {
+            prims.push(label('Question', left + PAD, cy + SMALL, SMALL, ink, { 'font-weight': 600, opacity: .75 }));
+            cy += 16;
+            questionLines.forEach((l, j) => { if (l)
+                prims.push(label(l, left + PAD, cy + PROMPT + PROMPT_LINE * j, PROMPT, ink, { 'font-weight': 700 })); });
+            cy += PROMPT_LINE * questionLines.length;
+        }
+        if (allowanceLines.length)
+            allowanceLines.forEach((l, j) => prims.push(label(l, left + PAD, cy + 4 + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'mvote-question', b, prims, [question ? 'Question: ' + question : '', allowanceText ? 'Allowance: ' + allowanceText : ''].filter(Boolean).join('. ')));
+        y = top + heightOf + BLOCK_GAP;
+    }
+    const panelOut = [], cellOut = [];
+    let bottom = y;
+    layouts.forEach((lay, r) => {
+        const { round, rows, itemW, colW, totalW, tableW, panelW, usedTexts } = lay;
+        const headingLines = round.heading ? wrap(round.heading, tableW, TITLE) : [];
+        const tableX = left + COL_PAD, tableTop = y + COL_PAD + (headingLines.length ? HEAD_LINE * headingLines.length + 8 : 0);
+        const headers = round.ballots.map((b, c) => { const h = headerOf(b); return { strong: wrap(h.strong, colW[c] - 2 * CELL_PAD, SMALL), weak: h.weak ? wrap(h.weak, colW[c] - 2 * CELL_PAD, SMALL) : [] }; });
+        const headH = Math.max(30, 2 * CELL_PAD + SMALL_LINE * Math.max(1, ...headers.map(h => h.strong.length + h.weak.length)));
+        const rowLayout = rows.map(row => { const lines = wrap(row.text, itemW - 2 * CELL_PAD, TITLE); return { row, lines, height: Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * lines.length + (row.extra ? SMALL_LINE : 0)) }; });
+        const FOOT = 32;
+        const rowsBottom = tableTop + headH + rowLayout.reduce((s, l) => s + l.height, 0), tableBottom = rowsBottom + FOOT;
+        const notReadLines = round.ballots.flatMap(b => b.notRead.length ? wrap(`Not read, ${b.voter || b.title || '-'}: ${b.notRead.join('; ')}`, tableW, SMALL) : []);
+        const panelH = tableBottom - y + (notReadLines.length ? 8 + SMALL_LINE * notReadLines.length : 0) + COL_PAD;
+        const pb = { x: left, y, width: panelW, height: panelH };
+        const prims = [rounded(pb, '#f8fafc', pale, 8, 1)];
+        headingLines.forEach((l, j) => { if (l)
+            prims.push(label(l, tableX, y + COL_PAD + TITLE + HEAD_LINE * j, TITLE, ink, { 'font-weight': 700 })); });
+        notReadLines.forEach((l, j) => prims.push(label(l, tableX, tableBottom + 8 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })));
+        const roundDescription = `Round ${r + 1} of ${result.rounds.length}${round.heading ? ': ' + round.heading : ''}, ${round.items.length} ${round.items.length === 1 ? 'item' : 'items'}, ${round.ballots.length} ${round.ballots.length === 1 ? 'ballot' : 'ballots'}`, entry = round.key === undefined ? undefined : roundByKey.get(round.key);
+        panelOut.push(entry ? changed(entry, pb, prims, roundDescription) : mark(owner, view, 'mvote-round-' + r, pb, prims, roundDescription));
+        // The header row: Item and Total, and the header cell of each ballot (the element of the ballot).
+        const hb = { x: tableX, y: tableTop, width: tableW, height: headH };
+        const hp = [rounded({ x: tableX, y: tableTop, width: itemW, height: headH }, '#f1f5f9', pale, 4, 1), label('Item', tableX + CELL_PAD, tableTop + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700 })];
+        const tx = tableX + itemW + colW.reduce((a, b) => a + b, 0);
+        hp.push(rounded({ x: tx, y: tableTop, width: totalW, height: headH }, '#f1f5f9', pale, 4, 1), label('Total', tx + totalW / 2, tableTop + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' }));
+        cellOut.push(mark(owner, view, 'mvote-head-' + r, hb, hp, 'Columns: Item, ' + [...round.ballots.map(b => headerOf(b).strong), 'Total'].join(', ')));
+        let cx = tableX + itemW;
+        round.ballots.forEach((b, c) => {
+            const cb = { x: cx, y: tableTop, width: colW[c], height: headH }, p = [rounded(cb, '#f1f5f9', pale, 4, 1)];
+            headers[c].strong.forEach((l, j) => { if (l)
+                p.push(label(l, cx + colW[c] / 2, tableTop + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' })); });
+            headers[c].weak.forEach((l, j) => { if (l)
+                p.push(label(l, cx + colW[c] / 2, tableTop + CELL_PAD + SMALL + SMALL_LINE * (headers[c].strong.length + j), SMALL, ink, { 'text-anchor': 'middle', opacity: .7 })); });
+            const e = byKey.get(b.key), description = `Ballot of ${headerOf(b).strong}, votes used ${usedTexts[c]}`;
+            cellOut.push(e ? changed(e, cb, p, description) : mark(owner, view, `mvote-ballot-${r}-${c}`, cb, p, description));
+            cx += colW[c];
+        });
+        // The rows: the item, a cell for each ballot, the total.
+        let ry = tableTop + headH;
+        rowLayout.forEach((lay2, j) => {
+            const { row, lines, height } = lay2, rb = { x: tableX, y: ry, width: tableW, height }, p = [rounded({ x: tableX, y: ry, width: itemW, height }, '#ffffff', pale, 4, 1)];
+            lines.forEach((l, k) => { if (l)
+                p.push(label(l, tableX + CELL_PAD, ry + CELL_PAD + TITLE + TITLE_LINE * k, TITLE, ink)); });
+            if (row.extra)
+                p.push(label('not in this round', tableX + CELL_PAD, ry + CELL_PAD + TITLE_LINE * lines.length + SMALL, SMALL, ink, { opacity: .7 }));
+            let x2 = tableX + itemW;
+            round.ballots.forEach((_, c) => {
+                const text = cellText(row.cells[c]);
+                p.push(rounded({ x: x2, y: ry, width: colW[c], height }, '#ffffff', pale, 4, 1), label(text, x2 + colW[c] / 2, ry + height / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', ...(text === '-' ? { opacity: .7 } : {}) }));
+                x2 += colW[c];
+            });
+            const total = totalText(row.total);
+            p.push(rounded({ x: x2, y: ry, width: totalW, height }, '#f1f5f9', pale, 4, 1), label(total, x2 + totalW / 2, ry + height / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700, ...(total === '-' ? { opacity: .7 } : {}) }));
+            const said = round.ballots.map((b, c) => `${headerOf(b).strong} ${cellText(row.cells[c])}`).join(', '), e = row.key === undefined ? undefined : byKey.get(row.key);
+            const description = `${row.extra ? 'Vote for an item not in this round' : 'Item'} ${row.text}: ${said}; total ${total}`;
+            cellOut.push(e ? changed(e, rb, p, description) : mark(owner, view, `mvote-row-${r}-${j}`, rb, p, description));
+            ry += height;
+        });
+        // The footer: Votes used for each ballot.
+        const fp = [rounded({ x: tableX, y: ry, width: itemW, height: FOOT }, '#f1f5f9', pale, 4, 1), label('Votes used', tableX + CELL_PAD, ry + FOOT / 2 + TITLE / 3, TITLE, ink, { 'font-weight': 600 })];
+        let fx = tableX + itemW;
+        round.ballots.forEach((_, c) => {
+            const text = usedTexts[c];
+            fp.push(rounded({ x: fx, y: ry, width: colW[c], height: FOOT }, '#f1f5f9', pale, 4, 1), label(text, fx + colW[c] / 2, ry + FOOT / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700, ...(text === '-' ? { opacity: .7 } : {}) }));
+            fx += colW[c];
+        });
+        fp.push(rounded({ x: fx, y: ry, width: totalW, height: FOOT }, '#f1f5f9', pale, 4, 1));
+        cellOut.push(mark(owner, view, 'mvote-used-' + r, { x: tableX, y: ry, width: tableW, height: FOOT }, fp, 'Votes used: ' + round.ballots.map((b, c) => `${headerOf(b).strong} ${usedTexts[c]}`).join(', ')));
+        y += panelH + BLOCK_GAP;
+        bottom = y - BLOCK_GAP;
+    });
+    const right = left + bandW;
+    const caption = mvoteCaption(result.rounds.length, mvoteItemCount(result), mvoteVoterCount(result)), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'mvote-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const noteOut = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...panelOut, ...cellOut, captionOut, ...noteOut];
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -5819,6 +5985,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(affinityRecord(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'ngt.record@1')
         return { entries: resolvedText(ngtRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'mvote.record@1')
+        return { entries: resolvedText(mvoteRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')
         return { entries: resolvedText(brainRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'exp.record@1')

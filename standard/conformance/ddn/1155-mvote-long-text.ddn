@@ -20,7 +20,7 @@ element "conf::r1" as "container"
 element "conf::a" as "object"
     with
         id "conf::a"
-        title "Send every patient who has a visit booked in the next two weeks one short text the day before, with a link to move the visit if they cannot come"
+        title "Send every patient who has a visit booked in the next two weeks one short text the day before with a link to move the visit if they cannot come"
         metadata
             x_mvote
                 kind "item"
@@ -41,7 +41,7 @@ element "conf::p1" as "object"
             x_mvote
                 kind "ballot"
                 voter "The whole front desk team and the practice manager"
-                votes "Send every patient who has a visit booked in the next two weeks one short text the day before, with a link to move the visit if they cannot come:3, Card on the desk:2"
+                votes "Send every patient who has a visit booked in the next two weeks one short text the day before with a link to move the visit if they cannot come:3, Card on the desk:2"
 
 element "conf::p2" as "object"
     with
