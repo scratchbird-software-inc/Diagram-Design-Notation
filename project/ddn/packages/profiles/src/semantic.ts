@@ -28,6 +28,7 @@ import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
+import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
@@ -351,6 +352,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const loose = nodes.filter(n => role(n) === 'object' && !owned.has(key(n))).map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name) }));
         const options = (name: string) => getPath(view.record, 'projection.options.' + name);
         for (const f of computeLoad(resources, loose, options('bucket'), options('range_start'), options('range_end')).issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-LOAD-DATES' && !(f.incomplete && !review) ? 'error' : 'warning');
+    }
+    if (profileId === 'spag.diagram@1') {
+        // The scale and unit (a scale that is not a finite number above 0 is an error; a scale with no unit and a unit with no scale are warnings), the kinds, the order and the two ends of each step (errors), a path that is broken or repeats an order, repeated places and repeated steps, and a diagram with no place or no step (warnings); the checks are in spag.ts. Positions and lengths are drawing matters and are not checked here.
+        const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n] as const));
+        const mine = links.filter(l => role(l.item) === 'assoc');
+        const found = computeSpag(objects.map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name), kind: object(meta(n, 'x_spag')).kind })),
+            mine.map(l => { const x = object(meta(l.item, 'x_spag')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, path: x.path, order: x.order, note: x.note }; }),
+            getPath(view.record, 'projection.options.spag_scale'), getPath(view.record, 'projection.options.spag_unit'));
+        const targets = new Map<string, Ref>([...byKey].map(([k, n]) => [k, n.ref] as const).concat(mine.map(l => [key(l.item), l.item.ref] as const)));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error ? 'error' : 'warning');
     }
     if (profileId === 'lineage.dataset@1') {
         // No dataset is derived from itself; a link says how sure it is (missing is a warning while drafting, an error in a review); the extracted day is real; a dataset with no links is a warning (the figures are in lineage.ts).

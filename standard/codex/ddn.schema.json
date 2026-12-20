@@ -12165,6 +12165,23 @@
         },
         "kano_table": {
           "$ref": "#/$defs/text"
+        },
+        "spag_unit": {
+          "$ref": "#/$defs/text"
+        },
+        "spag_scale": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "spag_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12602,6 +12619,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "spag.diagram@1",
             "kano.model@1",
             "qfd.house@1",
             "spc.chart@1",
@@ -43536,6 +43554,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "spag.diagram@1",
             "kano.model@1",
             "qfd.house@1",
             "spc.chart@1",
@@ -44799,6 +44818,29 @@
                 "kano_table": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06997",
+                  "x-ddn-storage": "authored"
+                },
+                "spag_unit": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06998",
+                  "x-ddn-storage": "authored"
+                },
+                "spag_scale": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  ],
+                  "x-ddn-property": "P06999",
+                  "x-ddn-storage": "authored"
+                },
+                "spag_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07000",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48453,6 +48495,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "spag.diagram@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_spag.diagram@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -55658,6 +55739,29 @@
                 "kano_table": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06997",
+                  "x-ddn-storage": "authored"
+                },
+                "spag_unit": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06998",
+                  "x-ddn-storage": "authored"
+                },
+                "spag_scale": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  ],
+                  "x-ddn-property": "P06999",
+                  "x-ddn-storage": "authored"
+                },
+                "spag_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07000",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -63227,6 +63331,9 @@
         },
         "x_kano": {
           "$ref": "#/$defs/meta_x_kano_response"
+        },
+        "x_spag": {
+          "$ref": "#/$defs/meta_x_spag_place"
         }
       },
       "required": [],
@@ -64351,6 +64458,9 @@
         },
         "x_kano": {
           "$ref": "#/$defs/partial_meta_x_kano_response"
+        },
+        "x_spag": {
+          "$ref": "#/$defs/partial_meta_x_spag_place"
         }
       },
       "required": [],
@@ -165080,6 +165190,9 @@
         },
         "x_qfd": {
           "$ref": "#/$defs/meta_x_qfd_correlation"
+        },
+        "x_spag": {
+          "$ref": "#/$defs/meta_x_spag_step"
         }
       },
       "required": [],
@@ -165658,6 +165771,9 @@
         },
         "x_qfd": {
           "$ref": "#/$defs/partial_meta_x_qfd_correlation"
+        },
+        "x_spag": {
+          "$ref": "#/$defs/partial_meta_x_spag_step"
         }
       },
       "required": [],
@@ -234705,6 +234821,132 @@
         "who": {
           "type": "string",
           "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_spag.diagram@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "spag_unit": {
+          "$ref": "#/$defs/text"
+        },
+        "spag_scale": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "spag_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_spag_place": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_spag_place": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_spag_step": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_spag_step": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
         },
         "note": {
           "type": "string",

@@ -154596,6 +154596,56 @@
       "css": false,
       "storage": "authored",
       "meaning": "Kano model: the AUTHOR'S classification table as one text, the 25 cells written as functional/dysfunctional=category separated by commas, for example \"like/like=questionable, like/expect=attractive\". The answer words are like, expect, neutral, tolerate, dislike; the category words are attractive, one-dimensional, must-be, indifferent, reverse, questionable. Drawn as a 5 x 5 grid; every response is classified by looking its pair up here. There is no built-in table."
+    },
+    {
+      "id": "P06998",
+      "owner": "view_definition",
+      "path": "projection.options.spag_unit",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Spaghetti diagram: the name of the length unit as written, for example m, drawn after every real length. Needs spag_scale. (The option named unit belongs to other profiles.)"
+    },
+    {
+      "id": "P06999",
+      "owner": "view_definition",
+      "path": "projection.options.spag_scale",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Spaghetti diagram: how many of the unit one drawing unit stands for, a finite number above 0, for example 0.05 for 0.05 m per drawing unit. It is the author's calibration of the plan. When absent no real length is computed or drawn: lengths are in drawing units and marked uncalibrated. (The option named scale belongs to the gantt chart.)"
+    },
+    {
+      "id": "P07000",
+      "owner": "view_definition",
+      "path": "projection.options.spag_note",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Spaghetti diagram: a short text drawn as written under the title, for example how the plan was calibrated."
     }
   ],
   "structured_properties": [
@@ -156496,6 +156546,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "spag.diagram@1",
           "kano.model@1",
           "qfd.house@1",
           "spc.chart@1",
@@ -165364,6 +165415,88 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_spag_place",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_spag_step",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_spag_step",
+      "path": "path",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_spag_step",
+      "path": "order",
+      "type": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_spag_step",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -165416,13 +165549,13 @@
     }
   },
   "counts": {
-    "properties": 6997,
-    "structured_properties": 631,
+    "properties": 7000,
+    "structured_properties": 636,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 201,
+    "profiles": 202,
     "catalogue": 308
   }
 }
