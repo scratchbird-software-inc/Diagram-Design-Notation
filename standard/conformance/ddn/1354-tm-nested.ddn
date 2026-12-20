@@ -1,0 +1,222 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Client"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "API"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Database"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Cache"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::b1" as "container"
+    with
+        id "conf::b1"
+        title "Data centre"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::b2"
+            item
+                id "conf::a2"
+
+element "conf::b2" as "container"
+    with
+        id "conf::b2"
+        title "Data tier"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a3"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Backups are copied out of the data tier"
+        metadata
+            x_tm
+                kind "threat"
+                category "Information disclosure"
+                target "Data tier"
+                status "open"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "The cache serves stale prices"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Cache"
+                status "accepted"
+                evidence "Price page says prices may be a minute old"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "request"
+                data "page and form data"
+                protocol "HTTPS"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a3"
+        metadata
+            x_tm
+                kind "flow"
+                name "query"
+                data "order lookups"
+                protocol "SQL"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::a3"
+            item
+                definition
+                    id "conf::a1"
+        metadata
+            x_tm
+                kind "flow"
+                name "export"
+                data "monthly report"
+                protocol "SFTP"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a4"
+        metadata
+            x_tm
+                kind "flow"
+                name "cache fill"
+                data "price list"
+                protocol "RESP"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "A boundary inside a boundary (two levels): the inner region is drawn inside the outer one with its own title, the flow from the database to the cache crosses the inner boundary only, the flow to the client crosses both (two bars) and the threat on the inner boundary has its badge on its top edge from the right"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 20
+                y 120
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 380
+                y 120
+            pinned true
+
+    use "conf::a3" named "appearance:a3"
+        with
+            id "appearance:a3"
+            position
+                x 700
+                y 80
+            pinned true
+
+    use "conf::a4" named "appearance:a4"
+        with
+            id "appearance:a4"
+            position
+                x 700
+                y 240
+            pinned true

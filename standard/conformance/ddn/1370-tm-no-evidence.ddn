@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Web shop"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "The shop is flooded"
+        metadata
+            x_tm
+                kind "threat"
+                category "Denial of service"
+                target "Web shop"
+                status "mitigated"
+                mitigations "Rate limit"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "A customer denies an order"
+        metadata
+            x_tm
+                kind "threat"
+                category "Repudiation"
+                target "Web shop"
+                status "accepted"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "A mitigated threat and an accepted threat with no evidence are warnings: the evidence cells are empty"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 40
+                y 80
+            pinned true

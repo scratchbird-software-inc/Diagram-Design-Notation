@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Web shop"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "The shop is flooded"
+        metadata
+            x_tm
+                kind "threat"
+                category "Denial of service"
+                target "  WEB SHOP "
+                status "open"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "A target in other capitals with spaces at both ends (  WEB SHOP ) matches the asset: the badge is drawn and the table shows the text as written"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::t1"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 40
+                y 80
+            pinned true

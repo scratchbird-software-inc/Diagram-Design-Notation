@@ -1,0 +1,130 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Order service"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Order store"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "A caller pretends to be another service"
+        metadata
+            x_tm
+                kind "threat"
+                category "Spoofing"
+                target "order service"
+                status "open"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "A message is changed on its way"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "order service"
+                status "open"
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "A caller denies sending a message"
+        metadata
+            x_tm
+                kind "threat"
+                category "Repudiation"
+                target "order service"
+                status "accepted"
+                evidence "Owner accepted"
+
+element "conf::t4" as "object"
+    with
+        id "conf::t4"
+        title "The service is flooded with messages"
+        metadata
+            x_tm
+                kind "threat"
+                category "Denial of service"
+                target "order service"
+                status "mitigated"
+                mitigations "Rate limit"
+                evidence "Load test 14"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "store order"
+                data "order"
+                protocol "SQL"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "Four threats on one asset: the four badges stand side by side along the top edge of the box from the left (1, 2, 3 and 4 in the order written, 22 apart), and a fifth threat on the same asset starts a second row above when the first row is full"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::f1"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 60
+                y 80
+            pinned true
+            size
+                width 150
+                height 56
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 420
+                y 80
+            pinned true

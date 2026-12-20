@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Assets are not written yet"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "A model with no asset is a warning: the message No asset is written and the caption 0 assets (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"

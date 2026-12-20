@@ -1,0 +1,432 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Customer"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Web shop"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Orders database"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Payment worker"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Payment provider"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Audit log"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::b1" as "container"
+    with
+        id "conf::b1"
+        title "Public zone"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a2"
+
+element "conf::b2" as "container"
+    with
+        id "conf::b2"
+        title "Private network"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a3"
+            item
+                id "conf::a4"
+            item
+                id "conf::a6"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Someone pretends to be a customer and places orders"
+        metadata
+            x_tm
+                kind "threat"
+                category "Spoofing"
+                target "Customer"
+                status "open"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Order data is changed in transit to the shop"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "checkout request"
+                status "mitigated"
+                mitigations "HTTPS only; HSTS header"
+                evidence "TLS scan 2026-11-04"
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Orders are changed in the database by a stolen login"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Orders database"
+                status "open"
+                mitigations "Row-level audit trail; separate admin accounts"
+
+element "conf::t4" as "object"
+    with
+        id "conf::t4"
+        title "A customer denies placing an order"
+        metadata
+            x_tm
+                kind "threat"
+                category "Repudiation"
+                target "Web shop"
+                status "accepted"
+                evidence "Risk accepted by the shop owner, review 2027-01"
+
+element "conf::t5" as "object"
+    with
+        id "conf::t5"
+        title "Card token is read from the queue"
+        metadata
+            x_tm
+                kind "threat"
+                category "Information disclosure"
+                target "charge request"
+                status "mitigated"
+                mitigations "Queue is encrypted; tokens expire in 5 minutes"
+                evidence "Pen-test report PT-14"
+
+element "conf::t6" as "object"
+    with
+        id "conf::t6"
+        title "Card payments are made to a fake provider address"
+        metadata
+            x_tm
+                kind "threat"
+                category "Spoofing"
+                target "card payment"
+                status "transferred"
+                mitigations "Provider certificate is pinned"
+                evidence "Contract clause 7 with the provider"
+
+element "conf::t7" as "object"
+    with
+        id "conf::t7"
+        title "The shop is flooded with checkout requests"
+        metadata
+            x_tm
+                kind "threat"
+                category "Denial of service"
+                target "Web shop"
+                status "open"
+                mitigations "Rate limit per address; CDN in front"
+
+element "conf::t8" as "object"
+    with
+        id "conf::t8"
+        title "A worker process gains admin rights on the network"
+        metadata
+            x_tm
+                kind "threat"
+                category "Elevation of privilege"
+                target "Private network"
+                status "mitigated"
+                mitigations "No shell on the worker; least-privilege service account"
+                evidence "Config review 2026-10-19"
+
+element "conf::t9" as "object"
+    with
+        id "conf::t9"
+        title "Audit entries are deleted to hide a payment"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Audit log"
+                status "open"
+                mitigations "Write-once storage; copy to a second site"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "checkout request"
+                data "order and address"
+                protocol "HTTPS"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a1"
+        metadata
+            x_tm
+                kind "flow"
+                name "order confirmation"
+                data "order number"
+                protocol "HTTPS"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a3"
+        metadata
+            x_tm
+                kind "flow"
+                name "save order"
+                data "order record"
+                protocol "SQL over TLS"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a4"
+        metadata
+            x_tm
+                kind "flow"
+                name "charge request"
+                data "order total, card token"
+                protocol "internal queue"
+
+relation "conf::f5" as "assoc"
+    with
+        id "conf::f5"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::a5"
+        metadata
+            x_tm
+                kind "flow"
+                name "card payment"
+                data "card token"
+                protocol "HTTPS"
+
+relation "conf::f6" as "assoc"
+    with
+        id "conf::f6"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::a3"
+        metadata
+            x_tm
+                kind "flow"
+                name "payment result"
+                data "paid or failed"
+                protocol "SQL over TLS"
+
+relation "conf::f7" as "assoc"
+    with
+        id "conf::f7"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::a6"
+        metadata
+            x_tm
+                kind "flow"
+                name "audit entry"
+                data "who paid what and when"
+                protocol "file append"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "The threat model under the night theme: the band, the boundaries (dashed outlines), the boxes, the flow lines and heads, the crossing bars, the badges, the table and the status dots keep their contrast"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::t8"
+                item
+                    id "conf::t9"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::f7"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        style
+            theme "night"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 20
+                y 150
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 380
+                y 150
+            pinned true
+
+    use "conf::a3" named "appearance:a3"
+        with
+            id "appearance:a3"
+            position
+                x 740
+                y 30
+            pinned true
+            size
+                width 260
+                height 56
+
+    use "conf::a4" named "appearance:a4"
+        with
+            id "appearance:a4"
+            position
+                x 740
+                y 260
+            pinned true
+            size
+                width 260
+                height 56
+
+    use "conf::a5" named "appearance:a5"
+        with
+            id "appearance:a5"
+            position
+                x 1160
+                y 260
+            pinned true
+
+    use "conf::a6" named "appearance:a6"
+        with
+            id "appearance:a6"
+            position
+                x 740
+                y 450
+            pinned true
+            size
+                width 260
+                height 56

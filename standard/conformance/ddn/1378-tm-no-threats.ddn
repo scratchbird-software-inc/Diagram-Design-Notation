@@ -1,0 +1,201 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Customer"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Web shop"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Orders database"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Payment worker"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::b1" as "container"
+    with
+        id "conf::b1"
+        title "Public zone"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a2"
+
+element "conf::b2" as "container"
+    with
+        id "conf::b2"
+        title "Private network"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a3"
+            item
+                id "conf::a4"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "checkout request"
+                data "order and address"
+                protocol "HTTPS"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a1"
+        metadata
+            x_tm
+                kind "flow"
+                name "order confirmation"
+                data "order number"
+                protocol "HTTPS"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a3"
+        metadata
+            x_tm
+                kind "flow"
+                name "save order"
+                data "order record"
+                protocol "SQL over TLS"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a4"
+        metadata
+            x_tm
+                kind "flow"
+                name "charge request"
+                data "order total, card token"
+                protocol "internal queue"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "Assets, flows and a boundary with no threat are no diagnostic (the model may be in progress): no table is drawn and the caption has no threat count"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 20
+                y 150
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 380
+                y 150
+            pinned true
+
+    use "conf::a3" named "appearance:a3"
+        with
+            id "appearance:a3"
+            position
+                x 740
+                y 30
+            pinned true
+            size
+                width 260
+                height 56
+
+    use "conf::a4" named "appearance:a4"
+        with
+            id "appearance:a4"
+            position
+                x 740
+                y 260
+            pinned true
+            size
+                width 260
+                height 56

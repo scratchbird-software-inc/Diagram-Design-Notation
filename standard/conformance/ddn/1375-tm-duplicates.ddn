@@ -1,0 +1,136 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Web shop"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title " web  SHOP "
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Store"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Data is read"
+        metadata
+            x_tm
+                kind "threat"
+                category "Information disclosure"
+                target "Store"
+                status "open"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "data is  read"
+        metadata
+            x_tm
+                kind "threat"
+                category "Information disclosure"
+                target "Store"
+                status "open"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "sync"
+                data "rows"
+                protocol "TCP"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a3"
+        metadata
+            x_tm
+                kind "flow"
+                name "SYNC"
+                data "rows"
+                protocol "TCP"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "Two assets, two flows and two threats with the same text (ignoring capitals and extra spaces) are warnings: all are drawn as written"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 20
+                y 80
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 380
+                y 80
+            pinned true
+
+    use "conf::a3" named "appearance:a3"
+        with
+            id "appearance:a3"
+            position
+                x 740
+                y 80
+            pinned true

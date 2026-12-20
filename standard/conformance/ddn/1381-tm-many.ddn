@@ -1,0 +1,569 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Asset 1"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Asset 2"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Asset 3"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Asset 4"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Asset 5"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Asset 6"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a7" as "object"
+    with
+        id "conf::a7"
+        title "Asset 7"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a8" as "object"
+    with
+        id "conf::a8"
+        title "Asset 8"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::a9" as "object"
+    with
+        id "conf::a9"
+        title "Asset 9"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a10" as "object"
+    with
+        id "conf::a10"
+        title "Asset 10"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Threat 1 against asset 1"
+        metadata
+            x_tm
+                kind "threat"
+                category "Spoofing"
+                target "Asset 1"
+                status "open"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Threat 2 against asset 2"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Asset 2"
+                status "mitigated"
+                mitigations "Mitigation 2"
+                evidence "Evidence 2"
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Threat 3 against asset 3"
+        metadata
+            x_tm
+                kind "threat"
+                category "Repudiation"
+                target "Asset 3"
+                status "accepted"
+                evidence "Decision 3"
+
+element "conf::t4" as "object"
+    with
+        id "conf::t4"
+        title "Threat 4 against asset 4"
+        metadata
+            x_tm
+                kind "threat"
+                category "Information disclosure"
+                target "Asset 4"
+                status "transferred"
+
+element "conf::t5" as "object"
+    with
+        id "conf::t5"
+        title "Threat 5 against asset 5"
+        metadata
+            x_tm
+                kind "threat"
+                category "Denial of service"
+                target "Asset 5"
+                status "open"
+
+element "conf::t6" as "object"
+    with
+        id "conf::t6"
+        title "Threat 6 against asset 6"
+        metadata
+            x_tm
+                kind "threat"
+                category "Elevation of privilege"
+                target "Asset 6"
+                status "mitigated"
+                mitigations "Mitigation 6"
+                evidence "Evidence 6"
+
+element "conf::t7" as "object"
+    with
+        id "conf::t7"
+        title "Threat 7 against asset 7"
+        metadata
+            x_tm
+                kind "threat"
+                category "Spoofing"
+                target "Asset 7"
+                status "accepted"
+                evidence "Decision 7"
+
+element "conf::t8" as "object"
+    with
+        id "conf::t8"
+        title "Threat 8 against asset 8"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Asset 8"
+                status "transferred"
+
+element "conf::t9" as "object"
+    with
+        id "conf::t9"
+        title "Threat 9 against asset 9"
+        metadata
+            x_tm
+                kind "threat"
+                category "Repudiation"
+                target "Asset 9"
+                status "open"
+
+element "conf::t10" as "object"
+    with
+        id "conf::t10"
+        title "Threat 10 against asset 10"
+        metadata
+            x_tm
+                kind "threat"
+                category "Information disclosure"
+                target "Asset 10"
+                status "mitigated"
+                mitigations "Mitigation 10"
+                evidence "Evidence 10"
+
+element "conf::t11" as "object"
+    with
+        id "conf::t11"
+        title "Threat 11 against asset 1"
+        metadata
+            x_tm
+                kind "threat"
+                category "Denial of service"
+                target "Asset 1"
+                status "accepted"
+                evidence "Decision 11"
+
+element "conf::t12" as "object"
+    with
+        id "conf::t12"
+        title "Threat 12 against asset 2"
+        metadata
+            x_tm
+                kind "threat"
+                category "Elevation of privilege"
+                target "Asset 2"
+                status "transferred"
+
+element "conf::t13" as "object"
+    with
+        id "conf::t13"
+        title "Threat 13 against asset 3"
+        metadata
+            x_tm
+                kind "threat"
+                category "Spoofing"
+                target "Asset 3"
+                status "open"
+
+element "conf::t14" as "object"
+    with
+        id "conf::t14"
+        title "Threat 14 against asset 4"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Asset 4"
+                status "mitigated"
+                mitigations "Mitigation 14"
+                evidence "Evidence 14"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 1"
+                data "data 1"
+                protocol "TCP"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a3"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 2"
+                data "data 2"
+                protocol "TCP"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::a3"
+            item
+                definition
+                    id "conf::a4"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 3"
+                data "data 3"
+                protocol "TCP"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::a5"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 4"
+                data "data 4"
+                protocol "TCP"
+
+relation "conf::f5" as "assoc"
+    with
+        id "conf::f5"
+        endpoints
+            item
+                definition
+                    id "conf::a5"
+            item
+                definition
+                    id "conf::a6"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 5"
+                data "data 5"
+                protocol "TCP"
+
+relation "conf::f6" as "assoc"
+    with
+        id "conf::f6"
+        endpoints
+            item
+                definition
+                    id "conf::a6"
+            item
+                definition
+                    id "conf::a7"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 6"
+                data "data 6"
+                protocol "TCP"
+
+relation "conf::f7" as "assoc"
+    with
+        id "conf::f7"
+        endpoints
+            item
+                definition
+                    id "conf::a7"
+            item
+                definition
+                    id "conf::a8"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 7"
+                data "data 7"
+                protocol "TCP"
+
+relation "conf::f8" as "assoc"
+    with
+        id "conf::f8"
+        endpoints
+            item
+                definition
+                    id "conf::a8"
+            item
+                definition
+                    id "conf::a9"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 8"
+                data "data 8"
+                protocol "TCP"
+
+relation "conf::f9" as "assoc"
+    with
+        id "conf::f9"
+        endpoints
+            item
+                definition
+                    id "conf::a9"
+            item
+                definition
+                    id "conf::a10"
+        metadata
+            x_tm
+                kind "flow"
+                name "flow 9"
+                data "data 9"
+                protocol "TCP"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "Ten assets and fourteen threats: the boxes at their positions in two rows (the second row runs from right to left, so that the flows do not cross the picture), nine flows, the table grows downward row by row and the numbers run 1 to 14 in the order written"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::a7"
+                item
+                    id "conf::a8"
+                item
+                    id "conf::a9"
+                item
+                    id "conf::a10"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::t8"
+                item
+                    id "conf::t9"
+                item
+                    id "conf::t10"
+                item
+                    id "conf::t11"
+                item
+                    id "conf::t12"
+                item
+                    id "conf::t13"
+                item
+                    id "conf::t14"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::f7"
+                item
+                    id "conf::f8"
+                item
+                    id "conf::f9"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 20
+                y 40
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 320
+                y 40
+            pinned true
+
+    use "conf::a3" named "appearance:a3"
+        with
+            id "appearance:a3"
+            position
+                x 620
+                y 40
+            pinned true
+
+    use "conf::a4" named "appearance:a4"
+        with
+            id "appearance:a4"
+            position
+                x 920
+                y 40
+            pinned true
+
+    use "conf::a5" named "appearance:a5"
+        with
+            id "appearance:a5"
+            position
+                x 1220
+                y 40
+            pinned true
+
+    use "conf::a6" named "appearance:a6"
+        with
+            id "appearance:a6"
+            position
+                x 1220
+                y 280
+            pinned true
+
+    use "conf::a7" named "appearance:a7"
+        with
+            id "appearance:a7"
+            position
+                x 920
+                y 280
+            pinned true
+
+    use "conf::a8" named "appearance:a8"
+        with
+            id "appearance:a8"
+            position
+                x 620
+                y 280
+            pinned true
+
+    use "conf::a9" named "appearance:a9"
+        with
+            id "appearance:a9"
+            position
+                x 320
+                y 280
+            pinned true
+
+    use "conf::a10" named "appearance:a10"
+        with
+            id "appearance:a10"
+            position
+                x 20
+                y 280
+            pinned true

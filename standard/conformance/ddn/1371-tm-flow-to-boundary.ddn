@@ -1,0 +1,104 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Web shop"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Database"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::b1" as "container"
+    with
+        id "conf::b1"
+        title "Zone"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a2"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "save order"
+                data "order"
+                protocol "SQL"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::b1"
+        metadata
+            x_tm
+                kind "flow"
+                name "bad flow"
+                data "order"
+                protocol "SQL"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "A flow whose end is a boundary (not an asset) is an error: it is not drawn and not counted, and is named under the table"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 40
+                y 80
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 460
+                y 80
+            pinned true
