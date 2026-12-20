@@ -111,7 +111,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C065 | Check sheets | GO | check.sheet@1 | 33 / 23 |
 | C066 | Control charts | GO | spc.chart@1 | 32 / 25 |
 | C067 | Quality function deployment | GO | qfd.house@1 | 31 / 23 |
-| C068 | Kano model | GO |  | 31 / 23 |
+| C068 | Kano model | GO | kano.model@1 | 31 / 23 |
 | C069 | Force-field analysis | GO | force.field@1 | 32 / 23 |
 | C070 | Spaghetti diagrams | GO |  | 35 / 27 |
 | C071 | Quality plans | GO |  | 29 / 19 |
