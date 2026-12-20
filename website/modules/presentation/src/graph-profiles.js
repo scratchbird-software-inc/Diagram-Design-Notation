@@ -21,6 +21,7 @@ import { computeBrain, brainCaption, BRAIN_PER_ROW } from '../../profiles/src/br
 import { computeAffinity, affinityCaption, affinityCount, AFFINITY_PER_ROW } from '../../profiles/src/affinity.js';
 import { computeNgt, ngtCaption, ngtCount, ngtNumber, ngtPeople } from '../../profiles/src/ngt.js';
 import { computeOoo, oooCaption, oooStageName } from '../../profiles/src/ooo.js';
+import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
 import { computeMvote, mvoteCaption, mvoteItemCount, mvoteVoterCount, mvoteNumber } from '../../profiles/src/mvote.js';
 import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText } from '../../profiles/src/exp.js';
 import { computeImpact, impactCaption, impactKindName, impactOwnerText, impactMeasureText, impactStatusText, impactEvidenceText, IMPACT_LEVELS } from '../../profiles/src/impact.js';
@@ -3370,6 +3371,204 @@ function ngtRecord(entries, all, frame, viewProperties, view) {
     return [...out, ...listOut, ...cardOut, ...tableOut, captionOut, ...noteOut];
 }
 /**
+ * check.sheet@1 (catalogue C065): one check sheet. A header band holds the sheet name and the period as written; under it stands one table: the group (when any row has one) and the category on the left,
+ * one column for each label, a Total column on the right and a Total row at the bottom. A cell holding a whole number from 1 to 20 is drawn as tally marks (groups of four strokes crossed by a fifth)
+ * with the number written small beside them, a larger number is drawn as the number only, zero or no count is left empty. The columns, the cells, the totals and the checks come from computeCheck
+ * (the rules are in CHECK-RULES.md). All text is drawn: columns, rows and the band grow. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the
+ * same picture: the arithmetic is in rendering-check-sheet.md. Notes stand to the right.
+ */
+function checkSheet(entries, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n]));
+    const result = computeCheck(objects.map(n => { const x = object(metadata(n.definition.record, 'x_check')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, group: x.group, note: x.note, counts: x.counts }; }), options.check_columns);
+    const trimmed = (v) => typeof v === 'string' ? v.trim() : '', sheet = trimmed(options.sheet), period = trimmed(options.period);
+    const LEFT = 32, TOP = 64, PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, MIN_ROW = 32, BLOCK_GAP = 16, CELL_PAD = 6, FOOT = 32;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const whole = (text, size) => graphLabelBounds(text, 0, 0, size).width;
+    const out = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const rows = result.rows, cols = result.columns, grouped = rows.some(r => r.group !== '');
+    const numberText = (v) => v === undefined ? '' : checkNumber(v);
+    // What a cell holds: a tally of 1 to 20 with its digits, a larger number alone, or nothing (zero or no count).
+    const tallied = (n) => n !== undefined && n >= 1 && n <= 20;
+    const contentWidth = (n) => n === undefined || n < 1 ? 0 : tallied(n) ? TALLY_OVERSHOOT + tallyWidth(n) + 6 + Math.ceil(whole(checkNumber(n), SMALL)) : Math.ceil(whole(checkNumber(n), TITLE));
+    // The widths.
+    let catW = Math.max(160, Math.ceil(whole('Category', SMALL)) + 2 * CELL_PAD);
+    for (const r of rows)
+        catW = Math.max(catW, Math.ceil(widest(r.title, TITLE)) + 2 * CELL_PAD, Math.ceil(widest(r.note, SMALL)) + 2 * CELL_PAD);
+    let groupW = 0;
+    if (grouped) {
+        groupW = Math.max(96, Math.ceil(whole('Group', SMALL)) + 2 * CELL_PAD);
+        for (const r of rows)
+            groupW = Math.max(groupW, Math.ceil(widest(r.group, TITLE)) + 2 * CELL_PAD);
+    }
+    const colW = cols.map((label, c) => Math.max(56, Math.ceil(widest(label, SMALL)) + 2 * CELL_PAD, ...rows.map(r => contentWidth(r.cells[c]) + 2 * CELL_PAD), Math.ceil(whole(numberText(result.columnTotals[c]), TITLE)) + 2 * CELL_PAD));
+    const totalTexts = rows.map(r => numberText(r.total)), grandText = numberText(result.grand);
+    const totalW = Math.max(56, Math.ceil(whole('Total', SMALL)) + 2 * CELL_PAD, ...[...totalTexts, grandText].map(t => Math.ceil(whole(t, TITLE)) + 2 * CELL_PAD));
+    const tableW = groupW + catW + colW.reduce((a, b) => a + b, 0) + totalW;
+    const left = frame.x + LEFT, top = frame.y + TOP;
+    // The header band: the sheet name, then the period as written.
+    const bandW = Math.max(tableW, 360), textLimit = bandW - 2 * PAD;
+    const sheetLines = sheet ? wrap(sheet, textLimit, 16) : [], periodLines = period ? wrap('Period: ' + period, textLimit, TITLE) : [];
+    let y = top;
+    if (sheetLines.length || periodLines.length) {
+        const heightOf = CARD_PAD + 20 * sheetLines.length + (sheetLines.length && periodLines.length ? 4 : 0) + TITLE_LINE * periodLines.length + CARD_PAD, b = { x: left, y: top, width: bandW, height: heightOf };
+        const prims = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        sheetLines.forEach((l, j) => { if (l)
+            prims.push(label(l, left + PAD, top + CARD_PAD + 16 + 20 * j, 16, ink, { 'font-weight': 700 })); });
+        const py = top + CARD_PAD + 20 * sheetLines.length + (sheetLines.length ? 4 : 0);
+        periodLines.forEach((l, j) => prims.push(label(l, left + PAD, py + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'check-band', b, prims, [sheet ? 'Sheet: ' + sheet : '', period ? 'Period: ' + period : ''].filter(Boolean).join('. ')));
+        y = top + heightOf + BLOCK_GAP;
+    }
+    // The header row, then the rows (with the heights the group cells need), then the Total row.
+    const headers = cols.map((label, c) => wrap(label, colW[c] - 2 * CELL_PAD, SMALL));
+    const headH = Math.max(30, 2 * CELL_PAD + SMALL_LINE * Math.max(1, ...headers.map(h => h.length)));
+    const rowLines = rows.map(r => ({ title: wrap(r.title, catW - 2 * CELL_PAD, TITLE), note: r.note ? wrap(r.note, catW - 2 * CELL_PAD, SMALL) : [] }));
+    const heights = rows.map((_, i) => Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * rowLines[i].title.length + SMALL_LINE * rowLines[i].note.length));
+    const norm = (r) => r.group.toLowerCase().replace(/\s+/g, ' ');
+    const runs = [];
+    if (grouped)
+        rows.forEach((r, i) => { const last = runs[runs.length - 1]; if (last && norm(rows[last.from]) === norm(r))
+            last.to = i;
+        else
+            runs.push({ from: i, to: i, text: r.group, lines: r.group ? wrap(r.group, groupW - 2 * CELL_PAD, TITLE) : [] }); });
+    for (const run of runs) {
+        const need = run.lines.length ? 2 * CELL_PAD + TITLE_LINE * run.lines.length : 0;
+        let have = 0;
+        for (let i = run.from; i <= run.to; i++)
+            have += heights[i];
+        if (have < need)
+            heights[run.to] += need - have;
+    }
+    const tableX = left, headTop = y;
+    const xs = [];
+    {
+        let x = tableX + groupW + catW;
+        for (const w of colW) {
+            xs.push(x);
+            x += w;
+        }
+    }
+    const totalX = tableX + groupW + catW + colW.reduce((a, b) => a + b, 0);
+    const headPrims = [];
+    const headCell = (x, w, lines, anchor) => {
+        headPrims.push(rounded({ x, y: headTop, width: w, height: headH }, '#f1f5f9', pale, 4, 1));
+        lines.forEach((l, j) => { if (l)
+            headPrims.push(label(l, anchor === 'middle' ? x + w / 2 : x + CELL_PAD, headTop + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700, ...(anchor === 'middle' ? { 'text-anchor': 'middle' } : {}) })); });
+    };
+    if (grouped)
+        headCell(tableX, groupW, ['Group'], 'start');
+    headCell(tableX + groupW, catW, ['Category'], 'start');
+    cols.forEach((_, c) => headCell(xs[c], colW[c], headers[c], 'middle'));
+    headCell(totalX, totalW, ['Total'], 'middle');
+    const cellOut = [];
+    cellOut.push(mark(owner, view, 'check-head', { x: tableX, y: headTop, width: tableW, height: headH }, headPrims, 'Columns: ' + [...(grouped ? ['Group'] : []), 'Category', ...cols, 'Total'].join(', ')));
+    let ry = headTop + headH;
+    const rowTops = [];
+    rows.forEach((r, i) => {
+        const height = heights[i], rb = { x: tableX, y: ry, width: tableW, height }, p = [];
+        rowTops.push(ry);
+        const cx = tableX + groupW;
+        p.push(rounded({ x: cx, y: ry, width: catW, height }, '#ffffff', pale, 4, 1));
+        rowLines[i].title.forEach((l, k) => { if (l)
+            p.push(label(l, cx + CELL_PAD, ry + CELL_PAD + TITLE + TITLE_LINE * k, TITLE, ink)); });
+        rowLines[i].note.forEach((l, k) => { if (l)
+            p.push(label(l, cx + CELL_PAD, ry + CELL_PAD + TITLE_LINE * rowLines[i].title.length + SMALL + SMALL_LINE * k, SMALL, ink, { opacity: .75 })); });
+        cols.forEach((_, c) => {
+            const n = r.cells[c], x = xs[c], w = colW[c];
+            p.push(rounded({ x, y: ry, width: w, height }, '#ffffff', pale, 4, 1));
+            if (n === undefined || n < 1)
+                return;
+            const start = x + (w - contentWidth(n)) / 2;
+            if (tallied(n)) {
+                const x0 = start + TALLY_OVERSHOOT, y0 = ry + (height - TALLY_HEIGHT) / 2;
+                p.push(path(tallyStrokes(n, x0, y0).map(s => `M${s.x1},${s.y1}L${s.x2},${s.y2}`).join(''), 'none', ink, 1.5));
+                p.push(label(checkNumber(n), x0 + tallyWidth(n) + 6, ry + height / 2 + SMALL / 3, SMALL, ink));
+            }
+            else
+                p.push(label(checkNumber(n), x + w / 2, ry + height / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle' }));
+        });
+        p.push(rounded({ x: totalX, y: ry, width: totalW, height }, '#f1f5f9', pale, 4, 1));
+        if (totalTexts[i])
+            p.push(label(totalTexts[i], totalX + totalW / 2, ry + height / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+        const said = cols.map((label_, c) => r.cells[c] === undefined ? '' : `${label_} ${r.cells[c]}`).filter(Boolean).join(', ');
+        const description = `Category ${r.title}${r.group ? ' (group ' + r.group + ')' : ''}: ${said || 'no counts'}${r.total === undefined ? '' : '; total ' + r.total}`, e = byKey.get(r.key);
+        cellOut.push(e ? changed(e, rb, p, description) : mark(owner, view, 'check-row-' + i, rb, p, description));
+        ry += height;
+    });
+    // The group cells: one for each run of consecutive rows with the same group text, as wide as the group column and as high as its rows.
+    runs.forEach((run, k) => {
+        const top_ = rowTops[run.from], bottom_ = rowTops[run.to] + heights[run.to], gb = { x: tableX, y: top_, width: groupW, height: bottom_ - top_ };
+        const p = [rounded(gb, run.text ? '#f1f5f9' : '#ffffff', pale, 4, 1)];
+        run.lines.forEach((l, j) => { if (l)
+            p.push(label(l, tableX + CELL_PAD, top_ + CELL_PAD + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 600 })); });
+        cellOut.push(mark(owner, view, 'check-group-' + k, gb, p, run.text ? `Group ${run.text}: ${run.to - run.from + 1} ${run.to === run.from ? 'category' : 'categories'}` : 'No group'));
+    });
+    // The Total row: the word Total across the group and category columns, the total of each column, the grand total.
+    const fp = [rounded({ x: tableX, y: ry, width: groupW + catW, height: FOOT }, '#f1f5f9', pale, 4, 1), label('Total', tableX + CELL_PAD, ry + FOOT / 2 + TITLE / 3, TITLE, ink, { 'font-weight': 600 })];
+    cols.forEach((_, c) => {
+        fp.push(rounded({ x: xs[c], y: ry, width: colW[c], height: FOOT }, '#f1f5f9', pale, 4, 1));
+        const t = numberText(result.columnTotals[c]);
+        if (t)
+            fp.push(label(t, xs[c] + colW[c] / 2, ry + FOOT / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+    });
+    fp.push(rounded({ x: totalX, y: ry, width: totalW, height: FOOT }, '#f1f5f9', pale, 4, 1));
+    if (grandText)
+        fp.push(label(grandText, totalX + totalW / 2, ry + FOOT / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+    cellOut.push(mark(owner, view, 'check-total', { x: tableX, y: ry, width: tableW, height: FOOT }, fp, 'Total: ' + [...cols.map((c, i) => `${c} ${numberText(result.columnTotals[i]) || 'none'}`), `all ${grandText || 'none'}`].join(', ')));
+    const tableBottom = ry + FOOT;
+    // The counts that did not read, and those for a column that is not on the sheet, as written, under the table.
+    const extra = [];
+    for (const r of rows) {
+        if (r.notRead.length)
+            extra.push(...wrap(`Not read, ${r.title || '-'}: ${r.notRead.join('; ')}`, tableW, SMALL));
+        if (r.offSheet.length)
+            extra.push(...wrap(`Not on the sheet, ${r.title || '-'}: ${r.offSheet.join('; ')}`, tableW, SMALL));
+    }
+    const extraOut = [];
+    let bottom = tableBottom;
+    if (extra.length) {
+        const eb = { x: tableX, y: tableBottom + 8, width: tableW, height: SMALL_LINE * extra.length };
+        extraOut.push(mark(owner, view, 'check-extra', eb, extra.map((l, j) => label(l, tableX, tableBottom + 8 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })), extra.join(' ')));
+        bottom = tableBottom + 8 + SMALL_LINE * extra.length;
+    }
+    const right = left + Math.max(bandW, tableW);
+    const caption = checkCaption(rows.length, cols.length, result.grand ?? 0), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'check-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const noteOut = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the sheet (text, rectangles and ellipses; other shapes are not moved).
+        const dx = b.x - note.item.bounds.x, dy = b.y - note.item.bounds.y;
+        const moved = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...cellOut, ...extraOut, captionOut, ...noteOut];
+}
+/**
  * mvote.record@1 (catalogue C033): one multivoting record. A header band holds the question and the allowance as written; under it each round stands as a block, one under the other, in the
  * order written: its heading, then a table whose rows are the items in the order written, whose columns are the ballots in the order written (the header is the voter) and whose last column
  * Total holds the plain sum of the row, and a footer row Votes used holding the plain sum of each ballot. A vote for a title that is in no item is drawn as an extra row marked "not in this round",
@@ -6175,6 +6374,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(ngtRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'ooo.record@1')
         return { entries: resolvedText(oooRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'check.sheet@1')
+        return { entries: resolvedText(checkSheet(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')
         return { entries: resolvedText(mvoteRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')

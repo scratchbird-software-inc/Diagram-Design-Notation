@@ -1,6 +1,7 @@
 import { graphNodeDimensions } from './node-dimensions.js';
 import { prepareRelationPresentation, relationCaption } from './relation-presentation.js';
 import { center, identity, finiteBounds, changed, mark, memberRecords, endEntry, resolvedText, provisionalNodes, styled, edgeLabel, graphLabelBounds, decorateEdge, planRoutes, routingScore, boundaryPoint, layoutNative, regionFrames, graphAdornments, inlineInteractions, type GraphProjectionResult, type GraphProjectionOptions } from './graph-common.js';
+import { themeInfo } from '../../defaults/src/index.js';
 import { projectNativeGraph } from './graph-native.js';
 export type { GraphProjectionResult, GraphProjectionOptions } from './graph-common.js';
 import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive, Ref } from '@ddn/types';
@@ -2805,6 +2806,8 @@ function checkSheet(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
     const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', sheet = trimmed(options.sheet), period = trimmed(options.period);
     const LEFT = 32, TOP = 64, PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, MIN_ROW = 32, BLOCK_GAP = 16, CELL_PAD = 6, FOOT = 32;
     const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // Dark theme: a drawn stroke is not recoloured by the theme as text is, so the tally strokes take the ink of the theme themselves.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), tallyInk = theme?.dark ? theme.ink : ink;
     const wrap = (text: string, limit: number, size: number): string[] => {
         const lines: string[] = []; let current = '';
         for (const word of text.split(/\s+/).filter(Boolean)) {
@@ -2889,7 +2892,7 @@ function checkSheet(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
             const start = x + (w - contentWidth(n)) / 2;
             if (tallied(n)) {
                 const x0 = start + TALLY_OVERSHOOT, y0 = ry + (height - TALLY_HEIGHT) / 2;
-                p.push(path(tallyStrokes(n, x0, y0).map(s => `M${s.x1},${s.y1}L${s.x2},${s.y2}`).join(''), 'none', ink, 1.5));
+                p.push(path(tallyStrokes(n, x0, y0).map(s => `M${s.x1},${s.y1}L${s.x2},${s.y2}`).join(''), 'none', tallyInk, 1.5));
                 p.push(label(checkNumber(n), x0 + tallyWidth(n) + 6, ry + height / 2 + SMALL / 3, SMALL, ink));
             } else p.push(label(checkNumber(n), x + w / 2, ry + height / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle' }));
         });

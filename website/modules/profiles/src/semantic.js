@@ -24,6 +24,7 @@ import { computeBrain } from './brain.js';
 import { computeAffinity } from './affinity.js';
 import { computeNgt } from './ngt.js';
 import { computeMvote } from './mvote.js';
+import { computeCheck } from './check.js';
 import { computeOoo } from './ooo.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
@@ -789,6 +790,14 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const ideas = nodes.filter(n => role(n) === 'object'), lists = nodes.filter(n => role(n) === 'container');
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeNgt(lists.map(c => { const x = object(meta(c, 'x_ngt')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, members: membersOf(c) }; }), ideas.map(n => { const x = object(meta(n, 'x_ngt')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, by: x.by, clarification: x.clarification, ranks: x.ranks, members: membersOf(n) }; }), getPath(view.record, 'projection.options.question'), getPath(view.record, 'projection.options.ranking_scale'));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'check.sheet@1') {
+        // The kind of a row (a wrong word is an error; a missing kind is accepted), counts that do not read as Label:number with a whole non-negative number or that name a column that is not on the sheet (errors), a category, a column or a counted column written twice (warnings), a sheet with no category (a warning), and a sheet whose columns cannot be determined (a warning while drafting, an error in a review); the checks are in check.ts. Nothing here sorts, scores or claims that a count is reliable.
+        const rows = nodes.filter(n => role(n) === 'object');
+        const found = computeCheck(rows.map(n => { const x = object(meta(n, 'x_check')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, group: x.group, note: x.note, counts: x.counts }; }), getPath(view.record, 'projection.options.check_columns'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
