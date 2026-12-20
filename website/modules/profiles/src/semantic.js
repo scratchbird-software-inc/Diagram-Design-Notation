@@ -26,6 +26,7 @@ import { computeNgt } from './ngt.js';
 import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
+import { computeKano } from './kano.js';
 import { computeOoo } from './ooo.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
@@ -817,6 +818,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const mine = links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to)));
         const found = computeQfd(objects.map(n => { const x = object(meta(n, 'x_qfd')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, weight: x.weight, unit: x.unit, direction: x.direction, note: x.note, links: x.links }; }), mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to), correlation: object(meta(l.item, 'x_qfd')).correlation })), getPath(view.record, 'projection.options.qfd_strengths'));
         const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'kano.model@1') {
+        // The kano_table (missing is a warning while drafting and an error in a review; a part that does not read, an unknown word or a cell written twice with different categories is an error), the answers and the pair of each response looked up in the author's table (errors), the kinds, a response outside every feature, a feature in a feature and an object in an object (errors), repeated feature titles and empty features (warnings); the checks are in kano.ts. Nothing here infers a preference or recommends what to build.
+        const objects = nodes.filter(n => role(n) === 'object'), features = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeKano(features.map(c => { const x = object(meta(c, 'x_kano')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_kano')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, functional: x.functional, dysfunctional: x.dysfunctional, who: x.who, note: x.note, members: membersOf(n) }; }), getPath(view.record, 'projection.options.kano_table'));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
