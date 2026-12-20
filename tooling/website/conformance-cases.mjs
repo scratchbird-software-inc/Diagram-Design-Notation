@@ -2131,3 +2131,109 @@ tmView('tm-long-text', 'Long text wraps at spaces in every place: the asset name
 tmView('tm-many', 'Ten assets and fourteen threats: the boxes at their positions in two rows (the second row runs from right to left, so that the flows do not cross the picture), nine flows, the table grows downward row by row and the numbers run 1 to 14 in the order written', [...Array.from({ length: 10 }, (_, i) => tmA('a' + (i + 1), 'Asset ' + (i + 1), 20 + (Math.floor(i / 5) % 2 ? 4 - i % 5 : i % 5) * 300, 40 + Math.floor(i / 5) * 240, { type: ['process', 'store', 'external'][i % 3] })), ...Array.from({ length: 14 }, (_, i) => tmT('t' + (i + 1), 'Threat ' + (i + 1) + ' against asset ' + (i % 10 + 1), { category: ['Spoofing', 'Tampering', 'Repudiation', 'Information disclosure', 'Denial of service', 'Elevation of privilege'][i % 6], target: 'Asset ' + (i % 10 + 1), status: ['open', 'mitigated', 'accepted', 'transferred'][i % 4], ...(i % 4 === 1 ? { mitigations: 'Mitigation ' + (i + 1), evidence: 'Evidence ' + (i + 1) } : {}), ...(i % 4 === 2 ? { evidence: 'Decision ' + (i + 1) } : {}) }))], Array.from({ length: 9 }, (_, i) => tmF('f' + (i + 1), 'a' + (i + 1), 'a' + (i + 2), 'flow ' + (i + 1), 'data ' + (i + 1), 'TCP')));
 tmView('tm-note-element', 'A note element of the drawing stands to the right of the band, the diagram and the table', [...TM_ASSETS.slice(0, 2), tmT('t1', 'The shop is flooded', { category: 'Denial of service', target: 'Web shop', status: 'open' }), el('n1', 'note', 'Reviewed with the security group', { app: at(0, 0, 150, 60) })], [TM_FLOWS[0]]);
 tmView('tm-dark', 'The threat model under the night theme: the band, the boundaries (dashed outlines), the boxes, the flow lines and heads, the crossing bars, the badges, the table and the status dots keep their contrast', TM_FULL, TM_FLOWS); theme('night');
+
+// 85. Cybersecurity current and target profile (rendering-csf-profile): a header band with the profile name, the ladder of state names from csf_levels (a row of boxes left to right with an arrow between neighbours) and the note as written; one table with the columns Outcome (identifier, statement, Category: ..., note), Current, Target, Gap, Evidence and Action; consecutive outcomes with the same function text stand under one full-width function heading; the Current and Target cells show the level name and a ladder of small boxes, one for each level, filled with the ink of the theme up to the state and empty after it; the Gap cell holds the word below target, at target or above target (blank when a state is missing or not a level); the caption "n outcomes: b below target, a at target, o above target (u unset)" (zero counts left out). Rows grow and no text is cut.
+const csfO = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_csf: { kind: 'outcome', ...x } } } });
+const CSF_LEVELS = 'not started; partial; implemented; verified';
+const CSF_OPT = { csf_profile: 'Payments platform', csf_levels: CSF_LEVELS, csf_note: 'Written against a copy of the framework kept by the security team.' };
+const csfView = (slug, title, elements, options = CSF_OPT) => add(slug, title, ['rendering-csf-profile'], { profile: 'csf.profile@1', elements, relations: [], view: { projection: { options } } });
+const CSF_ROWS = [
+  csfO('o1', 'Why we run the platform and who depends on it is written down.', { outcome: 'GV.OC-01', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Mission paragraph in the handbook, revised in March.', action: 'Name the customer groups in the same paragraph.' }),
+  csfO('o2', 'Security roles for the platform team are assigned and known.', { outcome: 'GV.RR-02', function: 'Govern', current: 'implemented', target: 'implemented', evidence: 'Role table signed by the team lead.' }),
+  csfO('o3', 'Suppliers that handle card data are listed with the data they handle.', { outcome: 'GV.SC-03', function: 'Govern', current: 'not started', target: 'partial', action: 'List the three card processors and the data each one sees.' }),
+  csfO('o4', 'The servers and services of the platform are listed.', { outcome: 'ID.AM-01', function: 'Identify', current: 'implemented', target: 'verified', evidence: 'Inventory export from the asset register.', action: 'Check the inventory against the live network once a quarter.' }),
+  csfO('o5', 'Weak points in the platform are found and written down.', { outcome: 'ID.RA-01', function: 'Identify', current: 'partial', target: 'implemented', evidence: 'Last scan report, April.', action: 'Scan monthly and keep the reports.' }),
+  csfO('o6', 'Improvements are picked from what the scans and the tests found.', { outcome: 'ID.IM-02', function: 'Identify', current: 'verified', target: 'implemented', evidence: 'Improvement list, reviewed in June.' }),
+  csfO('o7', 'People and services prove who they are before they get access.', { outcome: 'PR.AA-01', function: 'Protect', current: 'verified', target: 'implemented', evidence: 'Access review sheet, signed in June.' }),
+  csfO('o8', 'Stored card data is protected from reading by others.', { outcome: 'PR.DS-01', function: 'Protect', current: 'implemented', target: 'verified', evidence: 'Encryption setting screenshot.', action: 'Ask the auditor to test a restore from an encrypted backup.' }),
+  csfO('o9', 'Logs of important actions are kept and looked at.', { outcome: 'PR.PS-04', function: 'Protect', current: 'not started', target: 'implemented', action: 'Send platform logs to the central store and name an owner.' }),
+  csfO('o10', 'Staff are trained for the risks of their own work.', { outcome: 'PR.AT-01', function: 'Protect', current: 'partial', target: 'partial', evidence: 'Training attendance list.' }),
+  csfO('o11', 'Unusual activity on the platform is noticed.', { outcome: 'DE.CM-01', function: 'Detect', current: 'partial', target: 'implemented', evidence: 'Alert rules for failed sign-ins.', action: 'Add alerts for large exports.' }),
+  csfO('o12', 'A written plan says who does what in an incident.', { outcome: 'RS.MA-01', function: 'Respond', current: 'implemented', target: 'verified', evidence: 'Incident plan, version 3.', action: 'Run a practice exercise and record the result.' }),
+];
+csfView('csf-full', 'A full profile: the band with the profile name, the ladder of four state names and the note, twelve outcomes under the five function headings Govern, Identify, Protect, Detect and Respond, all three gap words, evidence and actions, and the caption 12 outcomes: 8 below target, 2 at target, 2 above target', CSF_ROWS);
+csfView('csf-worked', 'The worked example of the chapter: three levels (none, some, full), three outcomes under two function headings with the gap words below target, at target and above target, and the caption 3 outcomes: 1 below target, 1 at target, 1 above target', [
+  csfO('o1', 'Roles are named', { outcome: 'A-1', function: 'Govern', current: 'some', target: 'full', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'A-2', function: 'Govern', current: 'full', target: 'full', evidence: 'Supplier sheet' }),
+  csfO('o3', 'Access is checked', { outcome: 'B-1', function: 'Protect', current: 'full', target: 'some', evidence: 'Access review' }),
+], { csf_profile: 'Demo', csf_levels: 'none; some; full' });
+csfView('csf-above-target', 'Outcomes whose current state is above the target are drawn with the gap word above target and need neither an action nor a diagnostic; the ladder strips show the current ladder longer than the target ladder', CSF_ROWS.filter(r => ['o6', 'o7'].includes(r.id)));
+csfView('csf-no-function', 'Outcomes with no function text stand under no heading: the table starts straight under the column heads', CSF_ROWS.slice(0, 3).map(r => csfO(r.id, r.title, { ...r.def.metadata.x_csf, function: undefined })));
+csfView('csf-function-repeats', 'A function that comes back after another one gets a heading again (Govern, Protect, Govern); neighbouring outcomes with the same function text in other capitals and extra spaces share one heading, which shows the text as first written', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: '  GOVERN ', current: 'implemented', target: 'implemented', evidence: 'Supplier sheet' }),
+  csfO('o3', 'Access is checked', { outcome: 'PR.AA-01', function: 'Protect', current: 'verified', target: 'implemented', evidence: 'Access review' }),
+  csfO('o4', 'Policy is reviewed', { outcome: 'GV.PO-02', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Policy page', action: 'Review twice a year' }),
+]);
+csfView('csf-function-mixed', 'An outcome with no function text that follows an outcome with a function begins a heading of the fixed words No function written; the next outcome with no function stands under it, and a function written again later gets its own heading', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'X-1', current: 'implemented', target: 'implemented', evidence: 'Supplier sheet' }),
+  csfO('o3', 'Access is checked', { outcome: 'X-2', current: 'verified', target: 'implemented', evidence: 'Access review' }),
+  csfO('o4', 'Policy is reviewed', { outcome: 'GV.PO-02', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Policy page', action: 'Review twice a year' }),
+]);
+csfView('csf-state-missing', 'A missing current state and a missing target state are each a warning while drafting and an error in a review: the cell shows a ladder of empty boxes, the gap is blank and the outcome is counted as unset in the caption', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', target: 'implemented', action: 'Find out where we stand' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'partial', evidence: 'Supplier sheet' }),
+  csfO('o3', 'Access is checked', { outcome: 'PR.AA-01', function: 'Protect', current: 'verified', target: 'implemented', evidence: 'Access review' }),
+]);
+csfView('csf-state-unrecognised', 'A state that is not one of the levels is an error: the text is drawn as written, the ladder is empty, the gap is blank and the outcome is counted as unset', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'done', target: 'implemented', evidence: 'Role table' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'partial', target: 'complete', evidence: 'Supplier sheet' }),
+]);
+csfView('csf-state-case', 'A state written in other capitals and with spaces at both ends (  PARTIAL , Implemented ) matches the level: no diagnostic, the level name is drawn as written in csf_levels', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: '  PARTIAL ', target: 'Implemented', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'VERIFIED', target: ' implemented  ', evidence: 'Supplier sheet' }),
+]);
+csfView('csf-levels-one', 'csf_levels with one name is an error: the ladder has one box, every state that matches it is at target', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'done', target: 'done', evidence: 'Role table' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'done', target: 'Done', evidence: 'Supplier sheet' }),
+], { csf_profile: 'Payments platform', csf_levels: 'done' });
+csfView('csf-levels-repeat', 'A level name written twice (also in other capitals) is an error: both names are drawn in the ladder and the first one is used when a state is read', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'partial', target: 'done', evidence: 'Role table', action: 'Finish it' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'Done', target: 'done', evidence: 'Supplier sheet' }),
+], { csf_profile: 'Payments platform', csf_levels: 'partial; done; Done' });
+csfView('csf-levels-missing', 'No csf_levels is a warning while drafting and an error in a review: no state can be read, so the states are drawn as written without a ladder, every gap is blank and every outcome is counted as unset', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'implemented', target: 'implemented', evidence: 'Supplier sheet' }),
+], { csf_profile: 'Payments platform' });
+csfView('csf-no-profile', 'No profile name is a warning while drafting and an error in a review: the band holds the ladder and the note only', CSF_ROWS.slice(0, 3), { csf_levels: CSF_LEVELS, csf_note: 'Draft, not yet named.' });
+csfView('csf-kind-unknown', 'An unknown kind is an error: the object is still drawn as an outcome', [csfO('o1', 'Roles are named', { kind: 'catalogue', outcome: 'GV.RR-01', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Role table', action: 'Name the deputy' })]);
+csfView('csf-kind-missing', 'A missing kind is accepted as outcome: no diagnostic', [csfO('o1', 'Roles are named', { kind: undefined, outcome: 'GV.RR-01', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Role table', action: 'Name the deputy' })]);
+csfView('csf-no-evidence', 'A state above the lowest level with no evidence is a warning (state claimed without evidence): the evidence cell is empty; the lowest level (not started) needs none', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'implemented', target: 'implemented' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'not started', target: 'not started' }),
+]);
+csfView('csf-no-action', 'An outcome below target with no action is a warning: the action cell is empty; an outcome at or above target needs none', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'partial', target: 'verified', evidence: 'Role table' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'verified', target: 'partial', evidence: 'Supplier sheet' }),
+]);
+csfView('csf-duplicates', 'Two outcomes with the same identifier text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'partial', target: 'implemented', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Roles are written down again', { outcome: ' gv.rr-01 ', function: 'Govern', current: 'implemented', target: 'implemented', evidence: 'Role table' }),
+]);
+csfView('csf-no-outcomes', 'A profile with no outcome is a warning: the band, the column heads and the caption 0 outcomes (the only element is a note, which is unavoidable because a picture needs one element to belong to)', [el('n1', 'note', 'Outcomes are not chosen yet')]);
+csfView('csf-two-levels', 'A ladder of two levels (no, yes): two boxes in each cell and in the band; a state is either the first box or both', [
+  csfO('o1', 'Backups are tested', { outcome: 'PR.DS-11', function: 'Protect', current: 'no', target: 'yes', action: 'Test a restore this quarter' }),
+  csfO('o2', 'Logs are kept', { outcome: 'PR.PS-04', function: 'Protect', current: 'yes', target: 'yes', evidence: 'Log store settings' }),
+], { csf_profile: 'Small shop', csf_levels: 'no; yes' });
+csfView('csf-eight-levels', 'A ladder of eight levels: eight boxes in each cell (94 wide), the band holds eight names left to right with arrows between them, wrapped to a second line when the next name does not fit', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'level 3', target: 'level 7', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'level 8', target: 'level 8', evidence: 'Supplier sheet' }),
+  csfO('o3', 'Access is checked', { outcome: 'PR.AA-01', function: 'Protect', current: 'level 1', target: 'level 2', action: 'Start the review' }),
+], { csf_profile: 'Eight step scale', csf_levels: 'level 1; level 2; level 3; level 4; level 5; level 6; level 7; level 8' });
+csfView('csf-long-levels', 'Long level names: each name in the band wraps at spaces inside a box at most 200 wide, the Current and Target cells widen for the longest word and the level name wraps above the ladder', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'Partly in place for some teams', target: 'In place and checked by someone outside the team', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'In place and checked by someone outside the team', target: 'In place and checked by someone outside the team', evidence: 'Supplier sheet' }),
+], { csf_profile: 'Long names', csf_levels: 'Not started at all; Partly in place for some teams; In place and checked by someone outside the team' });
+csfView('csf-category-note', 'The category and the note of an outcome are drawn in the Outcome cell as written (Category: ... then the note, both smaller); the note option of the profile is drawn in the band', [
+  csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', category: 'Roles and responsibilities', note: 'Includes the deputy for the night shift.', current: 'partial', target: 'implemented', evidence: 'Role table', action: 'Name the deputy' }),
+  csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', category: 'Supply chain risk management', current: 'implemented', target: 'implemented', evidence: 'Supplier sheet' }),
+], { ...CSF_OPT, csf_note: 'Framework version 2.0. The outcome statements are our own words. Reviewed with the audit group in June.' });
+csfView('csf-long-text', 'Long text wraps at spaces in every column (profile name, note, function heading, identifier, statement, category, note, evidence, action) and a word wider than its column widens the column; rows grow and nothing is cut', [
+  csfO('o1', 'The organisation understands which of its mission and business functions depend on the platform and writes down what would happen to each of them if the platform stopped for a week', { outcome: 'GV.OC-01.EXTENDED-IDENTIFIER', function: 'Govern, with the longest function name that anyone has written in a profile so far', category: 'Organisational context and the way it is written down for readers outside the team', note: 'The note is about the statement above and is as long as the statement above it so that it wraps too.', current: 'partial', target: 'implemented', evidence: 'The mission paragraph of the handbook, the dependency table kept by the product owner, and the review notes of the last two quarterly meetings with the business', action: 'Name every customer group in the mission paragraph, add the dependency of each group to the table, and have the product owner sign the table every quarter' }),
+  csfO('o2', 'Short statement', { outcome: 'GV.OC-02', function: 'Govern, with the longest function name that anyone has written in a profile so far', current: 'implemented', target: 'verified', evidence: 'Antidisestablishmentarianism-register-entry-0042', action: 'Ask for an outside check' }),
+], { csf_profile: 'The payments platform of the retail group, including the card terminals in the shops and the web checkout', csf_levels: CSF_LEVELS, csf_note: 'Written against a copy of the framework kept by the security team. The outcome statements are our own words and may differ from the published text. This note is long on purpose so that it wraps inside the band.' });
+const CSF_MANY_STATE = [['not started', 'partial'], ['partial', 'implemented'], ['implemented', 'implemented'], ['verified', 'implemented'], ['implemented', 'verified'], ['verified', 'verified']];
+csfView('csf-many', 'Twenty-four outcomes under six function headings, four outcomes each, with every gap word: the table grows downward row by row and the caption counts all twenty-four', Array.from({ length: 24 }, (_, i) => { const [c, t] = CSF_MANY_STATE[i % 6]; return csfO('o' + (i + 1), 'Statement of outcome ' + (i + 1), { outcome: 'F' + (Math.floor(i / 4) + 1) + '.X-' + String(i % 4 + 1).padStart(2, '0'), function: ['Govern', 'Identify', 'Protect', 'Detect', 'Respond', 'Recover'][Math.floor(i / 4)], current: c, target: t, evidence: c === 'not started' ? undefined : 'Evidence ' + (i + 1), action: [0, 1, 4].includes(i % 6) ? 'Action ' + (i + 1) : undefined }); }));
+csfView('csf-note-element', 'A note element of the drawing stands to the right of the band and the table (the table is the widest block)', [...CSF_ROWS.slice(0, 2), el('n1', 'note', 'Reviewed with the audit group', { app: at(0, 0, 150, 60) })]);
+csfView('csf-dark', 'The profile under the night theme: the band, the ladder names and arrows, the function headings, the table cells and the ladder strips keep their contrast, filled boxes are filled with the ink of the theme and empty boxes show an outline', CSF_ROWS); theme('night');
