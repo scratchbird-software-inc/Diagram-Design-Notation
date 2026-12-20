@@ -4200,7 +4200,7 @@ function checkSheet(entries, frame, viewProperties, view) {
 /**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
- * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled with the ink of the theme up to the state and empty after it, so that the
+ * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
  * two can be compared by eye; the Gap cell holds the word below target, at target or above target (nothing when a state is missing or not a level). A caption gives the counts. The levels, the rows, the gap words,
  * the caption and the checks come from computeCsf (the rules are in CSF-RULES.md); nothing here certifies a profile, scores it or says that it is complete. Every number is a fixed constant or the label estimate
  * (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-csf-profile.md. Columns and rows grow to hold every word. Notes stand to the right.
@@ -4214,8 +4214,9 @@ function csfProfile(entries, frame, viewProperties, view) {
     const trimmed = (v) => typeof v === 'string' ? v.trim() : '', profile = trimmed(options.csf_profile), note = trimmed(options.csf_note);
     const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, BOX = 10, BOX_GAP = 2, CHIP_MAX = 200, CHIP_PAD = 8, ARROW = 18, GAP_SLACK = 12;
     const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
-    // Dark theme: a drawn stroke or fill is not recoloured by the theme as text is, so the boxes of the ladders take the ink of the theme themselves.
-    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.ink : ink;
+    // Dark theme: the dark-surface mapping (darkSurfaces) turns every fill lighter than 0.97 into the surface and every line lighter than 0.6 into the rule colour, so a box filled with the theme's own ink would vanish.
+    // Under a dark theme the ladder boxes and the arrows therefore take the accent of the theme (a mid-tone that the mapping leaves alone); under any other theme they take the dark ink.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.accent : ink;
     const wrap = (text, limit, size) => {
         const lines = [];
         let current = '';
@@ -4314,7 +4315,7 @@ function csfProfile(entries, frame, viewProperties, view) {
     rows.forEach((r, i) => {
         if (r.heading !== 'none') {
             const text = r.heading === 'function' ? r.function : 'No function written', lines = wrap(text, tableW - 2 * CELL_PAD, TITLE), height = Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * lines.length), hb = { x: tableX, y: ry, width: tableW, height };
-            bodyOut.push(mark(owner, view, 'csf-function-' + headings++, hb, [rounded(hb, '#e2e8f0', pale, 4, 1), ...lines.map((l, j) => label(l, tableX + CELL_PAD, ry + CELL_PAD + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 }))], 'Function: ' + text));
+            bodyOut.push(mark(owner, view, 'csf-function-' + headings++, hb, [rounded(hb, '#f1f5f9', line_, 4, 1), ...lines.map((l, j) => label(l, tableX + CELL_PAD, ry + CELL_PAD + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 }))], 'Function: ' + text));
             ry += height;
         }
         const idLines = r.outcome ? wrap(r.outcome, colW[0] - 2 * CELL_PAD, TITLE) : [], titleLines = r.title ? wrap(r.title, colW[0] - 2 * CELL_PAD, TEXT) : [];
