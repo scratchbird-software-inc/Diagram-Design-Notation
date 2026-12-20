@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/kano.model@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "kano.model@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/qfd.house@1",
       "dependencies": [
         "rules-common"
@@ -2531,6 +2541,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "kano.model@1",
     "qfd.house@1",
     "spc.chart@1",
     "check.sheet@1",

@@ -12162,6 +12162,9 @@
         },
         "qfd_strengths": {
           "$ref": "#/$defs/text"
+        },
+        "kano_table": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12599,6 +12602,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "kano.model@1",
             "qfd.house@1",
             "spc.chart@1",
             "check.sheet@1",
@@ -43532,6 +43536,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "kano.model@1",
             "qfd.house@1",
             "spc.chart@1",
             "check.sheet@1",
@@ -44789,6 +44794,11 @@
                 "qfd_strengths": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06996",
+                  "x-ddn-storage": "authored"
+                },
+                "kano_table": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06997",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48443,6 +48453,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "kano.model@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_kano.model@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -55604,6 +55653,11 @@
                 "qfd_strengths": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06996",
+                  "x-ddn-storage": "authored"
+                },
+                "kano_table": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06997",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -63170,6 +63224,9 @@
         },
         "x_qfd": {
           "$ref": "#/$defs/meta_x_qfd_item"
+        },
+        "x_kano": {
+          "$ref": "#/$defs/meta_x_kano_response"
         }
       },
       "required": [],
@@ -64291,6 +64348,9 @@
         },
         "x_qfd": {
           "$ref": "#/$defs/partial_meta_x_qfd_item"
+        },
+        "x_kano": {
+          "$ref": "#/$defs/partial_meta_x_kano_response"
         }
       },
       "required": [],
@@ -95821,6 +95881,9 @@
         },
         "x_ooo": {
           "$ref": "#/$defs/meta_x_ooo_stage"
+        },
+        "x_kano": {
+          "$ref": "#/$defs/meta_x_kano_feature"
         }
       },
       "required": [],
@@ -95924,6 +95987,9 @@
         },
         "x_ooo": {
           "$ref": "#/$defs/partial_meta_x_ooo_stage"
+        },
+        "x_kano": {
+          "$ref": "#/$defs/partial_meta_x_kano_feature"
         }
       },
       "required": [],
@@ -234527,6 +234593,120 @@
       "type": "object",
       "properties": {
         "correlation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_kano.model@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "kano_table": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_kano_feature": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_kano_feature": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_kano_response": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "functional": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dysfunctional": {
+          "type": "string",
+          "minLength": 1
+        },
+        "who": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_kano_response": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "functional": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dysfunctional": {
+          "type": "string",
+          "minLength": 1
+        },
+        "who": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
           "type": "string",
           "minLength": 1
         }
