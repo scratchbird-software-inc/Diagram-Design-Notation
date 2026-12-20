@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1220,
+ "count": 1245,
  "cases": [
   {
    "name": "001-card-short",
@@ -9772,6 +9772,206 @@
     "rendering-control-chart"
    ],
    "items": 29
+  },
+  {
+   "name": "1221-qfd-full",
+   "title": "A full house: five needs with weights, six characteristics with directions (arrow up, arrow down, ring), strengths 1, 3 and 9 in the three ring styles, a roof with two plus and two minus marks, the Importance row (51, 63, 36, 32, 22 and 42), the legend and the caption 5 needs, 6 characteristics",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 21
+  },
+  {
+   "name": "1222-qfd-no-roof",
+   "title": "No correlation is written: no roof is drawn and the headings start at the top",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1223-qfd-no-links",
+   "title": "A need with no links is a blank row with its weight; it adds nothing to any importance",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1224-qfd-unlinked-char",
+   "title": "A characteristic nobody links has importance 0, drawn as 0",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1225-qfd-link-missing",
+   "title": "A link to a characteristic that does not exist is an error: the part is drawn under the house as written and adds nothing",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1226-qfd-links-unparsable",
+   "title": "A links part that does not read as title:number is an error: it is drawn under the house as written; the parts that do read are used",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1227-qfd-links-negative",
+   "title": "A negative number is an error: the part is drawn under the house as written and the cell stays empty",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1228-qfd-other-strength",
+   "title": "A number other than 1, 3 or 9 is drawn as the number alone, with no ring style: 5, 0.5, 2 and 0",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1229-qfd-direction-unknown",
+   "title": "A direction other than up, down or target is an error: no glyph is drawn and the word is written under the house",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1230-qfd-correlation-unknown",
+   "title": "A correlation word other than positive or negative is an error: nothing is drawn in the roof and the pair is written under the house",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1231-qfd-correlation-need",
+   "title": "A correlation from a need to a characteristic is an error: it is not drawn and is written under the house",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1232-qfd-correlation-self",
+   "title": "A correlation from a characteristic to itself is an error: it is not drawn and is written under the house",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1233-qfd-correlation-none",
+   "title": "A correlation with no word is a warning while drafting: it is not drawn and is written under the house",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1234-qfd-duplicate",
+   "title": "Two needs or two characteristics with one title (ignoring capitals) are a warning, and so is the same pair correlated twice (the first one written is kept) and a characteristic named twice in one links text (the first number is used and the repeat is written under the house)",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1235-qfd-no-weight",
+   "title": "A need with no weight is a warning while drafting: the weight cell is empty and the need adds nothing to the importance",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1236-qfd-weight-wrong",
+   "title": "A weight that is text, or negative, is an error: it is drawn as written in the weight column and adds nothing",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1237-qfd-no-legend",
+   "title": "No qfd_strengths text is a warning while drafting: the key keeps the ring styles and the arithmetic and has no Strengths line",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1238-qfd-kind",
+   "title": "An unknown kind is an error and a missing kind is a warning while drafting: neither object is part of the house and each is written under it",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1239-qfd-empty",
+   "title": "No need and no characteristic is a warning: only the note of the drawing, the heading row without characteristics, the Importance row and the caption 0 needs, 0 characteristics",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1240-qfd-decimals",
+   "title": "Decimal weights and strengths: the sum 0.5 x 0.5 + 1.25 x 3 = 4 and the sum 0.1 x 3 + 0.2 x 3 = 0.9 are rounded to 12 digits and shown with trailing zeros removed; a weight of 0.00004 is drawn as 0 and the importance 1.23456 + 0.00004 as 1.2346",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1241-qfd-colon-title",
+   "title": "The number is the text after the LAST colon: a characteristic whose title contains a colon is linked by its whole title",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1242-qfd-long-titles",
+   "title": "Long titles wrap at spaces inside the column width and a long word widens every characteristic column; no text is cut",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1243-qfd-notes",
+   "title": "Notes and units: the note of a need stands under its title, the unit and the note of a characteristic under its title in the heading; a note element of the drawing stands to the right",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1244-qfd-many",
+   "title": "Twelve characteristics: the roof grows to six columns of height and every diamond keeps the same size; correlations in the written order and in the reverse order land in the same diamond",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 25
+  },
+  {
+   "name": "1245-qfd-dark",
+   "title": "The house of quality under the night theme",
+   "rules": [
+    "rendering-qfd"
+   ],
+   "items": 21
   }
  ]
 }

@@ -1,0 +1,249 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "First need"
+        metadata
+            x_qfd
+                kind "need"
+                weight 3
+                links "Characteristic 1:1, Characteristic 2:3, Characteristic 3:9, Characteristic 4:1, Characteristic 5:3, Characteristic 6:9, Characteristic 7:1, Characteristic 8:3, Characteristic 9:9, Characteristic 10:1, Characteristic 11:3, Characteristic 12:9"
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Second need"
+        metadata
+            x_qfd
+                kind "need"
+                weight 2
+                links "Characteristic 3:9, Characteristic 12:1"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Characteristic 1"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "up"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Characteristic 2"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "down"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Characteristic 3"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "target"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Characteristic 4"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "up"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        title "Characteristic 5"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "down"
+
+element "conf::c6" as "object"
+    with
+        id "conf::c6"
+        title "Characteristic 6"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "target"
+
+element "conf::c7" as "object"
+    with
+        id "conf::c7"
+        title "Characteristic 7"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "up"
+
+element "conf::c8" as "object"
+    with
+        id "conf::c8"
+        title "Characteristic 8"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "down"
+
+element "conf::c9" as "object"
+    with
+        id "conf::c9"
+        title "Characteristic 9"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "target"
+
+element "conf::c10" as "object"
+    with
+        id "conf::c10"
+        title "Characteristic 10"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "up"
+
+element "conf::c11" as "object"
+    with
+        id "conf::c11"
+        title "Characteristic 11"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "down"
+
+element "conf::c12" as "object"
+    with
+        id "conf::c12"
+        title "Characteristic 12"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "target"
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::c2"
+        metadata
+            x_qfd
+                correlation "positive"
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::c12"
+            item
+                definition
+                    id "conf::c1"
+        metadata
+            x_qfd
+                correlation "negative"
+
+relation "conf::r3" as "assoc"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::c5"
+            item
+                definition
+                    id "conf::c9"
+        metadata
+            x_qfd
+                correlation "positive"
+
+relation "conf::r4" as "assoc"
+    with
+        id "conf::r4"
+        endpoints
+            item
+                definition
+                    id "conf::c7"
+            item
+                definition
+                    id "conf::c6"
+        metadata
+            x_qfd
+                correlation "negative"
+
+relation "conf::r5" as "assoc"
+    with
+        id "conf::r5"
+        endpoints
+            item
+                definition
+                    id "conf::c3"
+            item
+                definition
+                    id "conf::c12"
+        metadata
+            x_qfd
+                correlation "negative"
+
+view "view" as "qfd.house@1"
+    with
+        id "view"
+        title "Twelve characteristics: the roof grows to six columns of height and every diamond keeps the same size; correlations in the written order and in the reverse order land in the same diamond"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::c8"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::c10"
+                item
+                    id "conf::c11"
+                item
+                    id "conf::c12"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+        projection
+            options
+                qfd_strengths "blank 0, weak 1, medium 3, strong 9"
+        background
+            color "#ffffff"

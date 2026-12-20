@@ -1,0 +1,20 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this house yet"
+
+view "view" as "qfd.house@1"
+    with
+        id "view"
+        title "No need and no characteristic is a warning: only the note of the drawing, the heading row without characteristics, the Importance row and the caption 0 needs, 0 characteristics"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                qfd_strengths "blank 0, weak 1, medium 3, strong 9"
+        background
+            color "#ffffff"

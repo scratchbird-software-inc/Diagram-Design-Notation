@@ -3050,7 +3050,8 @@ function qfdHouse(entries: readonly ProjectedRecord[], all: readonly LocatedReco
             const band = qfdBand(v), num = qfdNumber(v);
             if (!band) { p.push(label(num, x + colW / 2, cy + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle' })); return; }
             const sx = x + (colW - cellWidth(v)) / 2, scx = sx + SYMBOL / 2, r = SYMBOL / 2 - 1;
-            if (band === 9) p.push(oval({ x: scx - r, y: cy - r, width: 2 * r, height: 2 * r }, symInk, symInk, 1.5));
+            // The filled circle is a thick ring (radius r / 2, line r wide): a stroke takes the ink of the theme, a fill would be turned into the surface colour by the dark theme.
+            if (band === 9) p.push(oval({ x: scx - r / 2, y: cy - r / 2, width: r, height: r }, 'none', symInk, r));
             else { p.push(oval({ x: scx - r, y: cy - r, width: 2 * r, height: 2 * r }, 'none', symInk, 1.5)); if (band === 3) p.push(oval({ x: scx - r / 2, y: cy - r / 2, width: r, height: r }, 'none', symInk, 1.5)); }
             p.push(label(num, sx + SYMBOL + SYMBOL_GAP, cy + SMALL / 3, SMALL, ink));
         });
