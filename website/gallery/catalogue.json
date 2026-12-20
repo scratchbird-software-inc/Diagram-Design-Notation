@@ -2364,6 +2364,18 @@
       "name": "Control chart",
       "summary": "Shows readings against the limits of a baseline, and flags those outside.",
       "third": "sketch"
+    },
+    {
+      "id": "qfd.house@1",
+      "title": "A travel mug: what buyers want and what we can build",
+      "entry": "examples/basics/184-qfd-house.ddn",
+      "view": "mug",
+      "svg": "gallery/profiles/qfd-house-1.svg",
+      "description": "qfd.house@1: a house of quality with need rows and weights, characteristic columns, strength cells, a roof of correlations and an importance row.",
+      "audience": "proc",
+      "name": "House of quality",
+      "summary": "Links what customers want to what we can build, and adds up the importance of each feature.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8854,13 +8866,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-183-spc-chart.ddn.svg"
+    },
+    {
+      "id": "examples-basics-184-qfd-house.ddn",
+      "entry": "examples/basics/184-qfd-house.ddn",
+      "title": "A travel mug: what buyers want and what we can build",
+      "views": [
+        {
+          "id": "mug",
+          "title": "A travel mug: what buyers want and what we can build",
+          "profile": "qfd.house@1",
+          "elements": 11,
+          "relations": 4
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-184-qfd-house.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 197,
+    "profiles": 198,
     "sheets": 9,
-    "entries": 237,
-    "views": 549,
+    "entries": 238,
+    "views": 550,
     "audiences": 7
   },
   "audiences": [

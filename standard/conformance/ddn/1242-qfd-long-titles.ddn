@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "The drink stays hot for at least four hours after it is poured, even outdoors in winter"
+        metadata
+            x_qfd
+                kind "need"
+                weight 5
+                links "Insulation of the walls and the lid together:9, Anticonstitutionnellement:3"
+                note "Measured with the standard test of the industry, in a cold room"
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Short"
+        metadata
+            x_qfd
+                kind "need"
+                weight 1
+                links "Anticonstitutionnellement:1"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Insulation of the walls and the lid together"
+        metadata
+            x_qfd
+                kind "characteristic"
+                unit "millimetres of foam"
+                note "Walls and lid"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Anticonstitutionnellement"
+        metadata
+            x_qfd
+                kind "characteristic"
+                direction "up"
+
+view "view" as "qfd.house@1"
+    with
+        id "view"
+        title "Long titles wrap at spaces inside the column width and a long word widens every characteristic column; no text is cut"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+        projection
+            options
+                qfd_strengths "blank 0, weak 1, medium 3, strong 9"
+        background
+            color "#ffffff"
