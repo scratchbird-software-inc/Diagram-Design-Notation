@@ -1,0 +1,33 @@
+TITLE: Quality plan
+USE FOR: What is checked at each step of a process, how, to what limit, by whom, and what proof is kept?
+EXAMPLE:
+version ddn-next-1
+
+view Plan as qplan.sheet@1
+    with
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2"
+    element Cut as object : Cut blanks
+        with
+            metadata.x_qplan.number "20"
+            metadata.x_qplan.owner "Saw operator"
+            metadata.x_qplan.characteristics "Blank length; Burrs"
+            metadata.x_qplan.methods "Calliper; Touch check"
+            metadata.x_qplan.criteria "120 mm, plus or minus 0.5; No sharp burr"
+            metadata.x_qplan.evidence "Check sheet; Check sheet"
+    element Weld as object : Weld the brace
+        with
+            metadata.x_qplan.number "30"
+            metadata.x_qplan.owner "Welder"
+            metadata.x_qplan.characteristics "Weld size"
+            metadata.x_qplan.methods "Weld gauge"
+            metadata.x_qplan.criteria "At least 3 mm"
+            metadata.x_qplan.evidence "Weld log"
+    connect Cut to Weld as sysml.trace
+NOTES:
+- Each step is an `object` in written order (top to bottom); `number` is optional text (without it the position 1, 2, 3 is used).
+- `characteristics`, `methods`, `criteria`, `evidence` are texts split at every semicolon and matched by position: item 2 of `methods` belongs to item 2 of `characteristics`. Never write more methods, criteria or evidence than characteristics.
+- `connect A to B as sysml.trace` says A feeds a LATER step B; it is optional (the order already is the sequence).
+- Warnings: no plan name, a characteristic with no criterion or method, controls with no owner. Nothing here says a check passed.

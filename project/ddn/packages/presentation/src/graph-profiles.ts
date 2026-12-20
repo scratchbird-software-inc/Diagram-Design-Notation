@@ -2290,14 +2290,15 @@ function qplanSheet(entries: readonly ProjectedRecord[], all: readonly LocatedRe
         ry += height;
     });
     const tableBottom = ry;
-    // The links: a small arrow in the flow column, from the middle of the block of the earlier step to the middle of the block of the later step, in a lane of its own (22 apart, the first 16 from the left), arrowhead pointing into the table; the badge stands on the middle of the lane.
+    // The links: a small arrow in the flow column, from the middle of the block of the earlier step to the middle of the block of the later step (several links that start or end at one step are 8 apart around the middle), in a lane of its own (22 apart, the first 16 from the left), arrowhead pointing into the table; the badge stands on the middle of the lane.
     const linkOut: ProjectedRecord[] = [], badgeOut: ProjectedRecord[] = [], drawn = new Set<string>(), byPair = new Map(result.links.map(l => [l.from + '\u0000' + l.to, l] as const));
     for (const [edge, pair] of linkEnds) {
         if (!pair) continue;
         const id = key(pair[0]) + '\u0000' + key(pair[1]), link = byPair.get(id), a = blocks.get(key(pair[0])), z = blocks.get(key(pair[1]));
         if (!link || !a || !z || drawn.has(id)) continue;
         drawn.add(id);
-        const lane = left + LANE0 + LANE_STEP * (link.number - 1), ya = round(a.top + a.height / 2), yz = round(z.top + z.height / 2), base = tableX - HEAD;
+        const spread = (side: 'from' | 'to') => { const group = result.links.filter(l => l[side] === link[side]); return (group.indexOf(link) - (group.length - 1) / 2) * 8; };
+        const lane = left + LANE0 + LANE_STEP * (link.number - 1), ya = round(a.top + a.height / 2 + spread('from')), yz = round(z.top + z.height / 2 + spread('to')), base = tableX - HEAD;
         const prims: Primitive[] = [path(`M${tableX},${ya}H${lane}V${yz}H${base}`, 'none', slate, 1.5), polygon([[tableX, yz], [base, yz - HEAD_HALF], [base, yz + HEAD_HALF]], slate, slate, 1)];
         const sa = byKey.get(key(pair[0])), sz = byKey.get(key(pair[1]));
         linkOut.push(changed(edge, { x: lane, y: ya, width: tableX - lane, height: yz - ya }, prims, `Link ${link.number}: ${sa ? titleOf(sa.definition.record) : ''} feeds ${sz ? titleOf(sz.definition.record) : ''}`));
