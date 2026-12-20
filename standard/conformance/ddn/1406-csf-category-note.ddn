@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                category "Roles and responsibilities"
+                note "Includes the deputy for the night shift."
+                current "partial"
+                target "implemented"
+                evidence "Role table"
+                action "Name the deputy"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-01"
+                function "Govern"
+                category "Supply chain risk management"
+                current "implemented"
+                target "implemented"
+                evidence "Supplier sheet"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "The category and the note of an outcome are drawn in the Outcome cell as written (Category: ... then the note, both smaller); the note option of the profile is drawn in the band"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Framework version 2.0. The outcome statements are our own words. Reviewed with the audit group in June."
+        background
+            color "#ffffff"

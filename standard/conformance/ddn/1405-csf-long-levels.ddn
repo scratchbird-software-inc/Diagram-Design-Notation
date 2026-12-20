@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "Partly in place for some teams"
+                target "In place and checked by someone outside the team"
+                evidence "Role table"
+                action "Name the deputy"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-01"
+                function "Govern"
+                current "In place and checked by someone outside the team"
+                target "In place and checked by someone outside the team"
+                evidence "Supplier sheet"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "Long level names: each name in the band wraps at spaces inside a box at most 200 wide, the Current and Target cells widen for the longest word and the level name wraps above the ladder"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "Long names"
+                csf_levels "Not started at all; Partly in place for some teams; In place and checked by someone outside the team"
+        background
+            color "#ffffff"

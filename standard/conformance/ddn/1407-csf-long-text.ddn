@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "The organisation understands which of its mission and business functions depend on the platform and writes down what would happen to each of them if the platform stopped for a week"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.OC-01.EXTENDED-IDENTIFIER"
+                function "Govern, with the longest function name that anyone has written in a profile so far"
+                category "Organisational context and the way it is written down for readers outside the team"
+                note "The note is about the statement above and is as long as the statement above it so that it wraps too."
+                current "partial"
+                target "implemented"
+                evidence "The mission paragraph of the handbook, the dependency table kept by the product owner, and the review notes of the last two quarterly meetings with the business"
+                action "Name every customer group in the mission paragraph, add the dependency of each group to the table, and have the product owner sign the table every quarter"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Short statement"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.OC-02"
+                function "Govern, with the longest function name that anyone has written in a profile so far"
+                current "implemented"
+                target "verified"
+                evidence "Antidisestablishmentarianism-register-entry-0042"
+                action "Ask for an outside check"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every column (profile name, note, function heading, identifier, statement, category, note, evidence, action) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "The payments platform of the retail group, including the card terminals in the shops and the web checkout"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team. The outcome statements are our own words and may differ from the published text. This note is long on purpose so that it wraps inside the band."
+        background
+            color "#ffffff"

@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "partial"
+                target "implemented"
+                evidence "Role table"
+                action "Name the deputy"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "X-1"
+                current "implemented"
+                target "implemented"
+                evidence "Supplier sheet"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Access is checked"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "X-2"
+                current "verified"
+                target "implemented"
+                evidence "Access review"
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "Policy is reviewed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.PO-02"
+                function "Govern"
+                current "partial"
+                target "implemented"
+                evidence "Policy page"
+                action "Review twice a year"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "An outcome with no function text that follows an outcome with a function begins a heading of the fixed words No function written; the next outcome with no function stands under it, and a function written again later gets its own heading"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"

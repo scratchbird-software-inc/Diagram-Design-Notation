@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1383,
+ "count": 1410,
  "cases": [
   {
    "name": "001-card-short",
@@ -11076,6 +11076,222 @@
     "rendering-threat-model"
    ],
    "items": 28
+  },
+  {
+   "name": "1384-csf-full",
+   "title": "A full profile: the band with the profile name, the ladder of four state names and the note, twelve outcomes under the five function headings Govern, Identify, Protect, Detect and Respond, all three gap words, evidence and actions, and the caption 12 outcomes: 8 below target, 2 at target, 2 above target",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 21
+  },
+  {
+   "name": "1385-csf-worked",
+   "title": "The worked example of the chapter: three levels (none, some, full), three outcomes under two function headings with the gap words below target, at target and above target, and the caption 3 outcomes: 1 below target, 1 at target, 1 above target",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1386-csf-above-target",
+   "title": "Outcomes whose current state is above the target are drawn with the gap word above target and need neither an action nor a diagnostic; the ladder strips show the current ladder longer than the target ladder",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1387-csf-no-function",
+   "title": "Outcomes with no function text stand under no heading: the table starts straight under the column heads",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1388-csf-function-repeats",
+   "title": "A function that comes back after another one gets a heading again (Govern, Protect, Govern); neighbouring outcomes with the same function text in other capitals and extra spaces share one heading, which shows the text as first written",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1389-csf-function-mixed",
+   "title": "An outcome with no function text that follows an outcome with a function begins a heading of the fixed words No function written; the next outcome with no function stands under it, and a function written again later gets its own heading",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1390-csf-state-missing",
+   "title": "A missing current state and a missing target state are each a warning while drafting and an error in a review: the cell shows a ladder of empty boxes, the gap is blank and the outcome is counted as unset in the caption",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1391-csf-state-unrecognised",
+   "title": "A state that is not one of the levels is an error: the text is drawn as written, the ladder is empty, the gap is blank and the outcome is counted as unset",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1392-csf-state-case",
+   "title": "A state written in other capitals and with spaces at both ends (  PARTIAL , Implemented ) matches the level: no diagnostic, the level name is drawn as written in csf_levels",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1393-csf-levels-one",
+   "title": "csf_levels with one name is an error: the ladder has one box, every state that matches it is at target",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1394-csf-levels-repeat",
+   "title": "A level name written twice (also in other capitals) is an error: both names are drawn in the ladder and the first one is used when a state is read",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1395-csf-levels-missing",
+   "title": "No csf_levels is a warning while drafting and an error in a review: no state can be read, so the states are drawn as written without a ladder, every gap is blank and every outcome is counted as unset",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1396-csf-no-profile",
+   "title": "No profile name is a warning while drafting and an error in a review: the band holds the ladder and the note only",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1397-csf-kind-unknown",
+   "title": "An unknown kind is an error: the object is still drawn as an outcome",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1398-csf-kind-missing",
+   "title": "A missing kind is accepted as outcome: no diagnostic",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1399-csf-no-evidence",
+   "title": "A state above the lowest level with no evidence is a warning (state claimed without evidence): the evidence cell is empty; the lowest level (not started) needs none",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1400-csf-no-action",
+   "title": "An outcome below target with no action is a warning: the action cell is empty; an outcome at or above target needs none",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1401-csf-duplicates",
+   "title": "Two outcomes with the same identifier text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1402-csf-no-outcomes",
+   "title": "A profile with no outcome is a warning: the band, the column heads and the caption 0 outcomes (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1403-csf-two-levels",
+   "title": "A ladder of two levels (no, yes): two boxes in each cell and in the band; a state is either the first box or both",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1404-csf-eight-levels",
+   "title": "A ladder of eight levels: eight boxes in each cell (94 wide), the band holds eight names left to right with arrows between them, wrapped to a second line when the next name does not fit",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1405-csf-long-levels",
+   "title": "Long level names: each name in the band wraps at spaces inside a box at most 200 wide, the Current and Target cells widen for the longest word and the level name wraps above the ladder",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1406-csf-category-note",
+   "title": "The category and the note of an outcome are drawn in the Outcome cell as written (Category: ... then the note, both smaller); the note option of the profile is drawn in the band",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1407-csf-long-text",
+   "title": "Long text wraps at spaces in every column (profile name, note, function heading, identifier, statement, category, note, evidence, action) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1408-csf-many",
+   "title": "Twenty-four outcomes under six function headings, four outcomes each, with every gap word: the table grows downward row by row and the caption counts all twenty-four",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 34
+  },
+  {
+   "name": "1409-csf-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the table (the table is the widest block)",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1410-csf-dark",
+   "title": "The profile under the night theme: the band, the ladder names and arrows, the function headings, the table cells and the ladder strips keep their contrast, filled boxes are filled with the ink of the theme and empty boxes show an outline",
+   "rules": [
+    "rendering-csf-profile"
+   ],
+   "items": 21
   }
  ]
 }

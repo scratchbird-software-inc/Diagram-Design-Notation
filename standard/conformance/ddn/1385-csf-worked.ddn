@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "A-1"
+                function "Govern"
+                current "some"
+                target "full"
+                evidence "Role table"
+                action "Name the deputy"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "A-2"
+                function "Govern"
+                current "full"
+                target "full"
+                evidence "Supplier sheet"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Access is checked"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "B-1"
+                function "Protect"
+                current "full"
+                target "some"
+                evidence "Access review"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "The worked example of the chapter: three levels (none, some, full), three outcomes under two function headings with the gap words below target, at target and above target, and the caption 3 outcomes: 1 below target, 1 at target, 1 above target"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+        projection
+            options
+                csf_profile "Demo"
+                csf_levels "none; some; full"
+        background
+            color "#ffffff"

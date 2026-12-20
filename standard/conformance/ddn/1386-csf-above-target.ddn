@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::o6" as "object"
+    with
+        id "conf::o6"
+        title "Improvements are picked from what the scans and the tests found."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "ID.IM-02"
+                function "Identify"
+                current "verified"
+                target "implemented"
+                evidence "Improvement list, reviewed in June."
+
+element "conf::o7" as "object"
+    with
+        id "conf::o7"
+        title "People and services prove who they are before they get access."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "PR.AA-01"
+                function "Protect"
+                current "verified"
+                target "implemented"
+                evidence "Access review sheet, signed in June."
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "Outcomes whose current state is above the target are drawn with the gap word above target and need neither an action nor a diagnostic; the ladder strips show the current ladder longer than the target ladder"
+        selection
+            include
+                item
+                    id "conf::o6"
+                item
+                    id "conf::o7"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"

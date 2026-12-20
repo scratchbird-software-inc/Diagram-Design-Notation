@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "partial"
+                target "implemented"
+                evidence "Role table"
+                action "Name the deputy"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-01"
+                function "Govern"
+                current "implemented"
+                target "implemented"
+                evidence "Supplier sheet"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "No csf_levels is a warning while drafting and an error in a review: no state can be read, so the states are drawn as written without a ladder, every gap is blank and every outcome is counted as unset"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "Payments platform"
+        background
+            color "#ffffff"

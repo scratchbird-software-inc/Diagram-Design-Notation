@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "  PARTIAL "
+                target "Implemented"
+                evidence "Role table"
+                action "Name the deputy"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-01"
+                function "Govern"
+                current "VERIFIED"
+                target " implemented  "
+                evidence "Supplier sheet"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "A state written in other capitals and with spaces at both ends (  PARTIAL , Implemented ) matches the level: no diagnostic, the level name is drawn as written in csf_levels"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"

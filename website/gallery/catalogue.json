@@ -2436,6 +2436,18 @@
       "name": "Threat model",
       "summary": "Shows what could go wrong with a system, where, and what is done about each threat.",
       "third": "sketch"
+    },
+    {
+      "id": "csf.profile@1",
+      "title": "Payments platform: cybersecurity profile",
+      "entry": "examples/basics/190-cybersecurity-profile.ddn",
+      "view": "payments-profile",
+      "svg": "gallery/profiles/csf-profile-1.svg",
+      "description": "csf.profile@1: security outcomes with the current and target state on the author's own ladder, the evidence, the gap and the improvement action.",
+      "audience": "proc",
+      "name": "Cybersecurity profile",
+      "summary": "Shows where each security outcome stands now, where it should be, and what will close the gap.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9016,13 +9028,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-189-threat-model.ddn.svg"
+    },
+    {
+      "id": "examples-basics-190-cybersecurity-profile.ddn",
+      "entry": "examples/basics/190-cybersecurity-profile.ddn",
+      "title": "Payments platform: cybersecurity profile",
+      "views": [
+        {
+          "id": "payments-profile",
+          "title": "Payments platform: cybersecurity profile",
+          "profile": "csf.profile@1",
+          "elements": 8,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-190-cybersecurity-profile.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 203,
+    "profiles": 204,
     "sheets": 9,
-    "entries": 243,
-    "views": 555,
+    "entries": 244,
+    "views": 556,
     "audiences": 7
   },
   "audiences": [
