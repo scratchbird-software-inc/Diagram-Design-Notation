@@ -1,0 +1,78 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Incoming sheet"
+        metadata
+            x_qplan
+                kind "step"
+                number "10"
+                owner "Receiving inspector"
+                characteristics "Sheet thickness; Surface condition"
+                methods "Micrometer at three points; Visual check"
+                criteria "2.0 mm, plus or minus 0.05; No scratch deeper than 0.1 mm"
+                evidence "Receiving log; Receiving log"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Cut blanks"
+        metadata
+            x_qplan
+                kind "step"
+                number "20"
+                owner "Saw operator"
+                characteristics "Blank length"
+                methods "Steel rule and calliper"
+                criteria "120 mm, plus or minus 0.5"
+                evidence "Check sheet"
+                note "Cut a first piece before each batch."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Customer drawing rev C applies to every step"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the table (the table is the widest block)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::l1"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

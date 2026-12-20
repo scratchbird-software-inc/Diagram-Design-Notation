@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Incoming sheet"
+        metadata
+            x_qplan
+                kind "step"
+                number "10"
+                owner "Receiving inspector"
+                characteristics "Sheet thickness; Surface condition"
+                methods "Micrometer at three points; Visual check"
+                criteria "2.0 mm, plus or minus 0.05; No scratch deeper than 0.1 mm"
+                evidence "Receiving log; Receiving log"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Cut blanks"
+        metadata
+            x_qplan
+                kind "step"
+                number "20"
+                owner "Saw operator"
+                characteristics "Blank length"
+                methods "Steel rule and calliper"
+                criteria "120 mm, plus or minus 0.5"
+                evidence "Check sheet"
+                note "Cut a first piece before each batch."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Customer drawing rev C"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::n1"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "A link to something that is not a step (a note) is an error: it is not drawn and not counted"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"

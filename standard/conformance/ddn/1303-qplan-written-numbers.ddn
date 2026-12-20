@@ -1,0 +1,101 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Prepare"
+        metadata
+            x_qplan
+                kind "step"
+                number "10"
+                owner "Cell lead"
+                characteristics "Fixture clean"
+                methods "Visual check"
+                criteria "No chips on the seat"
+                evidence "Set-up sheet"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Rough cut"
+        metadata
+            x_qplan
+                kind "step"
+                number "20A"
+                owner "Operator"
+                characteristics "Length"
+                methods "Calliper"
+                criteria "120 mm, plus or minus 0.5"
+                evidence "Check sheet"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Finish cut"
+        metadata
+            x_qplan
+                kind "step"
+                number "20B"
+                owner "Operator"
+                characteristics "Length"
+                methods "Calliper"
+                criteria "119.5 mm, plus or minus 0.1"
+                evidence "Check sheet"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Deburr"
+        metadata
+            x_qplan
+                kind "step"
+                number 30
+                owner "Operator"
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Inspect"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Inspector"
+                characteristics "Edge"
+                methods "Touch"
+                criteria "Smooth"
+                evidence "Report"
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Ship"
+        metadata
+            x_qplan
+                kind "step"
+                number "100"
+                owner "Dispatcher"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "Written numbers are drawn exactly as written (10, 20A, 20B, 100), a number written without quotes (30) is drawn as its digits, a step with no number takes its position (5 here, the fifth in the order written)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"

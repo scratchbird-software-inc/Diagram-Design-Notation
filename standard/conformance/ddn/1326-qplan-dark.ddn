@@ -1,0 +1,124 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Incoming sheet"
+        metadata
+            x_qplan
+                kind "step"
+                number "10"
+                owner "Receiving inspector"
+                characteristics "Sheet thickness; Surface condition"
+                methods "Micrometer at three points; Visual check"
+                criteria "2.0 mm, plus or minus 0.05; No scratch deeper than 0.1 mm"
+                evidence "Receiving log; Receiving log"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Cut blanks"
+        metadata
+            x_qplan
+                kind "step"
+                number "20"
+                owner "Saw operator"
+                characteristics "Blank length"
+                methods "Steel rule and calliper"
+                criteria "120 mm, plus or minus 0.5"
+                evidence "Check sheet"
+                note "Cut a first piece before each batch."
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Drill mounting holes"
+        metadata
+            x_qplan
+                kind "step"
+                number "30"
+                owner "Press operator"
+                characteristics "Hole diameter; Hole position; Burrs"
+                methods "Go and no-go gauge; Template; Touch and visual check"
+                criteria "8.0 mm, plus or minus 0.1; Template fits with no gap; No burr that catches a glove"
+                evidence "Check sheet; Check sheet; Check sheet"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Weld the brace"
+        metadata
+            x_qplan
+                kind "step"
+                number "40"
+                owner "Welder"
+                characteristics "Weld size; Weld appearance"
+                methods "Weld gauge; Visual check against the picture board"
+                criteria "At least 3 mm; No crack, no hole, no undercut"
+                evidence "Weld log with welder stamp; Weld log with welder stamp"
+                note "If a weld fails, set the bracket aside and call the supervisor."
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Final inspection"
+        metadata
+            x_qplan
+                kind "step"
+                number "50"
+                owner "Quality inspector"
+                characteristics "Overall height; Marking; Packing count; Paint chips"
+                methods "Height gauge; Visual check; Count by tray; Visual check"
+                criteria "85 mm, plus or minus 0.3; Part number and lot number readable; 50 per tray; None larger than 2 mm"
+                evidence "Inspection report; Inspection report; Packing slip; Inspection report"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s4"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s5"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "The quality plan under the night theme: the band, the table cells, the arrows and the badges keep their contrast"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        style
+            theme "night"
+        background
+            color "#ffffff"

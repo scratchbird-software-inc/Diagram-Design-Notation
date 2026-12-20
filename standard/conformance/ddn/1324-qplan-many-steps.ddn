@@ -1,0 +1,263 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Step 1"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 1"
+                characteristics "Dimension A"
+                methods "Gauge"
+                criteria "Within limits"
+                evidence "Check sheet"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Step 2"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 2"
+                characteristics "Dimension A; Dimension B"
+                methods "Gauge; Calliper"
+                criteria "Within limits; Within limits"
+                evidence "Check sheet"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Step 3"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 3"
+                characteristics "Dimension A"
+                methods "Gauge"
+                criteria "Within limits"
+                evidence "Check sheet"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Step 4"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 1"
+                characteristics "Dimension A; Dimension B"
+                methods "Gauge; Calliper"
+                criteria "Within limits; Within limits"
+                evidence "Check sheet"
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Step 5"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 2"
+                characteristics "Dimension A"
+                methods "Gauge"
+                criteria "Within limits"
+                evidence "Check sheet"
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Step 6"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 3"
+                characteristics "Dimension A; Dimension B"
+                methods "Gauge; Calliper"
+                criteria "Within limits; Within limits"
+                evidence "Check sheet"
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Step 7"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 1"
+                characteristics "Dimension A"
+                methods "Gauge"
+                criteria "Within limits"
+                evidence "Check sheet"
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Step 8"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 2"
+                characteristics "Dimension A; Dimension B"
+                methods "Gauge; Calliper"
+                criteria "Within limits; Within limits"
+                evidence "Check sheet"
+
+element "conf::s9" as "object"
+    with
+        id "conf::s9"
+        title "Step 9"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 3"
+                characteristics "Dimension A"
+                methods "Gauge"
+                criteria "Within limits"
+                evidence "Check sheet"
+
+element "conf::s10" as "object"
+    with
+        id "conf::s10"
+        title "Step 10"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 1"
+                characteristics "Dimension A; Dimension B"
+                methods "Gauge; Calliper"
+                criteria "Within limits; Within limits"
+                evidence "Check sheet"
+
+element "conf::s11" as "object"
+    with
+        id "conf::s11"
+        title "Step 11"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 2"
+                characteristics "Dimension A"
+                methods "Gauge"
+                criteria "Within limits"
+                evidence "Check sheet"
+
+element "conf::s12" as "object"
+    with
+        id "conf::s12"
+        title "Step 12"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 3"
+                characteristics "Dimension A; Dimension B"
+                methods "Gauge; Calliper"
+                criteria "Within limits; Within limits"
+                evidence "Check sheet"
+
+element "conf::s13" as "object"
+    with
+        id "conf::s13"
+        title "Step 13"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 1"
+                characteristics "Dimension A"
+                methods "Gauge"
+                criteria "Within limits"
+                evidence "Check sheet"
+
+element "conf::s14" as "object"
+    with
+        id "conf::s14"
+        title "Step 14"
+        metadata
+            x_qplan
+                kind "step"
+                owner "Operator 2"
+                characteristics "Dimension A; Dimension B"
+                methods "Gauge; Calliper"
+                criteria "Within limits; Within limits"
+                evidence "Check sheet"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s5"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::s4"
+            item
+                definition
+                    id "conf::s11"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::s9"
+            item
+                definition
+                    id "conf::s14"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "Fourteen steps with one or two controls each: the table grows downward row by row, the numbers run 1 to 14 by position, and three links cross the flow column"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::s11"
+                item
+                    id "conf::s12"
+                item
+                    id "conf::s13"
+                item
+                    id "conf::s14"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"
