@@ -1,0 +1,21 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Steps are not written yet"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "A plan with no step is a warning: the band, the column heads and the caption 0 steps, 0 controls (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"

@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Incoming sheet"
+        metadata
+            x_qplan
+                kind "step"
+                number "10"
+                owner "Receiving inspector"
+                characteristics "Sheet thickness; Surface condition"
+                methods "Micrometer at three points; Visual check"
+                criteria "2.0 mm, plus or minus 0.05; No scratch deeper than 0.1 mm"
+                evidence "Receiving log; Receiving log"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Cut blanks"
+        metadata
+            x_qplan
+                kind "step"
+                number "20"
+                owner "Saw operator"
+                characteristics "Blank length"
+                methods "Steel rule and calliper"
+                criteria "120 mm, plus or minus 0.5"
+                evidence "Check sheet"
+                note "Cut a first piece before each batch."
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "No plan text is a warning while drafting and an error in a review: there is no band when neither a plan nor a scope is written, and the table starts at the top"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+        background
+            color "#ffffff"

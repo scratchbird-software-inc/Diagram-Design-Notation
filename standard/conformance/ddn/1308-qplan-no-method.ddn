@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Measure"
+        metadata
+            x_qplan
+                kind "step"
+                number "10"
+                owner "Inspector"
+                characteristics "Length; Width; Height"
+                methods "Calliper;; Height gauge"
+                criteria "120 mm; 40 mm; 85 mm"
+                evidence "Report; Report; Report"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "A characteristic with no method at its position is a warning: an empty item in the middle of a list keeps its position"
+        selection
+            include
+                item
+                    id "conf::s1"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"

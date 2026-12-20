@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1300,
+ "count": 1326,
  "cases": [
   {
    "name": "001-card-short",
@@ -10412,6 +10412,214 @@
     "rendering-spaghetti"
    ],
    "items": 24
+  },
+  {
+   "name": "1301-qplan-full",
+   "title": "A full plan: the band with the plan name and the scope, five steps with 2, 1, 3, 2 and 4 controls (12 in all), owners, evidence and notes, two feeds links with number badges in the flow column, the caption 5 steps, 12 controls and the numbered list",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1302-qplan-auto-numbers",
+   "title": "Steps with no number are numbered 1, 2, 3 by their position in the order written and drawn with that number",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1303-qplan-written-numbers",
+   "title": "Written numbers are drawn exactly as written (10, 20A, 20B, 100), a number written without quotes (30) is drawn as its digits, a step with no number takes its position (5 here, the fifth in the order written)",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1304-qplan-no-characteristics",
+   "title": "A step with no characteristics is one row with its name only: the step cell, the owner and four empty cells; it counts as a step and adds no control",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1305-qplan-short-lists",
+   "title": "Lists shorter than the characteristics are allowed: the missing cells are drawn empty; evidence shorter than characteristics is no diagnostic (the method and criterion warnings are about those two lists only)",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1306-qplan-lists-longer",
+   "title": "A methods, criteria or evidence list with more items than characteristics is an error: the extra items are still drawn, in rows with an empty characteristic cell",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1307-qplan-no-criterion",
+   "title": "A characteristic with no acceptance criterion at its position is a warning: its criterion cell is empty and the plan is still drawn and counted",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1308-qplan-no-method",
+   "title": "A characteristic with no method at its position is a warning: an empty item in the middle of a list keeps its position",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1309-qplan-no-owner",
+   "title": "A step with controls and no owner is a warning: the owner cell is empty; a step with no controls and no owner (step 20) is not",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1310-qplan-link-to-note",
+   "title": "A link to something that is not a step (a note) is an error: it is not drawn and not counted",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1311-qplan-link-self",
+   "title": "A link from a step to itself is an error: it is not drawn and not counted",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1312-qplan-link-earlier",
+   "title": "A link to an earlier step in the order written is an error: it is not drawn and not counted",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1313-qplan-link-twice",
+   "title": "The same link written twice is a warning: it is drawn and counted once, with one badge and one list line",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1314-qplan-link-shared",
+   "title": "Several links that start or end at one step are drawn 8 apart around the middle of its block, each with its own lane and badge",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 24
+  },
+  {
+   "name": "1315-qplan-number-twice",
+   "title": "Two steps with the same number text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1316-qplan-no-plan",
+   "title": "No plan text is a warning while drafting and an error in a review: there is no band when neither a plan nor a scope is written, and the table starts at the top",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1317-qplan-scope-only",
+   "title": "A scope with no plan name: the band holds the scope line only and the missing plan name is a warning while drafting",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1318-qplan-kind-unknown",
+   "title": "An unknown kind is an error: the object is still drawn as a step",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1319-qplan-kind-missing",
+   "title": "A missing kind is accepted as step: no diagnostic",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1320-qplan-no-steps",
+   "title": "A plan with no step is a warning: the band, the column heads and the caption 0 steps, 0 controls (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1321-qplan-one-step",
+   "title": "One step with one control: the caption says 1 step, 1 control",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1322-qplan-semicolons",
+   "title": "A list is split at every semicolon: a semicolon inside brackets is not special, so the item (length; width) is two items, and the second one has no method",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1323-qplan-long-text",
+   "title": "Long text wraps at spaces in every column (step name and note, characteristic, method, criterion, owner, evidence), the rows and the step block grow and a word wider than its column widens the column; nothing is cut",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1324-qplan-many-steps",
+   "title": "Fourteen steps with one or two controls each: the table grows downward row by row, the numbers run 1 to 14 by position, and three links cross the flow column",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 27
+  },
+  {
+   "name": "1325-qplan-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the table (the table is the widest block)",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1326-qplan-dark",
+   "title": "The quality plan under the night theme: the band, the table cells, the arrows and the badges keep their contrast",
+   "rules": [
+    "rendering-quality-plan"
+   ],
+   "items": 15
   }
  ]
 }

@@ -2400,6 +2400,18 @@
       "name": "Spaghetti diagram",
       "summary": "Shows the routes walked over a floor plan and how long each route is.",
       "third": "sketch"
+    },
+    {
+      "id": "qplan.sheet@1",
+      "title": "Quality plan: steel bracket",
+      "entry": "examples/basics/187-quality-plan.ddn",
+      "view": "bracket-plan",
+      "svg": "gallery/profiles/qplan-sheet-1.svg",
+      "description": "qplan.sheet@1: a quality plan as a table of steps, each with its characteristics, methods, acceptance criteria, owner and evidence.",
+      "audience": "proc",
+      "name": "Quality plan",
+      "summary": "Lists what is checked at each step, how, to what limit, by whom and with what proof.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8935,13 +8947,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-186-spaghetti-diagram.ddn.svg"
+    },
+    {
+      "id": "examples-basics-187-quality-plan.ddn",
+      "entry": "examples/basics/187-quality-plan.ddn",
+      "title": "Quality plan: steel bracket",
+      "views": [
+        {
+          "id": "bracket-plan",
+          "title": "Quality plan: steel bracket",
+          "profile": "qplan.sheet@1",
+          "elements": 6,
+          "relations": 3
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-187-quality-plan.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 200,
+    "profiles": 201,
     "sheets": 9,
-    "entries": 240,
-    "views": 552,
+    "entries": 241,
+    "views": 553,
     "audiences": 7
   },
   "audiences": [

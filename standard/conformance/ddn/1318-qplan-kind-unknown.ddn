@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Measure"
+        metadata
+            x_qplan
+                kind "phase"
+                number "10"
+                owner "Inspector"
+                characteristics "Length"
+                methods "Calliper"
+                criteria "120 mm"
+                evidence "Report"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "An unknown kind is an error: the object is still drawn as a step"
+        selection
+            include
+                item
+                    id "conf::s1"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"

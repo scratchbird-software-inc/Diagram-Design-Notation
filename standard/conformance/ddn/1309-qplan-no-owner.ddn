@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Measure"
+        metadata
+            x_qplan
+                kind "step"
+                number "10"
+                characteristics "Length"
+                methods "Calliper"
+                criteria "120 mm"
+                evidence "Report"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Rack to cool"
+        metadata
+            x_qplan
+                kind "step"
+                number "20"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "A step with controls and no owner is a warning: the owner cell is empty; a step with no controls and no owner (step 20) is not"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"

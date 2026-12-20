@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Cut"
+        metadata
+            x_qplan
+                kind "step"
+                number "20A"
+                owner "Operator"
+                characteristics "Length"
+                methods "Calliper"
+                criteria "120 mm"
+                evidence "Sheet"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Cut again"
+        metadata
+            x_qplan
+                kind "step"
+                number " 20a "
+                owner "Operator"
+                characteristics "Length"
+                methods "Calliper"
+                criteria "119 mm"
+                evidence "Sheet"
+
+view "view" as "qplan.sheet@1"
+    with
+        id "view"
+        title "Two steps with the same number text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+        background
+            color "#ffffff"
