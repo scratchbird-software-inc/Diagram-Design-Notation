@@ -1,0 +1,102 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "The customer-facing web shop front end for mobile and desktop browsers"
+        metadata
+            x_tm
+                kind "asset"
+                type "external browser based application"
+                note "Runs on the customer device and is not under the control of the shop team"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Order database"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::b1" as "container"
+    with
+        id "conf::b1"
+        title "The internal order processing network of the main data centre"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a2"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "An attacker who has stolen a support login changes the delivery address of an order that was already paid for so that the goods are sent elsewhere"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering with stored order data by an authorised user"
+                target "The customer-facing web shop front end for mobile and desktop browsers"
+                status "mitigated"
+                mitigations "Address changes after payment need a second approval from a different team member; Every change is written to an audit trail that is checked every morning; Support logins expire after four hours"
+                evidence "Penetration test report PT-2026-14, section 6, retest on 2026-11-24 found no bypass"
+                note "The second approval was added after the incident of September"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "A request to change the delivery address of an existing order"
+                data "order number, new address and the reason given by the customer"
+                protocol "HTTPS with client certificate"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every place: the asset name and type, the boundary name, the flow name, data and protocol, and every column of the table (threat, category, target, status, three mitigations, evidence), the rows grow and a word wider than its column widens the column; the note of an asset and of a threat are drawn as written under the table; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::f1"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 40
+                y 120
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 520
+                y 120
+            pinned true

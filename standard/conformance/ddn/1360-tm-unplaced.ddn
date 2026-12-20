@@ -1,0 +1,98 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Placed asset"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Loose one"
+        metadata
+            x_tm
+                kind "asset"
+                type "store"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Loose two"
+        metadata
+            x_tm
+                kind "asset"
+
+element "conf::b1" as "container"
+    with
+        id "conf::b1"
+        title "Zone"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a3"
+
+element "conf::b2" as "container"
+    with
+        id "conf::b2"
+        title "Empty zone"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "link"
+                data "data"
+                protocol "TCP"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "Assets with no position stand in a row under the diagram (left edge of the diagram, 40 below the lowest box, 24 apart); the one written inside a boundary is named under the table as written inside it and is not inside the drawn region; the boundary with nothing placed inside stands as an empty region in the row"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::f1"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 20
+                y 20
+            pinned true

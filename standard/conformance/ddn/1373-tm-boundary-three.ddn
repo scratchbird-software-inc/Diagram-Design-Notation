@@ -1,0 +1,73 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Core"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::b1" as "container"
+    with
+        id "conf::b1"
+        title "Outer"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::b2"
+
+element "conf::b2" as "container"
+    with
+        id "conf::b2"
+        title "Middle"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::b3"
+
+element "conf::b3" as "container"
+    with
+        id "conf::b3"
+        title "Inner"
+        metadata
+            x_tm
+                kind "boundary"
+        members
+            item
+                id "conf::a1"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "A boundary inside a boundary inside a boundary is an error: it is still drawn, nested as written, so that the author sees what was written"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::b3"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 100
+                y 100
+            pinned true

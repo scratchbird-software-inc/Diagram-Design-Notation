@@ -1,0 +1,125 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Order service"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Threat number 1"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Order service"
+                status "open"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Threat number 2"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Order service"
+                status "open"
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Threat number 3"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Order service"
+                status "open"
+
+element "conf::t4" as "object"
+    with
+        id "conf::t4"
+        title "Threat number 4"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Order service"
+                status "open"
+
+element "conf::t5" as "object"
+    with
+        id "conf::t5"
+        title "Threat number 5"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Order service"
+                status "open"
+
+element "conf::t6" as "object"
+    with
+        id "conf::t6"
+        title "Threat number 6"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Order service"
+                status "open"
+
+element "conf::t7" as "object"
+    with
+        id "conf::t7"
+        title "Threat number 7"
+        metadata
+            x_tm
+                kind "threat"
+                category "Tampering"
+                target "Order service"
+                status "open"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "Seven threats on one 140 wide asset: six badges fill the first row (6 x 22 = 132, the room for each badge is 22) and the seventh stands in a second row 22 above the first"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 60
+                y 120
+            pinned true

@@ -1,0 +1,103 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Customer"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Web shop"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "The shop is flooded"
+        metadata
+            x_tm
+                kind "threat"
+                category "Denial of service"
+                target "Web shop"
+                status "open"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the security group"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "checkout request"
+                data "order and address"
+                protocol "HTTPS"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band, the diagram and the table"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::f1"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 20
+                y 150
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 380
+                y 150
+            pinned true
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

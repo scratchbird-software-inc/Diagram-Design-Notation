@@ -1,0 +1,110 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Browser"
+        metadata
+            x_tm
+                kind "asset"
+                type "external"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Server"
+        metadata
+            x_tm
+                kind "asset"
+                type "process"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "login"
+                data "user name, password"
+                protocol "HTTPS"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::a1"
+        metadata
+            x_tm
+                kind "flow"
+                name "session cookie"
+                data "session id"
+                protocol "HTTPS"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::a2"
+        metadata
+            x_tm
+                kind "flow"
+                name "search"
+                data "query text"
+                protocol "HTTPS"
+
+view "view" as "tm.model@1"
+    with
+        id "view"
+        title "Three flows between the same two assets (in both directions) are drawn side by side in the order written; with three or more the lines are as far apart as the tallest label plus 20, so that every label has room: the outer labels stand outside the group and the middle label between two lines; the outer lines miss the boxes and stop at the box grown by their offset"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+        projection
+            options
+                tm_checklist "STRIDE"
+                tm_scope "Checkout, payment and order storage"
+                tm_review "Priya Nair, 2026-11-20"
+        background
+            color "#ffffff"
+
+    use "conf::a1" named "appearance:a1"
+        with
+            id "appearance:a1"
+            position
+                x 20
+                y 100
+            pinned true
+
+    use "conf::a2" named "appearance:a2"
+        with
+            id "appearance:a2"
+            position
+                x 520
+                y 100
+            pinned true
