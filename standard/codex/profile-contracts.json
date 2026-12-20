@@ -568953,5 +568953,425 @@
     "nested_children": {
       "container": "object"
     }
+  },
+  "ooo.record@1": {
+    "id": "ooo.record@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "1-2-4-All record: the prompt, then the four stages left to right in a fixed order, Solo (each person's own notes), Pairs (what each pair settled on), Fours (what each group of four settled on) and All (what the whole group shared), as a static record of the RESULT of one session. The entries are cards inside their stage and numbered links show which earlier entry fed which later one; the numbered list under the drawing names each link. A caption gives the number of entries in each stage and of links. It records what was written: it does not run a session, never ranks an idea, never measures participation or equality and never says that a stage was completed. A drawing that lacks the prompt and entries written inside stages is not a 1-2-4-All record.",
+    "projection": "graph",
+    "diagram_families": [
+      "1-2-4-All record"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C036"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "container",
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "sysml.trace"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "ooo.record@1",
+        "role": "sysml.trace",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": false,
+        "self_allowed": true,
+        "canonical_pattern": "RL16",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "container": "EL16",
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "sysml.trace": {
+        "pattern": "RL16",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL16",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL16"
+    ],
+    "metadata_editor_fields": [
+      "x_ooo"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "ooo.record@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "The view options (all text) are prompt (text: the question or invitation the group was given, drawn as written in a header band) and minutes (text: the minutes of the stages exactly as written, for example \"1, 2, 4, 5\", drawn as written in the header band; it is never read as numbers). Each stage is an element with the role container and x_ooo.kind stage (optional), and x_ooo.stage is one of the lowercase words solo, pairs, fours or all (any other word is an error); x_ooo.note is an optional text drawn under the stage name. The four stages are always drawn left to right in that fixed order, whatever order they are written in; a stage that is not written is drawn as an empty dashed column labelled with its stage word. A stage written twice, a stage with an unknown word and the entries in no stage are drawn in dashed extra columns after the four. Each entry is an element with the role object written inside a stage; its title is the text of the entry, x_ooo.who (optional text: a name, a pair or a group label, drawn as written) and x_ooo.note (optional text) are drawn on the card. Elements with the role note stand to the right.",
+      "Each link is a connect with the relation role sysml.trace, written from the entry of an earlier stage to the entry of a later stage that it fed (\"this fed that\"). sysml.trace is used because it is an existing directed link between two elements that claims nothing stronger than \"is connected to\"; here it means only that the author wrote that the earlier entry fed the later one. A link may skip a stage (solo to all is allowed). A link is drawn as a straight arrow between the facing edges of the two cards (it may cross other cards or links), with a small number badge; the links are numbered in the order written, and a numbered list under the caption gives each one as \"n. from to to\" with the two titles as written, so no text is left out.",
+      "The only derived values are the caption \"s solo notes, p pairs, f fours, a shared (k links)\" (the numbers of entries in the stage with each word, and of links; a repeated link counts once) and the numbers of the links. There is no participation measure, no completeness, no ranking and no claim that a stage was held or finished, and no diagnostic about a missing stage or about the number of entries in a stage. The profile records the RESULT of one 1-2-4-All session as a static diagram; the catalogue entry describes live facilitation, and this profile is not a conferencing platform and never claims that the method ensured equal participation.",
+      "DDN-OOO-PROMPT: no prompt is a warning while drafting and an error in a review. DDN-OOO-STAGE (error): an unknown stage word, a stage written twice, or an entry outside any stage; a stage with no stage word is a warning while drafting and an error in a review. DDN-OOO-KIND (error): a container kind other than stage. DDN-OOO-LINK (error): a link from a later stage to an earlier or the same stage, or from or to something that is not an entry. DDN-OOO-SELF (error): a link from an entry to itself (not drawn, not counted). DDN-OOO-DUPLICATE (warning): the same link written twice (drawn and counted once). DDN-OOO-ORPHAN (warning): an entry in the pairs, fours or all stage with no incoming link (\"output with no recorded input\"); entries of the solo stage are exempt. DDN-OOO-EMPTY (warning): no entry at all. Not in version 1: running a session, timers, any participation or equality claim, ranking, voting, several prompts on one page."
+    ],
+    "baseline_declared_validation": [
+      "a known stage word, each stage once, every entry in a stage (DDN-OOO-STAGE)",
+      "a known kind (DDN-OOO-KIND: an error)",
+      "a prompt is written (DDN-OOO-PROMPT: a warning while drafting, an error in a review)",
+      "every link goes from an earlier stage to a later one and joins two entries (DDN-OOO-LINK: an error)",
+      "no link from an entry to itself (DDN-OOO-SELF: an error)",
+      "no link written twice (warning DDN-OOO-DUPLICATE)",
+      "an entry of pairs, fours or all has an incoming link (warning DDN-OOO-ORPHAN)",
+      "at least one entry (warning DDN-OOO-EMPTY)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "running a session",
+      "timers",
+      "any participation or equality claim",
+      "ranking",
+      "voting",
+      "several prompts on one page"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Write the prompt in the view; create the stages (containers with x_ooo.stage solo, pairs, fours or all) and the entries inside them (objects, with who and note), then connect each entry to the later entry it fed."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "ooo"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "container",
+        "object"
+      ],
+      "relations": [
+        "sysml.trace"
+      ],
+      "object_properties": [
+        "x_ooo"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [],
+      "diagnostics": [
+        "DDN-OOO-PROMPT",
+        "DDN-OOO-STAGE",
+        "DDN-OOO-KIND",
+        "DDN-OOO-LINK",
+        "DDN-OOO-SELF",
+        "DDN-OOO-DUPLICATE",
+        "DDN-OOO-ORPHAN",
+        "DDN-OOO-EMPTY"
+      ]
+    },
+    "witness": "examples/ooo-v1/witness.json",
+    "example_entry": "examples/ooo-v1/ooo.ddn",
+    "example_files": [
+      "examples/ooo-v1/ooo.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "ooo",
+        "source": "project/tests/ddn/verification/ooo.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C036): profile contract, x_ooo metadata on stages and entries, the prompt and minutes options, four stage columns in a fixed order with entry cards, numbered links, the numbered list and the caption counts.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_ooo.record@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "container": "kind_container",
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "sysml.trace": "relation_sysml.trace"
+    },
+    "label": "1-2-4-All record",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "ooo.record@1"
+    ],
+    "derivation": [],
+    "nested_children": {
+      "container": "object"
+    }
   }
 }

@@ -1,0 +1,69 @@
+version ddn-next-1
+
+view Session as ooo.record@1
+    with
+        id "session"
+        title "1-2-4-All: a calmer waiting room"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+    element SoloStage as container : Solo
+        with
+            metadata.x_ooo.kind stage
+            metadata.x_ooo.stage solo
+            metadata.x_ooo.note "Each person alone"
+        element S1 as object : Calmer music and softer light
+            with
+                metadata.x_ooo.who "Ana"
+        element S2 as object : A clear sign that shows how long the wait is
+            with
+                metadata.x_ooo.who "Ben"
+        element S3 as object : Water and magazines near the chairs
+            with
+                metadata.x_ooo.who "Cho"
+        element S4 as object : Tell people their place in the queue by text
+            with
+                metadata.x_ooo.who "Dee"
+                metadata.x_ooo.note "Said it would also free the desk"
+    element PairsStage as container : Pairs
+        with
+            metadata.x_ooo.kind stage
+            metadata.x_ooo.stage pairs
+            metadata.x_ooo.note "Two people compare"
+        element P1 as object : Show the wait on a sign and text the queue place
+            with
+                metadata.x_ooo.who "Ana and Ben"
+        element P2 as object : Make the chairs and the corner more comfortable
+            with
+                metadata.x_ooo.who "Cho and Dee"
+    element FoursStage as container : Fours
+        with
+            metadata.x_ooo.kind stage
+            metadata.x_ooo.stage fours
+            metadata.x_ooo.note "Two pairs join"
+        element F1 as object : Tell people how long they will wait, and make the room more pleasant while they do
+            with
+                metadata.x_ooo.who "Ana, Ben, Cho and Dee"
+                metadata.x_ooo.note "Both pairs agree on this"
+    element AllStage as container : All
+        with
+            metadata.x_ooo.kind stage
+            metadata.x_ooo.stage all
+            metadata.x_ooo.note "The whole group"
+        element A1 as object : Try a wait sign and text messages first
+            with
+                metadata.x_ooo.who "Whole group"
+                metadata.x_ooo.note "Start next month"
+        element A2 as object : Ask patients about the chairs before buying any
+            with
+                metadata.x_ooo.who "Whole group"
+    connect S1 to P2 as sysml.trace
+    connect S2 to P1 as sysml.trace
+    connect S3 to P2 as sysml.trace
+    connect S4 to P1 as sysml.trace
+    connect P1 to F1 as sysml.trace
+    connect P2 to F1 as sysml.trace
+    connect F1 to A1 as sysml.trace
+    connect F1 to A2 as sysml.trace
+    connect S3 to A2 as sysml.trace

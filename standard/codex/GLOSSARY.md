@@ -73,7 +73,7 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `connector` | Connector definition | A ready-made link that moves data between two systems; drawing one does not promise every item arrives. | EL16 Resource | 69 |
 | `constraint` | Constraint | A rule the database checks itself, such as no two rows sharing an ID or a price never being negative. | EL21 Rule | 69 |
 | `consumer_group` | Consumer group | A group of readers sharing the work of reading a topic or queue, and the rule for dividing messages among them. | EL16 Resource | 69 |
-| `container` | Container / process instance | A running packaged program, such as a Docker container or process, placed on a machine by a scheduler. | EL16 Resource | 85 |
+| `container` | Container / process instance | A running packaged program, such as a Docker container or process, placed on a machine by a scheduler. | EL16 Resource | 86 |
 | `context` | Bounded context | In domain-driven design, the boundary inside which a business model and its words have one agreed meaning. | EL07 Subject | 69 |
 | `cube` | Cube / analytic model | In analytics, measures such as sales arranged so they can be viewed across several dimensions at once, such as time, region and product. | EL07 Subject | 70 |
 | `dashboard` | Dashboard | A screen of charts and figures grouped together, with how fresh its data is and who owns it. | EL02 View | 69 |
@@ -128,8 +128,8 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `model_artifact` | Model artifact | A saved, versioned machine-learning or computed model, with a record of the data used to train or build it. | EL32 Asset | 69 |
 | `namespace` | Generic namespace | A named space for grouping things so names don't clash, used when no more specific kind has been chosen. | EL54 Namespace | 69 |
 | `network` | Network / connectivity zone | A network or connected area that machines share; things are only in it when stated, not because the shapes overlap. | EL16 Resource | 69 |
-| `note` | Note / explanation | A plain comment attached to part of the diagram to explain it; it changes nothing. | EL30 Text | 108 |
-| `object` | Unspecified object | A placeholder box for something you want to name now, leaving for later what kind of thing it really is. | EL07 Subject | 106 |
+| `note` | Note / explanation | A plain comment attached to part of the diagram to explain it; it changes nothing. | EL30 Text | 109 |
+| `object` | Unspecified object | A placeholder box for something you want to name now, leaving for later what kind of thing it really is. | EL07 Subject | 107 |
 | `observation` | Observation / evidence | A fact seen in a real running system, with where and when it was seen and how sure we are. | EL25 Observation | 69 |
 | `opr` | Operator | A database operator: a symbol such as + or = defined for chosen kinds of values, in databases that allow custom ones. | EL17 Activity | 69 |
 | `organization` | Organization / party | A company, department or other party that holds a stated responsibility or contract role. | EL14 Actor | 70 |
@@ -849,7 +849,7 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `sysml.master` | «master» | The source is a version or variant of the target, which is the master it was taken from. | RL21 version-of | 10 |
 | `sysml.refine` | «refine» | In SysML, the source explains the target requirement in more detail, for example with a use case or model. | RL94 refines | 10 |
 | `sysml.satisfy` | «satisfy» | In SysML, the source design element is claimed to meet the target requirement. | RL39 satisfies | 10 |
-| `sysml.trace` | «trace» | In SysML, a loose link saying the source is connected to the target, without claiming any stronger relation. | RL16 references | 13 |
+| `sysml.trace` | «trace» | In SysML, a loose link saying the source is connected to the target, without claiming any stronger relation. | RL16 references | 14 |
 | `sysml.verify` | «verify» | In SysML, the source test case checks whether the target requirement is met. | RL40 verifies | 10 |
 
 ## UAF
