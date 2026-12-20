@@ -109,6 +109,7 @@ const profiles = {
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
+    'spag.diagram@1': ['spag'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -739,6 +740,18 @@ function preview(document, example) {
             circle(52, 46, 3.5, colours[3]);
             circle(36, 56, 3.5, colours[3]);
             line(41, 16, 41, 20, colours[3], 1.5);
+            break;
+        }
+        case 'spag': {
+            rect(2, 2, 78, 60, colours[1], 3);
+            rect(8, 8, 18, 12, colours[2], 2);
+            rect(54, 8, 18, 12, colours[2], 2);
+            rect(8, 44, 18, 12, colours[2], 2);
+            rect(54, 44, 18, 12, colours[2], 2);
+            arrow(26, 14, 54, 14, colours[3]);
+            arrow(14, 20, 14, 44, colours[3]);
+            arrow(26, 50, 54, 50, colours[3]);
+            arrow(24, 20, 56, 44, muted);
             break;
         }
         case 'kano': {

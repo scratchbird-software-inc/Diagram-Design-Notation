@@ -24,6 +24,7 @@ import { computeNgt, ngtCaption, ngtCount, ngtNumber, ngtPeople } from '../../pr
 import { computeOoo, oooCaption, oooStageName } from '../../profiles/src/ooo.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
+import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
 import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
 import { computeMvote, mvoteCaption, mvoteItemCount, mvoteVoterCount, mvoteNumber } from '../../profiles/src/mvote.js';
 import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText } from '../../profiles/src/exp.js';
@@ -3931,6 +3932,243 @@ function mvoteRecord(entries, all, frame, viewProperties, view) {
     return [...out, ...panelOut, ...cellOut, captionOut, ...noteOut];
 }
 /**
+ * spag.diagram@1 (catalogue C070): one spaghetti diagram. The places stand at the positions and sizes the author gave them (position.x, position.y: the top-left corner; size.width, size.height; 140 by 56 when not
+ * written) on a plan frame that is just large enough to hold them; each step is a straight arrow between the facing edges of two places in the line style and colour of its alternative, with its order number in a small
+ * circle on the line; steps between the same two places are drawn side by side. A legend names each alternative and a table under the drawing gives its steps, places and length. The alternatives, the lengths and
+ * the checks come from computeSpag (the rules are in SPAG-RULES.md). Every number is a fixed constant, the author's positions or the label estimate (graphLabelBounds), so each program can compute the same picture:
+ * the arithmetic is in rendering-spaghetti.md. All text is drawn: what has no place in the picture is drawn as written under the table. Notes stand to the right.
+ */
+function spagDiagram(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n]));
+    const ends = (edge) => { const a = endEntry(edge, 0, nodes, all), b = endEntry(edge, 1, nodes, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)]);
+    const DEF_W = 140, DEF_H = 56, LEFT = 32, TOP = 64, PLAN_PAD = 16, MIN_PLAN_W = 360, MIN_PLAN_H = 200, TITLE = 12, TITLE_LINE = 15, BOX_PAD = 8, OFFSET = 20, HEAD = 10, HALF = 4, BADGE = 9, SMALL = 11, SMALL_LINE = 14, BLOCK_GAP = 16, SAMPLE = 36, HEAD_H = 28, ROW_MIN = 28, CELL_PAD = 6, FALLBACK_GAP = 24, FALLBACK_DROP = 40;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', boxLine = '#64748b';
+    // The line styles in the fixed order: each alternative takes the next one, and the seventh starts again at the first.
+    const DASH = ['', '8 5', '2 4', '10 4 2 4', '16 6', '10 4 2 4 2 4'], STROKE = colors.slice(0, 6);
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const whole = (text, size) => graphLabelBounds(text, 0, 0, size).width;
+    // The position and size the author gave each object (both coordinates are needed for a position).
+    const finite = (v) => typeof v === 'number' && Number.isFinite(v);
+    const spec = (n) => {
+        const at = object(n.appearance?.record.position), size = object(n.appearance?.record.size), placed = finite(at.x) && finite(at.y);
+        return { x: placed ? at.x : 0, y: placed ? at.y : 0, w: finite(size.width) && size.width > 0 ? size.width : DEF_W, h: finite(size.height) && size.height > 0 ? size.height : DEF_H, placed };
+    };
+    const specs = new Map(objects.map(n => [key(n), spec(n)]));
+    const result = computeSpag(objects.map(n => { const s = specs.get(key(n)); return { key: key(n), title: titleOf(n.definition.record), kind: object(metadata(n.definition.record, 'x_spag')).kind, centre: s.placed ? [s.x + s.w / 2, s.y + s.h / 2] : undefined }; }), linkEnds.flatMap(([e, p]) => p ? [{ key: key(e), from: key(p[0]), to: key(p[1]), kind: object(metadata(e.definition.record, 'x_spag')).kind, path: object(metadata(e.definition.record, 'x_spag')).path, order: object(metadata(e.definition.record, 'x_spag')).order, note: object(metadata(e.definition.record, 'x_spag')).note }] : []), options.spag_scale, options.spag_unit);
+    const out = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const placeList = result.places.map(p => ({ ...p, entry: byKey.get(p.key), spec: specs.get(p.key) }));
+    // The places that have no position stand in a row under the plan: left edge of the plan, below the lowest place.
+    const placedList = placeList.filter(p => p.spec.placed);
+    const baseLeft = placedList.length ? Math.min(...placedList.map(p => p.spec.x)) : 0, baseBottom = placedList.length ? Math.max(...placedList.map(p => p.spec.y + p.spec.h)) : 0;
+    let fx = baseLeft;
+    const at = new Map();
+    for (const p of placeList) {
+        if (p.spec.placed)
+            at.set(p.key, { x: p.spec.x, y: p.spec.y, w: p.spec.w, h: p.spec.h });
+        else {
+            at.set(p.key, { x: fx, y: baseBottom + FALLBACK_DROP, w: p.spec.w, h: p.spec.h });
+            fx += p.spec.w + FALLBACK_GAP;
+        }
+    }
+    // The drawn box: the written width (wider only when a word is wider than the box), the height grown to hold the wrapped title; both grow about the centre, so the centre is the author's.
+    const drawn = new Map(placeList.map(p => {
+        const a = at.get(p.key), cx = a.x + a.w / 2, cy = a.y + a.h / 2, w = Math.max(a.w, Math.ceil(widest(p.title, TITLE)) + 2 * BOX_PAD);
+        const lines = p.title ? wrap(p.title, w - 2 * BOX_PAD, TITLE) : [], h = Math.max(a.h, 2 * BOX_PAD + TITLE_LINE * lines.length);
+        return [p.key, { box: { x: cx - w / 2, y: cy - h / 2, width: w, height: h }, cx, cy, lines }];
+    }));
+    const boxes = [...drawn.values()].map(d => d.box);
+    const minX = boxes.length ? Math.min(...boxes.map(b => b.x)) : 0, minY = boxes.length ? Math.min(...boxes.map(b => b.y)) : 0, maxX = boxes.length ? Math.max(...boxes.map(b => b.x + b.width)) : 0, maxY = boxes.length ? Math.max(...boxes.map(b => b.y + b.height)) : 0;
+    const planW = Math.max(MIN_PLAN_W, maxX - minX + 2 * PLAN_PAD), planH = Math.max(boxes.length ? MIN_PLAN_H : 120, maxY - minY + 2 * PLAN_PAD);
+    // The legend, the table and the text under them are measured first, because the width of the page is the widest of them.
+    const alts = result.alternatives, scale = result.scale;
+    const altName = (name) => name || '(unnamed)';
+    const lengthTexts = alts.map(a => spagLengthText(a, scale));
+    const headers = ['Alternative', 'Steps', 'Places', 'Length'];
+    const nameW = Math.max(120, Math.ceil(Math.max(widest(headers[0], SMALL), ...alts.map(a => widest(altName(a.name), TITLE)))) + 2 * CELL_PAD, Math.min(260, Math.ceil(Math.max(0, ...alts.map(a => whole(altName(a.name), TITLE)))) + 2 * CELL_PAD));
+    const numW = (head, values) => Math.max(56, Math.ceil(Math.max(whole(head, SMALL), ...values.map(v => whole(v, TITLE)))) + 2 * CELL_PAD);
+    const stepsW = numW(headers[1], alts.map(a => String(a.steps.length))), placesW = numW(headers[2], alts.map(a => String(a.places))), lenW = numW(headers[3], lengthTexts);
+    const colW = [nameW, stepsW, placesW, lenW], tableW = colW.reduce((a, b) => a + b, 0);
+    const contentW = Math.max(planW, tableW), textLimit = Math.max(contentW, 360);
+    const left = frame.x + LEFT;
+    let top = frame.y + TOP;
+    const noteLines = typeof options.spag_note === 'string' && options.spag_note.trim() ? wrap(options.spag_note.trim(), textLimit, TITLE) : [];
+    if (noteLines.length) {
+        const nb = { x: left, y: top, width: textLimit, height: TITLE_LINE * noteLines.length };
+        out.push(mark(owner, view, 'spag-note', nb, noteLines.map((l, j) => label(l, left, top + TITLE + TITLE_LINE * j, TITLE, ink, { opacity: .8 })), noteLines.join(' ')));
+        top += nb.height + 8;
+    }
+    // The plan frame and the places. Drawn position = plan left/top + (author position - the plan's own top-left corner).
+    const planBox = { x: left, y: top, width: planW, height: planH };
+    const planX = minX - PLAN_PAD, planY = minY - PLAN_PAD, dx = left - planX, dy = top - planY;
+    out.push(mark(owner, view, 'spag-plan', planBox, [rounded(planBox, 'none', line_, 6, 1)], 'Plan'));
+    const placeOut = [], where = new Map();
+    placeList.forEach((p, k) => {
+        const d = drawn.get(p.key), b = { x: d.box.x + dx, y: d.box.y + dy, width: d.box.width, height: d.box.height }, cx = d.cx + dx, cy = d.cy + dy;
+        where.set(p.key, { x: cx, y: cy });
+        const prims = [rounded(b, '#f8fafc', boxLine, 6, 1.5)];
+        const first = cy - TITLE_LINE * d.lines.length / 2 + TITLE;
+        d.lines.forEach((l, j) => { if (l)
+            prims.push(label(l, cx, first + TITLE_LINE * j - 1, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 600 })); });
+        placeOut.push(changed(p.entry, b, prims, `Place ${k + 1} of ${placeList.length}: ${p.title || '-'}`));
+    });
+    // The steps. Several steps between the same two places (in either direction) are drawn side by side, OFFSET apart, in the order written.
+    const order = new Map(placeList.map((p, i) => [p.key, i]));
+    const stepList = alts.flatMap((a, ai) => a.steps.map(s => ({ s, ai, alt: a })));
+    const pairKey = (s) => [order.get(s.from), order.get(s.to)].sort((x, y) => x - y).join('/');
+    const pairSteps = new Map();
+    for (const item of stepList.slice().sort((p, q) => p.s.written - q.s.written)) {
+        const k = pairKey(item.s);
+        pairSteps.set(k, [...(pairSteps.get(k) ?? []), item]);
+    }
+    const edgeByKey = new Map(linkEnds.map(([e]) => [key(e), e])), stepOut = [], sameSpot = [];
+    const titleOfPlace = (k) => placeList.find(p => p.key === k)?.title ?? '';
+    // The part of the straight line p + t d (t from 0 to length) that lies inside a rectangle, as [enter, exit], or undefined.
+    const through = (p, d, r) => {
+        let lo = -Infinity, hi = Infinity;
+        for (const [o, v, a, b] of [[p[0], d[0], r.x, r.x + r.width], [p[1], d[1], r.y, r.y + r.height]]) {
+            if (Math.abs(v) < 1e-9) {
+                if (o < a || o > b)
+                    return undefined;
+            }
+            else {
+                const t1 = (a - o) / v, t2 = (b - o) / v;
+                lo = Math.max(lo, Math.min(t1, t2));
+                hi = Math.min(hi, Math.max(t1, t2));
+            }
+        }
+        return lo <= hi ? [lo, hi] : undefined;
+    };
+    for (const { s, ai, alt } of stepList) {
+        const a = where.get(s.from), b = where.get(s.to);
+        if (!a || !b)
+            continue;
+        const group = pairSteps.get(pairKey(s)), k = group.findIndex(g => g.s.key === s.key), m = group.length;
+        const first = order.get(s.from) < order.get(s.to) ? a : b, second = first === a ? b : a, span = Math.hypot(second.x - first.x, second.y - first.y);
+        if (span === 0) {
+            sameSpot.push(`Step ${s.n} of ${altName(alt.name)} joins two places at the same position and is not drawn: ${titleOfPlace(s.from) || '-'} to ${titleOfPlace(s.to) || '-'}`);
+            continue;
+        }
+        const nx = -(second.y - first.y) / span, ny = (second.x - first.x) / span, off = (k - (m - 1) / 2) * OFFSET;
+        const p0 = [a.x + nx * off, a.y + ny * off], p1 = [b.x + nx * off, b.y + ny * off], len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), d = [(p1[0] - p0[0]) / len, (p1[1] - p0[1]) / len];
+        const bf = drawn.get(s.from).box, bt = drawn.get(s.to).box, rf = { x: bf.x + dx, y: bf.y + dy, width: bf.width, height: bf.height }, rt = { x: bt.x + dx, y: bt.y + dy, width: bt.width, height: bt.height };
+        // A line that misses a box (a side-by-side offset larger than half the box) is cut at the box grown by the offset on every side.
+        const grown = (r) => ({ x: r.x - Math.abs(off), y: r.y - Math.abs(off), width: r.width + 2 * Math.abs(off), height: r.height + 2 * Math.abs(off) });
+        const leave = through(p0, d, rf) ?? through(p0, d, grown(rf)), enter = through(p0, d, rt) ?? through(p0, d, grown(rt));
+        let t0 = leave ? Math.max(0, leave[1]) : 0, t1 = enter ? Math.min(len, enter[0]) : len;
+        if (t1 - t0 < 2 * HEAD) {
+            t0 = 0;
+            t1 = len;
+        }
+        const tip = [p0[0] + d[0] * t1, p0[1] + d[1] * t1], base = [tip[0] - d[0] * HEAD, tip[1] - d[1] * HEAD], start = [p0[0] + d[0] * t0, p0[1] + d[1] * t0];
+        const colour = STROKE[ai % 6], dash = DASH[ai % 6], mid = [(start[0] + tip[0]) / 2, (start[1] + tip[1]) / 2];
+        const prims = [line(start, base, colour, 2, dash), path(`M${tip[0]},${tip[1]}L${base[0] - d[1] * HALF},${base[1] + d[0] * HALF}L${base[0] + d[1] * HALF},${base[1] - d[0] * HALF}Z`, colour, colour, 1),
+            oval({ x: mid[0] - BADGE, y: mid[1] - BADGE, width: 2 * BADGE, height: 2 * BADGE }, '#f8fafc', colour, 1.5), label(String(s.n), mid[0], mid[1] + 3.5, 10, ink, { 'text-anchor': 'middle', 'font-weight': 700 })];
+        const xs = [start[0], tip[0], mid[0] - BADGE, mid[0] + BADGE], ys = [start[1], tip[1], mid[1] - BADGE, mid[1] + BADGE], bounds = { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+        const edge = edgeByKey.get(s.key), description = `Step ${s.n} of ${altName(alt.name)}: ${titleOfPlace(s.from) || '-'} to ${titleOfPlace(s.to) || '-'}`;
+        stepOut.push(edge ? changed(edge, bounds, prims, description) : mark(owner, view, 'spag-step-' + s.key, bounds, prims, description));
+    }
+    let bottom = top + planH;
+    // What is missing, then the legend.
+    const message = !result.places.length ? 'No place is written' : !alts.length ? 'No step is written' : '';
+    const cells = [];
+    if (message) {
+        const my = bottom + BLOCK_GAP;
+        cells.push(mark(owner, view, 'spag-message', { x: left, y: my, width: whole(message, 14), height: 18 }, [label(message, left, my + 14, 14, ink, { opacity: .7 })], message));
+        bottom = my + 18;
+    }
+    if (alts.length) {
+        const ly = bottom + BLOCK_GAP, lp = [];
+        let y = ly;
+        alts.forEach((a, i) => {
+            const lines = wrap(altName(a.name), Math.max(60, textLimit - SAMPLE - 16), TITLE), rowH = Math.max(18, TITLE_LINE * lines.length), cy = y + rowH / 2, colour = STROKE[i % 6], tipX = left + SAMPLE;
+            lp.push(line([left, cy], [tipX - HEAD, cy], colour, 2, DASH[i % 6]), path(`M${tipX},${cy}L${tipX - HEAD},${cy - HALF}L${tipX - HEAD},${cy + HALF}Z`, colour, colour, 1));
+            lines.forEach((l, j) => lp.push(label(l, left + SAMPLE + 10, y + TITLE + TITLE_LINE * j - 1, TITLE, ink)));
+            y += rowH;
+        });
+        const how = wrap('The number on a line is the order of the step in its alternative. Steps between the same two places are drawn side by side.', textLimit, SMALL);
+        how.forEach((l, j) => lp.push(label(l, left, y + 4 + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })));
+        y += 4 + SMALL_LINE * how.length;
+        cells.push(mark(owner, view, 'spag-legend', { x: left, y: ly, width: textLimit, height: y - ly }, lp, 'Legend: ' + alts.map(a => altName(a.name)).join(', ')));
+        bottom = y;
+        // The table: one row for each alternative in the order written.
+        const ty = bottom + BLOCK_GAP, tp = [];
+        const cell = (x, y2, w, h, fill) => rounded({ x, y: y2, width: w, height: h }, fill, pale, 4, 1);
+        let x = left;
+        headers.forEach((h, c) => { tp.push(cell(x, ty, colW[c], HEAD_H, '#f1f5f9'), label(h, c ? x + colW[c] - CELL_PAD : x + CELL_PAD, ty + HEAD_H / 2 + SMALL / 3, SMALL, ink, { 'font-weight': 700, ...(c ? { 'text-anchor': 'end' } : {}) })); x += colW[c]; });
+        let ry = ty + HEAD_H;
+        alts.forEach((a, i) => {
+            const lines = wrap(altName(a.name), nameW - 2 * CELL_PAD, TITLE), rowH = Math.max(ROW_MIN, TITLE_LINE * lines.length + 2 * CELL_PAD + 1), texts = [lines.join('\n'), String(a.steps.length), String(a.places), lengthTexts[i]];
+            let cx = left;
+            texts.forEach((t, c) => {
+                tp.push(cell(cx, ry, colW[c], rowH, '#ffffff'));
+                if (c === 0)
+                    lines.forEach((l, j) => tp.push(label(l, cx + CELL_PAD, ry + CELL_PAD + TITLE + TITLE_LINE * j - 1, TITLE, ink)));
+                else
+                    tp.push(label(t, cx + colW[c] - CELL_PAD, ry + rowH / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'end' }));
+                cx += colW[c];
+            });
+            ry += rowH;
+        });
+        cells.push(mark(owner, view, 'spag-table', { x: left, y: ty, width: tableW, height: ry - ty }, tp, 'Table: ' + alts.map((a, i) => `${altName(a.name)}, ${a.steps.length} steps, ${a.places} places, ${lengthTexts[i]}`).join('; ')));
+        bottom = ry;
+    }
+    // What has no place in the picture, as written.
+    const extra = [];
+    for (const o of result.other)
+        extra.push(...wrap(`Not a place, ${o.title || '-'}: kind ${o.kind}`, textLimit, SMALL));
+    for (const u of result.unread)
+        extra.push(...wrap(`Step not read (${u.why}): ${u.from || '-'} to ${u.to || '-'}`, textLimit, SMALL));
+    for (const t of sameSpot)
+        extra.push(...wrap(t, textLimit, SMALL));
+    for (const a of alts)
+        for (const s of a.steps)
+            if (s.note)
+                extra.push(...wrap(`${altName(a.name)}, step ${s.n}, ${titleOfPlace(s.from) || '-'} to ${titleOfPlace(s.to) || '-'}: ${s.note}`, textLimit, SMALL));
+    const loose = placeList.filter(p => !p.spec.placed).map(p => p.title || '-');
+    if (loose.length)
+        extra.push(...wrap(`No position is written, so these places stand in a row under the plan and no length is measured for a step that touches them: ${loose.join(', ')}`, textLimit, SMALL));
+    if (extra.length) {
+        const ey = bottom + BLOCK_GAP;
+        cells.push(mark(owner, view, 'spag-extra', { x: left, y: ey, width: textLimit, height: SMALL_LINE * extra.length }, extra.map((l, j) => label(l, left, ey + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })), extra.join(' ')));
+        bottom = ey + SMALL_LINE * extra.length;
+    }
+    const caption = spagCaption(result.places.length, alts.length, alts.reduce((t, a) => t + a.steps.length, 0)), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'spag-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const right = left + textLimit, noteOut = [];
+    let noteY = frame.y + TOP;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the picture (text, rectangles and ellipses; other shapes are not moved).
+        const mx = b.x - note.item.bounds.x, my = b.y - note.item.bounds.y;
+        const moved = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + mx, y: r.y + my })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + mx, y: q.bounds.y + my } } : q;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...placeOut, ...stepOut, ...cells, captionOut, ...noteOut];
+}
+/**
  * kano.model@1 (catalogue C068): one Kano model record. At the top the author's classification table (kano_table) stands as a 5 x 5 grid (the functional answers as rows, the dysfunctional answers as columns,
  * both in the fixed order like, expect, neutral, tolerate, dislike, the category word in each cell the author wrote and a blank cell for each cell not written), then a key of the six category colours.
  * Under it each feature stands as a panel in the order written: its name and note, a stacked horizontal bar of its six category counts (the categories in the fixed order, segments of zero omitted, all bars on one
@@ -6899,6 +7137,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(qfdHouse(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'check.sheet@1')
         return { entries: resolvedText(checkSheet(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'spag.diagram@1')
+        return { entries: resolvedText(spagDiagram(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'kano.model@1')
         return { entries: resolvedText(kanoModel(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')
