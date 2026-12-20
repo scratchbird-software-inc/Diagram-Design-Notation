@@ -1,0 +1,111 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a"
+
+element "conf::st2" as "container"
+    with
+        id "conf::st2"
+        title "Pairs"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "pairs"
+        members
+            item
+                id "conf::b"
+
+element "conf::st4" as "container"
+    with
+        id "conf::st4"
+        title "All"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "all"
+        members
+            item
+                id "conf::z"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_ooo
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_ooo
+                who "Ana and Ben"
+
+element "conf::z" as "object"
+    with
+        id "conf::z"
+        title "Both, text first"
+        metadata
+            x_ooo
+                who "Whole group"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::z"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "A stage that is not written (fours) is an empty dashed column labelled with its word, in its fixed place; nothing is warned about"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st2"
+                item
+                    id "conf::st4"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::z"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"

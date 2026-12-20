@@ -135,6 +135,9 @@ and the eight diagnostics.
 The [multivoting record rules](MVOTE-RULES.md) specify `mvote.record@1` (catalogue entry C033): the question and the allowance, a block for each round (items as rows, ballots as columns, a plain-sum Total column and a Votes used row), the `x_mvote` metadata, the view options `question` and `allowance`
 and the eight diagnostics.
 
+The [1-2-4-All record rules](OOO-RULES.md) specify `ooo.record@1` (catalogue entry C036): the prompt and the minutes, four stage columns in a fixed order (solo, pairs, fours, all) holding the entries as cards, numbered links from an earlier entry to a later one with a numbered list, the `x_ooo` metadata, the view options `prompt` and `minutes`
+and the eight diagnostics.
+
 ## Reading the codex
 
 A property is identified by **owner plus path**, not by its path alone. Each entry supplies its schema, default or absence rule, CSS eligibility, persistence class, meaning, version and provenance. Limits and enum values are in the referenced JSON Schema definition. Structured members, such as a column's `min_chars`, have their own index. A `literal` value may be omitted from source; an explicit equal value is still retained when saving. `absent` is a deliberate specification choice: no value or semantic assertion is manufactured. `context`, `generated` and `derived` identify the stated calculation instead of pretending there is one universal literal.

@@ -1,0 +1,99 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::c"
+
+element "conf::st2" as "container"
+    with
+        id "conf::st2"
+        title "Pairs"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "pairs"
+        members
+            item
+                id "conf::b"
+            item
+                id "conf::d"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_ooo
+                who "Ana"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Phone call"
+        metadata
+            x_ooo
+                who "Raj"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_ooo
+                who "Ana and Ben"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Fridge magnet"
+        metadata
+            x_ooo
+                who "Cho and Raj"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "An entry in pairs, fours or all with no incoming link is a warning, output with no recorded input; the card is drawn as any other, and solo entries are never warned about"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::c"
+                item
+                    id "conf::b"
+                item
+                    id "conf::d"
+                item
+                    id "conf::l1"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"

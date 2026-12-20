@@ -1,0 +1,360 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+            item
+                id "conf::a4"
+            item
+                id "conf::a5"
+            item
+                id "conf::a6"
+            item
+                id "conf::a7"
+            item
+                id "conf::a8"
+            item
+                id "conf::a9"
+            item
+                id "conf::a10"
+
+element "conf::st2" as "container"
+    with
+        id "conf::st2"
+        title "Pairs"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "pairs"
+        members
+            item
+                id "conf::b1"
+            item
+                id "conf::b2"
+            item
+                id "conf::b3"
+            item
+                id "conf::b4"
+            item
+                id "conf::b5"
+            item
+                id "conf::b6"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Text them"
+        metadata
+            x_ooo
+                who "Ana"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Card on the desk"
+        metadata
+            x_ooo
+                who "Ben"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Fridge magnet"
+        metadata
+            x_ooo
+                who "Cho"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Call them"
+        metadata
+            x_ooo
+                who "Dee"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Letter"
+        metadata
+            x_ooo
+                who "Eli"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Email"
+        metadata
+            x_ooo
+                who "Fay"
+
+element "conf::a7" as "object"
+    with
+        id "conf::a7"
+        title "Home visit"
+        metadata
+            x_ooo
+                who "Gus"
+
+element "conf::a8" as "object"
+    with
+        id "conf::a8"
+        title "Radio"
+        metadata
+            x_ooo
+                who "Hal"
+
+element "conf::a9" as "object"
+    with
+        id "conf::a9"
+        title "Poster"
+        metadata
+            x_ooo
+                who "Ivy"
+
+element "conf::a10" as "object"
+    with
+        id "conf::a10"
+        title "Phone app"
+        metadata
+            x_ooo
+                who "Jo"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        title "Text and card"
+        metadata
+            x_ooo
+                who "Ana and Ben"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        title "Call and letter"
+        metadata
+            x_ooo
+                who "Cho and Dee"
+
+element "conf::b3" as "object"
+    with
+        id "conf::b3"
+        title "Email and poster"
+        metadata
+            x_ooo
+                who "Eli and Fay"
+
+element "conf::b4" as "object"
+    with
+        id "conf::b4"
+        title "Home visit and radio"
+        metadata
+            x_ooo
+                who "Gus and Hal"
+
+element "conf::b5" as "object"
+    with
+        id "conf::b5"
+        title "App and magnet"
+        metadata
+            x_ooo
+                who "Ivy and Jo"
+
+element "conf::b6" as "object"
+    with
+        id "conf::b6"
+        title "Letter and email"
+        metadata
+            x_ooo
+                who "Ben and Cho"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::b1"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::b3"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a3"
+            item
+                definition
+                    id "conf::b5"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::b1"
+
+relation "conf::l5" as "sysml.trace"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::a5"
+            item
+                definition
+                    id "conf::b3"
+
+relation "conf::l6" as "sysml.trace"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::a6"
+            item
+                definition
+                    id "conf::b5"
+
+relation "conf::l7" as "sysml.trace"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::a7"
+            item
+                definition
+                    id "conf::b1"
+
+relation "conf::l8" as "sysml.trace"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::a8"
+            item
+                definition
+                    id "conf::b3"
+
+relation "conf::l9" as "sysml.trace"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::a9"
+            item
+                definition
+                    id "conf::b5"
+
+relation "conf::l10" as "sysml.trace"
+    with
+        id "conf::l10"
+        endpoints
+            item
+                definition
+                    id "conf::a10"
+            item
+                definition
+                    id "conf::b1"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "Ten entries in one stage and six in the next: the cards stack top to bottom, the other columns stay short, and the many links are straight lines that cross, each with its own badge and list line"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::a7"
+                item
+                    id "conf::a8"
+                item
+                    id "conf::a9"
+                item
+                    id "conf::a10"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::b3"
+                item
+                    id "conf::b4"
+                item
+                    id "conf::b5"
+                item
+                    id "conf::b6"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+                item
+                    id "conf::l10"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"

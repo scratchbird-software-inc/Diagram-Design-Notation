@@ -1,0 +1,112 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a"
+
+element "conf::st1b" as "container"
+    with
+        id "conf::st1b"
+        title "More solo notes"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::c"
+
+element "conf::st2" as "container"
+    with
+        id "conf::st2"
+        title "Pairs"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "pairs"
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_ooo
+                who "Ana"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Phone call"
+        metadata
+            x_ooo
+                who "Raj"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_ooo
+                who "Ana and Ben"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "A stage written twice is an error: the second one is drawn in a dashed extra column after the four, with its own entries"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st1b"
+                item
+                    id "conf::st2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::c"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"
