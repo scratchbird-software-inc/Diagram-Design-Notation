@@ -154434,7 +154434,7 @@
       },
       "css": false,
       "storage": "authored",
-      "meaning": "Brainstorm record: the question the group was asked, as written. Drawn in the header band above the rounds and wrapped; never computed."
+      "meaning": "Brainstorm record: the question the group was asked, as written. Drawn in the header band above the rounds and wrapped; never computed. The 1-2-4-All record (ooo.record@1) uses the same option for its header band."
     },
     {
       "id": "P06987",
@@ -154491,6 +154491,20 @@
       "css": false,
       "storage": "authored",
       "meaning": "Multivoting record: the per-person allowance of votes as one text exactly as written, for example \"5 votes each\". Drawn in the header band as written; the first whole number found in it is read only by the check DDN-MVOTE-OVER."
+    },
+    {
+      "id": "P06991",
+      "owner": "view_definition",
+      "path": "projection.options.minutes",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "1-2-4-All record: the minutes of the stages as one text exactly as written, for example \"1, 2, 4, 5\". Drawn in the header band as written; never read as numbers."
     }
   ],
   "structured_properties": [
@@ -156391,6 +156405,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "ooo.record@1",
           "mvote.record@1",
           "ngt.record@1",
           "affinity.record@1",
@@ -164843,6 +164858,81 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ooo_stage",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ooo_stage",
+      "path": "stage",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ooo_stage",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ooo_entry",
+      "path": "who",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_ooo_entry",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -164895,13 +164985,13 @@
     }
   },
   "counts": {
-    "properties": 6990,
-    "structured_properties": 605,
+    "properties": 6991,
+    "structured_properties": 610,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 196,
+    "profiles": 197,
     "catalogue": 308
   }
 }
