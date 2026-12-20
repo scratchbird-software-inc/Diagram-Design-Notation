@@ -108,6 +108,7 @@ const profiles = {
     'ooo.record@1': ['ooo'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
+    'kano.model@1': ['kano'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -738,6 +739,17 @@ function preview(document, example) {
             circle(52, 46, 3.5, colours[3]);
             circle(36, 56, 3.5, colours[3]);
             line(41, 16, 41, 20, colours[3], 1.5);
+            break;
+        }
+        case 'kano': {
+            rect(2, 2, 40, 28, colours[2], 2);
+            [12, 21].forEach(y => line(2, y, 42, y, muted, 1));
+            [15, 28].forEach(x => line(x, 2, x, 30, muted, 1));
+            rect(48, 4, 30, 6, colours[1], 1);
+            rect(2, 38, 46, 8, colours[3], 1);
+            rect(48, 38, 18, 8, colours[1], 1);
+            rect(2, 52, 20, 8, colours[3], 1);
+            rect(22, 52, 34, 8, colours[1], 1);
             break;
         }
         case 'ooo': {
