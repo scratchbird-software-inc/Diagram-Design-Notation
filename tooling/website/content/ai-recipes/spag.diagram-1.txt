@@ -1,0 +1,47 @@
+TITLE: Spaghetti diagram
+USE FOR: Which way did people or goods travel over a floor plan, and how long is each route?
+EXAMPLE:
+version ddn-next-1
+
+view Room as spag.diagram@1
+    with
+        title "Pack room"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit m
+    element Dock as object : Goods in
+        with
+            metadata.x_spag.kind place
+            position.x 40
+            position.y 200
+    element Shelf as object : Shelves
+        with
+            metadata.x_spag.kind place
+            position.x 340
+            position.y 40
+    element Bench as object : Pack bench
+        with
+            metadata.x_spag.kind place
+            position.x 340
+            position.y 200
+    connect Dock to Shelf as assoc
+        with
+            metadata.x_spag.kind step
+            metadata.x_spag.path current
+            metadata.x_spag.order 1
+    connect Shelf to Bench as assoc
+        with
+            metadata.x_spag.kind step
+            metadata.x_spag.path current
+            metadata.x_spag.order 2
+    connect Dock to Bench as assoc
+        with
+            metadata.x_spag.kind step
+            metadata.x_spag.path proposed
+            metadata.x_spag.order 1
+NOTES:
+- Each place is an `object` with `metadata.x_spag.kind place` and a `position.x` and `position.y` (top-left corner); the size is 140 by 56 unless `size.width` and `size.height` are written.
+- Each step is a `connect ... as assoc` from the place left to the place reached, with `kind step`, `path` (alternative name), `order` (whole number), optional `note`.
+- `spag_scale` is how many `spag_unit` one drawing unit is. Without them lengths are in drawing units, uncalibrated.
+- A table gives steps, places and length per alternative. None is called best.

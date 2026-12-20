@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was drawn for this plan yet"
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "No place and no step is a warning: an empty plan, the line No place is written and the caption 0 places, 0 alternatives, 0 steps (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"

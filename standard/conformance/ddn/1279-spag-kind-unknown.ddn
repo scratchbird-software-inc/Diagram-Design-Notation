@@ -1,0 +1,144 @@
+version ddn-next-1
+
+element "conf::gi" as "object"
+    with
+        id "conf::gi"
+        title "Goods in"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::sh" as "object"
+    with
+        id "conf::sh"
+        title "Shelves"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::pb" as "object"
+    with
+        id "conf::pb"
+        title "Pack bench"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::rm" as "object"
+    with
+        id "conf::rm"
+        title "Cold room"
+        metadata
+            x_spag
+                kind "room"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::gi"
+            item
+                definition
+                    id "conf::sh"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 1
+
+relation "conf::s2" as "assoc"
+    with
+        id "conf::s2"
+        endpoints
+            item
+                definition
+                    id "conf::sh"
+            item
+                definition
+                    id "conf::pb"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 2
+
+relation "conf::s3" as "assoc"
+    with
+        id "conf::s3"
+        endpoints
+            item
+                definition
+                    id "conf::pb"
+            item
+                definition
+                    id "conf::gi"
+        metadata
+            x_spag
+                kind "move"
+                path "current"
+                order 3
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "An unknown kind is an error: an object of kind room is not a place and is written under the table with its kind, and a step of kind move is not drawn and is written as not read"
+        selection
+            include
+                item
+                    id "conf::gi"
+                item
+                    id "conf::sh"
+                item
+                    id "conf::pb"
+                item
+                    id "conf::rm"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::gi" named "appearance:gi"
+        with
+            id "appearance:gi"
+            position
+                x 40
+                y 300
+            pinned true
+
+    use "conf::sh" named "appearance:sh"
+        with
+            id "appearance:sh"
+            position
+                x 330
+                y 40
+            pinned true
+
+    use "conf::pb" named "appearance:pb"
+        with
+            id "appearance:pb"
+            position
+                x 330
+                y 300
+            pinned true
+
+    use "conf::rm" named "appearance:rm"
+        with
+            id "appearance:rm"
+            position
+                x 640
+                y 40
+            pinned true
+            size
+                width 140
+                height 56

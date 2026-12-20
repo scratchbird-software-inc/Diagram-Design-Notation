@@ -1,0 +1,322 @@
+version ddn-next-1
+
+element "conf::gi" as "object"
+    with
+        id "conf::gi"
+        title "Goods in"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::sh" as "object"
+    with
+        id "conf::sh"
+        title "Shelves"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::pb" as "object"
+    with
+        id "conf::pb"
+        title "Pack bench"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::lp" as "object"
+    with
+        id "conf::lp"
+        title "Label printer"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::di" as "object"
+    with
+        id "conf::di"
+        title "Dispatch"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::of" as "object"
+    with
+        id "conf::of"
+        title "Office"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::c1" as "assoc"
+    with
+        id "conf::c1"
+        endpoints
+            item
+                definition
+                    id "conf::gi"
+            item
+                definition
+                    id "conf::sh"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 1
+
+relation "conf::c2" as "assoc"
+    with
+        id "conf::c2"
+        endpoints
+            item
+                definition
+                    id "conf::sh"
+            item
+                definition
+                    id "conf::pb"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 2
+                note "Carries each item by hand"
+
+relation "conf::c3" as "assoc"
+    with
+        id "conf::c3"
+        endpoints
+            item
+                definition
+                    id "conf::pb"
+            item
+                definition
+                    id "conf::lp"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 3
+
+relation "conf::c4" as "assoc"
+    with
+        id "conf::c4"
+        endpoints
+            item
+                definition
+                    id "conf::lp"
+            item
+                definition
+                    id "conf::pb"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 4
+                note "Walks back after printing"
+
+relation "conf::c5" as "assoc"
+    with
+        id "conf::c5"
+        endpoints
+            item
+                definition
+                    id "conf::pb"
+            item
+                definition
+                    id "conf::di"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 5
+
+relation "conf::c6" as "assoc"
+    with
+        id "conf::c6"
+        endpoints
+            item
+                definition
+                    id "conf::di"
+            item
+                definition
+                    id "conf::of"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 6
+
+relation "conf::c7" as "assoc"
+    with
+        id "conf::c7"
+        endpoints
+            item
+                definition
+                    id "conf::of"
+            item
+                definition
+                    id "conf::gi"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 7
+
+relation "conf::p1" as "assoc"
+    with
+        id "conf::p1"
+        endpoints
+            item
+                definition
+                    id "conf::gi"
+            item
+                definition
+                    id "conf::sh"
+        metadata
+            x_spag
+                kind "step"
+                path "proposed"
+                order 1
+
+relation "conf::p2" as "assoc"
+    with
+        id "conf::p2"
+        endpoints
+            item
+                definition
+                    id "conf::sh"
+            item
+                definition
+                    id "conf::pb"
+        metadata
+            x_spag
+                kind "step"
+                path "proposed"
+                order 2
+
+relation "conf::p3" as "assoc"
+    with
+        id "conf::p3"
+        endpoints
+            item
+                definition
+                    id "conf::pb"
+            item
+                definition
+                    id "conf::di"
+        metadata
+            x_spag
+                kind "step"
+                path "proposed"
+                order 3
+
+relation "conf::p4" as "assoc"
+    with
+        id "conf::p4"
+        endpoints
+            item
+                definition
+                    id "conf::di"
+            item
+                definition
+                    id "conf::of"
+        metadata
+            x_spag
+                kind "step"
+                path "proposed"
+                order 4
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "A spag_scale written as text that reads as a number (0.05) is used like a number: lengths in metres, no diagnostic"
+        selection
+            include
+                item
+                    id "conf::gi"
+                item
+                    id "conf::sh"
+                item
+                    id "conf::pb"
+                item
+                    id "conf::lp"
+                item
+                    id "conf::di"
+                item
+                    id "conf::of"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+        projection
+            options
+                spag_scale "0.05"
+                spag_unit "m"
+        background
+            color "#ffffff"
+
+    use "conf::gi" named "appearance:gi"
+        with
+            id "appearance:gi"
+            position
+                x 40
+                y 300
+            pinned true
+
+    use "conf::sh" named "appearance:sh"
+        with
+            id "appearance:sh"
+            position
+                x 330
+                y 40
+            pinned true
+
+    use "conf::pb" named "appearance:pb"
+        with
+            id "appearance:pb"
+            position
+                x 330
+                y 300
+            pinned true
+
+    use "conf::lp" named "appearance:lp"
+        with
+            id "appearance:lp"
+            position
+                x 640
+                y 40
+            pinned true
+
+    use "conf::di" named "appearance:di"
+        with
+            id "appearance:di"
+            position
+                x 640
+                y 300
+            pinned true
+
+    use "conf::of" named "appearance:of"
+        with
+            id "appearance:of"
+            position
+                x 640
+                y 190
+            pinned true

@@ -2388,6 +2388,18 @@
       "name": "Kano model",
       "summary": "Counts what people said about each feature and sorts the answers with your own table.",
       "third": "sketch"
+    },
+    {
+      "id": "spag.diagram@1",
+      "title": "Pack room: how one order travels",
+      "entry": "examples/basics/186-spaghetti-diagram.ddn",
+      "view": "pack-room",
+      "svg": "gallery/profiles/spag-diagram-1.svg",
+      "description": "spag.diagram@1: a spaghetti diagram with places at the positions the author gave, a numbered step for every move, one line style for each alternative and the length of each route.",
+      "audience": "proc",
+      "name": "Spaghetti diagram",
+      "summary": "Shows the routes walked over a floor plan and how long each route is.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8908,13 +8920,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-185-kano-model.ddn.svg"
+    },
+    {
+      "id": "examples-basics-186-spaghetti-diagram.ddn",
+      "entry": "examples/basics/186-spaghetti-diagram.ddn",
+      "title": "Pack room: how one order travels",
+      "views": [
+        {
+          "id": "pack-room",
+          "title": "Pack room: how one order travels",
+          "profile": "spag.diagram@1",
+          "elements": 6,
+          "relations": 11
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-186-spaghetti-diagram.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 199,
+    "profiles": 200,
     "sheets": 9,
-    "entries": 239,
-    "views": 551,
+    "entries": 240,
+    "views": 552,
     "audiences": 7
   },
   "audiences": [

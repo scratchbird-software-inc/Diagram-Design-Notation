@@ -1,0 +1,143 @@
+version ddn-next-1
+
+element "conf::gi" as "object"
+    with
+        id "conf::gi"
+        title "Goods in"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::sh" as "object"
+    with
+        id "conf::sh"
+        title "Shelves"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::pb" as "object"
+    with
+        id "conf::pb"
+        title "Pack bench"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Measured on a Tuesday morning"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::gi"
+            item
+                definition
+                    id "conf::sh"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 1
+                note "Carries a full crate"
+
+relation "conf::s2" as "assoc"
+    with
+        id "conf::s2"
+        endpoints
+            item
+                definition
+                    id "conf::sh"
+            item
+                definition
+                    id "conf::pb"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 2
+                note "Waits for the lift, about two minutes"
+
+relation "conf::s3" as "assoc"
+    with
+        id "conf::s3"
+        endpoints
+            item
+                definition
+                    id "conf::pb"
+            item
+                definition
+                    id "conf::gi"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 3
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "The step notes and a note element of the drawing: each step note is drawn as written under the table (alternative, step number, places, note) and the note element stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::gi"
+                item
+                    id "conf::sh"
+                item
+                    id "conf::pb"
+                item
+                    id "conf::n9"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::gi" named "appearance:gi"
+        with
+            id "appearance:gi"
+            position
+                x 40
+                y 300
+            pinned true
+
+    use "conf::sh" named "appearance:sh"
+        with
+            id "appearance:sh"
+            position
+                x 330
+                y 40
+            pinned true
+
+    use "conf::pb" named "appearance:pb"
+        with
+            id "appearance:pb"
+            position
+                x 330
+                y 300
+            pinned true
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

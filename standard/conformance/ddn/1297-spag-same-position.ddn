@@ -1,0 +1,105 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Dock"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title ""
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Bench"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 1
+
+relation "conf::s2" as "assoc"
+    with
+        id "conf::s2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 2
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "Two places at the same centre (the second has no title, so no text lies over text): the step between them cannot be drawn and is written under the table, and its length is zero"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 60
+                y 60
+            pinned true
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 60
+                y 60
+            pinned true
+
+    use "conf::c" named "appearance:c"
+        with
+            id "appearance:c"
+            position
+                x 420
+                y 160
+            pinned true

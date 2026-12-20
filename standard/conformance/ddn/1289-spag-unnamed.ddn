@@ -1,0 +1,155 @@
+version ddn-next-1
+
+element "conf::gi" as "object"
+    with
+        id "conf::gi"
+        title "Goods in"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::sh" as "object"
+    with
+        id "conf::sh"
+        title "Shelves"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::pb" as "object"
+    with
+        id "conf::pb"
+        title "Pack bench"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::lp" as "object"
+    with
+        id "conf::lp"
+        title "Label printer"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::gi"
+            item
+                definition
+                    id "conf::sh"
+        metadata
+            x_spag
+                kind "step"
+
+relation "conf::s2" as "assoc"
+    with
+        id "conf::s2"
+        endpoints
+            item
+                definition
+                    id "conf::sh"
+            item
+                definition
+                    id "conf::pb"
+        metadata
+            x_spag
+                kind "step"
+
+relation "conf::s3" as "assoc"
+    with
+        id "conf::s3"
+        endpoints
+            item
+                definition
+                    id "conf::pb"
+            item
+                definition
+                    id "conf::lp"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 1
+
+relation "conf::s4" as "assoc"
+    with
+        id "conf::s4"
+        endpoints
+            item
+                definition
+                    id "conf::lp"
+            item
+                definition
+                    id "conf::sh"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 2
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "Steps with no path name belong to the unnamed alternative, written (unnamed) in the legend and the table, listed first because its step is written first; a named alternative follows"
+        selection
+            include
+                item
+                    id "conf::gi"
+                item
+                    id "conf::sh"
+                item
+                    id "conf::pb"
+                item
+                    id "conf::lp"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::gi" named "appearance:gi"
+        with
+            id "appearance:gi"
+            position
+                x 40
+                y 300
+            pinned true
+
+    use "conf::sh" named "appearance:sh"
+        with
+            id "appearance:sh"
+            position
+                x 330
+                y 40
+            pinned true
+
+    use "conf::pb" named "appearance:pb"
+        with
+            id "appearance:pb"
+            position
+                x 330
+                y 300
+            pinned true
+
+    use "conf::lp" named "appearance:lp"
+        with
+            id "appearance:lp"
+            position
+                x 640
+                y 40
+            pinned true

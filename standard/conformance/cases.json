@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1270,
+ "count": 1300,
  "cases": [
   {
    "name": "001-card-short",
@@ -10172,6 +10172,246 @@
     "rendering-kano"
    ],
    "items": 13
+  },
+  {
+   "name": "1271-spag-full",
+   "title": "A full diagram: six places on a floor plan, two alternatives (current with 7 steps and proposed with 4) on a calibration of 0.05 m per drawing unit, steps between the same two places drawn side by side, the order numbers, the legend, the table with the lengths in metres and the caption 6 places, 2 alternatives, 11 steps",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 24
+  },
+  {
+   "name": "1272-spag-uncalibrated",
+   "title": "The same diagram with no spag_scale: no real length is drawn, every length is in drawing units and marked uncalibrated",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1273-spag-unit-no-scale",
+   "title": "A spag_unit with no spag_scale is a warning: the lengths stay in drawing units, marked uncalibrated, and the unit is not used",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1274-spag-scale-no-unit",
+   "title": "A spag_scale with no spag_unit is a warning: the lengths are multiplied and written as bare numbers",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1275-spag-scale-zero",
+   "title": "A spag_scale of 0 is an error: no real length is computed and the lengths are in drawing units marked uncalibrated",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1276-spag-scale-negative",
+   "title": "A negative spag_scale is an error: no real length is computed and the lengths are in drawing units marked uncalibrated",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1277-spag-scale-text",
+   "title": "A spag_scale that is text and not a number is an error: no real length is computed and the lengths are in drawing units marked uncalibrated",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1278-spag-scale-as-text",
+   "title": "A spag_scale written as text that reads as a number (0.05) is used like a number: lengths in metres, no diagnostic",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1279-spag-kind-unknown",
+   "title": "An unknown kind is an error: an object of kind room is not a place and is written under the table with its kind, and a step of kind move is not drawn and is written as not read",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1280-spag-order-fraction",
+   "title": "An order that is not a whole number (1.5) is an error: the step is still drawn and counted, in the place its written position gives it, and the table counts it",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1281-spag-step-to-note",
+   "title": "A step whose end is not a place (a note) is an error: it is not drawn and is written under the table as not read",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1282-spag-step-self",
+   "title": "A step from a place to itself is an error: it is not drawn and is written under the table as not read",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1283-spag-order-twice",
+   "title": "Two steps of one alternative with the same order are a warning: both are drawn with their own number n (the position after sorting, ties keep the order written), and the path stays continuous",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1284-spag-broken-path",
+   "title": "A path that is broken (the second step does not start where the first ended) is a warning: both steps are drawn and counted",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1285-spag-duplicate-places",
+   "title": "Two places with the same title ignoring capitals are a warning: both are drawn and each counts as a place",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1286-spag-step-twice",
+   "title": "The same step twice (the same alternative, ends and order, next to each other) is a warning: both are drawn side by side and both are counted",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1287-spag-same-pair",
+   "title": "Four steps between the same two places in both directions, two alternatives: the lines are drawn side by side, 20 drawing units apart (offsets -30, -10, 10 and 30 across the line), in the order written",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1288-spag-single-step",
+   "title": "An alternative with a single step: 1 step, 2 places, one length",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1289-spag-unnamed",
+   "title": "Steps with no path name belong to the unnamed alternative, written (unnamed) in the legend and the table, listed first because its step is written first; a named alternative follows",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1290-spag-no-steps",
+   "title": "Places and no step is a warning: the places are drawn on the plan, the line No step is written stands under it, and the caption is 6 places, 0 alternatives, 0 steps; there is no legend and no table",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1291-spag-empty",
+   "title": "No place and no step is a warning: an empty plan, the line No place is written and the caption 0 places, 0 alternatives, 0 steps (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1292-spag-long-names",
+   "title": "Long place names wrap at spaces inside the box, the box grows taller about its centre (and wider when a word is wider than the box); a long alternative name wraps in the legend and in the table; nothing is cut",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1293-spag-many-places",
+   "title": "Twelve places in a grid of four by three and a path through all of them (11 steps) with a second alternative of 3 steps",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 32
+  },
+  {
+   "name": "1294-spag-four-alternatives",
+   "title": "Four alternatives between the same places: each takes the next line style and colour of the fixed sequence (solid, dashed, dotted, dash-dot), the legend and the table list them in the order written",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 18
+  },
+  {
+   "name": "1295-spag-seven-alternatives",
+   "title": "Seven alternatives: the seventh starts the sequence of six styles again (solid, in the first colour)",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1296-spag-no-position",
+   "title": "Places with no position are drawn in a row under the plan, left to right, and a step that touches one is drawn but not measured: the table says how many steps were not measured, and a line under the table names the places",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1297-spag-same-position",
+   "title": "Two places at the same centre (the second has no title, so no text lies over text): the step between them cannot be drawn and is written under the table, and its length is zero",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1298-spag-sizes",
+   "title": "Sizes and negative positions: places of 200 by 100, 80 by 40 and the default 140 by 56, one at a negative position; the plan frame grows to hold them and the distances use the centres of the sizes written",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1299-spag-notes",
+   "title": "The step notes and a note element of the drawing: each step note is drawn as written under the table (alternative, step number, places, note) and the note element stands to the right of the picture",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1300-spag-dark",
+   "title": "The spaghetti diagram under the night theme: the plan frame, the places, the line styles, the arrowheads, the legend and the table keep their contrast",
+   "rules": [
+    "rendering-spaghetti"
+   ],
+   "items": 24
   }
  ]
 }

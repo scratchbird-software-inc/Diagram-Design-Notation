@@ -3364,7 +3364,9 @@ function spagDiagram(entries: readonly ProjectedRecord[], all: readonly LocatedR
         const nx = -(second.y - first.y) / span, ny = (second.x - first.x) / span, off = (k - (m - 1) / 2) * OFFSET;
         const p0: [number, number] = [a.x + nx * off, a.y + ny * off], p1: [number, number] = [b.x + nx * off, b.y + ny * off], len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), d: [number, number] = [(p1[0] - p0[0]) / len, (p1[1] - p0[1]) / len];
         const bf = drawn.get(s.from)!.box, bt = drawn.get(s.to)!.box, rf = { x: bf.x + dx, y: bf.y + dy, width: bf.width, height: bf.height }, rt = { x: bt.x + dx, y: bt.y + dy, width: bt.width, height: bt.height };
-        const leave = through(p0, d, rf), enter = through(p0, d, rt);
+        // A line that misses a box (a side-by-side offset larger than half the box) is cut at the box grown by the offset on every side.
+        const grown = (r: Bounds): Bounds => ({ x: r.x - Math.abs(off), y: r.y - Math.abs(off), width: r.width + 2 * Math.abs(off), height: r.height + 2 * Math.abs(off) });
+        const leave = through(p0, d, rf) ?? through(p0, d, grown(rf)), enter = through(p0, d, rt) ?? through(p0, d, grown(rt));
         let t0 = leave ? Math.max(0, leave[1]) : 0, t1 = enter ? Math.min(len, enter[0]) : len;
         if (t1 - t0 < 2 * HEAD) { t0 = 0; t1 = len; }
         const tip: [number, number] = [p0[0] + d[0] * t1, p0[1] + d[1] * t1], base: [number, number] = [tip[0] - d[0] * HEAD, tip[1] - d[1] * HEAD], start: [number, number] = [p0[0] + d[0] * t0, p0[1] + d[1] * t0];
