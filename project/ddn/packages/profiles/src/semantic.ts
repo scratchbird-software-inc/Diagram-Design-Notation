@@ -30,6 +30,7 @@ import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
+import { computeAir } from './air.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
 import { computeQplan } from './qplan.js';
@@ -611,6 +612,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         // The profile name, the levels and a missing state (warnings while drafting, errors in a review), too few or repeated levels, a state that is not a level and an unknown kind (errors); a state claimed without evidence, an outcome below target with no action, an identifier written twice and no outcome are warnings (the checks are in csf.ts). Nothing here certifies a profile, scores it or says that it is complete.
         const found = computeCsf(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_csf')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, outcome: x.outcome, function: x.function, category: x.category, current: x.current, target: x.target, evidence: x.evidence, action: x.action, note: x.note }; }),
             getPath(view.record, 'projection.options.csf_profile'), getPath(view.record, 'projection.options.csf_levels'));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'air.risk@1') {
+        // The system name and the purpose and a missing response (warnings while drafting, errors in a review), an unknown kind, response or status, a stakeholder that no element has, a stage that is not in air_stages and a repeated stage name (errors); a risk with no stakeholder or no stage, an accepted or monitored risk with no evaluation, a mitigated, transferred or avoided risk with no action, a repeated title and no risk are warnings (the checks are in air.ts). Nothing here judges a system or scores a risk.
+        const found = computeAir(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_air')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, interest: x.interest, stakeholders: x.stakeholders, stage: x.stage, framework: x.framework, evaluation: x.evaluation, response: x.response, action: x.action, status: x.status, note: x.note }; }),
+            getPath(view.record, 'projection.options.air_system'), getPath(view.record, 'projection.options.air_purpose'), getPath(view.record, 'projection.options.air_stages'));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

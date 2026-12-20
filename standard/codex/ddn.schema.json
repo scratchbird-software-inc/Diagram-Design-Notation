@@ -12212,6 +12212,18 @@
         },
         "csf_note": {
           "$ref": "#/$defs/text"
+        },
+        "air_system": {
+          "$ref": "#/$defs/text"
+        },
+        "air_purpose": {
+          "$ref": "#/$defs/text"
+        },
+        "air_stages": {
+          "$ref": "#/$defs/text"
+        },
+        "air_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12649,6 +12661,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "air.risk@1",
             "csf.profile@1",
             "tm.model@1",
             "adr.log@1",
@@ -43588,6 +43601,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "air.risk@1",
             "csf.profile@1",
             "tm.model@1",
             "adr.log@1",
@@ -44929,6 +44943,26 @@
                 "csf_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07010",
+                  "x-ddn-storage": "authored"
+                },
+                "air_system": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07011",
+                  "x-ddn-storage": "authored"
+                },
+                "air_purpose": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07012",
+                  "x-ddn-storage": "authored"
+                },
+                "air_stages": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07013",
+                  "x-ddn-storage": "authored"
+                },
+                "air_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07014",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48583,6 +48617,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "air.risk@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_air.risk@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56056,6 +56129,26 @@
                 "csf_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07010",
+                  "x-ddn-storage": "authored"
+                },
+                "air_system": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07011",
+                  "x-ddn-storage": "authored"
+                },
+                "air_purpose": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07012",
+                  "x-ddn-storage": "authored"
+                },
+                "air_stages": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07013",
+                  "x-ddn-storage": "authored"
+                },
+                "air_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07014",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -63640,6 +63733,9 @@
         },
         "x_csf": {
           "$ref": "#/$defs/meta_x_csf_outcome"
+        },
+        "x_air": {
+          "$ref": "#/$defs/meta_x_air_item"
         }
       },
       "required": [],
@@ -64779,6 +64875,9 @@
         },
         "x_csf": {
           "$ref": "#/$defs/partial_meta_x_csf_outcome"
+        },
+        "x_air": {
+          "$ref": "#/$defs/partial_meta_x_air_item"
         }
       },
       "required": [],
@@ -235845,6 +235944,140 @@
           "minLength": 1
         },
         "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_air.risk@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "air_system": {
+          "$ref": "#/$defs/text"
+        },
+        "air_purpose": {
+          "$ref": "#/$defs/text"
+        },
+        "air_stages": {
+          "$ref": "#/$defs/text"
+        },
+        "air_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_air_item": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stakeholders": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "framework": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_air_item": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stakeholders": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "framework": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
           "type": "string",
           "minLength": 1
         },
