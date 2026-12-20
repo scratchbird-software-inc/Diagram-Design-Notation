@@ -147,7 +147,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C101 | Electrical diagrams | NO-GO |  | 4 / 3 |
 | C102 | FMEA and FMECA | GO | fault.tree@1, event.tree@1 | 32 / 23 |
 | C103 | Bowtie analysis | GO | fault.tree@1, event.tree@1 | 29 / 19 |
-| C104 | Threat modelling | GO |  | 28 / 21 |
+| C104 | Threat modelling | GO | tm.model@1 | 28 / 21 |
 | C105 | Cybersecurity current and target profiles | GO |  | 32 / 24 |
 | C106 | AI risk assessment | GO |  | 33 / 23 |
 | C107 | Control-to-evidence mapping | GO |  | 35 / 25 |
