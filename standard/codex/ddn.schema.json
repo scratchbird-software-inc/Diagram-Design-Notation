@@ -12188,6 +12188,12 @@
         },
         "qplan_scope": {
           "$ref": "#/$defs/text"
+        },
+        "adr_log": {
+          "$ref": "#/$defs/text"
+        },
+        "adr_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12625,6 +12631,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "adr.log@1",
             "qplan.sheet@1",
             "spag.diagram@1",
             "kano.model@1",
@@ -43561,6 +43568,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "adr.log@1",
             "qplan.sheet@1",
             "spag.diagram@1",
             "kano.model@1",
@@ -44859,6 +44867,16 @@
                 "qplan_scope": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07002",
+                  "x-ddn-storage": "authored"
+                },
+                "adr_log": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07003",
+                  "x-ddn-storage": "authored"
+                },
+                "adr_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07004",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48513,6 +48531,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "adr.log@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_adr.log@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -55829,6 +55886,16 @@
                 "qplan_scope": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07002",
+                  "x-ddn-storage": "authored"
+                },
+                "adr_log": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07003",
+                  "x-ddn-storage": "authored"
+                },
+                "adr_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07004",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -63404,6 +63471,9 @@
         },
         "x_qplan": {
           "$ref": "#/$defs/meta_x_qplan_step"
+        },
+        "x_adr": {
+          "$ref": "#/$defs/meta_x_adr_record"
         }
       },
       "required": [],
@@ -64534,6 +64604,9 @@
         },
         "x_qplan": {
           "$ref": "#/$defs/partial_meta_x_qplan_step"
+        },
+        "x_adr": {
+          "$ref": "#/$defs/partial_meta_x_adr_record"
         }
       },
       "required": [],
@@ -235148,6 +235221,146 @@
           "minLength": 1
         },
         "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_adr.log@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "adr_log": {
+          "$ref": "#/$defs/text"
+        },
+        "adr_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_adr_record": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alternatives": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consequences": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_adr_record": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alternatives": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consequences": {
           "type": "string",
           "minLength": 1
         }
