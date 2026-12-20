@@ -2216,15 +2216,15 @@ csfView('csf-two-levels', 'A ladder of two levels (no, yes): two boxes in each c
   csfO('o1', 'Backups are tested', { outcome: 'PR.DS-11', function: 'Protect', current: 'no', target: 'yes', action: 'Test a restore this quarter' }),
   csfO('o2', 'Logs are kept', { outcome: 'PR.PS-04', function: 'Protect', current: 'yes', target: 'yes', evidence: 'Log store settings' }),
 ], { csf_profile: 'Small shop', csf_levels: 'no; yes' });
-csfView('csf-eight-levels', 'A ladder of eight levels: eight boxes in each cell (94 wide), the band holds eight names left to right with arrows between them, wrapped to a second line when the next name does not fit', [
+csfView('csf-eight-levels', 'A ladder of eight levels: eight boxes in each cell (94 wide), the band holds eight names left to right in one line with arrows between them', [
   csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'level 3', target: 'level 7', evidence: 'Role table', action: 'Name the deputy' }),
   csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'level 8', target: 'level 8', evidence: 'Supplier sheet' }),
   csfO('o3', 'Access is checked', { outcome: 'PR.AA-01', function: 'Protect', current: 'level 1', target: 'level 2', action: 'Start the review' }),
 ], { csf_profile: 'Eight step scale', csf_levels: 'level 1; level 2; level 3; level 4; level 5; level 6; level 7; level 8' });
-csfView('csf-long-levels', 'Long level names: each name in the band wraps at spaces inside a box at most 200 wide, the Current and Target cells widen for the longest word and the level name wraps above the ladder', [
+csfView('csf-long-levels', 'Six long level names: each name in the band wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line), and the level name in a cell wraps above the ladder', [
   csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', current: 'Partly in place for some teams', target: 'In place and checked by someone outside the team', evidence: 'Role table', action: 'Name the deputy' }),
   csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', current: 'In place and checked by someone outside the team', target: 'In place and checked by someone outside the team', evidence: 'Supplier sheet' }),
-], { csf_profile: 'Long names', csf_levels: 'Not started at all; Partly in place for some teams; In place and checked by someone outside the team' });
+], { csf_profile: 'Long names', csf_levels: 'Not started at all; Partly in place for some teams; In place and checked by someone outside the team; Reviewed by the audit group; Reviewed and tested by someone outside the company; Kept up to date every quarter' });
 csfView('csf-category-note', 'The category and the note of an outcome are drawn in the Outcome cell as written (Category: ... then the note, both smaller); the note option of the profile is drawn in the band', [
   csfO('o1', 'Roles are named', { outcome: 'GV.RR-01', function: 'Govern', category: 'Roles and responsibilities', note: 'Includes the deputy for the night shift.', current: 'partial', target: 'implemented', evidence: 'Role table', action: 'Name the deputy' }),
   csfO('o2', 'Suppliers are listed', { outcome: 'GV.SC-01', function: 'Govern', category: 'Supply chain risk management', current: 'implemented', target: 'implemented', evidence: 'Supplier sheet' }),

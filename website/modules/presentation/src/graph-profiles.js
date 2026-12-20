@@ -25,6 +25,7 @@ import { computeOoo, oooCaption, oooStageName } from '../../profiles/src/ooo.js'
 import { computeQplan, qplanCaption } from '../../profiles/src/qplan.js';
 import { computeAdr, adrCaption } from '../../profiles/src/adr.js';
 import { computeTm, tmCaption } from '../../profiles/src/tm.js';
+import { computeCsf, csfCaption } from '../../profiles/src/csf.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
@@ -4197,6 +4198,166 @@ function checkSheet(entries, frame, viewProperties, view) {
     return [...out, ...cellOut, ...extraOut, captionOut, ...noteOut];
 }
 /**
+ * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
+ * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
+ * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled with the ink of the theme up to the state and empty after it, so that the
+ * two can be compared by eye; the Gap cell holds the word below target, at target or above target (nothing when a state is missing or not a level). A caption gives the counts. The levels, the rows, the gap words,
+ * the caption and the checks come from computeCsf (the rules are in CSF-RULES.md); nothing here certifies a profile, scores it or says that it is complete. Every number is a fixed constant or the label estimate
+ * (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-csf-profile.md. Columns and rows grow to hold every word. Notes stand to the right.
+ */
+function csfProfile(entries, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n]));
+    const result = computeCsf(objects.map(n => { const x = object(metadata(n.definition.record, 'x_csf')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, outcome: x.outcome, function: x.function, category: x.category, current: x.current, target: x.target, evidence: x.evidence, action: x.action, note: x.note }; }), options.csf_profile, options.csf_levels);
+    const trimmed = (v) => typeof v === 'string' ? v.trim() : '', profile = trimmed(options.csf_profile), note = trimmed(options.csf_note);
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, BOX = 10, BOX_GAP = 2, CHIP_MAX = 200, CHIP_PAD = 8, ARROW = 18, GAP_SLACK = 12;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // Dark theme: a drawn stroke or fill is not recoloured by the theme as text is, so the boxes of the ladders take the ink of the theme themselves.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.ink : ink;
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines;
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text, size) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const rows = result.rows, levels = result.levels, n = levels.length, left = frame.x + 32, top = frame.y + 64;
+    const stripW = n ? n * BOX + (n - 1) * BOX_GAP : 0;
+    const stateName = (r, which) => { const level = which === 'current' ? r.currentLevel : r.targetLevel; return level >= 0 ? levels[level] : r[which]; };
+    // The columns: a base width, or more when one word of the column (or of its heading) is wider than the room for text.
+    const heads = ['Outcome', 'Current', 'Target', 'Gap', 'Evidence', 'Action'], base = [220, 120, 120, 96, 160, 160];
+    const need = (w) => w + 2 * CELL_PAD;
+    const outW = Math.max(base[0], need(widest('Outcome', SMALL)), ...rows.flatMap(r => [widest(r.outcome, TITLE), widest(r.title, TEXT), widest(r.category ? 'Category: ' + r.category : '', SMALL), widest(r.note, SMALL)].map(need)));
+    const stateW = Math.max(base[1], need(stripW), need(widest('Current', SMALL)), ...rows.flatMap(r => [widest(stateName(r, 'current'), TEXT), widest(stateName(r, 'target'), TEXT)].map(need)));
+    const gapW = Math.max(base[3], need(widest('Gap', SMALL)), need(Math.max(whole('below target', TEXT), whole('at target', TEXT), whole('above target', TEXT))) + GAP_SLACK);
+    const evW = Math.max(base[4], ...rows.map(r => need(widest(r.evidence, TEXT))), need(widest('Evidence', SMALL)));
+    const actW = Math.max(base[5], ...rows.map(r => need(widest(r.action, TEXT))), need(widest('Action', SMALL)));
+    const headingNeed = Math.max(0, ...rows.map(r => need(widest(r.function, TITLE))), need(widest('No function written', TITLE)));
+    let colW = [outW, stateW, stateW, gapW, evW, actW];
+    const sum = () => colW.reduce((a, b) => a + b, 0);
+    if (sum() < headingNeed)
+        colW = [outW + headingNeed - sum(), stateW, stateW, gapW, evW, actW];
+    const tableW = sum(), tableX = left, colX = colW.map((_, c) => tableX + colW.slice(0, c).reduce((a, b) => a + b, 0));
+    // The header band: the profile name, the ladder of level names, then the note as written.
+    const chips = levels.map(name => { const lines = wrap(name, CHIP_MAX - 2 * CHIP_PAD, TEXT); return { name, lines, width: Math.max(...lines.map(l => whole(l, TEXT))) + 2 * CHIP_PAD, height: Math.max(24, 10 + LINE * lines.length) }; });
+    const bandW = Math.max(tableW, 360, whole(profile, 16) > 0 ? widest(profile, 16) + 2 * PAD : 0, widest(note, TITLE) + 2 * PAD, ...chips.map(c => c.width + 2 * PAD)), bandText = bandW - 2 * PAD;
+    const profileLines = profile ? wrap(profile, bandText, 16) : [], noteLines = note ? wrap(note, bandText, TITLE) : [];
+    // The ladder of names: left to right from the left of the text area; a chip that would pass the right edge starts a new line of chips (6 below the tallest of the line before).
+    const chipPlaces = [];
+    let cx = 0, cy = 0, lineH = 0, ladderH = 0;
+    chips.forEach((c, i) => {
+        if (i > 0 && cx + ARROW + c.width > bandText) {
+            cy += lineH + 6;
+            cx = 0;
+            lineH = 0;
+            chipPlaces.push({ x: cx, y: cy, chip: c, arrow: false });
+        }
+        else if (i > 0) {
+            cx += ARROW;
+            chipPlaces.push({ x: cx, y: cy, chip: c, arrow: true });
+        }
+        else
+            chipPlaces.push({ x: 0, y: 0, chip: c, arrow: false });
+        cx += c.width;
+        lineH = Math.max(lineH, c.height);
+        ladderH = cy + lineH;
+    });
+    let y = top;
+    if (profileLines.length || chips.length || noteLines.length) {
+        const parts = [profileLines.length ? 20 * profileLines.length : 0, ladderH, TITLE_LINE * noteLines.length].filter(h => h > 0);
+        const height = CARD_PAD + parts.reduce((a, b) => a + b, 0) + 4 * Math.max(0, parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        profileLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 })));
+        by += profileLines.length ? 20 * profileLines.length + 4 : 0;
+        for (const p of chipPlaces) {
+            const bx = left + PAD + p.x, bb = { x: bx, y: by + p.y, width: p.chip.width, height: p.chip.height };
+            prims.push(rounded(bb, '#ffffff', pale, 6, 1));
+            p.chip.lines.forEach((l, j) => prims.push(label(l, bx + CHIP_PAD, by + p.y + 5 + TEXT + LINE * j, TEXT, ink)));
+            if (p.arrow) {
+                const ay = by + p.y + p.chip.height / 2;
+                prims.push(path(`M${bx - ARROW + 3},${ay}H${bx - 3}`, 'none', boxInk, 1.5), polygon([[bx - 2, ay], [bx - 7, ay - 3], [bx - 7, ay + 3]], boxInk, boxInk, 1));
+            }
+        }
+        by += ladderH ? ladderH + 4 : 0;
+        noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'csf-band', b, prims, [profile ? 'Profile: ' + profile : '', levels.length ? 'Levels: ' + levels.join(', ') : '', note].filter(Boolean).join('. ')));
+        y = top + height + BLOCK_GAP;
+    }
+    // The header row.
+    const headLines = heads.map((h, c) => wrap(h, colW[c] - 2 * CELL_PAD, SMALL)), headH = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length)));
+    const headPrims = [];
+    heads.forEach((_, c) => {
+        headPrims.push(rounded({ x: colX[c], y, width: colW[c], height: headH }, '#f1f5f9', pale, 4, 1));
+        headLines[c].forEach((l, j) => headPrims.push(label(l, colX[c] + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+    });
+    const bodyOut = [];
+    bodyOut.push(mark(owner, view, 'csf-head', { x: tableX, y, width: tableW, height: headH }, headPrims, 'Columns: ' + heads.join(', ')));
+    // The rows: a heading row where one starts, then the row, as high as its tallest cell.
+    let ry = y + headH, headings = 0;
+    rows.forEach((r, i) => {
+        if (r.heading !== 'none') {
+            const text = r.heading === 'function' ? r.function : 'No function written', lines = wrap(text, tableW - 2 * CELL_PAD, TITLE), height = Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * lines.length), hb = { x: tableX, y: ry, width: tableW, height };
+            bodyOut.push(mark(owner, view, 'csf-function-' + headings++, hb, [rounded(hb, '#e2e8f0', pale, 4, 1), ...lines.map((l, j) => label(l, tableX + CELL_PAD, ry + CELL_PAD + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 }))], 'Function: ' + text));
+            ry += height;
+        }
+        const idLines = r.outcome ? wrap(r.outcome, colW[0] - 2 * CELL_PAD, TITLE) : [], titleLines = r.title ? wrap(r.title, colW[0] - 2 * CELL_PAD, TEXT) : [];
+        const catLines = r.category ? wrap('Category: ' + r.category, colW[0] - 2 * CELL_PAD, SMALL) : [], noteL = r.note ? wrap(r.note, colW[0] - 2 * CELL_PAD, SMALL) : [];
+        const curLines = wrap(stateName(r, 'current'), stateW - 2 * CELL_PAD, TEXT), tarLines = wrap(stateName(r, 'target'), stateW - 2 * CELL_PAD, TEXT);
+        const gapLines = r.gap ? wrap(r.gap, gapW - 2 * CELL_PAD, TEXT) : [], evLines = wrap(r.evidence, evW - 2 * CELL_PAD, TEXT), actLines = wrap(r.action, actW - 2 * CELL_PAD, TEXT);
+        const stateH = (l) => n ? 2 * CELL_PAD + LINE * l.length + (l.length ? 4 : 0) + BOX : 2 * CELL_PAD + LINE * l.length;
+        const height = Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * idLines.length + LINE * titleLines.length + SMALL_LINE * (catLines.length + noteL.length), stateH(curLines), stateH(tarLines), 2 * CELL_PAD + LINE * gapLines.length, 2 * CELL_PAD + LINE * evLines.length, 2 * CELL_PAD + LINE * actLines.length);
+        const rb = { x: tableX, y: ry, width: tableW, height }, p = [];
+        heads.forEach((_, c) => p.push(rounded({ x: colX[c], y: ry, width: colW[c], height }, c === 0 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+        let ty = ry + CELL_PAD;
+        idLines.forEach((l, j) => p.push(label(l, colX[0] + CELL_PAD, ty + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 })));
+        ty += TITLE_LINE * idLines.length;
+        titleLines.forEach((l, j) => p.push(label(l, colX[0] + CELL_PAD, ty + TEXT + LINE * j, TEXT, ink)));
+        ty += LINE * titleLines.length;
+        [...catLines, ...noteL].forEach((l, j) => p.push(label(l, colX[0] + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        [[1, curLines, r.currentLevel], [2, tarLines, r.targetLevel]].forEach(([c, lines, level]) => {
+            lines.forEach((l, j) => p.push(label(l, colX[c] + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            const sy = ry + CELL_PAD + LINE * lines.length + (lines.length ? 4 : 0);
+            for (let k = 0; k < n; k++)
+                p.push(rounded({ x: colX[c] + CELL_PAD + k * (BOX + BOX_GAP), y: sy, width: BOX, height: BOX }, k <= level ? boxInk : 'none', boxInk, 1, 1));
+        });
+        gapLines.forEach((l, j) => p.push(label(l, colX[3] + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink, { 'font-weight': 600 })));
+        evLines.forEach((l, j) => p.push(label(l, colX[4] + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+        actLines.forEach((l, j) => p.push(label(l, colX[5] + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+        const e = byKey.get(r.key), description = `Outcome ${r.outcome || '-'}: ${r.title}; current ${stateName(r, 'current') || 'not written'}, target ${stateName(r, 'target') || 'not written'}${r.gap ? '; ' + r.gap : ''}`;
+        bodyOut.push(e ? changed(e, rb, p, description) : mark(owner, view, 'csf-row-' + i, rb, p, description));
+        ry += height;
+    });
+    // The caption under the table, and the notes to the right.
+    const caption = csfCaption(result), strip = { x: left, y: ry + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(...bodyOut, mark(owner, view, 'csf-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + Math.max(bandW, tableW) + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * qfd.house@1 (catalogue C067): one house of quality. The needs stand as rows (title, note and weight on the left), the characteristics as columns of one common width (the heading holds the direction
  * glyph, the title, the unit and the note), the cell where a need and a characteristic meet shows the number written on the need with a ring style (1 open circle, 3 double ring, 9 filled circle;
  * any other number is the number alone), the bottom row Importance holds the sum of weight x number over the needs, and above the headings stands the roof: a triangle whose diamond cells hold a plus or a
@@ -7753,6 +7914,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(qplanSheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'adr.log@1')
         return { entries: resolvedText(adrLog(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'csf.profile@1')
+        return { entries: resolvedText(csfProfile(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'tm.model@1')
         return { entries: resolvedText(tmModel(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'spc.chart@1')
