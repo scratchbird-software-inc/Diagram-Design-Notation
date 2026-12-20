@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Keep the monolith"
+        metadata
+            x_adr
+                number "ADR-047"
+                status "superseded"
+                context "One team."
+                decision "One application."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Split the monolith"
+        metadata
+            x_adr
+                number "ADR-048"
+                status "accepted"
+                context "Two teams."
+                decision "Two applications."
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "A record with the status superseded that no link supersedes is a warning: it is drawn as written, without an arrow"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"

@@ -1,0 +1,195 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Decision 1"
+        metadata
+            x_adr
+                number "ADR-100"
+                status "proposed"
+                date "2026-01-15"
+                context "Context 1."
+                decision "Decision text 1."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Decision 2"
+        metadata
+            x_adr
+                number "ADR-101"
+                status "accepted"
+                date "2026-02-15"
+                context "Context 2."
+                decision "Decision text 2."
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Decision 3"
+        metadata
+            x_adr
+                number "ADR-102"
+                status "rejected"
+                date "2026-03-15"
+                context "Context 3."
+                decision "Decision text 3."
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Decision 4"
+        metadata
+            x_adr
+                number "ADR-103"
+                status "deprecated"
+                date "2026-04-15"
+                context "Context 4."
+                decision "Decision text 4."
+
+element "conf::r5" as "object"
+    with
+        id "conf::r5"
+        title "Decision 5"
+        metadata
+            x_adr
+                number "ADR-104"
+                status "proposed"
+                date "2026-05-15"
+                context "Context 5."
+                decision "Decision text 5."
+
+element "conf::r6" as "object"
+    with
+        id "conf::r6"
+        title "Decision 6"
+        metadata
+            x_adr
+                number "ADR-105"
+                status "accepted"
+                date "2026-06-15"
+                context "Context 6."
+                decision "Decision text 6."
+
+element "conf::r7" as "object"
+    with
+        id "conf::r7"
+        title "Decision 7"
+        metadata
+            x_adr
+                number "ADR-106"
+                status "rejected"
+                date "2026-07-15"
+                context "Context 7."
+                decision "Decision text 7."
+
+element "conf::r8" as "object"
+    with
+        id "conf::r8"
+        title "Decision 8"
+        metadata
+            x_adr
+                number "ADR-107"
+                status "deprecated"
+                date "2026-08-15"
+                context "Context 8."
+                decision "Decision text 8."
+
+element "conf::r9" as "object"
+    with
+        id "conf::r9"
+        title "Decision 9"
+        metadata
+            x_adr
+                number "ADR-108"
+                status "proposed"
+                date "2026-09-15"
+                context "Context 9."
+                decision "Decision text 9."
+
+element "conf::r10" as "object"
+    with
+        id "conf::r10"
+        title "Decision 10"
+        metadata
+            x_adr
+                number "ADR-109"
+                status "accepted"
+                date "2026-01-15"
+                context "Context 10."
+                decision "Decision text 10."
+
+element "conf::r11" as "object"
+    with
+        id "conf::r11"
+        title "Decision 11"
+        metadata
+            x_adr
+                number "ADR-110"
+                status "rejected"
+                date "2026-02-15"
+                context "Context 11."
+                decision "Decision text 11."
+
+element "conf::r12" as "object"
+    with
+        id "conf::r12"
+        title "Decision 12"
+        metadata
+            x_adr
+                number "ADR-111"
+                status "deprecated"
+                date "2026-03-15"
+                context "Context 12."
+                decision "Decision text 12."
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::r1"
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "Twelve records stacked in the order written with the statuses in turn: the page grows downward and the caption counts them"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r11"
+                item
+                    id "conf::r12"
+                item
+                    id "conf::l1"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"

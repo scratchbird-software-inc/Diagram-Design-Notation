@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Use a queue"
+        metadata
+            x_adr
+                number "ADR-040"
+                status "approved"
+                context "Spikes."
+                decision "Queue."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Use a cache"
+        metadata
+            x_adr
+                number "ADR-041"
+                status "accepted"
+                context "Slow reads."
+                decision "Cache."
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "An unknown status word (approved) is an error: the word is still drawn in a plain chip and the record is counted in the total only"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"

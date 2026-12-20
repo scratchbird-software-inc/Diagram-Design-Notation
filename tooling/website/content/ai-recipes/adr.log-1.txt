@@ -1,0 +1,31 @@
+TITLE: Decision log
+USE FOR: Which technical decisions were made, why, what else was considered, and which later decision replaced which?
+EXAMPLE:
+version ddn-next-1
+
+view Log as adr.log@1
+    with
+        projection
+            options
+                adr_log "Payments platform decisions"
+    element Old as object : Keep billing in the monolith
+        with
+            metadata.x_adr.number "ADR-001"
+            metadata.x_adr.status superseded
+            metadata.x_adr.date "2025-02-11"
+            metadata.x_adr.context "One team, one release train."
+            metadata.x_adr.decision "Billing stays in the main application."
+    element New as object : Split billing into its own service
+        with
+            metadata.x_adr.number "ADR-002"
+            metadata.x_adr.status accepted
+            metadata.x_adr.date "2026-01-20"
+            metadata.x_adr.context "Billing now has its own team."
+            metadata.x_adr.decision "Billing becomes a separate service."
+            metadata.x_adr.alternatives "Separate schemas; Buy a vendor product"
+    connect New to Old as sysml.trace
+NOTES:
+- Each decision is an `object` in written order; the title is the short title. `status` is exactly one of proposed, accepted, rejected, deprecated, superseded (lowercase).
+- Sections drawn only when written: `context`, `decision`, `alternatives` (items split at semicolons), `rationale`, `consequences`.
+- `connect NEWER to OLDER as sysml.trace` means newer supersedes older; mark the older one `superseded`. Never edit an old record: write a new one.
+- Warnings: no log name, no context, decided record with no decision, status and links that disagree.

@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Use a queue"
+        metadata
+            x_adr
+                number "ADR-060"
+                status "accepted"
+                context "Spikes."
+                decision "Queue."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Use a cache"
+        metadata
+            x_adr
+                number " adr-060 "
+                status "accepted"
+                context "Slow reads."
+                decision "Cache."
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "Two records with the same number text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"

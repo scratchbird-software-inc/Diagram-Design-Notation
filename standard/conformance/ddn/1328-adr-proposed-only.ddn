@@ -1,0 +1,41 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Adopt a feature flag service"
+        metadata
+            x_adr
+                number "ADR-010"
+                status "proposed"
+                date "2026-12-01"
+                context "Releases are tied to deploys."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Drop the staging cluster"
+        metadata
+            x_adr
+                number "ADR-011"
+                status "proposed"
+                date "2026-12-02"
+                context "It costs more than it saves."
+                alternatives "Shrink it; Share it with another team"
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "Only proposed records: the caption names only proposed; a proposed record needs no decision and no warning is given for its missing decision"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"

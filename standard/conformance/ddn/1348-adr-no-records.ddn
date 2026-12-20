@@ -1,0 +1,21 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Decisions are not written yet"
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "A log with no record is a warning: the band and the caption 0 records (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"

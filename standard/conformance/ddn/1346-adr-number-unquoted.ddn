@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Use a queue"
+        metadata
+            x_adr
+                number 7
+                status "superseded"
+                context "Spikes."
+                decision "Queue."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Use two queues"
+        metadata
+            x_adr
+                status "accepted"
+                context "More spikes."
+                decision "Two queues."
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::r1"
+
+view "view" as "adr.log@1"
+    with
+        id "view"
+        title "A number written without quotes (7) is drawn as its digits; a record with no number is drawn with the chip and the title only and is named by its title in the list"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::l1"
+        projection
+            options
+                adr_log "Payments platform decisions"
+                adr_note "A changed decision is a new record; the old one stays as written."
+        background
+            color "#ffffff"
