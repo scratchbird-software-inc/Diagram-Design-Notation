@@ -137,30 +137,30 @@ element "conf::o10" as "object"
 element "conf::o11" as "object"
     with
         id "conf::o11"
-        title "Unusual activity on the platform is noticed."
+        title "Networks of the platform are kept apart from other networks."
         metadata
             x_csf
                 kind "outcome"
-                outcome "DE.CM-01"
-                function "Detect"
+                outcome "PR.IR-01"
+                function "Protect"
                 current "partial"
                 target "implemented"
-                evidence "Alert rules for failed sign-ins."
-                action "Add alerts for large exports."
+                evidence "Network diagram, version 2."
+                action "Separate the test network from the card network."
 
 element "conf::o12" as "object"
     with
         id "conf::o12"
-        title "A written plan says who does what in an incident."
+        title "Platform settings follow a written baseline."
         metadata
             x_csf
                 kind "outcome"
-                outcome "RS.MA-01"
-                function "Respond"
+                outcome "PR.PS-01"
+                function "Protect"
                 current "implemented"
                 target "verified"
-                evidence "Incident plan, version 3."
-                action "Run a practice exercise and record the result."
+                evidence "Baseline document, version 3."
+                action "Check a sample of servers against the baseline."
 
 view "view" as "csf.profile@1"
     with
