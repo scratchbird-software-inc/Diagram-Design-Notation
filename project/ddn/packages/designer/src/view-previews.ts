@@ -112,6 +112,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'adr.log@1': ['adr'],
     'tm.model@1': ['tm'],
     'csf.profile@1': ['csf'],
+    'air.risk@1': ['air'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
@@ -462,6 +463,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'csf': {
             rect(2,2,78,8,colours[1]!,2);[16,34,52].forEach(y=>{rect(2,y,24,14,colours[2]!,2);[0,1,2,3].forEach(i=>rect(30+i*6,y+2,5,5,i<2?colours[3]!:colours[1]!,1));[0,1,2,3].forEach(i=>rect(58+i*5,y+2,4,5,i<3?colours[3]!:colours[1]!,1));line(30,y+12,80,y+12,muted,1);});
+            break;
+        }
+        case 'air': {
+            rect(2,2,78,8,colours[1]!,2);[0,1,2,3].forEach(i=>rect(2+i*20,14,18,8,colours[2]!,2));[0,1,2].forEach(i=>rect(2+i*26,26,24,6,colours[1]!,3));[38,48,58].forEach((y,i)=>{rect(2,y,78,8,colours[1]!,1);rect(52,y+1,14,6,colours[3]!,3);line(8,y+4,40,y+4,muted,1);});
             break;
         }
         case 'ooo': {
