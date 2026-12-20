@@ -2328,6 +2328,18 @@
       "name": "Multivoting record",
       "summary": "Shows each voter's ballot, plain totals and votes used for every round.",
       "third": "sketch"
+    },
+    {
+      "id": "ooo.record@1",
+      "title": "1-2-4-All: a calmer waiting room",
+      "entry": "examples/basics/181-ooo-record.ddn",
+      "view": "session",
+      "svg": "gallery/profiles/ooo-record-1.svg",
+      "description": "ooo.record@1: the result of one 1-2-4-All session, with the prompt, solo notes, pairs, fours, the whole group and numbered links showing what fed what.",
+      "audience": "proc",
+      "name": "1-2-4-All record",
+      "summary": "Shows what each stage produced, from solo notes to the whole group, with numbered links.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8773,13 +8785,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-180-mvote-record.ddn.svg"
+    },
+    {
+      "id": "examples-basics-181-ooo-record.ddn",
+      "entry": "examples/basics/181-ooo-record.ddn",
+      "title": "1-2-4-All: a calmer waiting room",
+      "views": [
+        {
+          "id": "session",
+          "title": "1-2-4-All: a calmer waiting room",
+          "profile": "ooo.record@1",
+          "elements": 13,
+          "relations": 9
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-181-ooo-record.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 194,
+    "profiles": 195,
     "sheets": 9,
-    "entries": 234,
-    "views": 546,
+    "entries": 235,
+    "views": 547,
     "audiences": 7
   },
   "audiences": [
