@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ana"
+                votes "Text them:3, Card on the desk:2"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Ben"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ben"
+                votes "Text them:1, Card on the desk:4"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "Items and ballots written outside every container form one unnamed round: a block with no heading, and the caption counts one round"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "5 votes each"
+        background
+            color "#ffffff"

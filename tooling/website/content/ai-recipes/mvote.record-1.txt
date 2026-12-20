@@ -1,0 +1,31 @@
+TITLE: Multivoting record
+USE FOR: The result of a multivote: the question, the allowance, the eligible items, each voter's ballot, plain totals, and runoff rounds.
+EXAMPLE:
+version ddn-next-1
+
+view Session as mvote.record@1
+    with
+        title "Multivote: which reminder first"
+        projection
+            options
+                question "Which reminder should we try first?"
+                allowance "5 votes each"
+    element Round1 as container : Round 1
+        with
+            metadata.x_mvote.kind round
+        element Text as object : Text reminders
+            with
+                metadata.x_mvote.kind item
+        element Card as object : Printed card
+            with
+                metadata.x_mvote.kind item
+        element Ana as object : Ana
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter Ana
+                metadata.x_mvote.votes "Text reminders:3, Printed card:2"
+NOTES:
+- One `container` for each round (its title is the name, for example Round 1 or Runoff). Inside it, `object` elements with `metadata.x_mvote.kind item` (the title is the item) and `kind ballot` with `voter` and `votes` written as `Item title:number, Item title:number`.
+- Objects outside every container form one unnamed round. A runoff is another container with fewer items; pick its items yourself, nothing is chosen for you.
+- View options: `question` and `allowance` (text as written, for example `5 votes each`; the first whole number in it is used only to warn when a voter used more).
+- Totals and votes used are plain sums; nothing is ordered and no winner is named. Errors: a votes part that is not `Title:number`, a negative number, a title that is not an item of the round, a wrong `kind`, a round in a round.

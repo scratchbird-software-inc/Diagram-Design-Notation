@@ -1,0 +1,83 @@
+version ddn-next-1
+
+view Session as mvote.record@1
+    with
+        id "session"
+        title "Multivote: which reminder to try first"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "5 votes each"
+    element Round1 as container : Round 1
+        with
+            metadata.x_mvote.kind round
+        element AI1 as object : Text reminders
+            with
+                metadata.x_mvote.kind item
+        element AI2 as object : Printed card
+            with
+                metadata.x_mvote.kind item
+        element AI3 as object : Phone call
+            with
+                metadata.x_mvote.kind item
+        element AI4 as object : Evening clinic
+            with
+                metadata.x_mvote.kind item
+        element AI5 as object : Fridge magnet
+            with
+                metadata.x_mvote.kind item
+        element AI6 as object : Same-day slots
+            with
+                metadata.x_mvote.kind item
+        element AAna as object : Ana
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter "Ana"
+                metadata.x_mvote.votes "Text reminders:2, Printed card:2, Evening clinic:1"
+        element ABen as object : Ben
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter "Ben"
+                metadata.x_mvote.votes "Text reminders:3, Phone call:2"
+        element ASam as object : Sam
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter "Sam"
+                metadata.x_mvote.votes "Printed card:1, Phone call:1, Evening clinic:1, Fridge magnet:1, Same-day slots:1"
+        element ALee as object : Lee
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter "Lee"
+                metadata.x_mvote.votes "Text reminders:4, Same-day slots:1"
+    element Round2 as container : Runoff
+        with
+            metadata.x_mvote.kind round
+        element BI1 as object : Text reminders
+            with
+                metadata.x_mvote.kind item
+        element BI2 as object : Printed card
+            with
+                metadata.x_mvote.kind item
+        element BI3 as object : Phone call
+            with
+                metadata.x_mvote.kind item
+        element BAna as object : Ana
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter "Ana"
+                metadata.x_mvote.votes "Text reminders:3, Printed card:2"
+        element BBen as object : Ben
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter "Ben"
+                metadata.x_mvote.votes "Text reminders:2, Phone call:3"
+        element BSam as object : Sam
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter "Sam"
+                metadata.x_mvote.votes "Printed card:3, Phone call:2"
+        element BLee as object : Lee
+            with
+                metadata.x_mvote.kind ballot
+                metadata.x_mvote.voter "Lee"
+                metadata.x_mvote.votes "Text reminders:5"

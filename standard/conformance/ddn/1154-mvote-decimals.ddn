@@ -1,0 +1,89 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round 1"
+        metadata
+            x_mvote
+                kind "round"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+            item
+                id "conf::c"
+            item
+                id "conf::p1"
+            item
+                id "conf::p2"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Phone them"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ana"
+                votes "Text them:2.50, Card on the desk:3.14159, Phone them:0.1, phone them:0.2"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Ben"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ben"
+                votes "Text them:0.1, Card on the desk:1e2"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "Numbers are drawn with up to four decimals and the trailing zeros trimmed: 2.50 is 2.5, 3.14159 is 3.1416, 1e2 is 100, and the sum 0.1 + 0.2 is 0.3; the same item twice in one ballot shows both numbers joined with a plus sign"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "Any number of points"
+        background
+            color "#ffffff"

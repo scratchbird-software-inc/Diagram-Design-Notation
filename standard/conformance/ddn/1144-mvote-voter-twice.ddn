@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Round 1"
+        metadata
+            x_mvote
+                kind "round"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+            item
+                id "conf::p1"
+            item
+                id "conf::p2"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card on the desk"
+        metadata
+            x_mvote
+                kind "item"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Ana"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "Ana"
+                votes "Text them:3, Card on the desk:2"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "ANA"
+        metadata
+            x_mvote
+                kind "ballot"
+                voter "ANA"
+                votes "Text them:1"
+
+view "view" as "mvote.record@1"
+    with
+        id "view"
+        title "The same voter on two ballots of one round is a warning (compared ignoring capitals): both ballots are drawn as two columns"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                question "Which ways of reminding patients should we try first?"
+                allowance "5 votes each"
+        background
+            color "#ffffff"
