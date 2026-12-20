@@ -58,6 +58,7 @@ export function createGraphFixture(profile) {
     if (profile === 'ngt.record@1') { definitions[0].metadata = { x_ngt: { kind: 'private' } }; definitions[1].metadata = { x_ngt: { kind: 'idea', by: 'Ana', clarification: 'Fewer steps', ranks: 'Ana:3, Ben:2' } }; definitions[0].members = [ref(definitions[1].id)]; }
     if (profile === 'mvote.record@1') { definitions[0].metadata = { x_mvote: { kind: 'round' } }; definitions[1].metadata = { x_mvote: { kind: 'item' } }; definitions[0].members = [ref(definitions[1].id)]; }
     if (profile === 'kano.model@1') { definitions[0].metadata = { x_kano: { kind: 'feature' } }; definitions[1].metadata = { x_kano: { kind: 'response', functional: 'like', dysfunctional: 'dislike', who: 'Ana' } }; definitions[0].members = [ref(definitions[1].id)]; }
+    if (profile === 'spag.diagram@1') { definitions[0].metadata = { x_spag: { kind: 'place' } }; definitions[1].metadata = { x_spag: { kind: 'place' } }; }
     if (profile === 'scen.board@1') { definitions[0].metadata = { x_scen: { kind: 'baseline' } }; definitions[1].metadata = { x_scen: { kind: 'assumption', label: 'Staff', value: '4 bakers' } }; definitions[0].members = [ref(definitions[1].id)]; }
     if (profile === 'dd.diamond@1') { const second = { ...definitions[1], id: 'node-3', name: 'record 2', metadata: { x_dd: { kind: 'concept' } } }; definitions[0].metadata = { x_dd: { kind: 'phase', phase: 'discover' } }; definitions[1].metadata = { x_dd: { kind: 'research', round: 'round 1' } }; definitions[0].members = [ref(definitions[1].id), ref(second.id)]; definitions.push(second); }
     if (profile === 'qfd.house@1') { const need = { ...definitions[1], id: 'node-3', name: 'need 1', metadata: { x_qfd: { kind: 'need', weight: 5, links: 'object 1:9, object 1 child:3' } } }; definitions[0].metadata = { x_qfd: { kind: 'characteristic', direction: 'up' } }; definitions[1].metadata = { x_qfd: { kind: 'characteristic', unit: 'mm' } }; definitions.push(need); }
@@ -74,6 +75,7 @@ export function createGraphFixture(profile) {
         if (source && target && (source !== target || relation.self_allowed)) { const edge = addEdge(source, target, relation.role); if (profile === 'erd.crowfoot@1') edge.properties = { source_mark: 'one', target_mark: 'zeromany' }; }
     }
     if (profile === 'qfd.house@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_qfd: { correlation: 'positive' } };
+    if (profile === 'spag.diagram@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_spag: { kind: 'step', path: 'current', order: 1 } };
     if (profile === 'smap.map@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_smap: { hypothesis: 'supplied belief' } };
     if (profile === 'dd.diamond@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_dd: { why: 'supplied reason' } };
     if (contract.projection === 'chen') {
