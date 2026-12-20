@@ -1,0 +1,36 @@
+version ddn-next-1
+
+view Stops as check.sheet@1
+    with
+        id "stops"
+        title "Why the packing line stopped"
+        projection
+            options
+                sheet "Packing line stops"
+                period "week 12"
+                check_columns "Mon, Tue, Wed, Thu, Fri"
+    element Jam as object : Label jam
+        with
+            metadata.x_check.kind category
+            metadata.x_check.group "Machine"
+            metadata.x_check.counts "Mon:3, Tue:5, Wed:1, Thu:6, Fri:2"
+    element Film as object : Film ran out
+        with
+            metadata.x_check.group "Machine"
+            metadata.x_check.note "Counted when the roll was changed"
+            metadata.x_check.counts "Mon:1, Wed:4, Thu:2, Fri:12"
+    element Belt as object : Belt slipped
+        with
+            metadata.x_check.group "Machine"
+            metadata.x_check.counts "Tue:1, Thu:1"
+    element Late as object : Boxes arrived late
+        with
+            metadata.x_check.group "People"
+            metadata.x_check.counts "Mon:2, Tue:4, Fri:21"
+    element Break as object : Long break
+        with
+            metadata.x_check.group "People"
+            metadata.x_check.counts "Wed:1, Thu:20"
+    element Other as object : Something else
+        with
+            metadata.x_check.note "Write what happened on the back"
