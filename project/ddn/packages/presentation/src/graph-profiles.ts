@@ -2453,7 +2453,7 @@ function adrLog(entries: readonly ProjectedRecord[], all: readonly LocatedRecord
 /**
  * tm.model@1 (catalogue C104): one threat model. A header band holds the checklist, the scope and the review as written. Under it the assets stand as rounded boxes at the positions and sizes the author gave
  * them (as in the spaghetti diagram; an asset with no position stands in a row under the diagram), each trust boundary is a dashed rounded region drawn around the boxes (and regions) written inside it, each data
- * flow is an arrow between the facing edges of two assets with its name (and data and protocol in a smaller line) written on the line, and a flow carries a small bar across the line for each boundary it crosses. A
+ * flow is an arrow between the facing edges of two assets with its name (and data and protocol in a smaller line) written beside the line, and a flow carries a small bar across the line for each boundary it crosses. A
  * threat is never drawn in the body: it is numbered in the order written and shown as a small numbered badge on every target it names (side by side); a table under the diagram lists every threat with all its
  * text. The assets, flows, boundaries, threats and the checks come from computeTm (the rules are in TM-RULES.md); nothing here finds a threat, claims coverage or scores a risk. Every number is a fixed constant,
  * the author's positions or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-threat-model.md. All text is drawn: what has no place in the picture
