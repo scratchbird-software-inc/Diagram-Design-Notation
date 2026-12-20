@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "The label printer jammed while the night shift was loading a new roll of labels onto the machine"
+        metadata
+            x_check
+                group "Problems with the machine itself and its supplies"
+                note "Counted each time somebody had to stop the line and open the cover to clear it"
+                counts "Early shift on Monday:3, Late shift on Monday:5, Night shift on Monday:1"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Short"
+        metadata
+            x_check
+                group "Problems with the machine itself and its supplies"
+                counts "Late shift on Monday:2"
+
+view "view" as "check.sheet@1"
+    with
+        id "view"
+        title "Long category, note, group, sheet and period texts and long column labels wrap at spaces: rows, group cells, the band and the header row grow and no text is cut"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                sheet "Reasons the packing line stopped for more than two minutes during the weekly check, written by the supervisors on each shift"
+                period "the second week of the month, from the first early shift on Monday to the last night shift on Friday"
+                check_columns "Early shift on Monday, Late shift on Monday, Night shift on Monday"
+        background
+            color "#ffffff"

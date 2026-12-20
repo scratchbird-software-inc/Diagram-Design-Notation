@@ -1,0 +1,25 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Anticonstitutionnellement"
+        metadata
+            x_check
+                group "Supercalifragilisticexpialidocious"
+                counts "Internationalisation:3, Mon:1"
+
+view "view" as "check.sheet@1"
+    with
+        id "view"
+        title "A word wider than the space is never split: the category, group and column columns are made wide enough for it"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                sheet "Long words"
+                check_columns "Internationalisation, Mon"
+        background
+            color "#ffffff"

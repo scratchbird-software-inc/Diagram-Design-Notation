@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "One to five"
+        metadata
+            x_check
+                counts "a:1, b:2, c:3, d:4, e:5"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Six to ten"
+        metadata
+            x_check
+                counts "a:6, b:7, c:8, d:9, e:10"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Eleven to fifteen"
+        metadata
+            x_check
+                counts "a:11, b:12, c:13, d:14, e:15"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Sixteen to twenty"
+        metadata
+            x_check
+                counts "a:16, b:17, c:18, d:19, e:20"
+
+view "view" as "check.sheet@1"
+    with
+        id "view"
+        title "Every count from 1 to 20 in turn: single strokes, groups of four crossed by a fifth, and the digits beside each tally"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+        projection
+            options
+                sheet "Tally marks from 1 to 20"
+                check_columns "a, b, c, d, e"
+        background
+            color "#ffffff"

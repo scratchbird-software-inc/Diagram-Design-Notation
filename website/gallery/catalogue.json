@@ -2340,6 +2340,18 @@
       "name": "1-2-4-All record",
       "summary": "Shows what each stage produced, from solo notes to the whole group, with numbered links.",
       "third": "sketch"
+    },
+    {
+      "id": "check.sheet@1",
+      "title": "Why the packing line stopped",
+      "entry": "examples/basics/182-check-sheet.ddn",
+      "view": "stops",
+      "svg": "gallery/profiles/check-sheet-1.svg",
+      "description": "check.sheet@1: a check sheet of categories against days, with tally marks, row and column totals and a grand total.",
+      "audience": "proc",
+      "name": "Check sheet",
+      "summary": "Tallies how often each thing happened on each day, with totals for every row and column.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8800,13 +8812,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-181-ooo-record.ddn.svg"
+    },
+    {
+      "id": "examples-basics-182-check-sheet.ddn",
+      "entry": "examples/basics/182-check-sheet.ddn",
+      "title": "Why the packing line stopped",
+      "views": [
+        {
+          "id": "stops",
+          "title": "Why the packing line stopped",
+          "profile": "check.sheet@1",
+          "elements": 6,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-182-check-sheet.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 195,
+    "profiles": 196,
     "sheets": 9,
-    "entries": 235,
-    "views": 547,
+    "entries": 236,
+    "views": 548,
     "audiences": 7
   },
   "audiences": [

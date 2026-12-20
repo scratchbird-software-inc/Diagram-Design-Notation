@@ -1,0 +1,34 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Label jam"
+        metadata
+            x_check
+                counts "D1:1, D2:4, D3:7, D4:3, D5:6, D6:2, D7:5, D8:1, D9:4, D10:7, D11:3, D12:6, D13:2, D14:5"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Film ran out"
+        metadata
+            x_check
+                counts "D1:0, D2:5, D3:10, D4:4, D5:9, D6:3, D7:8, D8:2, D9:7, D10:1, D11:6, D12:0, D13:5, D14:10"
+
+view "view" as "check.sheet@1"
+    with
+        id "view"
+        title "Fourteen columns: the table grows to the right; every label is drawn in full and each column and row has its total"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                sheet "Two weeks, day by day"
+                check_columns "D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14"
+        background
+            color "#ffffff"

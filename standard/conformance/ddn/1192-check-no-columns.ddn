@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Label jam"
+        metadata
+            x_check
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Film ran out"
+        metadata
+            x_check
+
+view "view" as "check.sheet@1"
+    with
+        id "view"
+        title "No column can be determined (no check_columns and no counts): a warning while drafting and an error in a review; the table has only the category and Total columns"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                sheet "Columns not decided yet"
+        background
+            color "#ffffff"

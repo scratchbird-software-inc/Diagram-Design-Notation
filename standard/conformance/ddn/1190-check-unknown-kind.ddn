@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Label jam"
+        metadata
+            x_check
+                kind "tally"
+                counts "Mon:3, Tue:1"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Film ran out"
+        metadata
+            x_check
+                kind "category"
+                counts "Wed:2"
+
+view "view" as "check.sheet@1"
+    with
+        id "view"
+        title "A kind other than category is an error; the row is still drawn as a category"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                sheet "Packing line stops"
+                period "week 12"
+                check_columns "Mon, Tue, Wed, Thu, Fri"
+        background
+            color "#ffffff"

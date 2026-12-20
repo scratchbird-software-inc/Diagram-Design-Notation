@@ -1,0 +1,28 @@
+TITLE: Check sheet
+USE FOR: How often did each kind of thing happen on each day, shift or machine?
+EXAMPLE:
+version ddn-next-1
+
+view Stops as check.sheet@1
+    with
+        projection
+            options
+                sheet "Packing line stops"
+                period "week 12"
+                check_columns "Mon, Tue, Wed"
+    element Jam as object : Label jam
+        with
+            metadata.x_check.group Machine
+            metadata.x_check.counts "Mon:3, Tue:5, Wed:1"
+    element Late as object : Boxes arrived late
+        with
+            metadata.x_check.group People
+            metadata.x_check.counts "Mon:2, Wed:6"
+    element Other as object : Something else
+NOTES:
+- Each category is an `object`. Optional `metadata.x_check.group` (rows with the same group next to each other share one group cell), `note` and `counts` (plain text).
+- `counts` reads `Label:number, Label:number`; the label is matched to a column ignoring capitals. Numbers must be whole and not negative. A row with no `counts` is a blank template row.
+- `check_columns` is the comma separated column labels, in order. Without it the columns are the labels found in the counts. Do not use the option name `columns`.
+- Counts from 1 to 20 are drawn as tally marks, larger counts as the number, zero as an empty cell. Totals are plain sums.
+- Errors: counts that do not read, a count for a column that is not on the sheet, a kind other than `category`. Warnings: no columns can be found, a repeated category or column, no category at all.
+- Left out: formulas, fractions, sorting, Pareto order, any claim that the counts are reliable.

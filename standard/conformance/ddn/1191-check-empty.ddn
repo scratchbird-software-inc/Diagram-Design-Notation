@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this sheet yet"
+
+view "view" as "check.sheet@1"
+    with
+        id "view"
+        title "A sheet with columns and no category is a warning; the band and the header row are drawn with the Total row and the caption says 0 categories"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                sheet "Packing line stops"
+                period "week 12"
+                check_columns "Mon, Tue, Wed, Thu, Fri"
+        background
+            color "#ffffff"
