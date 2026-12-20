@@ -25,7 +25,7 @@ export interface CheckRow {
     readonly total: number | undefined;
     /** The counts parts that did not read, as written. */
     readonly notRead: readonly string[];
-    /** The counts parts that read but name no column of the sheet, as written (Label:number). */
+    /** The counts parts that read but name no column of the sheet, as written. */
     readonly offSheet: readonly string[];
 }
 export interface CheckResult {
@@ -33,6 +33,8 @@ export interface CheckResult {
     readonly columns: readonly string[];
     readonly rows: readonly CheckRow[];
     /** The plain sum of each column; undefined when no number was written in the column. */
+    /** The labels of check_columns that repeat an earlier label (ignoring case), as written: they are not drawn as columns. */
+    readonly repeated: readonly string[];
     readonly columnTotals: readonly (number | undefined)[];
     /** The plain sum of everything; undefined when no number was written on the sheet. */
     readonly grand: number | undefined;
@@ -42,14 +44,14 @@ export interface CheckResult {
 const clean = (value: unknown): string => typeof value === 'string' ? value.trim() : '';
 export const same = (text: string): string => text.trim().toLowerCase().replace(/\s+/g, ' ');
 const NUMBER = /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
-export interface CheckCount { readonly label: string; readonly value: number }
+export interface CheckCount { readonly label: string; readonly value: number; /** The part as written (trimmed). */ readonly part: string }
 export interface CheckParsed { readonly counts: readonly CheckCount[]; readonly bad: readonly string[] }
 /** Parses a counts text "Label:number, Label:number": split at commas, each part split at its last colon, the label before it and the number after it. A part that is not of that form, or whose number is not a finite non-negative whole number (up to 9007199254740991), is returned in `bad` (as written) and left out. */
 export function checkParseCounts(value: unknown): CheckParsed {
     const text = clean(value), counts: CheckCount[] = [], bad: string[] = [];
     if (text) for (const raw of text.split(',')) {
         const part = raw.trim(), colon = part.lastIndexOf(':'), label = part.slice(0, colon).trim(), number = part.slice(colon + 1).trim();
-        if (colon > 0 && label && NUMBER.test(number) && Number.isSafeInteger(Number(number)) && Number(number) >= 0) counts.push({ label, value: Number(number) }); else bad.push(part);
+        if (colon > 0 && label && NUMBER.test(number) && Number.isSafeInteger(Number(number)) && Number(number) >= 0) counts.push({ label, value: Number(number), part }); else bad.push(part);
     }
     return { counts, bad };
 }
@@ -62,9 +64,9 @@ export function computeCheck(rowsIn: readonly CheckRowInput[], columnsIn?: unkno
     for (const r of rowsIn) { const kind = clean(r.kind); if (kind && kind !== CHECK_KIND) add('DDN-CHECK-KIND', 'The kind of a row must be category', r.key, true); }
     const parsed = rowsIn.map(r => checkParseCounts(r.counts));
     // The columns: the labels of check_columns when it is written (each label once), otherwise the labels of the counts in order of first appearance.
-    const written = checkParseColumns(columnsIn), columns: string[] = [], seen = new Set<string>();
+    const written = checkParseColumns(columnsIn), columns: string[] = [], repeated: string[] = [], seen = new Set<string>();
     if (written.length) {
-        for (const label of written) { const n = same(label); if (seen.has(n)) add('DDN-CHECK-DUPLICATE', `The column ${label} is written twice`); else { seen.add(n); columns.push(label); } }
+        for (const label of written) { const n = same(label); if (seen.has(n)) { repeated.push(label); add('DDN-CHECK-DUPLICATE', `The column ${label} is written twice`); } else { seen.add(n); columns.push(label); } }
     } else {
         for (const p of parsed) for (const c of p.counts) { const n = same(c.label); if (!seen.has(n)) { seen.add(n); columns.push(c.label); } }
     }
@@ -78,7 +80,7 @@ export function computeCheck(rowsIn: readonly CheckRowInput[], columnsIn?: unkno
         const unmatched = new Set<string>();
         for (const c of parsed[i]!.counts) {
             const n = same(c.label), at = index.get(n);
-            if (at === undefined) { offSheet.push(`${c.label}:${c.value}`); if (!unmatched.has(n)) { unmatched.add(n); add('DDN-CHECK-COUNTS', `Count for a column that is not on the sheet: ${c.label}`, r.key, true); } continue; }
+            if (at === undefined) { offSheet.push(c.part); if (!unmatched.has(n)) { unmatched.add(n); add('DDN-CHECK-COUNTS', `Count for a column that is not on the sheet: ${c.label}`, r.key, true); } continue; }
             if (seenHere.has(n) && !dup.has(n)) { dup.add(n); add('DDN-CHECK-DUPLICATE', `The column ${c.label} is counted twice in one row; the numbers are added`, r.key); }
             seenHere.add(n); sums[at] = (sums[at] ?? 0) + c.value;
         }
@@ -89,7 +91,7 @@ export function computeCheck(rowsIn: readonly CheckRowInput[], columnsIn?: unkno
     const all = rows.map(r => r.total).filter((v): v is number => v !== undefined);
     if (!rows.length) add('DDN-CHECK-EMPTY', 'No category is written');
     if (!columns.length) add('DDN-CHECK-COLUMNS', 'No column can be determined: write check_columns or counts', undefined, false, true);
-    return { columns, rows, columnTotals, grand: all.length ? all.reduce((a, v) => a + v, 0) : undefined, issues };
+    return { columns, rows, repeated, columnTotals, grand: all.length ? all.reduce((a, v) => a + v, 0) : undefined, issues };
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

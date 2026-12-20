@@ -41,7 +41,7 @@ function countsOf(text) {
     const counts = [], bad = [];
     if (t(text)) for (const raw of t(text).split(',')) {
         const part = raw.trim(), colon = part.lastIndexOf(':'), label = part.slice(0, colon).trim(), number = part.slice(colon + 1).trim();
-        if (colon > 0 && label && /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(number) && Number.isSafeInteger(Number(number)) && Number(number) >= 0) counts.push({label, value: Number(number)}); else bad.push(part);
+        if (colon > 0 && label && /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(number) && Number.isSafeInteger(Number(number)) && Number(number) >= 0) counts.push({label, value: Number(number), part}); else bad.push(part);
     }
     return {counts, bad};
 }
@@ -50,11 +50,11 @@ export function model(slug) {
     const c = cases.find(x => x.slug === slug), options = c.view?.projection?.options ?? {};
     const rowsIn = c.elements.filter(e => e.role === 'object').map(e => { const x = e.def.metadata.x_check; return {title: t(e.title), group: t(x.group), note: t(x.note), parsed: countsOf(x.counts)}; });
     // Section 3: the columns, the cells, the sums.
-    const written = t(options.check_columns).split(',').map(s => s.trim()).filter(Boolean), columns = [];
-    if (written.length) { for (const l of written) if (!columns.some(k => same(k) === same(l))) columns.push(l); } else for (const r of rowsIn) for (const k of r.parsed.counts) if (!columns.some(x => same(x) === same(k.label))) columns.push(k.label);
+    const written = t(options.check_columns).split(',').map(s => s.trim()).filter(Boolean), columns = [], repeated = [];
+    if (written.length) { for (const l of written) if (!columns.some(k => same(k) === same(l))) columns.push(l); else repeated.push(l); } else for (const r of rowsIn) for (const k of r.parsed.counts) if (!columns.some(x => same(x) === same(k.label))) columns.push(k.label);
     const rows = rowsIn.map(r => {
         const cells = columns.map(() => undefined), off = [];
-        for (const k of r.parsed.counts) { const at = columns.findIndex(x => same(x) === same(k.label)); if (at < 0) off.push(`${k.label}:${k.value}`); else cells[at] = (cells[at] ?? 0) + k.value; }
+        for (const k of r.parsed.counts) { const at = columns.findIndex(x => same(x) === same(k.label)); if (at < 0) off.push(k.part); else cells[at] = (cells[at] ?? 0) + k.value; }
         const any = cells.filter(v => v !== undefined);
         return {...r, cells, off, total: any.length ? any.reduce((a, b) => a + b, 0) : undefined};
     });
@@ -110,11 +110,11 @@ export function model(slug) {
     if (grand !== undefined) fr.push(text(String(grand), totalX + totalW / 2, ry + FOOT / 2 + 13 / 3, 13, 700, undefined, 'middle'));
     const totalItem = {b: [LEFT, ry, tableW, FOOT], runs: fr, shapes: ['#f1f5f9', ...columns.map(() => '#f1f5f9'), '#f1f5f9']};
     // Section 8: the parts not read, the caption.
-    const tb = ry + FOOT, extra = rows.flatMap(r => [...(r.parsed.bad.length ? wrap(`Not read, ${r.title || '-'}: ${r.parsed.bad.join('; ')}`, tableW, 11) : []), ...(r.off.length ? wrap(`Not on the sheet, ${r.title || '-'}: ${r.off.join('; ')}`, tableW, 11) : [])]);
+    const tb = ry + FOOT, extra = [...(repeated.length ? wrap(`Column written twice, drawn once: ${repeated.join('; ')}`, tableW, 11) : []), ...rows.flatMap(r => [...(r.parsed.bad.length ? wrap(`Not read, ${r.title || '-'}: ${r.parsed.bad.join('; ')}`, tableW, 11) : []), ...(r.off.length ? wrap(`Not on the sheet, ${r.title || '-'}: ${r.off.join('; ')}`, tableW, 11) : [])])];
     const extraItems = extra.length ? [{b: [LEFT, tb + 8, tableW, 14 * extra.length], runs: extra.map((l, j) => text(l, LEFT, tb + 8 + 11 + 14 * j, 11, undefined, .8))}] : [], bottom = extra.length ? tb + 8 + 14 * extra.length : tb;
     const caption = `${plural(rows.length, 'category', 'categories')}, ${plural(columns.length, 'column', 'columns')}, ${plural(grand ?? 0, 'observation', 'observations')}`;
     const captionItem = {b: [LEFT, bottom + 24, estimate(caption, 13) + 16, 28], runs: [text(caption, LEFT + 8, bottom + 24 + 19, 13, 600)], paths: [{fill: '#f8fafc', stroke: '#94a3b8', sw: 1, r: 6}]};
-    return {all: [...items, headItem, ...rowItems, ...groupItems, totalItem, ...extraItems, captionItem], columns, rows, colW, catW, groupW, totalW, tableW, bandW, heights, colTotals, grand, caption, tb, strokes};
+    return {repeated, all: [...items, headItem, ...rowItems, ...groupItems, totalItem, ...extraItems, captionItem], columns, rows, colW, catW, groupW, totalW, tableW, bandW, heights, colTotals, grand, caption, tb, strokes};
 }
 
 export function compare(slug) {
@@ -174,12 +174,12 @@ test('worked example 3, a blank template and columns read from the counts', () =
     const i = compare('check-inferred'); assert.deepEqual(i.columns, ['Mon', 'Tue', 'Wed']); assert.deepEqual(i.rows.map(r => r.cells), [[3, 2, undefined], [1, undefined, 4], [undefined, 5, undefined]]);
 });
 test('worked example 4, counts that do not fit are left out of the sums and drawn under the table', () => {
-    const o = compare('check-off-sheet'); assert.deepEqual(o.rows[0].off, ['Sat:4']); assert.equal(o.grand, 5);
+    const o = compare('check-off-sheet'); assert.deepEqual(o.rows[0].off, ['Sat: 04']); assert.equal(o.grand, 5);
     const n = compare('check-not-parsed'); assert.deepEqual(n.rows[0].parsed.bad, ['five on Tuesday', 'Wed 4']);
     const f = compare('check-fraction'); assert.deepEqual([f.rows[0].parsed.bad, f.rows[1].parsed.bad], [['Mon:2.5'], ['Wed:-1']]); assert.equal(f.grand, 5);
 });
 test('worked example 5, repeats, zero, big numbers, groups, no columns', () => {
-    assert.deepEqual(compare('check-duplicate-column').columns, ['Mon', 'Tue', 'Wed']); assert.deepEqual(compare('check-duplicate-in-row').rows[0].cells, [3, 4, undefined, undefined, undefined]);
+    const dc = compare('check-duplicate-column'); assert.deepEqual(dc.columns, ['Mon', 'Tue', 'Wed']); assert.deepEqual(dc.repeated, ['mon']); assert.ok(dc.all.some(i => i.runs.some(r => r.t === 'Column written twice, drawn once: mon'))); assert.deepEqual(compare('check-duplicate-in-row').rows[0].cells, [3, 4, undefined, undefined, undefined]);
     const z = compare('check-zero'); assert.deepEqual(z.rows.map(r => r.total), [3, 0, undefined]);
     const big = compare('check-over-20'); assert.equal(big.colW[2], Math.ceil(estimate('12345', 13)) + 12 > 56 ? Math.ceil(estimate('12345', 13)) + 12 : 56); assert.deepEqual(big.rows.map(r => r.total), [41, 12445]);
     const g = compare('check-groups'); assert.equal(g.groupW, 96); assert.equal(g.all.filter(i => i.shapes && i.shapes.length === 1).length, 4);

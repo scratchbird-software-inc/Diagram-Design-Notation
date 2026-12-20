@@ -2922,6 +2922,7 @@ function checkSheet(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
     const tableBottom = ry + FOOT;
     // The counts that did not read, and those for a column that is not on the sheet, as written, under the table.
     const extra: string[] = [];
+    if (result.repeated.length) extra.push(...wrap(`Column written twice, drawn once: ${result.repeated.join('; ')}`, tableW, SMALL));
     for (const r of rows) {
         if (r.notRead.length) extra.push(...wrap(`Not read, ${r.title || '-'}: ${r.notRead.join('; ')}`, tableW, SMALL));
         if (r.offSheet.length) extra.push(...wrap(`Not on the sheet, ${r.title || '-'}: ${r.offSheet.join('; ')}`, tableW, SMALL));
