@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/mvote.record@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "mvote.record@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/ngt.record@1",
       "dependencies": [
         "rules-common"
@@ -2481,6 +2491,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "mvote.record@1",
     "ngt.record@1",
     "affinity.record@1",
     "brain.record@1",

@@ -24,6 +24,7 @@ import { computeExp } from './exp.js';
 import { computeBrain } from './brain.js';
 import { computeAffinity } from './affinity.js';
 import { computeNgt } from './ngt.js';
+import { computeMvote } from './mvote.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
 import { computeScen } from './scen.js';
@@ -481,6 +482,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeNgt(lists.map(c => { const x = object(meta(c, 'x_ngt')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, members: membersOf(c) }; }),
             ideas.map(n => { const x = object(meta(n, 'x_ngt')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, by: x.by, clarification: x.clarification, ranks: x.ranks, members: membersOf(n) }; }),
             getPath(view.record, 'projection.options.question'), getPath(view.record, 'projection.options.ranking_scale'));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'mvote.record@1') {
+        // The kind of a round, an item and a ballot (a wrong word is an error; a missing kind is accepted), no round inside a round and no object inside an object (errors); a votes part that does not read as title:number, a number that is not finite or is negative, a vote for an item that is not in the round (errors), a ballot whose votes used exceed the number read from the allowance, a voter on two ballots or two items with one title in a round (warnings), a round with no item or no ballot (warnings); a missing question, and ballots with no allowance, are warnings while drafting and errors in a review (the checks are in mvote.ts). Nothing here picks a winner, orders an item or reads a pin as a vote.
+        const objects = nodes.filter(n => role(n) === 'object'), rounds = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeMvote(rounds.map(c => { const x = object(meta(c, 'x_mvote')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_mvote')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, voter: x.voter, votes: x.votes, members: membersOf(n) }; }),
+            getPath(view.record, 'projection.options.question'), getPath(view.record, 'projection.options.allowance'));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

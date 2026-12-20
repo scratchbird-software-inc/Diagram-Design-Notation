@@ -154448,7 +154448,7 @@
       },
       "css": false,
       "storage": "authored",
-      "meaning": "Nominal group technique record: the question the group was asked, as written. Drawn in the header band above the four phases and wrapped; never computed."
+      "meaning": "Nominal group technique record: the question the group was asked, as written. Drawn in the header band above the four phases and wrapped; never computed. The multivoting record (mvote.record@1) uses the same option for its header band."
     },
     {
       "id": "P06988",
@@ -154477,6 +154477,20 @@
       "css": false,
       "storage": "authored",
       "meaning": "Nominal group technique record: the participants as one text exactly as written. Drawn in the header band; never parsed or counted."
+    },
+    {
+      "id": "P06990",
+      "owner": "view_definition",
+      "path": "projection.options.allowance",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Multivoting record: the per-person allowance of votes as one text exactly as written, for example \"5 votes each\". Drawn in the header band as written; the first whole number found in it is read only by the check DDN-MVOTE-OVER."
     }
   ],
   "structured_properties": [
@@ -156377,6 +156391,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "mvote.record@1",
           "ngt.record@1",
           "affinity.record@1",
           "brain.record@1",
@@ -164768,6 +164783,66 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_mvote_round",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_mvote_entry",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_mvote_entry",
+      "path": "voter",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_mvote_entry",
+      "path": "votes",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -164820,13 +164895,13 @@
     }
   },
   "counts": {
-    "properties": 6989,
-    "structured_properties": 601,
+    "properties": 6990,
+    "structured_properties": 605,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 195,
+    "profiles": 196,
     "catalogue": 308
   }
 }
