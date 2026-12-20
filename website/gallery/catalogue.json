@@ -2316,6 +2316,18 @@
       "name": "Nominal group technique record",
       "summary": "Shows each person's own ideas, the combined list and everyone's numbers with plain totals.",
       "third": "sketch"
+    },
+    {
+      "id": "mvote.record@1",
+      "title": "Multivote: which reminder to try first",
+      "entry": "examples/basics/180-mvote-record.ddn",
+      "view": "session",
+      "svg": "gallery/profiles/mvote-record-1.svg",
+      "description": "mvote.record@1: the result of a multivote, with the eligible items, each voter's ballot, plain totals, votes used and a runoff round.",
+      "audience": "proc",
+      "name": "Multivoting record",
+      "summary": "Shows each voter's ballot, plain totals and votes used for every round.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -5342,14 +5354,14 @@
           "id": "bmc",
           "title": "Coffee cart / business model canvas",
           "profile": "canvas.bmc@1",
-          "elements": 18,
+          "elements": 19,
           "relations": 0
         },
         {
           "id": "lean",
           "title": "Coffee cart / lean canvas",
           "profile": "canvas.lean@1",
-          "elements": 18,
+          "elements": 19,
           "relations": 0
         }
       ],
@@ -8746,13 +8758,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-179-ngt-record.ddn.svg"
+    },
+    {
+      "id": "examples-basics-180-mvote-record.ddn",
+      "entry": "examples/basics/180-mvote-record.ddn",
+      "title": "Multivote: which reminder to try first",
+      "views": [
+        {
+          "id": "session",
+          "title": "Multivote: which reminder to try first",
+          "profile": "mvote.record@1",
+          "elements": 19,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-180-mvote-record.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 193,
+    "profiles": 194,
     "sheets": 9,
-    "entries": 233,
-    "views": 545,
+    "entries": 234,
+    "views": 546,
     "audiences": 7
   },
   "audiences": [

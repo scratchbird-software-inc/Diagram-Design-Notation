@@ -486,6 +486,7 @@ RENDERING = [
         ('rendering-brainstorm.md', 'brainstorm', 'Brainstorm record: the prompt in a header band, then the ideas as cards in rounds, in the order written, with contributor and status as written.'),
         ('rendering-affinity.md', 'affinity', 'Affinity grouping record: groups as blocks in a grid, numbered note cards stacked inside, also tags, pins that are not votes and an Ungrouped block.'),
         ('rendering-nominal-group.md', 'nominal-group', 'Nominal group technique record: private lists, the round-robin list, clarification notes and a ranking table with plain sums, no winner and no ordering by total.'),
+        ('rendering-multivote.md', 'multivote', 'Multivoting record: a table of items and ballots for each round, plain totals and votes used, no winner and no ordering by total.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
