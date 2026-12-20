@@ -2424,6 +2424,17 @@
       "name": "Decision log",
       "summary": "Keeps each design decision, why it was made, and which later decision replaced it.",
       "third": "sketch"
+    },
+    {
+      "id": "tm.model@1",
+      "title": "Web shop checkout: threat model",
+      "entry": "examples/basics/189-threat-model.ddn",
+      "view": "shop-threats",
+      "svg": "gallery/profiles/tm-model-1.svg",
+      "description": "tm.model@1: assets, data flows and trust boundaries with numbered threats, their status, mitigations and review evidence under a named checklist.",
+      "audience": "proc",
+      "name": "Threat model",
+      "summary": "Shows what could go wrong with a system, where, and what is done about each threat."
     }
   ],
   "sheets": [
@@ -8973,7 +8984,8 @@
           "relations": 3
         }
       ],
-      "svg": "gallery/corpus/examples-basics-187-quality-plan.ddn.svg"    },
+      "svg": "gallery/corpus/examples-basics-187-quality-plan.ddn.svg"
+    },
     {
       "id": "examples-basics-188-adr-log.ddn",
       "entry": "examples/basics/188-adr-log.ddn",
@@ -8988,13 +9000,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-188-adr-log.ddn.svg"
+    },
+    {
+      "id": "examples-basics-189-threat-model.ddn",
+      "entry": "examples/basics/189-threat-model.ddn",
+      "title": "Web shop checkout: threat model",
+      "views": [
+        {
+          "id": "shop-threats",
+          "title": "Web shop checkout: threat model",
+          "profile": "tm.model@1",
+          "elements": 17,
+          "relations": 7
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-189-threat-model.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 202,
+    "profiles": 203,
     "sheets": 9,
-    "entries": 242,
-    "views": 554,
+    "entries": 243,
+    "views": 555,
     "audiences": 7
   },
   "audiences": [
