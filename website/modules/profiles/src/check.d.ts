@@ -35,7 +35,7 @@ export interface CheckRow {
     readonly total: number | undefined;
     /** The counts parts that did not read, as written. */
     readonly notRead: readonly string[];
-    /** The counts parts that read but name no column of the sheet, as written (Label:number). */
+    /** The counts parts that read but name no column of the sheet, as written. */
     readonly offSheet: readonly string[];
 }
 export interface CheckResult {
@@ -43,6 +43,8 @@ export interface CheckResult {
     readonly columns: readonly string[];
     readonly rows: readonly CheckRow[];
     /** The plain sum of each column; undefined when no number was written in the column. */
+    /** The labels of check_columns that repeat an earlier label (ignoring case), as written: they are not drawn as columns. */
+    readonly repeated: readonly string[];
     readonly columnTotals: readonly (number | undefined)[];
     /** The plain sum of everything; undefined when no number was written on the sheet. */
     readonly grand: number | undefined;
@@ -51,7 +53,8 @@ export interface CheckResult {
 export declare const same: (text: string) => string;
 export interface CheckCount {
     readonly label: string;
-    readonly value: number;
+    readonly value: number; /** The part as written (trimmed). */
+    readonly part: string;
 }
 export interface CheckParsed {
     readonly counts: readonly CheckCount[];

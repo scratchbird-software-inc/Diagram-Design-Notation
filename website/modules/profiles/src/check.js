@@ -16,7 +16,7 @@ export function checkParseCounts(value) {
         for (const raw of text.split(',')) {
             const part = raw.trim(), colon = part.lastIndexOf(':'), label = part.slice(0, colon).trim(), number = part.slice(colon + 1).trim();
             if (colon > 0 && label && NUMBER.test(number) && Number.isSafeInteger(Number(number)) && Number(number) >= 0)
-                counts.push({ label, value: Number(number) });
+                counts.push({ label, value: Number(number), part });
             else
                 bad.push(part);
         }
@@ -34,12 +34,14 @@ export function computeCheck(rowsIn, columnsIn) {
     }
     const parsed = rowsIn.map(r => checkParseCounts(r.counts));
     // The columns: the labels of check_columns when it is written (each label once), otherwise the labels of the counts in order of first appearance.
-    const written = checkParseColumns(columnsIn), columns = [], seen = new Set();
+    const written = checkParseColumns(columnsIn), columns = [], repeated = [], seen = new Set();
     if (written.length) {
         for (const label of written) {
             const n = same(label);
-            if (seen.has(n))
+            if (seen.has(n)) {
+                repeated.push(label);
                 add('DDN-CHECK-DUPLICATE', `The column ${label} is written twice`);
+            }
             else {
                 seen.add(n);
                 columns.push(label);
@@ -71,7 +73,7 @@ export function computeCheck(rowsIn, columnsIn) {
         for (const c of parsed[i].counts) {
             const n = same(c.label), at = index.get(n);
             if (at === undefined) {
-                offSheet.push(`${c.label}:${c.value}`);
+                offSheet.push(c.part);
                 if (!unmatched.has(n)) {
                     unmatched.add(n);
                     add('DDN-CHECK-COUNTS', `Count for a column that is not on the sheet: ${c.label}`, r.key, true);
@@ -94,7 +96,7 @@ export function computeCheck(rowsIn, columnsIn) {
         add('DDN-CHECK-EMPTY', 'No category is written');
     if (!columns.length)
         add('DDN-CHECK-COLUMNS', 'No column can be determined: write check_columns or counts', undefined, false, true);
-    return { columns, rows, columnTotals, grand: all.length ? all.reduce((a, v) => a + v, 0) : undefined, issues };
+    return { columns, rows, repeated, columnTotals, grand: all.length ? all.reduce((a, v) => a + v, 0) : undefined, issues };
 }
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 /** "3 categories, 4 columns, 21 observations" ("1 category", "1 column", "1 observation" when the number is 1). n is the grand total (0 when nothing is counted). */

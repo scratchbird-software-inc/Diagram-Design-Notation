@@ -1,6 +1,7 @@
 import { graphNodeDimensions } from './node-dimensions.js';
 import { prepareRelationPresentation, relationCaption } from './relation-presentation.js';
 import { center, identity, finiteBounds, changed, mark, memberRecords, endEntry, resolvedText, provisionalNodes, styled, edgeLabel, graphLabelBounds, decorateEdge, planRoutes, routingScore, boundaryPoint, layoutNative, regionFrames, graphAdornments, inlineInteractions } from './graph-common.js';
+import { themeInfo } from '../../defaults/src/index.js';
 import { projectNativeGraph } from './graph-native.js';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { parseRailroad } from '../../profiles/src/railroad.js';
@@ -3386,6 +3387,8 @@ function checkSheet(entries, frame, viewProperties, view) {
     const trimmed = (v) => typeof v === 'string' ? v.trim() : '', sheet = trimmed(options.sheet), period = trimmed(options.period);
     const LEFT = 32, TOP = 64, PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, MIN_ROW = 32, BLOCK_GAP = 16, CELL_PAD = 6, FOOT = 32;
     const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // Dark theme: a drawn stroke is not recoloured by the theme as text is, so the tally strokes take the ink of the theme themselves.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), tallyInk = theme?.dark ? theme.ink : ink;
     const wrap = (text, limit, size) => {
         const lines = [];
         let current = '';
@@ -3503,7 +3506,7 @@ function checkSheet(entries, frame, viewProperties, view) {
             const start = x + (w - contentWidth(n)) / 2;
             if (tallied(n)) {
                 const x0 = start + TALLY_OVERSHOOT, y0 = ry + (height - TALLY_HEIGHT) / 2;
-                p.push(path(tallyStrokes(n, x0, y0).map(s => `M${s.x1},${s.y1}L${s.x2},${s.y2}`).join(''), 'none', ink, 1.5));
+                p.push(path(tallyStrokes(n, x0, y0).map(s => `M${s.x1},${s.y1}L${s.x2},${s.y2}`).join(''), 'none', tallyInk, 1.5));
                 p.push(label(checkNumber(n), x0 + tallyWidth(n) + 6, ry + height / 2 + SMALL / 3, SMALL, ink));
             }
             else
@@ -3540,6 +3543,8 @@ function checkSheet(entries, frame, viewProperties, view) {
     const tableBottom = ry + FOOT;
     // The counts that did not read, and those for a column that is not on the sheet, as written, under the table.
     const extra = [];
+    if (result.repeated.length)
+        extra.push(...wrap(`Column written twice, drawn once: ${result.repeated.join('; ')}`, tableW, SMALL));
     for (const r of rows) {
         if (r.notRead.length)
             extra.push(...wrap(`Not read, ${r.title || '-'}: ${r.notRead.join('; ')}`, tableW, SMALL));
