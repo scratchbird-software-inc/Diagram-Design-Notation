@@ -30,7 +30,7 @@ element "conf::o2" as "object"
 view "view" as "csf.profile@1"
     with
         id "view"
-        title "Long level names: each name in the band wraps at spaces inside a box at most 200 wide, the Current and Target cells widen for the longest word and the level name wraps above the ladder"
+        title "Six long level names: each name in the band wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line), and the level name in a cell wraps above the ladder"
         selection
             include
                 item
@@ -40,6 +40,6 @@ view "view" as "csf.profile@1"
         projection
             options
                 csf_profile "Long names"
-                csf_levels "Not started at all; Partly in place for some teams; In place and checked by someone outside the team"
+                csf_levels "Not started at all; Partly in place for some teams; In place and checked by someone outside the team; Reviewed by the audit group; Reviewed and tested by someone outside the company; Kept up to date every quarter"
         background
             color "#ffffff"
