@@ -1,0 +1,76 @@
+version ddn-next-1
+
+view Mug as qfd.house@1
+    with
+        id "mug"
+        title "A travel mug: what buyers want and what we can build"
+        projection
+            options
+                qfd_strengths "blank 0, weak 1, medium 3, strong 9"
+    element Hot as object : Keeps drinks hot
+        with
+            metadata.x_qfd.kind need
+            metadata.x_qfd.weight 5
+            metadata.x_qfd.links "Wall thickness:9, Seal force:3"
+    element Leak as object : Does not leak
+        with
+            metadata.x_qfd.kind need
+            metadata.x_qfd.weight 5
+            metadata.x_qfd.links "Seal force:9, Opening width:1, Parts that come apart:3"
+    element Holder as object : Fits a cup holder
+        with
+            metadata.x_qfd.kind need
+            metadata.x_qfd.weight 4
+            metadata.x_qfd.note "In a car"
+            metadata.x_qfd.links "Base diameter:9, Empty mass:1"
+    element Clean as object : Easy to clean
+        with
+            metadata.x_qfd.kind need
+            metadata.x_qfd.weight 3
+            metadata.x_qfd.links "Opening width:9, Parts that come apart:9, Seal force:1"
+    element Light as object : Light to carry
+        with
+            metadata.x_qfd.kind need
+            metadata.x_qfd.weight 2
+            metadata.x_qfd.links "Empty mass:9, Wall thickness:3"
+    element Wall as object : Wall thickness
+        with
+            metadata.x_qfd.kind characteristic
+            metadata.x_qfd.unit mm
+            metadata.x_qfd.direction up
+    element Seal as object : Seal force
+        with
+            metadata.x_qfd.kind characteristic
+            metadata.x_qfd.unit N
+            metadata.x_qfd.direction up
+    element Base as object : Base diameter
+        with
+            metadata.x_qfd.kind characteristic
+            metadata.x_qfd.unit mm
+            metadata.x_qfd.direction target
+    element Mouth as object : Opening width
+        with
+            metadata.x_qfd.kind characteristic
+            metadata.x_qfd.unit mm
+            metadata.x_qfd.direction up
+    element Mass as object : Empty mass
+        with
+            metadata.x_qfd.kind characteristic
+            metadata.x_qfd.unit g
+            metadata.x_qfd.direction down
+    element Parts as object : Parts that come apart
+        with
+            metadata.x_qfd.kind characteristic
+            metadata.x_qfd.direction up
+    connect Wall to Mass as assoc
+        with
+            metadata.x_qfd.correlation negative
+    connect Seal to Mouth as assoc
+        with
+            metadata.x_qfd.correlation negative
+    connect Wall to Base as assoc
+        with
+            metadata.x_qfd.correlation positive
+    connect Mouth to Parts as assoc
+        with
+            metadata.x_qfd.correlation positive

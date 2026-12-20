@@ -12159,6 +12159,9 @@
               "$ref": "#/$defs/text"
             }
           ]
+        },
+        "qfd_strengths": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12596,6 +12599,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "qfd.house@1",
             "spc.chart@1",
             "check.sheet@1",
             "ooo.record@1",
@@ -43528,6 +43532,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "qfd.house@1",
             "spc.chart@1",
             "check.sheet@1",
             "ooo.record@1",
@@ -44779,6 +44784,11 @@
                     }
                   ],
                   "x-ddn-property": "P06994",
+                  "x-ddn-storage": "authored"
+                },
+                "qfd_strengths": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06996",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48433,6 +48443,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "qfd.house@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_qfd.house@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -55550,6 +55599,11 @@
                     }
                   ],
                   "x-ddn-property": "P06994",
+                  "x-ddn-storage": "authored"
+                },
+                "qfd_strengths": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P06996",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -63113,6 +63167,9 @@
         },
         "x_spc": {
           "$ref": "#/$defs/meta_x_spc_row"
+        },
+        "x_qfd": {
+          "$ref": "#/$defs/meta_x_qfd_item"
         }
       },
       "required": [],
@@ -64231,6 +64288,9 @@
         },
         "x_spc": {
           "$ref": "#/$defs/partial_meta_x_spc_row"
+        },
+        "x_qfd": {
+          "$ref": "#/$defs/partial_meta_x_qfd_item"
         }
       },
       "required": [],
@@ -164951,6 +165011,9 @@
         },
         "x_flow": {
           "$ref": "#/$defs/meta_x_flow_relation"
+        },
+        "x_qfd": {
+          "$ref": "#/$defs/meta_x_qfd_correlation"
         }
       },
       "required": [],
@@ -165526,6 +165589,9 @@
         },
         "x_flow": {
           "$ref": "#/$defs/partial_meta_x_flow_relation"
+        },
+        "x_qfd": {
+          "$ref": "#/$defs/partial_meta_x_qfd_correlation"
         }
       },
       "required": [],
@@ -234333,6 +234399,134 @@
           ]
         },
         "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_qfd.house@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "qfd_strengths": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_qfd_item": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "links": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_qfd_item": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "links": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_qfd_correlation": {
+      "type": "object",
+      "properties": {
+        "correlation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_qfd_correlation": {
+      "type": "object",
+      "properties": {
+        "correlation": {
           "type": "string",
           "minLength": 1
         }

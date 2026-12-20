@@ -24,6 +24,7 @@ import { computeBrain, brainCaption, BRAIN_PER_ROW } from '../../profiles/src/br
 import { computeAffinity, affinityCaption, affinityCount, AFFINITY_PER_ROW } from '../../profiles/src/affinity.js';
 import { computeNgt, ngtCaption, ngtCount, ngtNumber, ngtPeople } from '../../profiles/src/ngt.js';
 import { computeOoo, oooCaption, oooStageName } from '../../profiles/src/ooo.js';
+import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
 import { computeMvote, mvoteCaption, mvoteItemCount, mvoteVoterCount, mvoteNumber } from '../../profiles/src/mvote.js';
 import { computeExp, expCaption, expKindName, expOwnerText, expMethodText, expStatusText, expDateText, expSourceText, expReasonText, expDecisionText, type ExpKind } from '../../profiles/src/exp.js';
@@ -2952,6 +2953,153 @@ function checkSheet(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
     return [...out, ...cellOut, ...extraOut, captionOut, ...noteOut];
 }
 /**
+ * qfd.house@1 (catalogue C067): one house of quality. The needs stand as rows (title, note and weight on the left), the characteristics as columns of one common width (the heading holds the direction
+ * glyph, the title, the unit and the note), the cell where a need and a characteristic meet shows the number written on the need with a ring style (1 open circle, 3 double ring, 9 filled circle;
+ * any other number is the number alone), the bottom row Importance holds the sum of weight x number over the needs, and above the headings stands the roof: a triangle whose diamond cells hold a plus or a
+ * minus for each pair of characteristics the author correlated. The cells, the importance and the checks come from computeQfd (the rules are in QFD-RULES.md). All text is drawn: a text that has no place
+ * in the house is drawn under it as written. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-qfd.md.
+ * Notes stand to the right.
+ */
+function qfdHouse(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const ends = (edge: ProjectedRecord): [ProjectedRecord, ProjectedRecord] | undefined => { const a = endEntry(edge, 0, objects, all), b = endEntry(edge, 1, objects, all); return a && b ? [a, b] : undefined; };
+    const linkEnds = edges.map(e => [e, ends(e)] as const);
+    const result = computeQfd(objects.map(n => { const x = object(metadata(n.definition.record, 'x_qfd')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, weight: x.weight, unit: x.unit, direction: x.direction, note: x.note, links: x.links }; }),
+        linkEnds.flatMap(([e, p]) => p ? [{ key: key(e), from: key(p[0]), to: key(p[1]), correlation: object(metadata(e.definition.record, 'x_qfd')).correlation }] : []), options.qfd_strengths);
+    const LEFT = 32, TOP = 64, CELL_PAD = 6, TITLE = 13, TITLE_LINE = 17, SMALL = 11, SMALL_LINE = 14, MIN_ROW = 40, FOOT = 36, GLYPH_BAND = 22, MIN_COL = 72, SYMBOL = 18, SYMBOL_GAP = 6, BLOCK_GAP = 12;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1';
+    // Dark theme: a drawn stroke is not recoloured by the theme as text is, so the symbols and glyphs take the ink of the theme themselves.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), symInk = theme?.dark ? theme.ink : ink;
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const whole = (text: string, size: number) => graphLabelBounds(text, 0, 0, size).width;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const needs = result.needs, chars = result.chars, c = chars.length;
+    const weightText = (n: (typeof needs)[number]) => n.weight !== undefined ? qfdNumber(n.weight) : n.written;
+    const cellWidth = (v: number | undefined) => v === undefined ? 0 : qfdBand(v) ? SYMBOL + SYMBOL_GAP + Math.ceil(whole(qfdNumber(v), SMALL)) : Math.ceil(whole(qfdNumber(v), TITLE));
+    // The widths: the need column, the weight column and ONE width for every characteristic column (so that the roof cells are diamonds).
+    let needW = 180;
+    for (const n of needs) needW = Math.max(needW, Math.ceil(widest(n.title, TITLE)) + 2 * CELL_PAD, Math.ceil(widest(n.note, SMALL)) + 2 * CELL_PAD);
+    const weightW = Math.max(64, Math.ceil(whole('Weight', SMALL)) + 2 * CELL_PAD, ...needs.map(n => Math.ceil(whole(weightText(n), TITLE)) + 2 * CELL_PAD));
+    let colW = MIN_COL;
+    for (const ch of chars) colW = Math.max(colW, Math.ceil(Math.max(widest(ch.title, SMALL), widest(ch.unit, SMALL), widest(ch.note, SMALL), whole(qfdNumber(ch.importance), TITLE))) + 2 * CELL_PAD);
+    for (const n of needs) for (const v of n.cells) colW = Math.max(colW, cellWidth(v) + 2 * CELL_PAD);
+    const tableW = needW + weightW + c * colW, left = frame.x + LEFT, top = frame.y + TOP, x0 = left + needW + weightW;
+    const headLines = chars.map(ch => ({ title: wrap(ch.title, colW - 2 * CELL_PAD, SMALL), unit: ch.unit ? wrap(ch.unit, colW - 2 * CELL_PAD, SMALL) : [] as string[], note: ch.note ? wrap(ch.note, colW - 2 * CELL_PAD, SMALL) : [] as string[] }));
+    const headH = CELL_PAD + GLYPH_BAND + SMALL_LINE * Math.max(1, ...headLines.map(h => h.title.length + h.unit.length + h.note.length)) + CELL_PAD;
+    const needLines = needs.map(n => ({ title: wrap(n.title, needW - 2 * CELL_PAD, TITLE), note: n.note ? wrap(n.note, needW - 2 * CELL_PAD, SMALL) : [] as string[] }));
+    const heights = needs.map((_, i) => Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * needLines[i]!.title.length + SMALL_LINE * needLines[i]!.note.length));
+    // The roof: a triangle over the columns, drawn only when at least one correlation is drawn; its diamond cell for the columns i < j is centred half way between the two column centres, (j - i) half column widths above the headings.
+    const roofH = result.roof.length ? c * colW / 2 : 0, base = top + roofH, headTop = base;
+    const centreX = (i: number) => x0 + (i + .5) * colW;
+    const roofOut: ProjectedRecord[] = [];
+    if (roofH) {
+        const prims: Primitive[] = [polygon([[x0 + c * colW / 2, top], [x0, base], [x0 + c * colW, base]], '#f8fafc', pale, 1)];
+        let d = '';
+        for (let k = 1; k < c; k++) { const t = (c - k) * colW / 2, u = k * colW / 2; d += `M${x0 + k * colW},${base}L${x0 + k * colW + t},${base - t}M${x0 + k * colW},${base}L${x0 + k * colW - u},${base - u}`; }
+        if (d) prims.push(path(d, 'none', pale, 1));
+        roofOut.push(mark(owner, view, 'qfd-roof', { x: x0, y: top, width: c * colW, height: roofH }, prims, `Roof of ${result.roof.length} correlation${result.roof.length === 1 ? '' : 's'}`));
+        for (const r of result.roof) {
+            const e = linkEnds.find(([edge]) => key(edge) === r.key)?.[0], cx = (centreX(r.i) + centreX(r.j)) / 2, cy = base - (r.j - r.i) * colW / 2;
+            const bounds = { x: cx - colW / 2, y: cy - colW / 2, width: colW, height: colW }, sign = r.sign === '+' ? `M${cx - 6},${cy}L${cx + 6},${cy}M${cx},${cy - 6}L${cx},${cy + 6}` : `M${cx - 6},${cy}L${cx + 6},${cy}`;
+            const description = `${r.sign === '+' ? 'Positive' : 'Negative'} correlation between ${chars[r.i]!.title} and ${chars[r.j]!.title}`, prims2 = [path(sign, 'none', symInk, 2.5)];
+            roofOut.push(e ? changed(e, bounds, prims2, description) : mark(owner, view, 'qfd-roof-' + r.key, bounds, prims2, description));
+        }
+    }
+    // The heading row: Need and Weight, then one heading for each characteristic with its direction glyph.
+    const cellOut: ProjectedRecord[] = [];
+    const plain = (x: number, y: number, w: number, h: number, fill = '#ffffff') => rounded({ x, y, width: w, height: h }, fill, pale, 4, 1);
+    const headPrims: Primitive[] = [plain(left, headTop, needW, headH, '#f1f5f9'), label('Need', left + CELL_PAD, headTop + CELL_PAD + GLYPH_BAND + SMALL, SMALL, ink, { 'font-weight': 700 }), plain(left + needW, headTop, weightW, headH, '#f1f5f9'), label('Weight', left + needW + weightW / 2, headTop + CELL_PAD + GLYPH_BAND + SMALL, SMALL, ink, { 'font-weight': 700, 'text-anchor': 'middle' })];
+    cellOut.push(mark(owner, view, 'qfd-head', { x: left, y: headTop, width: needW + weightW, height: headH }, headPrims, 'Columns: Need, Weight'));
+    chars.forEach((ch, k) => {
+        const x = x0 + k * colW, cx = x + colW / 2, gy = headTop + CELL_PAD + GLYPH_BAND / 2, p: Primitive[] = [plain(x, headTop, colW, headH, '#f1f5f9')];
+        if (ch.direction === 'up') p.push(path(`M${cx},${gy + 7}L${cx},${gy - 7}M${cx - 4},${gy - 3}L${cx},${gy - 7}L${cx + 4},${gy - 3}`, 'none', symInk, 2));
+        else if (ch.direction === 'down') p.push(path(`M${cx},${gy - 7}L${cx},${gy + 7}M${cx - 4},${gy + 3}L${cx},${gy + 7}L${cx + 4},${gy + 3}`, 'none', symInk, 2));
+        else if (ch.direction === 'target') p.push(oval({ x: cx - 6, y: gy - 6, width: 12, height: 12 }, 'none', symInk, 2));
+        let n = 0;
+        const put = (lines: readonly string[], extra: Record<string, number | string>) => lines.forEach(l => { if (l) p.push(label(l, cx, headTop + CELL_PAD + GLYPH_BAND + SMALL + SMALL_LINE * n, SMALL, ink, { 'text-anchor': 'middle', ...extra })); n++; });
+        put(headLines[k]!.title, { 'font-weight': 700 }); put(headLines[k]!.unit, { opacity: .75 }); put(headLines[k]!.note, { opacity: .75 });
+        const description = `Characteristic ${k + 1} of ${c}: ${ch.title}${ch.unit ? ' (' + ch.unit + ')' : ''}${ch.direction ? ', direction ' + ch.direction : ''}, importance ${qfdNumber(ch.importance)}`, e = byKey.get(ch.key);
+        const b = { x, y: headTop, width: colW, height: headH };
+        cellOut.push(e ? changed(e, b, p, description) : mark(owner, view, 'qfd-char-' + k, b, p, description));
+    });
+    // The rows.
+    let ry = headTop + headH;
+    needs.forEach((nd, i) => {
+        const height = heights[i]!, rb = { x: left, y: ry, width: tableW, height }, p: Primitive[] = [plain(left, ry, needW, height)];
+        needLines[i]!.title.forEach((l, j) => { if (l) p.push(label(l, left + CELL_PAD, ry + CELL_PAD + TITLE + TITLE_LINE * j, TITLE, ink)); });
+        needLines[i]!.note.forEach((l, j) => p.push(label(l, left + CELL_PAD, ry + CELL_PAD + TITLE_LINE * needLines[i]!.title.length + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        p.push(plain(left + needW, ry, weightW, height, '#f1f5f9'));
+        if (weightText(nd)) p.push(label(weightText(nd), left + needW + weightW / 2, ry + height / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+        chars.forEach((_, k) => {
+            const v = nd.cells[k], x = x0 + k * colW, cy = ry + height / 2;
+            p.push(plain(x, ry, colW, height));
+            if (v === undefined) return;
+            const band = qfdBand(v), num = qfdNumber(v);
+            if (!band) { p.push(label(num, x + colW / 2, cy + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle' })); return; }
+            const sx = x + (colW - cellWidth(v)) / 2, scx = sx + SYMBOL / 2, r = SYMBOL / 2 - 1;
+            if (band === 9) p.push(oval({ x: scx - r, y: cy - r, width: 2 * r, height: 2 * r }, symInk, symInk, 1.5));
+            else { p.push(oval({ x: scx - r, y: cy - r, width: 2 * r, height: 2 * r }, 'none', symInk, 1.5)); if (band === 3) p.push(oval({ x: scx - r / 2, y: cy - r / 2, width: r, height: r }, 'none', symInk, 1.5)); }
+            p.push(label(num, sx + SYMBOL + SYMBOL_GAP, cy + SMALL / 3, SMALL, ink));
+        });
+        const said = chars.map((ch, k) => nd.cells[k] === undefined ? '' : `${ch.title} ${qfdNumber(nd.cells[k]!)}`).filter(Boolean).join(', ');
+        const description = `Need ${nd.title}${weightText(nd) ? ', weight ' + weightText(nd) : ''}: ${said || 'no links'}`, e = byKey.get(nd.key);
+        cellOut.push(e ? changed(e, rb, p, description) : mark(owner, view, 'qfd-need-' + i, rb, p, description));
+        ry += height;
+    });
+    // The Importance row.
+    const fp: Primitive[] = [plain(left, ry, needW + weightW, FOOT, '#f1f5f9'), label('Importance', left + CELL_PAD, ry + FOOT / 2 + TITLE / 3, TITLE, ink, { 'font-weight': 600 })];
+    chars.forEach((ch, k) => { fp.push(plain(x0 + k * colW, ry, colW, FOOT, '#f1f5f9'), label(qfdNumber(ch.importance), x0 + k * colW + colW / 2, ry + FOOT / 2 + TITLE / 3, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700 })); });
+    cellOut.push(mark(owner, view, 'qfd-importance', { x: left, y: ry, width: tableW, height: FOOT }, fp, 'Importance: ' + (chars.map(ch => `${ch.title} ${qfdNumber(ch.importance)}`).join(', ') || 'none')));
+    const tableBottom = ry + FOOT, textLimit = Math.max(tableW, 360);
+    // The key under the table: the legend as written, the ring styles and the arithmetic.
+    const strengths = typeof options.qfd_strengths === 'string' ? options.qfd_strengths.trim() : '';
+    const keyLines = [...(strengths ? wrap('Strengths: ' + strengths, textLimit, SMALL) : []), ...wrap('Rings: 1 open circle, 3 double ring, 9 filled circle; any other number is shown as the number alone.', textLimit, SMALL), ...wrap('Importance = the sum over the needs of (weight x the number in the cell).', textLimit, SMALL)];
+    // What has no place in the house, as written.
+    const title_ = (t: string) => t || '-', extra: string[] = [];
+    for (const u of result.unplaced) extra.push(...wrap(`Not in the house, ${title_(u.title)}: kind ${u.kind || 'missing'}`, textLimit, SMALL));
+    for (const nd of needs) {
+        if (nd.notRead.length) extra.push(...wrap(`Not read, ${title_(nd.title)}: ${nd.notRead.join('; ')}`, textLimit, SMALL));
+        if (nd.offHouse.length) extra.push(...wrap(`No such characteristic, ${title_(nd.title)}: ${nd.offHouse.join('; ')}`, textLimit, SMALL));
+        if (nd.repeated.length) extra.push(...wrap(`Named twice, ${title_(nd.title)}: ${nd.repeated.join('; ')}`, textLimit, SMALL));
+    }
+    for (const ch of chars) if (ch.badDirection) extra.push(...wrap(`Direction not read, ${title_(ch.title)}: ${ch.badDirection}`, textLimit, SMALL));
+    for (const s of result.skipped) extra.push(...wrap(`Correlation not drawn, ${title_(s.a)} and ${title_(s.b)}: ${s.word || 'no word'}`, textLimit, SMALL));
+    const keyOut: ProjectedRecord[] = [];
+    const block = (id: string, lines: readonly string[], y: number, description: string) => {
+        keyOut.push(mark(owner, view, id, { x: left, y, width: textLimit, height: SMALL_LINE * lines.length }, lines.map((l, j) => label(l, left, y + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })), description));
+        return y + SMALL_LINE * lines.length;
+    };
+    let bottom = block('qfd-key', keyLines, tableBottom + BLOCK_GAP, keyLines.join(' '));
+    if (extra.length) bottom = block('qfd-extra', extra, bottom + BLOCK_GAP, extra.join(' '));
+    const right = left + Math.max(tableW, textLimit);
+    const caption = qfdCaption(needs.length, c), strip = { x: left, y: bottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    const captionOut = mark(owner, view, 'qfd-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption);
+    const noteOut: ProjectedRecord[] = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the house (text, rectangles and ellipses; other shapes are not moved).
+        const dx = b.x - note.item.bounds.x, dy = b.y - note.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...roofOut, ...cellOut, ...keyOut, captionOut, ...noteOut];
+}
+/**
  * mvote.record@1 (catalogue C033): one multivoting record. A header band holds the question and the allowance as written; under it each round stands as a block, one under the other, in the
  * order written: its heading, then a table whose rows are the items in the order written, whose columns are the ballots in the order written (the header is the voter) and whose last column
  * Total holds the plain sum of the row, and a footer row Votes used holding the plain sum of each ballot. A vote for a title that is in no item is drawn as an extra row marked "not in this round",
@@ -5363,6 +5511,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(oooRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'spc.chart@1')
         return { entries: resolvedText(spcChart(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'qfd.house@1')
+        return { entries: resolvedText(qfdHouse(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'check.sheet@1')
         return { entries: resolvedText(checkSheet(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')

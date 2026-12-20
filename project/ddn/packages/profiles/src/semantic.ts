@@ -26,6 +26,7 @@ import { computeAffinity } from './affinity.js';
 import { computeNgt } from './ngt.js';
 import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
+import { computeQfd } from './qfd.js';
 import { computeOoo } from './ooo.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
@@ -499,6 +500,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const rows = nodes.filter(n => role(n) === 'object');
         const found = computeCheck(rows.map(n => { const x = object(meta(n, 'x_check')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, group: x.group, note: x.note, counts: x.counts }; }), getPath(view.record, 'projection.options.check_columns'));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'qfd.house@1') {
+        // The kind of each object (a wrong word is an error; a missing kind is a warning while drafting), the weight of a need (a wrong one is an error, a missing one a warning while drafting), the links of a need (unread parts and titles that match no characteristic are errors), the direction and the roof correlations (wrong words, a need at an end and a characteristic correlated with itself are errors), repeated titles, repeated pairs and empty houses (warnings), and a missing qfd_strengths legend (a warning while drafting); the checks are in qfd.ts. Nothing here ranks a characteristic or decides a trade-off.
+        const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n] as const));
+        const mine = links.filter(l => role(l.item) === 'assoc' && byKey.has(key(l.from)) && byKey.has(key(l.to)));
+        const found = computeQfd(objects.map(n => { const x = object(meta(n, 'x_qfd')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, weight: x.weight, unit: x.unit, direction: x.direction, note: x.note, links: x.links }; }),
+            mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to), correlation: object(meta(l.item, 'x_qfd')).correlation })), getPath(view.record, 'projection.options.qfd_strengths'));
+        const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'mvote.record@1') {
