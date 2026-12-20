@@ -1,0 +1,483 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Station 1"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Station 2"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Station 3"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Station 4"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Station 5"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "Station 6"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p7" as "object"
+    with
+        id "conf::p7"
+        title "Station 7"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p8" as "object"
+    with
+        id "conf::p8"
+        title "Station 8"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p9" as "object"
+    with
+        id "conf::p9"
+        title "Station 9"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p10" as "object"
+    with
+        id "conf::p10"
+        title "Station 10"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p11" as "object"
+    with
+        id "conf::p11"
+        title "Station 11"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::p12" as "object"
+    with
+        id "conf::p12"
+        title "Station 12"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::c1" as "assoc"
+    with
+        id "conf::c1"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 1
+
+relation "conf::c2" as "assoc"
+    with
+        id "conf::c2"
+        endpoints
+            item
+                definition
+                    id "conf::p2"
+            item
+                definition
+                    id "conf::p3"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 2
+
+relation "conf::c3" as "assoc"
+    with
+        id "conf::c3"
+        endpoints
+            item
+                definition
+                    id "conf::p3"
+            item
+                definition
+                    id "conf::p4"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 3
+
+relation "conf::c4" as "assoc"
+    with
+        id "conf::c4"
+        endpoints
+            item
+                definition
+                    id "conf::p4"
+            item
+                definition
+                    id "conf::p5"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 4
+
+relation "conf::c5" as "assoc"
+    with
+        id "conf::c5"
+        endpoints
+            item
+                definition
+                    id "conf::p5"
+            item
+                definition
+                    id "conf::p6"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 5
+
+relation "conf::c6" as "assoc"
+    with
+        id "conf::c6"
+        endpoints
+            item
+                definition
+                    id "conf::p6"
+            item
+                definition
+                    id "conf::p7"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 6
+
+relation "conf::c7" as "assoc"
+    with
+        id "conf::c7"
+        endpoints
+            item
+                definition
+                    id "conf::p7"
+            item
+                definition
+                    id "conf::p8"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 7
+
+relation "conf::c8" as "assoc"
+    with
+        id "conf::c8"
+        endpoints
+            item
+                definition
+                    id "conf::p8"
+            item
+                definition
+                    id "conf::p9"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 8
+
+relation "conf::c9" as "assoc"
+    with
+        id "conf::c9"
+        endpoints
+            item
+                definition
+                    id "conf::p9"
+            item
+                definition
+                    id "conf::p10"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 9
+
+relation "conf::c10" as "assoc"
+    with
+        id "conf::c10"
+        endpoints
+            item
+                definition
+                    id "conf::p10"
+            item
+                definition
+                    id "conf::p11"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 10
+
+relation "conf::c11" as "assoc"
+    with
+        id "conf::c11"
+        endpoints
+            item
+                definition
+                    id "conf::p11"
+            item
+                definition
+                    id "conf::p12"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 11
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::p6"
+        metadata
+            x_spag
+                kind "step"
+                path "short"
+                order 1
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::p6"
+            item
+                definition
+                    id "conf::p7"
+        metadata
+            x_spag
+                kind "step"
+                path "short"
+                order 2
+
+relation "conf::d3" as "assoc"
+    with
+        id "conf::d3"
+        endpoints
+            item
+                definition
+                    id "conf::p7"
+            item
+                definition
+                    id "conf::p12"
+        metadata
+            x_spag
+                kind "step"
+                path "short"
+                order 3
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "Twelve places in a grid of four by three and a path through all of them (11 steps) with a second alternative of 3 steps"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::p8"
+                item
+                    id "conf::p9"
+                item
+                    id "conf::p10"
+                item
+                    id "conf::p11"
+                item
+                    id "conf::p12"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::c8"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::c10"
+                item
+                    id "conf::c11"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::p1" named "appearance:p1"
+        with
+            id "appearance:p1"
+            position
+                x 40
+                y 40
+            pinned true
+
+    use "conf::p2" named "appearance:p2"
+        with
+            id "appearance:p2"
+            position
+                x 240
+                y 40
+            pinned true
+
+    use "conf::p3" named "appearance:p3"
+        with
+            id "appearance:p3"
+            position
+                x 440
+                y 40
+            pinned true
+
+    use "conf::p4" named "appearance:p4"
+        with
+            id "appearance:p4"
+            position
+                x 640
+                y 40
+            pinned true
+
+    use "conf::p5" named "appearance:p5"
+        with
+            id "appearance:p5"
+            position
+                x 40
+                y 170
+            pinned true
+
+    use "conf::p6" named "appearance:p6"
+        with
+            id "appearance:p6"
+            position
+                x 240
+                y 170
+            pinned true
+
+    use "conf::p7" named "appearance:p7"
+        with
+            id "appearance:p7"
+            position
+                x 440
+                y 170
+            pinned true
+
+    use "conf::p8" named "appearance:p8"
+        with
+            id "appearance:p8"
+            position
+                x 640
+                y 170
+            pinned true
+
+    use "conf::p9" named "appearance:p9"
+        with
+            id "appearance:p9"
+            position
+                x 40
+                y 300
+            pinned true
+
+    use "conf::p10" named "appearance:p10"
+        with
+            id "appearance:p10"
+            position
+                x 240
+                y 300
+            pinned true
+
+    use "conf::p11" named "appearance:p11"
+        with
+            id "appearance:p11"
+            position
+                x 440
+                y 300
+            pinned true
+
+    use "conf::p12" named "appearance:p12"
+        with
+            id "appearance:p12"
+            position
+                x 640
+                y 300
+            pinned true

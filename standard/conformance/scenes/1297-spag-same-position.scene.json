@@ -1,0 +1,759 @@
+{
+ "case": "1297-spag-same-position",
+ "title": "Two places at the same centre (the second has no title, so no text lies over text): the step between them cannot be drawn and is written under the table, and its length is zero",
+ "rules": [
+  "rendering-spaghetti"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1905.65,
+    "height": 583
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1905.65,
+      "height": 583
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / spag.diagram@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Two places at the same centre (the second has no title, so no text lies over text): the step between them cannot be drawn and is written under the table, and its length is zero",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,553H1885.65",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "spag.diagram@1",
+       "x": 20,
+       "y": 571,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 532,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Floor plan of the pack room, 20 drawing units to the metre.",
+       "x": 32,
+       "y": 76,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "opacity": 0.8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 87,
+    "width": 532,
+    "height": 200
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38,87H558Q564,87 564,93V281Q564,287 558,287H38Q32,287 32,281V93Q32,87 38,87Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::a",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 103,
+    "width": 140,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M54,103H182Q188,103 188,109V153Q188,159 182,159H54Q48,159 48,153V109Q48,103 54,103Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Dock",
+       "x": 118,
+       "y": 134.5,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::b",
+   "layer": "content",
+   "bounds": {
+    "x": 48,
+    "y": 103,
+    "width": 140,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M54,103H182Q188,103 188,109V153Q188,159 182,159H54Q48,159 48,153V109Q48,103 54,103Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c",
+   "layer": "content",
+   "bounds": {
+    "x": 408,
+    "y": 203,
+    "width": 140,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M414,203H542Q548,203 548,209V253Q548,259 542,259H414Q408,259 408,253V209Q408,203 414,203Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Bench",
+       "x": 478,
+       "y": 234.5,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::s2",
+   "layer": "relations",
+   "bounds": {
+    "x": 188,
+    "y": 150.444,
+    "width": 220,
+    "height": 61.111
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M188,150.444L398.365,208.879",
+     "paint": {
+      "fill": "none",
+      "stroke": "#337DB7",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M408,211.556L397.294,212.733L399.435,205.025Z",
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#337DB7",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 289,
+      "y": 172,
+      "width": 18,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#337DB7",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2",
+       "x": 298,
+       "y": 184.5,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 303,
+    "width": 532,
+    "height": 50
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M32,312L58,312",
+     "paint": {
+      "fill": "none",
+      "stroke": "#337DB7",
+      "stroke-width": 2
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M68,312L58,308L58,316Z",
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#337DB7",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "current",
+       "x": 78,
+       "y": 314,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The number on a line is the order of the step in its alternative. Steps between",
+       "x": 32,
+       "y": 336,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.8
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "the same two places are drawn side by side.",
+       "x": 32,
+       "y": 350,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 369,
+    "width": 306,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,369H148Q152,369 152,373V393Q152,397 148,397H36Q32,397 32,393V373Q32,369 36,369Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Alternative",
+       "x": 38,
+       "y": 386.667,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,369H204Q208,369 208,373V393Q208,397 204,397H156Q152,397 152,393V373Q152,369 156,369Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Steps",
+       "x": 202,
+       "y": 386.667,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 700,
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M212,369H265Q269,369 269,373V393Q269,397 265,397H212Q208,397 208,393V373Q208,369 212,369Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Places",
+       "x": 263,
+       "y": 386.667,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 700,
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M273,369H334Q338,369 338,373V393Q338,397 334,397H273Q269,397 269,393V373Q269,369 273,369Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Length",
+       "x": 332,
+       "y": 386.667,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 700,
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M36,397H148Q152,397 152,401V421Q152,425 148,425H36Q32,425 32,421V401Q32,397 36,397Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "current",
+       "x": 38,
+       "y": 414,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,397H204Q208,397 208,401V421Q208,425 204,425H156Q152,425 152,421V401Q152,397 156,397Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2",
+       "x": 202,
+       "y": 415,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M212,397H265Q269,397 269,401V421Q269,425 265,425H212Q208,425 208,421V401Q208,397 212,397Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "3",
+       "x": 263,
+       "y": 415,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M273,397H334Q338,397 338,401V421Q338,425 334,425H273Q269,425 269,421V401Q269,397 273,397Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "18.68 m",
+       "x": 332,
+       "y": 415,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "text-anchor": "end"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 441,
+    "width": 532,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Step 1 of current joins two places at the same position and is not drawn: Dock to",
+       "x": 32,
+       "y": 452,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.8
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "-",
+       "x": 32,
+       "y": 466,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 493,
+    "width": 261.9,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38,493H287.9Q293.9,493 293.9,499V515Q293.9,521 287.9,521H38Q32,521 32,515V499Q32,493 38,493Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "3 places, 1 alternative, 2 steps",
+       "x": 40,
+       "y": 512,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

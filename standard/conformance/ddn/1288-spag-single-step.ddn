@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Dock"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Store"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 1
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "An alternative with a single step: 1 step, 2 places, one length"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::s1"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 60
+                y 60
+            pinned true
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 460
+                y 160
+            pinned true

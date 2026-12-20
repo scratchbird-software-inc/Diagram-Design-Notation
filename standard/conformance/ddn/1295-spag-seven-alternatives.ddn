@@ -1,0 +1,213 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Dock"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Store"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Bench"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Ship"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::t0" as "assoc"
+    with
+        id "conf::t0"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "a1"
+                order 1
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_spag
+                kind "step"
+                path "a2"
+                order 1
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_spag
+                kind "step"
+                path "a3"
+                order 1
+
+relation "conf::t3" as "assoc"
+    with
+        id "conf::t3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_spag
+                kind "step"
+                path "a4"
+                order 1
+
+relation "conf::t4" as "assoc"
+    with
+        id "conf::t4"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_spag
+                kind "step"
+                path "a5"
+                order 1
+
+relation "conf::t5" as "assoc"
+    with
+        id "conf::t5"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_spag
+                kind "step"
+                path "a6"
+                order 1
+
+relation "conf::t6" as "assoc"
+    with
+        id "conf::t6"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "a7"
+                order 1
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "Seven alternatives: the seventh starts the sequence of six styles again (solid, in the first colour)"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::t0"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 40
+                y 40
+            pinned true
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 420
+                y 40
+            pinned true
+
+    use "conf::c" named "appearance:c"
+        with
+            id "appearance:c"
+            position
+                x 40
+                y 260
+            pinned true
+
+    use "conf::d" named "appearance:d"
+        with
+            id "appearance:d"
+            position
+                x 420
+                y 260
+            pinned true

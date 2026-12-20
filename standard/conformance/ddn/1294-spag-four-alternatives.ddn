@@ -1,0 +1,231 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Dock"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Store"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Bench"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Ship"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::s0a" as "assoc"
+    with
+        id "conf::s0a"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "one"
+                order 1
+
+relation "conf::s0b" as "assoc"
+    with
+        id "conf::s0b"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_spag
+                kind "step"
+                path "one"
+                order 2
+
+relation "conf::s1a" as "assoc"
+    with
+        id "conf::s1a"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_spag
+                kind "step"
+                path "two"
+                order 1
+
+relation "conf::s1b" as "assoc"
+    with
+        id "conf::s1b"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_spag
+                kind "step"
+                path "two"
+                order 2
+
+relation "conf::s2a" as "assoc"
+    with
+        id "conf::s2a"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_spag
+                kind "step"
+                path "three"
+                order 1
+
+relation "conf::s2b" as "assoc"
+    with
+        id "conf::s2b"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_spag
+                kind "step"
+                path "three"
+                order 2
+
+relation "conf::s3a" as "assoc"
+    with
+        id "conf::s3a"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "four"
+                order 1
+
+relation "conf::s3b" as "assoc"
+    with
+        id "conf::s3b"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_spag
+                kind "step"
+                path "four"
+                order 2
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "Four alternatives between the same places: each takes the next line style and colour of the fixed sequence (solid, dashed, dotted, dash-dot), the legend and the table list them in the order written"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::s0a"
+                item
+                    id "conf::s0b"
+                item
+                    id "conf::s1a"
+                item
+                    id "conf::s1b"
+                item
+                    id "conf::s2a"
+                item
+                    id "conf::s2b"
+                item
+                    id "conf::s3a"
+                item
+                    id "conf::s3b"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 40
+                y 40
+            pinned true
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 420
+                y 40
+            pinned true
+
+    use "conf::c" named "appearance:c"
+        with
+            id "appearance:c"
+            position
+                x 40
+                y 260
+            pinned true
+
+    use "conf::d" named "appearance:d"
+        with
+            id "appearance:d"
+            position
+                x 420
+                y 260
+            pinned true

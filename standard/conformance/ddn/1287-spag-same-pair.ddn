@@ -1,0 +1,129 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Dock"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Store"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 1
+
+relation "conf::s2" as "assoc"
+    with
+        id "conf::s2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_spag
+                kind "step"
+                path "current"
+                order 2
+
+relation "conf::s3" as "assoc"
+    with
+        id "conf::s3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "proposed"
+                order 1
+
+relation "conf::s4" as "assoc"
+    with
+        id "conf::s4"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_spag
+                kind "step"
+                path "proposed"
+                order 2
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "Four steps between the same two places in both directions, two alternatives: the lines are drawn side by side, 20 drawing units apart (offsets -30, -10, 10 and 30 across the line), in the order written"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 60
+                y 120
+            pinned true
+            size
+                width 140
+                height 120
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 460
+                y 120
+            pinned true
+            size
+                width 140
+                height 120

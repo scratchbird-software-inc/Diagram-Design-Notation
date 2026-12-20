@@ -1,0 +1,108 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Receiving and quarantine area for incoming goods from suppliers"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Internationalisation"
+        metadata
+            x_spag
+                kind "place"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Dispatch"
+        metadata
+            x_spag
+                kind "place"
+
+relation "conf::s1" as "assoc"
+    with
+        id "conf::s1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_spag
+                kind "step"
+                path "The current route used before the March layout change, measured on a Tuesday"
+                order 1
+
+relation "conf::s2" as "assoc"
+    with
+        id "conf::s2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_spag
+                kind "step"
+                path "The current route used before the March layout change, measured on a Tuesday"
+                order 2
+
+view "view" as "spag.diagram@1"
+    with
+        id "view"
+        title "Long place names wrap at spaces inside the box, the box grows taller about its centre (and wider when a word is wider than the box); a long alternative name wraps in the legend and in the table; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                spag_scale 0.05
+                spag_unit "m"
+                spag_note "Floor plan of the pack room, 20 drawing units to the metre."
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 40
+                y 60
+            pinned true
+
+    use "conf::b" named "appearance:b"
+        with
+            id "appearance:b"
+            position
+                x 420
+                y 60
+            pinned true
+            size
+                width 140
+                height 56
+
+    use "conf::c" named "appearance:c"
+        with
+            id "appearance:c"
+            position
+                x 240
+                y 280
+            pinned true
