@@ -154533,6 +154533,41 @@
       "css": false,
       "storage": "authored",
       "meaning": "Check sheet: the column labels in order as one comma-separated text exactly as written, for example \"Mon, Tue, Wed\"; never read as dates or numbers. When absent the columns are the labels of the counts of the rows in order of first appearance. (The option named columns belongs to another meaning.)"
+    },
+    {
+      "id": "P06995",
+      "owner": "view_definition",
+      "path": "projection.options.unit",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Control chart: the label of the vertical axis of the individuals chart, for example mm, shown as written. Never computed."
+    },
+    {
+      "id": "P06994",
+      "owner": "view_definition",
+      "path": "projection.options.spc_baseline",
+      "schema": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/number"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Control chart: how many of the FIRST valid points form the baseline from which the mean and the limits are computed, a whole number of at least 2. When absent the baseline is all valid points; it is never chosen for the author. (The option named baseline belongs to the chart axes.)"
     }
   ],
   "structured_properties": [
@@ -156433,6 +156468,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "spc.chart@1",
           "check.sheet@1",
           "ooo.record@1",
           "mvote.record@1",
@@ -165022,6 +165058,65 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_spc_row",
+      "path": "label",
+      "type": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_spc_row",
+      "path": "value",
+      "type": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_spc_row",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -165074,13 +165169,13 @@
     }
   },
   "counts": {
-    "properties": 6993,
-    "structured_properties": 614,
+    "properties": 6995,
+    "structured_properties": 617,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 198,
+    "profiles": 199,
     "catalogue": 308
   }
 }

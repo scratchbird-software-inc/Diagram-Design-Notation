@@ -1,0 +1,89 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Reading 1"
+        metadata
+            x_spc
+                label "1"
+                value 10
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Reading 2"
+        metadata
+            x_spc
+                label "2"
+                value 11
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Reading 3"
+        metadata
+            x_spc
+                label "3"
+                value 9
+                note "New operator"
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Reading 4"
+        metadata
+            x_spc
+                label "4"
+                value 10
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Reading 5"
+        metadata
+            x_spc
+                label "5"
+                value 14
+                note "Tool changed before this reading, then checked twice by the supervisor on the late shift"
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "Reading 6"
+        metadata
+            x_spc
+                label "6"
+                value 10
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "The limits come from the first four readings"
+
+view "view" as "spc.chart@1"
+    with
+        id "view"
+        title "The notes of points are written under the caption with the label of their point; a note element stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::n1"
+        projection
+            options
+                unit "mm"
+                spc_baseline 4
+        background
+            color "#ffffff"

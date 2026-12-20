@@ -1,0 +1,100 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Reading 1"
+        metadata
+            x_spc
+                label "1"
+                value 10
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Reading 2"
+        metadata
+            x_spc
+                label "2"
+                value 11
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Reading 3"
+        metadata
+            x_spc
+                label "3"
+                value "abc"
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Reading 4"
+        metadata
+            x_spc
+                label "4"
+                value 9
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Reading 5"
+        metadata
+            x_spc
+                label "5"
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "Reading 6"
+        metadata
+            x_spc
+                label "6"
+                value 10.5
+
+element "conf::p7" as "object"
+    with
+        id "conf::p7"
+        title "Reading 7"
+        metadata
+            x_spc
+                label "7"
+                value 10.2
+
+element "conf::p8" as "object"
+    with
+        id "conf::p8"
+        title "Reading 8"
+        metadata
+            x_spc
+                label "8"
+                value 9.8
+
+view "view" as "spc.chart@1"
+    with
+        id "view"
+        title "A missing value (point 5) and a value that is not a number (point 3, written abc) are not plotted: the line breaks, nothing is interpolated, both are skipped by every computation, the moving range 4 to 6 spans the gap, and both are written under the chart"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::p8"
+        projection
+            options
+                unit "mm"
+        background
+            color "#ffffff"

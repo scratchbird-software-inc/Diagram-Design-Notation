@@ -1,0 +1,20 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this chart yet"
+
+view "view" as "spc.chart@1"
+    with
+        id "view"
+        title "A chart with no points is a warning: the empty plot says No points written and the caption says 0 points"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                unit "mm"
+        background
+            color "#ffffff"

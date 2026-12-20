@@ -488,6 +488,7 @@ RENDERING = [
         ('rendering-nominal-group.md', 'nominal-group', 'Nominal group technique record: private lists, the round-robin list, clarification notes and a ranking table with plain sums, no winner and no ordering by total.'),
         ('rendering-one-two-four-all.md', 'one-two-four-all', '1-2-4-All record: a header band, four stage columns in a fixed order, numbered links from earlier to later entries and a numbered list, with no ranking and no participation claim.'),
         ('rendering-check-sheet.md', 'check-sheet', 'Check sheet: a header band, a table of categories against columns with tally marks, row and column totals and a caption, with no sorting and no reliability claim.'),
+        ('rendering-control-chart.md', 'control-chart', 'Control chart: an individuals chart with X-bar, UCL and LCL from a baseline and a moving-range chart with its mean, computed by fixed formulas, with no rule suites and no verdict on control.'),
         ('rendering-multivote.md', 'multivote', 'Multivoting record: a table of items and ballots for each round, plain totals and votes used, no winner and no ordering by total.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),

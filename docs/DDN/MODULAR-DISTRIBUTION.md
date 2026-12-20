@@ -1,12 +1,12 @@
 # Modular DDN distribution
 
-DDN has three delivery forms with the same `ddn-next-1` language, versioned defaults and 198 bounded profiles:
+DDN has three delivery forms with the same `ddn-next-1` language, versioned defaults and 199 bounded profiles:
 
 | Form | Use |
 | --- | --- |
 | Modular folder | Website hosting, embedding, or direct offline use. Shared code loads once; optional diagram families load when required. |
 | Native single-file HTML | Four native profiles embedded in each utility. |
-| Complete single-file HTML | All 198 profiles embedded for portability. |
+| Complete single-file HTML | All 199 profiles embedded for portability. |
 
 The [download page](../../website/download/index.html) includes the modular ZIP. Extract it before opening `viewer.html`, `designer.html` or `verifier.html`; keep the directory intact. The loader uses ordinary local scripts, so no server, CDN, import map or network font service is required. Local document includes and assets must still be supplied by the user/host.
 

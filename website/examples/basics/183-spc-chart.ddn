@@ -1,0 +1,92 @@
+version ddn-next-1
+
+view Shafts as spc.chart@1
+    with
+        id "shafts"
+        title "Shaft diameter, one reading each hour"
+        projection
+            options
+                unit "mm"
+                spc_baseline 12
+    element P1 as object : Reading 1
+        with
+            metadata.x_spc.label "1"
+            metadata.x_spc.value 10.2
+    element P2 as object : Reading 2
+        with
+            metadata.x_spc.label "2"
+            metadata.x_spc.value 9.8
+    element P3 as object : Reading 3
+        with
+            metadata.x_spc.label "3"
+            metadata.x_spc.value 10.5
+    element P4 as object : Reading 4
+        with
+            metadata.x_spc.label "4"
+            metadata.x_spc.value 10.1
+    element P5 as object : Reading 5
+        with
+            metadata.x_spc.label "5"
+            metadata.x_spc.value 9.7
+    element P6 as object : Reading 6
+        with
+            metadata.x_spc.label "6"
+            metadata.x_spc.value 10.3
+    element P7 as object : Reading 7
+        with
+            metadata.x_spc.label "7"
+            metadata.x_spc.value 10.0
+    element P8 as object : Reading 8
+        with
+            metadata.x_spc.label "8"
+            metadata.x_spc.value 10.4
+    element P9 as object : Reading 9
+        with
+            metadata.x_spc.label "9"
+            metadata.x_spc.value 9.9
+    element P10 as object : Reading 10
+        with
+            metadata.x_spc.label "10"
+            metadata.x_spc.value 10.2
+    element P11 as object : Reading 11
+        with
+            metadata.x_spc.label "11"
+            metadata.x_spc.value 9.6
+    element P12 as object : Reading 12
+        with
+            metadata.x_spc.label "12"
+            metadata.x_spc.value 10.1
+    element P13 as object : Reading 13
+        with
+            metadata.x_spc.label "13"
+            metadata.x_spc.value 10.3
+    element P14 as object : Reading 14
+        with
+            metadata.x_spc.label "14"
+            metadata.x_spc.value 11.9
+            metadata.x_spc.note "New cutting tool fitted before this reading"
+    element P15 as object : Reading 15
+        with
+            metadata.x_spc.label "15"
+            metadata.x_spc.value 10.2
+    element P16 as object : Reading 16
+        with
+            metadata.x_spc.label "16"
+            metadata.x_spc.value 10.0
+    element P17 as object : Reading 17
+        with
+            metadata.x_spc.label "17"
+            metadata.x_spc.value 9.8
+    element P18 as object : Reading 18
+        with
+            metadata.x_spc.label "18"
+            metadata.x_spc.value 10.1
+    element P19 as object : Reading 19
+        with
+            metadata.x_spc.label "19"
+            metadata.x_spc.value 8.3
+            metadata.x_spc.note "Gauge re-zeroed after this reading"
+    element P20 as object : Reading 20
+        with
+            metadata.x_spc.label "20"
+            metadata.x_spc.value 10.2
