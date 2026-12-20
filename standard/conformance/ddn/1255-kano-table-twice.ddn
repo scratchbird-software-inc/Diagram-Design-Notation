@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Offline"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f1r1"
+            item
+                id "conf::f1r2"
+            item
+                id "conf::f1r3"
+
+element "conf::f1r1" as "object"
+    with
+        id "conf::f1r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f1r2" as "object"
+    with
+        id "conf::f1r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f1r3" as "object"
+    with
+        id "conf::f1r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "A cell written twice with different categories is an error: the first one written is kept and the second is written under the picture; a cell written twice with the same category is not an error"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f1r1"
+                item
+                    id "conf::f1r2"
+                item
+                    id "conf::f1r3"
+        projection
+            options
+                kano_table "like/dislike=one-dimensional, like/neutral=attractive, like/dislike=must-be, like/neutral=attractive"
+        background
+            color "#ffffff"

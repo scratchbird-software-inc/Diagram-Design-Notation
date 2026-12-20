@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Offline"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f1r1"
+            item
+                id "conf::f1r2"
+            item
+                id "conf::f1r3"
+
+element "conf::f1r1" as "object"
+    with
+        id "conf::f1r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f1r2" as "object"
+    with
+        id "conf::f1r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "tolerate"
+
+element "conf::f1r3" as "object"
+    with
+        id "conf::f1r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f2" as "container"
+    with
+        id "conf::f2"
+        title "Voice input"
+        metadata
+            x_kano
+                kind "feature"
+        members
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "A feature with no response is a warning: no bar, the six counts as zeros, the text no responses and 0 responses"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f1r1"
+                item
+                    id "conf::f1r2"
+                item
+                    id "conf::f1r3"
+                item
+                    id "conf::f2"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"

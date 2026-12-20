@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Offline"
+        metadata
+            x_kano
+                kind "group"
+        members
+            item
+                id "conf::r1"
+            item
+                id "conf::r2"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "A wish"
+        metadata
+            x_kano
+                kind "wish"
+                functional "like"
+                dysfunctional "dislike"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "An unknown kind is an error: an object of another kind is not counted and is written under the panels with its kind word; a container of another kind is still drawn as a feature with Kind not read under its name"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"

@@ -2376,6 +2376,18 @@
       "name": "House of quality",
       "summary": "Links what customers want to what we can build, and adds up the importance of each feature.",
       "third": "sketch"
+    },
+    {
+      "id": "kano.model@1",
+      "title": "Shopping list app: which features do people want",
+      "entry": "examples/basics/185-kano-model.ddn",
+      "view": "survey",
+      "svg": "gallery/profiles/kano-model-1.svg",
+      "description": "kano.model@1: a Kano model record with the author's classification table as a grid and, for each feature, a stacked bar of responses in six categories.",
+      "audience": "proc",
+      "name": "Kano model",
+      "summary": "Counts what people said about each feature and sorts the answers with your own table.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8881,13 +8893,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-184-qfd-house.ddn.svg"
+    },
+    {
+      "id": "examples-basics-185-kano-model.ddn",
+      "entry": "examples/basics/185-kano-model.ddn",
+      "title": "Shopping list app: which features do people want",
+      "views": [
+        {
+          "id": "survey",
+          "title": "Shopping list app: which features do people want",
+          "profile": "kano.model@1",
+          "elements": 46,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-185-kano-model.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 198,
+    "profiles": 199,
     "sheets": 9,
-    "entries": 238,
-    "views": 550,
+    "entries": 239,
+    "views": 551,
     "audiences": 7
   },
   "audiences": [

@@ -1,0 +1,50 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Offline"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f1r1"
+            item
+                id "conf::f1r2"
+
+element "conf::f1r1" as "object"
+    with
+        id "conf::f1r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f1r2" as "object"
+    with
+        id "conf::f1r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "A table part with an answer word that is not one of the five (and a capital letter, which is not lowercase) is an error and is written under the picture as written"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f1r1"
+                item
+                    id "conf::f1r2"
+        projection
+            options
+                kano_table "like/dislike=one-dimensional, like/hate=must-be, Like/like=questionable"
+        background
+            color "#ffffff"

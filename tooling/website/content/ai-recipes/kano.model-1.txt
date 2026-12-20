@@ -1,0 +1,31 @@
+TITLE: Kano model
+USE FOR: Which features do people expect, want more of, or not care about, counted from their paired answers?
+EXAMPLE:
+version ddn-next-1
+
+view Survey as kano.model@1
+    with
+        title "Shopping list app"
+        projection
+            options
+                kano_table "like/dislike=one-dimensional, like/neutral=attractive, expect/dislike=must-be, neutral/neutral=indifferent"
+    element F1 as container : Works offline
+        with
+            metadata.x_kano.kind feature
+        element R1 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional like
+                metadata.x_kano.dysfunctional neutral
+                metadata.x_kano.who "Ana"
+        element R2 as object
+            with
+                metadata.x_kano.kind response
+                metadata.x_kano.functional expect
+                metadata.x_kano.dysfunctional dislike
+NOTES:
+- Write your own table in the view option `kano_table`: `functional/dysfunctional=category`, comma separated. There is no built-in table.
+- Answer words (lowercase): `like`, `expect`, `neutral`, `tolerate`, `dislike`. Category words: `attractive`, `one-dimensional`, `must-be`, `indifferent`, `reverse`, `questionable`.
+- A feature is a `container` (`kind feature`); each response is an `object` inside it (`kind response`) with `functional` and `dysfunctional`, and optional `who` and `note`.
+- Each feature shows a bar of the six counts and the most common category, named only when exactly one category is highest.
+- Errors: a word that is not one of the fixed words, a pair missing from your table, a response outside a feature. Left out: survey design, sample size, coefficients, recommendations.
