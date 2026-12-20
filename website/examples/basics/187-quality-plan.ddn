@@ -1,0 +1,65 @@
+version ddn-next-1
+
+view BracketPlan as qplan.sheet@1
+    with
+        id "bracket-plan"
+        title "Quality plan: steel bracket"
+        projection
+            options
+                plan "Steel bracket B-12, revision C"
+                qplan_scope "Bracket line 2, all shifts"
+    element IN as object : Incoming sheet
+        with
+            metadata.x_qplan.kind step
+            metadata.x_qplan.number "10"
+            metadata.x_qplan.owner "Receiving inspector"
+            metadata.x_qplan.characteristics "Sheet thickness; Surface condition"
+            metadata.x_qplan.methods "Micrometer at three points; Visual check under daylight lamp"
+            metadata.x_qplan.criteria "2.0 mm, plus or minus 0.05; No scratch deeper than 0.1 mm"
+            metadata.x_qplan.evidence "Receiving log; Receiving log"
+    element CUT as object : Cut blanks
+        with
+            metadata.x_qplan.kind step
+            metadata.x_qplan.number "20"
+            metadata.x_qplan.owner "Saw operator"
+            metadata.x_qplan.characteristics "Blank length"
+            metadata.x_qplan.methods "Steel rule and calliper"
+            metadata.x_qplan.criteria "120 mm, plus or minus 0.5"
+            metadata.x_qplan.evidence "Check sheet, one line per batch"
+            metadata.x_qplan.note "Cut a first piece before each batch."
+    element DRL as object : Drill mounting holes
+        with
+            metadata.x_qplan.kind step
+            metadata.x_qplan.number "30"
+            metadata.x_qplan.owner "Press operator"
+            metadata.x_qplan.characteristics "Hole diameter; Hole position; Burrs"
+            metadata.x_qplan.methods "Go and no-go gauge; Template; Touch and visual check"
+            metadata.x_qplan.criteria "8.0 mm, plus or minus 0.1; Template fits with no gap; No burr that catches a glove"
+            metadata.x_qplan.evidence "Check sheet; Check sheet; Check sheet"
+    element WLD as object : Weld the brace
+        with
+            metadata.x_qplan.kind step
+            metadata.x_qplan.number "40"
+            metadata.x_qplan.owner "Welder"
+            metadata.x_qplan.characteristics "Weld size; Weld appearance"
+            metadata.x_qplan.methods "Weld gauge; Visual check against the picture board"
+            metadata.x_qplan.criteria "At least 3 mm; No crack, no hole, no undercut"
+            metadata.x_qplan.evidence "Weld log with welder stamp; Weld log with welder stamp"
+            metadata.x_qplan.note "If a weld fails, set the bracket aside and call the supervisor."
+    element CUR as object : Rack to cool
+        with
+            metadata.x_qplan.kind step
+            metadata.x_qplan.number "50"
+    element FIN as object : Final inspection
+        with
+            metadata.x_qplan.kind step
+            metadata.x_qplan.number "60"
+            metadata.x_qplan.owner "Quality inspector"
+            metadata.x_qplan.characteristics "Overall height; Marking; Packing count"
+            metadata.x_qplan.methods "Height gauge; Visual check; Count by tray"
+            metadata.x_qplan.criteria "85 mm, plus or minus 0.3; Part number and lot number readable; 50 per tray"
+            metadata.x_qplan.evidence "Inspection report; Inspection report; Packing slip"
+            metadata.x_qplan.note "Hold the lot if any item is out of limits."
+    connect IN to WLD as sysml.trace
+    connect CUT to WLD as sysml.trace
+    connect WLD to FIN as sysml.trace
