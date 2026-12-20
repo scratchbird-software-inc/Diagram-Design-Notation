@@ -128,8 +128,8 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `model_artifact` | Model artifact | A saved, versioned machine-learning or computed model, with a record of the data used to train or build it. | EL32 Asset | 69 |
 | `namespace` | Generic namespace | A named space for grouping things so names don't clash, used when no more specific kind has been chosen. | EL54 Namespace | 69 |
 | `network` | Network / connectivity zone | A network or connected area that machines share; things are only in it when stated, not because the shapes overlap. | EL16 Resource | 69 |
-| `note` | Note / explanation | A plain comment attached to part of the diagram to explain it; it changes nothing. | EL30 Text | 117 |
-| `object` | Unspecified object | A placeholder box for something you want to name now, leaving for later what kind of thing it really is. | EL07 Subject | 115 |
+| `note` | Note / explanation | A plain comment attached to part of the diagram to explain it; it changes nothing. | EL30 Text | 118 |
+| `object` | Unspecified object | A placeholder box for something you want to name now, leaving for later what kind of thing it really is. | EL07 Subject | 116 |
 | `observation` | Observation / evidence | A fact seen in a real running system, with where and when it was seen and how sure we are. | EL25 Observation | 69 |
 | `opr` | Operator | A database operator: a symbol such as + or = defined for chosen kinds of values, in databases that allow custom ones. | EL17 Activity | 69 |
 | `organization` | Organization / party | A company, department or other party that holds a stated responsibility or contract role. | EL14 Actor | 70 |

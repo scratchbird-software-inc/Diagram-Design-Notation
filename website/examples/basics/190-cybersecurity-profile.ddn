@@ -1,0 +1,79 @@
+version ddn-next-1
+
+view PaymentsProfile as csf.profile@1
+    with
+        id "payments-profile"
+        title "Cybersecurity profile: payments platform"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team. The outcome statements are our own words."
+    element GV1 as object : Why we run the payments platform and who depends on it is written down.
+        with
+            metadata.x_csf.kind outcome
+            metadata.x_csf.outcome "GV.OC-01"
+            metadata.x_csf.function "Govern"
+            metadata.x_csf.current "partial"
+            metadata.x_csf.target "implemented"
+            metadata.x_csf.evidence "Mission paragraph in the platform handbook, revised in March."
+            metadata.x_csf.action "Name the customer groups in the same paragraph."
+    element GV2 as object : Security roles for the platform team are assigned and known.
+        with
+            metadata.x_csf.kind outcome
+            metadata.x_csf.outcome "GV.RR-02"
+            metadata.x_csf.function "Govern"
+            metadata.x_csf.current "implemented"
+            metadata.x_csf.target "implemented"
+            metadata.x_csf.evidence "Role table in the handbook, signed by the team lead."
+    element GV3 as object : Suppliers that handle card data are listed with the data they handle.
+        with
+            metadata.x_csf.kind outcome
+            metadata.x_csf.outcome "GV.SC-03"
+            metadata.x_csf.function "Govern"
+            metadata.x_csf.current "not started"
+            metadata.x_csf.target "partial"
+            metadata.x_csf.action "List the three card processors and the data each one sees."
+    element ID1 as object : The servers and services of the platform are listed.
+        with
+            metadata.x_csf.kind outcome
+            metadata.x_csf.outcome "ID.AM-01"
+            metadata.x_csf.function "Identify"
+            metadata.x_csf.current "implemented"
+            metadata.x_csf.target "verified"
+            metadata.x_csf.evidence "Inventory export from the asset register."
+            metadata.x_csf.action "Check the inventory against the live network once a quarter."
+    element ID2 as object : Weak points in the platform are found and written down.
+        with
+            metadata.x_csf.kind outcome
+            metadata.x_csf.outcome "ID.RA-01"
+            metadata.x_csf.function "Identify"
+            metadata.x_csf.current "partial"
+            metadata.x_csf.target "implemented"
+            metadata.x_csf.evidence "Last scan report, April."
+            metadata.x_csf.action "Scan monthly and keep the reports."
+    element PR1 as object : People and services prove who they are before they get access.
+        with
+            metadata.x_csf.kind outcome
+            metadata.x_csf.outcome "PR.AA-01"
+            metadata.x_csf.function "Protect"
+            metadata.x_csf.current "verified"
+            metadata.x_csf.target "implemented"
+            metadata.x_csf.evidence "Access review sheet, signed in June."
+    element PR2 as object : Stored card data is protected from reading by others.
+        with
+            metadata.x_csf.kind outcome
+            metadata.x_csf.outcome "PR.DS-01"
+            metadata.x_csf.function "Protect"
+            metadata.x_csf.current "implemented"
+            metadata.x_csf.target "verified"
+            metadata.x_csf.evidence "Encryption setting screenshot."
+            metadata.x_csf.action "Ask the auditor to test a restore from an encrypted backup."
+    element PR3 as object : Logs of important actions are kept and looked at.
+        with
+            metadata.x_csf.kind outcome
+            metadata.x_csf.outcome "PR.PS-04"
+            metadata.x_csf.function "Protect"
+            metadata.x_csf.current "not started"
+            metadata.x_csf.target "implemented"
+            metadata.x_csf.action "Send platform logs to the central store and name an owner."
