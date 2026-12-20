@@ -66,7 +66,7 @@ All cells are rounded rectangles of corner radius 4, 1 wide, outline `#cbd5e1`; 
 
 ## 7. Tally marks
 
-A cell with a whole number `n` from 1 to 20 holds a tally and its digits. Let `g = floor(n / 5)` be the number of full groups and `r = n mod 5` the number of single strokes. A stroke is a straight line 1.5 wide in `#1e293b`; the strokes of one cell are
+A cell with a whole number `n` from 1 to 20 holds a tally and its digits. Let `g = floor(n / 5)` be the number of full groups and `r = n mod 5` the number of single strokes. A stroke is a straight line 1.5 wide in `#1e293b` (under a dark theme the theme's ink, which the dark-surface rule then turns into the theme's line colour, so the tally stays visible on the dark cells); the strokes of one cell are
 one path of `M x1,y1 L x2,y2` pieces in this order. The tally has the height 16 and starts at `x0 = cell x + (cell width - content(n)) / 2 + 3` (the 3 is room for the first diagonal), `y0 = row y + (row height - 16) / 2`.
 
 - **A full group** `i` (from 0) has its origin at `o = x0 + 30 x i`: four vertical strokes from `(o + 6 x j, y0)` to `(o + 6 x j, y0 + 16)` for `j` = 0 to 3, then the **fifth stroke**, a diagonal from `(o - 3, y0 + 13)` to `(o + 21, y0 + 3)`, which crosses the four.

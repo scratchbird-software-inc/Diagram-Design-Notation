@@ -105,6 +105,7 @@ const profiles = {
     'ngt.record@1': ['ngt'],
     'mvote.record@1': ['mvote'],
     'ooo.record@1': ['ooo'],
+    'check.sheet@1': ['check'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
     'panels.pyramid@1': ['pyramid'],
@@ -716,6 +717,14 @@ function preview(document, example) {
             rect(32, 18, 12, 6, colours[3], 1);
             rect(48, 32, 12, 6, colours[3], 1);
             rect(64, 46, 12, 6, colours[3], 1);
+            break;
+        }
+        case 'check': {
+            rect(2, 2, 78, 10, colours[1], 2);
+            rect(2, 16, 78, 46, colours[2], 2);
+            [28, 40, 52].forEach(y => line(2, y, 80, y, muted, 1));
+            [30, 46, 62].forEach(x => line(x, 16, x, 62, muted, 1));
+            [[34, 20], [34, 32], [50, 44], [66, 32]].forEach(([x, y]) => { [0, 3, 6].forEach(d => line(x + d, y, x + d, y + 6, colours[3], 1.2)); });
             break;
         }
         case 'ooo': {
