@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Label jam"
+        metadata
+            x_check
+                group "Machine"
+                counts "Mon:3"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "label jam"
+        metadata
+            x_check
+                group " machine "
+                counts "Tue:2"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Label jam"
+        metadata
+            x_check
+                group "People"
+                counts "Wed:1"
+
+view "view" as "check.sheet@1"
+    with
+        id "view"
+        title "Two categories with the same title and group (ignoring capitals) are a warning; both rows are drawn and counted"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                sheet "Packing line stops"
+                period "week 12"
+                check_columns "Mon, Tue, Wed, Thu, Fri"
+        background
+            color "#ffffff"

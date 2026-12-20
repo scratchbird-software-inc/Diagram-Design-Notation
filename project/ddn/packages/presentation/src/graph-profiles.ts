@@ -2938,7 +2938,10 @@ function checkSheet(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
     for (const note of notesIn) {
         const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
         noteY += b.height + 20;
-        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the sheet (text, rectangles and ellipses; other shapes are not moved).
+        const dx = b.x - note.item.bounds.x, dy = b.y - note.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
     }
     return [...out, ...cellOut, ...extraOut, captionOut, ...noteOut];
 }

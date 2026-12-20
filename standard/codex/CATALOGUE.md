@@ -108,7 +108,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C062 | Five whys | GO | whys.tree@1 | 27 / 19 |
 | C063 | Fishbone analysis | GO | fishbone.basic@1 | 28 / 19 |
 | C064 | Pareto analysis | GO | chart.quality@1 | 31 / 24 |
-| C065 | Check sheets | GO |  | 33 / 23 |
+| C065 | Check sheets | GO | check.sheet@1 | 33 / 23 |
 | C066 | Control charts | GO |  | 32 / 25 |
 | C067 | Quality function deployment | GO |  | 31 / 23 |
 | C068 | Kano model | GO |  | 31 / 23 |

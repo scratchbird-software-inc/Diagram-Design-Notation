@@ -111,6 +111,8 @@ the `x_smap` metadata and the seven diagnostics.
 The [scenario board rules](SCEN-RULES.md) specify `scen.board@1` (catalogue entry C022): the baseline and scenario columns, the assumptions, measures and narratives held by them,
 the plain differences from the baseline, the `x_scen` metadata and the eight diagnostics.
 
+The [check sheet rules](CHECK-RULES.md) specify `check.sheet@1` (catalogue entry C065): a table of categories against columns with tally marks, row and column totals and a caption, the `x_check` metadata, the view options `sheet`, `period` (shared with the OKR tree) and `check_columns` and the five diagnostics.
+
 The [Double Diamond rules](DD-RULES.md) specify `dd.diamond@1` (catalogue entry C023): the four phase columns under two diamonds, the records held by them,
 the numbered arrows with their reasons, the `x_dd` metadata and the seven diagnostics.
 

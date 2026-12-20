@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1179,
+ "count": 1200,
  "cases": [
   {
    "name": "001-card-short",
@@ -9444,6 +9444,174 @@
     "rendering-one-two-four-all"
    ],
    "items": 43
+  },
+  {
+   "name": "1180-check-full",
+   "title": "A full sheet: the sheet name and the period in the band, two groups, five columns, tallies for counts of 1, 4, 5, 6, 12 and 20, the number alone for 21, empty cells where nothing was counted, the row and column totals, the grand total and the caption",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1181-check-tallies",
+   "title": "Every count from 1 to 20 in turn: single strokes, groups of four crossed by a fifth, and the digits beside each tally",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1182-check-blank",
+   "title": "A blank template: columns and categories but no counts. The cells and the totals stay empty and nothing is warned about; the caption counts 0 observations",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1183-check-inferred",
+   "title": "No check_columns: the columns are the labels of the counts in order of first appearance, and a label matches a column ignoring capitals and the spaces at the ends",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1184-check-off-sheet",
+   "title": "A count for a column that is not on the sheet is an error: it is left out of every total and drawn as written under the table",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1185-check-not-parsed",
+   "title": "A counts part that does not read as Label:number is an error: it is left out of every total and drawn as written under the table",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1186-check-fraction",
+   "title": "A fractional number and a negative number are errors: they are left out of every total and drawn as written under the table",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1187-check-duplicate-category",
+   "title": "Two categories with the same title and group (ignoring capitals) are a warning; both rows are drawn and counted",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1188-check-duplicate-column",
+   "title": "The same column label twice in check_columns is a warning: the column is drawn once",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1189-check-duplicate-in-row",
+   "title": "The same column twice in one row is a warning: the numbers are added (here Mon 1 + 2 = 3)",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1190-check-unknown-kind",
+   "title": "A kind other than category is an error; the row is still drawn as a category",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1191-check-empty",
+   "title": "A sheet with columns and no category is a warning; the band and the header row are drawn with the Total row and the caption says 0 categories",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1192-check-no-columns",
+   "title": "No column can be determined (no check_columns and no counts): a warning while drafting and an error in a review; the table has only the category and Total columns",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1193-check-zero",
+   "title": "A zero count is drawn as an empty cell, as is a column with no count; the row total still shows the sum (0 for a row whose counts are all zero)",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1194-check-groups",
+   "title": "Consecutive rows with the same group text (ignoring capitals) stand under one group cell; the same group written again later is a new cell; rows with no group have an empty group cell",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1195-check-over-20",
+   "title": "A count above 20 is the number alone, with no tally: 21, 100 and 12345 (the column grows to hold the digits)",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1196-check-long-text",
+   "title": "Long category, note, group, sheet and period texts and long column labels wrap at spaces: rows, group cells, the band and the header row grow and no text is cut",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1197-check-long-word",
+   "title": "A word wider than the space is never split: the category, group and column columns are made wide enough for it",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1198-check-many-columns",
+   "title": "Fourteen columns: the table grows to the right; every label is drawn in full and each column and row has its total",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1199-check-period-only",
+   "title": "Only the period is written: the band holds the period alone",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1200-check-dark",
+   "title": "The check sheet under the night theme",
+   "rules": [
+    "rendering-check-sheet"
+   ],
+   "items": 14
   }
  ]
 }

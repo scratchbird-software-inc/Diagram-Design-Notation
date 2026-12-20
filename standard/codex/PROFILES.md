@@ -101,6 +101,7 @@
 | ngt.record@1 | graph | MT01 | {} |
 | mvote.record@1 | graph | MT01 | {} |
 | ooo.record@1 | graph | MT01 | {} |
+| check.sheet@1 | graph | MT01 | {} |
 | smap.map@1 | graph | MT01 | {} |
 | scen.board@1 | graph | MT01 | {} |
 | dd.diamond@1 | graph | MT01 | {} |
@@ -402,6 +403,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | ngt.record@1 | Nominal group technique record | DDN (MT01) | Board and structured canvas (VW05) | — |
 | mvote.record@1 | Multivoting record | DDN (MT01) | Board and structured canvas (VW05) | — |
 | ooo.record@1 | 1-2-4-All record | DDN (MT01) | Board and structured canvas (VW05) | — |
+| check.sheet@1 | Check sheet | DDN (MT01) | Board and structured canvas (VW05) | — |
 | smap.map@1 | Strategy map | DDN (MT01) | Board and structured canvas (VW05) | — |
 | scen.board@1 | Scenario board | DDN (MT01) | Board and structured canvas (VW05) | — |
 | dd.diamond@1 | Double Diamond | DDN (MT01) | Board and structured canvas (VW05) | — |
