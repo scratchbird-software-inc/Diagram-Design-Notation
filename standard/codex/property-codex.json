@@ -154420,7 +154420,7 @@
       },
       "css": false,
       "storage": "authored",
-      "meaning": "OKR tree: the review period as written, for example 2026 Q1, drawn in a band above the objectives. Never parsed or computed."
+      "meaning": "OKR tree: the review period as written, for example 2026 Q1, drawn in a band above the objectives. Never parsed or computed. The check sheet (check.sheet@1) uses the same option for its header band."
     },
     {
       "id": "P06986",
@@ -154505,6 +154505,34 @@
       "css": false,
       "storage": "authored",
       "meaning": "1-2-4-All record: the minutes of the stages as one text exactly as written, for example \"1, 2, 4, 5\". Drawn in the header band as written; never read as numbers."
+    },
+    {
+      "id": "P06992",
+      "owner": "view_definition",
+      "path": "projection.options.sheet",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Check sheet: the name or purpose of the sheet as one text exactly as written, drawn in the header band; never read."
+    },
+    {
+      "id": "P06993",
+      "owner": "view_definition",
+      "path": "projection.options.check_columns",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Check sheet: the column labels in order as one comma-separated text exactly as written, for example \"Mon, Tue, Wed\"; never read as dates or numbers. When absent the columns are the labels of the counts of the rows in order of first appearance. (The option named columns belongs to another meaning.)"
     }
   ],
   "structured_properties": [
@@ -156405,6 +156433,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "check.sheet@1",
           "ooo.record@1",
           "mvote.record@1",
           "ngt.record@1",
@@ -164933,6 +164962,66 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_check_row",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_check_row",
+      "path": "group",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_check_row",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_check_row",
+      "path": "counts",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -164985,13 +165074,13 @@
     }
   },
   "counts": {
-    "properties": 6991,
-    "structured_properties": 610,
+    "properties": 6993,
+    "structured_properties": 614,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 197,
+    "profiles": 198,
     "catalogue": 308
   }
 }
