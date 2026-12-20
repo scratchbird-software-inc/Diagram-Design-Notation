@@ -128,8 +128,8 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `model_artifact` | Model artifact | A saved, versioned machine-learning or computed model, with a record of the data used to train or build it. | EL32 Asset | 69 |
 | `namespace` | Generic namespace | A named space for grouping things so names don't clash, used when no more specific kind has been chosen. | EL54 Namespace | 69 |
 | `network` | Network / connectivity zone | A network or connected area that machines share; things are only in it when stated, not because the shapes overlap. | EL16 Resource | 69 |
-| `note` | Note / explanation | A plain comment attached to part of the diagram to explain it; it changes nothing. | EL30 Text | 111 |
-| `object` | Unspecified object | A placeholder box for something you want to name now, leaving for later what kind of thing it really is. | EL07 Subject | 109 |
+| `note` | Note / explanation | A plain comment attached to part of the diagram to explain it; it changes nothing. | EL30 Text | 112 |
+| `object` | Unspecified object | A placeholder box for something you want to name now, leaving for later what kind of thing it really is. | EL07 Subject | 110 |
 | `observation` | Observation / evidence | A fact seen in a real running system, with where and when it was seen and how sure we are. | EL25 Observation | 69 |
 | `opr` | Operator | A database operator: a symbol such as + or = defined for chosen kinds of values, in databases that allow custom ones. | EL17 Activity | 69 |
 | `organization` | Organization / party | A company, department or other party that holds a stated responsibility or contract role. | EL14 Actor | 70 |
@@ -209,7 +209,7 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `aggregates` | aggregates into | The target is a summary, such as a total or average, built from many detailed source items. | RL30 derives-from | 6 |
 | `aliases` | aliases | The source is another name for the target; both names lead to the same single thing. | RL86 aliases | 6 |
 | `appear` | appearance of | The source is one more place the target is drawn in a view; it is the same item, not a second copy. | RL03 appears | 6 |
-| `assoc` | associated with | Two things are linked by a named business relationship, such as a customer and their orders; the plain line sets no rule and points nowhere. | RL17 associated | 43 |
+| `assoc` | associated with | Two things are linked by a named business relationship, such as a customer and their orders; the plain line sets no rule and points nowhere. | RL17 associated | 44 |
 | `bindfield` | sample field binds to | The source column in a sample data grid holds values for the target field in the data structure. | RL83 binds | 6 |
 | `binds` | has representation binding | The source domain is tied to the target binding, which says how it is stored on one platform: type, size and limits. | RL75 bound-to | 6 |
 | `calls` | calls definition | In code or definitions, the source calls the target function or routine; it says nothing about data moving at run time. | RL31 invokes | 6 |

@@ -570119,5 +570119,421 @@
     ],
     "derivation": [],
     "nested_children": {}
+  },
+  "qfd.house@1": {
+    "id": "qfd.house@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "House of quality (initial pack): one QFD matrix. Customer needs are the rows, each with a weight; engineering characteristics are the columns, each with an optional unit and direction; the cell where a need and a characteristic meet shows the relationship strength number the author wrote on the need, drawn with a ring style (1 open circle, 3 double ring, 9 filled); the roof above the columns marks each pair of characteristics the author correlated as positive (plus) or negative (minus); a bottom row gives the importance of each characteristic, the sum over the needs of the weight times the number in its cell. A caption gives \"n needs, c characteristics\". It records what the author wrote: it never decides which trade-off is valid, never proposes targets, never ranks the characteristics or marks a best one, and it is one house only (no multi-phase QFD cascade).",
+    "projection": "graph",
+    "diagram_families": [
+      "House of quality"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C067"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "assoc"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "qfd.house@1",
+        "role": "assoc",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": true,
+        "self_allowed": true,
+        "canonical_pattern": "RL17",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "assoc": {
+        "pattern": "RL17",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL17"
+    ],
+    "metadata_editor_fields": [
+      "x_qfd"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "qfd.house@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "The only view option is qfd_strengths (text, optional but expected: the strength symbols and their numbers as written, for example \"blank 0, weak 1, medium 3, strong 9\"; drawn as a legend and never read; the option is not called scale because that name belongs to the gantt chart). The view title is the normal view title. Every row and column is an element with the role object and x_qfd.kind: need (a customer need, a row) or characteristic (an engineering characteristic, a column). Rows and columns are drawn in the order written. A need has x_qfd.weight (a finite number that is not negative; a number written as text is an error) and an optional x_qfd.note (text, drawn under the title). A characteristic has an optional x_qfd.unit (text, drawn under the title) and an optional x_qfd.direction (up, down or target, drawn as an arrow glyph above the column: an arrow pointing up, an arrow pointing down or a ring; any other word is an error and is drawn as written under the house) and an optional x_qfd.note (text). An object with no kind, or with an unknown kind, is not part of the house and is drawn as written under it. Elements with the role note stand to the right.",
+      "The relationships are written on the need as x_qfd.links, a text of the form \"CharacteristicTitle:number, CharacteristicTitle:number\": split at the commas; each part is split at its LAST colon, the title is the text before it and the number the text after it; the title is matched to the title of a characteristic ignoring capital letters and the spaces at its ends (a title that contains a comma cannot be linked); the number must be finite and not negative (a decimal such as 0.5 is allowed). The strengths used in the calculation are exactly these numbers and nothing is read from the qfd_strengths legend. A cell shows the number written, with a symbol for the three bands 1 (open circle), 3 (double ring) and 9 (filled circle); any other number, including 0 and decimals, is drawn as the number alone; a cell with no number written is empty. When a need names the same characteristic twice the first number is used and the repeat is drawn as written under the house.",
+      "The roof is made of connects with the relation role assoc between two characteristics, each with x_qfd.correlation positive (drawn as a plus) or negative (drawn as a minus). The mark stands in the roof cell where the two columns meet: the roof is a triangle above the columns whose cells are diamonds, the cell of the columns i and j (i before j, counting from 0 in the order written) centred half way between the two column centres and (j - i) half column widths above the top of the headings. assoc is used because a correlation has no direction and claims no cause. The roof is drawn only when at least one correlation is drawn. A correlation with no word is not drawn (a warning while drafting, an error in a review); an unknown word, a correlation from or to a need and a correlation from a characteristic to itself are errors and are not drawn, and the same pair of characteristics correlated twice (in either direction) is a warning in which the first one written is kept.",
+      "The only derived values are these. The importance of a characteristic is the sum, over the needs in the order written, of (the weight of the need x the number in its cell), where a need whose weight is missing or not a valid number adds nothing and a need with no number in the cell adds nothing; the sum is rounded to 12 significant digits to remove binary noise and shown with at most 4 decimals, trailing zeros removed, in the bottom row Importance. A characteristic nobody links has importance 0. The caption reads \"n needs, c characteristics\". There is no ranking, no relative percentage, no target value and no highlight of a best characteristic; the importance is never normalised and the weights are never normalised. Every authored text is drawn: when a text cannot be placed in the house (an unread part of a links text, a title that matches no characteristic, a repeated characteristic, an unknown direction or kind, a correlation that is not drawn) it is drawn as written under the house.",
+      "DDN-QFD-WEIGHT: a weight that is present but is not a finite number that is not negative is an error; a need with no weight is a warning while drafting and an error in a review. DDN-QFD-LINKS (error): a part that does not read as title:number, a number that is negative or not finite, or a title that matches no characteristic. DDN-QFD-KIND: an unknown kind is an error; an object with no kind is a warning while drafting and an error in a review. DDN-QFD-DIRECTION (error): a direction other than up, down or target. DDN-QFD-CORRELATION: an unknown correlation word, a correlation from or to a need, or a correlation from a characteristic to itself is an error; a correlation with no word is a warning while drafting and an error in a review. DDN-QFD-DUPLICATE (warning): two needs or two characteristics with the same title ignoring case, the same pair correlated twice, or a characteristic named twice in the links of one need. DDN-QFD-EMPTY (warning): no needs, or no characteristics. DDN-QFD-STRENGTHS: no qfd_strengths text is a warning while drafting and an error in a review. There is no diagnostic about the number of needs or characteristics. Not in version 1: the four-phase QFD cascade, competitive benchmarking columns, target values and technical difficulty rows, automatic trade-off or conflict detection from the roof, normalising weights."
+    ],
+    "baseline_declared_validation": [
+      "every need has a weight that is a finite number that is not negative (DDN-QFD-WEIGHT: an error; a missing weight is a warning while drafting and an error in a review)",
+      "links read as title:number with a finite non-negative number and name a characteristic of the house (DDN-QFD-LINKS: an error)",
+      "kind is need or characteristic (DDN-QFD-KIND: an error; a missing kind is a warning while drafting and an error in a review)",
+      "direction is up, down or target (DDN-QFD-DIRECTION: an error)",
+      "a correlation is positive or negative, between two different characteristics (DDN-QFD-CORRELATION: an error; a missing word is a warning while drafting and an error in a review)",
+      "no repeated title and no pair correlated twice (warning DDN-QFD-DUPLICATE)",
+      "at least one need and one characteristic (warning DDN-QFD-EMPTY)",
+      "qfd_strengths is written (DDN-QFD-STRENGTHS: a warning while drafting, an error in a review)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "the four-phase QFD cascade",
+      "competitive benchmarking columns",
+      "target values and technical difficulty rows",
+      "automatic trade-off or conflict detection from the roof",
+      "normalising weights",
+      "ranking the characteristics"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Write the strength legend in the view; create one object for each customer need with its kind, weight and links, and one object for each engineering characteristic with its kind, unit and direction; connect two characteristics and set the correlation to show a roof mark."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "qfd"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "object"
+      ],
+      "relations": [
+        "assoc"
+      ],
+      "object_properties": [
+        "x_qfd"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [
+        "x_qfd"
+      ],
+      "diagnostics": [
+        "DDN-QFD-WEIGHT",
+        "DDN-QFD-LINKS",
+        "DDN-QFD-KIND",
+        "DDN-QFD-DIRECTION",
+        "DDN-QFD-CORRELATION",
+        "DDN-QFD-DUPLICATE",
+        "DDN-QFD-EMPTY",
+        "DDN-QFD-STRENGTHS"
+      ]
+    },
+    "witness": "examples/qfd-v1/witness.json",
+    "example_entry": "examples/qfd-v1/qfd.ddn",
+    "example_files": [
+      "examples/qfd-v1/qfd.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "qfd",
+        "source": "project/tests/ddn/verification/qfd.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C067, quality function deployment): profile contract, x_qfd metadata on needs, characteristics and correlations, the qfd_strengths option, the house with its roof, the strength cells, the importance row and the caption.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_qfd.house@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "assoc": "relation_assoc"
+    },
+    "label": "House of quality",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "qfd.house@1"
+    ],
+    "derivation": [],
+    "nested_children": {}
   }
 }

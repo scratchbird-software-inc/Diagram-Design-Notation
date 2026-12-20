@@ -115,6 +115,8 @@ The [check sheet rules](CHECK-RULES.md) specify `check.sheet@1` (catalogue entry
 
 The [control chart rules](SPC-RULES.md) specify `spc.chart@1` (catalogue entry C066, the initial statistical-control pack): an individuals and moving-range chart with X-bar, MR-bar, UCL, LCL (2.66 times MR-bar), flagged points and a baseline given by the view option `spc_baseline`, the `x_spc` metadata, the view option `unit` (shared with the burndown chart) and the four diagnostics.
 
+The [house of quality rules](QFD-RULES.md) specify `qfd.house@1` (catalogue entry C067): one house with need rows and weights, characteristic columns with a direction, strength cells from the `links` text of each need, the roof of correlations (`assoc` connects with `x_qfd.correlation`), the importance row (the sum of weight times number), the `x_qfd` metadata, the view option `qfd_strengths` and the eight diagnostics.
+
 The [Double Diamond rules](DD-RULES.md) specify `dd.diamond@1` (catalogue entry C023): the four phase columns under two diamonds, the records held by them,
 the numbered arrows with their reasons, the `x_dd` metadata and the seven diagnostics.
 
@@ -153,7 +155,7 @@ The maps are exhaustive over the fixed inventory:
 - `core-contracts.json`: all 55 core types, typed payloads, completion constraints and property IDs.
 - `relation-contracts.json`: all 94 patterns, typed qualifiers and endpoint semantics.
 - `role-contracts.json`: all 375 retained element roles and 185 retained connector roles, exact metadata targets, payload bindings and registered rendering defaults.
-- `profile-contracts.json`: all 199 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts. In an endpoint contract, `*` in `source_roles` or `target_roles` admits any element or member; the native `ddn@1` `binds` contract uses it for data bindings. An endpoint naming a member presents both the member's role and its owner's role, and is admitted when either is listed; a dataset column presents `field` and a whole dataset presents `dataset`.
+- `profile-contracts.json`: all 200 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts. In an endpoint contract, `*` in `source_roles` or `target_roles` admits any element or member; the native `ddn@1` `binds` contract uses it for data bindings. An endpoint naming a member presents both the member's role and its owner's role, and is admitted when either is listed; a dataset column presents `field` and a whole dataset presents `dataset`.
 - `catalogue-contracts.json`: all 308 catalogue entries, their decisions, selected core types/relations, available profiles, view contracts, workarea routes and application modules. Empty catalogue overrides explicitly mean that the referenced complete defaults apply. They do not mean an omitted design decision or permission to use every role.
 - `view-workarea-application.json`: the 22 view contracts, method/workarea alternatives and open/closed application requirements inherited from that inventory.
 
