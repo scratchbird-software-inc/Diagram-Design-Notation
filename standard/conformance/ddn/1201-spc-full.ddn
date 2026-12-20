@@ -1,0 +1,234 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Reading 1"
+        metadata
+            x_spc
+                label "1"
+                value 10.2
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Reading 2"
+        metadata
+            x_spc
+                label "2"
+                value 9.8
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Reading 3"
+        metadata
+            x_spc
+                label "3"
+                value 10.5
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Reading 4"
+        metadata
+            x_spc
+                label "4"
+                value 10.1
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Reading 5"
+        metadata
+            x_spc
+                label "5"
+                value 9.7
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "Reading 6"
+        metadata
+            x_spc
+                label "6"
+                value 10.3
+
+element "conf::p7" as "object"
+    with
+        id "conf::p7"
+        title "Reading 7"
+        metadata
+            x_spc
+                label "7"
+                value 10
+
+element "conf::p8" as "object"
+    with
+        id "conf::p8"
+        title "Reading 8"
+        metadata
+            x_spc
+                label "8"
+                value 10.4
+
+element "conf::p9" as "object"
+    with
+        id "conf::p9"
+        title "Reading 9"
+        metadata
+            x_spc
+                label "9"
+                value 9.9
+
+element "conf::p10" as "object"
+    with
+        id "conf::p10"
+        title "Reading 10"
+        metadata
+            x_spc
+                label "10"
+                value 10.2
+
+element "conf::p11" as "object"
+    with
+        id "conf::p11"
+        title "Reading 11"
+        metadata
+            x_spc
+                label "11"
+                value 9.6
+
+element "conf::p12" as "object"
+    with
+        id "conf::p12"
+        title "Reading 12"
+        metadata
+            x_spc
+                label "12"
+                value 10.1
+
+element "conf::p13" as "object"
+    with
+        id "conf::p13"
+        title "Reading 13"
+        metadata
+            x_spc
+                label "13"
+                value 10.3
+
+element "conf::p14" as "object"
+    with
+        id "conf::p14"
+        title "Reading 14"
+        metadata
+            x_spc
+                label "14"
+                value 11.9
+
+element "conf::p15" as "object"
+    with
+        id "conf::p15"
+        title "Reading 15"
+        metadata
+            x_spc
+                label "15"
+                value 10.2
+
+element "conf::p16" as "object"
+    with
+        id "conf::p16"
+        title "Reading 16"
+        metadata
+            x_spc
+                label "16"
+                value 10
+
+element "conf::p17" as "object"
+    with
+        id "conf::p17"
+        title "Reading 17"
+        metadata
+            x_spc
+                label "17"
+                value 9.8
+
+element "conf::p18" as "object"
+    with
+        id "conf::p18"
+        title "Reading 18"
+        metadata
+            x_spc
+                label "18"
+                value 10.1
+
+element "conf::p19" as "object"
+    with
+        id "conf::p19"
+        title "Reading 19"
+        metadata
+            x_spc
+                label "19"
+                value 8.3
+
+element "conf::p20" as "object"
+    with
+        id "conf::p20"
+        title "Reading 20"
+        metadata
+            x_spc
+                label "20"
+                value 10.2
+
+view "view" as "spc.chart@1"
+    with
+        id "view"
+        title "A 20-point chart with a baseline of the first 12: X-bar 10.0667, MR-bar 0.4636, UCL 11.2999 and LCL 8.8334 from the baseline alone; points 14 and 19 are outside the limits and are drawn with a ring and the word outside; the caption says 20 points, 12 in the baseline, 2 outside the limits"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::p8"
+                item
+                    id "conf::p9"
+                item
+                    id "conf::p10"
+                item
+                    id "conf::p11"
+                item
+                    id "conf::p12"
+                item
+                    id "conf::p13"
+                item
+                    id "conf::p14"
+                item
+                    id "conf::p15"
+                item
+                    id "conf::p16"
+                item
+                    id "conf::p17"
+                item
+                    id "conf::p18"
+                item
+                    id "conf::p19"
+                item
+                    id "conf::p20"
+        projection
+            options
+                unit "mm"
+                spc_baseline 12
+        background
+            color "#ffffff"

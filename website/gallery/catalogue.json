@@ -2352,6 +2352,18 @@
       "name": "Check sheet",
       "summary": "Tallies how often each thing happened on each day, with totals for every row and column.",
       "third": "sketch"
+    },
+    {
+      "id": "spc.chart@1",
+      "title": "Shaft diameter, one reading each hour",
+      "entry": "examples/basics/183-spc-chart.ddn",
+      "view": "shafts",
+      "svg": "gallery/profiles/spc-chart-1.svg",
+      "description": "spc.chart@1: an individuals chart with the mean and the natural limits of a baseline, and below it the moving-range chart.",
+      "audience": "proc",
+      "name": "Control chart",
+      "summary": "Shows readings against the limits of a baseline, and flags those outside.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -8827,13 +8839,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-182-check-sheet.ddn.svg"
+    },
+    {
+      "id": "examples-basics-183-spc-chart.ddn",
+      "entry": "examples/basics/183-spc-chart.ddn",
+      "title": "Shaft diameter, one reading each hour",
+      "views": [
+        {
+          "id": "shafts",
+          "title": "Shaft diameter, one reading each hour",
+          "profile": "spc.chart@1",
+          "elements": 20,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-183-spc-chart.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 196,
+    "profiles": 197,
     "sheets": 9,
-    "entries": 236,
-    "views": 548,
+    "entries": 237,
+    "views": 549,
     "audiences": 7
   },
   "audiences": [

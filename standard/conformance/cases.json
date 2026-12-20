@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1200,
+ "count": 1220,
  "cases": [
   {
    "name": "001-card-short",
@@ -9612,6 +9612,166 @@
     "rendering-check-sheet"
    ],
    "items": 14
+  },
+  {
+   "name": "1201-spc-full",
+   "title": "A 20-point chart with a baseline of the first 12: X-bar 10.0667, MR-bar 0.4636, UCL 11.2999 and LCL 8.8334 from the baseline alone; points 14 and 19 are outside the limits and are drawn with a ring and the word outside; the caption says 20 points, 12 in the baseline, 2 outside the limits",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 29
+  },
+  {
+   "name": "1202-spc-all-points",
+   "title": "The same data with no spc_baseline: the baseline is ALL 20 points, so the limits are wider (UCL is exactly 11.9) and no point is outside them; point 14, whose value 11.9 equals UCL, is not flagged because the test is strictly greater",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 29
+  },
+  {
+   "name": "1203-spc-stable",
+   "title": "A stable series: every point lies inside the limits, nothing is flagged and nothing is said about control",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 21
+  },
+  {
+   "name": "1204-spc-below",
+   "title": "A point below the lower limit is flagged under its marker: the word outside is drawn below the ring",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 19
+  },
+  {
+   "name": "1205-spc-equal",
+   "title": "Every value equal: MR-bar is 0, UCL and LCL equal X-bar, no point is strictly outside and the three labels of the right column are moved 14 apart",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1206-spc-equal-decimal",
+   "title": "Six values of 0.1: the sum is not exact in binary, yet the mean is 0.1 after rounding to 12 significant digits, so nothing is flagged",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1207-spc-negative",
+   "title": "Negative values: the range of the vertical axis runs from -6 to 2 and covers both limits and every value; the later point 1.5 is above UCL (0.3055)",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1208-spc-gap",
+   "title": "A missing value (point 5) and a value that is not a number (point 3, written abc) are not plotted: the line breaks, nothing is interpolated, both are skipped by every computation, the moving range 4 to 6 spans the gap, and both are written under the chart",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 18
+  },
+  {
+   "name": "1209-spc-baseline-one",
+   "title": "A spc_baseline of 1 is an error: no limits are computed or drawn and the points are drawn alone; the baseline option is written under the chart",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1210-spc-baseline-large",
+   "title": "A spc_baseline larger than the number of valid points (9 written, 6 points) is an error: no limits are computed; the profile does not fall back to all points",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1211-spc-one-valid",
+   "title": "Fewer than 2 valid points: no X-bar, no moving range and no limits; the one point is drawn alone and the caption says 1 point, 0 in the baseline",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1212-spc-empty",
+   "title": "A chart with no points is a warning: the empty plot says No points written and the caption says 0 points",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1213-spc-duplicate",
+   "title": "Two points with the same label are a warning; both are plotted in the order written",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1214-spc-decimals",
+   "title": "Numbers in the labels are rounded to at most 4 decimals: X-bar 10.0573, MR-bar 0.0985, UCL 10.3194, LCL 9.7952; the tick labels are the numbers of the axis",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1215-spc-trimmed",
+   "title": "Trailing zeros are removed: X-bar is 3, MR-bar is 1 and the limits read 5.66 and 0.34",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1216-spc-long-labels",
+   "title": "Long point labels: the slot grows to the longest word (here 34 letters) and a longer phrase wraps at spaces inside it; no label is cut and none touches its neighbour",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1217-spc-many",
+   "title": "Sixty points with a baseline of the first 30: the plot grows to 60 slots of 44; two later points are outside the limits",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 69
+  },
+  {
+   "name": "1218-spc-unit",
+   "title": "The unit is drawn as written above the vertical axis, even when it is long",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1219-spc-notes",
+   "title": "The notes of points are written under the caption with the label of their point; a note element stands to the right of the picture",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1220-spc-dark",
+   "title": "The control chart under the night theme",
+   "rules": [
+    "rendering-control-chart"
+   ],
+   "items": 29
   }
  ]
 }

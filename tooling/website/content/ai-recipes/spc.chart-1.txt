@@ -1,0 +1,33 @@
+TITLE: Control chart
+USE FOR: Is a measurement steady over time, and which readings fall outside the natural limits of the first readings?
+EXAMPLE:
+version ddn-next-1
+
+view Shafts as spc.chart@1
+    with
+        projection
+            options
+                unit "mm"
+                spc_baseline 4
+    element P1 as object : Reading 1
+        with
+            metadata.x_spc.value 10.2
+    element P2 as object : Reading 2
+        with
+            metadata.x_spc.value 9.8
+    element P3 as object : Reading 3
+        with
+            metadata.x_spc.value 10.4
+    element P4 as object : Reading 4
+        with
+            metadata.x_spc.value 10.0
+    element P5 as object : Reading 5
+        with
+            metadata.x_spc.value 12.1
+            metadata.x_spc.note "New tool fitted"
+NOTES:
+- Each reading is an `object`, in order. `metadata.x_spc.value` is a number; `label` (axis text, the title when missing) and `note` are optional text.
+- `spc_baseline` is how many of the first valid readings set the limits (a whole number, at least 2; all readings when missing). Do not name it `baseline`. `unit` labels the vertical axis.
+- Computed: X-bar, moving ranges, MR-bar, UCL and LCL (X-bar plus or minus 2.66 times MR-bar). A reading strictly outside the limits gets a ring and the word outside.
+- A reading with no number is not plotted. Errors: a value that is not a number, a bad `spc_baseline`. Warnings: no value, no readings, repeated labels.
+- Left out: other chart types, run rules, capability, any in or out of control verdict.

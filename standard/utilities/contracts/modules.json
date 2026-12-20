@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/spc.chart@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "spc.chart@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/check.sheet@1",
       "dependencies": [
         "rules-common"
@@ -2511,6 +2521,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "spc.chart@1",
     "check.sheet@1",
     "ooo.record@1",
     "mvote.record@1",

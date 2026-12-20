@@ -1,0 +1,79 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Reading 1"
+        metadata
+            x_spc
+                label "1"
+                value 7
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Reading 2"
+        metadata
+            x_spc
+                label "2"
+                value 7
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Reading 3"
+        metadata
+            x_spc
+                label "3"
+                value 7
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Reading 4"
+        metadata
+            x_spc
+                label "4"
+                value 7
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Reading 5"
+        metadata
+            x_spc
+                label "5"
+                value 7
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "Reading 6"
+        metadata
+            x_spc
+                label "6"
+                value 7
+
+view "view" as "spc.chart@1"
+    with
+        id "view"
+        title "Every value equal: MR-bar is 0, UCL and LCL equal X-bar, no point is strictly outside and the three labels of the right column are moved 14 apart"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+        projection
+            options
+                unit "pieces"
+        background
+            color "#ffffff"

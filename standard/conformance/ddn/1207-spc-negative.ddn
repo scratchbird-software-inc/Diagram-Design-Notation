@@ -1,0 +1,102 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Reading 1"
+        metadata
+            x_spc
+                label "1"
+                value -3
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Reading 2"
+        metadata
+            x_spc
+                label "2"
+                value -1.5
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Reading 3"
+        metadata
+            x_spc
+                label "3"
+                value -2.2
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Reading 4"
+        metadata
+            x_spc
+                label "4"
+                value -4
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Reading 5"
+        metadata
+            x_spc
+                label "5"
+                value -2.8
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "Reading 6"
+        metadata
+            x_spc
+                label "6"
+                value -3.5
+
+element "conf::p7" as "object"
+    with
+        id "conf::p7"
+        title "Reading 7"
+        metadata
+            x_spc
+                label "7"
+                value -1
+
+element "conf::p8" as "object"
+    with
+        id "conf::p8"
+        title "Reading 8"
+        metadata
+            x_spc
+                label "8"
+                value 1.5
+
+view "view" as "spc.chart@1"
+    with
+        id "view"
+        title "Negative values: the range of the vertical axis runs from -6 to 2 and covers both limits and every value; the later point 1.5 is above UCL (0.3055)"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::p8"
+        projection
+            options
+                unit "degrees"
+                spc_baseline 6
+        background
+            color "#ffffff"
