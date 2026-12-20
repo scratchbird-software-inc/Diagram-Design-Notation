@@ -33,7 +33,9 @@ import { computeDaily, dailyCount, dailyCaption } from '../../profiles/src/daily
 import { computeReview, reviewCount, reviewCaption, REVIEW_LINKS } from '../../profiles/src/review.js';
 import { computeRetro, retroCount, retroCaption, RETRO_LINKS } from '../../profiles/src/retro.js';
 import { computeDod, dodCount, dodCaption, DOD_LINKS } from '../../profiles/src/dod.js';
-import { computeBurndown, burndownCaption } from '../../profiles/src/burndown.js';
+import { computeBurndown, burndownCaption, burndownAxis } from '../../profiles/src/burndown.js';
+import { computeSpc, spcCaption, spcNumber } from '../../profiles/src/spc.js';
+import { spcRange } from './spc-axis.js';
 import { numberLabel, pointsPath, colors } from './data-common.js';
 import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles/src/irel.js';
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES } from '../../profiles/src/force.js';
@@ -4922,6 +4924,159 @@ function burndownChart(entries, frame, viewProperties, view) {
     return out;
 }
 /**
+ * spc.chart@1 (catalogue C066, initial statistical-control pack): an individuals and moving-range control chart from numbers the author wrote. One element (object) for
+ * each point, in the order written, evenly spaced. The statistics (X-bar, MR-bar, UCL, LCL, the flags) come from computeSpc and the vertical range of the individuals
+ * chart from spcRange; every other number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in
+ * rendering-control-chart.md. Nothing here judges a process: a flagged point is drawn and counted, and no rule suite, capability or "in control" verdict exists.
+ */
+function spcChart(entries, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const setting = (e) => object(metadata(e.definition.record, 'x_spc')), key = (e) => refKey(e.definition.ref);
+    const result = computeSpc(objects.map(n => { const x = setting(n); return { key: key(n), title: titleOf(n.definition.record), label: x.label, value: x.value, note: x.note }; }), options.unit, options.spc_baseline);
+    const MIN_SLOT = 44, MIN_W = 280, H1 = 240, H2 = 120, PAD1 = 26, PAD2 = 14, R = 4;
+    const ink = '#1e293b', grid = '#e2e8f0', axisColour = '#64748b', limitColour = '#dc2626', pale = '#f8fafc', line_ = '#94a3b8', blue = colors[0];
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        return current ? [...lines, current] : lines;
+    };
+    const out = [], owner = objects[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const n = result.points.length, ucl = result.ucl, lcl = result.lcl, xbar = result.xbar, mrbar = result.mrbar, limits = ucl !== undefined && lcl !== undefined && xbar !== undefined && mrbar !== undefined;
+    // The vertical ranges: the individuals chart covers every valid value and both limits; the moving-range chart runs from 0 to a nice maximum of the largest moving range.
+    const values = result.points.flatMap(p => p.value === undefined ? [] : [p.value]), mrs = result.points.flatMap(p => p.mr === undefined ? [] : [p.mr]);
+    const yr = spcRange(values.length || limits ? Math.min(...values, ...(limits ? [lcl] : [])) : 0, values.length || limits ? Math.max(...values, ...(limits ? [ucl] : [])) : 1);
+    const mr = burndownAxis(Math.max(0, ...mrs, mrbar ?? 0));
+    // Widths: the vertical axis column holds the widest tick label; a slot holds the longest word of a point label; the right column holds the widest line label.
+    const tickWidth = Math.max(0, ...yr.ticks.map(t => graphLabelBounds(numberLabel(t), 0, 0, 10).width), ...mr.ticks.map(t => graphLabelBounds(numberLabel(t), 0, 0, 10).width));
+    const AXIS_W = Math.max(56, Math.ceil(tickWidth) + 14);
+    const words = result.points.flatMap(p => p.label.split(/\s+/).filter(Boolean)).map(w => graphLabelBounds(w, 0, 0, 10).width);
+    const SLOT = Math.max(MIN_SLOT, Math.ceil(Math.max(0, ...words)) + 8);
+    const lineLabels = limits ? [`UCL = ${spcNumber(ucl)}`, `X-bar = ${spcNumber(xbar)}`, `LCL = ${spcNumber(lcl)}`, `MR-bar = ${spcNumber(mrbar)}`] : [];
+    const GUT = lineLabels.length ? Math.ceil(Math.max(...lineLabels.map(t => graphLabelBounds(t, 0, 0, 11).width))) + 12 : 0;
+    const left = frame.x + 20, top = frame.y + 64, W = Math.max(MIN_W, SLOT * n), slot = W / Math.max(1, n), PX = left + AXIS_W, plotRight = PX + W;
+    const plotTop = top + 62, plotBottom = plotTop + H1;
+    const yOf = (v) => plotBottom - PAD1 - (v - yr.lo) / (yr.hi - yr.lo) * (H1 - 2 * PAD1), xOf = (i) => PX + (i + .5) * slot;
+    const labelLines = result.points.map(p => wrap(p.label, slot - 4, 10)), maxLines = Math.max(1, ...labelLines.map(l => l.length));
+    const labelsBottom = plotBottom + 16 + 12 * (maxLines - 1) + 3;
+    const baseIdx = result.points.flatMap((p, i) => p.inBaseline ? [i] : []);
+    const bracketY = labelsBottom + 10, belowBracket = baseIdx.length ? bracketY + 16 : labelsBottom;
+    const mrTop = belowBracket + 24, mrPlotTop = mrTop + 26, mrPlotBottom = mrPlotTop + H2;
+    const yMr = (v) => mrPlotBottom - PAD2 - v / mr.max * (H2 - 2 * PAD2);
+    // The individuals plot: grid lines and tick labels, the two axes, the heading, the unit and (with no point) a plain sentence.
+    const plot = [label('Individuals', PX, top + 14, 13, ink, { 'font-weight': 700 })];
+    yr.ticks.forEach(t => { const y = yOf(t); plot.push(path(`M${PX},${y}H${plotRight}`, 'none', grid, 1), label(numberLabel(t), PX - 6, y + 4, 10, ink, { 'text-anchor': 'end' })); });
+    plot.push(path(`M${PX},${plotTop}V${plotBottom}H${plotRight}`, 'none', axisColour, 1.5));
+    if (result.unit)
+        plot.push(label(result.unit, PX, top + 38, 12, ink));
+    if (!n)
+        plot.push(label('No points written', PX + W / 2, plotTop + H1 / 2, 14, ink, { 'text-anchor': 'middle', opacity: .7 }));
+    out.push(mark(owner, view, 'spc-plot', { x: left, y: top, width: AXIS_W + W, height: plotBottom - top }, plot, `Individuals chart${result.unit ? ' in ' + result.unit : ''}, axis from ${numberLabel(yr.lo)} to ${numberLabel(yr.hi)}`));
+    // The centre line and the limits (dashed), with their labels in the right column; the labels of lines that are close are moved apart by 14 (the limits move away from the centre line).
+    if (limits) {
+        const yX = yOf(xbar), yU = yOf(ucl), yL = yOf(lcl), lx = plotRight + 8, ys = [Math.min(yU + 4, yX + 4 - 14), yX + 4, Math.max(yL + 4, yX + 4 + 14)];
+        const dashed = [[yU, limitColour], [yX, axisColour], [yL, limitColour]];
+        out.push(mark(owner, view, 'spc-limits', { x: PX, y: Math.min(yU, ys[0] - 10), width: W + GUT, height: Math.max(yL, ys[2]) - Math.min(yU, ys[0] - 10) + 10 }, [...dashed.map(([y, c]) => path(`M${PX},${y}H${plotRight}`, 'none', c, 1.5, '6 4')), ...[0, 1, 2].map(i => label(lineLabels[i], lx, ys[i], 11, ink))], `Centre line ${spcNumber(xbar)}, limits ${spcNumber(lcl)} and ${spcNumber(ucl)}`));
+    }
+    // The line: one path for each run of points next to each other that have a value; a point without a value breaks it and nothing is interpolated.
+    const runs = (pick) => {
+        const found = [];
+        let run = [];
+        result.points.forEach((p, i) => { if (pick(p) !== undefined)
+            run.push(i);
+        else {
+            if (run.length)
+                found.push(run);
+            run = [];
+        } });
+        if (run.length)
+            found.push(run);
+        return found;
+    };
+    const joins = (pick, yFor) => runs(pick).filter(r => r.length > 1).map(r => path(pointsPath(r.map(i => [xOf(i), yFor(pick(result.points[i]))])), 'none', blue, 2.5));
+    const valueLine = joins(p => p.value, yOf);
+    if (valueLine.length)
+        out.push(mark(owner, view, 'spc-line', { x: PX, y: plotTop, width: W, height: H1 }, valueLine, 'Individuals line'));
+    // The moving-range chart: heading, grid, ticks, axes, the dashed mean line with its label, and the line.
+    const mrPlot = [label('Moving range', PX, mrTop + 14, 13, ink, { 'font-weight': 700 })];
+    mr.ticks.forEach(t => { const y = yMr(t); mrPlot.push(path(`M${PX},${y}H${plotRight}`, 'none', grid, 1), label(numberLabel(t), PX - 6, y + 4, 10, ink, { 'text-anchor': 'end' })); });
+    mrPlot.push(path(`M${PX},${mrPlotTop}V${mrPlotBottom}H${plotRight}`, 'none', axisColour, 1.5));
+    out.push(mark(owner, view, 'spc-mr-plot', { x: left, y: mrTop, width: AXIS_W + W, height: mrPlotBottom - mrTop }, mrPlot, `Moving-range chart, axis from 0 to ${numberLabel(mr.max)}`));
+    if (limits)
+        out.push(mark(owner, view, 'spc-mr-mean', { x: PX, y: yMr(mrbar) - 10, width: W + GUT, height: 20 }, [path(`M${PX},${yMr(mrbar)}H${plotRight}`, 'none', axisColour, 1.5, '6 4'), label(lineLabels[3], plotRight + 8, yMr(mrbar) + 4, 11, ink)], `Mean moving range ${spcNumber(mrbar)}`));
+    const mrLine = joins(p => p.mr, yMr);
+    if (mrLine.length)
+        out.push(mark(owner, view, 'spc-mr-line', { x: PX, y: mrPlotTop, width: W, height: H2 }, mrLine, 'Moving-range line'));
+    // The points: the marker (a ring and the word "outside" for a flagged point), the label under the axis and the moving-range marker; one item for each element, as wide as its slot.
+    const byKey = new Map(objects.map(o => [key(o), o]));
+    result.points.forEach((p, i) => {
+        const node = byKey.get(p.key);
+        if (!node)
+            return;
+        const x = xOf(i), prims = [];
+        if (p.value !== undefined) {
+            const y = yOf(p.value);
+            if (p.flagged) {
+                const above = p.value > ucl;
+                prims.push(oval({ x: x - 9, y: y - 9, width: 18, height: 18 }, 'none', limitColour, 2), label('outside', x, above ? y - 14 : y + 20, 11, ink, { 'text-anchor': 'middle', 'font-weight': 600 }));
+            }
+            prims.push(oval({ x: x - R, y: y - R, width: 2 * R, height: 2 * R }, p.flagged ? limitColour : blue, '#ffffff', 1.5));
+        }
+        labelLines[i].forEach((t, k) => prims.push(label(t, x, plotBottom + 16 + 12 * k, 10, ink, { 'text-anchor': 'middle' })));
+        if (p.mr !== undefined)
+            prims.push(oval({ x: x - R, y: yMr(p.mr) - R, width: 2 * R, height: 2 * R }, blue, '#ffffff', 1.5));
+        out.push(changed(node, { x: PX + i * slot, y: plotTop, width: slot, height: mrPlotBottom - plotTop }, prims, `Point ${p.label || '(no label)'}: ${p.value === undefined ? 'no value' : spcNumber(p.value)}${p.flagged ? ', outside the limits' : ''}`));
+    });
+    // The baseline bracket under the labels and the caption.
+    if (baseIdx.length) {
+        const x1 = xOf(baseIdx[0]) - slot / 2 + 4, x2 = xOf(baseIdx[baseIdx.length - 1]) + slot / 2 - 4, text = `baseline (${baseIdx.length})`;
+        out.push(mark(owner, view, 'spc-baseline', { x: x1, y: bracketY - 5, width: x2 - x1, height: 24 }, [path(`M${x1},${bracketY - 5}V${bracketY}H${x2}V${bracketY - 5}`, 'none', axisColour, 1.5), label(text, (x1 + x2) / 2, bracketY + 13, 10, ink, { 'text-anchor': 'middle' })], `Baseline: the first ${baseIdx.length} points`));
+    }
+    const caption = spcCaption(result.valid, result.baseline, result.flagged), strip = { x: left, y: mrPlotBottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'spc-summary', strip, [rounded(strip, pale, line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    // Every authored text that has no place in the charts is written out under the caption: the notes of the points, the points that were not plotted (a missing value, or the value as written) and a baseline that could not be used.
+    const sections = [
+        ['Notes', result.points.filter(p => p.note).flatMap(p => wrap(`${p.label ? p.label + ': ' : ''}${p.note}`, AXIS_W + W - 8, 11))],
+        ['Not plotted', [...result.points.filter(p => p.value === undefined).flatMap(p => wrap(`${p.label || '(no label)'}: ${p.written ? p.written : 'no value'}`, AXIS_W + W - 8, 11)), ...(result.badBaseline ? [`spc_baseline was not used: ${result.badBaseline}`] : [])]],
+    ];
+    const listed = sections.filter(([, lines]) => lines.length);
+    if (listed.length) {
+        const prims = [];
+        let y = strip.y + 52;
+        for (const [title, lines] of listed) {
+            prims.push(label(title, left, y, 12, ink, { 'font-weight': 700 }));
+            y += 18;
+            for (const t of lines) {
+                prims.push(label(t, left, y, 11, ink));
+                y += 14;
+            }
+            y += 8;
+        }
+        out.push(mark(owner, view, 'spc-notes', { x: left, y: strip.y + 38, width: AXIS_W + W, height: y - strip.y - 46 }, prims, 'Notes of the points and the points not plotted'));
+    }
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: plotRight + GUT + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the chart (text, rectangles and ellipses; other shapes are not moved).
+        const dx = b.x - note.item.bounds.x, dy = b.y - note.item.bounds.y;
+        const moved = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return out;
+}
+/**
  * kanban.board@1 (catalogue C047): one column (container) per workflow state, left to right in source order; the cards
  * (objects) indented under a column stack inside it in the order written. Every number is a fixed constant or the label
  * estimate (graphLabelBounds), so each program can compute the same picture; the formulas are in rendering-kanban.md.
@@ -6379,6 +6534,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(ngtRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'ooo.record@1')
         return { entries: resolvedText(oooRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'spc.chart@1')
+        return { entries: resolvedText(spcChart(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'check.sheet@1')
         return { entries: resolvedText(checkSheet(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')

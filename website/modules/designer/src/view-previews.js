@@ -96,6 +96,7 @@ const profiles = {
     'retro.board@1': ['retro'],
     'dod.sheet@1': ['dod'],
     'burndown.chart@1': ['burndown'],
+    'spc.chart@1': ['spc'],
     'okr.tree@1': ['okr'],
     'ost.tree@1': ['ost'],
     'impact.map@1': ['impact'],
@@ -732,6 +733,17 @@ function preview(document, example) {
             [2, 22, 42, 62].forEach((x, i) => { rect(x, 16, 16, 46, colours[2], 2); rect(x + 3, 20, 10, 8, colours[3], 1); if (i > 0)
                 rect(x + 3, 34, 10, 8, colours[3], 1); if (i < 3)
                 line(x + 13, 24, x + 22, 24, muted, 1); });
+            break;
+        }
+        case 'spc': {
+            line(10, 6, 10, 86, muted, 1);
+            line(10, 86, 114, 86, muted, 1);
+            line(10, 18, 114, 18, colours[1], 1);
+            line(10, 40, 114, 40, muted, 1);
+            line(10, 62, 114, 62, colours[1], 1);
+            path('M10,44L26,36L42,48L58,38L74,30L90,14L106,40', colours[0], 2);
+            [[10, 44], [26, 36], [42, 48], [58, 38], [74, 30], [106, 40]].forEach(([x, y]) => circle(x, y, 2.5, colours[0], true));
+            circle(90, 14, 4, colours[2]);
             break;
         }
         case 'backlog': {
