@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+
+element "conf::st2" as "container"
+    with
+        id "conf::st2"
+        title "Pairs"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "pairs"
+        members
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "A record with the prompt and stages but no entry at all is a warning; the four columns are drawn and the caption counts zero"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st2"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"

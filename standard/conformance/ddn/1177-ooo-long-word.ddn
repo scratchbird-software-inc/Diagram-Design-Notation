@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a"
+
+element "conf::st2" as "container"
+    with
+        id "conf::st2"
+        title "Pairs"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "pairs"
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Anticonstitutionnellement-comprehensive-registration"
+        metadata
+            x_ooo
+                who "Ana"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Card"
+        metadata
+            x_ooo
+                who "Supercalifragilisticexpialidocious"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "A word wider than the space is never split: the cards and the columns are made wide enough for it"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"

@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a"
+
+element "conf::st5" as "container"
+    with
+        id "conf::st5"
+        title "Quartets"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "quartets"
+        members
+            item
+                id "conf::q"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_ooo
+                who "Ana"
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "Card on the desk"
+        metadata
+            x_ooo
+                who "Ben and Cho"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "An unknown stage word is an error: the stage is drawn in a dashed extra column after the four, headed with its title, and its entries are not counted"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st5"
+                item
+                    id "conf::a"
+                item
+                    id "conf::q"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"

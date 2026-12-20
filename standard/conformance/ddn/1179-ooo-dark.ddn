@@ -1,0 +1,296 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+                note "Each person alone"
+        members
+            item
+                id "conf::s1"
+            item
+                id "conf::s2"
+            item
+                id "conf::s3"
+            item
+                id "conf::s4"
+
+element "conf::st2" as "container"
+    with
+        id "conf::st2"
+        title "Pairs"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "pairs"
+                note "Two people compare"
+        members
+            item
+                id "conf::p1"
+            item
+                id "conf::p2"
+
+element "conf::st3" as "container"
+    with
+        id "conf::st3"
+        title "Fours"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "fours"
+                note "Two pairs join"
+        members
+            item
+                id "conf::f1"
+
+element "conf::st4" as "container"
+    with
+        id "conf::st4"
+        title "All"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "all"
+                note "The whole group"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Calmer music and softer light"
+        metadata
+            x_ooo
+                who "Ana"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "A clear sign that shows how long the wait is"
+        metadata
+            x_ooo
+                who "Ben"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Water and magazines near the chairs"
+        metadata
+            x_ooo
+                who "Cho"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Tell people their place in the queue by text"
+        metadata
+            x_ooo
+                who "Dee"
+                note "Said it would also free the desk"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Show the wait on a sign and text the queue place"
+        metadata
+            x_ooo
+                who "Ana and Ben"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Make the chairs and the corner more comfortable"
+        metadata
+            x_ooo
+                who "Cho and Dee"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Tell people how long they will wait, and make the room more pleasant while they do"
+        metadata
+            x_ooo
+                who "Ana, Ben, Cho and Dee"
+                note "Both pairs agree on this"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Try a wait sign and text messages first"
+        metadata
+            x_ooo
+                who "Whole group"
+                note "Start next month"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Ask patients about the chairs before buying any"
+        metadata
+            x_ooo
+                who "Whole group"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::p2"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::p1"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::s3"
+            item
+                definition
+                    id "conf::p2"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::s4"
+            item
+                definition
+                    id "conf::p1"
+
+relation "conf::l5" as "sysml.trace"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::p1"
+            item
+                definition
+                    id "conf::f1"
+
+relation "conf::l6" as "sysml.trace"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::p2"
+            item
+                definition
+                    id "conf::f1"
+
+relation "conf::l7" as "sysml.trace"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::f1"
+            item
+                definition
+                    id "conf::a1"
+
+relation "conf::l8" as "sysml.trace"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::f1"
+            item
+                definition
+                    id "conf::a2"
+
+relation "conf::l9" as "sysml.trace"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::s3"
+            item
+                definition
+                    id "conf::a2"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "The 1-2-4-All record under the night theme"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st2"
+                item
+                    id "conf::st3"
+                item
+                    id "conf::st4"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        style
+            theme "night"
+        background
+            color "#ffffff"

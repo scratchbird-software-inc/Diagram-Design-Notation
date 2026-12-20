@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1158,
+ "count": 1179,
  "cases": [
   {
    "name": "001-card-short",
@@ -9276,6 +9276,174 @@
     "rendering-multivote"
    ],
    "items": 16
+  },
+  {
+   "name": "1159-ooo-full",
+   "title": "A full record: the prompt and the minutes in the band, four stages in the fixed order with nine entries (who and note on the cards), nine numbered links feeding forward, the caption counts and the numbered list",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 43
+  },
+  {
+   "name": "1160-ooo-skip",
+   "title": "A link that skips stages (solo straight to all) is allowed and is not a diagnostic; stages written between are left empty and dashed",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1161-ooo-missing-stage",
+   "title": "A stage that is not written (fours) is an empty dashed column labelled with its word, in its fixed place; nothing is warned about",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1162-ooo-out-of-order",
+   "title": "Stages written in the order all, fours, pairs, solo are drawn in the fixed order solo, pairs, fours, all; the links are numbered in the order written",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 20
+  },
+  {
+   "name": "1163-ooo-stage-twice",
+   "title": "A stage written twice is an error: the second one is drawn in a dashed extra column after the four, with its own entries",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1164-ooo-unknown-stage",
+   "title": "An unknown stage word is an error: the stage is drawn in a dashed extra column after the four, headed with its title, and its entries are not counted",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1165-ooo-outside",
+   "title": "An entry written outside every stage is an error: it is drawn in a dashed column headed No stage after the four and is not counted in the caption",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1166-ooo-no-stage-word",
+   "title": "A stage container with no stage word is a warning while drafting and an error in a review: it is drawn in a dashed extra column headed with its title",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1167-ooo-unknown-kind",
+   "title": "A container kind other than stage is an error; the stage is still drawn as a stage in its fixed place",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1168-ooo-backward-link",
+   "title": "A link from a later stage back to an earlier one is an error; it is still drawn and numbered (link 2 goes from pairs to solo)",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1169-ooo-same-stage-link",
+   "title": "A link between two entries of the same stage is an error; it is still drawn and numbered, straight down the column",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1170-ooo-self-link",
+   "title": "A link from an entry to itself is an error: it is not drawn and not counted",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1171-ooo-duplicate-link",
+   "title": "The same link written twice is a warning: it is drawn and counted once, with one badge and one line in the list",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1172-ooo-orphan",
+   "title": "An entry in pairs, fours or all with no incoming link is a warning, output with no recorded input; the card is drawn as any other, and solo entries are never warned about",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1173-ooo-empty",
+   "title": "A record with the prompt and stages but no entry at all is a warning; the four columns are drawn and the caption counts zero",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1174-ooo-no-prompt",
+   "title": "No prompt is a warning while drafting and an error in a review: the band holds the minutes only",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1175-ooo-prompt-only",
+   "title": "A prompt with no minutes: the band holds the prompt only",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1176-ooo-long-text",
+   "title": "A long prompt, long minutes, long entries, long who and note texts and a long numbered list wrap at spaces: the band, the cards and the list lines grow and no text is cut",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 19
+  },
+  {
+   "name": "1177-ooo-long-word",
+   "title": "A word wider than the space is never split: the cards and the columns are made wide enough for it",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1178-ooo-many",
+   "title": "Ten entries in one stage and six in the next: the cards stack top to bottom, the other columns stay short, and the many links are straight lines that cross, each with its own badge and list line",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 53
+  },
+  {
+   "name": "1179-ooo-dark",
+   "title": "The 1-2-4-All record under the night theme",
+   "rules": [
+    "rendering-one-two-four-all"
+   ],
+   "items": 43
   }
  ]
 }

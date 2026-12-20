@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_ooo
+                who "Ana"
+
+element "conf::l" as "object"
+    with
+        id "conf::l"
+        title "A thought nobody placed"
+        metadata
+            x_ooo
+                who "Dee"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "An entry written outside every stage is an error: it is drawn in a dashed column headed No stage after the four and is not counted in the caption"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::l"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"

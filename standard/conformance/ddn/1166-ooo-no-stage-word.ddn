@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a"
+
+element "conf::st9" as "container"
+    with
+        id "conf::st9"
+        title "Warm-up"
+        metadata
+            x_ooo
+                kind "stage"
+        members
+            item
+                id "conf::w"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Text them"
+        metadata
+            x_ooo
+                who "Ana"
+
+element "conf::w" as "object"
+    with
+        id "conf::w"
+        title "Introductions"
+        metadata
+            x_ooo
+                who "Everyone"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "A stage container with no stage word is a warning while drafting and an error in a review: it is drawn in a dashed extra column headed with its title"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st9"
+                item
+                    id "conf::a"
+                item
+                    id "conf::w"
+        projection
+            options
+                prompt "What would make our waiting room less stressful for patients?"
+                minutes "1, 2, 4, 5"
+        background
+            color "#ffffff"

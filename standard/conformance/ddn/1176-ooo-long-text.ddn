@@ -1,0 +1,127 @@
+version ddn-next-1
+
+element "conf::st1" as "container"
+    with
+        id "conf::st1"
+        title "Solo"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "solo"
+        members
+            item
+                id "conf::a"
+
+element "conf::st2" as "container"
+    with
+        id "conf::st2"
+        title "Pairs"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "pairs"
+        members
+            item
+                id "conf::b"
+
+element "conf::st4" as "container"
+    with
+        id "conf::st4"
+        title "All"
+        metadata
+            x_ooo
+                kind "stage"
+                stage "all"
+        members
+            item
+                id "conf::z"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Use the quiet back room for people who feel unwell or anxious, with a bell they can ring when they are ready to be seen by a nurse"
+        metadata
+            x_ooo
+                who "Ana, who works the early shift and sees the room before it fills"
+                note "Raised again after the first round of notes, with an example from last winter"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Print the expected waiting time on the door of the consulting room and update it by hand every half hour during the morning clinic"
+        metadata
+            x_ooo
+                who "Ben and Cho, from reception and the nursing team"
+
+element "conf::z" as "object"
+    with
+        id "conf::z"
+        title "Trial the quiet back room and the hand-written waiting time for one month, then ask patients at the desk how the wait felt and write down what they say"
+        metadata
+            x_ooo
+                who "Whole group"
+                note "Review at the next team meeting, with the notes from the desk"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::z"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::z"
+
+view "view" as "ooo.record@1"
+    with
+        id "view"
+        title "A long prompt, long minutes, long entries, long who and note texts and a long numbered list wrap at spaces: the band, the cards and the list lines grow and no text is cut"
+        selection
+            include
+                item
+                    id "conf::st1"
+                item
+                    id "conf::st2"
+                item
+                    id "conf::st4"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::z"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+                prompt "What one change would make the waiting room feel calmer and fairer for the patients who come in on a busy morning, and what would we need to try it?"
+                minutes "One minute alone, two in pairs, four in fours and five minutes for the whole group, with a short break before the last stage"
+        background
+            color "#ffffff"
