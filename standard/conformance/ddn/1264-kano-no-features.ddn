@@ -1,0 +1,20 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this survey yet"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "No feature at all is a warning: the grid, the key and the caption 0 features, 0 responses (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"

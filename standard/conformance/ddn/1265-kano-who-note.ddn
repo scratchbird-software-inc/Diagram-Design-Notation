@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Offline"
+        metadata
+            x_kano
+                kind "feature"
+                note "Asked at the 2026 spring fair"
+        members
+            item
+                id "conf::r1"
+            item
+                id "conf::r2"
+            item
+                id "conf::r3"
+            item
+                id "conf::r4"
+            item
+                id "conf::r5"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+                who "Ana"
+                note "Daily commute"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+                note "Only a note, with no name"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+                who "Only a who"
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Answer 4"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "dislike"
+                who "Ben"
+                note "With a title"
+
+element "conf::r5" as "object"
+    with
+        id "conf::r5"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "neutral"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "The who and note texts of the responses are drawn as a list under the feature (who: note, only a note, only a who, a title and both); a response with none of them is not listed; the feature note stands under its name"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"

@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Works completely without any connection to the internet, including the very first start after installation, on every phone"
+        metadata
+            x_kano
+                kind "feature"
+                note "Reading, ticking and adding items on a train, in a lift or in a basement shop, then sending the changes when the connection returns"
+        members
+            item
+                id "conf::r1"
+            item
+                id "conf::r2"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+                who "A respondent with a very long description of herself and her daily travel"
+                note "She travels two hours on the train every morning and evening, so this is the first thing she tests"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f2" as "container"
+    with
+        id "conf::f2"
+        title "Interoperability-with-existing-supermarket-systems"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f2r1"
+            item
+                id "conf::f2r2"
+
+element "conf::f2r1" as "object"
+    with
+        id "conf::f2r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "dislike"
+
+element "conf::f2r2" as "object"
+    with
+        id "conf::f2r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "dislike"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "Long feature names and notes wrap at spaces inside the name column and a long word widens the column; the long who and note texts wrap in the list; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f2r1"
+                item
+                    id "conf::f2r2"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"

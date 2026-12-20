@@ -1,0 +1,513 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Feature 1"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f1r1"
+            item
+                id "conf::f1r2"
+            item
+                id "conf::f1r3"
+
+element "conf::f1r1" as "object"
+    with
+        id "conf::f1r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f1r2" as "object"
+    with
+        id "conf::f1r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "tolerate"
+
+element "conf::f1r3" as "object"
+    with
+        id "conf::f1r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "expect"
+
+element "conf::f2" as "container"
+    with
+        id "conf::f2"
+        title "Feature 2"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f2r1"
+            item
+                id "conf::f2r2"
+            item
+                id "conf::f2r3"
+
+element "conf::f2r1" as "object"
+    with
+        id "conf::f2r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f2r2" as "object"
+    with
+        id "conf::f2r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f2r3" as "object"
+    with
+        id "conf::f2r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "neutral"
+
+element "conf::f3" as "container"
+    with
+        id "conf::f3"
+        title "Feature 3"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f3r1"
+            item
+                id "conf::f3r2"
+            item
+                id "conf::f3r3"
+
+element "conf::f3r1" as "object"
+    with
+        id "conf::f3r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "dislike"
+
+element "conf::f3r2" as "object"
+    with
+        id "conf::f3r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "dislike"
+
+element "conf::f3r3" as "object"
+    with
+        id "conf::f3r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f4" as "container"
+    with
+        id "conf::f4"
+        title "Feature 4"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f4r1"
+            item
+                id "conf::f4r2"
+            item
+                id "conf::f4r3"
+
+element "conf::f4r1" as "object"
+    with
+        id "conf::f4r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "neutral"
+
+element "conf::f4r2" as "object"
+    with
+        id "conf::f4r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "neutral"
+
+element "conf::f4r3" as "object"
+    with
+        id "conf::f4r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "tolerate"
+                dysfunctional "expect"
+
+element "conf::f5" as "container"
+    with
+        id "conf::f5"
+        title "Feature 5"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f5r1"
+            item
+                id "conf::f5r2"
+            item
+                id "conf::f5r3"
+
+element "conf::f5r1" as "object"
+    with
+        id "conf::f5r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "dislike"
+                dysfunctional "like"
+
+element "conf::f5r2" as "object"
+    with
+        id "conf::f5r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "neutral"
+
+element "conf::f5r3" as "object"
+    with
+        id "conf::f5r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "neutral"
+
+element "conf::f6" as "container"
+    with
+        id "conf::f6"
+        title "Feature 6"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f6r1"
+            item
+                id "conf::f6r2"
+            item
+                id "conf::f6r3"
+
+element "conf::f6r1" as "object"
+    with
+        id "conf::f6r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "like"
+
+element "conf::f6r2" as "object"
+    with
+        id "conf::f6r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f6r3" as "object"
+    with
+        id "conf::f6r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f7" as "container"
+    with
+        id "conf::f7"
+        title "Feature 7"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f7r1"
+            item
+                id "conf::f7r2"
+            item
+                id "conf::f7r3"
+
+element "conf::f7r1" as "object"
+    with
+        id "conf::f7r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f7r2" as "object"
+    with
+        id "conf::f7r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "dislike"
+
+element "conf::f7r3" as "object"
+    with
+        id "conf::f7r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "neutral"
+
+element "conf::f8" as "container"
+    with
+        id "conf::f8"
+        title "Feature 8"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f8r1"
+            item
+                id "conf::f8r2"
+            item
+                id "conf::f8r3"
+
+element "conf::f8r1" as "object"
+    with
+        id "conf::f8r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f8r2" as "object"
+    with
+        id "conf::f8r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f8r3" as "object"
+    with
+        id "conf::f8r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f9" as "container"
+    with
+        id "conf::f9"
+        title "Feature 9"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f9r1"
+            item
+                id "conf::f9r2"
+            item
+                id "conf::f9r3"
+
+element "conf::f9r1" as "object"
+    with
+        id "conf::f9r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "dislike"
+
+element "conf::f9r2" as "object"
+    with
+        id "conf::f9r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "dislike"
+
+element "conf::f9r3" as "object"
+    with
+        id "conf::f9r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "tolerate"
+                dysfunctional "dislike"
+
+element "conf::f10" as "container"
+    with
+        id "conf::f10"
+        title "Feature 10"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f10r1"
+            item
+                id "conf::f10r2"
+            item
+                id "conf::f10r3"
+
+element "conf::f10r1" as "object"
+    with
+        id "conf::f10r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f10r2" as "object"
+    with
+        id "conf::f10r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "tolerate"
+
+element "conf::f10r3" as "object"
+    with
+        id "conf::f10r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "dislike"
+                dysfunctional "like"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "Ten features of three responses each: the panels stack in the written order and the caption is 10 features, 30 responses"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f1r1"
+                item
+                    id "conf::f1r2"
+                item
+                    id "conf::f1r3"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f2r1"
+                item
+                    id "conf::f2r2"
+                item
+                    id "conf::f2r3"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f3r1"
+                item
+                    id "conf::f3r2"
+                item
+                    id "conf::f3r3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f4r1"
+                item
+                    id "conf::f4r2"
+                item
+                    id "conf::f4r3"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f5r1"
+                item
+                    id "conf::f5r2"
+                item
+                    id "conf::f5r3"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::f6r1"
+                item
+                    id "conf::f6r2"
+                item
+                    id "conf::f6r3"
+                item
+                    id "conf::f7"
+                item
+                    id "conf::f7r1"
+                item
+                    id "conf::f7r2"
+                item
+                    id "conf::f7r3"
+                item
+                    id "conf::f8"
+                item
+                    id "conf::f8r1"
+                item
+                    id "conf::f8r2"
+                item
+                    id "conf::f8r3"
+                item
+                    id "conf::f9"
+                item
+                    id "conf::f9r1"
+                item
+                    id "conf::f9r2"
+                item
+                    id "conf::f9r3"
+                item
+                    id "conf::f10"
+                item
+                    id "conf::f10r1"
+                item
+                    id "conf::f10r2"
+                item
+                    id "conf::f10r3"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"

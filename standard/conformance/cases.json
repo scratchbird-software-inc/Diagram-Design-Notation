@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1245,
+ "count": 1270,
  "cases": [
   {
    "name": "001-card-short",
@@ -9972,6 +9972,206 @@
     "rendering-qfd"
    ],
    "items": 21
+  },
+  {
+   "name": "1246-kano-full",
+   "title": "A full record: the table the author wrote (the commonly published one), four features with 12, 15, 20 and 8 responses across all six categories, bars on one scale (the 20 responses are 360 wide), the counts as text, the most common category of each (attractive, must-be, indifferent, attractive) and the caption 4 features, 55 responses",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1247-kano-one",
+   "title": "The smallest record: one feature with one response gives the caption 1 feature, 1 response",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1248-kano-tie",
+   "title": "Two categories share the highest count: the text is most common: tie and no category is named (a 4 and 4, and a 3, 3 and 1)",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1249-kano-no-responses",
+   "title": "A feature with no response is a warning: no bar, the six counts as zeros, the text no responses and 0 responses",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1250-kano-mode-none",
+   "title": "A feature whose responses are all outside the table has no classified response: 2 responses, the bar is empty, the text is most common: none and not classified: 2, and each response is written as not classified",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1251-kano-cell-missing",
+   "title": "The author left out the cell like/neutral and one response needs it: an error; the response is counted in the responses (3) and in no category, and is written as not classified; the blank cell is drawn blank",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1252-kano-table-unknown-category",
+   "title": "A table part with a category word that is not one of the six is an error: it is not used, the cell stays blank and the part is written under the picture as written",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1253-kano-table-unknown-answer",
+   "title": "A table part with an answer word that is not one of the five (and a capital letter, which is not lowercase) is an error and is written under the picture as written",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1254-kano-table-unparsable",
+   "title": "Table parts that do not read (no equals sign, no slash, three words) are errors and are written under the picture as written; the parts that read are used",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1255-kano-table-twice",
+   "title": "A cell written twice with different categories is an error: the first one written is kept and the second is written under the picture; a cell written twice with the same category is not an error",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1256-kano-answer-unknown",
+   "title": "A functional word that is not one of the five, one with a capital letter and a dysfunctional word that is not one of the five are errors: the three responses are counted and written as not classified with the words as written",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1257-kano-no-functional",
+   "title": "A response with no functional word is an error: it is counted, drawn as not classified with a dash for the missing word, and gives no category",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1258-kano-outside",
+   "title": "A response outside every feature is an error: it is not counted and is written under the panels with its who, note and words",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1259-kano-feature-in-feature",
+   "title": "A feature inside a feature is an error: the inner feature is drawn as a panel of its own after the outer one and each keeps its own responses",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1260-kano-response-in-response",
+   "title": "A response inside a response is an error: the inner response is not counted and is written under the panels as outside every feature",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1261-kano-kind",
+   "title": "An unknown kind is an error: an object of another kind is not counted and is written under the panels with its kind word; a container of another kind is still drawn as a feature with Kind not read under its name",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1262-kano-no-table",
+   "title": "No kano_table is a warning while drafting: the grid is drawn with every cell blank and the line No kano_table is written, every response is counted but none is classified (not classified is written for each)",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1263-kano-duplicate-features",
+   "title": "Two features with one title (ignoring capitals) are a warning; both are drawn and counted separately",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1264-kano-no-features",
+   "title": "No feature at all is a warning: the grid, the key and the caption 0 features, 0 responses (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1265-kano-who-note",
+   "title": "The who and note texts of the responses are drawn as a list under the feature (who: note, only a note, only a who, a title and both); a response with none of them is not listed; the feature note stands under its name",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1266-kano-long-names",
+   "title": "Long feature names and notes wrap at spaces inside the name column and a long word widens the column; the long who and note texts wrap in the list; nothing is cut",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1267-kano-large-count",
+   "title": "One feature with 120 responses next to features with 1 to 3: all bars share one scale (the 120 are 360 wide, 3 per response), so the small features have segments of the 24 minimum width, which is wider than their share",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1268-kano-many",
+   "title": "Ten features of three responses each: the panels stack in the written order and the caption is 10 features, 30 responses",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 25
+  },
+  {
+   "name": "1269-kano-notes",
+   "title": "A note element of the drawing stands to the right of the picture",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1270-kano-dark",
+   "title": "The Kano model under the night theme",
+   "rules": [
+    "rendering-kano"
+   ],
+   "items": 13
   }
  ]
 }

@@ -1,0 +1,243 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Share a list"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f1r1"
+            item
+                id "conf::f1r2"
+            item
+                id "conf::f1r3"
+            item
+                id "conf::f1r4"
+            item
+                id "conf::f1r5"
+            item
+                id "conf::f1r6"
+            item
+                id "conf::f1r7"
+            item
+                id "conf::f1r8"
+            item
+                id "conf::f1r9"
+
+element "conf::f1r1" as "object"
+    with
+        id "conf::f1r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f1r2" as "object"
+    with
+        id "conf::f1r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "tolerate"
+
+element "conf::f1r3" as "object"
+    with
+        id "conf::f1r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "expect"
+
+element "conf::f1r4" as "object"
+    with
+        id "conf::f1r4"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f1r5" as "object"
+    with
+        id "conf::f1r5"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f1r6" as "object"
+    with
+        id "conf::f1r6"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f1r7" as "object"
+    with
+        id "conf::f1r7"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f1r8" as "object"
+    with
+        id "conf::f1r8"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::f1r9" as "object"
+    with
+        id "conf::f1r9"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "neutral"
+
+element "conf::f2" as "container"
+    with
+        id "conf::f2"
+        title "Reminders"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f2r1"
+            item
+                id "conf::f2r2"
+            item
+                id "conf::f2r3"
+            item
+                id "conf::f2r4"
+            item
+                id "conf::f2r5"
+            item
+                id "conf::f2r6"
+            item
+                id "conf::f2r7"
+
+element "conf::f2r1" as "object"
+    with
+        id "conf::f2r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "dislike"
+
+element "conf::f2r2" as "object"
+    with
+        id "conf::f2r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "dislike"
+
+element "conf::f2r3" as "object"
+    with
+        id "conf::f2r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "tolerate"
+                dysfunctional "dislike"
+
+element "conf::f2r4" as "object"
+    with
+        id "conf::f2r4"
+        metadata
+            x_kano
+                kind "response"
+                functional "neutral"
+                dysfunctional "neutral"
+
+element "conf::f2r5" as "object"
+    with
+        id "conf::f2r5"
+        metadata
+            x_kano
+                kind "response"
+                functional "expect"
+                dysfunctional "neutral"
+
+element "conf::f2r6" as "object"
+    with
+        id "conf::f2r6"
+        metadata
+            x_kano
+                kind "response"
+                functional "tolerate"
+                dysfunctional "expect"
+
+element "conf::f2r7" as "object"
+    with
+        id "conf::f2r7"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "Two categories share the highest count: the text is most common: tie and no category is named (a 4 and 4, and a 3, 3 and 1)"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f1r1"
+                item
+                    id "conf::f1r2"
+                item
+                    id "conf::f1r3"
+                item
+                    id "conf::f1r4"
+                item
+                    id "conf::f1r5"
+                item
+                    id "conf::f1r6"
+                item
+                    id "conf::f1r7"
+                item
+                    id "conf::f1r8"
+                item
+                    id "conf::f1r9"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f2r1"
+                item
+                    id "conf::f2r2"
+                item
+                    id "conf::f2r3"
+                item
+                    id "conf::f2r4"
+                item
+                    id "conf::f2r5"
+                item
+                    id "conf::f2r6"
+                item
+                    id "conf::f2r7"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"

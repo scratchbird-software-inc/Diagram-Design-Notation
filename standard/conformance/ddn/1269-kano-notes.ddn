@@ -1,0 +1,81 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Offline"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::f1r1"
+            item
+                id "conf::f1r2"
+            item
+                id "conf::f1r3"
+
+element "conf::f1r1" as "object"
+    with
+        id "conf::f1r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+
+element "conf::f1r2" as "object"
+    with
+        id "conf::f1r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "tolerate"
+
+element "conf::f1r3" as "object"
+    with
+        id "conf::f1r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Asked at the spring fair"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f1r1"
+                item
+                    id "conf::f1r2"
+                item
+                    id "conf::f1r3"
+                item
+                    id "conf::n9"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

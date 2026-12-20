@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Offline"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::r1"
+            item
+                id "conf::r2"
+            item
+                id "conf::r3"
+            item
+                id "conf::r4"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "love"
+                dysfunctional "dislike"
+                who "Ana"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "Like"
+                dysfunctional "dislike"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "hate"
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "dislike"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "A functional word that is not one of the five, one with a capital letter and a dysfunctional word that is not one of the five are errors: the three responses are counted and written as not classified with the words as written"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+        projection
+            options
+                kano_table "like/like=questionable, like/expect=attractive, like/neutral=attractive, like/tolerate=attractive, like/dislike=one-dimensional, expect/like=reverse, expect/expect=indifferent, expect/neutral=indifferent, expect/tolerate=indifferent, expect/dislike=must-be, neutral/like=reverse, neutral/expect=indifferent, neutral/neutral=indifferent, neutral/tolerate=indifferent, neutral/dislike=must-be, tolerate/like=reverse, tolerate/expect=indifferent, tolerate/neutral=indifferent, tolerate/tolerate=indifferent, tolerate/dislike=must-be, dislike/like=reverse, dislike/expect=reverse, dislike/neutral=reverse, dislike/tolerate=reverse, dislike/dislike=questionable"
+        background
+            color "#ffffff"

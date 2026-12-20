@@ -14,10 +14,10 @@ test('the conformance set is current with the reference code', () => {
     assert.equal(result.status, 0, result.stderr);
 });
 
-test('the set has 1245 cases, each with a DDN file and a scene that draws something', () => {
+test('the set has 1270 cases, each with a DDN file and a scene that draws something', () => {
     const list = JSON.parse(readFileSync(path.join(set, 'cases.json'), 'utf8'));
-    assert.equal(list.count, 1245);
-    assert.equal(readdirSync(path.join(set, 'ddn')).length, 1245);
+    assert.equal(list.count, 1270);
+    assert.equal(readdirSync(path.join(set, 'ddn')).length, 1270);
     for (const c of list.cases) {
         const scene = JSON.parse(readFileSync(path.join(set, 'scenes', c.name + '.scene.json'), 'utf8'));
         assert.ok(scene.items.length >= 2, c.name);

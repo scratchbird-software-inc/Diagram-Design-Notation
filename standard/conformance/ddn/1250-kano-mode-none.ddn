@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::f1" as "container"
+    with
+        id "conf::f1"
+        title "Offline"
+        metadata
+            x_kano
+                kind "feature"
+        members
+            item
+                id "conf::r1"
+            item
+                id "conf::r2"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        metadata
+            x_kano
+                kind "response"
+                functional "like"
+                dysfunctional "neutral"
+                who "Ana"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        metadata
+            x_kano
+                kind "response"
+                functional "dislike"
+                dysfunctional "dislike"
+
+view "view" as "kano.model@1"
+    with
+        id "view"
+        title "A feature whose responses are all outside the table has no classified response: 2 responses, the bar is empty, the text is most common: none and not classified: 2, and each response is written as not classified"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                kano_table "like/dislike=one-dimensional"
+        background
+            color "#ffffff"
