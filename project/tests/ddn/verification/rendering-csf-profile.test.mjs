@@ -134,7 +134,7 @@ test('the worked example (csf-worked): columns, band, ladder names, head, headin
     assert.deepEqual(m.heights, [44, 44, 44]);
     assert.deepEqual(m.rows.map(r => r.gap), ['below target', 'at target', 'above target']);
     assert.deepEqual(m.rows.map(r => r.heading), ['Govern', null, 'Protect']);
-    assert.deepEqual(m.strip, {x: 32, y: 387, width: m.strip.width, height: 28});
+    assert.deepEqual(m.strip, {x: 32, y: 387, width: 443.25, height: 28});
 });
 test('the ladder boxes are filled up to and including the state and empty after it', () => {
     const s = flat('csf-worked'), boxes = s.rects.filter(r => near(r.width, 10) && near(r.height, 10));

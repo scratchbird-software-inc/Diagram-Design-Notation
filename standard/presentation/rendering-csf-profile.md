@@ -30,7 +30,7 @@ has no line. `widest(text, s)` is the estimate of the widest word, rounded up to
 - A **state** (`current` or `target`) is **at level k** (from 0) when it is the same as the k-th level name, the first one when a name repeats. Otherwise (missing, not a level, or no levels at all) it has **no level**.
 - The **gap** of an outcome is `below target` when both states have a level and the current one is lower, `at target` when equal, `above target` when higher, and nothing (blank) when either state has no level.
 - A **heading** stands above an outcome when its function text is not empty and is not the same as the function text of the outcome before it (the first outcome counts as having an empty function before it): the heading shows the function **as written** on this outcome. An outcome with an empty function that follows an outcome with a function has a heading of the fixed words `No function written`; an outcome with an empty function that follows another one with none has no heading.
-- The **caption** is `n outcomes: b below target, a at target, o above target (u unset)`, where `n` counts the outcomes, `b`, `a` and `o` the outcomes with that gap word, and `u` the outcomes with a blank gap. A zero count is left out of the list, the parentheses are left out when `u` is 0, `1 outcome` stands for one outcome and with no gap word and no unset outcome nothing follows the count (`0 outcomes`, `2 outcomes (2 unset)`).
+- The **caption** is `n outcomes: b below target, a at target, o above target (u unset)`, where `n` counts the outcomes, `b`, `a` and `o` the outcomes with that gap word, and `u` the outcomes with a blank gap. A zero count is left out of the list, the parentheses and the number in them are left out when `u` is 0, and `1 outcome` stands for one outcome. When no outcome has a gap word nothing follows the count, except the unset part: `0 outcomes`, `2 outcomes (2 unset)`.
 - The **name** shown in a Current or Target cell is the level name as written in `csf_levels` when the state has a level, otherwise the state text as written (nothing when it is missing).
 
 ## 4. The columns
@@ -70,7 +70,7 @@ In a Current or Target cell the ladder stands 4 below the last line of the name 
 
 ## 8. The caption and the notes
 
-- **The caption** (section 3) is a rounded rectangle (radius 6, fill `#f8fafc`, outline `#94a3b8` 1 wide), 28 high and `whole(caption, 13) + 16` wide, 24 under the table, at `left`, with the caption (13, bold 600) 8 from its left and 19 below its top.
+- **The caption** (section 3) is a rounded rectangle (radius 6, fill `#f8fafc`, outline `#94a3b8` 1 wide), 28 high and `estimate(caption, 13) + 16` wide (the estimate **not** rounded up), 24 under the table, at `left`, with the caption (13, bold 600) 8 from its left and 19 below its top.
 - **Notes** stand `24` to the right of the wider of band and table, from `y = 64`, 220 wide, 20 apart.
 
 ## 9. A worked example: `csf-worked`
@@ -79,7 +79,7 @@ The profile `Demo`, the levels `none; some; full` (`n = 3`: `stripW = 34`) and t
 
 The chips are `none` (`ceil(0.65 x 4 x 12 + 8) = 40`, so `40 + 16 = 56` wide), `some` (56) and `full` (`ceil(0.4 x 2 x 12 + 0.65 x 2 x 12 + 8) = 34`, so 50 wide), each 25 high (`max(24, 10 + 15)`), at x = 44, 118 and 192 (the width of the one before plus 18), with an arrow before the second and the third chip at `y = 108.5`. The band is `8 + 20 + 4 + 25 + 8 = 65` high, `903` wide; the head starts at `64 + 65 + 16 = 145` and is 28 high; the first heading row (`Govern`) starts at 173 and is `max(28, 12 + 17) = 29` high.
 
-Row `A-1` starts at 202: identifier and one statement line make `12 + 17 + 15 = 44`; the ladder cells need `12 + 15 + 4 + 10 = 41`; the row is 44 high. Its states: `some` is level 1, `full` level 2, so the Current ladder is two filled boxes and one empty (at x = 258, 270, 282; y = 227 = 202 + 6 + 15 + 4) and the Target ladder is three filled boxes; the gap is `below target`. Row `A-2` starts at 246 (`full`, `full`: `at target`), the heading `Protect` at 290 (29 high), row `B-1` at 319 (`full` to `some`: `above target`) and ends at 363. The caption is `3 outcomes: 1 below target, 1 at target, 1 above target`, at (32, 387). `rendering-csf-profile.test.mjs` recomputes the columns, band, chips, head, headings, rows, ladder boxes and caption of this and of every other case from the chapter and compares them with the committed scenes.
+Row `A-1` starts at 202: identifier and one statement line make `12 + 17 + 15 = 44`; the ladder cells need `12 + 15 + 4 + 10 = 41`; the row is 44 high. Its states: `some` is level 1, `full` level 2, so the Current ladder is two filled boxes and one empty (at x = 258, 270, 282; y = 227 = 202 + 6 + 15 + 4) and the Target ladder is three filled boxes; the gap is `below target`. Row `A-2` starts at 246 (`full`, `full`: `at target`), the heading `Protect` at 290 (29 high), row `B-1` at 319 (`full` to `some`: `above target`) and ends at 363. The caption is `3 outcomes: 1 below target, 1 at target, 1 above target`, at (32, 387), `estimate(caption, 13) + 16 = 443.25` wide. `rendering-csf-profile.test.mjs` recomputes the columns, band, chips, head, headings, rows, ladder boxes and caption of this and of every other case from the chapter and compares them with the committed scenes.
 
 ## 10. The night theme
 
