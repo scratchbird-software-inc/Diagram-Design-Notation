@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "implemented"
+                target "implemented"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-01"
+                function "Govern"
+                current "not started"
+                target "not started"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "A state above the lowest level with no evidence is a warning (state claimed without evidence): the evidence cell is empty; the lowest level (not started) needs none"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"

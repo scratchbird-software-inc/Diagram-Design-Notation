@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "partial"
+                target "implemented"
+                evidence "Role table"
+                action "Name the deputy"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Roles are written down again"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome " gv.rr-01 "
+                function "Govern"
+                current "implemented"
+                target "implemented"
+                evidence "Role table"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "Two outcomes with the same identifier text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"

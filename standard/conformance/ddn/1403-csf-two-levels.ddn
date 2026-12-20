@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Backups are tested"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "PR.DS-11"
+                function "Protect"
+                current "no"
+                target "yes"
+                action "Test a restore this quarter"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Logs are kept"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "PR.PS-04"
+                function "Protect"
+                current "yes"
+                target "yes"
+                evidence "Log store settings"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "A ladder of two levels (no, yes): two boxes in each cell and in the band; a state is either the first box or both"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "Small shop"
+                csf_levels "no; yes"
+        background
+            color "#ffffff"

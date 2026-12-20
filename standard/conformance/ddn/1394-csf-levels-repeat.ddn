@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "partial"
+                target "done"
+                evidence "Role table"
+                action "Finish it"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-01"
+                function "Govern"
+                current "Done"
+                target "done"
+                evidence "Supplier sheet"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "A level name written twice (also in other capitals) is an error: both names are drawn in the ladder and the first one is used when a state is read"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "partial; done; Done"
+        background
+            color "#ffffff"

@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "catalogue"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "partial"
+                target "implemented"
+                evidence "Role table"
+                action "Name the deputy"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "An unknown kind is an error: the object is still drawn as an outcome"
+        selection
+            include
+                item
+                    id "conf::o1"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"

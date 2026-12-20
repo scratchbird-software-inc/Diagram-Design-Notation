@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Roles are named"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-01"
+                function "Govern"
+                current "level 3"
+                target "level 7"
+                evidence "Role table"
+                action "Name the deputy"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Suppliers are listed"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-01"
+                function "Govern"
+                current "level 8"
+                target "level 8"
+                evidence "Supplier sheet"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Access is checked"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "PR.AA-01"
+                function "Protect"
+                current "level 1"
+                target "level 2"
+                action "Start the review"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "A ladder of eight levels: eight boxes in each cell (94 wide), the band holds eight names left to right with arrows between them, wrapped to a second line when the next name does not fit"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+        projection
+            options
+                csf_profile "Eight step scale"
+                csf_levels "level 1; level 2; level 3; level 4; level 5; level 6; level 7; level 8"
+        background
+            color "#ffffff"

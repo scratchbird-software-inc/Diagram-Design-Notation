@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Why we run the platform and who depends on it is written down."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.OC-01"
+                current "partial"
+                target "implemented"
+                evidence "Mission paragraph in the handbook, revised in March."
+                action "Name the customer groups in the same paragraph."
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Security roles for the platform team are assigned and known."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-02"
+                current "implemented"
+                target "implemented"
+                evidence "Role table signed by the team lead."
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Suppliers that handle card data are listed with the data they handle."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-03"
+                current "not started"
+                target "partial"
+                action "List the three card processors and the data each one sees."
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "Outcomes with no function text stand under no heading: the table starts straight under the column heads"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"

@@ -1,0 +1,203 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Why we run the platform and who depends on it is written down."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.OC-01"
+                function "Govern"
+                current "partial"
+                target "implemented"
+                evidence "Mission paragraph in the handbook, revised in March."
+                action "Name the customer groups in the same paragraph."
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Security roles for the platform team are assigned and known."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-02"
+                function "Govern"
+                current "implemented"
+                target "implemented"
+                evidence "Role table signed by the team lead."
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Suppliers that handle card data are listed with the data they handle."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.SC-03"
+                function "Govern"
+                current "not started"
+                target "partial"
+                action "List the three card processors and the data each one sees."
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "The servers and services of the platform are listed."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "ID.AM-01"
+                function "Identify"
+                current "implemented"
+                target "verified"
+                evidence "Inventory export from the asset register."
+                action "Check the inventory against the live network once a quarter."
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "Weak points in the platform are found and written down."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "ID.RA-01"
+                function "Identify"
+                current "partial"
+                target "implemented"
+                evidence "Last scan report, April."
+                action "Scan monthly and keep the reports."
+
+element "conf::o6" as "object"
+    with
+        id "conf::o6"
+        title "Improvements are picked from what the scans and the tests found."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "ID.IM-02"
+                function "Identify"
+                current "verified"
+                target "implemented"
+                evidence "Improvement list, reviewed in June."
+
+element "conf::o7" as "object"
+    with
+        id "conf::o7"
+        title "People and services prove who they are before they get access."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "PR.AA-01"
+                function "Protect"
+                current "verified"
+                target "implemented"
+                evidence "Access review sheet, signed in June."
+
+element "conf::o8" as "object"
+    with
+        id "conf::o8"
+        title "Stored card data is protected from reading by others."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "PR.DS-01"
+                function "Protect"
+                current "implemented"
+                target "verified"
+                evidence "Encryption setting screenshot."
+                action "Ask the auditor to test a restore from an encrypted backup."
+
+element "conf::o9" as "object"
+    with
+        id "conf::o9"
+        title "Logs of important actions are kept and looked at."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "PR.PS-04"
+                function "Protect"
+                current "not started"
+                target "implemented"
+                action "Send platform logs to the central store and name an owner."
+
+element "conf::o10" as "object"
+    with
+        id "conf::o10"
+        title "Staff are trained for the risks of their own work."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "PR.AT-01"
+                function "Protect"
+                current "partial"
+                target "partial"
+                evidence "Training attendance list."
+
+element "conf::o11" as "object"
+    with
+        id "conf::o11"
+        title "Unusual activity on the platform is noticed."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "DE.CM-01"
+                function "Detect"
+                current "partial"
+                target "implemented"
+                evidence "Alert rules for failed sign-ins."
+                action "Add alerts for large exports."
+
+element "conf::o12" as "object"
+    with
+        id "conf::o12"
+        title "A written plan says who does what in an incident."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "RS.MA-01"
+                function "Respond"
+                current "implemented"
+                target "verified"
+                evidence "Incident plan, version 3."
+                action "Run a practice exercise and record the result."
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "The profile under the night theme: the band, the ladder names and arrows, the function headings, the table cells and the ladder strips keep their contrast, filled boxes are filled with the ink of the theme and empty boxes show an outline"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+                item
+                    id "conf::o6"
+                item
+                    id "conf::o7"
+                item
+                    id "conf::o8"
+                item
+                    id "conf::o9"
+                item
+                    id "conf::o10"
+                item
+                    id "conf::o11"
+                item
+                    id "conf::o12"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        style
+            theme "night"
+        background
+            color "#ffffff"

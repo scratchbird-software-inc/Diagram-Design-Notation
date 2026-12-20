@@ -1,0 +1,383 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Statement of outcome 1"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F1.X-01"
+                function "Govern"
+                current "not started"
+                target "partial"
+                action "Action 1"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Statement of outcome 2"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F1.X-02"
+                function "Govern"
+                current "partial"
+                target "implemented"
+                evidence "Evidence 2"
+                action "Action 2"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Statement of outcome 3"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F1.X-03"
+                function "Govern"
+                current "implemented"
+                target "implemented"
+                evidence "Evidence 3"
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "Statement of outcome 4"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F1.X-04"
+                function "Govern"
+                current "verified"
+                target "implemented"
+                evidence "Evidence 4"
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "Statement of outcome 5"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F2.X-01"
+                function "Identify"
+                current "implemented"
+                target "verified"
+                evidence "Evidence 5"
+                action "Action 5"
+
+element "conf::o6" as "object"
+    with
+        id "conf::o6"
+        title "Statement of outcome 6"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F2.X-02"
+                function "Identify"
+                current "verified"
+                target "verified"
+                evidence "Evidence 6"
+
+element "conf::o7" as "object"
+    with
+        id "conf::o7"
+        title "Statement of outcome 7"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F2.X-03"
+                function "Identify"
+                current "not started"
+                target "partial"
+                action "Action 7"
+
+element "conf::o8" as "object"
+    with
+        id "conf::o8"
+        title "Statement of outcome 8"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F2.X-04"
+                function "Identify"
+                current "partial"
+                target "implemented"
+                evidence "Evidence 8"
+                action "Action 8"
+
+element "conf::o9" as "object"
+    with
+        id "conf::o9"
+        title "Statement of outcome 9"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F3.X-01"
+                function "Protect"
+                current "implemented"
+                target "implemented"
+                evidence "Evidence 9"
+
+element "conf::o10" as "object"
+    with
+        id "conf::o10"
+        title "Statement of outcome 10"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F3.X-02"
+                function "Protect"
+                current "verified"
+                target "implemented"
+                evidence "Evidence 10"
+
+element "conf::o11" as "object"
+    with
+        id "conf::o11"
+        title "Statement of outcome 11"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F3.X-03"
+                function "Protect"
+                current "implemented"
+                target "verified"
+                evidence "Evidence 11"
+                action "Action 11"
+
+element "conf::o12" as "object"
+    with
+        id "conf::o12"
+        title "Statement of outcome 12"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F3.X-04"
+                function "Protect"
+                current "verified"
+                target "verified"
+                evidence "Evidence 12"
+
+element "conf::o13" as "object"
+    with
+        id "conf::o13"
+        title "Statement of outcome 13"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F4.X-01"
+                function "Detect"
+                current "not started"
+                target "partial"
+                action "Action 13"
+
+element "conf::o14" as "object"
+    with
+        id "conf::o14"
+        title "Statement of outcome 14"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F4.X-02"
+                function "Detect"
+                current "partial"
+                target "implemented"
+                evidence "Evidence 14"
+                action "Action 14"
+
+element "conf::o15" as "object"
+    with
+        id "conf::o15"
+        title "Statement of outcome 15"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F4.X-03"
+                function "Detect"
+                current "implemented"
+                target "implemented"
+                evidence "Evidence 15"
+
+element "conf::o16" as "object"
+    with
+        id "conf::o16"
+        title "Statement of outcome 16"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F4.X-04"
+                function "Detect"
+                current "verified"
+                target "implemented"
+                evidence "Evidence 16"
+
+element "conf::o17" as "object"
+    with
+        id "conf::o17"
+        title "Statement of outcome 17"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F5.X-01"
+                function "Respond"
+                current "implemented"
+                target "verified"
+                evidence "Evidence 17"
+                action "Action 17"
+
+element "conf::o18" as "object"
+    with
+        id "conf::o18"
+        title "Statement of outcome 18"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F5.X-02"
+                function "Respond"
+                current "verified"
+                target "verified"
+                evidence "Evidence 18"
+
+element "conf::o19" as "object"
+    with
+        id "conf::o19"
+        title "Statement of outcome 19"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F5.X-03"
+                function "Respond"
+                current "not started"
+                target "partial"
+                action "Action 19"
+
+element "conf::o20" as "object"
+    with
+        id "conf::o20"
+        title "Statement of outcome 20"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F5.X-04"
+                function "Respond"
+                current "partial"
+                target "implemented"
+                evidence "Evidence 20"
+                action "Action 20"
+
+element "conf::o21" as "object"
+    with
+        id "conf::o21"
+        title "Statement of outcome 21"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F6.X-01"
+                function "Recover"
+                current "implemented"
+                target "implemented"
+                evidence "Evidence 21"
+
+element "conf::o22" as "object"
+    with
+        id "conf::o22"
+        title "Statement of outcome 22"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F6.X-02"
+                function "Recover"
+                current "verified"
+                target "implemented"
+                evidence "Evidence 22"
+
+element "conf::o23" as "object"
+    with
+        id "conf::o23"
+        title "Statement of outcome 23"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F6.X-03"
+                function "Recover"
+                current "implemented"
+                target "verified"
+                evidence "Evidence 23"
+                action "Action 23"
+
+element "conf::o24" as "object"
+    with
+        id "conf::o24"
+        title "Statement of outcome 24"
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "F6.X-04"
+                function "Recover"
+                current "verified"
+                target "verified"
+                evidence "Evidence 24"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "Twenty-four outcomes under six function headings, four outcomes each, with every gap word: the table grows downward row by row and the caption counts all twenty-four"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+                item
+                    id "conf::o6"
+                item
+                    id "conf::o7"
+                item
+                    id "conf::o8"
+                item
+                    id "conf::o9"
+                item
+                    id "conf::o10"
+                item
+                    id "conf::o11"
+                item
+                    id "conf::o12"
+                item
+                    id "conf::o13"
+                item
+                    id "conf::o14"
+                item
+                    id "conf::o15"
+                item
+                    id "conf::o16"
+                item
+                    id "conf::o17"
+                item
+                    id "conf::o18"
+                item
+                    id "conf::o19"
+                item
+                    id "conf::o20"
+                item
+                    id "conf::o21"
+                item
+                    id "conf::o22"
+                item
+                    id "conf::o23"
+                item
+                    id "conf::o24"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"

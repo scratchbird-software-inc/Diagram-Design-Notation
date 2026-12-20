@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Why we run the platform and who depends on it is written down."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.OC-01"
+                function "Govern"
+                current "partial"
+                target "implemented"
+                evidence "Mission paragraph in the handbook, revised in March."
+                action "Name the customer groups in the same paragraph."
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Security roles for the platform team are assigned and known."
+        metadata
+            x_csf
+                kind "outcome"
+                outcome "GV.RR-02"
+                function "Govern"
+                current "implemented"
+                target "implemented"
+                evidence "Role table signed by the team lead."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the audit group"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the table (the table is the widest block)"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::n1"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

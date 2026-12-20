@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Outcomes are not chosen yet"
+
+view "view" as "csf.profile@1"
+    with
+        id "view"
+        title "A profile with no outcome is a warning: the band, the column heads and the caption 0 outcomes (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                csf_profile "Payments platform"
+                csf_levels "not started; partial; implemented; verified"
+                csf_note "Written against a copy of the framework kept by the security team."
+        background
+            color "#ffffff"
