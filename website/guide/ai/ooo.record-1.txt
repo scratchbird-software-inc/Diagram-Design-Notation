@@ -1,0 +1,40 @@
+DDN RECIPE ooo.record@1: 1-2-4-All record
+USE FOR: What did each stage of a 1-2-4-All session produce, and which output fed which?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Session as ooo.record@1
+    with
+        projection
+            options
+                prompt "What would make our waiting room less stressful?"
+                minutes "1, 2, 4, 5"
+    element SoloStage as container : Solo
+        with
+            metadata.x_ooo.kind stage
+            metadata.x_ooo.stage solo
+        element Sign as object : Show the wait on a sign
+            with
+                metadata.x_ooo.who Ana
+        element Chairs as object : Softer chairs
+            with
+                metadata.x_ooo.who Ben
+    element PairsStage as container : Pairs
+        with
+            metadata.x_ooo.kind stage
+            metadata.x_ooo.stage pairs
+        element Both as object : Sign first, then chairs
+            with
+                metadata.x_ooo.who "Ana and Ben"
+    connect Sign to Both as sysml.trace
+    connect Chairs to Both as sysml.trace
+
+NOTES:
+- Each stage is a `container` with `metadata.x_ooo.kind stage` and `metadata.x_ooo.stage` one of `solo`, `pairs`, `fours`, `all`. The four are always drawn in that order; one not written is an empty dashed column.
+- Each entry is an `object` written indented inside its stage; optional `metadata.x_ooo.who` and `metadata.x_ooo.note` (plain text).
+- `connect A to B as sysml.trace` says A fed B: from an earlier stage to a later one (skipping a stage is fine). Links are numbered and listed under the diagram.
+- Errors: unknown or repeated stage word, entry outside a stage, link backward or within a stage, link to itself. Warnings: no prompt, repeated link, entry with no incoming link.
+- Left out: timers, ranking, participation claims.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

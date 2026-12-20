@@ -24,6 +24,7 @@ import { computeBrain } from './brain.js';
 import { computeAffinity } from './affinity.js';
 import { computeNgt } from './ngt.js';
 import { computeMvote } from './mvote.js';
+import { computeOoo } from './ooo.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
 import { computeScen } from './scen.js';
@@ -816,6 +817,16 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const phases = nodes.filter(n => role(n) === 'container');
         const mine = links.filter(l => role(l.item) === 'sysml.trace' && byKey.has(key(l.from)) && byKey.has(key(l.to)));
         const found = computeDd(phases.map(c => { const x = object(meta(c, 'x_dd')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, phase: x.phase, note: x.note, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; }), objects.map(n => { const x = object(meta(n, 'x_dd')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, round: x.round, source: x.source, note: x.note }; }), mine.map(l => { const x = object(meta(l.item, 'x_dd')); return { key: key(l.item), from: key(l.from), to: key(l.to), why: x.why }; }));
+        const targets = new Map([...nodes.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'ooo.record@1') {
+        // The stage word of each stage (unknown or written twice is an error, missing a warning while drafting and an error in a review), the kind of a stage, an entry inside a stage (errors), a link from a later stage to an earlier or the same stage or to something that is not an entry, a link from an entry to itself (errors); a link written twice, an output with no recorded input and a record with no entry are warnings; a missing prompt is a warning while drafting and an error in a review (the checks are in ooo.ts). Nothing here ranks an entry, measures participation or says that a stage was completed, and nothing judges a missing stage or a link that skips one.
+        const objects = nodes.filter(n => role(n) === 'object');
+        const stages = nodes.filter(n => role(n) === 'container');
+        const mine = links.filter(l => role(l.item) === 'sysml.trace');
+        const found = computeOoo(stages.map(c => { const x = object(meta(c, 'x_ooo')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, stage: x.stage, note: x.note, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; }), objects.map(n => { const x = object(meta(n, 'x_ooo')); return { key: key(n), title: text(n.record.title) || text(n.record.name), who: x.who, note: x.note }; }), mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.prompt'), new Set(nodes.map(n => key(n))));
         const targets = new Map([...nodes.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
