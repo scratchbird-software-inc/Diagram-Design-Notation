@@ -113,7 +113,7 @@ test('nothing is sorted, scored or called reliable: no diagnostic about the size
 });
 test('the calculation: parsing, sums, totals and the caption',()=>{
  const {computeCheck,checkParseCounts,checkParseColumns,checkCaption,tallyStrokes,tallyWidth}=ck;
- assert.deepEqual(checkParseCounts('Mon: 3, Tue:x, a:b:4, :2, 1e2:5').counts,[{label:'Mon',value:3},{label:'a:b',value:4},{label:'1e2',value:5}]);
+ assert.deepEqual(checkParseCounts('Mon: 3, Tue:x, a:b:4, :2, 1e2:5').counts,[{label:'Mon',value:3,part:'Mon: 3'},{label:'a:b',value:4,part:'a:b:4'},{label:'1e2',value:5,part:'1e2:5'}]);
  assert.deepEqual(checkParseCounts('Mon:3, Tue:x, a:1.5, b:-1, :2').bad,['Tue:x','a:1.5','b:-1',':2']);
  assert.deepEqual(checkParseColumns(' Mon , ,Tue,'),['Mon','Tue']);
  const r=computeCheck([{key:'a',title:'A',counts:'x:1, y:2'},{key:'b',title:'B',counts:'y:3'},{key:'c',title:'C'}],undefined);
