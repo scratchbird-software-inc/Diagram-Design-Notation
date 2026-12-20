@@ -2411,6 +2411,17 @@
       "audience": "proc",
       "name": "Quality plan",
       "summary": "Lists what is checked at each step, how, to what limit, by whom and with what proof.",
+      "third": "sketch"    },
+    {
+      "id": "adr.log@1",
+      "title": "Decision log: payments platform",
+      "entry": "examples/basics/188-adr-log.ddn",
+      "view": "payments-log",
+      "svg": "gallery/profiles/adr-log-1.svg",
+      "description": "adr.log@1: a log of architecture decisions as record cards with status, context, alternatives, rationale, consequences and supersession links.",
+      "audience": "proc",
+      "name": "Decision log",
+      "summary": "Keeps each design decision, why it was made, and which later decision replaced it.",
       "third": "sketch"
     }
   ],
@@ -8961,14 +8972,28 @@
           "relations": 3
         }
       ],
-      "svg": "gallery/corpus/examples-basics-187-quality-plan.ddn.svg"
+      "svg": "gallery/corpus/examples-basics-187-quality-plan.ddn.svg"    },
+    {
+      "id": "examples-basics-188-adr-log.ddn",
+      "entry": "examples/basics/188-adr-log.ddn",
+      "title": "Decision log: payments platform",
+      "views": [
+        {
+          "id": "payments-log",
+          "title": "Decision log: payments platform",
+          "profile": "adr.log@1",
+          "elements": 5,
+          "relations": 1
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-188-adr-log.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 201,
+    "profiles": 202,
     "sheets": 9,
-    "entries": 241,
-    "views": 553,
+    "entries": 242,
+    "views": 554,
     "audiences": 7
   },
   "audiences": [
