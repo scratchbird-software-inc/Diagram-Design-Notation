@@ -106,6 +106,7 @@
 | qfd.house@1 | graph | MT01 | {} |
 | kano.model@1 | graph | MT01 | {} |
 | spag.diagram@1 | graph | MT01 | {} |
+| qplan.sheet@1 | graph | MT01 | {} |
 | smap.map@1 | graph | MT01 | {} |
 | scen.board@1 | graph | MT01 | {} |
 | dd.diamond@1 | graph | MT01 | {} |
@@ -412,6 +413,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | qfd.house@1 | House of quality | DDN (MT01) | Board and structured canvas (VW05) | — |
 | kano.model@1 | Kano model | DDN (MT01) | Board and structured canvas (VW05) | — |
 | spag.diagram@1 | Spaghetti diagram | DDN (MT01) | Board and structured canvas (VW05) | — |
+| qplan.sheet@1 | Quality plan | DDN (MT01) | Board and structured canvas (VW05) | — |
 | smap.map@1 | Strategy map | DDN (MT01) | Board and structured canvas (VW05) | — |
 | scen.board@1 | Scenario board | DDN (MT01) | Board and structured canvas (VW05) | — |
 | dd.diamond@1 | Double Diamond | DDN (MT01) | Board and structured canvas (VW05) | — |

@@ -30,6 +30,7 @@ import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
+import { computeQplan } from './qplan.js';
 import { computeSmap } from './smap.js';
 import { computeDd } from './dd.js';
 import { computeScen } from './scen.js';
@@ -571,6 +572,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeOoo(stages.map(c => { const x = object(meta(c, 'x_ooo')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, stage: x.stage, note: x.note, members: (Array.isArray(c.record.members) ? c.record.members : []).map(m => { const member = object(m); return (text(member.file) || c.file) + '\0' + text(member.id); }) }; }),
             objects.map(n => { const x = object(meta(n, 'x_ooo')); return { key: key(n), title: text(n.record.title) || text(n.record.name), who: x.who, note: x.note }; }),
             mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.prompt'), new Set(nodes.map(n => key(n))));
+        const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'qplan.sheet@1') {
+        // The plan name (a warning while drafting, an error in a review), the kind of a step, lists longer than the characteristics, a link to something that is not a step, from a step to itself or to an earlier step (errors); a characteristic with no criterion or no method, a step with controls and no owner, a step number or a link written twice and a plan with no step are warnings (the checks are in qplan.ts). Nothing here certifies a plan or says that a criterion was met.
+        const objects = nodes.filter(n => role(n) === 'object');
+        const mine = links.filter(l => role(l.item) === 'sysml.trace');
+        const found = computeQplan(objects.map(n => { const x = object(meta(n, 'x_qplan')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, number: x.number, owner: x.owner, note: x.note, characteristics: x.characteristics, methods: x.methods, criteria: x.criteria, evidence: x.evidence }; }),
+            mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to) })), getPath(view.record, 'projection.options.plan'), new Set(nodes.map(n => key(n))));
         const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

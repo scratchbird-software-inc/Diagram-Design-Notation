@@ -24,6 +24,7 @@ import { computeBrain, brainCaption, BRAIN_PER_ROW } from '../../profiles/src/br
 import { computeAffinity, affinityCaption, affinityCount, AFFINITY_PER_ROW } from '../../profiles/src/affinity.js';
 import { computeNgt, ngtCaption, ngtCount, ngtNumber, ngtPeople } from '../../profiles/src/ngt.js';
 import { computeOoo, oooCaption, oooStageName } from '../../profiles/src/ooo.js';
+import { computeQplan, qplanCaption } from '../../profiles/src/qplan.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
@@ -2193,6 +2194,138 @@ function oooRecord(entries: readonly ProjectedRecord[], all: readonly LocatedRec
         out.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
     }
     return [...colOut, ...linkOut, ...cardOut, ...badgeOut, ...out];
+}
+/**
+ * qplan.sheet@1 (catalogue C071): one quality plan. A header band holds the plan name and the scope as written; under it stands one table with the columns Step, Characteristic, Method, Acceptance criterion,
+ * Owner and Evidence. Each step is one block of rows (as many rows as the longest of its four lists, at least one): the step cell (number, name, note) and the owner cell span the block, the lists are
+ * aligned by position. The links (sysml.trace connectors, written from the earlier step to the later step it feeds) are small arrows in a flow column to the left of the table, each with a number badge
+ * (the badge conventions of the 1-2-4-All record); the numbered list under the caption gives each link as "n. A feeds B", so no authored text is ever left out. Columns and rows grow to hold every word.
+ * The steps, the numbers, the checks and the caption come from computeQplan (the rules are in QPLAN-RULES.md); nothing certifies a plan or says that a criterion was met. Every number is a fixed constant
+ * or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-quality-plan.md. Notes stand to the right.
+ */
+function qplanSheet(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const linkEnds = edges.map(e => { const a = endEntry(e, 0, objects, all), b = endEntry(e, 1, objects, all); return [e, a && b ? [a, b] as const : undefined] as const; });
+    const result = computeQplan(objects.map(n => { const x = object(metadata(n.definition.record, 'x_qplan')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, number: x.number, owner: x.owner, note: x.note, characteristics: x.characteristics, methods: x.methods, criteria: x.criteria, evidence: x.evidence }; }),
+        linkEnds.flatMap(([e, p]) => p ? [{ key: key(e), from: key(p[0]), to: key(p[1]) }] : []), options.plan);
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', plan = trimmed(options.plan), scope = trimmed(options.qplan_scope);
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16;
+    const LANE0 = 16, LANE_STEP = 22, BADGE_R = 9, HEAD = 10, HEAD_HALF = 4, LIST_LINE = 17, LIST_GAP = 6, LIST_INDENT = 28, LIST_SIZE = 13;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const round = (v: number) => Math.round(v * 100) / 100;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const steps = result.steps, left = frame.x + 32, top = frame.y + 64;
+    // The columns: a base width, or more when one word of the column (or of its heading) is wider than the room for text.
+    const heads = ['Step', 'Characteristic', 'Method', 'Acceptance criterion', 'Owner', 'Evidence'], base = [160, 160, 140, 160, 110, 140];
+    const colW = heads.map((h, c) => Math.max(base[c]!, widest(h, SMALL) + 2 * CELL_PAD, ...steps.flatMap(s => c === 0 ? [widest(s.number, TITLE), widest(s.title, TITLE), widest(s.note, SMALL)] : c === 4 ? [widest(s.owner, TEXT)]
+        : s.rows.map(r => widest([r.characteristic, r.method, r.criterion, r.evidence][c === 1 ? 0 : c === 2 ? 1 : c === 3 ? 2 : 3]!, TEXT))).map(w => w + 2 * CELL_PAD)));
+    const tableW = colW.reduce((a, b) => a + b, 0), L = result.links.length, flowW = L ? LANE0 + LANE_STEP * (L - 1) + BADGE_R + 12 : 0, totalW = flowW + tableW;
+    const tableX = left + flowW, colX = colW.map((_, c) => tableX + colW.slice(0, c).reduce((a, b) => a + b, 0));
+    // The header band: the plan name, then the scope as written; as wide as flow column and table, or wider when a word needs it.
+    const bandW = Math.max(totalW, 360, widest(plan, 16) + 2 * PAD, widest(scope ? 'Scope: ' + scope : '', TITLE) + 2 * PAD), bandText = bandW - 2 * PAD;
+    const planLines = plan ? wrap(plan, bandText, 16) : [], scopeLines = scope ? wrap('Scope: ' + scope, bandText, TITLE) : [];
+    let y = top;
+    if (planLines.length || scopeLines.length) {
+        const height = CARD_PAD + 20 * planLines.length + (planLines.length && scopeLines.length ? 4 : 0) + TITLE_LINE * scopeLines.length + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        planLines.forEach((l, j) => prims.push(label(l, left + PAD, top + CARD_PAD + 16 + 20 * j, 16, ink, { 'font-weight': 700 })));
+        const sy = top + CARD_PAD + 20 * planLines.length + (planLines.length ? 4 : 0);
+        scopeLines.forEach((l, j) => prims.push(label(l, left + PAD, sy + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'qplan-band', b, prims, [plan ? 'Plan: ' + plan : '', scope ? 'Scope: ' + scope : ''].filter(Boolean).join('. ')));
+        y = top + height + BLOCK_GAP;
+    }
+    // The header row.
+    const headLines = heads.map((h, c) => wrap(h, colW[c]! - 2 * CELL_PAD, SMALL)), headH = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length)));
+    const headPrims: Primitive[] = [];
+    heads.forEach((_, c) => {
+        headPrims.push(rounded({ x: colX[c]!, y, width: colW[c]!, height: headH }, '#f1f5f9', pale, 4, 1));
+        headLines[c]!.forEach((l, j) => headPrims.push(label(l, colX[c]! + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+    });
+    const blockOut: ProjectedRecord[] = [];
+    blockOut.push(mark(owner, view, 'qplan-head', { x: tableX, y, width: tableW, height: headH }, headPrims, 'Columns: ' + heads.join(', ')));
+    // The blocks: the heights of the rows from the longest cell, the block no lower than the step cell and the owner cell need.
+    let ry = y + headH;
+    const blocks = new Map<string, { top: number; height: number }>();
+    steps.forEach((s, i) => {
+        const cells = (r: (typeof s.rows)[number]) => [r.characteristic, r.method, r.criterion, r.evidence].map((t, k) => t ? wrap(t, colW[k === 0 ? 1 : k === 1 ? 2 : k === 2 ? 3 : 5]! - 2 * CELL_PAD, TEXT) : []);
+        const count = Math.max(1, s.rows.length), grid = s.rows.map(cells);
+        const heights = Array.from({ length: count }, (_, j) => Math.max(MIN_ROW, 2 * CELL_PAD + LINE * Math.max(0, ...(grid[j] ?? []).map(l => l.length))));
+        const numLines = [s.number], titleLines = s.title ? wrap(s.title, colW[0]! - 2 * CELL_PAD, TITLE) : [], noteLines = s.note ? wrap(s.note, colW[0]! - 2 * CELL_PAD, SMALL) : [], ownerLines = s.owner ? wrap(s.owner, colW[4]! - 2 * CELL_PAD, TEXT) : [];
+        const need = Math.max(2 * CELL_PAD + TITLE_LINE * (numLines.length + titleLines.length) + SMALL_LINE * noteLines.length, 2 * CELL_PAD + LINE * ownerLines.length);
+        const have = heights.reduce((a, b) => a + b, 0);
+        if (have < need) heights[count - 1]! += need - have;
+        const height = Math.max(have, need), bounds = { x: tableX, y: ry, width: tableW, height }, p: Primitive[] = [];
+        p.push(rounded({ x: colX[0]!, y: ry, width: colW[0]!, height }, '#f1f5f9', pale, 4, 1));
+        let ty = ry + CELL_PAD;
+        p.push(label(s.number, colX[0]! + CELL_PAD, ty + TITLE, TITLE, ink, { 'font-weight': 700 })); ty += TITLE_LINE;
+        titleLines.forEach((l, j) => p.push(label(l, colX[0]! + CELL_PAD, ty + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 600 }))); ty += TITLE_LINE * titleLines.length;
+        noteLines.forEach((l, j) => p.push(label(l, colX[0]! + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        p.push(rounded({ x: colX[4]!, y: ry, width: colW[4]!, height }, '#ffffff', pale, 4, 1));
+        ownerLines.forEach((l, j) => p.push(label(l, colX[4]! + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+        let rowY = ry;
+        for (let j = 0; j < count; j++) {
+            [1, 2, 3, 5].forEach((c, k) => {
+                p.push(rounded({ x: colX[c]!, y: rowY, width: colW[c]!, height: heights[j]! }, '#ffffff', pale, 4, 1));
+                (grid[j]?.[k] ?? []).forEach((l, m) => p.push(label(l, colX[c]! + CELL_PAD, rowY + CELL_PAD + TEXT + LINE * m, TEXT, ink)));
+            });
+            rowY += heights[j]!;
+        }
+        const e = byKey.get(s.key);
+        blocks.set(s.key, { top: ry, height });
+        blockOut.push(e ? changed(e, bounds, p, `Step ${s.number}: ${s.title}` + (s.owner ? `, owner ${s.owner}` : '') + `, ${s.controls} ${s.controls === 1 ? 'control' : 'controls'}`) : mark(owner, view, 'qplan-step-' + i, bounds, p, `Step ${s.number}`));
+        ry += height;
+    });
+    const tableBottom = ry;
+    // The links: a small arrow in the flow column, from the middle of the block of the earlier step to the middle of the block of the later step, in a lane of its own (22 apart, the first 16 from the left), arrowhead pointing into the table; the badge stands on the middle of the lane.
+    const linkOut: ProjectedRecord[] = [], badgeOut: ProjectedRecord[] = [], drawn = new Set<string>(), byPair = new Map(result.links.map(l => [l.from + '\u0000' + l.to, l] as const));
+    for (const [edge, pair] of linkEnds) {
+        if (!pair) continue;
+        const id = key(pair[0]) + '\u0000' + key(pair[1]), link = byPair.get(id), a = blocks.get(key(pair[0])), z = blocks.get(key(pair[1]));
+        if (!link || !a || !z || drawn.has(id)) continue;
+        drawn.add(id);
+        const lane = left + LANE0 + LANE_STEP * (link.number - 1), ya = round(a.top + a.height / 2), yz = round(z.top + z.height / 2), base = tableX - HEAD;
+        const prims: Primitive[] = [path(`M${tableX},${ya}H${lane}V${yz}H${base}`, 'none', slate, 1.5), polygon([[tableX, yz], [base, yz - HEAD_HALF], [base, yz + HEAD_HALF]], slate, slate, 1)];
+        const sa = byKey.get(key(pair[0])), sz = byKey.get(key(pair[1]));
+        linkOut.push(changed(edge, { x: lane, y: ya, width: tableX - lane, height: yz - ya }, prims, `Link ${link.number}: ${sa ? titleOf(sa.definition.record) : ''} feeds ${sz ? titleOf(sz.definition.record) : ''}`));
+        const mid = round((ya + yz) / 2), bb = { x: lane - BADGE_R, y: mid - BADGE_R, width: 2 * BADGE_R, height: 2 * BADGE_R };
+        badgeOut.push(mark(owner, view, 'qplan-badge-' + link.number, bb, [oval(bb, '#ffffff', ink, 1.5), label(String(link.number), lane, round(mid + 4), SMALL, ink, { 'font-weight': 600, 'text-anchor': 'middle' })], `Link ${link.number}`));
+    }
+    // The caption under the table, the numbered list under the caption, and the notes to the right.
+    const caption = qplanCaption(result), strip = { x: left, y: tableBottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'qplan-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    const named = new Map(steps.map(s => [s.key, s.title ? `${s.number} ${s.title}` : s.number] as const));
+    const listW = Math.max(totalW, ...result.links.flatMap(l => [LIST_INDENT + widest(named.get(l.from) ?? '', LIST_SIZE), LIST_INDENT + widest(named.get(l.to) ?? '', LIST_SIZE)]));
+    let ly = strip.y + strip.height + 20;
+    for (const link of result.links) {
+        const text = `${named.get(link.from)} feeds ${named.get(link.to)}`, lines = wrap(text, listW - LIST_INDENT, LIST_SIZE), b = { x: left, y: ly, width: listW, height: LIST_LINE * lines.length };
+        out.push(mark(owner, view, 'qplan-list-' + link.number, b, [label(`${link.number}.`, left, ly + 13, LIST_SIZE, ink, { 'font-weight': 600 }), ...lines.map((l, i) => label(l, left + LIST_INDENT, ly + 13 + LIST_LINE * i, LIST_SIZE, ink))], `${link.number}. ${text}`));
+        ly += b.height + LIST_GAP;
+    }
+    const noteOut: ProjectedRecord[] = [];
+    let noteY = top;
+    for (const note of notesIn) {
+        const b = { x: left + Math.max(bandW, totalW) + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the plan (text, rectangles and ellipses; other shapes are not moved).
+        const dx = b.x - note.item.bounds.x, dy = b.y - note.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...blockOut, ...linkOut, ...badgeOut, ...noteOut];
 }
 /**
  * smap.map@1 (catalogue C015): one strategy map. The perspectives (containers) are horizontal bands stacked top to bottom in the order written, each labelled on the left;
@@ -5856,6 +5989,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(ngtRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'ooo.record@1')
         return { entries: resolvedText(oooRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'qplan.sheet@1')
+        return { entries: resolvedText(qplanSheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'spc.chart@1')
         return { entries: resolvedText(spcChart(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'qfd.house@1')
