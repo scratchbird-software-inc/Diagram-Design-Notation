@@ -2548,30 +2548,36 @@ function tmModel(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
         return lo <= hi ? [lo, hi] : undefined;
     };
     interface FlowDraw { f: (typeof result.flows)[number]; start: [number, number]; tip: [number, number]; base: [number, number]; d: [number, number]; label: { box: Bounds; lines: { text: string; size: number; weight: number; dy: number }[] } | undefined; bars: [number, number][]; badges: { cx: number; cy: number }[] }
+    // The label of each flow: the name, then data and protocol in a smaller line (data first, a vertical bar between them), each wrapped to FL_LIMIT.
+    const labelRows = new Map(result.flows.map(f => {
+        const small = [f.data, f.protocol].filter(Boolean).join(' | '), rows = [...wrap(f.name, FL_LIMIT, FL_NAME).map(s => ({ text: s, size: FL_NAME, weight: 600, h: FL_LINE })), ...wrap(small, FL_LIMIT, FL_SMALL).map(s => ({ text: s, size: FL_SMALL, weight: 400, h: FL_SMALL_LINE }))];
+        return [f.key, { rows, w: rows.length ? Math.max(...rows.map(r => whole(r.text, r.size))) + 2 * FL_PAD_X : 0, h: rows.length ? rows.reduce((t, r) => t + r.h, 0) + 2 * FL_PAD_Y : 0 }] as const;
+    }));
+    // The distance between flows drawn side by side: FLOW_OFFSET, or for three or more flows the height of the tallest label plus LABEL_GAP on both sides, so that the label of a middle flow fits between two lines.
+    const spacing = new Map([...pairs].map(([k, group]) => [k, group.length < 3 ? FLOW_OFFSET : Math.max(FLOW_OFFSET, ...group.map(g => labelRows.get(g)!.h + 2 * LABEL_GAP))] as const));
     const draws: FlowDraw[] = [], samePlace: string[] = [], titleOfAsset = (k: string) => result.assets.find(a => a.key === k)?.title ?? '';
     for (const f of result.flows) {
         const ba = boxes.get(f.from)!, bb = boxes.get(f.to)!, a: [number, number] = [ba.x + ba.width / 2, ba.y + ba.height / 2], b: [number, number] = [bb.x + bb.width / 2, bb.y + bb.height / 2];
         const group = pairs.get(pairKey(f))!, k = group.indexOf(f.key), m = group.length, first = order.get(f.from)! < order.get(f.to)! ? a : b, second = first === a ? b : a, span = Math.hypot(second[0] - first[0], second[1] - first[1]);
         if (span === 0) { samePlace.push(`Flow ${f.name || '-'} joins two assets at the same position and is not drawn: ${titleOfAsset(f.from) || '-'} to ${titleOfAsset(f.to) || '-'}`); continue; }
-        const off = (k - (m - 1) / 2) * FLOW_OFFSET, nx = -(second[1] - first[1]) / span, ny = (second[0] - first[0]) / span;
+        const off = (k - (m - 1) / 2) * spacing.get(pairKey(f))!, nx = -(second[1] - first[1]) / span, ny = (second[0] - first[0]) / span;
         const p0: [number, number] = [a[0] + nx * off, a[1] + ny * off], p1: [number, number] = [b[0] + nx * off, b[1] + ny * off], len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), d: [number, number] = [(p1[0] - p0[0]) / len, (p1[1] - p0[1]) / len];
         const grown = (r: Bounds): Bounds => ({ x: r.x - Math.abs(off), y: r.y - Math.abs(off), width: r.width + 2 * Math.abs(off), height: r.height + 2 * Math.abs(off) });
         const leave = through(p0, d, ba) ?? through(p0, d, grown(ba)), enter = through(p0, d, bb) ?? through(p0, d, grown(bb));
         let t0 = leave ? Math.max(0, leave[1]) : 0, t1 = enter ? Math.min(len, enter[0]) : len;
         if (t1 - t0 < 2 * HEAD) { t0 = 0; t1 = len; }
         const at = (t: number): [number, number] => [p0[0] + d[0] * t, p0[1] + d[1] * t], start = at(t0), tip = at(t1), base = at(t1 - HEAD), L = t1 - t0, mid = at((t0 + t1) / 2);
-        // The label: the name, then data and protocol in a smaller line, beside the middle of the line.
-        const small = [f.data, f.protocol].filter(Boolean).join(' | '), nl = wrap(f.name, FL_LIMIT, FL_NAME), sl = wrap(small, FL_LIMIT, FL_SMALL);
+        // The label, beside the middle of the line.
+        const lr = labelRows.get(f.key)!;
         let flowLabel: FlowDraw['label'];
-        if (nl.length || sl.length) {
-            const rows = [...nl.map(s => ({ text: s, size: FL_NAME, weight: 600, h: FL_LINE })), ...sl.map(s => ({ text: s, size: FL_SMALL, weight: 400, h: FL_SMALL_LINE }))];
-            const w = Math.max(...rows.map(r => whole(r.text, r.size))) + 2 * FL_PAD_X, h = rows.reduce((t, r) => t + r.h, 0) + 2 * FL_PAD_Y;
+        if (lr.rows.length) {
+            const w = lr.w, h = lr.h;
             let acc = 0;
             // Beside the line: on the side of its normal that points up (right for a vertical line); the flows of one pair that are drawn side by side take opposite sides. The rectangle is moved away from the line by half its own extent along the normal, plus LABEL_GAP.
             let ux = d[1], uy = -d[0];
             if (uy > 1e-9 || (Math.abs(uy) <= 1e-9 && ux < 0)) { ux = -ux; uy = -uy; }
             const side = off === 0 ? 1 : Math.sign(off * (nx * ux + ny * uy)), away = Math.abs(ux) * w / 2 + Math.abs(uy) * h / 2 + LABEL_GAP, cx = mid[0] + side * ux * away, cy = mid[1] + side * uy * away;
-            flowLabel = { box: { x: cx - w / 2, y: cy - h / 2, width: w, height: h }, lines: rows.map(r => { acc += r.h; return { text: r.text, size: r.size, weight: r.weight, dy: acc - r.h + FL_PAD_Y + r.size }; }) };
+            flowLabel = { box: { x: cx - w / 2, y: cy - h / 2, width: w, height: h }, lines: lr.rows.map(r => { acc += r.h; return { text: r.text, size: r.size, weight: r.weight, dy: acc - r.h + FL_PAD_Y + r.size }; }) };
             ext.push(flowLabel.box);
         }
         // The bars: one for each boundary the flow crosses, where the line meets the border of that boundary; with no such point the bar stands at 70% of the line, 14 apart.
