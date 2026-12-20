@@ -84,7 +84,7 @@ test('the part after the LAST colon is the number: a title may contain a colon; 
  const row=(await scene(text)).upsert.find(i=>texts(i)[0]==='Quiet');
  const circles=row.primitives.filter(p=>p.kind==='ellipse');
  assert.equal(circles.length,4,'1 open, 3 double (two), 9 filled; none for 5 and 0.5');
- assert.equal(circles.filter(p=>p.paint.fill!=='none').length,1);
+ assert.equal(circles.filter(p=>p.paint['stroke-width']>2).length,1,'the filled circle is a ring drawn 8 wide');assert.equal(circles.filter(p=>p.paint.fill!=='none').length,0);
  const t=texts(row);for(const s of ['1','3','9','5','0.5'])assert.ok(t.includes(s),s);
 });
 test('DDN-QFD-KIND: an unknown kind is an error; a missing kind is a warning while drafting and an error in a review; the object is drawn under the house as written',async()=>{
