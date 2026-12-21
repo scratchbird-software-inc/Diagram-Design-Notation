@@ -28,7 +28,7 @@ element "conf::x1" as "object"
 view "view" as "pm.record@1"
     with
         id "view"
-        title "An element with no kind is an error: it is listed under the last heading Kind missing or unknown, and it is not counted in the caption"
+        title "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading Kind missing or unknown, and it is not counted in the caption"
         selection
             include
                 item

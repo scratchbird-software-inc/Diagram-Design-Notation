@@ -1,6 +1,6 @@
 {
  "case": "1505-pm-kind-missing",
- "title": "An element with no kind is an error: it is listed under the last heading Kind missing or unknown, and it is not counted in the caption",
+ "title": "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading Kind missing or unknown, and it is not counted in the caption",
  "rules": [
   "rendering-postmortem"
  ],
@@ -11,7 +11,7 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 1439.332,
+    "width": 1871.926,
     "height": 643
    },
    "transform": [
@@ -28,7 +28,7 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 1439.332,
+      "width": 1871.926,
       "height": 643
      },
      "paint": {
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "An element with no kind is an error: it is listed under the last heading Kind missing or unknown, and it is not counted in the caption",
+       "text": "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading Kind missing or unknown, and it is not counted in the caption",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,613H1419.332",
+     "d": "M20,613H1851.926",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
