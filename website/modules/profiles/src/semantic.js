@@ -30,6 +30,7 @@ import { computeKano } from './kano.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
+import { computeCte } from './cte.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
 import { computeQplan } from './qplan.js';
@@ -921,6 +922,14 @@ export function completeProfileDiagnostics(view, records, review = false) {
         // The system name and the purpose and a missing response (warnings while drafting, errors in a review), an unknown kind, response or status, a stakeholder that no element has, a stage that is not in air_stages and a repeated stage name (errors); a risk with no stakeholder or no stage, an accepted or monitored risk with no evaluation, a mitigated, transferred or avoided risk with no action, a repeated title and no risk are warnings (the checks are in air.ts). Nothing here judges a system or scores a risk.
         const found = computeAir(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_air')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, interest: x.interest, stakeholders: x.stakeholders, stage: x.stage, framework: x.framework, evaluation: x.evaluation, response: x.response, action: x.action, status: x.status, note: x.note }; }), getPath(view.record, 'projection.options.air_system'), getPath(view.record, 'projection.options.air_purpose'), getPath(view.record, 'projection.options.air_stages'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'cte.map@1') {
+        // The map name (a warning while drafting, an error in a review), an unknown kind or review word, a mapping that does not go from a control to an evidence item or joins an element to itself (errors); a control with no evidence, an evidence item mapped to no control, a reviewed control with no evidence, an id or a mapping written twice and a map with no control are warnings (the checks are in cte.ts). Nothing here certifies compliance, judges evidence or says that two controls are equivalent.
+        const mine = links.filter(l => role(l.item) === 'sysml.trace');
+        const found = computeCte(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_cte')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, id: x.id, version: x.version, scope: x.scope, owner: x.owner, review: x.review, date: x.date, source: x.source, note: x.note }; }), mine.map(l => ({ key: key(l.item), from: key(l.from), to: key(l.to), coverage: object(meta(l.item, 'x_cte')).coverage })), getPath(view.record, 'projection.options.cte_map'), new Set(nodes.map(n => key(n))));
+        const targets = new Map([...nodes.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
