@@ -1,0 +1,91 @@
+version ddn-next-1
+
+view ProductionChanges as chg.log@1
+    with
+        id "production-changes"
+        title "Change log: production changes, week 51"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+    element C1 as object : Upgrade the database server to the next minor version.
+        with
+            metadata.x_chg.kind change
+            metadata.x_chg.id "CHG-201"
+            metadata.x_chg.type "standard"
+            metadata.x_chg.affected "Orders database; Reporting database"
+            metadata.x_chg.plan "Apply the vendor patch in the Tuesday window, then restart both services."
+            metadata.x_chg.criteria "Backup restored in test; Orders open without errors; Reports match last week"
+            metadata.x_chg.met "Backup restored in test; Orders open without errors; Reports match last week"
+            metadata.x_chg.approvals "Dana Okoye: approved; Sam Patel: approved"
+            metadata.x_chg.status "closed"
+            metadata.x_chg.outcome "successful"
+            metadata.x_chg.result "Both services were back in 12 minutes. Reports matched."
+    element C2 as object : Replace the office wireless access points.
+        with
+            metadata.x_chg.kind change
+            metadata.x_chg.id "CHG-202"
+            metadata.x_chg.type "standard"
+            metadata.x_chg.affected "Floor 1 wireless; Floor 2 wireless"
+            metadata.x_chg.plan "Swap one floor at a time after hours."
+            metadata.x_chg.criteria "Signal survey passed; Guest network works"
+            metadata.x_chg.met "Signal survey passed"
+            metadata.x_chg.approvals "Facilities lead: approved"
+            metadata.x_chg.status "implemented"
+            metadata.x_chg.outcome "partial"
+            metadata.x_chg.result "Floor 1 is done. Floor 2 waits for a late delivery."
+    element C3 as object : Move the nightly backup to 01:00.
+        with
+            metadata.x_chg.kind change
+            metadata.x_chg.id "CHG-203"
+            metadata.x_chg.type "standard"
+            metadata.x_chg.affected "Backup schedule"
+            metadata.x_chg.plan "Change the start time and watch the first two runs."
+            metadata.x_chg.criteria "No overlap with batch jobs; Backup ends before 05:00"
+            metadata.x_chg.met "No overlap with batch jobs"
+            metadata.x_chg.approvals "Sam Patel: approved"
+            metadata.x_chg.status "scheduled"
+    element C4 as object : Emergency fix for the payment form timeout.
+        with
+            metadata.x_chg.kind change
+            metadata.x_chg.id "CHG-204"
+            metadata.x_chg.type "emergency"
+            metadata.x_chg.affected "Payment form; Checkout service"
+            metadata.x_chg.plan "Raise the timeout from 5 to 15 seconds and watch the error rate."
+            metadata.x_chg.criteria "Error rate below usual; Test payment completes"
+            metadata.x_chg.met "Error rate below usual; Test payment completes"
+            metadata.x_chg.approvals "Dana Okoye: approved; Night duty manager: approved"
+            metadata.x_chg.status "closed"
+            metadata.x_chg.outcome "rolled back"
+            metadata.x_chg.result "Rolled back when the checkout service slowed down. A different fix is planned."
+    element C5 as object : Retire the old file share.
+        with
+            metadata.x_chg.kind change
+            metadata.x_chg.id "CHG-205"
+            metadata.x_chg.type "standard"
+            metadata.x_chg.affected "Old file share; Shortcut script"
+            metadata.x_chg.plan "Copy the files to the team drive, then make the share read-only."
+            metadata.x_chg.criteria "Owners confirm the copy"
+            metadata.x_chg.approvals "Lena Brandt: deferred"
+            metadata.x_chg.status "proposed"
+    element C6 as object : Add a second mail relay.
+        with
+            metadata.x_chg.kind change
+            metadata.x_chg.id "CHG-206"
+            metadata.x_chg.type "standard"
+            metadata.x_chg.affected "Mail relay"
+            metadata.x_chg.plan "Build the relay on the spare server and add it to the sending list."
+            metadata.x_chg.criteria "Test mail arrives; Old relay still works"
+            metadata.x_chg.approvals "Dana Okoye: approved"
+            metadata.x_chg.status "approved"
+    element C7 as object : Rename the staging servers.
+        with
+            metadata.x_chg.kind change
+            metadata.x_chg.id "CHG-207"
+            metadata.x_chg.type "standard"
+            metadata.x_chg.affected "Staging servers"
+            metadata.x_chg.plan "Rename each server and update the monitoring list."
+            metadata.x_chg.criteria "Monitoring still finds every server"
+            metadata.x_chg.approvals "Sam Patel: rejected"
+            metadata.x_chg.status "cancelled"
+            metadata.x_chg.note "Dropped: the names are used in other teams scripts."

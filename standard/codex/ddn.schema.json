@@ -12285,6 +12285,12 @@
         },
         "mon_note": {
           "$ref": "#/$defs/text"
+        },
+        "chg_log": {
+          "$ref": "#/$defs/text"
+        },
+        "chg_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12722,6 +12728,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "chg.log@1",
             "mon.board@1",
             "req.board@1",
             "pm.record@1",
@@ -43667,6 +43674,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "chg.log@1",
             "mon.board@1",
             "req.board@1",
             "pm.record@1",
@@ -45131,6 +45139,16 @@
                 "mon_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07032",
+                  "x-ddn-storage": "authored"
+                },
+                "chg_log": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07033",
+                  "x-ddn-storage": "authored"
+                },
+                "chg_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07034",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48785,6 +48803,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "chg.log@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_chg.log@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56610,6 +56667,16 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07032",
                   "x-ddn-storage": "authored"
+                },
+                "chg_log": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07033",
+                  "x-ddn-storage": "authored"
+                },
+                "chg_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07034",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -64211,6 +64278,9 @@
         },
         "x_mon": {
           "$ref": "#/$defs/meta_x_mon_object"
+        },
+        "x_chg": {
+          "$ref": "#/$defs/meta_x_chg_object"
         }
       },
       "required": [],
@@ -65368,6 +65438,9 @@
         },
         "x_mon": {
           "$ref": "#/$defs/partial_meta_x_mon_object"
+        },
+        "x_chg": {
+          "$ref": "#/$defs/partial_meta_x_chg_object"
         }
       },
       "required": [],
@@ -237388,6 +237461,150 @@
               "minLength": 1
             }
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_chg.log@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "chg_log": {
+          "$ref": "#/$defs/text"
+        },
+        "chg_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_chg_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criteria": {
+          "type": "string",
+          "minLength": 1
+        },
+        "met": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvals": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_chg_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criteria": {
+          "type": "string",
+          "minLength": 1
+        },
+        "met": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvals": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false
