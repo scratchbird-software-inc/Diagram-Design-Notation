@@ -66,12 +66,13 @@ test('DDN-PM-TITLE is a warning while drafting and an error in a review',async()
  assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-PM-TITLE'),'error');
  assert.deepEqual(codes(await verify(base(),'review')),[]);
 });
-test('DDN-PM-KIND: a missing or unknown kind is an error and the element is listed under the last heading',async()=>{
- for(const m of [{kind:undefined},{kind:'cause'}]){
-  const text=view(OPT,ev('E'),entry('X','Something',{time:'09:00',...m}));
-  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r).filter(c=>c==='DDN-PM-KIND'),['DDN-PM-KIND']);
-  const t=await all(text);assert.ok(t.includes('Kind missing or unknown'));assert.ok(t.some(x=>x.includes('Something')));
- }
+test('DDN-PM-KIND: an unknown kind is an error; a missing kind is a warning while drafting and an error in a review; the element is listed under the last heading',async()=>{
+ const miss=view(OPT,ev('E'),entry('X','Something',{time:'09:00'}));
+ const d=await verify(miss,'semantic'),r=await verify(miss,'review');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-PM-KIND'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-PM-KIND'),'error');
+ const bad=view(OPT,ev('E'),entry('X','Something',{time:'09:00',kind:'cause'}));
+ const u=await verify(bad,'semantic');assert.equal(u.outcome,'invalid');assert.equal(severity(u,'DDN-PM-KIND'),'error');
+ for(const text of [miss,bad]){const t=await all(text);assert.ok(t.includes('Kind missing or unknown'));assert.ok(t.some(x=>x.includes('Something')));}
 });
 test('DDN-PM-STATUS: an unknown word (also Done with a capital) is an error; a missing status is allowed; the four words are accepted',async()=>{
  for(const w of ['finished','Done','in-progress']){const r=await verify(base(ac('B',{status:w,addresses:'Factor F'})),'semantic');assert.equal(r.outcome,'invalid',w);assert.deepEqual(codes(r),['DDN-PM-STATUS'],w);}
