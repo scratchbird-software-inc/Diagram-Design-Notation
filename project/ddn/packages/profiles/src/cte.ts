@@ -52,7 +52,7 @@ export function computeCte(inputs: readonly CteInput[], links: readonly CteLinkI
     }
     const mapped = new Set(kept.map(l => l.from)), used = new Set(kept.map(l => l.to));
     for (const c of controls) if (!mapped.has(c.key)) {
-        issues.push({ code: 'DDN-CTE-UNMAPPED', message: 'Control without evidence: no evidence item is mapped to this control (a note about the record, not about compliance)', key: c.key });
+        issues.push({ code: 'DDN-CTE-UNMAPPED', message: 'Control without evidence: no evidence item is mapped to this control', key: c.key });
         if (c.review === 'reviewed') issues.push({ code: 'DDN-CTE-REVIEWED', message: 'Reviewed without evidence: this control has the review word reviewed and no evidence item', key: c.key });
     }
     for (const e of evidence) if (!used.has(e.key)) issues.push({ code: 'DDN-CTE-UNUSED', message: 'This evidence item is mapped to no control', key: e.key });
