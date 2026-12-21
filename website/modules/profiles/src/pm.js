@@ -31,7 +31,7 @@ export function computePm(inputs, title) {
             raw.push(s);
         else {
             others.push({ key: s.key, title: t, kind });
-            issues.push({ code: 'DDN-PM-KIND', message: kind ? `The kind "${kind}" is not one of event, factor, action` : 'This element has no kind (event, factor or action)', key: s.key, error: true });
+            issues.push(kind ? { code: 'DDN-PM-KIND', message: `The kind "${kind}" is not one of event, factor, action`, key: s.key, error: true } : { code: 'DDN-PM-KIND', message: 'This element has no kind: write x_pm.kind event, factor or action', key: s.key, incomplete: true });
         }
     }
     // An address matches the first factor with the same title.

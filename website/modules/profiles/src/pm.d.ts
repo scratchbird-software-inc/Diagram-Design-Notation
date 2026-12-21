@@ -21,7 +21,7 @@ export interface PmInput {
     readonly note?: unknown;
 }
 export type PmCode = 'DDN-PM-TITLE' | 'DDN-PM-KIND' | 'DDN-PM-STATUS' | 'DDN-PM-ADDRESS' | 'DDN-PM-UNADDRESSED' | 'DDN-PM-ACTION' | 'DDN-PM-DONE' | 'DDN-PM-EVIDENCE' | 'DDN-PM-TIME' | 'DDN-PM-DUPLICATE' | 'DDN-PM-EMPTY';
-/** `incomplete` marks something that is only missing (the title): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
+/** `incomplete` marks something that is only missing (the title, a kind): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface PmIssue {
     readonly code: PmCode;
     readonly message: string;
