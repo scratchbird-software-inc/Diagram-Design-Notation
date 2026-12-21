@@ -1,0 +1,29 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Upgrade the database server."
+        metadata
+            x_chg
+                id "CHG-201"
+                type "standard"
+                affected "Orders database"
+                plan "Apply the patch."
+                approvals "Dana Okoye: approved"
+                status "approved"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "A change with no kind is accepted: no diagnostic, it is drawn like any other change"
+        selection
+            include
+                item
+                    id "conf::c1"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

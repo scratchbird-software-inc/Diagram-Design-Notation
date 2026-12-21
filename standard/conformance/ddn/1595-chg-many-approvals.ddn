@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Upgrade the database server."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-201"
+                type "standard"
+                affected "Orders database"
+                plan "Apply the patch."
+                criteria "Backup restored in test"
+                met "Backup restored in test"
+                approvals "Dana Okoye: approved; Sam Patel: approved; Lena Brandt: deferred; Change board: night shift: rejected; The head of infrastructure and the regional operations manager: approved; Ana: deferred"
+                status "scheduled"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "One change with six approval records (all three decisions, one person with a long name, one record split at the last colon): every record is on its own line and the row grows to hold them all"
+        selection
+            include
+                item
+                    id "conf::c1"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

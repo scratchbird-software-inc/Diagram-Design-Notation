@@ -1,0 +1,72 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Upgrade the database server to the next minor version."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-201"
+                type "standard"
+                affected "Orders database; Reporting database"
+                plan "Apply the vendor patch in the Tuesday window, then restart both services."
+                criteria "Backup restored in test; Orders open without errors; Reports match last week"
+                met "Backup restored in test; Orders open without errors; Reports match last week"
+                approvals "Dana Okoye: approved; Sam Patel: approved"
+                status "closed"
+                outcome "successful"
+                result "Both services were back in 12 minutes. Reports matched."
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Replace the office wireless access points."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-202"
+                type "standard"
+                affected "Floor 1 wireless; Floor 2 wireless"
+                plan "Swap one floor at a time after hours."
+                criteria "Signal survey passed; Guest network works"
+                met "Signal survey passed"
+                approvals "Facilities lead: approved"
+                status "implemented"
+                outcome "partial"
+                result "Floor 1 is done. Floor 2 waits for a late delivery."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the service desk"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the table (the widest block sets the position)"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::n1"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

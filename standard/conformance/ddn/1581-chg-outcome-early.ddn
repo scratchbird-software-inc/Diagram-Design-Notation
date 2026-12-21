@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Retire the old file share."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-205"
+                type "standard"
+                affected "Old file share"
+                plan "Copy the files."
+                approvals "Lena Brandt: deferred"
+                status "proposed"
+                outcome "successful"
+                result "Written too early."
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "An outcome on a proposed change is a warning (an outcome too early): the chip and the result are drawn as written"
+        selection
+            include
+                item
+                    id "conf::c1"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

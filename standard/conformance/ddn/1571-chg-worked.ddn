@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Patch the web server"
+        metadata
+            x_chg
+                kind "change"
+                id "C-1"
+                type "standard"
+                affected "Web server"
+                plan "Patch at night"
+                criteria "Backup taken; Site up"
+                met "backup taken"
+                approvals "Ana: approved"
+                status "closed"
+                outcome "successful"
+                result "Site stayed up"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Move the printer"
+        metadata
+            x_chg
+                kind "change"
+                id "C-2"
+                type "emergency"
+                affected "Printer; Cable"
+                plan "Move it"
+                approvals "Ben: deferred; Cleo: approved"
+                status "scheduled"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Rename the share"
+        metadata
+            x_chg
+                kind "change"
+                id "C-3"
+                criteria "Owner agrees"
+                status "proposed"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "The worked example of the chapter: three changes with a ticked and an empty criterion box, an approval record with its chip, a status chip and an outcome with its result, and the caption"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+        projection
+            options
+                chg_log "Demo"
+        background
+            color "#ffffff"

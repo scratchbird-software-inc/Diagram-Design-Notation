@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Move the nightly backup to 01:00."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-203"
+                type "standard"
+                affected "Backup schedule"
+                plan "Change the start time."
+                approvals "Sam Patel: approved"
+                status "scheduled"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Add a second mail relay."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-206"
+                type "standard"
+                affected "Mail relay"
+                plan "Build the relay."
+                criteria "Test mail arrives; Old relay still works"
+                met "Test mail arrives"
+                status "proposed"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "A change with no criteria: the Review criteria cell is empty and no tally is drawn; a change with criteria has its tally"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

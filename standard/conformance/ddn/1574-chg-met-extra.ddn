@@ -1,0 +1,34 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Replace the wireless access points."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-202"
+                type "standard"
+                affected "Floor 1 wireless"
+                plan "Swap after hours."
+                criteria "Signal survey passed; Guest network works"
+                met "Signal survey passed; Cables labelled"
+                approvals "Facilities lead: approved"
+                status "implemented"
+                outcome "partial"
+                result "Guest network still to do."
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "A met item that matches no criterion is a warning: it is drawn on its own line after the criteria with a filled ticked box and the words (not in criteria); it is not counted in the tally"
+        selection
+            include
+                item
+                    id "conf::c1"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

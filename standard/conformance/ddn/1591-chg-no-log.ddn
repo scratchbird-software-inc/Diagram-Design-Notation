@@ -1,0 +1,29 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Upgrade the database server."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-201"
+                type "standard"
+                affected "Orders database"
+                plan "Apply the patch."
+                approvals "Dana Okoye: approved"
+                status "approved"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "No log name is a warning while drafting and an error in a review: the band holds the note only"
+        selection
+            include
+                item
+                    id "conf::c1"
+        projection
+            options
+                chg_note "Draft, not yet named."
+        background
+            color "#ffffff"
