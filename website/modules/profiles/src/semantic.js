@@ -31,6 +31,7 @@ import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
 import { computeRrp } from './rrp.js';
+import { computePm } from './pm.js';
 import { computeCte } from './cte.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
@@ -929,6 +930,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
     if (profileId === 'rrp.plan@1') {
         // The plan name, the levels and a response (warnings while drafting, errors in a review), too few or repeated levels, an unknown kind, response or status and an assessment that is not a level (errors); a missing assessment, an accepted plan with no one named, actions with no owner, no trigger, an assessment that rises, a closed plan with no evidence, an id written twice and no plan are warnings (the checks are in rrp.ts). Nothing here accepts a risk, schedules a remedy, scores a risk or says that a plan is adequate.
         const found = computeRrp(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_rrp')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, id: x.id, response: x.response, owner: x.owner, trigger: x.trigger, actions: x.actions, before: x.before, after: x.after, accepted_by: x.accepted_by, evidence: x.evidence, status: x.status, note: x.note }; }), getPath(view.record, 'projection.options.rrp_plan'), getPath(view.record, 'projection.options.rrp_levels'));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'pm.record@1') {
+        // The title (a warning while drafting, an error in a review), a missing or unknown kind, an unknown status and an address that matches no factor (errors); a factor with no action, an action with no factor or no owner, a done action with no evidence, a factor with no evidence, an event with no time, a title written twice and an empty record are warnings (the checks are in pm.ts). Nothing here infers a cause, names a root cause, assigns blame or says that a follow-up will prevent a recurrence.
+        const found = computePm(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_pm')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, time: x.time, source: x.source, category: x.category, evidence: x.evidence, owner: x.owner, due: x.due, status: x.status, addresses: x.addresses, note: x.note }; }), getPath(view.record, 'projection.options.pm_title'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');

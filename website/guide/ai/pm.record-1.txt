@@ -1,0 +1,37 @@
+DDN RECIPE pm.record@1: Postmortem record
+USE FOR: What happened, which conditions did the author list as contributing factors, and what will be done about each?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view ShopPostmortem as pm.record@1
+    with
+        projection
+            options
+                pm_title "Slow shop site, 3 May"
+                pm_impact "All shoppers saw slow pages."
+    element E1 as object : The shop site became slow.
+        with
+            metadata.x_pm.kind event
+            metadata.x_pm.time "09:00"
+            metadata.x_pm.source "Monitor"
+    element F1 as object : No load test before release.
+        with
+            metadata.x_pm.kind factor
+            metadata.x_pm.category "Process"
+            metadata.x_pm.evidence "Release checklist"
+    element A1 as object : Add a load test to the checklist
+        with
+            metadata.x_pm.kind action
+            metadata.x_pm.owner "Ana"
+            metadata.x_pm.due "31 May"
+            metadata.x_pm.status "open"
+            metadata.x_pm.addresses "No load test before release."
+
+NOTES:
+- One `object` per entry; `kind` is `event`, `factor` or `action`. Entries are grouped into three sections and keep the order written.
+- Event: `time` and `source` are text, never parsed. Factor: `category` and `evidence`. Action: `owner`, `due`, `evidence`, `status` (`open`, `in progress`, `done`, `dropped`, or left out).
+- `addresses` lists factor titles separated by semicolons; they must match a factor title (capitals and edge spaces ignored). The F and A numbers are drawn for you.
+- Warnings: a factor with no action or evidence, an action with no factor or owner, done with no evidence, an event with no time. No cause or blame is ever written.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
