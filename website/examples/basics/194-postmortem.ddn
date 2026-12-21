@@ -1,0 +1,100 @@
+version ddn-next-1
+
+view CheckoutPostmortem as pm.record@1
+    with
+        id "checkout-postmortem"
+        title "Postmortem: checkout outage"
+        projection
+            options
+                pm_title "Checkout outage of 3 May"
+                pm_incident "INC-2041, 3 May, 09:12 to 11:40"
+                pm_summary "New price rules made every order slow, and some customers could not pay for about 80 minutes."
+                pm_impact "About 1,200 customers saw errors at checkout. 310 orders were retried by hand."
+                pm_note "Written by the checkout team. These are the facts as the team recorded them."
+    element E1 as object : The checkout page began to show errors for some customers.
+        with
+            metadata.x_pm.kind event
+            metadata.x_pm.time "09:12"
+            metadata.x_pm.source "Support queue"
+    element E2 as object : The on-call engineer was paged by the error alarm.
+        with
+            metadata.x_pm.kind event
+            metadata.x_pm.time "09:20"
+            metadata.x_pm.source "Alarm system"
+    element E3 as object : The team found that the new price rules were slowing every order.
+        with
+            metadata.x_pm.kind event
+            metadata.x_pm.time "09:41"
+            metadata.x_pm.source "On-call notes"
+    element E4 as object : The team switched the price rules back to the old version.
+        with
+            metadata.x_pm.kind event
+            metadata.x_pm.time "10:05"
+            metadata.x_pm.source "Release log"
+            metadata.x_pm.note "The switch took 20 minutes because the old version had to be rebuilt."
+    element E5 as object : Order times returned to normal.
+        with
+            metadata.x_pm.kind event
+            metadata.x_pm.time "10:32"
+            metadata.x_pm.source "Order dashboard"
+    element E6 as object : The incident was closed after a check of all open orders.
+        with
+            metadata.x_pm.kind event
+            metadata.x_pm.time "11:40"
+            metadata.x_pm.source "Incident record"
+    element F1 as object : The price rules were released without a load test.
+        with
+            metadata.x_pm.kind factor
+            metadata.x_pm.category "Release process"
+            metadata.x_pm.evidence "The release checklist of 2 May has no load-test step."
+    element F2 as object : The alarm sent only one page, at the end of a long delay.
+        with
+            metadata.x_pm.kind factor
+            metadata.x_pm.category "Monitoring"
+            metadata.x_pm.evidence "Alarm settings show a 10 minute wait before paging."
+    element F3 as object : The old version could not be restored quickly.
+        with
+            metadata.x_pm.kind factor
+            metadata.x_pm.category "Release process"
+            metadata.x_pm.evidence "Rebuild log of 3 May: 20 minutes."
+    element F4 as object : The support team had no short note to give customers.
+        with
+            metadata.x_pm.kind factor
+            metadata.x_pm.category "Communication"
+            metadata.x_pm.evidence "Support log of 3 May: no customer note was ready."
+    element A1 as object : Add a load test to the release checklist
+        with
+            metadata.x_pm.kind action
+            metadata.x_pm.owner "Release manager"
+            metadata.x_pm.due "31 May"
+            metadata.x_pm.status "done"
+            metadata.x_pm.addresses "The price rules were released without a load test."
+            metadata.x_pm.evidence "The checklist was updated on 14 May."
+            metadata.x_pm.note "Version 7 of the checklist."
+    element A2 as object : Page the on-call engineer after 2 minutes of errors
+        with
+            metadata.x_pm.kind action
+            metadata.x_pm.owner "Platform lead"
+            metadata.x_pm.due "24 May"
+            metadata.x_pm.status "in progress"
+            metadata.x_pm.addresses "The alarm sent only one page, at the end of a long delay."
+    element A3 as object : Keep the last good build ready to restore
+        with
+            metadata.x_pm.kind action
+            metadata.x_pm.owner "Platform lead"
+            metadata.x_pm.due "7 June"
+            metadata.x_pm.status "open"
+            metadata.x_pm.addresses "The old version could not be restored quickly."
+    element A4 as object : Write a customer note for checkout problems
+        with
+            metadata.x_pm.kind action
+            metadata.x_pm.owner "Support lead"
+            metadata.x_pm.due "31 May"
+            metadata.x_pm.status "open"
+            metadata.x_pm.addresses "The support team had no short note to give customers."
+    element A5 as object : Review all alarm wait times
+        with
+            metadata.x_pm.kind action
+            metadata.x_pm.owner "Platform lead"
+            metadata.x_pm.status "dropped"
+            metadata.x_pm.addresses "The alarm sent only one page, at the end of a long delay."

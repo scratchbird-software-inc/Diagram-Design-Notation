@@ -115,6 +115,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'air.risk@1': ['air'],
     'cte.map@1': ['cte'],
     'rrp.plan@1': ['rrp'],
+    'pm.record@1': ['pm'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
@@ -473,6 +474,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'rrp': {
             rect(2,2,78,8,colours[1]!,2);[16,34,52].forEach(y=>{rect(2,y,22,14,colours[2]!,2);rect(28,y+4,14,6,colours[3]!,3);[0,1,2,3].forEach(i=>rect(48+i*4,y+3,3,5,i<3?colours[3]!:colours[1]!,1));[0,1,2,3].forEach(i=>rect(66+i*4,y+3,3,5,i<1?colours[3]!:colours[1]!,1));line(28,y+12,80,y+12,muted,1);});
+            break;
+        }
+        case 'pm': {
+            rect(2,2,78,8,colours[1]!,2);line(14,16,14,58,muted,1);[18,32,46].forEach((y,k)=>{rect(11,y,6,6,colours[3]!,3);rect(22,y,k===1?40:54,5,colours[2]!,2);line(22,y+8,22+(k===1?22:30),y+8,muted,1);});
             break;
         }
         case 'air': {

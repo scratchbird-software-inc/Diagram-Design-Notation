@@ -2484,6 +2484,18 @@
       "name": "Risk response plan",
       "summary": "Lists the risks you plan for, what you will do, and how far each risk falls.",
       "third": "sketch"
+    },
+    {
+      "id": "pm.record@1",
+      "title": "Checkout outage of 3 May",
+      "entry": "examples/basics/194-postmortem.ddn",
+      "view": "checkout-postmortem",
+      "svg": "gallery/profiles/pm-record-1.svg",
+      "description": "pm.record@1: what happened in a timeline, what it affected, the contributing factors the author lists with their evidence, and the follow-up actions with the factors each addresses.",
+      "audience": "proc",
+      "name": "Postmortem record",
+      "summary": "Lists what happened, the factors the author names, and the follow-up actions with evidence.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9124,13 +9136,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-193-risk-response-plan.ddn.svg"
+    },
+    {
+      "id": "examples-basics-194-postmortem.ddn",
+      "entry": "examples/basics/194-postmortem.ddn",
+      "title": "Checkout outage of 3 May",
+      "views": [
+        {
+          "id": "checkout-postmortem",
+          "title": "Checkout outage of 3 May",
+          "profile": "pm.record@1",
+          "elements": 15,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-194-postmortem.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 207,
+    "profiles": 208,
     "sheets": 9,
-    "entries": 247,
-    "views": 559,
+    "entries": 248,
+    "views": 560,
     "audiences": 7
   },
   "audiences": [
