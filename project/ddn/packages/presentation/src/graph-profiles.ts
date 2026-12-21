@@ -33,6 +33,7 @@ import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
 import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
 import { computePm, pmCaption } from '../../profiles/src/pm.js';
 import { computeReq, reqCaption } from '../../profiles/src/req.js';
+import { computeChg, chgCaption } from '../../profiles/src/chg.js';
 import { computeMon, monCaption, monFraction, monNumber } from '../../profiles/src/mon.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
@@ -4035,6 +4036,148 @@ function reqBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProper
     return out;
 }
 /**
+ * chg.log@1 (catalogue C114): one change record log. A header band holds the name of the log and the note as written; under it stands one table with the columns No., Change (the identifier, the change as written and the
+ * note), Type, Affected (one object on each line), Plan, Review criteria, Approval records, Status and Outcome. The changes stand in the order written and are numbered 1, 2, 3. The Review criteria cell draws every criterion on
+ * its own line with a small box before it (filled with the ink of the theme, or the accent of a dark theme, and a tick when a met item matches it; an empty outlined box otherwise), then every met item that matches no criterion
+ * with a filled ticked box and the words (not in criteria), then the tally "p of n" in small type (only when the change has criteria). The Approval records cell draws each record on its own line: the person as written and a chip
+ * with the decision word (white, with an outline and a dot of one colour for each word, so that it is read on a light and on a dark surface); a record that does not parse is drawn as written. The Status cell is a chip with the
+ * word and the Outcome cell a chip with the word and, under it, the result as written. A caption gives the counts. The rows, the tallies, the caption and the checks come from computeChg (the rules are in CHG-RULES.md); an
+ * approval is only a written record of someone's decision: nothing here approves, blocks, performs or schedules a change or judges whether it was good. Every number is a fixed constant or the label estimate
+ * (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-change-enablement.md. Columns and rows grow to hold every word. Notes stand to the right.
+ */
+function chgLog(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const result = computeChg(objects.map(n => { const x = object(metadata(n.definition.record, 'x_chg')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, id: x.id, type: x.type, affected: x.affected, plan: x.plan, criteria: x.criteria, met: x.met, approvals: x.approvals, status: x.status, outcome: x.outcome, result: x.result, note: x.note }; }), options.chg_log);
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', log = trimmed(options.chg_log), note = trimmed(options.chg_note);
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, BOX = 10, IGAP = 6, RCHIP_H = 20, REC_GAP = 4;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // The chip of each word: white (the night theme turns it into the surface colour, and the word takes the ink of the theme) with an outline and a dot of one mid-tone colour; any other word has a grey chip.
+    const dot: Record<string, string> = { proposed: '#3b82f6', approved: '#16a34a', scheduled: '#8b5cf6', implemented: '#0d9488', closed: '#64748b', cancelled: '#dc2626', successful: '#16a34a', partial: '#d97706', failed: '#dc2626', 'rolled back': '#8b5cf6', rejected: '#dc2626', deferred: '#d97706' };
+    // Dark theme: a box filled with the theme's own ink would vanish (the dark-surface mapping turns every fill lighter than 0.97 into the surface), so the filled boxes take the accent of the theme under a dark theme and the tick
+    // takes the surface colour of the theme there (white under any other theme). The tick is a filled shape with no outline, not a line, because the dark-surface and high-contrast mappings recolour lines.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.accent : ink, tickInk = theme?.dark ? theme.surface : '#ffffff';
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const rows = result.rows, left = frame.x + 32, top = frame.y + 64, NOT = ' (not in criteria)', chipW = (word: string) => whole(word, SMALL) + 26;
+    const chip = (x: number, y: number, word: string): Primitive[] => { const colour = dot[word] ?? line_; return [rounded({ x, y, width: chipW(word), height: RCHIP_H }, '#ffffff', colour, 10, 1.5), oval({ x: x + 6, y: y + 6, width: 8, height: 8 }, colour, colour, 1), label(word, x + 18, y + 14, SMALL, ink, { 'font-weight': 700 })]; };
+    // The criteria lines of a change: the criteria, then the met items that match none of them.
+    const critOf = (r: (typeof rows)[number]) => [...r.criteria.map(x => ({ text: x.text, on: x.met })), ...r.extras.map(t => ({ text: t + NOT, on: true }))];
+    // The columns: a base width, or more when one word of the column (or of its heading) is wider than the room for text.
+    const heads = ['No.', 'Change', 'Type', 'Affected', 'Plan', 'Review criteria', 'Approval records', 'Status', 'Outcome'], base = [44, 200, 90, 150, 200, 220, 220, 110, 150];
+    const need = (w: number) => w + 2 * CELL_PAD;
+    const colMax = (c: number, ...widths: number[]) => Math.max(base[c]!, need(widest(heads[c]!, SMALL)), ...widths.map(need));
+    const colW = [
+        colMax(0, whole(String(rows.length), TITLE)),
+        colMax(1, ...rows.flatMap(r => [widest(r.id, TITLE), widest(r.title, TEXT), widest(r.note, SMALL)])),
+        colMax(2, ...rows.map(r => widest(r.type, TEXT))),
+        colMax(3, ...rows.flatMap(r => r.affected.map(a => widest(a, TEXT)))),
+        colMax(4, ...rows.map(r => widest(r.plan, TEXT))),
+        colMax(5, ...rows.flatMap(r => critOf(r).map(x => BOX + IGAP + widest(x.text, TEXT))), ...rows.filter(r => r.criteria.length).map(r => whole(`${r.met} of ${r.criteria.length}`, SMALL))),
+        colMax(6, ...rows.flatMap(r => r.approvals.map(a => a.parsed ? Math.max(widest(a.who, TEXT), chipW(a.decision)) : widest(a.text, TEXT)))),
+        colMax(7, ...rows.filter(r => r.status).map(r => chipW(r.status))),
+        colMax(8, ...rows.flatMap(r => [r.outcome ? chipW(r.outcome) : 0, widest(r.result, TEXT)])),
+    ];
+    const tableW = colW.reduce((a, b) => a + b, 0), tableX = left, colX = colW.map((_, c) => tableX + colW.slice(0, c).reduce((a, b) => a + b, 0));
+    // The header band: the log name, then the note as written.
+    const bandW = Math.max(tableW, 360, widest(log, 16) + 2 * PAD, widest(note, TITLE) + 2 * PAD), bandText = bandW - 2 * PAD;
+    const logLines = log ? wrap(log, bandText, 16) : [], noteLines = note ? wrap(note, bandText, TITLE) : [];
+    let y = top;
+    if (logLines.length || noteLines.length) {
+        const parts = [logLines.length ? 20 * logLines.length : 0, TITLE_LINE * noteLines.length].filter(h => h > 0);
+        const height = CARD_PAD + parts.reduce((a, b) => a + b, 0) + 4 * Math.max(0, parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        logLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 }))); by += logLines.length ? 20 * logLines.length + 4 : 0;
+        noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'chg-band', b, prims, [log ? 'Log: ' + log : '', note].filter(Boolean).join('. ')));
+        y = top + height + BLOCK_GAP;
+    }
+    // The header row.
+    const headLines = heads.map((h, c) => wrap(h, colW[c]! - 2 * CELL_PAD, SMALL)), headH = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length)));
+    const headPrims: Primitive[] = [];
+    heads.forEach((_, c) => {
+        headPrims.push(rounded({ x: colX[c]!, y, width: colW[c]!, height: headH }, '#f1f5f9', pale, 4, 1));
+        headLines[c]!.forEach((l, j) => headPrims.push(label(l, colX[c]! + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+    });
+    const bodyOut: ProjectedRecord[] = [mark(owner, view, 'chg-head', { x: tableX, y, width: tableW, height: headH }, headPrims, 'Columns: ' + heads.join(', '))];
+    // The rows, in the order written, each as high as its tallest cell.
+    let ry = y + headH;
+    rows.forEach((r, i) => {
+        const inner = (c: number) => colW[c]! - 2 * CELL_PAD, idL = r.id ? wrap(r.id, inner(1), TITLE) : [], titleL = wrap(r.title, inner(1), TEXT), noteL = wrap(r.note, inner(1), SMALL);
+        const critL = critOf(r).map(x => ({ on: x.on, lines: wrap(x.text, inner(5) - BOX - IGAP, TEXT) })), critN = critL.reduce((s, x) => s + x.lines.length, 0), tally = r.criteria.length ? `${r.met} of ${r.criteria.length}` : '';
+        const affL = r.affected.map(a => wrap(a, inner(3), TEXT)), affN = affL.reduce((s, l) => s + l.length, 0);
+        const plain = ([[2, r.type], [4, r.plan]] as const).map(([c, t]) => [c, wrap(t, inner(c), TEXT)] as const);
+        // An approval record: the person and the chip on one line when both fit, else the person on as many lines as needed and the chip under; a record that does not parse is its text on as many lines as needed.
+        const recs = r.approvals.map(a => {
+            if (!a.parsed) { const lines = wrap(a.text, inner(6), TEXT); return { a, lines, single: false, height: LINE * lines.length }; }
+            const lines = wrap(a.who, inner(6) - 0, TEXT), single = lines.length === 1 && whole(lines[0]!, TEXT) + IGAP + chipW(a.decision) <= inner(6);
+            return { a, lines, single, height: single ? RCHIP_H : LINE * lines.length + 4 + RCHIP_H };
+        });
+        const recH = recs.reduce((s, x) => s + x.height, 0) + REC_GAP * Math.max(0, recs.length - 1);
+        const resL = wrap(r.result, inner(8), TEXT), outH = (r.outcome ? RCHIP_H + (resL.length ? 4 : 0) : 0) + LINE * resL.length;
+        const height = Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * idL.length + LINE * titleL.length + SMALL_LINE * noteL.length, 2 * CELL_PAD + LINE * affN, 2 * CELL_PAD + LINE * critN + (tally ? 4 + SMALL_LINE : 0), 2 * CELL_PAD + recH, 2 * CELL_PAD + (r.status ? RCHIP_H : 0), 2 * CELL_PAD + outH, ...plain.map(([, l]) => 2 * CELL_PAD + LINE * l.length));
+        const rb = { x: tableX, y: ry, width: tableW, height }, p: Primitive[] = [];
+        heads.forEach((_, c) => p.push(rounded({ x: colX[c]!, y: ry, width: colW[c]!, height }, c < 2 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+        p.push(label(String(r.number), colX[0]! + CELL_PAD, ry + CELL_PAD + TITLE, TITLE, ink, { 'font-weight': 700 }));
+        let ty = ry + CELL_PAD;
+        idL.forEach((l, j) => p.push(label(l, colX[1]! + CELL_PAD, ty + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 }))); ty += TITLE_LINE * idL.length;
+        titleL.forEach((l, j) => p.push(label(l, colX[1]! + CELL_PAD, ty + TEXT + LINE * j, TEXT, ink))); ty += LINE * titleL.length;
+        noteL.forEach((l, j) => p.push(label(l, colX[1]! + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        for (const [c, lines] of plain) lines.forEach((l, j) => p.push(label(l, colX[c]! + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+        let ai = 0;
+        affL.forEach(lines => lines.forEach(l => { p.push(label(l, colX[3]! + CELL_PAD, ry + CELL_PAD + TEXT + LINE * ai, TEXT, ink)); ai++; }));
+        let ii = 0;
+        critL.forEach(x => {
+            const top_ = ry + CELL_PAD + LINE * ii, bx = colX[5]! + CELL_PAD, by = top_ + 3;
+            p.push(rounded({ x: bx, y: by, width: BOX, height: BOX }, x.on ? boxInk : 'none', boxInk, 1, 1));
+            if (x.on) p.push(polygon([[bx + 1.2, by + 5.2], [bx + 2.4, by + 4], [bx + 4.2, by + 5.8], [bx + 7.6, by + 1.8], [bx + 8.8, by + 3], [bx + 4.2, by + 8.2]], tickInk, 'none', 0));
+            x.lines.forEach((l, j) => p.push(label(l, bx + BOX + IGAP, top_ + TEXT + LINE * j, TEXT, ink))); ii += x.lines.length;
+        });
+        if (tally) p.push(label(tally, colX[5]! + CELL_PAD, ry + CELL_PAD + LINE * critN + 4 + SMALL, SMALL, ink, { opacity: .75 }));
+        let qy = ry + CELL_PAD;
+        recs.forEach(x => {
+            const qx = colX[6]! + CELL_PAD;
+            if (!x.a.parsed) x.lines.forEach((l, j) => p.push(label(l, qx, qy + TEXT + LINE * j, TEXT, ink)));
+            else if (x.single) p.push(label(x.lines[0]!, qx, qy + 14, TEXT, ink), ...chip(qx + whole(x.lines[0]!, TEXT) + IGAP, qy, x.a.decision));
+            else { x.lines.forEach((l, j) => p.push(label(l, qx, qy + TEXT + LINE * j, TEXT, ink))); p.push(...chip(qx, qy + LINE * x.lines.length + 4, x.a.decision)); }
+            qy += x.height + REC_GAP;
+        });
+        if (r.status) p.push(...chip(colX[7]! + CELL_PAD, ry + CELL_PAD, r.status));
+        if (r.outcome) p.push(...chip(colX[8]! + CELL_PAD, ry + CELL_PAD, r.outcome));
+        const rs = ry + CELL_PAD + (r.outcome ? RCHIP_H + 4 : 0);
+        resL.forEach((l, j) => p.push(label(l, colX[8]! + CELL_PAD, rs + TEXT + LINE * j, TEXT, ink)));
+        const e = byKey.get(r.key), description = `Change ${r.number}: ${r.title}` + (r.status ? `; ${r.status}` : '') + (tally ? `; ${tally}` : '') + (r.outcome ? `; ${r.outcome}` : '');
+        bodyOut.push(e ? changed(e, rb, p, description) : mark(owner, view, 'chg-row-' + i, rb, p, description));
+        ry += height;
+    });
+    // The caption under the table, and the notes to the right.
+    const caption = chgCaption(result), strip = { x: left, y: ry + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(...bodyOut, mark(owner, view, 'chg-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + Math.max(bandW, tableW) + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * mon.board@1 (catalogue C113): one monitoring snapshot. A header band holds the name, the as-of moment, the stale limit and the note, all as written. Under it stand two sections, Sources and Events, each with a heading and,
  * when it has no entries, the words none written. The Sources table has the columns Source (the identity and, in smaller type, the reading's own time), Value (number and unit), Gauge (the state chip, a bar from the minimum to
  * the maximum with a filled part up to the value, a marker above the bar, a tick for each threshold and the labels of the ends and the thresholds), Age (minutes and the chip fresh or stale) and Note. The Events table has the
@@ -7438,6 +7581,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(rrpPlan(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'req.board@1')
         return { entries: resolvedText(reqBoard(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'chg.log@1')
+        return { entries: resolvedText(chgLog(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mon.board@1')
         return { entries: resolvedText(monBoard(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pm.record@1')

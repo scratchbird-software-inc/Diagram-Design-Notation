@@ -2520,6 +2520,18 @@
       "name": "Monitoring snapshot",
       "summary": "Shows each source's reading against its limits, how old it is, and listed events.",
       "third": "sketch"
+    },
+    {
+      "id": "chg.log@1",
+      "title": "Production changes, week 51",
+      "entry": "examples/basics/197-change-log.ddn",
+      "view": "production-changes",
+      "svg": "gallery/profiles/chg-log-1.svg",
+      "description": "chg.log@1: each change with its type, the objects it affects, the plan, the review criteria, the approvals as written records, the status and what was observed.",
+      "audience": "proc",
+      "name": "Change log",
+      "summary": "Lists each change with its plan, review criteria, recorded approvals, status and outcome.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9205,13 +9217,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-196-monitoring-snapshot.ddn.svg"
+    },
+    {
+      "id": "examples-basics-197-change-log.ddn",
+      "entry": "examples/basics/197-change-log.ddn",
+      "title": "Production changes, week 51",
+      "views": [
+        {
+          "id": "production-changes",
+          "title": "Production changes, week 51",
+          "profile": "chg.log@1",
+          "elements": 7,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-197-change-log.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 210,
+    "profiles": 211,
     "sheets": 9,
-    "entries": 250,
-    "views": 562,
+    "entries": 251,
+    "views": 563,
     "audiences": 7
   },
   "audiences": [
