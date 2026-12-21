@@ -28,6 +28,7 @@ import { computeTm, tmCaption } from '../../profiles/src/tm.js';
 import { computeCsf, csfCaption } from '../../profiles/src/csf.js';
 import { computeAir, airCaption } from '../../profiles/src/air.js';
 import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
+import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
@@ -4542,6 +4543,176 @@ function cteMap(entries, all, frame, viewProperties, view) {
     return [...cardOut, ...linkOut, ...badgeOut, ...out];
 }
 /**
+ * rrp.plan@1 (catalogue C108): one risk response plan record. A header band holds the plan name, the ladder of assessment level names (the author's rrp_levels, lowest first, left to right) and the note as written; under it
+ * stands one table with the columns No., Risk (the identifier, the statement and the note), Response, Owner, Trigger, Actions (one line or more for each action, each with a bullet), Before, After, Change, Accepted by, Evidence and
+ * Status. The plans stand in the order written and are numbered 1, 2, 3. The Response cell is a chip with the word (white, with an outline and a dot of one colour for each word, so that it is read on a light and on a dark surface).
+ * The Before and After cells show the level name and a ladder of small boxes, one for each level, filled up to the level (with a dark ink, or the accent of the theme under a dark theme) and empty after it; the Change cell holds the
+ * word lower, same or higher (nothing when an assessment is missing or not a level). A caption gives the counts. The levels, the rows, the Change words, the caption and the checks come from computeRrp (the rules are in
+ * RRP-RULES.md); nothing here accepts a risk, schedules a remedy, scores a risk or says that a plan is adequate. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same
+ * picture: the arithmetic is in rendering-risk-response.md. Columns and rows grow to hold every word. Notes stand to the right.
+ */
+function rrpPlan(entries, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n]));
+    const result = computeRrp(objects.map(n => { const x = object(metadata(n.definition.record, 'x_rrp')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, id: x.id, response: x.response, owner: x.owner, trigger: x.trigger, actions: x.actions, before: x.before, after: x.after, accepted_by: x.accepted_by, evidence: x.evidence, status: x.status, note: x.note }; }), options.rrp_plan, options.rrp_levels);
+    const trimmed = (v) => typeof v === 'string' ? v.trim() : '', plan = trimmed(options.rrp_plan), note = trimmed(options.rrp_note);
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, BOX = 10, BOX_GAP = 2, CHIP_MAX = 200, CHIP_PAD = 8, ARROW = 18, RCHIP_H = 20, BULLET = 10;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // The chip of each response word: white (the night theme turns it into the surface colour, and the word takes the ink of the theme) with an outline and a dot of one mid-tone colour; any other word has a grey chip.
+    const dot = { mitigate: '#16a34a', avoid: '#dc2626', transfer: '#2563eb', accept: '#d97706', escalate: '#8b5cf6' };
+    // Dark theme: the dark-surface mapping turns every fill lighter than 0.97 into the surface, so a box filled with the theme's own ink would vanish: the ladder boxes and the arrows take the accent of the theme under a dark theme.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.accent : ink;
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines;
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text, size) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const rows = result.rows, levels = result.levels, n = levels.length, left = frame.x + 32, top = frame.y + 64;
+    const stripW = n ? n * BOX + (n - 1) * BOX_GAP : 0;
+    const stateName = (r, which) => { const level = which === 'before' ? r.beforeLevel : r.afterLevel; return level >= 0 ? levels[level] : r[which]; };
+    // The columns: a base width, or more when one word of the column (or of its heading) is wider than the room for text.
+    const heads = ['No.', 'Risk', 'Response', 'Owner', 'Trigger', 'Actions', 'Before', 'After', 'Change', 'Accepted by', 'Evidence', 'Status'], base = [44, 220, 112, 110, 160, 200, 120, 120, 72, 130, 180, 90];
+    const need = (w) => w + 2 * CELL_PAD, chipW = (word) => whole(word, SMALL) + 26;
+    const colMax = (c, ...widths) => Math.max(base[c], need(widest(heads[c], SMALL)), ...widths.map(need));
+    const colW = [
+        colMax(0, whole(String(rows.length), TITLE)),
+        colMax(1, ...rows.flatMap(r => [widest(r.id, TITLE), widest(r.title, TEXT), widest(r.note, SMALL)])),
+        Math.max(base[2], need(widest('Response', SMALL)), ...rows.filter(r => r.response).map(r => need(chipW(r.response)))),
+        colMax(3, ...rows.map(r => widest(r.owner, TEXT))),
+        colMax(4, ...rows.map(r => widest(r.trigger, TEXT))),
+        colMax(5, ...rows.flatMap(r => r.actions.map(a => BULLET + widest(a, TEXT)))),
+        colMax(6, stripW, ...rows.map(r => widest(stateName(r, 'before'), TEXT))),
+        colMax(7, stripW, ...rows.map(r => widest(stateName(r, 'after'), TEXT))),
+        colMax(8, whole('higher', TEXT)),
+        colMax(9, ...rows.map(r => widest(r.acceptedBy, TEXT))),
+        colMax(10, ...rows.map(r => widest(r.evidence, TEXT))),
+        colMax(11, ...rows.map(r => widest(r.status, TEXT))),
+    ];
+    const tableW = colW.reduce((a, b) => a + b, 0), tableX = left, colX = colW.map((_, c) => tableX + colW.slice(0, c).reduce((a, b) => a + b, 0));
+    // The header band: the plan name, the ladder of level names, then the note as written.
+    const chips = levels.map(name => { const lines = wrap(name, CHIP_MAX - 2 * CHIP_PAD, TEXT); return { name, lines, width: Math.max(...lines.map(l => whole(l, TEXT))) + 2 * CHIP_PAD, height: Math.max(24, 10 + LINE * lines.length) }; });
+    const bandW = Math.max(tableW, 360, widest(plan, 16) + 2 * PAD, widest(note, TITLE) + 2 * PAD, ...chips.map(c => c.width + 2 * PAD)), bandText = bandW - 2 * PAD;
+    const planLines = plan ? wrap(plan, bandText, 16) : [], noteLines = note ? wrap(note, bandText, TITLE) : [];
+    // The ladder of names: left to right from the left of the text area; a chip that would pass the right edge starts a new line of chips (6 below the tallest of the line before).
+    const chipPlaces = [];
+    let cx = 0, cy = 0, lineH = 0, ladderH = 0;
+    chips.forEach((c, i) => {
+        if (i > 0 && cx + ARROW + c.width > bandText) {
+            cy += lineH + 6;
+            cx = 0;
+            lineH = 0;
+            chipPlaces.push({ x: cx, y: cy, chip: c, arrow: false });
+        }
+        else if (i > 0) {
+            cx += ARROW;
+            chipPlaces.push({ x: cx, y: cy, chip: c, arrow: true });
+        }
+        else
+            chipPlaces.push({ x: 0, y: 0, chip: c, arrow: false });
+        cx += c.width;
+        lineH = Math.max(lineH, c.height);
+        ladderH = cy + lineH;
+    });
+    let y = top;
+    if (planLines.length || chips.length || noteLines.length) {
+        const parts = [planLines.length ? 20 * planLines.length : 0, ladderH, TITLE_LINE * noteLines.length].filter(h => h > 0);
+        const height = CARD_PAD + parts.reduce((a, b) => a + b, 0) + 4 * Math.max(0, parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        planLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 })));
+        by += planLines.length ? 20 * planLines.length + 4 : 0;
+        for (const p of chipPlaces) {
+            const bx = left + PAD + p.x, bb = { x: bx, y: by + p.y, width: p.chip.width, height: p.chip.height };
+            prims.push(rounded(bb, '#ffffff', pale, 6, 1));
+            p.chip.lines.forEach((l, j) => prims.push(label(l, bx + CHIP_PAD, by + p.y + 5 + TEXT + LINE * j, TEXT, ink)));
+            if (p.arrow) {
+                const ay = by + p.y + p.chip.height / 2;
+                prims.push(path(`M${bx - ARROW + 3},${ay}H${bx - 3}`, 'none', boxInk, 1.5), polygon([[bx - 2, ay], [bx - 7, ay - 3], [bx - 7, ay + 3]], boxInk, boxInk, 1));
+            }
+        }
+        by += ladderH ? ladderH + 4 : 0;
+        noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'rrp-band', b, prims, [plan ? 'Plan: ' + plan : '', levels.length ? 'Levels: ' + levels.join(', ') : '', note].filter(Boolean).join('. ')));
+        y = top + height + BLOCK_GAP;
+    }
+    // The header row.
+    const headLines = heads.map((h, c) => wrap(h, colW[c] - 2 * CELL_PAD, SMALL)), headH = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length)));
+    const headPrims = [];
+    heads.forEach((_, c) => {
+        headPrims.push(rounded({ x: colX[c], y, width: colW[c], height: headH }, '#f1f5f9', pale, 4, 1));
+        headLines[c].forEach((l, j) => headPrims.push(label(l, colX[c] + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+    });
+    const bodyOut = [mark(owner, view, 'rrp-head', { x: tableX, y, width: tableW, height: headH }, headPrims, 'Columns: ' + heads.join(', '))];
+    // The rows, in the order written, each as high as its tallest cell.
+    let ry = y + headH;
+    rows.forEach((r, i) => {
+        const inner = (c) => colW[c] - 2 * CELL_PAD, idL = r.id ? wrap(r.id, inner(1), TITLE) : [], titleL = wrap(r.title, inner(1), TEXT), noteL = wrap(r.note, inner(1), SMALL);
+        const actL = r.actions.map(a => wrap(a, inner(5) - BULLET, TEXT)), actN = actL.reduce((s, l) => s + l.length, 0);
+        const plain = [[3, r.owner], [4, r.trigger], [9, r.acceptedBy], [10, r.evidence], [11, r.status]].map(([c, t]) => [c, wrap(t, inner(c), TEXT)]);
+        const befL = wrap(stateName(r, 'before'), inner(6), TEXT), aftL = wrap(stateName(r, 'after'), inner(7), TEXT);
+        const stateH = (l) => n ? 2 * CELL_PAD + LINE * l.length + (l.length ? 4 : 0) + BOX : 2 * CELL_PAD + LINE * l.length;
+        const height = Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * idL.length + LINE * titleL.length + SMALL_LINE * noteL.length, r.response ? 2 * CELL_PAD + RCHIP_H : 0, 2 * CELL_PAD + LINE * actN, stateH(befL), stateH(aftL), ...plain.map(([, l]) => 2 * CELL_PAD + LINE * l.length));
+        const rb = { x: tableX, y: ry, width: tableW, height }, p = [];
+        heads.forEach((_, c) => p.push(rounded({ x: colX[c], y: ry, width: colW[c], height }, c < 2 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+        p.push(label(String(r.number), colX[0] + CELL_PAD, ry + CELL_PAD + TITLE, TITLE, ink, { 'font-weight': 700 }));
+        let ty = ry + CELL_PAD;
+        idL.forEach((l, j) => p.push(label(l, colX[1] + CELL_PAD, ty + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 })));
+        ty += TITLE_LINE * idL.length;
+        titleL.forEach((l, j) => p.push(label(l, colX[1] + CELL_PAD, ty + TEXT + LINE * j, TEXT, ink)));
+        ty += LINE * titleL.length;
+        noteL.forEach((l, j) => p.push(label(l, colX[1] + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        if (r.response) {
+            const colour = r.known ? dot[r.response] : line_, cb = { x: colX[2] + CELL_PAD, y: ry + CELL_PAD, width: chipW(r.response), height: RCHIP_H };
+            p.push(rounded(cb, '#ffffff', colour, 10, 1.5), oval({ x: cb.x + 6, y: cb.y + 6, width: 8, height: 8 }, colour, colour, 1), label(r.response, cb.x + 18, cb.y + 14, SMALL, ink, { 'font-weight': 700 }));
+        }
+        for (const [c, lines] of plain)
+            lines.forEach((l, j) => p.push(label(l, colX[c] + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+        let ai = 0;
+        actL.forEach(lines => { p.push(label('•', colX[5] + CELL_PAD, ry + CELL_PAD + TEXT + LINE * ai, TEXT, ink)); lines.forEach((l, j) => p.push(label(l, colX[5] + CELL_PAD + BULLET, ry + CELL_PAD + TEXT + LINE * (ai + j), TEXT, ink))); ai += lines.length; });
+        [[6, befL, r.beforeLevel], [7, aftL, r.afterLevel]].forEach(([c, lines, level]) => {
+            lines.forEach((l, j) => p.push(label(l, colX[c] + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            const sy = ry + CELL_PAD + LINE * lines.length + (lines.length ? 4 : 0);
+            for (let k = 0; k < n; k++)
+                p.push(rounded({ x: colX[c] + CELL_PAD + k * (BOX + BOX_GAP), y: sy, width: BOX, height: BOX }, k <= level ? boxInk : 'none', boxInk, 1, 1));
+        });
+        if (r.change)
+            p.push(label(r.change, colX[8] + CELL_PAD, ry + CELL_PAD + TEXT, TEXT, ink, { 'font-weight': 600 }));
+        const e = byKey.get(r.key), description = `Plan ${r.number}: ${r.title}` + (r.response ? `; ${r.response}` : '') + (r.change ? `; ${r.change}` : '') + (r.status ? `; ${r.status}` : '');
+        bodyOut.push(e ? changed(e, rb, p, description) : mark(owner, view, 'rrp-row-' + i, rb, p, description));
+        ry += height;
+    });
+    // The caption under the table, and the notes to the right.
+    const caption = rrpCaption(result), strip = { x: left, y: ry + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(...bodyOut, mark(owner, view, 'rrp-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + Math.max(bandW, tableW) + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
  * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
@@ -8263,6 +8434,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(cteMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'air.risk@1')
         return { entries: resolvedText(airRisk(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'rrp.plan@1')
+        return { entries: resolvedText(rrpPlan(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')
         return { entries: resolvedText(csfProfile(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'tm.model@1')
