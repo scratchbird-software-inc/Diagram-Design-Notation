@@ -111,6 +111,7 @@
 | tm.model@1 | graph | MT01 | {} |
 | csf.profile@1 | graph | MT01 | {} |
 | air.risk@1 | graph | MT01 | {} |
+| cte.map@1 | graph | MT01 | {} |
 | smap.map@1 | graph | MT01 | {} |
 | scen.board@1 | graph | MT01 | {} |
 | dd.diamond@1 | graph | MT01 | {} |
@@ -422,6 +423,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | tm.model@1 | Threat model | DDN (MT01) | Board and structured canvas (VW05) | — |
 | csf.profile@1 | Cybersecurity profile | DDN (MT01) | Board and structured canvas (VW05) | — |
 | air.risk@1 | AI risk assessment | DDN (MT01) | Board and structured canvas (VW05) | — |
+| cte.map@1 | Control-to-evidence map | DDN (MT01) | Board and structured canvas (VW05) | — |
 | smap.map@1 | Strategy map | DDN (MT01) | Board and structured canvas (VW05) | — |
 | scen.board@1 | Scenario board | DDN (MT01) | Board and structured canvas (VW05) | — |
 | dd.diamond@1 | Double Diamond | DDN (MT01) | Board and structured canvas (VW05) | — |
