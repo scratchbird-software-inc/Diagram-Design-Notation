@@ -1,0 +1,169 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Card numbers could be copied from the old payment form."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "avoid"
+                owner "Payments lead"
+                trigger "Any card number found in a log file"
+                actions "Remove the old form; Delete the stored copies; Check the logs once more"
+                before "high"
+                after "low"
+                accepted_by "Head of risk"
+                evidence "Log search report of 12 May"
+                status "closed"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "The only database server could fail during the sale week."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "mitigate"
+                owner "Platform team"
+                trigger "Disk use above 80 percent for a day"
+                actions "Add a second server; Test the switch-over; Write the steps for the night team"
+                before "severe"
+                after "medium"
+                evidence "Switch-over test report"
+                status "active"
+                note "The second server is ordered."
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "A supplier could stop delivering the delivery-label service."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-03"
+                response "transfer"
+                owner "Operations manager"
+                trigger "Supplier misses two deliveries in a month"
+                actions "Sign a contract with a back-up supplier; Add a penalty clause"
+                before "medium"
+                after "low"
+                accepted_by "Operations director"
+                evidence "Signed back-up contract"
+                status "closed"
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Staff could click on a fake password-reset email."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-04"
+                response "mitigate"
+                owner "Security officer"
+                trigger "Three reports of fake emails in a week"
+                actions "Run the monthly fake-email test; Add a warning banner to outside emails"
+                before "high"
+                after "medium"
+                status "active"
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "The old order screen is slow when many people use it."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-05"
+                response "accept"
+                owner "Product owner"
+                trigger "Orders take more than ten seconds"
+                before "low"
+                after "low"
+                accepted_by "Product owner and head of sales"
+                evidence "Review notes of 3 June"
+                status "closed"
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "A new law could change how we keep customer records."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-06"
+                response "escalate"
+                owner "Legal adviser"
+                trigger "Draft law published"
+                actions "Report to the board; Ask outside counsel for a reading"
+                before "medium"
+                after "medium"
+                status "planned"
+
+element "conf::p7" as "object"
+    with
+        id "conf::p7"
+        title "The warehouse scanner software could lose orders when the network drops."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-07"
+                response "mitigate"
+                owner "Warehouse manager"
+                trigger "Two orders lost in one week"
+                actions "Keep a paper list at each station"
+                before "medium"
+                after "high"
+                status "planned"
+                note "The paper list is a stop-gap until the software is fixed."
+
+element "conf::p8" as "object"
+    with
+        id "conf::p8"
+        title "The test environment could hold copies of real customer names."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-08"
+                response "avoid"
+                owner "Data steward"
+                trigger "Next test refresh"
+                actions "Replace the copy with made-up names"
+                before "high"
+                after "high"
+                status "active"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "The plan under the night theme: the band, the ladder names and arrows, the table cells, the response chips (white chip, coloured outline and dot) and the ladder strips keep their contrast, filled boxes are filled with the accent of the theme and empty boxes show an outline"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::p8"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        style
+            theme "night"
+        background
+            color "#ffffff"

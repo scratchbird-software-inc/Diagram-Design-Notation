@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The scanner software could lose orders"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                owner "Warehouse manager"
+                trigger "Two orders lost"
+                actions "Keep a paper list"
+                before "Done"
+                after "low"
+                status "active"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "A level name written twice (also in other capitals) is an error: both names are drawn in the ladder and the first one is used when an assessment is read"
+        selection
+            include
+                item
+                    id "conf::p1"
+        projection
+            options
+                rrp_plan "Payments and orders"
+                rrp_levels "low; done; Done"
+        background
+            color "#ffffff"

@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The whole of the regional distribution centre could lose power for more than a day during the winter sale and every order picked on paper would have to be keyed in again by hand afterwards"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01.EXTENDED-IDENTIFIER"
+                response "mitigate"
+                owner "The regional operations manager together with the head of the night shift"
+                trigger "The whole of the regional distribution centre could lose power for more than a day during the winter sale and every order picked on paper would have to be keyed in again by hand afterwards"
+                actions "Buy two generators for the distribution centre and test them every month; The whole of the regional distribution centre could lose power for more than a day during the winter sale and every order picked on paper would have to be keyed in again by hand afterwards; Antidisestablishmentarianism-checklist-0042"
+                before "severe"
+                after "medium"
+                accepted_by "The regional operations manager together with the head of the night shift"
+                evidence "Antidisestablishmentarianism-register-entry-0042 and the signed test report of the generators"
+                status "active"
+                note "A note on the row that is long enough to need three lines in a column of this width, written as the author wrote it."
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Short statement"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "accept"
+                owner "Ana"
+                trigger "It happens"
+                before "low"
+                after "low"
+                accepted_by "Ben"
+                status "closed"
+                evidence "Note"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every column (plan name, note, identifier, statement, row note, owner, trigger, each action, accepted by, evidence, status) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                rrp_plan "The payments platform of the retail group, including the card terminals in the shops and the web checkout"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Written by the risk group for the second quarter. The levels are our own words and may differ from the published text. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

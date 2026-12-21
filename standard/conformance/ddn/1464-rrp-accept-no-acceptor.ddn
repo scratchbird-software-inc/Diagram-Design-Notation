@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The old order screen is slow"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "accept"
+                owner "Product owner"
+                trigger "Orders take more than ten seconds"
+                before "medium"
+                after "medium"
+                status "closed"
+                evidence "Review notes"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "The wiki search is poor"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "accept"
+                owner "Editor"
+                trigger "Three complaints"
+                before "low"
+                after "low"
+                accepted_by "Head of support"
+                status "closed"
+                evidence "Review notes"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "A plan with the response accept and no accepted-by name is a warning (residual risk accepted by no named person): the Accepted by cell is empty"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        background
+            color "#ffffff"

@@ -1,0 +1,50 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The scanner software could lose orders"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                owner "Warehouse manager"
+                trigger "Two orders lost"
+                actions "Keep a paper list"
+                before "high"
+                after "medium"
+                status "done"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "The label printer could jam"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "mitigate"
+                owner "Warehouse manager"
+                trigger "Three jams in a day"
+                actions "Buy a second printer"
+                before "high"
+                after "medium"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "An unknown status word is an error: the word is drawn as written in the Status cell"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        background
+            color "#ffffff"

@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The shop could run out of stock"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-1"
+                response "mitigate"
+                owner "Ana"
+                trigger "Stock below 5"
+                actions "Order weekly; Check the shelf"
+                before "high"
+                after "low"
+                evidence "Stock sheet"
+                status "active"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "The till could break"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-2"
+                response "accept"
+                owner "Ben"
+                trigger "Till error"
+                before "low"
+                after "low"
+                accepted_by "Cleo"
+                status "closed"
+                evidence "Note of 3 May"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "The sign could fall"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-3"
+                response "avoid"
+                owner "Dan"
+                trigger "Strong wind"
+                actions "Take the sign down"
+                before "medium"
+                after "low"
+                status "planned"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "The worked example of the chapter: three levels (low, medium, high), three plans with the responses mitigate, accept and avoid, the Change words lower and same and the caption 3 plans: 1 mitigate, 1 avoid, 1 accept; 2 lower, 1 same"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+        projection
+            options
+                rrp_plan "Demo"
+                rrp_levels "low; medium; high"
+        background
+            color "#ffffff"
