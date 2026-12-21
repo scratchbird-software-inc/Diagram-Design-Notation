@@ -1,0 +1,35 @@
+TITLE: Risk response plan
+USE FOR: What will we do about each risk, who owns it, what starts it, and how far does the risk fall?
+EXAMPLE:
+version ddn-next-1
+
+view ShopPlan as rrp.plan@1
+    with
+        projection
+            options
+                rrp_plan "Shop risks, second quarter"
+                rrp_levels "low; medium; high"
+    element R1 as object : The shop could run out of stock.
+        with
+            metadata.x_rrp.id "R-1"
+            metadata.x_rrp.response "mitigate"
+            metadata.x_rrp.owner "Ana"
+            metadata.x_rrp.trigger "Stock below 5"
+            metadata.x_rrp.actions "Order weekly; Check the shelf"
+            metadata.x_rrp.before "high"
+            metadata.x_rrp.after "low"
+            metadata.x_rrp.status "active"
+    element R2 as object : The till could break.
+        with
+            metadata.x_rrp.id "R-2"
+            metadata.x_rrp.response "accept"
+            metadata.x_rrp.owner "Ben"
+            metadata.x_rrp.trigger "Till error"
+            metadata.x_rrp.before "low"
+            metadata.x_rrp.after "low"
+            metadata.x_rrp.accepted_by "Cleo"
+NOTES:
+- One `object` per planned risk; the title is the risk. `response` is `avoid`, `mitigate`, `transfer`, `accept` or `escalate`; `status` is `planned`, `active` or `closed` (or left out).
+- `before` and `after` must be names from `rrp_levels` (lowest first, separated by semicolons). The Change word (lower, same, higher) is drawn for you.
+- `actions` is one text with items separated by semicolons. `id`, `owner`, `trigger`, `accepted_by`, `evidence` are text, never checked.
+- Warnings: accept with no `accepted_by`, actions with no owner, no trigger, after above before, closed with no evidence. Nothing is scored or approved.

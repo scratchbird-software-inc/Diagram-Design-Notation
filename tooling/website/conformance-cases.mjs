@@ -2425,3 +2425,106 @@ cteView('cte-many', 'Ten controls and twelve evidence items with seventeen mappi
 ], [[1, 1], [1, 5], [2, 2], [2, 9], [3, 3], [3, 12], [4, 4], [4, 1], [5, 6], [5, 10], [6, 7], [7, 8], [8, 11], [9, 12], [9, 2], [10, 3], [10, 9]].map(([c, e], i) => cteL('l' + (i + 1), 'c' + c, 'e' + e, i % 4 === 0 ? 'coverage ' + (i + 1) : undefined)));
 cteView('cte-note-element', 'A note element of the drawing stands to the right of the band and the columns', [CTE_CTL[0], CTE_CTL[1], CTE_EVD[0], CTE_EVD[1], el('n1', 'note', 'Reviewed with the audit team', { app: at(0, 0, 150, 60) })], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c2', 'e2')]);
 cteView('cte-dark', 'The map under the night theme: the band, the cards with their stripes, the review chips (white chip, coloured outline and dot), the lines, the badges and the list keep their contrast and every word stays readable', [...CTE_CTL, ...CTE_EVD], CTE_LNK); theme('night');
+
+// 88. Risk response plan (rendering-risk-response): a header band with the plan name, the ladder of assessment level names from rrp_levels (a row of boxes left to right with an arrow between neighbours) and the note; under it one table with the columns No., Risk, Response, Owner, Trigger, Actions, Before, After, Change, Accepted by, Evidence and Status; the plans stand in the order written and are numbered 1, 2, 3; the Response cell is a white chip with a coloured outline and dot for each word; the actions are drawn one to a line with a bullet; the Before and After cells show the level name and the ladder of small boxes filled up to the level; the Change cell holds lower, same or higher (blank when an assessment is missing or not a level); a caption gives the counts.
+const rrpP = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_rrp: { kind: 'plan', ...x } } } });
+const RRP_LEVELS = 'low; medium; high; severe';
+const RRP_OPT = { rrp_plan: 'Payments and orders: responses for the second quarter', rrp_levels: RRP_LEVELS, rrp_note: 'Levels are our own words. Nobody outside the team has checked the plan.' };
+const rrpView = (slug, title, elements, options = RRP_OPT) => add(slug, title, ['rendering-risk-response'], { profile: 'rrp.plan@1', elements, relations: [], view: { projection: { options } } });
+const RRP_ROWS = [
+  rrpP('p1', 'Card numbers could be copied from the old payment form.', { id: 'R-01', response: 'avoid', owner: 'Payments lead', trigger: 'Any card number found in a log file', actions: 'Remove the old form; Delete the stored copies; Check the logs once more', before: 'high', after: 'low', accepted_by: 'Head of risk', evidence: 'Log search report of 12 May', status: 'closed' }),
+  rrpP('p2', 'The only database server could fail during the sale week.', { id: 'R-02', response: 'mitigate', owner: 'Platform team', trigger: 'Disk use above 80 percent for a day', actions: 'Add a second server; Test the switch-over; Write the steps for the night team', before: 'severe', after: 'medium', evidence: 'Switch-over test report', status: 'active', note: 'The second server is ordered.' }),
+  rrpP('p3', 'A supplier could stop delivering the delivery-label service.', { id: 'R-03', response: 'transfer', owner: 'Operations manager', trigger: 'Supplier misses two deliveries in a month', actions: 'Sign a contract with a back-up supplier; Add a penalty clause', before: 'medium', after: 'low', accepted_by: 'Operations director', evidence: 'Signed back-up contract', status: 'closed' }),
+  rrpP('p4', 'Staff could click on a fake password-reset email.', { id: 'R-04', response: 'mitigate', owner: 'Security officer', trigger: 'Three reports of fake emails in a week', actions: 'Run the monthly fake-email test; Add a warning banner to outside emails', before: 'high', after: 'medium', status: 'active' }),
+  rrpP('p5', 'The old order screen is slow when many people use it.', { id: 'R-05', response: 'accept', owner: 'Product owner', trigger: 'Orders take more than ten seconds', before: 'low', after: 'low', accepted_by: 'Product owner and head of sales', evidence: 'Review notes of 3 June', status: 'closed' }),
+  rrpP('p6', 'A new law could change how we keep customer records.', { id: 'R-06', response: 'escalate', owner: 'Legal adviser', trigger: 'Draft law published', actions: 'Report to the board; Ask outside counsel for a reading', before: 'medium', after: 'medium', status: 'planned' }),
+  rrpP('p7', 'The warehouse scanner software could lose orders when the network drops.', { id: 'R-07', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost in one week', actions: 'Keep a paper list at each station', before: 'medium', after: 'high', status: 'planned', note: 'The paper list is a stop-gap until the software is fixed.' }),
+  rrpP('p8', 'The test environment could hold copies of real customer names.', { id: 'R-08', response: 'avoid', owner: 'Data steward', trigger: 'Next test refresh', actions: 'Replace the copy with made-up names', before: 'high', after: 'high', status: 'active' }),
+];
+rrpView('rrp-full', 'A full plan: the band with the plan name, the ladder of four level names and the note, eight plans with all five responses and all three statuses, an accepted-by name, evidence, a bulleted action list, all three Change words (lower, same and higher) and the caption', RRP_ROWS);
+rrpView('rrp-worked', 'The worked example of the chapter: three levels (low, medium, high), three plans with the responses mitigate, accept and avoid, the Change words lower and same and the caption 3 plans: 1 mitigate, 1 avoid, 1 accept; 2 lower, 1 same', [
+  rrpP('p1', 'The shop could run out of stock', { id: 'R-1', response: 'mitigate', owner: 'Ana', trigger: 'Stock below 5', actions: 'Order weekly; Check the shelf', before: 'high', after: 'low', evidence: 'Stock sheet', status: 'active' }),
+  rrpP('p2', 'The till could break', { id: 'R-2', response: 'accept', owner: 'Ben', trigger: 'Till error', before: 'low', after: 'low', accepted_by: 'Cleo', status: 'closed', evidence: 'Note of 3 May' }),
+  rrpP('p3', 'The sign could fall', { id: 'R-3', response: 'avoid', owner: 'Dan', trigger: 'Strong wind', actions: 'Take the sign down', before: 'medium', after: 'low', status: 'planned' }),
+], { rrp_plan: 'Demo', rrp_levels: 'low; medium; high' });
+rrpView('rrp-no-actions', 'A plan with no actions: the Actions cell is empty and no owner is needed', [rrpP('p1', 'A small risk we watch', { id: 'R-01', response: 'escalate', trigger: 'A second report', before: 'low', after: 'low', status: 'planned' })]);
+rrpView('rrp-accept-no-acceptor', 'A plan with the response accept and no accepted-by name is a warning (residual risk accepted by no named person): the Accepted by cell is empty', [
+  rrpP('p1', 'The old order screen is slow', { id: 'R-01', response: 'accept', owner: 'Product owner', trigger: 'Orders take more than ten seconds', before: 'medium', after: 'medium', status: 'closed', evidence: 'Review notes' }),
+  rrpP('p2', 'The wiki search is poor', { id: 'R-02', response: 'accept', owner: 'Editor', trigger: 'Three complaints', before: 'low', after: 'low', accepted_by: 'Head of support', status: 'closed', evidence: 'Review notes' }),
+]);
+rrpView('rrp-higher', 'An assessment after that is above the one before is a warning (residual assessment above the starting assessment): the Change word is higher', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'medium', after: 'severe', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'high', after: 'medium', status: 'active' }),
+]);
+rrpView('rrp-state-missing', 'A missing before and a missing after are each a warning: the cell shows a ladder of empty boxes and the Change cell is blank', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', after: 'medium', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'high', status: 'active' }),
+  rrpP('p3', 'The door lock could stick', { id: 'R-03', response: 'avoid', owner: 'Caretaker', trigger: 'A lock sticks', before: 'high', after: 'low', status: 'planned' }),
+]);
+rrpView('rrp-state-unrecognised', 'An assessment that is not one of the levels is an error: the text is drawn as written, the ladder is empty, the Change cell is blank for both plans', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'huge', after: 'medium', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'high', after: 'tiny', status: 'active' }),
+]);
+rrpView('rrp-state-case', 'An assessment written in other capitals and with spaces at both ends (  HIGH , Medium ) matches the level: no diagnostic, the level name is drawn as written in rrp_levels', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: '  HIGH ', after: 'Medium', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'SEVERE', after: ' low  ', status: 'active' }),
+]);
+const RRP_TWO = RRP_ROWS.slice(0, 2);
+rrpView('rrp-levels-one', 'rrp_levels with one name is an error: the ladder has one box, every assessment that matches it is the same', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'open', after: 'open', status: 'active' }),
+], { rrp_plan: 'Payments and orders', rrp_levels: 'open' });
+rrpView('rrp-levels-repeat', 'A level name written twice (also in other capitals) is an error: both names are drawn in the ladder and the first one is used when an assessment is read', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'Done', after: 'low', status: 'active' }),
+], { rrp_plan: 'Payments and orders', rrp_levels: 'low; done; Done' });
+rrpView('rrp-levels-missing', 'No rrp_levels is a warning while drafting and an error in a review: no assessment can be read, so the assessments are drawn as written without a ladder and every Change cell is blank', RRP_TWO, { rrp_plan: 'Payments and orders' });
+rrpView('rrp-no-plan', 'No plan name is a warning while drafting and an error in a review: the band holds the ladder and the note only', RRP_TWO, { rrp_levels: RRP_LEVELS, rrp_note: 'Draft, not yet named.' });
+rrpView('rrp-response-unknown', 'An unknown response word is an error: the word is drawn in a grey chip, the plan is counted in the first number of the caption only', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'ignore', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'high', after: 'medium', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'high', after: 'medium', status: 'active' }),
+]);
+rrpView('rrp-response-missing', 'A missing response is a warning while drafting and an error in a review: the Response cell is empty and the plan is counted in the first number of the caption only', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'high', after: 'medium', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'high', after: 'medium', status: 'active' }),
+]);
+rrpView('rrp-status-unknown', 'An unknown status word is an error: the word is drawn as written in the Status cell', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'high', after: 'medium', status: 'done' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'high', after: 'medium' }),
+]);
+rrpView('rrp-kind-unknown', 'An unknown kind is an error: the object is still drawn as a plan', [rrpP('p1', 'The scanner software could lose orders', { kind: 'register', id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'high', after: 'medium', status: 'active' })]);
+rrpView('rrp-no-trigger', 'A plan with no trigger is a warning: the Trigger cell is empty', [rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', actions: 'Keep a paper list', before: 'high', after: 'medium', status: 'active' })]);
+rrpView('rrp-no-owner', 'A plan with actions and no owner is a warning: the Owner cell is empty (a plan with no actions needs no owner)', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'high', after: 'medium', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'escalate', trigger: 'Three jams in a day', before: 'high', after: 'high', status: 'planned' }),
+]);
+rrpView('rrp-closed-no-evidence', 'A closed plan with no follow-up evidence is a warning (closed without follow-up evidence): the Evidence cell is empty', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'high', after: 'medium', status: 'closed' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'high', after: 'medium', status: 'active' }),
+]);
+rrpView('rrp-duplicates', 'Two plans with the same id text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'high', after: 'medium', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: ' r-01 ', response: 'mitigate', owner: 'Warehouse manager', trigger: 'Three jams in a day', actions: 'Buy a second printer', before: 'high', after: 'medium', status: 'active' }),
+]);
+rrpView('rrp-no-plans', 'A plan with no plan elements is a warning: the band, the column heads and the caption 0 plans (the only element is a note, which is unavoidable because a picture needs one element to belong to)', [el('n1', 'note', 'Plans are not chosen yet')]);
+rrpView('rrp-two-levels', 'A ladder of two levels (no, yes): two boxes in each cell and in the band', [
+  rrpP('p1', 'Backups are not tested', { id: 'R-01', response: 'mitigate', owner: 'Ana', trigger: 'A restore fails', actions: 'Test a restore this quarter', before: 'yes', after: 'no', status: 'active' }),
+  rrpP('p2', 'Logs are not kept', { id: 'R-02', response: 'accept', owner: 'Ben', trigger: 'An audit asks', before: 'no', after: 'no', accepted_by: 'Cleo', status: 'closed', evidence: 'Audit note' }),
+], { rrp_plan: 'Small shop', rrp_levels: 'no; yes' });
+rrpView('rrp-eight-levels', 'A ladder of eight levels: eight boxes in each cell (94 wide), the band holds eight names left to right in one line with arrows between them', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Ana', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'level 7', after: 'level 3', status: 'active' }),
+  rrpP('p2', 'The label printer could jam', { id: 'R-02', response: 'accept', owner: 'Ben', trigger: 'Three jams in a day', before: 'level 2', after: 'level 2', accepted_by: 'Cleo', status: 'closed', evidence: 'Note' }),
+  rrpP('p3', 'The door lock could stick', { id: 'R-03', response: 'avoid', owner: 'Dan', trigger: 'A lock sticks', actions: 'Change the lock', before: 'level 8', after: 'level 1', status: 'planned' }),
+], { rrp_plan: 'Eight step scale', rrp_levels: 'level 1; level 2; level 3; level 4; level 5; level 6; level 7; level 8' });
+rrpView('rrp-long-levels', 'Six long level names: each name in the band wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line), and the level name in a cell wraps above the ladder', [
+  rrpP('p1', 'The scanner software could lose orders', { id: 'R-01', response: 'mitigate', owner: 'Ana', trigger: 'Two orders lost', actions: 'Keep a paper list', before: 'Reviewed and tested by someone outside the company', after: 'Partly in place for some teams', status: 'active' }),
+], { rrp_plan: 'Long names', rrp_levels: 'Not started at all; Partly in place for some teams; In place and checked by someone outside the team; Reviewed by the audit group; Reviewed and tested by someone outside the company; Kept up to date every quarter' });
+const RRP_LONG = 'The whole of the regional distribution centre could lose power for more than a day during the winter sale and every order picked on paper would have to be keyed in again by hand afterwards';
+rrpView('rrp-long-text', 'Long text wraps at spaces in every column (plan name, note, identifier, statement, row note, owner, trigger, each action, accepted by, evidence, status) and a word wider than its column widens the column; rows grow and nothing is cut', [
+  rrpP('p1', RRP_LONG, { id: 'R-01.EXTENDED-IDENTIFIER', response: 'mitigate', owner: 'The regional operations manager together with the head of the night shift', trigger: RRP_LONG, actions: 'Buy two generators for the distribution centre and test them every month; ' + RRP_LONG + '; Antidisestablishmentarianism-checklist-0042', before: 'severe', after: 'medium', accepted_by: 'The regional operations manager together with the head of the night shift', evidence: 'Antidisestablishmentarianism-register-entry-0042 and the signed test report of the generators', status: 'active', note: 'A note on the row that is long enough to need three lines in a column of this width, written as the author wrote it.' }),
+  rrpP('p2', 'Short statement', { id: 'R-02', response: 'accept', owner: 'Ana', trigger: 'It happens', before: 'low', after: 'low', accepted_by: 'Ben', status: 'closed', evidence: 'Note' }),
+], { rrp_plan: 'The payments platform of the retail group, including the card terminals in the shops and the web checkout', rrp_levels: RRP_LEVELS, rrp_note: 'Written by the risk group for the second quarter. The levels are our own words and may differ from the published text. This note is long on purpose, so that it wraps in the band.' });
+rrpView('rrp-many', 'Fourteen plans with every response, every status and every Change word: the table grows downward row by row and the caption counts all fourteen', Array.from({ length: 14 }, (_, i) => {
+  const [b, a] = [['high', 'low'], ['medium', 'medium'], ['low', 'high'], ['severe', 'medium']][i % 4], r = ['mitigate', 'avoid', 'transfer', 'accept', 'escalate'][i % 5], st = ['planned', 'active', 'closed'][i % 3];
+  return rrpP('p' + (i + 1), 'Risk statement ' + (i + 1), { id: 'R-' + String(i + 1).padStart(2, '0'), response: r, owner: 'Owner ' + (i % 4 + 1), trigger: 'Trigger ' + (i + 1), actions: i % 5 === 3 ? undefined : 'Action ' + (i + 1) + ' a; Action ' + (i + 1) + ' b', before: b, after: a, accepted_by: r === 'accept' ? 'Person ' + (i + 1) : undefined, evidence: st === 'closed' ? 'Evidence ' + (i + 1) : undefined, status: st });
+}));
+rrpView('rrp-note-element', 'A note element of the drawing stands to the right of the band and the table (the table is the widest block)', [...RRP_ROWS.slice(0, 2), el('n1', 'note', 'Reviewed with the audit group', { app: at(0, 0, 150, 60) })]);
+rrpView('rrp-dark', 'The plan under the night theme: the band, the ladder names and arrows, the table cells, the response chips (white chip, coloured outline and dot) and the ladder strips keep their contrast, filled boxes are filled with the accent of the theme and empty boxes show an outline', RRP_ROWS); theme('night');

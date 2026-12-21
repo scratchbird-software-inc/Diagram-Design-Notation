@@ -2472,6 +2472,18 @@
       "name": "Control evidence map",
       "summary": "Lists the controls an organisation claims, the evidence offered for each, and review status.",
       "third": "sketch"
+    },
+    {
+      "id": "rrp.plan@1",
+      "title": "Payments and orders: responses for the second quarter",
+      "entry": "examples/basics/193-risk-response-plan.ddn",
+      "view": "payments-plan",
+      "svg": "gallery/profiles/rrp-plan-1.svg",
+      "description": "rrp.plan@1: for each risk we plan for, the response, owner, trigger, actions, the assessment before and after, who accepted what is left, and the follow-up evidence.",
+      "audience": "proc",
+      "name": "Risk response plan",
+      "summary": "Lists the risks you plan for, what you will do, and how far each risk falls.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9097,13 +9109,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-192-control-evidence-map.ddn.svg"
+    },
+    {
+      "id": "examples-basics-193-risk-response-plan.ddn",
+      "entry": "examples/basics/193-risk-response-plan.ddn",
+      "title": "Payments and orders: responses for the second quarter",
+      "views": [
+        {
+          "id": "payments-plan",
+          "title": "Payments and orders: responses for the second quarter",
+          "profile": "rrp.plan@1",
+          "elements": 7,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-193-risk-response-plan.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 206,
+    "profiles": 207,
     "sheets": 9,
-    "entries": 246,
-    "views": 558,
+    "entries": 247,
+    "views": 559,
     "audiences": 7
   },
   "audiences": [

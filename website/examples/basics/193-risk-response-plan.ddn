@@ -1,0 +1,97 @@
+version ddn-next-1
+
+view PaymentsPlan as rrp.plan@1
+    with
+        id "payments-plan"
+        title "Risk response plan: payments and orders"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+    element P1 as object : Card numbers could be copied from the old payment form.
+        with
+            metadata.x_rrp.kind plan
+            metadata.x_rrp.id "R-01"
+            metadata.x_rrp.response "avoid"
+            metadata.x_rrp.owner "Payments lead"
+            metadata.x_rrp.trigger "Any card number found in a log file"
+            metadata.x_rrp.actions "Remove the old form; Delete the stored copies; Check the logs once more"
+            metadata.x_rrp.before "high"
+            metadata.x_rrp.after "low"
+            metadata.x_rrp.accepted_by "Head of risk"
+            metadata.x_rrp.evidence "Log search report of 12 May"
+            metadata.x_rrp.status "closed"
+    element P2 as object : The only database server could fail during the sale week.
+        with
+            metadata.x_rrp.kind plan
+            metadata.x_rrp.id "R-02"
+            metadata.x_rrp.response "mitigate"
+            metadata.x_rrp.owner "Platform team"
+            metadata.x_rrp.trigger "Disk use above 80 percent for a day"
+            metadata.x_rrp.actions "Add a second server; Test the switch-over; Write the steps for the night team"
+            metadata.x_rrp.before "severe"
+            metadata.x_rrp.after "medium"
+            metadata.x_rrp.evidence "Switch-over test report"
+            metadata.x_rrp.status "active"
+            metadata.x_rrp.note "The second server is ordered."
+    element P3 as object : A supplier could stop delivering the delivery-label service.
+        with
+            metadata.x_rrp.kind plan
+            metadata.x_rrp.id "R-03"
+            metadata.x_rrp.response "transfer"
+            metadata.x_rrp.owner "Operations manager"
+            metadata.x_rrp.trigger "Supplier misses two deliveries in a month"
+            metadata.x_rrp.actions "Sign a contract with a back-up supplier; Add a penalty clause"
+            metadata.x_rrp.before "medium"
+            metadata.x_rrp.after "low"
+            metadata.x_rrp.accepted_by "Operations director"
+            metadata.x_rrp.evidence "Signed back-up contract"
+            metadata.x_rrp.status "closed"
+    element P4 as object : Staff could click on a fake password-reset email.
+        with
+            metadata.x_rrp.kind plan
+            metadata.x_rrp.id "R-04"
+            metadata.x_rrp.response "mitigate"
+            metadata.x_rrp.owner "Security officer"
+            metadata.x_rrp.trigger "Three reports of fake emails in a week"
+            metadata.x_rrp.actions "Run the monthly fake-email test; Add a warning banner to outside emails"
+            metadata.x_rrp.before "high"
+            metadata.x_rrp.after "medium"
+            metadata.x_rrp.status "active"
+    element P5 as object : The old order screen is slow when many people use it.
+        with
+            metadata.x_rrp.kind plan
+            metadata.x_rrp.id "R-05"
+            metadata.x_rrp.response "accept"
+            metadata.x_rrp.owner "Product owner"
+            metadata.x_rrp.trigger "Orders take more than ten seconds"
+            metadata.x_rrp.before "low"
+            metadata.x_rrp.after "low"
+            metadata.x_rrp.accepted_by "Product owner and head of sales"
+            metadata.x_rrp.evidence "Review notes of 3 June"
+            metadata.x_rrp.status "closed"
+            metadata.x_rrp.note "Slow only on the first day of each month."
+    element P6 as object : A new law could change how we keep customer records.
+        with
+            metadata.x_rrp.kind plan
+            metadata.x_rrp.id "R-06"
+            metadata.x_rrp.response "escalate"
+            metadata.x_rrp.owner "Legal adviser"
+            metadata.x_rrp.trigger "Draft law published"
+            metadata.x_rrp.actions "Report to the board; Ask outside counsel for a reading"
+            metadata.x_rrp.before "medium"
+            metadata.x_rrp.after "medium"
+            metadata.x_rrp.status "planned"
+    element P7 as object : The warehouse scanner software could lose orders when the network drops.
+        with
+            metadata.x_rrp.kind plan
+            metadata.x_rrp.id "R-07"
+            metadata.x_rrp.response "mitigate"
+            metadata.x_rrp.owner "Warehouse manager"
+            metadata.x_rrp.trigger "Two orders lost in one week"
+            metadata.x_rrp.actions "Keep a paper list at each station"
+            metadata.x_rrp.before "high"
+            metadata.x_rrp.after "high"
+            metadata.x_rrp.status "planned"
+            metadata.x_rrp.note "The paper list is a stop-gap until the software is fixed."

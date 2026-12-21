@@ -12233,6 +12233,15 @@
         },
         "cte_note": {
           "$ref": "#/$defs/text"
+        },
+        "rrp_plan": {
+          "$ref": "#/$defs/text"
+        },
+        "rrp_levels": {
+          "$ref": "#/$defs/text"
+        },
+        "rrp_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12670,6 +12679,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "rrp.plan@1",
             "cte.map@1",
             "air.risk@1",
             "csf.profile@1",
@@ -43611,6 +43621,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "rrp.plan@1",
             "cte.map@1",
             "air.risk@1",
             "csf.profile@1",
@@ -44989,6 +45000,21 @@
                 "cte_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07017",
+                  "x-ddn-storage": "authored"
+                },
+                "rrp_plan": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07018",
+                  "x-ddn-storage": "authored"
+                },
+                "rrp_levels": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07019",
+                  "x-ddn-storage": "authored"
+                },
+                "rrp_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07020",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48643,6 +48669,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "rrp.plan@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_rrp.plan@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56229,6 +56294,21 @@
                 "cte_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07017",
+                  "x-ddn-storage": "authored"
+                },
+                "rrp_plan": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07018",
+                  "x-ddn-storage": "authored"
+                },
+                "rrp_levels": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07019",
+                  "x-ddn-storage": "authored"
+                },
+                "rrp_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07020",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -63819,6 +63899,9 @@
         },
         "x_cte": {
           "$ref": "#/$defs/meta_x_cte_item"
+        },
+        "x_rrp": {
+          "$ref": "#/$defs/meta_x_rrp_outcome"
         }
       },
       "required": [],
@@ -64964,6 +65047,9 @@
         },
         "x_cte": {
           "$ref": "#/$defs/partial_meta_x_cte_item"
+        },
+        "x_rrp": {
+          "$ref": "#/$defs/partial_meta_x_rrp_outcome"
         }
       },
       "required": [],
@@ -236318,6 +236404,153 @@
       "type": "object",
       "properties": {
         "coverage": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_rrp.plan@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "rrp_plan": {
+          "$ref": "#/$defs/text"
+        },
+        "rrp_levels": {
+          "$ref": "#/$defs/text"
+        },
+        "rrp_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_rrp_outcome": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_rrp_outcome": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
           "type": "string",
           "minLength": 1
         }
