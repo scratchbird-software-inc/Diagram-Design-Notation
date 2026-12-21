@@ -31,6 +31,7 @@ import { computeCsf, csfCaption } from '../../profiles/src/csf.js';
 import { computeAir, airCaption } from '../../profiles/src/air.js';
 import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
 import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
+import { computePm, pmCaption } from '../../profiles/src/pm.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
@@ -3895,6 +3896,178 @@ function rrpPlan(entries: readonly ProjectedRecord[], frame: Bounds, viewPropert
     return out;
 }
 /**
+ * pm.record@1 (catalogue C110): one postmortem record. A header band holds the title, the incident, the summary, the impact and the note, all as written. Under it stand three sections in the order Timeline, Contributing
+ * factors and Follow-up actions, each with a heading and, when it has no entries, the words none written. The Timeline lists the events in the order written: the time (as written) in a left column, a vertical rule with a
+ * dot for each event, the event text and, in smaller type, the source and the note. The factors stand as cards numbered F1, F2, ... in the order written, each with its category (small bold type), the factor text, the evidence
+ * line and the note. The actions stand in a table with the columns No. (A1, A2, ...), Action, Owner, Due, Addresses (the numbers of the matched factors only), Status (a white chip with a coloured outline and dot for each word,
+ * so that it is read on a light and on a dark surface) and Evidence. An element whose kind is missing or unknown is listed under a last heading. A caption gives the counts. The numbers, the Addresses cells, the caption and
+ * the checks come from computePm (the rules are in PM-RULES.md); nothing here infers a cause, names a root cause, assigns blame or says that a follow-up will prevent a recurrence. Every number is a fixed constant or the
+ * label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-postmortem.md. Rows grow to hold every word. Notes stand to the right.
+ */
+function pmRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const result = computePm(objects.map(n => { const x = object(metadata(n.definition.record, 'x_pm')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, time: x.time, source: x.source, category: x.category, evidence: x.evidence, owner: x.owner, due: x.due, status: x.status, addresses: x.addresses, note: x.note }; }), options.pm_title);
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '';
+    const title = trimmed(options.pm_title), incident = trimmed(options.pm_incident), summary = trimmed(options.pm_summary), impact = trimmed(options.pm_impact), note = trimmed(options.pm_note);
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, RCHIP_H = 20, DOT = 10, HEAD = 15, NUM_W = 52;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // The chip of each status word: white (the night theme turns it into the surface colour, and the word takes the ink of the theme) with an outline and a dot of one mid-tone colour; any other word has a grey chip.
+    const dot: Record<string, string> = { open: '#2563eb', 'in progress': '#d97706', done: '#16a34a', dropped: '#64748b' };
+    // Dark theme: the dark-surface mapping turns every fill lighter than 0.97 into the surface, so a dot filled with the theme's own ink would vanish: the dots take the accent of the theme under a dark theme.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), dotInk = theme?.dark ? theme.accent : ink;
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const { events, factors, actions, others } = result, left = frame.x + 32, top = frame.y + 64;
+    // The action table: a base width for each column, or more when one word of the column (or of its heading) is wider than the room for text.
+    const heads = ['No.', 'Action', 'Owner', 'Due', 'Addresses', 'Status', 'Evidence'], base = [44, 220, 110, 90, 100, 112, 180];
+    const need = (w: number) => w + 2 * CELL_PAD, chipW = (word: string) => whole(word, SMALL) + 26;
+    const colMax = (c: number, ...widths: number[]) => Math.max(base[c]!, need(widest(heads[c]!, SMALL)), ...widths.map(need));
+    const addressText = (a: (typeof actions)[number]) => a.addresses.map(n => 'F' + n).join(', ');
+    const colW = [
+        colMax(0, whole('A' + actions.length, TITLE)),
+        colMax(1, ...actions.flatMap(a => [widest(a.title, TEXT), widest(a.note, SMALL)])),
+        colMax(2, ...actions.map(a => widest(a.owner, TEXT))),
+        colMax(3, ...actions.map(a => widest(a.due, TEXT))),
+        colMax(4, ...actions.map(a => widest(addressText(a), TEXT))),
+        Math.max(base[5]!, need(widest('Status', SMALL)), ...actions.filter(a => a.status).map(a => need(chipW(a.status)))),
+        colMax(6, ...actions.map(a => widest(a.evidence, TEXT))),
+    ];
+    const tableW = colW.reduce((a, b) => a + b, 0), colX = colW.map((_, c) => left + colW.slice(0, c).reduce((a, b) => a + b, 0));
+    // The width of every section: the table, or more when one word of the header, the timeline or a factor needs it.
+    const TW = Math.max(90, 2 * CELL_PAD + Math.max(0, ...events.map(e => widest(e.time, TEXT)))), RULE = TW + 8, EV = TW + 26;
+    const wide = Math.max(tableW, 360, widest(title, 16) + 2 * PAD, widest(incident, TITLE) + 2 * PAD, widest(summary, TITLE) + 2 * PAD, widest(impact, TITLE) + 2 * PAD, widest(note, TITLE) + 2 * PAD,
+        ...events.map(e => EV + CELL_PAD + Math.max(widest(e.title, TITLE), widest('Source: ' + e.source, SMALL), widest(e.note, SMALL))),
+        ...factors.map(f => NUM_W + CARD_PAD + Math.max(widest(f.title, TITLE), widest(f.category, SMALL), widest('Evidence: ' + f.evidence, TEXT), widest(f.note, SMALL))));
+    const bandText = wide - 2 * PAD;
+    let y = top;
+    // The header band: the title, the incident, the summary and the impact (each with a small heading) and the note.
+    const blocks: { label: string; lines: string[]; size: number; step: number; weight: number }[] = [
+        { label: '', lines: title ? wrap(title, bandText, 16) : [], size: 16, step: 20, weight: 700 },
+        { label: '', lines: incident ? wrap(incident, bandText, TITLE) : [], size: TITLE, step: TITLE_LINE, weight: 600 },
+        { label: 'Summary', lines: summary ? wrap(summary, bandText, TITLE) : [], size: TITLE, step: TITLE_LINE, weight: 400 },
+        { label: 'Impact', lines: impact ? wrap(impact, bandText, TITLE) : [], size: TITLE, step: TITLE_LINE, weight: 400 },
+        { label: '', lines: note ? wrap(note, bandText, TITLE) : [], size: TITLE, step: TITLE_LINE, weight: 400 },
+    ].filter(b => b.lines.length);
+    if (blocks.length) {
+        const heights = blocks.map(b => (b.label ? SMALL_LINE : 0) + b.step * b.lines.length), height = CARD_PAD + heights.reduce((a, b) => a + b, 0) + 4 * (blocks.length - 1) + CARD_PAD, b0 = { x: left, y: top, width: wide, height };
+        const prims: Primitive[] = [rounded(b0, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        blocks.forEach((b, i) => {
+            if (b.label) { prims.push(label(b.label, left + PAD, by + SMALL, SMALL, ink, { 'font-weight': 700, opacity: .75 })); by += SMALL_LINE; }
+            b.lines.forEach((l, j) => prims.push(label(l, left + PAD, by + b.size + b.step * j, b.size, ink, b.weight === 400 ? undefined : { 'font-weight': b.weight })));
+            by += b.step * b.lines.length + (i < blocks.length - 1 ? 4 : 0);
+        });
+        out.push(mark(owner, view, 'pm-band', b0, prims, [title ? 'Postmortem: ' + title : '', incident, summary ? 'Summary: ' + summary : '', impact ? 'Impact: ' + impact : '', note].filter(Boolean).join('. ')));
+        y = top + height;
+    }
+    // A section heading, and the words none written under it when the section has no entries.
+    const heading = (text: string, id: string, empty: boolean) => {
+        y += y === top ? 0 : BLOCK_GAP;
+        const hb = { x: left, y, width: wide, height: HEAD + 9 };
+        out.push(mark(owner, view, id, empty ? { ...hb, height: hb.height + 22 } : hb, [label(text, left, y + HEAD, HEAD, ink, { 'font-weight': 700 }), ...(empty ? [label('none written', left + PAD, y + HEAD + 9 + 14, TEXT, ink, { opacity: .75 })] : [])], empty ? `${text}: none written` : text));
+        y += HEAD + 9 + (empty ? 22 : 0);
+    };
+    // Timeline.
+    heading('Timeline', 'pm-timeline', !events.length);
+    if (events.length) {
+        const evW = wide - EV - CELL_PAD, centres: number[] = [], rows: { e: (typeof events)[number]; y: number; height: number; prims: Primitive[] }[] = [];
+        for (const e of events) {
+            const timeL = wrap(e.time, TW - CELL_PAD, TEXT), titleL = wrap(e.title, evW, TITLE), sourceL = e.source ? wrap('Source: ' + e.source, evW, SMALL) : [], noteL = wrap(e.note, evW, SMALL);
+            const height = Math.max(MIN_ROW, 2 * CARD_PAD + TITLE_LINE * titleL.length + SMALL_LINE * (sourceL.length + noteL.length), 2 * CARD_PAD + LINE * timeL.length), p: Primitive[] = [];
+            timeL.forEach((l, j) => p.push(label(l, left, y + CARD_PAD + TEXT + LINE * j, TEXT, ink, { 'font-weight': 600 })));
+            titleL.forEach((l, j) => p.push(label(l, left + EV, y + CARD_PAD + TITLE + TITLE_LINE * j, TITLE, ink)));
+            let ty = y + CARD_PAD + TITLE_LINE * titleL.length;
+            sourceL.forEach((l, j) => p.push(label(l, left + EV, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 }))); ty += SMALL_LINE * sourceL.length;
+            noteL.forEach((l, j) => p.push(label(l, left + EV, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            centres.push(y + CARD_PAD + DOT / 2 + 3);
+            p.push(oval({ x: left + RULE - DOT / 2, y: centres[centres.length - 1]! - DOT / 2, width: DOT, height: DOT }, dotInk, dotInk, 1));
+            rows.push({ e, y, height, prims: p }); y += height;
+        }
+        if (events.length > 1) out.push(mark(owner, view, 'pm-rule', { x: left + RULE - 1, y: centres[0]!, width: 2, height: centres[centres.length - 1]! - centres[0]! }, [path(`M${left + RULE},${centres[0]}V${centres[centres.length - 1]}`, 'none', line_, 2)], 'Timeline rule'));
+        for (const r of rows) { const el = byKey.get(r.e.key), b = { x: left, y: r.y, width: wide, height: r.height }, d = `Event: ${r.e.time ? r.e.time + ': ' : ''}${r.e.title}`; out.push(el ? changed(el, b, r.prims, d) : mark(owner, view, 'pm-event-' + r.e.key, b, r.prims, d)); }
+    }
+    // Contributing factors.
+    heading('Contributing factors', 'pm-factors', !factors.length);
+    factors.forEach((f, i) => {
+        const fW = wide - NUM_W - CARD_PAD, catL = wrap(f.category, fW, SMALL), titleL = wrap(f.title, fW, TITLE), evL = f.evidence ? wrap('Evidence: ' + f.evidence, fW, TEXT) : [], noteL = wrap(f.note, fW, SMALL);
+        const height = Math.max(MIN_ROW, 2 * CARD_PAD + SMALL_LINE * catL.length + TITLE_LINE * titleL.length + LINE * evL.length + SMALL_LINE * noteL.length), b = { x: left, y, width: wide, height };
+        const p: Primitive[] = [rounded(b, '#f8fafc', pale, 6, 1), label('F' + f.number, left + CARD_PAD, y + CARD_PAD + TITLE, TITLE, ink, { 'font-weight': 700 })];
+        let ty = y + CARD_PAD;
+        catL.forEach((l, j) => p.push(label(l, left + NUM_W, ty + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700, opacity: .75 }))); ty += SMALL_LINE * catL.length;
+        titleL.forEach((l, j) => p.push(label(l, left + NUM_W, ty + TITLE + TITLE_LINE * j, TITLE, ink))); ty += TITLE_LINE * titleL.length;
+        evL.forEach((l, j) => p.push(label(l, left + NUM_W, ty + TEXT + LINE * j, TEXT, ink))); ty += LINE * evL.length;
+        noteL.forEach((l, j) => p.push(label(l, left + NUM_W, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        const el = byKey.get(f.key), d = `F${f.number}: ${f.title}`;
+        out.push(el ? changed(el, b, p, d) : mark(owner, view, 'pm-factor-' + i, b, p, d));
+        y += height + (i < factors.length - 1 ? CARD_PAD : 0);
+    });
+    // Follow-up actions.
+    heading('Follow-up actions', 'pm-actions', !actions.length);
+    if (actions.length) {
+        const headLines = heads.map((h, c) => wrap(h, colW[c]! - 2 * CELL_PAD, SMALL)), headH = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length)));
+        const headPrims: Primitive[] = [];
+        heads.forEach((_, c) => {
+            headPrims.push(rounded({ x: colX[c]!, y, width: colW[c]!, height: headH }, '#f1f5f9', pale, 4, 1));
+            headLines[c]!.forEach((l, j) => headPrims.push(label(l, colX[c]! + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+        });
+        out.push(mark(owner, view, 'pm-head', { x: left, y, width: tableW, height: headH }, headPrims, 'Columns: ' + heads.join(', ')));
+        y += headH;
+        actions.forEach((a, i) => {
+            const inner = (c: number) => colW[c]! - 2 * CELL_PAD, titleL = wrap(a.title, inner(1), TEXT), noteL = wrap(a.note, inner(1), SMALL);
+            const plain = ([[2, a.owner], [3, a.due], [4, addressText(a)], [6, a.evidence]] as const).map(([c, t]) => [c, wrap(t, inner(c), TEXT)] as const);
+            const height = Math.max(MIN_ROW, 2 * CELL_PAD + LINE * titleL.length + SMALL_LINE * noteL.length, a.status ? 2 * CELL_PAD + RCHIP_H : 0, ...plain.map(([, l]) => 2 * CELL_PAD + LINE * l.length));
+            const rb = { x: left, y, width: tableW, height }, p: Primitive[] = [];
+            heads.forEach((_, c) => p.push(rounded({ x: colX[c]!, y, width: colW[c]!, height }, c < 2 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+            p.push(label('A' + a.number, colX[0]! + CELL_PAD, y + CELL_PAD + TITLE, TITLE, ink, { 'font-weight': 700 }));
+            titleL.forEach((l, j) => p.push(label(l, colX[1]! + CELL_PAD, y + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            noteL.forEach((l, j) => p.push(label(l, colX[1]! + CELL_PAD, y + CELL_PAD + LINE * titleL.length + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            if (a.status) {
+                const colour = a.known ? dot[a.status]! : line_, cb = { x: colX[5]! + CELL_PAD, y: y + CELL_PAD, width: chipW(a.status), height: RCHIP_H };
+                p.push(rounded(cb, '#ffffff', colour, 10, 1.5), oval({ x: cb.x + 6, y: cb.y + 6, width: 8, height: 8 }, colour, colour, 1), label(a.status, cb.x + 18, cb.y + 14, SMALL, ink, { 'font-weight': 700 }));
+            }
+            for (const [c, lines] of plain) lines.forEach((l, j) => p.push(label(l, colX[c]! + CELL_PAD, y + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            const el = byKey.get(a.key), d = `A${a.number}: ${a.title}` + (a.addresses.length ? `; addresses ${addressText(a)}` : '') + (a.status ? `; ${a.status}` : '');
+            out.push(el ? changed(el, rb, p, d) : mark(owner, view, 'pm-action-' + i, rb, p, d));
+            y += height;
+        });
+    }
+    // Elements whose kind is missing or unknown.
+    if (others.length) {
+        heading('Kind missing or unknown', 'pm-others', false);
+        others.forEach(o => {
+            const lines = wrap(o.title + (o.kind ? ` (kind written: ${o.kind})` : ' (no kind written)'), wide - 2 * PAD, TEXT), height = 2 * 2 + LINE * lines.length, b = { x: left, y, width: wide, height };
+            const p = lines.map((l, j) => label(l, left + PAD, y + 2 + TEXT + LINE * j, TEXT, ink)), el = byKey.get(o.key);
+            out.push(el ? changed(el, b, p, o.title) : mark(owner, view, 'pm-other-' + o.key, b, p, o.title)); y += height;
+        });
+    }
+    // The caption under the last section, and the notes to the right.
+    const caption = pmCaption(result), strip = { x: left, y: y + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'pm-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + wide + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
  * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
@@ -6940,6 +7113,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(airRisk(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'rrp.plan@1')
         return { entries: resolvedText(rrpPlan(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'pm.record@1')
+        return { entries: resolvedText(pmRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')
         return { entries: resolvedText(csfProfile(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'tm.model@1')

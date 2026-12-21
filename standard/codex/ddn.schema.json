@@ -12242,6 +12242,21 @@
         },
         "rrp_note": {
           "$ref": "#/$defs/text"
+        },
+        "pm_title": {
+          "$ref": "#/$defs/text"
+        },
+        "pm_incident": {
+          "$ref": "#/$defs/text"
+        },
+        "pm_summary": {
+          "$ref": "#/$defs/text"
+        },
+        "pm_impact": {
+          "$ref": "#/$defs/text"
+        },
+        "pm_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12679,6 +12694,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "pm.record@1",
             "rrp.plan@1",
             "cte.map@1",
             "air.risk@1",
@@ -43621,6 +43637,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "pm.record@1",
             "rrp.plan@1",
             "cte.map@1",
             "air.risk@1",
@@ -45015,6 +45032,31 @@
                 "rrp_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07020",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_title": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07021",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_incident": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07022",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_summary": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07023",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_impact": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07024",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07025",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48669,6 +48711,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "pm.record@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_pm.record@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56310,6 +56391,31 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07020",
                   "x-ddn-storage": "authored"
+                },
+                "pm_title": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07021",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_incident": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07022",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_summary": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07023",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_impact": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07024",
+                  "x-ddn-storage": "authored"
+                },
+                "pm_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07025",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -63902,6 +64008,9 @@
         },
         "x_rrp": {
           "$ref": "#/$defs/meta_x_rrp_outcome"
+        },
+        "x_pm": {
+          "$ref": "#/$defs/meta_x_pm_outcome"
         }
       },
       "required": [],
@@ -65050,6 +65159,9 @@
         },
         "x_rrp": {
           "$ref": "#/$defs/partial_meta_x_rrp_outcome"
+        },
+        "x_pm": {
+          "$ref": "#/$defs/partial_meta_x_pm_outcome"
         }
       },
       "required": [],
@@ -236547,6 +236659,143 @@
           "minLength": 1
         },
         "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_pm.record@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "pm_title": {
+          "$ref": "#/$defs/text"
+        },
+        "pm_incident": {
+          "$ref": "#/$defs/text"
+        },
+        "pm_summary": {
+          "$ref": "#/$defs/text"
+        },
+        "pm_impact": {
+          "$ref": "#/$defs/text"
+        },
+        "pm_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_pm_outcome": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "addresses": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_pm_outcome": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "addresses": {
           "type": "string",
           "minLength": 1
         },

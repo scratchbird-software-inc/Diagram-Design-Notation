@@ -153,7 +153,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C107 | Control-to-evidence mapping | GO | cte.map@1 | 35 / 25 |
 | C108 | Risk response planning | GO | rrp.plan@1 | 32 / 25 |
 | C109 | Incident response | GO | incident.timeline@1 | 36 / 27 |
-| C110 | Postmortems | GO |  | 34 / 23 |
+| C110 | Postmortems | GO | pm.record@1 | 34 / 23 |
 | C111 | Problem management | GO | cynefin.domains@1 | 37 / 26 |
 | C112 | Request management | GO |  | 36 / 26 |
 | C113 | Monitoring and event management | GO |  | 34 / 28 |
