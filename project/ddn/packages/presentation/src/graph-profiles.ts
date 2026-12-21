@@ -3703,13 +3703,14 @@ function cteMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecord
         }
     }
     // The mappings: from the right edge of the control card to the left edge of the evidence card, in the order written. Where several mappings meet one card their ends are 8 apart around the middle of the edge (closer when the card is low:
-    // the step is at most (height - 16) / (n - 1)), in the order written. The badge stands on the line 24 from its start; when it would touch an earlier badge or a card it is moved 20 at a time along the line, first on from the start and then back from the end.
+    // the step is at most (height - 16) / (n - 1)), in the order written. The badge stands on the line 24 from its start; when it would touch an earlier badge, a card or another mapping's line it is moved 20 at a time along the line, first on from the start and then back from the end.
     const linkOut: ProjectedRecord[] = [], badgeOut: ProjectedRecord[] = [], badges: Point[] = [], drawn = new Set<string>(), byPair = new Map(result.links.map(l => [l.from + '\u0000' + l.to, l] as const));
     const slots = (pick: (l: { from: string; to: string }) => string) => { const seen = new Map<string, number>(), total = new Map<string, number>(); for (const l of result.links) total.set(pick(l), (total.get(pick(l)) ?? 0) + 1); return { total, next: (l: { from: string; to: string }) => { const i = seen.get(pick(l)) ?? 0; seen.set(pick(l), i + 1); return i; } }; };
     const fromSlots = slots(l => l.from), toSlots = slots(l => l.to);
     const spread = (b: Bounds, n: number, i: number) => round(b.y + b.height / 2 + (i - (n - 1) / 2) * (n > 1 ? Math.min(LINK_STEP, Math.floor((b.height - 16) / (n - 1))) : 0));
     const placed = new Map<string, { p0: Point; p1: Point }>();
     for (const l of result.links) { const a = boxes.get(l.from)!, z = boxes.get(l.to)!; placed.set(l.key, { p0: [a.x + a.width, spread(a, fromSlots.total.get(l.from)!, fromSlots.next(l))], p1: [z.x, spread(z, toSlots.total.get(l.to)!, toSlots.next(l))] }); }
+    const toSegment = (c: Point, a: Point, b: Point) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((c[0] - a[0]) * dx + (c[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(c[0] - a[0] - t * dx, c[1] - a[1] - t * dy); };
     for (const [edge, pair] of linkEnds) {
         if (!pair) continue;
         const id = key(pair[0]) + '\u0000' + key(pair[1]), link = byPair.get(id);
@@ -3724,7 +3725,7 @@ function cteMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecord
         for (let k = 0; d0 + BADGE_STEP * k <= l2 - d0 - BADGE_STEP * k + 1e-9; k++) dists.push(d0 + BADGE_STEP * k, l2 - d0 - BADGE_STEP * k);
         const at0: Point = [round(p0[0] + d[0] * d0), round(p0[1] + d[1] * d0)];
         const at = dists.filter(dist => dist > 0 && dist < l2).map((dist): Point => [round(p0[0] + d[0] * dist), round(p0[1] + d[1] * dist)])
-            .find(c => !badges.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < 2 * BADGE_R + 2) && ![...boxes.values()].some(r => Math.hypot(c[0] - Math.min(Math.max(c[0], r.x), r.x + r.width), c[1] - Math.min(Math.max(c[1], r.y), r.y + r.height)) < BADGE_R + 2)) ?? at0;
+            .find(c => !badges.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < 2 * BADGE_R + 2) && ![...boxes.values()].some(r => Math.hypot(c[0] - Math.min(Math.max(c[0], r.x), r.x + r.width), c[1] - Math.min(Math.max(c[1], r.y), r.y + r.height)) < BADGE_R + 2) && ![...placed].some(([k, q]) => k !== link.key && toSegment(c, q.p0, q.p1) < BADGE_R + 2)) ?? at0;
         badges.push(at);
         const bb = { x: round(at[0] - BADGE_R), y: round(at[1] - BADGE_R), width: 2 * BADGE_R, height: 2 * BADGE_R };
         badgeOut.push(mark(owner, view, 'cte-badge-' + link.number, bb, [oval(bb, '#ffffff', ink, 1.5), label(String(link.number), at[0], round(at[1] + 4), SMALL, ink, { 'font-weight': 600, 'text-anchor': 'middle' })], `Mapping ${link.number}`));
