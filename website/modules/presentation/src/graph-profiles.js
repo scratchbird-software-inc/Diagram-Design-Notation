@@ -4732,8 +4732,9 @@ function reqBoard(entries, frame, viewProperties, view) {
     const trimmed = (v) => typeof v === 'string' ? v.trim() : '', board = trimmed(options.req_board), note = trimmed(options.req_note);
     const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, BOX = 10, BOX_GAP = 2, IGAP = 6, CHIP_MAX = 200, CHIP_PAD = 8, ARROW = 18;
     const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
-    // Dark theme: the dark-surface mapping turns every fill lighter than 0.97 into the surface and every line lighter than 0.6 into the rule colour, so a box filled with the theme's own ink would vanish and a white tick would
-    // turn into the rule colour: the filled boxes and the arrows take the accent of the theme under a dark theme, and the tick takes the surface colour of the theme there (white under any other theme).
+    // Dark theme: the dark-surface mapping turns every fill lighter than 0.97 into the surface, so a box filled with the theme's own ink would vanish: the filled boxes and the arrows take the accent of the theme under a dark theme,
+    // and the tick takes the surface colour of the theme there (white under any other theme). The tick is a filled shape with no outline, not a line, because the dark-surface and high-contrast mappings recolour lines (any line
+    // below 7:1 against the surface takes the rule colour) and would turn a tick drawn as a line into the colour of the box.
     const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.accent : ink, tickInk = theme?.dark ? theme.surface : '#ffffff';
     const wrap = (text, limit, size) => {
         const lines = [];
@@ -4853,7 +4854,7 @@ function reqBoard(entries, frame, viewProperties, view) {
             const top_ = ry + CELL_PAD + LINE * ii, bx = colX[4] + CELL_PAD, by = top_ + 3;
             p.push(rounded({ x: bx, y: by, width: BOX, height: BOX }, x.on ? boxInk : 'none', boxInk, 1, 1));
             if (x.on)
-                p.push(path(`M${bx + 2},${by + 5}L${bx + 4.5},${by + 7.5}L${bx + 8},${by + 2.5}`, 'none', tickInk, 1.5));
+                p.push(polygon([[bx + 1.2, by + 5.2], [bx + 2.4, by + 4], [bx + 4.2, by + 5.8], [bx + 7.6, by + 1.8], [bx + 8.8, by + 3], [bx + 4.2, by + 8.2]], tickInk, 'none', 0));
             x.lines.forEach((l, j) => p.push(label(l, bx + BOX + IGAP, top_ + TEXT + LINE * j, TEXT, ink)));
             ii += x.lines.length;
         });
