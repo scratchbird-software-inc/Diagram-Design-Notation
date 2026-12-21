@@ -1,0 +1,65 @@
+version ddn-next-1
+
+view ItRequests as req.board@1
+    with
+        id "it-requests"
+        title "Request management: IT requests, week 12"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+    element R1 as object : New laptop for a starter on Monday.
+        with
+            metadata.x_req.kind request
+            metadata.x_req.id "REQ-101"
+            metadata.x_req.requester "Maya Chen"
+            metadata.x_req.owner "Ravi"
+            metadata.x_req.needs "Start date; Manager approval; Desk location"
+            metadata.x_req.provided "Start date; Manager approval"
+            metadata.x_req.stage "information needed"
+            metadata.x_req.note "Waiting for the desk plan."
+    element R2 as object : Reset the shared mailbox password.
+        with
+            metadata.x_req.kind request
+            metadata.x_req.id "REQ-102"
+            metadata.x_req.requester "Omar Reyes"
+            metadata.x_req.owner "Ravi"
+            metadata.x_req.needs "Who is asking; Mailbox name"
+            metadata.x_req.provided "who is asking; Mailbox name"
+            metadata.x_req.stage "fulfilled"
+            metadata.x_req.evidence "Closing email from the mailbox owner"
+    element R3 as object : Access to the finance reports folder.
+        with
+            metadata.x_req.kind request
+            metadata.x_req.id "REQ-103"
+            metadata.x_req.requester "Priya Nair"
+            metadata.x_req.owner "Lena"
+            metadata.x_req.needs "Manager approval; Training certificate"
+            metadata.x_req.provided "Manager approval"
+            metadata.x_req.stage "information needed"
+    element R4 as object : Install design software on two machines.
+        with
+            metadata.x_req.kind request
+            metadata.x_req.id "REQ-104"
+            metadata.x_req.requester "Tom Alvarez"
+            metadata.x_req.owner "Lena"
+            metadata.x_req.needs "Licence number; Machine names"
+            metadata.x_req.provided "Licence number; Machine names"
+            metadata.x_req.stage "in progress"
+    element R5 as object : Move the team printer to the second floor.
+        with
+            metadata.x_req.kind request
+            metadata.x_req.id "REQ-105"
+            metadata.x_req.requester "Sam Okoye"
+            metadata.x_req.owner "Ravi"
+            metadata.x_req.stage "in progress"
+    element R6 as object : Add a guest to the meeting room system.
+        with
+            metadata.x_req.kind request
+            metadata.x_req.id "REQ-106"
+            metadata.x_req.requester "Ines Berg"
+            metadata.x_req.owner "Lena"
+            metadata.x_req.needs "Guest name; Visit date"
+            metadata.x_req.provided "Guest name; Visit date"
+            metadata.x_req.stage "received"

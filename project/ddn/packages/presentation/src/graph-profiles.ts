@@ -32,6 +32,7 @@ import { computeAir, airCaption } from '../../profiles/src/air.js';
 import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
 import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
 import { computePm, pmCaption } from '../../profiles/src/pm.js';
+import { computeReq, reqCaption } from '../../profiles/src/req.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
@@ -3896,6 +3897,142 @@ function rrpPlan(entries: readonly ProjectedRecord[], frame: Bounds, viewPropert
     return out;
 }
 /**
+ * req.board@1 (catalogue C112): one service request record. A header band holds the name of the record, the ladder of stage names (the author's req_stages, first stage first, left to right) and the note as written; under it
+ * stands one table with the columns No., Request (the identifier, the request as written and the note), Requester, Owner, Information, Progress and Evidence. The requests stand in the order written and are numbered 1, 2, 3.
+ * The Information cell draws every needs item on its own line with a small box before it (filled with the ink of the theme, or the accent of a dark theme, and a tick when a provided item matches it; an empty outlined box
+ * otherwise), then every provided item that matches no needs item with a filled ticked box and the words (not in needs), then the tally "p of n" in small type (only when the request has needs items). The Progress cell shows the
+ * stage name and a strip of small boxes, one for each stage, filled up to and including the stage. A caption gives the counts. The stages, the rows, the tallies, the caption and the checks come from computeReq (the rules are in
+ * REQ-RULES.md); nothing here provisions or fulfils a request, decides that it is complete or measures a service level. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the
+ * same picture: the arithmetic is in rendering-request-management.md. Columns and rows grow to hold every word. Notes stand to the right.
+ */
+function reqBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const result = computeReq(objects.map(n => { const x = object(metadata(n.definition.record, 'x_req')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, id: x.id, requester: x.requester, owner: x.owner, needs: x.needs, provided: x.provided, stage: x.stage, evidence: x.evidence, note: x.note }; }), options.req_board, options.req_stages);
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', board = trimmed(options.req_board), note = trimmed(options.req_note);
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, BOX = 10, BOX_GAP = 2, IGAP = 6, CHIP_MAX = 200, CHIP_PAD = 8, ARROW = 18;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // Dark theme: the dark-surface mapping turns every fill lighter than 0.97 into the surface and every line lighter than 0.6 into the rule colour, so a box filled with the theme's own ink would vanish and a white tick would
+    // turn into the rule colour: the filled boxes and the arrows take the accent of the theme under a dark theme, and the tick takes the surface colour of the theme there (white under any other theme).
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.accent : ink, tickInk = theme?.dark ? theme.surface : '#ffffff';
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const rows = result.rows, stages = result.stages, n = stages.length, left = frame.x + 32, top = frame.y + 64, NOT = ' (not in needs)';
+    const stripW = n ? n * BOX + (n - 1) * BOX_GAP : 0;
+    const stageName = (r: (typeof rows)[number]) => r.stageIndex >= 0 ? stages[r.stageIndex]! : r.stage;
+    // The Information lines of a request: the needs items, then the provided items that match none of them.
+    const infoOf = (r: (typeof rows)[number]) => [...r.needs.map(x => ({ text: x.text, on: x.provided })), ...r.extras.map(t => ({ text: t + NOT, on: true }))];
+    // The columns: a base width, or more when one word of the column (or of its heading) is wider than the room for text.
+    const heads = ['No.', 'Request', 'Requester', 'Owner', 'Information', 'Progress', 'Evidence'], base = [44, 220, 120, 110, 230, 150, 180];
+    const need = (w: number) => w + 2 * CELL_PAD;
+    const colMax = (c: number, ...widths: number[]) => Math.max(base[c]!, need(widest(heads[c]!, SMALL)), ...widths.map(need));
+    const colW = [
+        colMax(0, whole(String(rows.length), TITLE)),
+        colMax(1, ...rows.flatMap(r => [widest(r.id, TITLE), widest(r.title, TEXT), widest(r.note, SMALL)])),
+        colMax(2, ...rows.map(r => widest(r.requester, TEXT))),
+        colMax(3, ...rows.map(r => widest(r.owner, TEXT))),
+        colMax(4, ...rows.flatMap(r => infoOf(r).map(x => BOX + IGAP + widest(x.text, TEXT))), ...rows.filter(r => r.needs.length).map(r => whole(`${r.provided} of ${r.needs.length}`, SMALL))),
+        colMax(5, stripW, ...rows.map(r => widest(stageName(r), TEXT))),
+        colMax(6, ...rows.map(r => widest(r.evidence, TEXT))),
+    ];
+    const tableW = colW.reduce((a, b) => a + b, 0), tableX = left, colX = colW.map((_, c) => tableX + colW.slice(0, c).reduce((a, b) => a + b, 0));
+    // The header band: the record name, the ladder of stage names, then the note as written.
+    const chips = stages.map(name => { const lines = wrap(name, CHIP_MAX - 2 * CHIP_PAD, TEXT); return { name, lines, width: Math.max(...lines.map(l => whole(l, TEXT))) + 2 * CHIP_PAD, height: Math.max(24, 10 + LINE * lines.length) }; });
+    const bandW = Math.max(tableW, 360, widest(board, 16) + 2 * PAD, widest(note, TITLE) + 2 * PAD, ...chips.map(c => c.width + 2 * PAD)), bandText = bandW - 2 * PAD;
+    const boardLines = board ? wrap(board, bandText, 16) : [], noteLines = note ? wrap(note, bandText, TITLE) : [];
+    // The ladder of names: left to right from the left of the text area; a chip that would pass the right edge starts a new line of chips (6 below the tallest of the line before).
+    const chipPlaces: { x: number; y: number; chip: (typeof chips)[number]; arrow: boolean }[] = [];
+    let cx = 0, cy = 0, lineH = 0, ladderH = 0;
+    chips.forEach((c, i) => {
+        if (i > 0 && cx + ARROW + c.width > bandText) { cy += lineH + 6; cx = 0; lineH = 0; chipPlaces.push({ x: cx, y: cy, chip: c, arrow: false }); }
+        else if (i > 0) { cx += ARROW; chipPlaces.push({ x: cx, y: cy, chip: c, arrow: true }); }
+        else chipPlaces.push({ x: 0, y: 0, chip: c, arrow: false });
+        cx += c.width; lineH = Math.max(lineH, c.height); ladderH = cy + lineH;
+    });
+    let y = top;
+    if (boardLines.length || chips.length || noteLines.length) {
+        const parts = [boardLines.length ? 20 * boardLines.length : 0, ladderH, TITLE_LINE * noteLines.length].filter(h => h > 0);
+        const height = CARD_PAD + parts.reduce((a, b) => a + b, 0) + 4 * Math.max(0, parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        boardLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 }))); by += boardLines.length ? 20 * boardLines.length + 4 : 0;
+        for (const p of chipPlaces) {
+            const bx = left + PAD + p.x, bb = { x: bx, y: by + p.y, width: p.chip.width, height: p.chip.height };
+            prims.push(rounded(bb, '#ffffff', pale, 6, 1));
+            p.chip.lines.forEach((l, j) => prims.push(label(l, bx + CHIP_PAD, by + p.y + 5 + TEXT + LINE * j, TEXT, ink)));
+            if (p.arrow) { const ay = by + p.y + p.chip.height / 2; prims.push(path(`M${bx - ARROW + 3},${ay}H${bx - 3}`, 'none', boxInk, 1.5), polygon([[bx - 2, ay], [bx - 7, ay - 3], [bx - 7, ay + 3]], boxInk, boxInk, 1)); }
+        }
+        by += ladderH ? ladderH + 4 : 0;
+        noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'req-band', b, prims, [board ? 'Record: ' + board : '', stages.length ? 'Stages: ' + stages.join(', ') : '', note].filter(Boolean).join('. ')));
+        y = top + height + BLOCK_GAP;
+    }
+    // The header row.
+    const headLines = heads.map((h, c) => wrap(h, colW[c]! - 2 * CELL_PAD, SMALL)), headH = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length)));
+    const headPrims: Primitive[] = [];
+    heads.forEach((_, c) => {
+        headPrims.push(rounded({ x: colX[c]!, y, width: colW[c]!, height: headH }, '#f1f5f9', pale, 4, 1));
+        headLines[c]!.forEach((l, j) => headPrims.push(label(l, colX[c]! + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+    });
+    const bodyOut: ProjectedRecord[] = [mark(owner, view, 'req-head', { x: tableX, y, width: tableW, height: headH }, headPrims, 'Columns: ' + heads.join(', '))];
+    // The rows, in the order written, each as high as its tallest cell.
+    let ry = y + headH;
+    rows.forEach((r, i) => {
+        const inner = (c: number) => colW[c]! - 2 * CELL_PAD, idL = r.id ? wrap(r.id, inner(1), TITLE) : [], titleL = wrap(r.title, inner(1), TEXT), noteL = wrap(r.note, inner(1), SMALL);
+        const infoL = infoOf(r).map(x => ({ on: x.on, lines: wrap(x.text, inner(4) - BOX - IGAP, TEXT) })), infoN = infoL.reduce((s, x) => s + x.lines.length, 0), tally = r.needs.length ? `${r.provided} of ${r.needs.length}` : '';
+        const plain = ([[2, r.requester], [3, r.owner], [6, r.evidence]] as const).map(([c, t]) => [c, wrap(t, inner(c), TEXT)] as const);
+        const stL = wrap(stageName(r), inner(5), TEXT), stH = n ? 2 * CELL_PAD + LINE * stL.length + (stL.length ? 4 : 0) + BOX : 2 * CELL_PAD + LINE * stL.length;
+        const height = Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * idL.length + LINE * titleL.length + SMALL_LINE * noteL.length, 2 * CELL_PAD + LINE * infoN + (tally ? 4 + SMALL_LINE : 0), stH, ...plain.map(([, l]) => 2 * CELL_PAD + LINE * l.length));
+        const rb = { x: tableX, y: ry, width: tableW, height }, p: Primitive[] = [];
+        heads.forEach((_, c) => p.push(rounded({ x: colX[c]!, y: ry, width: colW[c]!, height }, c < 2 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+        p.push(label(String(r.number), colX[0]! + CELL_PAD, ry + CELL_PAD + TITLE, TITLE, ink, { 'font-weight': 700 }));
+        let ty = ry + CELL_PAD;
+        idL.forEach((l, j) => p.push(label(l, colX[1]! + CELL_PAD, ty + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 }))); ty += TITLE_LINE * idL.length;
+        titleL.forEach((l, j) => p.push(label(l, colX[1]! + CELL_PAD, ty + TEXT + LINE * j, TEXT, ink))); ty += LINE * titleL.length;
+        noteL.forEach((l, j) => p.push(label(l, colX[1]! + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        for (const [c, lines] of plain) lines.forEach((l, j) => p.push(label(l, colX[c]! + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+        let ii = 0;
+        infoL.forEach(x => {
+            const top_ = ry + CELL_PAD + LINE * ii, bx = colX[4]! + CELL_PAD, by = top_ + 3;
+            p.push(rounded({ x: bx, y: by, width: BOX, height: BOX }, x.on ? boxInk : 'none', boxInk, 1, 1));
+            if (x.on) p.push(path(`M${bx + 2},${by + 5}L${bx + 4.5},${by + 7.5}L${bx + 8},${by + 2.5}`, 'none', tickInk, 1.5));
+            x.lines.forEach((l, j) => p.push(label(l, bx + BOX + IGAP, top_ + TEXT + LINE * j, TEXT, ink))); ii += x.lines.length;
+        });
+        if (tally) p.push(label(tally, colX[4]! + CELL_PAD, ry + CELL_PAD + LINE * infoN + 4 + SMALL, SMALL, ink, { opacity: .75 }));
+        stL.forEach((l, j) => p.push(label(l, colX[5]! + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+        const sy = ry + CELL_PAD + LINE * stL.length + (stL.length ? 4 : 0);
+        for (let k = 0; k < n; k++) p.push(rounded({ x: colX[5]! + CELL_PAD + k * (BOX + BOX_GAP), y: sy, width: BOX, height: BOX }, k <= r.stageIndex ? boxInk : 'none', boxInk, 1, 1));
+        const e = byKey.get(r.key), description = `Request ${r.number}: ${r.title}` + (stageName(r) ? `; ${stageName(r)}` : '') + (tally ? `; ${tally}` : '');
+        bodyOut.push(e ? changed(e, rb, p, description) : mark(owner, view, 'req-row-' + i, rb, p, description));
+        ry += height;
+    });
+    // The caption under the table, and the notes to the right.
+    const caption = reqCaption(result), strip = { x: left, y: ry + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(...bodyOut, mark(owner, view, 'req-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + Math.max(bandW, tableW) + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * pm.record@1 (catalogue C110): one postmortem record. A header band holds the title, the incident, the summary, the impact and the note, all as written. Under it stand three sections in the order Timeline, Contributing
  * factors and Follow-up actions, each with a heading and, when it has no entries, the words none written. The Timeline lists the events in the order written: the time (as written) in a left column, a vertical rule with a
  * dot for each event, the event text and, in smaller type, the source and the note. The factors stand as cards numbered F1, F2, ... in the order written, each with its category (small bold type), the factor text, the evidence
@@ -7113,6 +7250,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(airRisk(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'rrp.plan@1')
         return { entries: resolvedText(rrpPlan(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'req.board@1')
+        return { entries: resolvedText(reqBoard(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pm.record@1')
         return { entries: resolvedText(pmRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')
