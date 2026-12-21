@@ -33,6 +33,7 @@ import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
 import { computeRrp } from './rrp.js';
 import { computePm } from './pm.js';
+import { computeReq } from './req.js';
 import { computeCte } from './cte.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
@@ -636,6 +637,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         // The title and a missing kind (warnings while drafting, errors in a review), an unknown kind, an unknown status and an address that matches no factor (errors); a factor with no action, an action with no factor or no owner, a done action with no evidence, a factor with no evidence, an event with no time, a title written twice and an empty record are warnings (the checks are in pm.ts). Nothing here infers a cause, names a root cause, assigns blame or says that a follow-up will prevent a recurrence.
         const found = computePm(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_pm')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, time: x.time, source: x.source, category: x.category, evidence: x.evidence, owner: x.owner, due: x.due, status: x.status, addresses: x.addresses, note: x.note }; }),
             getPath(view.record, 'projection.options.pm_title'));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'req.board@1') {
+        // The record name and the stages (warnings while drafting, errors in a review), too few or repeated stages, an unknown kind and a stage that is not one of the stages (errors); a missing stage, a provided item that matches no needs item, a request at the last stage with information outstanding or no evidence, a request with no owner, an id written twice and an empty record are warnings (the checks are in req.ts). A missing kind is accepted. Nothing here provisions, fulfils or decides anything, and nothing measures age or service levels.
+        const found = computeReq(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_req')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, id: x.id, requester: x.requester, owner: x.owner, needs: x.needs, provided: x.provided, stage: x.stage, evidence: x.evidence, note: x.note }; }),
+            getPath(view.record, 'projection.options.req_board'), getPath(view.record, 'projection.options.req_stages'));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

@@ -155,7 +155,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C109 | Incident response | GO | incident.timeline@1 | 36 / 27 |
 | C110 | Postmortems | GO | pm.record@1 | 34 / 23 |
 | C111 | Problem management | GO | cynefin.domains@1 | 37 / 26 |
-| C112 | Request management | GO |  | 36 / 26 |
+| C112 | Request management | GO | req.board@1 | 36 / 26 |
 | C113 | Monitoring and event management | GO |  | 34 / 28 |
 | C114 | Change enablement | GO |  | 34 / 22 |
 | C115 | Release and deployment coordination | GO | git.history@1 | 36 / 26 |

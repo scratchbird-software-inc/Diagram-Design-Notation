@@ -1,0 +1,31 @@
+TITLE: Request management
+USE FOR: Who asked for what, who owns it, which information is still missing, and how far each request has got?
+EXAMPLE:
+version ddn-next-1
+
+view ItRequests as req.board@1
+    with
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+    element R1 as object : New laptop for a starter.
+        with
+            metadata.x_req.id "REQ-1"
+            metadata.x_req.requester "Maya"
+            metadata.x_req.owner "Ravi"
+            metadata.x_req.needs "Start date; Manager approval"
+            metadata.x_req.provided "Start date"
+            metadata.x_req.stage "information needed"
+    element R2 as object : Reset the shared mailbox password.
+        with
+            metadata.x_req.id "REQ-2"
+            metadata.x_req.requester "Omar"
+            metadata.x_req.owner "Ravi"
+            metadata.x_req.stage "fulfilled"
+            metadata.x_req.evidence "Email from the mailbox owner"
+NOTES:
+- One `object` per request; the title is the request. `stage` must be a name from `req_stages` (first to last, separated by semicolons; the last name is the fulfilled stage).
+- `needs` and `provided` are texts with items separated by semicolons. A needs item counts as provided when a provided item has the same words (capitals and spaces at the ends are ignored). The tally "p of n" is drawn for you.
+- `id`, `requester`, `owner` and `evidence` are text, never checked.
+- Warnings: no stage, a provided item that is not in needs, a fulfilled request with information outstanding or no evidence, no owner, the same id twice. Nothing is provisioned, approved or timed.
