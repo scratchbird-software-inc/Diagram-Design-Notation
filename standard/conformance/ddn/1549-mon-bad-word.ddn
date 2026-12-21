@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "sideways"
+        metadata
+            x_mon
+                kind "source"
+                value 50
+                age 1
+                warn 40
+                crit 60
+                bad "sideways"
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "A bad word that is not above or below is an error: no state chip is drawn, the gauge is drawn"
+        selection
+            include
+                item
+                    id "conf::s1"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

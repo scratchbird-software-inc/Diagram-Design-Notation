@@ -4053,7 +4053,7 @@ function monBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProper
     const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
     // The chip of each word: white (the night theme turns it into the surface colour, and the word takes the ink of the theme) with an outline and a dot of one mid-tone colour; any other word has a grey chip. The bar, its filled part
     // and the marker take the accent of a dark theme (a fill equal to the ink would vanish there); the ticks are filled shapes with no outline, not lines, because high-contrast and dark themes recolour lines.
-    const dot: Record<string, string> = { ok: '#16a34a', warning: '#d97706', critical: '#dc2626', fresh: '#16a34a', stale: '#d97706', info: '#2563eb' };
+    const dot: Record<string, string> = { ok: '#16a34a', warning: '#d97706', critical: '#dc2626', fresh: '#16a34a', stale: '#d97706', info: '#3b82f6' };
     const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.accent : ink;
     const wrap = (text: string, limit: number, size: number): string[] => {
         const lines: string[] = []; let current = '';
@@ -4075,7 +4075,7 @@ function monBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProper
     // Each label goes on the first line (from the top) where it keeps at least 6 from every label already there.
     const labelsOf = (s: (typeof sources)[number]) => {
         const items: { text: string; v: number; at: 'start' | 'end' | 'tick'; tick?: string }[] = [];
-        if (s.range) items.push({ text: monNumber(s.range.min), v: s.range.min, at: 'start' }, { text: monNumber(s.range.max), v: s.range.max, at: 'end' });
+        if (s.range) items.push({ text: monNumber(s.range.min), v: s.range.min, at: 'start' }, { text: monNumber(s.range.max), v: s.range.max, at: 'end' }); else items.push({ text: 'no scale', v: 0, at: 'start' });
         for (const [word, v, colour] of [['warn', s.warn, '#d97706'], ['crit', s.crit, '#dc2626']] as const) if (v !== undefined) {
             const out_ = s.range && (v < s.range.min ? 'low' : v > s.range.max ? 'high' : '');
             items.push({ text: `${word} ${monNumber(v)}${out_ ? ' (off scale)' : ''}`, v, at: !s.range || out_ === 'low' ? 'start' : out_ === 'high' ? 'end' : 'tick', ...(s.range && !out_ ? { tick: colour } : {}) });
@@ -4099,7 +4099,7 @@ function monBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProper
     const sW = [
         sMax(0, ...sources.flatMap(s => [widest(s.title, TEXT), widest(s.observed, SMALL)])),
         sMax(1, ...sources.map(s => widest(valueText(s), TEXT))),
-        sMax(2, ...sources.flatMap(s => [s.state ? chipW(s.state) : 0, ...(s.scale ? labelsOf(s).map(l => whole(l.text, SMALL)) : [whole('no scale', SMALL)])])),
+        sMax(2, ...sources.flatMap(s => [s.state ? chipW(s.state) : 0, ...(s.scale ? labelsOf(s).map(l => whole(l.text, SMALL)) : [])])),
         sMax(3, ...sources.flatMap(s => [widest(ageText(s), TEXT), s.fresh ? chipW(s.fresh) : 0])),
         sMax(4, ...sources.map(s => widest(s.note, TEXT))),
     ];
@@ -4144,8 +4144,8 @@ function monBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProper
         sources.forEach((s, i) => {
             const inner = (c: number) => sW[c]! - 2 * CELL_PAD, x = (c: number) => left + at(sW, c) + CELL_PAD, p: Primitive[] = [];
             const titleL = wrap(s.title, inner(0), TEXT), obsL = wrap(s.observed, inner(0), SMALL), valL = wrap(valueText(s), inner(1), TEXT), ageL = wrap(ageText(s), inner(3), TEXT), noteL = wrap(s.note, inner(4), TEXT);
-            const barW = inner(2), labels = s.scale && s.range ? placeLabels(s, barW) : [], rowsN = labels.length ? Math.max(...labels.map(l => l.row)) + 1 : 0;
-            const gaugeTop = CELL_PAD + (s.state ? RCHIP_H + 4 : 0), gaugeH = s.scale ? gaugeTop + MARK_ROW + BAR + 5 + SMALL_LINE * rowsN + (s.range ? 0 : SMALL_LINE) + CELL_PAD : 0;
+            const barW = inner(2), labels = s.scale ? placeLabels(s, barW) : [], rowsN = labels.length ? Math.max(...labels.map(l => l.row)) + 1 : 0;
+            const gaugeTop = CELL_PAD + (s.state ? RCHIP_H + 4 : 0), gaugeH = s.scale ? gaugeTop + MARK_ROW + BAR + 5 + SMALL_LINE * rowsN + CELL_PAD : 0;
             const ageH = 2 * CELL_PAD + LINE * ageL.length + (s.fresh ? 4 + RCHIP_H : 0);
             const height = Math.max(MIN_ROW, 2 * CELL_PAD + LINE * titleL.length + SMALL_LINE * obsL.length, 2 * CELL_PAD + LINE * valL.length, gaugeH, ageH, 2 * CELL_PAD + LINE * noteL.length), ry = y;
             const rb = { x: left, y: ry, width: sTable, height };
@@ -4156,17 +4156,17 @@ function monBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProper
             if (s.state) p.push(...chip(x(2), ry + CELL_PAD, s.state));
             if (s.scale) {
                 const barY = ry + gaugeTop + MARK_ROW, bx = x(2), pos = (v: number) => bx + monFraction(v, s.range!) * barW;
+                p.push(rounded({ x: bx, y: barY, width: barW, height: BAR }, '#ffffff', line_, 3, 1));
                 if (s.range) {
-                    p.push(rounded({ x: bx, y: barY, width: barW, height: BAR }, '#ffffff', line_, 3, 1));
                     if (s.value !== undefined && monFraction(s.value, s.range) > 0) p.push(rounded({ x: bx, y: barY, width: pos(s.value) - bx, height: BAR }, boxInk, 'none', 3, 0));
-                    for (const l of labels) if (l.tick) p.push(rounded({ x: pos(l.v) - 1, y: barY - 3, width: 2, height: BAR + 6 }, l.tick, 'none', 0, 0));
+                    for (const l of labels) if (l.tick) p.push(box({ x: pos(l.v) - 1, y: barY - 3, width: 2, height: BAR + 6 }, l.tick, 'none', 0));
                     if (s.value !== undefined) {
                         const mx = pos(s.value);
                         p.push(polygon([[mx, barY - 1], [mx - 5, barY - 9], [mx + 5, barY - 9]], boxInk, 'none', 0));
                         if (s.off) p.push(label('off scale', s.off === 'high' ? mx - 8 - whole('off scale', SMALL) : mx + 8, barY - 3, SMALL, ink, { opacity: .75 }));
                     }
-                    labels.forEach(l => p.push(label(l.text, bx + l.x0, barY + BAR + 5 + SMALL + SMALL_LINE * l.row, SMALL, ink, { opacity: .75 })));
-                } else p.push(rounded({ x: bx, y: barY, width: barW, height: BAR }, '#ffffff', line_, 3, 1), label('no scale', bx, barY + BAR + 5 + SMALL, SMALL, ink, { opacity: .75 }));
+                }
+                labels.forEach(l => p.push(label(l.text, bx + l.x0, barY + BAR + 5 + SMALL + SMALL_LINE * l.row, SMALL, ink, { opacity: .75 })));
             }
             ageL.forEach((l, j) => p.push(label(l, x(3), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
             if (s.fresh) p.push(...chip(x(3), ry + CELL_PAD + LINE * ageL.length + 4, s.fresh));

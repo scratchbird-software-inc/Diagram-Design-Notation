@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "cpu"
+        metadata
+            x_mon
+                kind "source"
+                value 40
+                age 5
+                warn 70
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "disk"
+        metadata
+            x_mon
+                kind "source"
+                value 80
+                age 500
+                warn 70
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "No mon_stale: no freshness chip is drawn and the band has no stale line; the age is still drawn"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                mon_board "Production"
+                mon_asof "2026-12-20 21:30 UTC"
+        background
+            color "#ffffff"

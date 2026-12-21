@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "equal range"
+        metadata
+            x_mon
+                kind "source"
+                value 5
+                age 1
+                warn 4
+                min 5
+                max 5
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "reversed range"
+        metadata
+            x_mon
+                kind "source"
+                value 5
+                age 1
+                warn 9
+                min 50
+                max 10
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "min not less than max is an error: the source has no bar, the words no scale are drawn and the state is still worked out"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

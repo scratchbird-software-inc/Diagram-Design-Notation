@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1538,
+ "count": 1569,
  "cases": [
   {
    "name": "001-card-short",
@@ -12316,6 +12316,254 @@
     "rendering-request-management"
    ],
    "items": 13
+  },
+  {
+   "name": "1539-mon-full",
+   "title": "A full snapshot: the band with the name, the as-of moment, the stale limit and the note; eight sources with all three states (ok, warning, critical), both freshness words, bad above and bad below, a source with no thresholds, labels that move to a second line; six events across all severities, one that matches no source and one with no severity; the caption",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 21
+  },
+  {
+   "name": "1540-mon-worked",
+   "title": "The worked example of the chapter: stale after 10 minutes, a source that is ok and fresh with a gauge from 0 to the nice maximum 100, a source with bad below that is warning and stale on a gauge from 0 to 25, and one event",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1541-mon-no-threshold",
+   "title": "A source with a value and no threshold has no state chip: the gauge is drawn with its marker and the end labels only",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1542-mon-warn-only",
+   "title": "Only warn written: the state is ok below it and warning from it (never critical)",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1543-mon-crit-only",
+   "title": "Only crit written: the state is ok below it and critical from it (never warning)",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1544-mon-on-threshold",
+   "title": "A value exactly on a threshold is the worse state: 70 on warn 70 is warning, 90 on crit 90 is critical, and with bad below 30 on warn 30 is warning and 10 on crit 10 is critical",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1545-mon-off-scale",
+   "title": "A value outside the gauge range is drawn clamped at the end of the bar with the words off scale beside the marker (high and low); a threshold outside the range has no tick and its label ends with (off scale)",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1546-mon-range-error",
+   "title": "min not less than max is an error: the source has no bar, the words no scale are drawn and the state is still worked out",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1547-mon-warn-above-crit",
+   "title": "With bad above, warn greater than crit is an error: both ticks and the state (the crit test comes first) are still drawn",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1548-mon-warn-below-reversed",
+   "title": "With bad below, warn less than crit is an error: both ticks are still drawn",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1549-mon-bad-word",
+   "title": "A bad word that is not above or below is an error: no state chip is drawn, the gauge is drawn",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1550-mon-value-text",
+   "title": "A value that is not a finite number is an error: the text is drawn as written in the Value cell, no marker and no state",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1551-mon-no-value",
+   "title": "A source with no value is a warning: the Value cell is empty, the gauge has its ticks and no marker, and there is no state",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1552-mon-negative-age",
+   "title": "A negative age is an error: the age is drawn as written and no freshness chip is drawn",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1553-mon-stale-zero",
+   "title": "mon_stale 0 is an error: no freshness chip is drawn and the band has no stale line",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1554-mon-no-stale",
+   "title": "No mon_stale: no freshness chip is drawn and the band has no stale line; the age is still drawn",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1555-mon-float-noise",
+   "title": "Float noise does not flip a state: 0.1 + 0.2 (0.30000000000000004) on warn 0.3 is warning and 0.7 - 0.4 on crit 0.3 with bad below is critical, because numbers are rounded to 12 significant digits first",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1556-mon-severity-unknown",
+   "title": "An unknown severity is an error: the word is drawn as written in a grey chip; a missing severity is drawn blank",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1557-mon-event-no-source",
+   "title": "An event whose source matches no source title is a warning: the source text is drawn as written; a match ignores capital letters and spaces at both ends",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1558-mon-no-events",
+   "title": "No event: the Events section is drawn with its heading and the words none written",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1559-mon-no-sources",
+   "title": "No source: the Sources section is drawn with its heading and the words none written",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1560-mon-empty",
+   "title": "A snapshot with no source and no event is a warning: the band is drawn, both sections say none written and the caption is 0 sources (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1561-mon-duplicate-titles",
+   "title": "Two sources with the same title (compared ignoring capital letters and spaces at both ends) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1562-mon-no-board",
+   "title": "No snapshot name is a warning while drafting and an error in a review: the band holds the as-of moment, the stale line and the note",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1563-mon-no-asof",
+   "title": "No as-of moment is a warning while drafting and an error in a review: the band holds the name and the note",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1564-mon-kind-unknown",
+   "title": "A kind that is neither source nor event is an error: the element is listed under Kind not understood with the kind as written and is counted nowhere",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1565-mon-kind-missing",
+   "title": "A source with no kind is accepted: no diagnostic, it is drawn like any other source",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1566-mon-long-text",
+   "title": "Long text wraps at spaces in every column (name, as-of, note, source title, observed time, unit, note, event time, source, text and note) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1567-mon-many",
+   "title": "Fourteen sources and twelve events: the tables grow downward row by row and the caption counts all of them",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 33
+  },
+  {
+   "name": "1568-mon-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1569-mon-dark",
+   "title": "The snapshot under the night theme: the band, the chips (white chip, coloured outline and dot), the bars, their filled parts, the markers, the ticks and the labels keep their contrast",
+   "rules": [
+    "rendering-monitoring"
+   ],
+   "items": 21
   }
  ]
 }

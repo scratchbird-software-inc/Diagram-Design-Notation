@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "cpu"
+        metadata
+            x_mon
+                kind "source"
+                unit "%"
+                age 1
+                warn 70
+                crit 90
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "disk"
+        metadata
+            x_mon
+                kind "source"
+                unit "%"
+                age 1
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "A source with no value is a warning: the Value cell is empty, the gauge has its ticks and no marker, and there is no state"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

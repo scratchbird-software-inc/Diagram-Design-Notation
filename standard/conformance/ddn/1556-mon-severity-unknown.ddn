@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "cpu"
+        metadata
+            x_mon
+                kind "source"
+                value 40
+                age 1
+                warn 70
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Something happened."
+        metadata
+            x_mon
+                kind "event"
+                time "10:00"
+                source "cpu"
+                severity "urgent"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Something else happened."
+        metadata
+            x_mon
+                kind "event"
+                time "10:05"
+                source "cpu"
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "An unknown severity is an error: the word is drawn as written in a grey chip; a missing severity is drawn blank"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

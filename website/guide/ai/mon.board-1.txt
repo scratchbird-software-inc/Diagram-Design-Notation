@@ -1,0 +1,42 @@
+DDN RECIPE mon.board@1: Monitoring snapshot
+USE FOR: What did each system report at one moment, how does it compare with its limits, and how old was each reading?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Check as mon.board@1
+    with
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+    element S1 as object : db-primary / cpu
+        with
+            metadata.x_mon.value 94
+            metadata.x_mon.unit "%"
+            metadata.x_mon.age 3
+            metadata.x_mon.warn 75
+            metadata.x_mon.crit 90
+    element S2 as object : db-primary / free disk
+        with
+            metadata.x_mon.value 18
+            metadata.x_mon.age 30
+            metadata.x_mon.warn 25
+            metadata.x_mon.crit 10
+            metadata.x_mon.bad below
+    element E1 as object : CPU stayed high for ten minutes.
+        with
+            metadata.x_mon.kind event
+            metadata.x_mon.time "21:20"
+            metadata.x_mon.source "db-primary / cpu"
+            metadata.x_mon.severity critical
+
+NOTES:
+- One `object` per source (title = its name, or leave `kind` out) and one per event (`kind event`). Readings are numbers you copy in; nothing is collected.
+- `bad below` means a low value is bad (default is high). State `ok`, `warning` or `critical` is drawn for you from `warn` and `crit` (on the line counts as worse); `age` is minutes and `fresh` or `stale` needs `mon_stale`.
+- `severity` is `info`, `warning` or `critical`. An event `source` should repeat a source title.
+- `mon_board` and `mon_asof` are required text. `observed`, `note`, `min` and `max` are optional.
+- Warnings: no value, an unmatched event source, a repeated title. No alerts, trends or score.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

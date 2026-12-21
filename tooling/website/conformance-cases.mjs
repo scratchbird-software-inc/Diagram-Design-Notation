@@ -2702,3 +2702,138 @@ rqView('req-long-text', 'Long text wraps at spaces in every column (record name,
 rqView('req-many', 'Sixteen requests with all four stages and several needs items: the table grows downward row by row, the tallies count the matched items and the caption counts all of them', Array.from({ length: 16 }, (_, i) => rqR('r' + (i + 1), 'Request number ' + (i + 1), { id: 'REQ-' + (300 + i), requester: 'Person ' + (i % 5 + 1), owner: i % 7 === 6 ? undefined : 'Owner ' + (i % 3 + 1), needs: Array.from({ length: i % 4 }, (_, k) => 'Item ' + (k + 1)).join('; ') || undefined, provided: Array.from({ length: (i + 1) % 3 }, (_, k) => 'Item ' + (k + 1)).join('; ') || undefined, stage: i % 4 === 3 ? undefined : ['received', 'information needed', 'in progress', 'fulfilled'][i % 4], evidence: i % 4 === 3 ? undefined : i % 4 === 0 ? 'Note ' + (i + 1) : undefined })));
 rqView('req-note-element', 'A note element of the drawing stands to the right of the band and the table (the widest block sets the position)', [...RQ_ROWS.slice(0, 2), el('n1', 'note', 'Reviewed with the service desk', { app: at(0, 0, 150, 60) })]);
 rqView('req-dark', 'The record under the night theme: the band, the ladder, the information boxes with their ticks (a filled box takes the accent of the theme and the tick the surface colour), the empty boxes, the progress strips and the table cells keep their contrast', [...RQ_ROWS, rqR('r9', 'Install a label printer.', { id: 'REQ-109', requester: 'Pat Doyle', owner: 'Lena', needs: 'Printer model', provided: 'Printer model; Purchase order', stage: 'in progress' })]); theme('night');
+// 91. Monitoring snapshot (rendering-monitoring): a header band with the snapshot name, the as-of moment, the stale limit and the note; a Sources table (Source with the reading's own time in a smaller line, Value, Gauge, Age, Note) in which each Gauge cell holds a state chip (white, coloured outline and dot), a bar from the minimum to the maximum with a filled part up to the value, a marker above the bar, a tick for each threshold and small labels (minimum, maximum, warn, crit) that move to the next line when they would touch; the Age cell holds the minutes and the freshness chip; an Events table (Time, Severity chip, Source, Event); a section with no entries says none written; a caption gives the counts.
+const moS = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_mon: { kind: 'source', ...x } } } });
+const moE = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_mon: { kind: 'event', ...x } } } });
+const MO_OPT = { mon_board: 'Production, evening check', mon_asof: '2026-12-20 21:30 UTC', mon_stale: 15, mon_note: 'Numbers were copied from the dashboards by the on-call engineer. Nothing here is live.' };
+const moView = (slug, title, elements, options = MO_OPT) => add(slug, title, ['rendering-monitoring'], { profile: 'mon.board@1', elements, relations: [], view: { projection: { options } } });
+const MO_SOURCES = [
+  moS('s1', 'web-front / response time', { value: 212, unit: 'ms', age: 2, observed: '21:28:10', warn: 250, crit: 400, note: 'Slow but inside the limit.' }),
+  moS('s2', 'db-primary / cpu', { value: 94, unit: '%', age: 3, observed: '21:27:45', warn: 75, crit: 90, note: 'Above the critical line.' }),
+  moS('s3', 'db-primary / free disk', { value: 18, unit: '%', age: 4, observed: '21:26:30', warn: 25, crit: 10, bad: 'below', min: 0, max: 100, note: 'Low disk: below warn.' }),
+  moS('s4', 'queue-orders / backlog', { value: 1240, unit: 'messages', age: 31, observed: '20:59:02', warn: 1000, crit: 2500, note: 'Reading is old.' }),
+  moS('s5', 'cache / hit rate', { value: 97.5, unit: '%', age: 1, observed: '21:29:00', warn: 90, crit: 80, bad: 'below', min: 0, max: 100 }),
+  moS('s6', 'backup-nightly / last run', { value: 26, unit: 'hours', age: 8, observed: '21:22:00', max: 48, note: 'No thresholds written for this one.' }),
+  moS('s7', 'api-gateway / error rate', { value: 0.35, unit: '%', age: 20, observed: '21:10:00', warn: 0.5, crit: 1 }),
+  moS('s8', 'storage / write latency', { value: 1.25, unit: 's', age: 12, observed: '21:18:00', warn: 0.5, crit: 1 }),
+];
+const MO_EVENTS = [
+  moE('e1', 'Disk alert acknowledged by the database team.', { time: '21:12', source: 'db-primary / free disk', severity: 'warning' }),
+  moE('e2', 'CPU stayed above 90 percent for ten minutes.', { time: '21:20', source: ' DB-PRIMARY / CPU ', severity: 'critical', note: 'Paged the on-call engineer.' }),
+  moE('e3', 'Order queue consumer restarted.', { time: '20:58', source: 'queue-orders / backlog', severity: 'info' }),
+  moE('e4', 'Nightly backup finished.', { time: '03:12', source: 'backup-nightly / last run', severity: 'info', note: 'Reported by the backup tool.' }),
+  moE('e5', 'Load balancer certificate renewed.', { time: '19:40', source: 'load-balancer', severity: 'info' }),
+  moE('e6', 'Deployment started.', { time: '21:05' }),
+];
+moView('mon-full', 'A full snapshot: the band with the name, the as-of moment, the stale limit and the note; eight sources with all three states (ok, warning, critical), both freshness words, bad above and bad below, a source with no thresholds, labels that move to a second line; six events across all severities, one that matches no source and one with no severity; the caption', [...MO_SOURCES, ...MO_EVENTS]);
+moView('mon-worked', 'The worked example of the chapter: stale after 10 minutes, a source that is ok and fresh with a gauge from 0 to the nice maximum 100, a source with bad below that is warning and stale on a gauge from 0 to 25, and one event', [
+  moS('w1', 'cpu', { value: 42, unit: '%', age: 4, warn: 70, crit: 90 }),
+  moS('w2', 'disk free', { value: 18, unit: 'GB', age: 12, warn: 25, crit: 10, bad: 'below' }),
+  moE('w3', 'Disk cleaned', { time: '11:55', source: 'Disk Free', severity: 'info' }),
+], { mon_board: 'Demo', mon_asof: 'noon', mon_stale: 10 });
+moView('mon-no-threshold', 'A source with a value and no threshold has no state chip: the gauge is drawn with its marker and the end labels only', [
+  moS('s1', 'backup-nightly / last run', { value: 26, unit: 'hours', age: 8, max: 48 }),
+  moS('s2', 'api-gateway / requests', { value: 1200, unit: 'per minute', age: 2 }),
+]);
+moView('mon-warn-only', 'Only warn written: the state is ok below it and warning from it (never critical)', [
+  moS('s1', 'build queue / waiting', { value: 4, age: 1, warn: 10 }),
+  moS('s2', 'build queue / waiting (later)', { value: 14, age: 1, warn: 10 }),
+]);
+moView('mon-crit-only', 'Only crit written: the state is ok below it and critical from it (never warning)', [
+  moS('s1', 'temperature / room 2', { value: 21, unit: 'C', age: 1, crit: 30 }),
+  moS('s2', 'temperature / room 3', { value: 33, unit: 'C', age: 1, crit: 30 }),
+]);
+moView('mon-on-threshold', 'A value exactly on a threshold is the worse state: 70 on warn 70 is warning, 90 on crit 90 is critical, and with bad below 30 on warn 30 is warning and 10 on crit 10 is critical', [
+  moS('s1', 'on warn (above)', { value: 70, age: 1, warn: 70, crit: 90 }),
+  moS('s2', 'on crit (above)', { value: 90, age: 1, warn: 70, crit: 90 }),
+  moS('s3', 'on warn (below)', { value: 30, age: 1, warn: 30, crit: 10, bad: 'below', max: 100 }),
+  moS('s4', 'on crit (below)', { value: 10, age: 1, warn: 30, crit: 10, bad: 'below', max: 100 }),
+]);
+moView('mon-off-scale', 'A value outside the gauge range is drawn clamped at the end of the bar with the words off scale beside the marker (high and low); a threshold outside the range has no tick and its label ends with (off scale)', [
+  moS('s1', 'above the maximum', { value: 130, unit: '%', age: 1, warn: 80, crit: 120, min: 0, max: 100 }),
+  moS('s2', 'below the minimum', { value: -8, unit: 'C', age: 1, warn: 5, crit: -5, bad: 'below', min: 0, max: 40 }),
+  moS('s3', 'exactly on the end', { value: 100, unit: '%', age: 1, warn: 80, min: 0, max: 100 }),
+]);
+moView('mon-range-error', 'min not less than max is an error: the source has no bar, the words no scale are drawn and the state is still worked out', [
+  moS('s1', 'equal range', { value: 5, age: 1, warn: 4, min: 5, max: 5 }),
+  moS('s2', 'reversed range', { value: 5, age: 1, warn: 9, min: 50, max: 10 }),
+]);
+moView('mon-warn-above-crit', 'With bad above, warn greater than crit is an error: both ticks and the state (the crit test comes first) are still drawn', [
+  moS('s1', 'warn above crit', { value: 95, age: 1, warn: 90, crit: 70 }),
+]);
+moView('mon-warn-below-reversed', 'With bad below, warn less than crit is an error: both ticks are still drawn', [
+  moS('s1', 'warn below crit', { value: 15, age: 1, warn: 10, crit: 30, bad: 'below', max: 100 }),
+]);
+moView('mon-bad-word', 'A bad word that is not above or below is an error: no state chip is drawn, the gauge is drawn', [
+  moS('s1', 'sideways', { value: 50, age: 1, warn: 40, crit: 60, bad: 'sideways' }),
+]);
+moView('mon-value-text', 'A value that is not a finite number is an error: the text is drawn as written in the Value cell, no marker and no state', [
+  moS('s1', 'cpu', { value: 'high', unit: '%', age: 1, warn: 70, crit: 90 }),
+  moS('s2', 'disk', { value: 20, unit: '%', age: 'a while', warn: 70 }),
+]);
+moView('mon-no-value', 'A source with no value is a warning: the Value cell is empty, the gauge has its ticks and no marker, and there is no state', [
+  moS('s1', 'cpu', { unit: '%', age: 1, warn: 70, crit: 90 }),
+  moS('s2', 'disk', { unit: '%', age: 1 }),
+]);
+moView('mon-negative-age', 'A negative age is an error: the age is drawn as written and no freshness chip is drawn', [
+  moS('s1', 'cpu', { value: 40, age: -5, warn: 70 }),
+  moS('s2', 'disk', { value: 40, age: 0, warn: 70 }),
+]);
+moView('mon-stale-zero', 'mon_stale 0 is an error: no freshness chip is drawn and the band has no stale line', [
+  moS('s1', 'cpu', { value: 40, age: 5, warn: 70 }),
+], { ...MO_OPT, mon_stale: 0 });
+moView('mon-no-stale', 'No mon_stale: no freshness chip is drawn and the band has no stale line; the age is still drawn', [
+  moS('s1', 'cpu', { value: 40, age: 5, warn: 70 }),
+  moS('s2', 'disk', { value: 80, age: 500, warn: 70 }),
+], { mon_board: 'Production', mon_asof: '2026-12-20 21:30 UTC' });
+moView('mon-float-noise', 'Float noise does not flip a state: 0.1 + 0.2 (0.30000000000000004) on warn 0.3 is warning and 0.7 - 0.4 on crit 0.3 with bad below is critical, because numbers are rounded to 12 significant digits first', [
+  moS('s1', 'above, sum of 0.1 and 0.2', { value: 0.1 + 0.2, age: 1, warn: 0.3, crit: 0.5 }),
+  moS('s2', 'below, difference of 0.7 and 0.4', { value: 0.7 - 0.4, age: 1, warn: 0.6, crit: 0.3, bad: 'below', max: 1 }),
+  moS('s3', 'age on the limit', { value: 0.1, age: 15, warn: 0.3 }),
+]);
+moView('mon-severity-unknown', 'An unknown severity is an error: the word is drawn as written in a grey chip; a missing severity is drawn blank', [
+  moS('s1', 'cpu', { value: 40, age: 1, warn: 70 }),
+  moE('e1', 'Something happened.', { time: '10:00', source: 'cpu', severity: 'urgent' }),
+  moE('e2', 'Something else happened.', { time: '10:05', source: 'cpu' }),
+]);
+moView('mon-event-no-source', 'An event whose source matches no source title is a warning: the source text is drawn as written; a match ignores capital letters and spaces at both ends', [
+  moS('s1', 'cpu', { value: 40, age: 1, warn: 70 }),
+  moE('e1', 'Matched event.', { time: '10:00', source: '  CPU ', severity: 'info' }),
+  moE('e2', 'Unmatched event.', { time: '10:05', source: 'memory', severity: 'warning' }),
+]);
+moView('mon-no-events', 'No event: the Events section is drawn with its heading and the words none written', [
+  moS('s1', 'cpu', { value: 40, age: 1, warn: 70 }),
+]);
+moView('mon-no-sources', 'No source: the Sources section is drawn with its heading and the words none written', [
+  moE('e1', 'Deployment started.', { time: '21:05', severity: 'info' }),
+]);
+moView('mon-empty', 'A snapshot with no source and no event is a warning: the band is drawn, both sections say none written and the caption is 0 sources (the only element is a note, which is unavoidable because a picture needs one element to belong to)', [el('n1', 'note', 'Nothing is written yet')]);
+moView('mon-duplicate-titles', 'Two sources with the same title (compared ignoring capital letters and spaces at both ends) are a warning: both are drawn as written', [
+  moS('s1', 'db-primary / cpu', { value: 94, age: 1, warn: 75, crit: 90 }),
+  moS('s2', ' DB-PRIMARY / CPU', { value: 30, age: 1, warn: 75, crit: 90 }),
+]);
+moView('mon-no-board', 'No snapshot name is a warning while drafting and an error in a review: the band holds the as-of moment, the stale line and the note', [
+  moS('s1', 'cpu', { value: 40, age: 1, warn: 70 }),
+], { mon_asof: '2026-12-20 21:30 UTC', mon_stale: 15, mon_note: 'Draft, not yet named.' });
+moView('mon-no-asof', 'No as-of moment is a warning while drafting and an error in a review: the band holds the name and the note', [
+  moS('s1', 'cpu', { value: 40, age: 1, warn: 70 }),
+], { mon_board: 'Production', mon_note: 'Draft, moment not written yet.' });
+moView('mon-kind-unknown', 'A kind that is neither source nor event is an error: the element is listed under Kind not understood with the kind as written and is counted nowhere', [
+  moS('s1', 'cpu', { value: 40, age: 1, warn: 70 }),
+  el('k1', 'object', 'A gauge of some sort', { def: { metadata: { x_mon: { kind: 'gauge', value: 3 } } } }),
+]);
+moView('mon-kind-missing', 'A source with no kind is accepted: no diagnostic, it is drawn like any other source', [
+  el('s1', 'object', 'cpu', { def: { metadata: { x_mon: { value: 40, unit: '%', age: 1, warn: 70 } } } }),
+]);
+const MO_LONG = 'The primary database of the regional distribution centre reported this value while the nightly stock reconciliation was still running on the second node';
+moView('mon-long-text', 'Long text wraps at spaces in every column (name, as-of, note, source title, observed time, unit, note, event time, source, text and note) and a word wider than its column widens the column; rows grow and nothing is cut', [
+  moS('s1', MO_LONG, { value: 42.123456, unit: 'requests per second per node across the whole cluster', age: 3, observed: 'Observed at the end of the second batch of the nightly run, local time', warn: 100, crit: 200, note: MO_LONG }),
+  moS('s2', 'Antidisestablishmentarianism-queue-depth-0042', { value: 1, age: 1 }),
+  moE('e1', MO_LONG, { time: 'The evening of the twentieth of December, after the second shift change', source: MO_LONG, severity: 'warning', note: MO_LONG }),
+], { mon_board: 'The production systems of the distribution centre, including the card terminals in the shops and the web checkout', mon_asof: 'The evening of the twentieth of December 2026, after the second shift change, all times in UTC', mon_stale: 15, mon_note: 'Written by the infrastructure team for the second quarter review. This note is long on purpose, so that it wraps in the band.' });
+moView('mon-many', 'Fourteen sources and twelve events: the tables grow downward row by row and the caption counts all of them', [
+  ...Array.from({ length: 14 }, (_, i) => moS('s' + (i + 1), 'service-' + (i + 1) + ' / load', { value: [12, 55, 78, 93, 20, 64, 88, 99, 5, 70, 45, 91, 30, 82][i], unit: '%', age: [1, 2, 20, 4, 5, 6, 40, 8, 9, 10, 11, 12, 13, 14][i], warn: 75, crit: 90, ...(i % 5 === 4 ? { bad: 'below', warn: 25, crit: 10 } : {}) })),
+  ...Array.from({ length: 12 }, (_, i) => moE('e' + (i + 1), 'Event number ' + (i + 1), { time: '21:' + String(i * 4 + 10).padStart(2, '0'), source: i % 4 === 3 ? 'unknown-service' : 'service-' + (i + 1) + ' / load', severity: ['info', 'warning', 'critical'][i % 3] })),
+]);
+moView('mon-note-element', 'A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)', [...MO_SOURCES.slice(0, 2), ...MO_EVENTS.slice(0, 2), el('n1', 'note', 'Reviewed with the on-call team', { app: at(0, 0, 150, 60) })]);
+moView('mon-dark', 'The snapshot under the night theme: the band, the chips (white chip, coloured outline and dot), the bars, their filled parts, the markers, the ticks and the labels keep their contrast', [...MO_SOURCES, ...MO_EVENTS]); theme('night');

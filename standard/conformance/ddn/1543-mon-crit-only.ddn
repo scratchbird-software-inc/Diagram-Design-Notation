@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "temperature / room 2"
+        metadata
+            x_mon
+                kind "source"
+                value 21
+                unit "C"
+                age 1
+                crit 30
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "temperature / room 3"
+        metadata
+            x_mon
+                kind "source"
+                value 33
+                unit "C"
+                age 1
+                crit 30
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "Only crit written: the state is ok below it and critical from it (never warning)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

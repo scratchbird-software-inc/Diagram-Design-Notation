@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "on warn (above)"
+        metadata
+            x_mon
+                kind "source"
+                value 70
+                age 1
+                warn 70
+                crit 90
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "on crit (above)"
+        metadata
+            x_mon
+                kind "source"
+                value 90
+                age 1
+                warn 70
+                crit 90
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "on warn (below)"
+        metadata
+            x_mon
+                kind "source"
+                value 30
+                age 1
+                warn 30
+                crit 10
+                bad "below"
+                max 100
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "on crit (below)"
+        metadata
+            x_mon
+                kind "source"
+                value 10
+                age 1
+                warn 30
+                crit 10
+                bad "below"
+                max 100
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "A value exactly on a threshold is the worse state: 70 on warn 70 is warning, 90 on crit 90 is critical, and with bad below 30 on warn 30 is warning and 10 on crit 10 is critical"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "warn above crit"
+        metadata
+            x_mon
+                kind "source"
+                value 95
+                age 1
+                warn 90
+                crit 70
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "With bad above, warn greater than crit is an error: both ticks and the state (the crit test comes first) are still drawn"
+        selection
+            include
+                item
+                    id "conf::s1"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

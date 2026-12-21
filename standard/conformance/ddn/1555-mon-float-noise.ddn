@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "above, sum of 0.1 and 0.2"
+        metadata
+            x_mon
+                kind "source"
+                value 0.30000000000000004
+                age 1
+                warn 0.3
+                crit 0.5
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "below, difference of 0.7 and 0.4"
+        metadata
+            x_mon
+                kind "source"
+                value 0.29999999999999993
+                age 1
+                warn 0.6
+                crit 0.3
+                bad "below"
+                max 1
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "age on the limit"
+        metadata
+            x_mon
+                kind "source"
+                value 0.1
+                age 15
+                warn 0.3
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "Float noise does not flip a state: 0.1 + 0.2 (0.30000000000000004) on warn 0.3 is warning and 0.7 - 0.4 on crit 0.3 with bad below is critical, because numbers are rounded to 12 significant digits first"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

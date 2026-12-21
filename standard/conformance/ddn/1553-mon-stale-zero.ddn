@@ -1,0 +1,29 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "cpu"
+        metadata
+            x_mon
+                kind "source"
+                value 40
+                age 5
+                warn 70
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "mon_stale 0 is an error: no freshness chip is drawn and the band has no stale line"
+        selection
+            include
+                item
+                    id "conf::s1"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 0
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"
