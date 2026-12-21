@@ -1,0 +1,35 @@
+DDN RECIPE cte.map@1: Control-to-evidence map
+USE FOR: Which evidence do we hold for each control we say we meet, who owns it, and has the control been reviewed?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view AccessMap as cte.map@1
+    with
+        projection
+            options
+                cte_map "Customer portal: access controls"
+                cte_scope "January to March"
+    element C1 as object : Accounts are removed when a person leaves.
+        with
+            metadata.x_cte.kind control
+            metadata.x_cte.id "AC-2"
+            metadata.x_cte.owner "IT service desk"
+            metadata.x_cte.review "reviewed"
+    element E1 as object : Leaver checklist export
+        with
+            metadata.x_cte.kind evidence
+            metadata.x_cte.id "EV-01"
+            metadata.x_cte.date "2026-03-31"
+            metadata.x_cte.source "HR system, report 14"
+    connect C1 to E1 as sysml.trace
+        with
+            metadata.x_cte.coverage "sample of 20 leavers"
+
+NOTES:
+- A control is an `object` with `x_cte.kind control` (no kind means control); evidence is an `object` with `x_cte.kind evidence`. `id`, `version`, `owner`, `scope`, `date`, `source`, `note` are text, never checked.
+- Write each mapping from the control to the evidence: `connect C1 to E1 as sysml.trace`. The other way round is an error. `coverage` on the mapping is text, drawn in the list.
+- `review` is exactly `draft`, `in review`, `reviewed` or `rejected` (or left out).
+- Warnings: a control with no evidence, evidence used by no control, a `reviewed` control with no evidence. No score; nothing says a control is met.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
