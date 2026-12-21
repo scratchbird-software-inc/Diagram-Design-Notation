@@ -96,7 +96,7 @@ export function model(slug) {
         for (const a of inL) {
             const lt = ry + 6 + 15 * ii, bx = colX[4] + 6, by = lt + 3;
             rects.push({x: bx, y: by, width: 10, height: 10, filled: a.on});
-            if (a.on) paths.push(`M${bx + 2},${by + 5}L${bx + 4.5},${by + 7.5}L${bx + 8},${by + 2.5}`);
+            if (a.on) paths.push('M' + [[bx + 1.2, by + 5.2], [bx + 2.4, by + 4], [bx + 4.2, by + 5.8], [bx + 7.6, by + 1.8], [bx + 8.8, by + 3], [bx + 4.2, by + 8.2]].map(q => q.join(',')).join('L') + 'Z');
             a.lines.forEach((l, j) => text(l, bx + 16, lt + 12 + 15 * j, 12)); ii += a.lines.length;
         }
         if (tally) text(tally, colX[4] + 6, ry + 6 + 15 * inN + 4 + 11, 11);
@@ -143,18 +143,18 @@ test('the information boxes are filled with a tick when the item is provided and
     const s = flat('req-worked'), boxes = s.rects.filter(r => near(r.width, 10) && near(r.height, 10));
     assert.equal(boxes.length, 3 + 3 * 3);
     assert.deepEqual(boxes.map(b => b.fill !== 'none'), [true, false, true, true, false, true, false, false, true, true, true, true]);
-    assert.equal(s.paths.filter(d => /^M[\d.]+,[\d.]+L[\d.]+,[\d.]+L[\d.]+,[\d.]+$/.test(d)).length, 2);
+    assert.equal(s.paths.filter(d => /^M[\d.]+,[\d.]+(L[\d.]+,[\d.]+){5}Z$/.test(d)).length, 2);
 });
-test('under the night theme the filled boxes keep a fill that the dark-surface mapping leaves alone and the tick takes the surface colour, so filled and empty boxes differ and the tick shows', () => {
+test('under the night theme the filled boxes keep a fill that the dark-surface mapping leaves alone and the tick is a filled shape with no outline in the surface colour, so filled and empty boxes differ and the tick shows', () => {
     const lightness = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
     const prims = load('req-dark').items.flatMap(it => it.primitives ?? []);
     const boxes = prims.filter(p => p.kind === 'path' && p.paint && (p.d.match(/Q/g) || []).length === 4 && (() => { const n = [...p.d.matchAll(/Q(-?[\d.]+),(-?[\d.]+)/g)].map(m => Number(m[1])); return Math.max(...n) - Math.min(...n) === 10; })());
     const filled = boxes.filter(p => p.paint.fill !== 'none');
     assert.ok(filled.length > 20 && boxes.length > filled.length);
     for (const p of filled) assert.ok(lightness(p.paint.fill) <= .85, p.paint.fill);
-    const ticks = prims.filter(p => p.kind === 'path' && /^M[\d.]+,[\d.]+L[\d.]+,[\d.]+L[\d.]+,[\d.]+$/.test(p.d));
+    const ticks = prims.filter(p => p.kind === 'path' && /^M[\d.]+,[\d.]+(L[\d.]+,[\d.]+){5}Z$/.test(p.d));
     assert.ok(ticks.length > 10);
-    for (const t of ticks) assert.ok(lightness(t.paint.stroke) < .6, t.paint.stroke);
+    for (const t of ticks) { assert.equal(t.paint.stroke, 'none'); assert.ok(lightness(t.paint.fill) < .6, t.paint.fill); }
 });
 test('every conformance case of the profile is recomputed from the chapter and found in its scene', () => {
     assert.equal(slugs.length, 25);
