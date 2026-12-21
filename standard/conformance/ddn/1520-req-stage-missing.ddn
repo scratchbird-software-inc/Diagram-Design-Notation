@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "New laptop for a starter on Monday."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-101"
+                requester "Maya Chen"
+                owner "Ravi"
+                needs "Start date"
+                provided "Start date"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Reset the shared mailbox password."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-102"
+                requester "Omar Reyes"
+                owner "Ravi"
+                stage "received"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A request with no stage is a warning: the Progress cell is empty apart from a strip of empty boxes, and the request is counted in the first number of the caption only"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

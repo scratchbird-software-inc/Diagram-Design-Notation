@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-Antidisestablishmentarianism-0042"
+                requester "The regional operations manager together with the head of the night shift"
+                owner "The infrastructure team lead together with the cabling contractor"
+                needs "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards; Short item; Antidisestablishmentarianism-document-0042"
+                provided "THE WHOLE OF THE REGIONAL DISTRIBUTION CENTRE NEEDS A SECOND NETWORK CABLE RUN TO THE LOADING DOCK BEFORE THE WINTER SALE STARTS AND EVERY SCANNER HAS TO BE TESTED AGAIN AFTERWARDS; Antidisestablishmentarianism-extra-0042"
+                stage "a stage with a long name that needs more than one line in a cell"
+                evidence "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+                note "A request note long enough to need two lines of small type in a column of this width."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Short request"
+        metadata
+            x_req
+                kind "request"
+                id "R-2"
+                requester "Ana"
+                owner "Ben"
+                needs "Item"
+                provided "Item"
+                stage "received"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every column (record name, note, stage names, id, request, note, requester, owner, needs items, provided items, stage and evidence) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                req_board "The cabling and scanner requests of the distribution centre, including the card terminals in the shops and the web checkout"
+                req_stages "received; a stage with a long name that needs more than one line in a cell; closed"
+                req_note "Written by the infrastructure team for the second quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

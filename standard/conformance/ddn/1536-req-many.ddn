@@ -1,0 +1,260 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Request number 1"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-300"
+                requester "Person 1"
+                owner "Owner 1"
+                provided "Item 1"
+                stage "received"
+                evidence "Note 1"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Request number 2"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-301"
+                requester "Person 2"
+                owner "Owner 2"
+                needs "Item 1"
+                provided "Item 1; Item 2"
+                stage "information needed"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Request number 3"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-302"
+                requester "Person 3"
+                owner "Owner 3"
+                needs "Item 1; Item 2"
+                stage "in progress"
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Request number 4"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-303"
+                requester "Person 4"
+                owner "Owner 1"
+                needs "Item 1; Item 2; Item 3"
+                provided "Item 1"
+
+element "conf::r5" as "object"
+    with
+        id "conf::r5"
+        title "Request number 5"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-304"
+                requester "Person 5"
+                owner "Owner 2"
+                provided "Item 1; Item 2"
+                stage "received"
+                evidence "Note 5"
+
+element "conf::r6" as "object"
+    with
+        id "conf::r6"
+        title "Request number 6"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-305"
+                requester "Person 1"
+                owner "Owner 3"
+                needs "Item 1"
+                stage "information needed"
+
+element "conf::r7" as "object"
+    with
+        id "conf::r7"
+        title "Request number 7"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-306"
+                requester "Person 2"
+                needs "Item 1; Item 2"
+                provided "Item 1"
+                stage "in progress"
+
+element "conf::r8" as "object"
+    with
+        id "conf::r8"
+        title "Request number 8"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-307"
+                requester "Person 3"
+                owner "Owner 2"
+                needs "Item 1; Item 2; Item 3"
+                provided "Item 1; Item 2"
+
+element "conf::r9" as "object"
+    with
+        id "conf::r9"
+        title "Request number 9"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-308"
+                requester "Person 4"
+                owner "Owner 3"
+                stage "received"
+                evidence "Note 9"
+
+element "conf::r10" as "object"
+    with
+        id "conf::r10"
+        title "Request number 10"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-309"
+                requester "Person 5"
+                owner "Owner 1"
+                needs "Item 1"
+                provided "Item 1"
+                stage "information needed"
+
+element "conf::r11" as "object"
+    with
+        id "conf::r11"
+        title "Request number 11"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-310"
+                requester "Person 1"
+                owner "Owner 2"
+                needs "Item 1; Item 2"
+                provided "Item 1; Item 2"
+                stage "in progress"
+
+element "conf::r12" as "object"
+    with
+        id "conf::r12"
+        title "Request number 12"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-311"
+                requester "Person 2"
+                owner "Owner 3"
+                needs "Item 1; Item 2; Item 3"
+
+element "conf::r13" as "object"
+    with
+        id "conf::r13"
+        title "Request number 13"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-312"
+                requester "Person 3"
+                owner "Owner 1"
+                provided "Item 1"
+                stage "received"
+                evidence "Note 13"
+
+element "conf::r14" as "object"
+    with
+        id "conf::r14"
+        title "Request number 14"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-313"
+                requester "Person 4"
+                needs "Item 1"
+                provided "Item 1; Item 2"
+                stage "information needed"
+
+element "conf::r15" as "object"
+    with
+        id "conf::r15"
+        title "Request number 15"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-314"
+                requester "Person 5"
+                owner "Owner 3"
+                needs "Item 1; Item 2"
+                stage "in progress"
+
+element "conf::r16" as "object"
+    with
+        id "conf::r16"
+        title "Request number 16"
+        metadata
+            x_req
+                kind "request"
+                id "REQ-315"
+                requester "Person 1"
+                owner "Owner 1"
+                needs "Item 1; Item 2; Item 3"
+                provided "Item 1"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "Sixteen requests with all four stages and several needs items: the table grows downward row by row, the tallies count the matched items and the caption counts all of them"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r11"
+                item
+                    id "conf::r12"
+                item
+                    id "conf::r13"
+                item
+                    id "conf::r14"
+                item
+                    id "conf::r15"
+                item
+                    id "conf::r16"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

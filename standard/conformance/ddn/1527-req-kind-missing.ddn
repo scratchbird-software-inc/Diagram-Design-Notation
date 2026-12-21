@@ -1,0 +1,28 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "New laptop for a starter on Monday."
+        metadata
+            x_req
+                id "REQ-101"
+                requester "Maya Chen"
+                owner "Ravi"
+                stage "received"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A request with no kind is accepted: no diagnostic, it is drawn like any other request"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

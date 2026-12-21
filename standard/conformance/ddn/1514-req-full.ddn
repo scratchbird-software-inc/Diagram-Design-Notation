@@ -1,0 +1,143 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "New laptop for a starter on Monday."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-101"
+                requester "Maya Chen"
+                owner "Ravi"
+                needs "Start date; Manager approval; Desk location"
+                provided "Start date; Manager approval"
+                stage "information needed"
+                note "Waiting for the desk plan."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Reset the shared mailbox password."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-102"
+                requester "Omar Reyes"
+                owner "Ravi"
+                needs "Who is asking; Mailbox name"
+                provided "who is asking; Mailbox name"
+                stage "fulfilled"
+                evidence "Closing email from the mailbox owner"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Access to the finance reports folder."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-103"
+                requester "Priya Nair"
+                owner "Lena"
+                needs "Manager approval; Training certificate"
+                provided "Manager approval"
+                stage "information needed"
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Install design software on two machines."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-104"
+                requester "Tom Alvarez"
+                owner "Lena"
+                needs "Licence number; Machine names"
+                provided "Licence number; Machine names"
+                stage "in progress"
+
+element "conf::r5" as "object"
+    with
+        id "conf::r5"
+        title "Move the team printer to the second floor."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-105"
+                requester "Sam Okoye"
+                owner "Ravi"
+                stage "in progress"
+
+element "conf::r6" as "object"
+    with
+        id "conf::r6"
+        title "Add a guest to the meeting room system."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-106"
+                requester "Ines Berg"
+                owner "Lena"
+                needs "Guest name; Visit date"
+                provided "Guest name; Visit date"
+                stage "received"
+
+element "conf::r7" as "object"
+    with
+        id "conf::r7"
+        title "Replace a broken monitor."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-107"
+                requester "Jo Park"
+                owner "Ravi"
+                needs "Asset number; Floor; Desk number"
+                stage "received"
+
+element "conf::r8" as "object"
+    with
+        id "conf::r8"
+        title "Open a shared calendar for the support team."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-108"
+                requester "Kai Lund"
+                owner "Lena"
+                needs "Team name; Calendar owner"
+                provided "Team name; Calendar owner"
+                stage "fulfilled"
+                evidence "Screenshot of the shared calendar"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A full record: the band with the record name, the ladder of four stage names and the note, eight requests across all four stages with ticked and empty information boxes, owners, evidence, a request with no needs (no tally) and the caption"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

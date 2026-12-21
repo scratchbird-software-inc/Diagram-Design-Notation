@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "New laptop for a starter on Monday."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-101"
+                requester "Maya Chen"
+                owner "Ravi"
+                needs "Start date; Manager approval; Desk location"
+                provided "Start date; Manager approval"
+                stage "information needed"
+                note "Waiting for the desk plan."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Reset the shared mailbox password."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-102"
+                requester "Omar Reyes"
+                owner "Ravi"
+                needs "Who is asking; Mailbox name"
+                provided "who is asking; Mailbox name"
+                stage "fulfilled"
+                evidence "Closing email from the mailbox owner"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the service desk"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the table (the widest block sets the position)"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::n1"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

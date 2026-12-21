@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Move the team printer to the second floor."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-105"
+                requester "Sam Okoye"
+                stage "received"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Add a guest to the meeting room system."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-106"
+                requester "Ines Berg"
+                owner "Lena"
+                stage "received"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A request with no owner is a warning: the Owner cell is empty"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Install design software on two machines."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-104"
+                requester "Tom Alvarez"
+                owner "Lena"
+                needs "Licence number; Machine names"
+                provided "Licence number; Purchase order; Quote"
+                stage "in progress"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Reset a password."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-109"
+                requester "Omar Reyes"
+                owner "Ravi"
+                needs "Who is asking"
+                provided "Who is asking"
+                stage "received"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A provided item that matches no needs item is a warning: it is drawn on its own line after the needs items with a filled ticked box and the words (not in needs); it is not counted in the tally"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

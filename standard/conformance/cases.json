@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1513,
+ "count": 1538,
  "cases": [
   {
    "name": "001-card-short",
@@ -12116,6 +12116,206 @@
     "rendering-postmortem"
    ],
    "items": 27
+  },
+  {
+   "name": "1514-req-full",
+   "title": "A full record: the band with the record name, the ladder of four stage names and the note, eight requests across all four stages with ticked and empty information boxes, owners, evidence, a request with no needs (no tally) and the caption",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1515-req-worked",
+   "title": "The worked example of the chapter: three stages (new, working, done), three requests with a ticked and an empty information box, one request with no needs and the caption",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1516-req-no-needs",
+   "title": "A request with no needs items: the Information cell is empty and no tally is drawn; a request with needs items has its tally",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1517-req-all-provided",
+   "title": "A request with every needs item provided: all boxes are filled with a tick and the tally is 3 of 3; nothing says that the request is complete",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1518-req-provided-extra",
+   "title": "A provided item that matches no needs item is a warning: it is drawn on its own line after the needs items with a filled ticked box and the words (not in needs); it is not counted in the tally",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1519-req-item-case",
+   "title": "Items written in other capitals and with spaces at both ends (  START DATE , manager approval) match the needs items: no diagnostic, the needs items are drawn as written in needs",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1520-req-stage-missing",
+   "title": "A request with no stage is a warning: the Progress cell is empty apart from a strip of empty boxes, and the request is counted in the first number of the caption only",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1521-req-stage-unknown",
+   "title": "A stage that is not one of the stages is an error: the text is drawn as written, the strip is empty and the request is counted in the first number of the caption only",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1522-req-stages-one",
+   "title": "req_stages with one name is an error: the ladder has one box and the strip has one box",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1523-req-stages-repeat",
+   "title": "A stage name written twice (also in other capitals) is an error: both names are drawn in the ladder and the first one is used when a stage is read",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1524-req-stages-missing",
+   "title": "No req_stages is a warning while drafting and an error in a review: no stage can be read, so the stages are drawn as written without a ladder or a strip and the caption has the number of requests only",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1525-req-no-board",
+   "title": "No record name is a warning while drafting and an error in a review: the band holds the ladder and the note only",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1526-req-kind-unknown",
+   "title": "A kind other than request is an error: the request is drawn like any other",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1527-req-kind-missing",
+   "title": "A request with no kind is accepted: no diagnostic, it is drawn like any other request",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1528-req-fulfilled-outstanding",
+   "title": "A request at the last stage with information outstanding is a warning (fulfilled with information outstanding): the empty box and the tally 1 of 2 show what is missing",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1529-req-fulfilled-no-evidence",
+   "title": "A request at the last stage with no evidence is a warning (fulfilled without evidence): the Evidence cell is empty",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1530-req-no-owner",
+   "title": "A request with no owner is a warning: the Owner cell is empty",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1531-req-duplicate-ids",
+   "title": "Two requests with the same id text (compared ignoring capitals and spaces at both ends) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1532-req-empty",
+   "title": "A record with no requests is a warning: the band and the table head are drawn and the caption is 0 requests (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1533-req-two-stages",
+   "title": "A ladder of two stages: two boxes in the band and two small boxes in each strip",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1534-req-eight-stages",
+   "title": "A ladder of eight stages with long names: the chips wrap onto a second line of the band and each strip has eight small boxes, the Progress column widens to hold the strip",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1535-req-long-text",
+   "title": "Long text wraps at spaces in every column (record name, note, stage names, id, request, note, requester, owner, needs items, provided items, stage and evidence) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1536-req-many",
+   "title": "Sixteen requests with all four stages and several needs items: the table grows downward row by row, the tallies count the matched items and the caption counts all of them",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 20
+  },
+  {
+   "name": "1537-req-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the table (the widest block sets the position)",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1538-req-dark",
+   "title": "The record under the night theme: the band, the ladder, the information boxes with their ticks (a filled box takes the accent of the theme and the tick the surface colour), the empty boxes, the progress strips and the table cells keep their contrast",
+   "rules": [
+    "rendering-request-management"
+   ],
+   "items": 13
   }
  ]
 }
