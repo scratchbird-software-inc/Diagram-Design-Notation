@@ -1,0 +1,36 @@
+DDN RECIPE chg.log@1: Change log
+USE FOR: What changes are planned, what each affects, who recorded which decision, and what happened?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Changes as chg.log@1
+    with
+        projection
+            options
+                chg_log "Production changes, week 51"
+    element C1 as object : Upgrade the database server.
+        with
+            metadata.x_chg.id "CHG-1"
+            metadata.x_chg.type "standard"
+            metadata.x_chg.affected "Orders database"
+            metadata.x_chg.plan "Patch on Tuesday, then restart."
+            metadata.x_chg.criteria "Backup restored in test; Orders open"
+            metadata.x_chg.met "Backup restored in test"
+            metadata.x_chg.approvals "Dana: approved; Sam: approved"
+            metadata.x_chg.status "implemented"
+            metadata.x_chg.outcome "successful"
+    element C2 as object : Move the nightly backup.
+        with
+            metadata.x_chg.id "CHG-2"
+            metadata.x_chg.affected "Backup schedule"
+            metadata.x_chg.plan "Change the start time."
+            metadata.x_chg.status "proposed"
+
+NOTES:
+- One `object` per change; the title is the change. `status`: proposed, approved, scheduled, implemented, closed or cancelled. `outcome`: successful, partial, failed or rolled back. Lowercase; other words are errors.
+- `affected`, `criteria`, `met` and `approvals` hold items separated by semicolons. A criterion is ticked when a `met` item has the same words (capitals and end spaces ignored).
+- An approval is written `Who: decision` with decision approved, rejected or deferred. It is only a record: nothing is approved, blocked or scheduled.
+- Warnings: no plan, no affected objects, a late status with no approved record, an early outcome, closed with no outcome, the same id twice.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
