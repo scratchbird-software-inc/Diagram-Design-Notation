@@ -76,13 +76,14 @@ test('DDN-AIR-STAKEHOLDER: names are matched ignoring capitals and spaces at bot
  const w=await verify(view(OPT,S,risk('A',{stakeholders:undefined})),'review');assert.equal(w.outcome,'valid');assert.deepEqual(codes(w),['DDN-AIR-STAKEHOLDER']);assert.equal(severity(w,'DDN-AIR-STAKEHOLDER'),'warning');
  const none=await verify(view(OPT,risk('A',{stakeholders:'Ana'})),'semantic');assert.equal(none.outcome,'invalid');
 });
-test('DDN-AIR-STAGE and DDN-AIR-STAGES: a stage must be one of air_stages when it is written (any capitals); a missing stage is a warning; a repeated stage name is an error; without air_stages the stage is not checked',async()=>{
+test('DDN-AIR-STAGE and DDN-AIR-STAGES: a stage must be one of air_stages when it is written (any capitals); a missing stage is a warning (also without air_stages); a repeated stage name is an error; without air_stages a written stage is not checked',async()=>{
  assert.deepEqual(codes(await verify(view(OPT,S,risk('A',{stage:' BUILD '})),'review')),[]);
  const e=await verify(view(OPT,S,risk('A',{stage:'launch'})),'semantic');assert.equal(e.outcome,'invalid');assert.deepEqual(codes(e),['DDN-AIR-STAGE']);
  const w=await verify(view(OPT,S,risk('A',{stage:undefined})),'review');assert.equal(w.outcome,'valid');assert.deepEqual(codes(w),['DDN-AIR-STAGE']);assert.equal(severity(w,'DDN-AIR-STAGE'),'warning');
  const rep=await verify(view({...OPT,air_stages:'design; build; Design'},S,risk('A')),'semantic');assert.equal(rep.outcome,'invalid');assert.deepEqual(codes(rep),['DDN-AIR-STAGES']);
  const free={air_system:'M',air_purpose:'P'};
- assert.deepEqual(codes(await verify(view(free,S,risk('A',{stage:'anything at all'}),risk('B',{stage:undefined})),'review')),[]);
+ const nw=await verify(view(free,S,risk('A',{stage:'anything at all'}),risk('B',{stage:undefined})),'review');assert.equal(nw.outcome,'valid');assert.deepEqual(codes(nw),['DDN-AIR-STAGE']);assert.equal(severity(nw,'DDN-AIR-STAGE'),'warning');
+ assert.deepEqual(codes(await verify(view(free,S,risk('A',{stage:'anything at all'})),'review')),[]);
  const t=await all(view(free,S,risk('A',{stage:'anything at all'})));assert.ok(t.some(x=>x.includes('anything')));assert.ok(!t.includes('Lifecycle stages'));
 });
 test('DDN-AIR-EVALUATION and DDN-AIR-ACTION are warnings for the responses that need them',async()=>{

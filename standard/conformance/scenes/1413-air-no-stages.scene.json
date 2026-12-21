@@ -1,6 +1,6 @@
 {
  "case": "1413-air-no-stages",
- "title": "No air_stages: no strip is drawn, the stage text of each risk is drawn as written without checking, and there is no diagnostic about stages (a risk with no stage has a blank cell)",
+ "title": "No air_stages: no strip is drawn and the stage text of each risk is drawn as written without checking (no error about a stage name); a risk with no stage has a blank cell and a warning",
  "rules": [
   "rendering-ai-risk"
  ],
@@ -11,7 +11,7 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 1913.095,
+    "width": 1994.221,
     "height": 619
    },
    "transform": [
@@ -28,7 +28,7 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 1913.095,
+      "width": 1994.221,
       "height": 619
      },
      "paint": {
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "No air_stages: no strip is drawn, the stage text of each risk is drawn as written without checking, and there is no diagnostic about stages (a risk with no stage has a blank cell)",
+       "text": "No air_stages: no strip is drawn and the stage text of each risk is drawn as written without checking (no error about a stage name); a risk with no stage has a blank cell and a warning",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,589H1893.095",
+     "d": "M20,589H1974.221",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
