@@ -1,0 +1,892 @@
+{
+ "case": "1450-cte-kind-unknown",
+ "title": "An unknown kind is an error: the element is still drawn as a control (a missing kind is accepted as a control: the second card)",
+ "rules": [
+  "rendering-control-evidence"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1379.853,
+    "height": 546
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1379.853,
+      "height": 546
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / cte.map@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "An unknown kind is an error: the element is still drawn as a control (a missing kind is accepted as a control: the second card)",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,516H1359.853",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "cte.map@1",
+       "x": 20,
+       "y": 534,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 179,
+    "width": 260,
+    "height": 97
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40,179H284Q292,179 292,187V268Q292,276 284,276H40Q32,276 32,268V187Q32,179 40,179Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 33,
+      "y": 187,
+      "width": 5,
+      "height": 81
+     },
+     "paint": {
+      "fill": "#3b82f6",
+      "stroke": "none",
+      "stroke-width": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "AC-2 Accounts are removed",
+       "x": 47,
+       "y": 202,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "when a person leaves the",
+       "x": 47,
+       "y": 219,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "company.",
+       "x": 47,
+       "y": 236,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M57,246H107Q117,246 117,256V256Q117,266 107,266H57Q47,266 47,256V256Q47,246 57,246Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 53,
+      "y": 252,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#64748b",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "draft",
+       "x": 65,
+       "y": 260,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c2",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 292,
+    "width": 260,
+    "height": 80
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40,292H284Q292,292 292,300V364Q292,372 284,372H40Q32,372 32,364V300Q32,292 40,292Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 33,
+      "y": 300,
+      "width": 5,
+      "height": 64
+     },
+     "paint": {
+      "fill": "#3b82f6",
+      "stroke": "none",
+      "stroke-width": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "AC-6 Access rights are",
+       "x": 47,
+       "y": 315,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "reviewed every quarter.",
+       "x": 47,
+       "y": 332,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M57,342H107Q117,342 117,352V352Q117,362 107,362H57Q47,362 47,352V352Q47,342 57,342Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 53,
+      "y": 348,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#64748b",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "draft",
+       "x": 65,
+       "y": 356,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::e1",
+   "layer": "content",
+   "bounds": {
+    "x": 442,
+    "y": 179,
+    "width": 260,
+    "height": 54
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M450,179H694Q702,179 702,187V225Q702,233 694,233H450Q442,233 442,225V187Q442,179 450,179Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 443,
+      "y": 187,
+      "width": 5,
+      "height": 38
+     },
+     "paint": {
+      "fill": "#10b981",
+      "stroke": "none",
+      "stroke-width": 0
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "EV-02 Identity provider log",
+       "x": 457,
+       "y": 202,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "sample",
+       "x": 457,
+       "y": 219,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::l1",
+   "layer": "relations",
+   "bounds": {
+    "x": 292,
+    "y": 202,
+    "width": 150,
+    "height": 25.5
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M292,227.5L442,202",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M442,202L432.81,207.62L431.47,199.73Z",
+     "paint": {
+      "fill": "#64748b",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::l2",
+   "layer": "relations",
+   "bounds": {
+    "x": 292,
+    "y": 210,
+    "width": 150,
+    "height": 122
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M292,332L442,210",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M442,210L436.77,219.41L431.72,213.21Z",
+     "paint": {
+      "fill": "#64748b",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 306.66,
+    "y": 214.48,
+    "width": 18,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 306.66,
+      "y": 214.48,
+      "width": 18,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#1e293b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 315.66,
+       "y": 227.48,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 301.62,
+    "y": 307.86,
+    "width": 18,
+    "height": 18
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 301.62,
+      "y": 307.86,
+      "width": 18,
+      "height": 18
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#1e293b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2",
+       "x": 310.62,
+       "y": 320.86,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 600,
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 670,
+    "height": 75
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40,64H694Q702,64 702,72V131Q702,139 694,139H40Q32,139 32,131V72Q32,64 40,64Z",
+     "paint": {
+      "fill": "#eff6ff",
+      "stroke": "#1d4ed8",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Customer portal: access controls",
+       "x": 42,
+       "y": 88,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Scope: Customer portal, January to March",
+       "x": 42,
+       "y": 109,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The mapping is the team's own reading. Nobody outside the team has checked it.",
+       "x": 42,
+       "y": 128,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.75
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 155,
+    "width": 260,
+    "height": 24
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Controls",
+       "x": 32,
+       "y": 171,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 442,
+    "y": 155,
+    "width": 260,
+    "height": 24
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Evidence",
+       "x": 442,
+       "y": 171,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 396,
+    "width": 380.85,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38,396H406.85Q412.85,396 412.85,402V418Q412.85,424 406.85,424H38Q32,424 32,418V402Q32,396 38,396Z",
+     "paint": {
+      "fill": "#f8fafc",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2 controls, 1 evidence item, 2 mappings; 2 draft",
+       "x": 40,
+       "y": 415,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 444,
+    "width": 670,
+    "height": 17
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1.",
+       "x": 32,
+       "y": 457,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "AC-2 evidenced by EV-02",
+       "x": 60,
+       "y": 457,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 467,
+    "width": 670,
+    "height": 17
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2.",
+       "x": 32,
+       "y": 480,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "AC-6 evidenced by EV-02",
+       "x": 60,
+       "y": 480,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

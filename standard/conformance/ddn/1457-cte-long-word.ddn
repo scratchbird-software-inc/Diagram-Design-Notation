@@ -1,0 +1,56 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Antidisestablishmentarianism-and-other-long-words-are-not-split-anywhere-at-all"
+        metadata
+            x_cte
+                kind "control"
+                id "AC-0000000000000000000"
+                owner "Supercalifragilisticexpialidocious-office"
+                review "draft"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Short"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-1"
+                source "https://example.invalid/a/very/long/path/that/has/no/spaces/at/all/in/it/anywhere"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e1"
+        metadata
+            x_cte
+                coverage "one-very-long-coverage-word-without-any-space-in-it-at-all-so-that-it-widens-the-list"
+
+view "view" as "cte.map@1"
+    with
+        id "view"
+        title "A word wider than the room is never split: the cards and the columns are made wide enough for it"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::l1"
+        projection
+            options
+                cte_map "Customer portal: access controls"
+                cte_scope "Customer portal, January to March"
+                cte_note "The mapping is the team's own reading. Nobody outside the team has checked it."
+        background
+            color "#ffffff"

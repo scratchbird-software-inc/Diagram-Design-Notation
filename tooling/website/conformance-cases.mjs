@@ -2343,3 +2343,85 @@ airView('air-many', 'Sixteen risks and ten stakeholders: the stakeholder chips f
 ]);
 airView('air-note-element', 'A note element of the drawing stands to the right of the band and the table (the table is the widest block)', [...AIR_STK.slice(0, 2), ...AIR_RISKS.slice(0, 2), el('n1', 'note', 'Reviewed with the risk group', { app: at(0, 0, 150, 60) })]);
 airView('air-dark', 'The record under the night theme: the band, the stage boxes and arrows, the stakeholder chips, the table cells and the response chips (white chip, coloured outline and dot) keep their contrast and every word stays readable', [...AIR_STK, ...AIR_RISKS]); theme('night');
+
+// 87. Control-to-evidence map (rendering-control-evidence): a header band with the map name, the scope (Scope: ...) and the note as written; under it two columns headed Controls (left) and Evidence (right), each a stack of cards in the order written; a card holds the id and the title in bold, then one labelled line for each field written (control: Version, Scope, Owner, Note; evidence: Version, Date, Source, Owner, Note); a control card ends with the review word as a white chip with a coloured outline and a dot for each of the four words; each mapping (sysml.trace from a control to an evidence item) is a straight arrow from the right edge of the control card to the left edge of the evidence card with a number badge, the lines may cross; a numbered list under the caption gives "n. AC-2 evidenced by EV-07 (coverage)"; the caption "c controls, e evidence items, m mappings" followed by the review counts "r reviewed, i in review, d draft, x rejected" (zero counts and the whole review part left out when no control has a review word). Cards grow and no text is cut.
+const cteO = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_cte: x } } });
+const cteC = (id, title, x = {}) => cteO(id, title, { kind: 'control', ...x });
+const cteE = (id, title, x = {}) => cteO(id, title, { kind: 'evidence', ...x });
+const cteL = (id, from, to, coverage) => rel(id, 'sysml.trace', from, to, '', coverage === undefined ? {} : { def: { metadata: { x_cte: { coverage } } } });
+const CTE_OPT = { cte_map: 'Customer portal: access controls', cte_scope: 'Customer portal, January to March', cte_note: 'The mapping is the team\'s own reading. Nobody outside the team has checked it.' };
+const cteView = (slug, title, elements, relations = [], options = CTE_OPT) => add(slug, title, ['rendering-control-evidence'], { profile: 'cte.map@1', elements, relations, view: { projection: { options } } });
+const CTE_CTL = [
+  cteC('c1', 'Accounts are removed when a person leaves the company.', { id: 'AC-2', version: '3', scope: 'All staff accounts', owner: 'IT service desk', review: 'reviewed' }),
+  cteC('c2', 'Administrators sign in with a second factor.', { id: 'AC-7', version: '2', scope: 'Production only', owner: 'Security lead', review: 'in review' }),
+  cteC('c3', 'Access rights are reviewed every quarter.', { id: 'AC-6', version: '1', owner: 'Team leaders', review: 'draft' }),
+  cteC('c4', 'Shared accounts are not allowed.', { id: 'AC-5', owner: 'Security lead', review: 'rejected', note: 'Sent back: the build robot needs one.' }),
+  cteC('c5', 'Passwords are at least twelve characters long.', { id: 'IA-5', version: '4', scope: 'Customer accounts', owner: 'Product owner', review: 'reviewed' }),
+  cteC('c6', 'Failed sign-ins are logged and checked.', { id: 'AU-2', owner: 'Security lead', note: 'No review yet.' }),
+];
+const CTE_EVD = [
+  cteE('e1', 'Leaver checklist export', { id: 'EV-01', version: '2', date: '2026-03-31', source: 'HR system, report 14', owner: 'HR' }),
+  cteE('e2', 'Identity provider log sample', { id: 'EV-02', date: '2026-03-30', source: 'Log archive, folder auth', owner: 'IT service desk' }),
+  cteE('e3', 'Second factor policy', { id: 'EV-03', version: '5', source: 'Policy wiki', owner: 'Security lead' }),
+  cteE('e4', 'Quarterly access review sheet', { id: 'EV-04', date: '2026-01-15', source: 'Shared drive, audit' }),
+  cteE('e5', 'Staging sign-in screenshot', { id: 'EV-05', source: 'Shared drive, audit' }),
+  cteE('e6', 'Build robot exception note', { id: 'EV-06', date: '2026-02-10', source: 'Ticket SEC-118', owner: 'Security lead' }),
+  cteE('e7', 'Password rules screenshot', { id: 'EV-07', date: '2026-03-02', source: 'Sign-up page', owner: 'Product owner' }),
+];
+const CTE_LNK = [cteL('l1', 'c1', 'e1'), cteL('l2', 'c1', 'e2', 'sample of 20 leavers'), cteL('l3', 'c2', 'e3'), cteL('l4', 'c2', 'e5', 'partial: staging only'), cteL('l5', 'c3', 'e4'), cteL('l6', 'c3', 'e2'), cteL('l7', 'c4', 'e6', 'explains the one exception'), cteL('l8', 'c5', 'e7'), cteL('l9', 'c6', 'e2', 'last 30 days only')];
+cteView('cte-full', 'A full map: the band with the name, the scope and the note, six controls (all four review words and one with none), seven evidence items, nine numbered mappings (EV-02 is shared by three controls, AC-2 has two evidence items) with coverage texts in the list, and the caption 6 controls, 7 evidence items, 9 mappings; 2 reviewed, 1 in review, 1 draft, 1 rejected', [...CTE_CTL, ...CTE_EVD], CTE_LNK);
+cteView('cte-worked', 'The worked example of the chapter: the map Demo, two controls (one with all fields and the review word draft, one with only an id and a title), two evidence items and three mappings, the second with a coverage text', [
+  cteC('a', 'Sign-in is protected', { id: 'AC-1', version: '2', scope: 'Web', owner: 'IT', review: 'draft', note: 'Draft' }),
+  cteC('b', 'Backups are tested', { id: 'BK-1' }),
+  cteE('x', 'Policy', { id: 'EV-1', version: '3', date: 'May', source: 'Wiki', owner: 'Ana' }),
+  cteE('y', 'Restore log', { id: 'EV-2' }),
+], [cteL('l1', 'a', 'x'), cteL('l2', 'b', 'y', 'monthly'), cteL('l3', 'a', 'y')], { cte_map: 'Demo', cte_scope: 'Web shop' });
+cteView('cte-no-id', 'A control with no id: the card starts with the title in bold; the numbered list names the control by its title', [
+  cteC('c1', 'Accounts are removed when a person leaves the company.', { owner: 'IT service desk', review: 'reviewed' }), cteE('e1', 'Leaver checklist export', { id: 'EV-01' }), cteC('c2', 'Access rights are reviewed every quarter.', { id: 'AC-6', review: 'draft' }), cteE('e2', 'Quarterly access review sheet', { id: 'EV-04' }),
+], [cteL('l1', 'c1', 'e1', 'all leavers'), cteL('l2', 'c2', 'e2')]);
+cteView('cte-title-only', 'An evidence item with only a title: the card is the title alone; an evidence item with only an id is the id alone; the list names evidence by id when one is written and by title otherwise', [
+  cteC('c1', 'Accounts are removed when a person leaves the company.', { id: 'AC-2', review: 'reviewed' }), cteE('e1', 'Leaver checklist export'), cteE('e2', '', { id: 'EV-02' }),
+], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c1', 'e2')]);
+cteView('cte-unmapped', 'A control with no evidence is a warning (control without evidence): the card is drawn like any other and has no line; nothing is said about compliance', CTE_CTL.slice(0, 3).concat(CTE_EVD.slice(0, 2)), [cteL('l1', 'c1', 'e1'), cteL('l2', 'c2', 'e2')]);
+cteView('cte-unused', 'An evidence item mapped to no control is a warning: the card is drawn like any other and has no line', CTE_CTL.slice(0, 2).concat(CTE_EVD.slice(0, 3)), [cteL('l1', 'c1', 'e1'), cteL('l2', 'c2', 'e2')]);
+cteView('cte-reviewed-bare', 'A control with the review word reviewed and no evidence is a warning (reviewed without evidence, in addition to the warning control without evidence); a draft control with no evidence has the first warning only', [
+  cteC('c1', 'Accounts are removed when a person leaves the company.', { id: 'AC-2', review: 'reviewed' }), cteC('c2', 'Access rights are reviewed every quarter.', { id: 'AC-6', review: 'draft' }), cteC('c3', 'Administrators sign in with a second factor.', { id: 'AC-7', review: 'reviewed' }), cteE('e1', 'Second factor policy', { id: 'EV-03' }),
+], [cteL('l1', 'c3', 'e1')]);
+cteView('cte-review-unknown', 'A review word that is not one of the four is an error (Reviewed with a capital letter is another word): it is drawn as written in a grey chip and is not counted in the caption', [
+  cteC('c1', 'Accounts are removed when a person leaves the company.', { id: 'AC-2', review: 'Reviewed' }), cteC('c2', 'Access rights are reviewed every quarter.', { id: 'AC-6', review: 'approved' }), cteC('c3', 'Administrators sign in with a second factor.', { id: 'AC-7', review: 'in review' }), cteE('e1', 'Identity provider log sample', { id: 'EV-02' }),
+], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c2', 'e1'), cteL('l3', 'c3', 'e1')]);
+cteView('cte-review-missing', 'No review word is allowed and drawn blank: no chip and no diagnostic; the caption has no review part when no control has a review word', [
+  cteC('c1', 'Accounts are removed when a person leaves the company.', { id: 'AC-2', owner: 'IT service desk' }), cteC('c2', 'Access rights are reviewed every quarter.', { id: 'AC-6' }), cteE('e1', 'Identity provider log sample', { id: 'EV-02' }),
+], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c2', 'e1')]);
+cteView('cte-link-reverse', 'A mapping written from an evidence item to a control is an error: it is not drawn and not counted (the other mapping is)', [CTE_CTL[0], CTE_CTL[1], CTE_EVD[0], CTE_EVD[1]], [cteL('l1', 'c1', 'e1'), cteL('l2', 'e2', 'c2')]);
+cteView('cte-link-controls', 'A mapping between two controls is an error: it is not drawn and not counted', [CTE_CTL[0], CTE_CTL[1], CTE_EVD[0]], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c1', 'c2')]);
+cteView('cte-link-evidence', 'A mapping between two evidence items is an error: it is not drawn and not counted', [CTE_CTL[0], CTE_EVD[0], CTE_EVD[1]], [cteL('l1', 'c1', 'e1'), cteL('l2', 'e1', 'e2')]);
+cteView('cte-link-self', 'A mapping from a control to itself is an error: it is not drawn and not counted', [CTE_CTL[0], CTE_EVD[0]], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c1', 'c1')]);
+cteView('cte-kind-unknown', 'An unknown kind is an error: the element is still drawn as a control (a missing kind is accepted as a control: the second card)', [
+  cteC('c1', 'Accounts are removed when a person leaves the company.', { kind: 'claim', id: 'AC-2', review: 'draft' }), cteC('c2', 'Access rights are reviewed every quarter.', { kind: undefined, id: 'AC-6', review: 'draft' }), cteE('e1', 'Identity provider log sample', { id: 'EV-02' }),
+], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c2', 'e1')]);
+cteView('cte-duplicate-ids', 'Two controls with the same id and two evidence items with the same id (compared ignoring capitals and extra spaces) are warnings: all four cards are drawn as written', [
+  cteC('c1', 'Accounts are removed when a person leaves the company.', { id: 'AC-2' }), cteC('c2', 'Accounts of contractors are removed too.', { id: ' ac-2 ' }), cteE('e1', 'Leaver checklist export', { id: 'EV-01' }), cteE('e2', 'Contractor leaver list', { id: 'ev-01' }),
+], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c2', 'e2')]);
+cteView('cte-duplicate-link', 'The same mapping written twice is a warning: it is drawn and counted once, with one badge and one line in the list', [CTE_CTL[0], CTE_EVD[0], CTE_EVD[1]], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c1', 'e1', 'second time'), cteL('l3', 'c1', 'e2')]);
+cteView('cte-no-map', 'No map name is a warning while drafting and an error in a review: the band holds the scope and the note only', [CTE_CTL[0], CTE_EVD[0]], [cteL('l1', 'c1', 'e1')], { cte_scope: CTE_OPT.cte_scope, cte_note: CTE_OPT.cte_note });
+cteView('cte-no-controls', 'A map with evidence and no control is a warning (no control): only the Evidence column has cards and the caption is 0 controls, 2 evidence items, 0 mappings', [CTE_EVD[0], CTE_EVD[1]]);
+cteView('cte-fan', 'One control with five evidence items and one evidence item with four controls: the line ends are spread 8 apart around the middle of the card edge, the badges are moved along the lines when they would touch, and the numbered list names every mapping', [
+  cteC('c1', 'Every release is checked before it goes live.', { id: 'CH-1', review: 'reviewed', owner: 'Release manager' }), cteC('c2', 'Changes are approved by a second person.', { id: 'CH-2', review: 'in review' }), cteC('c3', 'Emergency changes are written up afterwards.', { id: 'CH-3', review: 'draft' }), cteC('c4', 'Test results are kept for a year.', { id: 'CH-4' }),
+  cteE('e1', 'Release checklist', { id: 'EV-11' }), cteE('e2', 'Approval log', { id: 'EV-12' }), cteE('e3', 'Test report', { id: 'EV-13' }), cteE('e4', 'Emergency change form', { id: 'EV-14' }), cteE('e5', 'Archive listing', { id: 'EV-15' }),
+], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c1', 'e2'), cteL('l3', 'c1', 'e3'), cteL('l4', 'c1', 'e4'), cteL('l5', 'c1', 'e5', 'checked for two releases'), cteL('l6', 'c2', 'e2'), cteL('l7', 'c3', 'e2'), cteL('l8', 'c4', 'e2', 'only for 2026')]);
+const CTE_LONG = 'The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it';
+cteView('cte-long-text', 'Long text wraps at spaces in every field (map, scope, note, title, id, version, scope, owner, note, date, source, coverage) and the cards, the band and the list lines grow; nothing is cut', [
+  cteC('c1', 'Accounts of everybody who has left the company, including contractors and people on long leave, are removed within five working days of the last day and the removal is written down', { id: 'AC-2.1.7', version: CTE_LONG, scope: CTE_LONG, owner: CTE_LONG, review: 'in review', note: CTE_LONG }),
+  cteE('e1', 'Export of the leaver checklist from the staff system, with the names of the people who ticked each line and the day they ticked it', { id: 'EV-2026-03-0014', version: CTE_LONG, date: 'the last working day of March, at about five in the afternoon', source: CTE_LONG, owner: CTE_LONG, note: CTE_LONG }),
+], [cteL('l1', 'c1', 'e1', 'A coverage text that is long on purpose: it covers the accounts of staff and contractors in the main office and in two shops, but not the accounts of the suppliers, which are kept by another team')],
+{ cte_map: 'The access controls of the customer portal and of the shop terminals, with the evidence that the team holds for each one', cte_scope: 'The customer portal, the shop terminals and the back office, from January to the end of March, in production and in the test system', cte_note: 'The mapping is the team\'s own reading and was not checked by anyone outside it. This note is long on purpose so that it wraps inside the band.' });
+cteView('cte-long-word', 'A word wider than the room is never split: the cards and the columns are made wide enough for it', [
+  cteC('c1', 'Antidisestablishmentarianism-and-other-long-words-are-not-split-anywhere-at-all', { id: 'AC-0000000000000000000', owner: 'Supercalifragilisticexpialidocious-office', review: 'draft' }), cteE('e1', 'Short', { id: 'EV-1', source: 'https://example.invalid/a/very/long/path/that/has/no/spaces/at/all/in/it/anywhere' }),
+], [cteL('l1', 'c1', 'e1', 'one-very-long-coverage-word-without-any-space-in-it-at-all-so-that-it-widens-the-list')]);
+cteView('cte-many', 'Ten controls and twelve evidence items with seventeen mappings: the cards stack top to bottom, the columns have different heights, the straight lines cross, each with its own badge, and the list under the caption names every mapping', [
+  ...Array.from({ length: 10 }, (_, i) => cteC('c' + (i + 1), 'Control statement ' + (i + 1), { id: 'CT-' + (i + 1), owner: i % 2 ? 'Owner ' + (i % 4) : undefined, review: ['reviewed', 'in review', 'draft', 'rejected', undefined][i % 5] })),
+  ...Array.from({ length: 12 }, (_, i) => cteE('e' + (i + 1), 'Evidence item ' + (i + 1), { id: 'EV-' + (i + 1), source: i % 3 ? 'Folder ' + (i % 5) : undefined })),
+], [[1, 1], [1, 5], [2, 2], [2, 9], [3, 3], [3, 12], [4, 4], [4, 1], [5, 6], [5, 10], [6, 7], [7, 8], [8, 11], [9, 12], [9, 2], [10, 3], [10, 9]].map(([c, e], i) => cteL('l' + (i + 1), 'c' + c, 'e' + e, i % 4 === 0 ? 'coverage ' + (i + 1) : undefined)));
+cteView('cte-note-element', 'A note element of the drawing stands to the right of the band and the columns', [CTE_CTL[0], CTE_CTL[1], CTE_EVD[0], CTE_EVD[1], el('n1', 'note', 'Reviewed with the audit team', { app: at(0, 0, 150, 60) })], [cteL('l1', 'c1', 'e1'), cteL('l2', 'c2', 'e2')]);
+cteView('cte-dark', 'The map under the night theme: the band, the cards with their stripes, the review chips (white chip, coloured outline and dot), the lines, the badges and the list keep their contrast and every word stays readable', [...CTE_CTL, ...CTE_EVD], CTE_LNK); theme('night');

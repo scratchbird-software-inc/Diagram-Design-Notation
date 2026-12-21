@@ -1,0 +1,228 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Every release is checked before it goes live."
+        metadata
+            x_cte
+                kind "control"
+                id "CH-1"
+                review "reviewed"
+                owner "Release manager"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Changes are approved by a second person."
+        metadata
+            x_cte
+                kind "control"
+                id "CH-2"
+                review "in review"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Emergency changes are written up afterwards."
+        metadata
+            x_cte
+                kind "control"
+                id "CH-3"
+                review "draft"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Test results are kept for a year."
+        metadata
+            x_cte
+                kind "control"
+                id "CH-4"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Release checklist"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-11"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Approval log"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-12"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Test report"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-13"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        title "Emergency change form"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-14"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        title "Archive listing"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-15"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e1"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e2"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e3"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e4"
+
+relation "conf::l5" as "sysml.trace"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e5"
+        metadata
+            x_cte
+                coverage "checked for two releases"
+
+relation "conf::l6" as "sysml.trace"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::c2"
+            item
+                definition
+                    id "conf::e2"
+
+relation "conf::l7" as "sysml.trace"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::c3"
+            item
+                definition
+                    id "conf::e2"
+
+relation "conf::l8" as "sysml.trace"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::c4"
+            item
+                definition
+                    id "conf::e2"
+        metadata
+            x_cte
+                coverage "only for 2026"
+
+view "view" as "cte.map@1"
+    with
+        id "view"
+        title "One control with five evidence items and one evidence item with four controls: the line ends are spread 8 apart around the middle of the card edge, the badges are moved along the lines when they would touch, and the numbered list names every mapping"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+        projection
+            options
+                cte_map "Customer portal: access controls"
+                cte_scope "Customer portal, January to March"
+                cte_note "The mapping is the team's own reading. Nobody outside the team has checked it."
+        background
+            color "#ffffff"

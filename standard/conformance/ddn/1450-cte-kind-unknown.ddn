@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Accounts are removed when a person leaves the company."
+        metadata
+            x_cte
+                kind "claim"
+                id "AC-2"
+                review "draft"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Access rights are reviewed every quarter."
+        metadata
+            x_cte
+                id "AC-6"
+                review "draft"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Identity provider log sample"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-02"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e1"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::c2"
+            item
+                definition
+                    id "conf::e1"
+
+view "view" as "cte.map@1"
+    with
+        id "view"
+        title "An unknown kind is an error: the element is still drawn as a control (a missing kind is accepted as a control: the second card)"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+                cte_map "Customer portal: access controls"
+                cte_scope "Customer portal, January to March"
+                cte_note "The mapping is the team's own reading. Nobody outside the team has checked it."
+        background
+            color "#ffffff"

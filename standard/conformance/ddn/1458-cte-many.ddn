@@ -1,0 +1,514 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Control statement 1"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-1"
+                review "reviewed"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Control statement 2"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-2"
+                owner "Owner 1"
+                review "in review"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Control statement 3"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-3"
+                review "draft"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Control statement 4"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-4"
+                owner "Owner 3"
+                review "rejected"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        title "Control statement 5"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-5"
+
+element "conf::c6" as "object"
+    with
+        id "conf::c6"
+        title "Control statement 6"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-6"
+                owner "Owner 1"
+                review "reviewed"
+
+element "conf::c7" as "object"
+    with
+        id "conf::c7"
+        title "Control statement 7"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-7"
+                review "in review"
+
+element "conf::c8" as "object"
+    with
+        id "conf::c8"
+        title "Control statement 8"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-8"
+                owner "Owner 3"
+                review "draft"
+
+element "conf::c9" as "object"
+    with
+        id "conf::c9"
+        title "Control statement 9"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-9"
+                review "rejected"
+
+element "conf::c10" as "object"
+    with
+        id "conf::c10"
+        title "Control statement 10"
+        metadata
+            x_cte
+                kind "control"
+                id "CT-10"
+                owner "Owner 1"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Evidence item 1"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-1"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Evidence item 2"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-2"
+                source "Folder 1"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Evidence item 3"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-3"
+                source "Folder 2"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        title "Evidence item 4"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-4"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        title "Evidence item 5"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-5"
+                source "Folder 4"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        title "Evidence item 6"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-6"
+                source "Folder 0"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        title "Evidence item 7"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-7"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        title "Evidence item 8"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-8"
+                source "Folder 2"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        title "Evidence item 9"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-9"
+                source "Folder 3"
+
+element "conf::e10" as "object"
+    with
+        id "conf::e10"
+        title "Evidence item 10"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-10"
+
+element "conf::e11" as "object"
+    with
+        id "conf::e11"
+        title "Evidence item 11"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-11"
+                source "Folder 0"
+
+element "conf::e12" as "object"
+    with
+        id "conf::e12"
+        title "Evidence item 12"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-12"
+                source "Folder 1"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e1"
+        metadata
+            x_cte
+                coverage "coverage 1"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e5"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::c2"
+            item
+                definition
+                    id "conf::e2"
+
+relation "conf::l4" as "sysml.trace"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::c2"
+            item
+                definition
+                    id "conf::e9"
+
+relation "conf::l5" as "sysml.trace"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::c3"
+            item
+                definition
+                    id "conf::e3"
+        metadata
+            x_cte
+                coverage "coverage 5"
+
+relation "conf::l6" as "sysml.trace"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::c3"
+            item
+                definition
+                    id "conf::e12"
+
+relation "conf::l7" as "sysml.trace"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::c4"
+            item
+                definition
+                    id "conf::e4"
+
+relation "conf::l8" as "sysml.trace"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::c4"
+            item
+                definition
+                    id "conf::e1"
+
+relation "conf::l9" as "sysml.trace"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::c5"
+            item
+                definition
+                    id "conf::e6"
+        metadata
+            x_cte
+                coverage "coverage 9"
+
+relation "conf::l10" as "sysml.trace"
+    with
+        id "conf::l10"
+        endpoints
+            item
+                definition
+                    id "conf::c5"
+            item
+                definition
+                    id "conf::e10"
+
+relation "conf::l11" as "sysml.trace"
+    with
+        id "conf::l11"
+        endpoints
+            item
+                definition
+                    id "conf::c6"
+            item
+                definition
+                    id "conf::e7"
+
+relation "conf::l12" as "sysml.trace"
+    with
+        id "conf::l12"
+        endpoints
+            item
+                definition
+                    id "conf::c7"
+            item
+                definition
+                    id "conf::e8"
+
+relation "conf::l13" as "sysml.trace"
+    with
+        id "conf::l13"
+        endpoints
+            item
+                definition
+                    id "conf::c8"
+            item
+                definition
+                    id "conf::e11"
+        metadata
+            x_cte
+                coverage "coverage 13"
+
+relation "conf::l14" as "sysml.trace"
+    with
+        id "conf::l14"
+        endpoints
+            item
+                definition
+                    id "conf::c9"
+            item
+                definition
+                    id "conf::e12"
+
+relation "conf::l15" as "sysml.trace"
+    with
+        id "conf::l15"
+        endpoints
+            item
+                definition
+                    id "conf::c9"
+            item
+                definition
+                    id "conf::e2"
+
+relation "conf::l16" as "sysml.trace"
+    with
+        id "conf::l16"
+        endpoints
+            item
+                definition
+                    id "conf::c10"
+            item
+                definition
+                    id "conf::e3"
+
+relation "conf::l17" as "sysml.trace"
+    with
+        id "conf::l17"
+        endpoints
+            item
+                definition
+                    id "conf::c10"
+            item
+                definition
+                    id "conf::e9"
+        metadata
+            x_cte
+                coverage "coverage 17"
+
+view "view" as "cte.map@1"
+    with
+        id "view"
+        title "Ten controls and twelve evidence items with seventeen mappings: the cards stack top to bottom, the columns have different heights, the straight lines cross, each with its own badge, and the list under the caption names every mapping"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::c8"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::c10"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+                item
+                    id "conf::e10"
+                item
+                    id "conf::e11"
+                item
+                    id "conf::e12"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+                item
+                    id "conf::l10"
+                item
+                    id "conf::l11"
+                item
+                    id "conf::l12"
+                item
+                    id "conf::l13"
+                item
+                    id "conf::l14"
+                item
+                    id "conf::l15"
+                item
+                    id "conf::l16"
+                item
+                    id "conf::l17"
+        projection
+            options
+                cte_map "Customer portal: access controls"
+                cte_scope "Customer portal, January to March"
+                cte_note "The mapping is the team's own reading. Nobody outside the team has checked it."
+        background
+            color "#ffffff"
