@@ -2448,6 +2448,18 @@
       "name": "Security state and target",
       "summary": "Shows where each security outcome stands now, where it should be, and what will close the gap.",
       "third": "sketch"
+    },
+    {
+      "id": "air.risk@1",
+      "title": "Loan approval model: AI risk assessment",
+      "entry": "examples/basics/191-ai-risk-assessment.ddn",
+      "view": "loan-model",
+      "svg": "gallery/profiles/air-risk-1.svg",
+      "description": "air.risk@1: an AI system's purpose, lifecycle stages and stakeholders, and numbered risks with the framework mapping, evaluation, response, action and status of each.",
+      "audience": "proc",
+      "name": "AI risk record",
+      "summary": "Lists an AI system's risks, who they affect, how they were checked and what is done.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9043,13 +9055,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-190-cybersecurity-profile.ddn.svg"
+    },
+    {
+      "id": "examples-basics-191-ai-risk-assessment.ddn",
+      "entry": "examples/basics/191-ai-risk-assessment.ddn",
+      "title": "Loan approval model: AI risk assessment",
+      "views": [
+        {
+          "id": "loan-model",
+          "title": "Loan approval model: AI risk assessment",
+          "profile": "air.risk@1",
+          "elements": 10,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-191-ai-risk-assessment.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 204,
+    "profiles": 205,
     "sheets": 9,
-    "entries": 244,
-    "views": 556,
+    "entries": 245,
+    "views": 557,
     "audiences": 7
   },
   "audiences": [

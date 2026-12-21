@@ -1,0 +1,30 @@
+TITLE: AI risk assessment
+USE FOR: Which risks did we find in this AI system, who is affected, at which stage of its life, what did we check, and what will we do?
+EXAMPLE:
+version ddn-next-1
+
+view LoanModel as air.risk@1
+    with
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision for each loan application."
+                air_stages "design; data; training; deployment; operation"
+    element A as object : Applicants
+        with
+            metadata.x_air.kind stakeholder
+            metadata.x_air.interest "They need a fair and explainable decision."
+    element R1 as object : Some postcodes may be turned down more often because of the training data.
+        with
+            metadata.x_air.stakeholders "Applicants"
+            metadata.x_air.stage "data"
+            metadata.x_air.framework "MAP 1.1; MEASURE 2.11"
+            metadata.x_air.response "mitigate"
+            metadata.x_air.action "Rebalance the training data and repeat the comparison."
+            metadata.x_air.status "open"
+NOTES:
+- A stakeholder is an `object` with `x_air.kind stakeholder`. A risk is an `object` (title = the risk; no kind means risk), numbered in the order written.
+- `stakeholders` is a list separated by semicolons; each name must match a stakeholder title (any capitals). `stage` must be one of `air_stages` (any capitals) when it is written.
+- `framework`, `evaluation` and `action` are text, never checked.
+- `response` is exactly `mitigate`, `accept`, `transfer`, `avoid` or `monitor`; `status` is `open`, `in progress` or `done`.
+- Warnings: `accept` or `monitor` with no `evaluation`; `mitigate`, `transfer` or `avoid` with no `action`. No score or completeness claim.

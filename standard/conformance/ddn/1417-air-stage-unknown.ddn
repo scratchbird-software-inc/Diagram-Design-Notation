@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Loan applicants"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They need a fair and explainable decision about a loan."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Credit officers"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They use the score and answer questions about it."
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "An officer may accept the score without checking it."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers"
+                stage "rollout"
+                framework "MANAGE 2.1"
+                response "mitigate"
+                action "Show the main reasons next to the score."
+                status "open"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "The model may drift when customer income patterns change."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers"
+                stage " OPERATION "
+                framework "MEASURE 2.4"
+                evaluation "Monthly check on a sample."
+                response "monitor"
+                status "open"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "A risk stage that is not one of the names of air_stages is an error: the stage is drawn as written, the strip is the same for every risk and is not highlighted"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
+                air_stages "design; data; training; evaluation; deployment; operation"
+                air_note "Mapped by hand to the four functions of the NIST AI RMF. The mapping is the team's own reading."
+        background
+            color "#ffffff"

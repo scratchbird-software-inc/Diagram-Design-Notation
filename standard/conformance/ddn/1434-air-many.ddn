@@ -1,0 +1,380 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Stakeholder group 1"
+        metadata
+            x_air
+                kind "stakeholder"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Stakeholder group 2"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "Interest of group 2"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Stakeholder group 3"
+        metadata
+            x_air
+                kind "stakeholder"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Stakeholder group 4"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "Interest of group 4"
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Stakeholder group 5"
+        metadata
+            x_air
+                kind "stakeholder"
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Stakeholder group 6"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "Interest of group 6"
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Stakeholder group 7"
+        metadata
+            x_air
+                kind "stakeholder"
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Stakeholder group 8"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "Interest of group 8"
+
+element "conf::s9" as "object"
+    with
+        id "conf::s9"
+        title "Stakeholder group 9"
+        metadata
+            x_air
+                kind "stakeholder"
+
+element "conf::s10" as "object"
+    with
+        id "conf::s10"
+        title "Stakeholder group 10"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "Interest of group 10"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Statement of risk 1"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 1; Stakeholder group 5"
+                stage "design"
+                framework "MAP 1.1"
+                response "mitigate"
+                action "Action 1"
+                status "open"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Statement of risk 2"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 2"
+                stage "data"
+                framework "MAP 2.1"
+                evaluation "Evaluation 2"
+                response "accept"
+                status "in progress"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Statement of risk 3"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 3"
+                stage "training"
+                framework "MAP 3.1"
+                response "transfer"
+                action "Action 3"
+                status "done"
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Statement of risk 4"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 4; Stakeholder group 8"
+                stage "evaluation"
+                framework "MAP 4.1"
+                response "avoid"
+                action "Action 4"
+                status "open"
+
+element "conf::r5" as "object"
+    with
+        id "conf::r5"
+        title "Statement of risk 5"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 5"
+                stage "deployment"
+                framework "MAP 5.1"
+                evaluation "Evaluation 5"
+                response "monitor"
+                action "Action 5"
+                status "in progress"
+
+element "conf::r6" as "object"
+    with
+        id "conf::r6"
+        title "Statement of risk 6"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 6"
+                stage "operation"
+                framework "MAP 1.1"
+                response "mitigate"
+                action "Action 6"
+                status "done"
+
+element "conf::r7" as "object"
+    with
+        id "conf::r7"
+        title "Statement of risk 7"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 7; Stakeholder group 1"
+                stage "design"
+                framework "MAP 2.1"
+                evaluation "Evaluation 7"
+                response "accept"
+                status "open"
+
+element "conf::r8" as "object"
+    with
+        id "conf::r8"
+        title "Statement of risk 8"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 8"
+                stage "data"
+                framework "MAP 3.1"
+                response "transfer"
+                action "Action 8"
+                status "in progress"
+
+element "conf::r9" as "object"
+    with
+        id "conf::r9"
+        title "Statement of risk 9"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 9"
+                stage "training"
+                framework "MAP 4.1"
+                response "avoid"
+                action "Action 9"
+                status "done"
+
+element "conf::r10" as "object"
+    with
+        id "conf::r10"
+        title "Statement of risk 10"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 10; Stakeholder group 4"
+                stage "evaluation"
+                framework "MAP 5.1"
+                evaluation "Evaluation 10"
+                response "monitor"
+                action "Action 10"
+                status "open"
+
+element "conf::r11" as "object"
+    with
+        id "conf::r11"
+        title "Statement of risk 11"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 1"
+                stage "deployment"
+                framework "MAP 1.1"
+                response "mitigate"
+                action "Action 11"
+                status "in progress"
+
+element "conf::r12" as "object"
+    with
+        id "conf::r12"
+        title "Statement of risk 12"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 2"
+                stage "operation"
+                framework "MAP 2.1"
+                evaluation "Evaluation 12"
+                response "accept"
+                status "done"
+
+element "conf::r13" as "object"
+    with
+        id "conf::r13"
+        title "Statement of risk 13"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 3; Stakeholder group 7"
+                stage "design"
+                framework "MAP 3.1"
+                response "transfer"
+                action "Action 13"
+                status "open"
+
+element "conf::r14" as "object"
+    with
+        id "conf::r14"
+        title "Statement of risk 14"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 4"
+                stage "data"
+                framework "MAP 4.1"
+                response "avoid"
+                action "Action 14"
+                status "in progress"
+
+element "conf::r15" as "object"
+    with
+        id "conf::r15"
+        title "Statement of risk 15"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 5"
+                stage "training"
+                framework "MAP 5.1"
+                evaluation "Evaluation 15"
+                response "monitor"
+                action "Action 15"
+                status "done"
+
+element "conf::r16" as "object"
+    with
+        id "conf::r16"
+        title "Statement of risk 16"
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Stakeholder group 6; Stakeholder group 10"
+                stage "evaluation"
+                framework "MAP 1.1"
+                response "mitigate"
+                action "Action 16"
+                status "open"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "Sixteen risks and ten stakeholders: the stakeholder chips fill lines of the band width and start new lines, the table grows downward row by row and the caption counts all sixteen risks and ten stakeholders"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r11"
+                item
+                    id "conf::r12"
+                item
+                    id "conf::r13"
+                item
+                    id "conf::r14"
+                item
+                    id "conf::r15"
+                item
+                    id "conf::r16"
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
+                air_stages "design; data; training; evaluation; deployment; operation"
+                air_note "Mapped by hand to the four functions of the NIST AI RMF. The mapping is the team's own reading."
+        background
+            color "#ffffff"

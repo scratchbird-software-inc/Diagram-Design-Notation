@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Loan applicants"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They need a fair and explainable decision about a loan."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Credit officers"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They use the score and answer questions about it."
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Applicants from some postcodes may be turned down more often because of the training data."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Loan applicants; Credit officers"
+                stage "data"
+                framework "MAP 1.1; MEASURE 2.11"
+                evaluation "Approval rates compared across postcode groups on last year's data; the gap was larger than the team expected."
+                response "mitigate"
+                action "Rebalance the training data and repeat the comparison before release."
+                status "in progress"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "An officer may accept the score without checking it."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers"
+                stage "deployment"
+                framework "MANAGE 2.1"
+                response "mitigate"
+                action "Show the main reasons next to the score and ask for a written note on every override."
+                status "open"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "No system name and no purpose are warnings while drafting and errors in a review: the band holds the note only"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                air_stages "design; data; training; evaluation; deployment; operation"
+                air_note "Draft, not yet named."
+        background
+            color "#ffffff"

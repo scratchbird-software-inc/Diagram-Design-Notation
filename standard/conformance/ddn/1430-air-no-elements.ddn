@@ -1,0 +1,23 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing is written yet"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "A record with no element but a note is a warning (no risk) and draws the band, the strip, the column heads and the caption 0 risks; 0 stakeholders (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
+                air_stages "design; data; training; evaluation; deployment; operation"
+                air_note "Mapped by hand to the four functions of the NIST AI RMF. The mapping is the team's own reading."
+        background
+            color "#ffffff"
