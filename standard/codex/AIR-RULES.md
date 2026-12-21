@@ -34,7 +34,7 @@ gantt chart) and other plain words are used by other profiles. No existing optio
 |---|---|---|
 | `air_system` | text | The name of the AI system as written. Drawn in the header band. Required |
 | `air_purpose` | text | The intended purpose as written. Drawn in the header band under the name. Required |
-| `air_stages` | text | Optional. The author's ordered lifecycle stage names separated by semicolons, for example `design; data; training; evaluation; deployment; operation`. With it a strip of boxes is drawn and the stage of every risk is checked; without it no strip is drawn and the stage text of a risk is drawn as written without checking |
+| `air_stages` | text | Optional. The author's ordered lifecycle stage names separated by semicolons, for example `design; data; training; evaluation; deployment; operation`. With it a strip of boxes is drawn and the stage of every risk is checked; without it no strip is drawn and the stage text of a risk is drawn as written without checking (a risk with no stage still has a warning) |
 | `air_note` | text | Optional. A note as written. Drawn in the band under the purpose |
 
 On a stakeholder or a risk (`metadata.x_air`), all optional, all text as written: `kind` (`stakeholder` or `risk`; a missing kind is accepted as `risk`, any other word is an error and the element is still drawn as a
@@ -69,7 +69,7 @@ statement that a list of risks is complete.
 | `DDN-AIR-KIND` | An unknown `x_air.kind`: an error |
 | `DDN-AIR-RESPONSE` | An unknown response word: an error. A missing response: a warning while drafting, an error in a review |
 | `DDN-AIR-STAKEHOLDER` | A risk that names a stakeholder that no stakeholder element has: an error. A risk with no stakeholders: a warning |
-| `DDN-AIR-STAGE` | When `air_stages` is written: a risk stage that is not one of the names is an error; a risk with no stage is a warning. Without `air_stages` the stage is not checked |
+| `DDN-AIR-STAGE` | A risk with no stage: a warning. When `air_stages` is written, a risk stage that is not one of the names is an error. Without `air_stages` a stage that is written is drawn as written and not checked |
 | `DDN-AIR-STAGES` | `air_stages` repeats a name: an error |
 | `DDN-AIR-EVALUATION` | A risk with the response `accept` or `monitor` and no evaluation ("response chosen without an evaluation"): a warning |
 | `DDN-AIR-ACTION` | A risk with the response `mitigate`, `transfer` or `avoid` and no action: a warning |

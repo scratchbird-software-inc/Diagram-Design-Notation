@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Credit officers"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They use the score and answer questions about it."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "An officer may accept the score without checking it."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers"
+                stage "deployment"
+                framework "MANAGE 2.1"
+                response "mitigate"
+                action "Show the main reasons next to the score and ask for a written note on every override."
+                status "open"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "One stakeholder and one risk: the caption uses the singular forms 1 risk: 1 mitigate; 1 stakeholder, the chip row has one chip and the table one row"
+        selection
+            include
+                item
+                    id "conf::s2"
+                item
+                    id "conf::r2"
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
+                air_stages "design; data; training; evaluation; deployment; operation"
+                air_note "Mapped by hand to the four functions of the NIST AI RMF. The mapping is the team's own reading."
+        background
+            color "#ffffff"

@@ -1,6 +1,6 @@
 {
- "case": "1430-air-no-elements",
- "title": "A record with no element but a note is a warning (no risk) and draws the band, the strip, the column heads and the caption 0 risks; 0 stakeholders (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+ "case": "1430-air-one-each",
+ "title": "One stakeholder and one risk: the caption uses the singular forms 1 risk: 1 mitigate; 1 stakeholder, the chip row has one chip and the table one row",
  "rules": [
   "rendering-ai-risk"
  ],
@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 2693.371,
-    "height": 356
+    "width": 1607.358,
+    "height": 523
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 2693.371,
-      "height": 356
+      "width": 1607.358,
+      "height": 523
      },
      "paint": {
       "fill": "#ffffff",
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A record with no element but a note is a warning (no risk) and draws the band, the strip, the column heads and the caption 0 risks; 0 stakeholders (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+       "text": "One stakeholder and one risk: the caption uses the singular forms 1 risk: 1 mitigate; 1 stakeholder, the chip row has one chip and the table one row",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,326H2673.371",
+     "d": "M20,493H1587.358",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "air.risk@1",
        "x": 20,
-       "y": 344,
+       "y": 511,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -449,6 +449,119 @@
     "x": 32,
     "y": 214,
     "width": 1216,
+    "height": 14
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Stakeholders",
+       "x": 32,
+       "y": 225,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::s2",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 232,
+    "width": 194,
+    "height": 61
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38,232H220Q226,232 226,238V287Q226,293 220,293H38Q32,293 32,287V238Q32,232 38,232Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Credit officers",
+       "x": 40,
+       "y": 252,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "They use the score and",
+       "x": 40,
+       "y": 268,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "answer questions about it.",
+       "x": 40,
+       "y": 282,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.75
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 309,
+    "width": 1216,
     "height": 28
    },
    "transform": [
@@ -462,7 +575,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M36,214H72Q76,214 76,218V238Q76,242 72,242H36Q32,242 32,238V218Q32,214 36,214Z",
+     "d": "M36,309H72Q76,309 76,313V333Q76,337 72,337H36Q32,337 32,333V313Q32,309 36,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -475,7 +588,7 @@
       {
        "text": "No.",
        "x": 38,
-       "y": 231,
+       "y": 326,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -487,7 +600,7 @@
     },
     {
      "kind": "path",
-     "d": "M80,214H292Q296,214 296,218V238Q296,242 292,242H80Q76,242 76,238V218Q76,214 80,214Z",
+     "d": "M80,309H292Q296,309 296,313V333Q296,337 292,337H80Q76,337 76,333V313Q76,309 80,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -500,7 +613,7 @@
       {
        "text": "Risk",
        "x": 82,
-       "y": 231,
+       "y": 326,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -512,7 +625,7 @@
     },
     {
      "kind": "path",
-     "d": "M300,214H432Q436,214 436,218V238Q436,242 432,242H300Q296,242 296,238V218Q296,214 300,214Z",
+     "d": "M300,309H432Q436,309 436,313V333Q436,337 432,337H300Q296,337 296,333V313Q296,309 300,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -525,7 +638,7 @@
       {
        "text": "Stakeholders",
        "x": 302,
-       "y": 231,
+       "y": 326,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -537,7 +650,7 @@
     },
     {
      "kind": "path",
-     "d": "M440,214H532Q536,214 536,218V238Q536,242 532,242H440Q436,242 436,238V218Q436,214 440,214Z",
+     "d": "M440,309H532Q536,309 536,313V333Q536,337 532,337H440Q436,337 436,333V313Q436,309 440,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -550,7 +663,7 @@
       {
        "text": "Stage",
        "x": 442,
-       "y": 231,
+       "y": 326,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -562,7 +675,7 @@
     },
     {
      "kind": "path",
-     "d": "M540,214H652Q656,214 656,218V238Q656,242 652,242H540Q536,242 536,238V218Q536,214 540,214Z",
+     "d": "M540,309H652Q656,309 656,313V333Q656,337 652,337H540Q536,337 536,333V313Q536,309 540,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -575,7 +688,7 @@
       {
        "text": "Framework",
        "x": 542,
-       "y": 231,
+       "y": 326,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -587,7 +700,7 @@
     },
     {
      "kind": "path",
-     "d": "M660,214H852Q856,214 856,218V238Q856,242 852,242H660Q656,242 656,238V218Q656,214 660,214Z",
+     "d": "M660,309H852Q856,309 856,313V333Q856,337 852,337H660Q656,337 656,333V313Q656,309 660,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -600,7 +713,7 @@
       {
        "text": "Evaluation",
        "x": 662,
-       "y": 231,
+       "y": 326,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -612,7 +725,7 @@
     },
     {
      "kind": "path",
-     "d": "M860,214H964Q968,214 968,218V238Q968,242 964,242H860Q856,242 856,238V218Q856,214 860,214Z",
+     "d": "M860,309H964Q968,309 968,313V333Q968,337 964,337H860Q856,337 856,333V313Q856,309 860,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -625,7 +738,7 @@
       {
        "text": "Response",
        "x": 862,
-       "y": 231,
+       "y": 326,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -637,7 +750,7 @@
     },
     {
      "kind": "path",
-     "d": "M972,214H1144Q1148,214 1148,218V238Q1148,242 1144,242H972Q968,242 968,238V218Q968,214 972,214Z",
+     "d": "M972,309H1144Q1148,309 1148,313V333Q1148,337 1144,337H972Q968,337 968,333V313Q968,309 972,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -650,7 +763,7 @@
       {
        "text": "Action",
        "x": 974,
-       "y": 231,
+       "y": 326,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -662,7 +775,7 @@
     },
     {
      "kind": "path",
-     "d": "M1152,214H1244Q1248,214 1248,218V238Q1248,242 1244,242H1152Q1148,242 1148,238V218Q1148,214 1152,214Z",
+     "d": "M1152,309H1244Q1248,309 1248,313V333Q1248,337 1244,337H1152Q1148,337 1148,333V313Q1148,309 1152,309Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -675,7 +788,313 @@
       {
        "text": "Status",
        "x": 1154,
-       "y": 231,
+       "y": 326,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::r2",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 337,
+    "width": 1216,
+    "height": 72
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,337H72Q76,337 76,341V405Q76,409 72,409H36Q32,409 32,405V341Q32,337 36,337Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M80,337H292Q296,337 296,341V405Q296,409 292,409H80Q76,409 76,405V341Q76,337 80,337Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M300,337H432Q436,337 436,341V405Q436,409 432,409H300Q296,409 296,405V341Q296,337 300,337Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M440,337H532Q536,337 536,341V405Q536,409 532,409H440Q436,409 436,405V341Q436,337 440,337Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M540,337H652Q656,337 656,341V405Q656,409 652,409H540Q536,409 536,405V341Q536,337 540,337Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M660,337H852Q856,337 856,341V405Q856,409 852,409H660Q656,409 656,405V341Q656,337 660,337Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M860,337H964Q968,337 968,341V405Q968,409 964,409H860Q856,409 856,405V341Q856,337 860,337Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M972,337H1144Q1148,337 1148,341V405Q1148,409 1144,409H972Q968,409 968,405V341Q968,337 972,337Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M1152,337H1244Q1248,337 1248,341V405Q1248,409 1244,409H1152Q1148,409 1148,405V341Q1148,337 1152,337Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 38,
+       "y": 356,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "An officer may accept the",
+       "x": 82,
+       "y": 355,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "score without checking it.",
+       "x": 82,
+       "y": 370,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Credit officers",
+       "x": 302,
+       "y": 355,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "deployment",
+       "x": 442,
+       "y": 355,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "MANAGE 2.1",
+       "x": 542,
+       "y": 355,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Show the main reasons",
+       "x": 974,
+       "y": 355,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "next to the score and",
+       "x": 974,
+       "y": 370,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "ask for a written note",
+       "x": 974,
+       "y": 385,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "on every override.",
+       "x": 974,
+       "y": 400,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "open",
+       "x": 1154,
+       "y": 355,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M872,343H938Q948,343 948,353V353Q948,363 938,363H872Q862,363 862,353V353Q862,343 872,343Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#16a34a",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 868,
+      "y": 349,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#16a34a",
+      "stroke": "#16a34a",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "mitigate",
+       "x": 880,
+       "y": 357,
        "fontKey": "sans",
        "style": {
         "font-size": 11,
@@ -692,8 +1111,8 @@
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 266,
-    "width": 198.85,
+    "y": 433,
+    "width": 267.1,
     "height": 28
    },
    "transform": [
@@ -707,7 +1126,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M38,266H224.85Q230.85,266 230.85,272V288Q230.85,294 224.85,294H38Q32,294 32,288V272Q32,266 38,266Z",
+     "d": "M38,433H293.1Q299.1,433 299.1,439V455Q299.1,461 293.1,461H38Q32,461 32,455V439Q32,433 38,433Z",
      "paint": {
       "fill": "#f8fafc",
       "stroke": "#94a3b8",
@@ -718,9 +1137,9 @@
      "kind": "text",
      "runs": [
       {
-       "text": "0 risks; 0 stakeholders",
+       "text": "1 risk: 1 mitigate; 1 stakeholder",
        "x": 40,
-       "y": 285,
+       "y": 452,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
@@ -729,71 +1148,6 @@
        }
       }
      ]
-    }
-   ]
-  },
-  {
-   "target": "conf::n1",
-   "layer": "content",
-   "bounds": {
-    "x": 1272,
-    "y": 64,
-    "width": 220,
-    "height": 60
-   },
-   "transform": [
-    1,
-    0,
-    0,
-    1,
-    0,
-    0
-   ],
-   "primitives": [
-    {
-     "kind": "rect",
-     "bounds": {
-      "x": 1272,
-      "y": 64,
-      "width": 249.75,
-      "height": 60
-     },
-     "paint": {
-      "fill": "#F2F4F5",
-      "stroke": "#525E65",
-      "stroke-width": 1.2
-     }
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "Nothing is written yet",
-       "x": 1324,
-       "y": 94.8,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 16,
-        "fill": "#1f2933",
-        "font-weight": 600
-       }
-      }
-     ]
-    },
-    {
-     "kind": "ellipse",
-     "bounds": {
-      "x": 1504.75,
-      "y": 73,
-      "width": 7,
-      "height": 7
-     },
-     "paint": {
-      "fill": "#d97706",
-      "stroke": "#ffffff",
-      "stroke-width": 1,
-      "ddn-design-status": "draft"
-     }
     }
    ]
   }

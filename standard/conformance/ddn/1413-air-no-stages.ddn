@@ -64,7 +64,7 @@ element "conf::r3" as "object"
 view "view" as "air.risk@1"
     with
         id "view"
-        title "No air_stages: no strip is drawn, the stage text of each risk is drawn as written without checking, and there is no diagnostic about stages (a risk with no stage has a blank cell)"
+        title "No air_stages: no strip is drawn and the stage text of each risk is drawn as written without checking (no error about a stage name); a risk with no stage has a blank cell and a warning"
         selection
             include
                 item

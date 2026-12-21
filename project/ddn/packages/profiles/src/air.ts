@@ -53,10 +53,8 @@ export function computeAir(inputs: readonly AirInput[], system: unknown, purpose
         const ok = (AIR_RESPONSES as readonly string[]).includes(response);
         if (!list.length) issues.push({ code: 'DDN-AIR-STAKEHOLDER', message: 'This risk names no stakeholder', key: s.key });
         for (const n of list) if (!known.has(lookup(n))) issues.push({ code: 'DDN-AIR-STAKEHOLDER', message: `The stakeholder "${n}" is not a stakeholder of this view`, key: s.key, error: true });
-        if (stages.length) {
-            if (!stage) issues.push({ code: 'DDN-AIR-STAGE', message: 'This risk has no stage', key: s.key });
-            else if (!names.includes(airSame(stage))) issues.push({ code: 'DDN-AIR-STAGE', message: `The stage "${stage}" is not one of air_stages`, key: s.key, error: true });
-        }
+        if (!stage) issues.push({ code: 'DDN-AIR-STAGE', message: 'This risk has no stage', key: s.key });
+        else if (stages.length && !names.includes(airSame(stage))) issues.push({ code: 'DDN-AIR-STAGE', message: `The stage "${stage}" is not one of air_stages`, key: s.key, error: true });
         if (!response) issues.push({ code: 'DDN-AIR-RESPONSE', message: 'This risk has no response', key: s.key, incomplete: true });
         else if (!ok) issues.push({ code: 'DDN-AIR-RESPONSE', message: `The response "${response}" is not one of mitigate, accept, transfer, avoid, monitor`, key: s.key, error: true });
         else counts[response as keyof typeof counts]++;

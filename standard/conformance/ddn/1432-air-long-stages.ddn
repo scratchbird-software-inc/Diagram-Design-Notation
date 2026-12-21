@@ -35,7 +35,7 @@ element "conf::r1" as "object"
 view "view" as "air.risk@1"
     with
         id "view"
-        title "Six long stage names: each name wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line)"
+        title "Nine long stage names: each name wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line)"
         selection
             include
                 item
@@ -48,7 +48,7 @@ view "view" as "air.risk@1"
             options
                 air_system "Loan approval model"
                 air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
-                air_stages "Careful design with the people who will use it; Collecting and cleaning the data from three systems; Training the model and tuning it; Testing it on cases it has not seen before; Handing it over to the credit officers; Running it every day and checking it every month"
+                air_stages "Careful design with the people who will use it; Collecting and cleaning the data from three systems; Training the model and tuning it; Testing it on cases it has not seen before; Handing it over to the credit officers; Running it every day and checking it every month; Looking again at the whole system once a year; Retiring it when a better way is found; Keeping the records of what it decided"
                 air_note "Mapped by hand to the four functions of the NIST AI RMF. The mapping is the team's own reading."
         background
             color "#ffffff"

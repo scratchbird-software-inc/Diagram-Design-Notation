@@ -11311,7 +11311,7 @@
   },
   {
    "name": "1413-air-no-stages",
-   "title": "No air_stages: no strip is drawn, the stage text of each risk is drawn as written without checking, and there is no diagnostic about stages (a risk with no stage has a blank cell)",
+   "title": "No air_stages: no strip is drawn and the stage text of each risk is drawn as written without checking (no error about a stage name); a risk with no stage has a blank cell and a warning",
    "rules": [
     "rendering-ai-risk"
    ],
@@ -11446,12 +11446,12 @@
    "items": 8
   },
   {
-   "name": "1430-air-no-elements",
-   "title": "A record with no element but a note is a warning (no risk) and draws the band, the strip, the column heads and the caption 0 risks; 0 stakeholders (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "name": "1430-air-one-each",
+   "title": "One stakeholder and one risk: the caption uses the singular forms 1 risk: 1 mitigate; 1 stakeholder, the chip row has one chip and the table one row",
    "rules": [
     "rendering-ai-risk"
    ],
-   "items": 6
+   "items": 8
   },
   {
    "name": "1431-air-no-stakeholders",
@@ -11463,7 +11463,7 @@
   },
   {
    "name": "1432-air-long-stages",
-   "title": "Six long stage names: each name wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line)",
+   "title": "Nine long stage names: each name wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line)",
    "rules": [
     "rendering-ai-risk"
    ],
