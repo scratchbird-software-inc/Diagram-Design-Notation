@@ -2508,6 +2508,18 @@
       "name": "Request management",
       "summary": "Lists each request, its owner, the information still missing, and how far it has got.",
       "third": "sketch"
+    },
+    {
+      "id": "mon.board@1",
+      "title": "Production, evening check",
+      "entry": "examples/basics/196-monitoring-snapshot.ddn",
+      "view": "production-check",
+      "svg": "gallery/profiles/mon-board-1.svg",
+      "description": "mon.board@1: what each named source reported at one moment, how each reading compares with the author's thresholds, how old it was, and the events the author lists.",
+      "audience": "proc",
+      "name": "Monitoring snapshot",
+      "summary": "Shows each source's reading against its limits, how old it is, and listed events.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9178,13 +9190,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-195-request-management.ddn.svg"
+    },
+    {
+      "id": "examples-basics-196-monitoring-snapshot.ddn",
+      "entry": "examples/basics/196-monitoring-snapshot.ddn",
+      "title": "Production, evening check",
+      "views": [
+        {
+          "id": "production-check",
+          "title": "Production, evening check",
+          "profile": "mon.board@1",
+          "elements": 11,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-196-monitoring-snapshot.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 209,
+    "profiles": 210,
     "sheets": 9,
-    "entries": 249,
-    "views": 561,
+    "entries": 250,
+    "views": 562,
     "audiences": 7
   },
   "audiences": [

@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "build queue / waiting"
+        metadata
+            x_mon
+                kind "source"
+                value 4
+                age 1
+                warn 10
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "build queue / waiting (later)"
+        metadata
+            x_mon
+                kind "source"
+                value 14
+                age 1
+                warn 10
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "Only warn written: the state is ok below it and warning from it (never critical)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

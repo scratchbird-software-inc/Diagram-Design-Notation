@@ -1,0 +1,28 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "cpu"
+        metadata
+            x_mon
+                kind "source"
+                value 40
+                age 1
+                warn 70
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "No snapshot name is a warning while drafting and an error in a review: the band holds the as-of moment, the stale line and the note"
+        selection
+            include
+                item
+                    id "conf::s1"
+        projection
+            options
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Draft, not yet named."
+        background
+            color "#ffffff"

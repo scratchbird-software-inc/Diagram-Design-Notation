@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "cpu"
+        metadata
+            x_mon
+                kind "source"
+                value 42
+                unit "%"
+                age 4
+                warn 70
+                crit 90
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "disk free"
+        metadata
+            x_mon
+                kind "source"
+                value 18
+                unit "GB"
+                age 12
+                warn 25
+                crit 10
+                bad "below"
+
+element "conf::w3" as "object"
+    with
+        id "conf::w3"
+        title "Disk cleaned"
+        metadata
+            x_mon
+                kind "event"
+                time "11:55"
+                source "Disk Free"
+                severity "info"
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "The worked example of the chapter: stale after 10 minutes, a source that is ok and fresh with a gauge from 0 to the nice maximum 100, a source with bad below that is warning and stale on a gauge from 0 to 25, and one event"
+        selection
+            include
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::w3"
+        projection
+            options
+                mon_board "Demo"
+                mon_asof "noon"
+                mon_stale 10
+        background
+            color "#ffffff"

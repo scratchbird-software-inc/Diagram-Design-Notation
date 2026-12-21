@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "above the maximum"
+        metadata
+            x_mon
+                kind "source"
+                value 130
+                unit "%"
+                age 1
+                warn 80
+                crit 120
+                min 0
+                max 100
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "below the minimum"
+        metadata
+            x_mon
+                kind "source"
+                value -8
+                unit "C"
+                age 1
+                warn 5
+                crit -5
+                bad "below"
+                min 0
+                max 40
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "exactly on the end"
+        metadata
+            x_mon
+                kind "source"
+                value 100
+                unit "%"
+                age 1
+                warn 80
+                min 0
+                max 100
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "A value outside the gauge range is drawn clamped at the end of the bar with the words off scale beside the marker (high and low); a threshold outside the range has no tick and its label ends with (off scale)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"

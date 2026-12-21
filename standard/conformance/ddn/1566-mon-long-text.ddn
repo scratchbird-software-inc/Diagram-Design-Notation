@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "The primary database of the regional distribution centre reported this value while the nightly stock reconciliation was still running on the second node"
+        metadata
+            x_mon
+                kind "source"
+                value 42.123456
+                unit "requests per second per node across the whole cluster"
+                age 3
+                observed "Observed at the end of the second batch of the nightly run, local time"
+                warn 100
+                crit 200
+                note "The primary database of the regional distribution centre reported this value while the nightly stock reconciliation was still running on the second node"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Antidisestablishmentarianism-queue-depth-0042"
+        metadata
+            x_mon
+                kind "source"
+                value 1
+                age 1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The primary database of the regional distribution centre reported this value while the nightly stock reconciliation was still running on the second node"
+        metadata
+            x_mon
+                kind "event"
+                time "The evening of the twentieth of December, after the second shift change"
+                source "The primary database of the regional distribution centre reported this value while the nightly stock reconciliation was still running on the second node"
+                severity "warning"
+                note "The primary database of the regional distribution centre reported this value while the nightly stock reconciliation was still running on the second node"
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every column (name, as-of, note, source title, observed time, unit, note, event time, source, text and note) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::e1"
+        projection
+            options
+                mon_board "The production systems of the distribution centre, including the card terminals in the shops and the web checkout"
+                mon_asof "The evening of the twentieth of December 2026, after the second shift change, all times in UTC"
+                mon_stale 15
+                mon_note "Written by the infrastructure team for the second quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

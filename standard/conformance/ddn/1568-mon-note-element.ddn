@@ -1,0 +1,95 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "web-front / response time"
+        metadata
+            x_mon
+                kind "source"
+                value 212
+                unit "ms"
+                age 2
+                observed "21:28:10"
+                warn 250
+                crit 400
+                note "Slow but inside the limit."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "db-primary / cpu"
+        metadata
+            x_mon
+                kind "source"
+                value 94
+                unit "%"
+                age 3
+                observed "21:27:45"
+                warn 75
+                crit 90
+                note "Above the critical line."
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Disk alert acknowledged by the database team."
+        metadata
+            x_mon
+                kind "event"
+                time "21:12"
+                source "db-primary / free disk"
+                severity "warning"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "CPU stayed above 90 percent for ten minutes."
+        metadata
+            x_mon
+                kind "event"
+                time "21:20"
+                source " DB-PRIMARY / CPU "
+                severity "critical"
+                note "Paged the on-call engineer."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the on-call team"
+
+view "view" as "mon.board@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::n1"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60
