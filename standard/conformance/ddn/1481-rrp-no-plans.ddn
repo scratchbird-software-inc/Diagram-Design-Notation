@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Plans are not chosen yet"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "A plan with no plan elements is a warning: the band, the column heads and the caption 0 plans (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        background
+            color "#ffffff"

@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The scanner software could lose orders"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                owner "Warehouse manager"
+                trigger "Two orders lost"
+                actions "Keep a paper list"
+                before "open"
+                after "open"
+                status "active"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "rrp_levels with one name is an error: the ladder has one box, every assessment that matches it is the same"
+        selection
+            include
+                item
+                    id "conf::p1"
+        projection
+            options
+                rrp_plan "Payments and orders"
+                rrp_levels "open"
+        background
+            color "#ffffff"

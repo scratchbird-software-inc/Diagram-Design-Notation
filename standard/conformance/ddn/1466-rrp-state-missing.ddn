@@ -1,0 +1,66 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The scanner software could lose orders"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                owner "Warehouse manager"
+                trigger "Two orders lost"
+                actions "Keep a paper list"
+                after "medium"
+                status "active"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "The label printer could jam"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "mitigate"
+                owner "Warehouse manager"
+                trigger "Three jams in a day"
+                actions "Buy a second printer"
+                before "high"
+                status "active"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "The door lock could stick"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-03"
+                response "avoid"
+                owner "Caretaker"
+                trigger "A lock sticks"
+                before "high"
+                after "low"
+                status "planned"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "A missing before and a missing after are each a warning: the cell shows a ladder of empty boxes and the Change cell is blank"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        background
+            color "#ffffff"

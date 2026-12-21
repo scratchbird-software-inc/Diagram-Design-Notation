@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The scanner software could lose orders"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                owner "Warehouse manager"
+                actions "Keep a paper list"
+                before "high"
+                after "medium"
+                status "active"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "A plan with no trigger is a warning: the Trigger cell is empty"
+        selection
+            include
+                item
+                    id "conf::p1"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        background
+            color "#ffffff"

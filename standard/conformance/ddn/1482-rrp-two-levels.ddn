@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Backups are not tested"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                owner "Ana"
+                trigger "A restore fails"
+                actions "Test a restore this quarter"
+                before "yes"
+                after "no"
+                status "active"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Logs are not kept"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "accept"
+                owner "Ben"
+                trigger "An audit asks"
+                before "no"
+                after "no"
+                accepted_by "Cleo"
+                status "closed"
+                evidence "Audit note"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "A ladder of two levels (no, yes): two boxes in each cell and in the band"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                rrp_plan "Small shop"
+                rrp_levels "no; yes"
+        background
+            color "#ffffff"

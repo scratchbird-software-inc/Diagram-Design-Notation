@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1460,
+ "count": 1488,
  "cases": [
   {
    "name": "001-card-short",
@@ -11692,6 +11692,230 @@
     "rendering-control-evidence"
    ],
    "items": 45
+  },
+  {
+   "name": "1461-rrp-full",
+   "title": "A full plan: the band with the plan name, the ladder of four level names and the note, eight plans with all five responses and all three statuses, an accepted-by name, evidence, a bulleted action list, all three Change words (lower, same and higher) and the caption",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1462-rrp-worked",
+   "title": "The worked example of the chapter: three levels (low, medium, high), three plans with the responses mitigate, accept and avoid, the Change words lower and same and the caption 3 plans: 1 mitigate, 1 avoid, 1 accept; 2 lower, 1 same",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1463-rrp-no-actions",
+   "title": "A plan with no actions: the Actions cell is empty and no owner is needed",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1464-rrp-accept-no-acceptor",
+   "title": "A plan with the response accept and no accepted-by name is a warning (residual risk accepted by no named person): the Accepted by cell is empty",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1465-rrp-higher",
+   "title": "An assessment after that is above the one before is a warning (residual assessment above the starting assessment): the Change word is higher",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1466-rrp-state-missing",
+   "title": "A missing before and a missing after are each a warning: the cell shows a ladder of empty boxes and the Change cell is blank",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1467-rrp-state-unrecognised",
+   "title": "An assessment that is not one of the levels is an error: the text is drawn as written, the ladder is empty, the Change cell is blank for both plans",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1468-rrp-state-case",
+   "title": "An assessment written in other capitals and with spaces at both ends (  HIGH , Medium ) matches the level: no diagnostic, the level name is drawn as written in rrp_levels",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1469-rrp-levels-one",
+   "title": "rrp_levels with one name is an error: the ladder has one box, every assessment that matches it is the same",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1470-rrp-levels-repeat",
+   "title": "A level name written twice (also in other capitals) is an error: both names are drawn in the ladder and the first one is used when an assessment is read",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1471-rrp-levels-missing",
+   "title": "No rrp_levels is a warning while drafting and an error in a review: no assessment can be read, so the assessments are drawn as written without a ladder and every Change cell is blank",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1472-rrp-no-plan",
+   "title": "No plan name is a warning while drafting and an error in a review: the band holds the ladder and the note only",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1473-rrp-response-unknown",
+   "title": "An unknown response word is an error: the word is drawn in a grey chip, the plan is counted in the first number of the caption only",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1474-rrp-response-missing",
+   "title": "A missing response is a warning while drafting and an error in a review: the Response cell is empty and the plan is counted in the first number of the caption only",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1475-rrp-status-unknown",
+   "title": "An unknown status word is an error: the word is drawn as written in the Status cell",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1476-rrp-kind-unknown",
+   "title": "An unknown kind is an error: the object is still drawn as a plan",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1477-rrp-no-trigger",
+   "title": "A plan with no trigger is a warning: the Trigger cell is empty",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1478-rrp-no-owner",
+   "title": "A plan with actions and no owner is a warning: the Owner cell is empty (a plan with no actions needs no owner)",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1479-rrp-closed-no-evidence",
+   "title": "A closed plan with no follow-up evidence is a warning (closed without follow-up evidence): the Evidence cell is empty",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1480-rrp-duplicates",
+   "title": "Two plans with the same id text (compared ignoring capitals and extra spaces) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1481-rrp-no-plans",
+   "title": "A plan with no plan elements is a warning: the band, the column heads and the caption 0 plans (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1482-rrp-two-levels",
+   "title": "A ladder of two levels (no, yes): two boxes in each cell and in the band",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1483-rrp-eight-levels",
+   "title": "A ladder of eight levels: eight boxes in each cell (94 wide), the band holds eight names left to right in one line with arrows between them",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1484-rrp-long-levels",
+   "title": "Six long level names: each name in the band wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line), and the level name in a cell wraps above the ladder",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1485-rrp-long-text",
+   "title": "Long text wraps at spaces in every column (plan name, note, identifier, statement, row note, owner, trigger, each action, accepted by, evidence, status) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1486-rrp-many",
+   "title": "Fourteen plans with every response, every status and every Change word: the table grows downward row by row and the caption counts all fourteen",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 18
+  },
+  {
+   "name": "1487-rrp-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the table (the table is the widest block)",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1488-rrp-dark",
+   "title": "The plan under the night theme: the band, the ladder names and arrows, the table cells, the response chips (white chip, coloured outline and dot) and the ladder strips keep their contrast, filled boxes are filled with the accent of the theme and empty boxes show an outline",
+   "rules": [
+    "rendering-risk-response"
+   ],
+   "items": 12
   }
  ]
 }

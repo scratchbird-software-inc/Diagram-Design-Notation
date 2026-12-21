@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Card numbers could be copied from the old payment form."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "avoid"
+                owner "Payments lead"
+                trigger "Any card number found in a log file"
+                actions "Remove the old form; Delete the stored copies; Check the logs once more"
+                before "high"
+                after "low"
+                accepted_by "Head of risk"
+                evidence "Log search report of 12 May"
+                status "closed"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "The only database server could fail during the sale week."
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "mitigate"
+                owner "Platform team"
+                trigger "Disk use above 80 percent for a day"
+                actions "Add a second server; Test the switch-over; Write the steps for the night team"
+                before "severe"
+                after "medium"
+                evidence "Switch-over test report"
+                status "active"
+                note "The second server is ordered."
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "No rrp_levels is a warning while drafting and an error in a review: no assessment can be read, so the assessments are drawn as written without a ladder and every Change cell is blank"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                rrp_plan "Payments and orders"
+        background
+            color "#ffffff"

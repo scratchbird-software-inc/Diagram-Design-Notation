@@ -1,0 +1,271 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Risk statement 1"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                owner "Owner 1"
+                trigger "Trigger 1"
+                actions "Action 1 a; Action 1 b"
+                before "high"
+                after "low"
+                status "planned"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Risk statement 2"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "avoid"
+                owner "Owner 2"
+                trigger "Trigger 2"
+                actions "Action 2 a; Action 2 b"
+                before "medium"
+                after "medium"
+                status "active"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Risk statement 3"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-03"
+                response "transfer"
+                owner "Owner 3"
+                trigger "Trigger 3"
+                actions "Action 3 a; Action 3 b"
+                before "low"
+                after "high"
+                evidence "Evidence 3"
+                status "closed"
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Risk statement 4"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-04"
+                response "accept"
+                owner "Owner 4"
+                trigger "Trigger 4"
+                before "severe"
+                after "medium"
+                accepted_by "Person 4"
+                status "planned"
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Risk statement 5"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-05"
+                response "escalate"
+                owner "Owner 1"
+                trigger "Trigger 5"
+                actions "Action 5 a; Action 5 b"
+                before "high"
+                after "low"
+                status "active"
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "Risk statement 6"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-06"
+                response "mitigate"
+                owner "Owner 2"
+                trigger "Trigger 6"
+                actions "Action 6 a; Action 6 b"
+                before "medium"
+                after "medium"
+                evidence "Evidence 6"
+                status "closed"
+
+element "conf::p7" as "object"
+    with
+        id "conf::p7"
+        title "Risk statement 7"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-07"
+                response "avoid"
+                owner "Owner 3"
+                trigger "Trigger 7"
+                actions "Action 7 a; Action 7 b"
+                before "low"
+                after "high"
+                status "planned"
+
+element "conf::p8" as "object"
+    with
+        id "conf::p8"
+        title "Risk statement 8"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-08"
+                response "transfer"
+                owner "Owner 4"
+                trigger "Trigger 8"
+                actions "Action 8 a; Action 8 b"
+                before "severe"
+                after "medium"
+                status "active"
+
+element "conf::p9" as "object"
+    with
+        id "conf::p9"
+        title "Risk statement 9"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-09"
+                response "accept"
+                owner "Owner 1"
+                trigger "Trigger 9"
+                before "high"
+                after "low"
+                accepted_by "Person 9"
+                evidence "Evidence 9"
+                status "closed"
+
+element "conf::p10" as "object"
+    with
+        id "conf::p10"
+        title "Risk statement 10"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-10"
+                response "escalate"
+                owner "Owner 2"
+                trigger "Trigger 10"
+                actions "Action 10 a; Action 10 b"
+                before "medium"
+                after "medium"
+                status "planned"
+
+element "conf::p11" as "object"
+    with
+        id "conf::p11"
+        title "Risk statement 11"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-11"
+                response "mitigate"
+                owner "Owner 3"
+                trigger "Trigger 11"
+                actions "Action 11 a; Action 11 b"
+                before "low"
+                after "high"
+                status "active"
+
+element "conf::p12" as "object"
+    with
+        id "conf::p12"
+        title "Risk statement 12"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-12"
+                response "avoid"
+                owner "Owner 4"
+                trigger "Trigger 12"
+                actions "Action 12 a; Action 12 b"
+                before "severe"
+                after "medium"
+                evidence "Evidence 12"
+                status "closed"
+
+element "conf::p13" as "object"
+    with
+        id "conf::p13"
+        title "Risk statement 13"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-13"
+                response "transfer"
+                owner "Owner 1"
+                trigger "Trigger 13"
+                actions "Action 13 a; Action 13 b"
+                before "high"
+                after "low"
+                status "planned"
+
+element "conf::p14" as "object"
+    with
+        id "conf::p14"
+        title "Risk statement 14"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-14"
+                response "accept"
+                owner "Owner 2"
+                trigger "Trigger 14"
+                before "medium"
+                after "medium"
+                accepted_by "Person 14"
+                status "active"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "Fourteen plans with every response, every status and every Change word: the table grows downward row by row and the caption counts all fourteen"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::p8"
+                item
+                    id "conf::p9"
+                item
+                    id "conf::p10"
+                item
+                    id "conf::p11"
+                item
+                    id "conf::p12"
+                item
+                    id "conf::p13"
+                item
+                    id "conf::p14"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        background
+            color "#ffffff"

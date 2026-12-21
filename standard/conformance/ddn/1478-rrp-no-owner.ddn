@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The scanner software could lose orders"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                trigger "Two orders lost"
+                actions "Keep a paper list"
+                before "high"
+                after "medium"
+                status "active"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "The label printer could jam"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-02"
+                response "escalate"
+                trigger "Three jams in a day"
+                before "high"
+                after "high"
+                status "planned"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "A plan with actions and no owner is a warning: the Owner cell is empty (a plan with no actions needs no owner)"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        background
+            color "#ffffff"

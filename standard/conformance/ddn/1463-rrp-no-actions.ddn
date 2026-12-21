@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "A small risk we watch"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "escalate"
+                trigger "A second report"
+                before "low"
+                after "low"
+                status "planned"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "A plan with no actions: the Actions cell is empty and no owner is needed"
+        selection
+            include
+                item
+                    id "conf::p1"
+        projection
+            options
+                rrp_plan "Payments and orders: responses for the second quarter"
+                rrp_levels "low; medium; high; severe"
+                rrp_note "Levels are our own words. Nobody outside the team has checked the plan."
+        background
+            color "#ffffff"

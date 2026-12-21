@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The scanner software could lose orders"
+        metadata
+            x_rrp
+                kind "plan"
+                id "R-01"
+                response "mitigate"
+                owner "Ana"
+                trigger "Two orders lost"
+                actions "Keep a paper list"
+                before "Reviewed and tested by someone outside the company"
+                after "Partly in place for some teams"
+                status "active"
+
+view "view" as "rrp.plan@1"
+    with
+        id "view"
+        title "Six long level names: each name in the band wraps at spaces inside a box at most 200 wide, the boxes that do not fit on the first line start a second line (no arrow at the start of a line), and the level name in a cell wraps above the ladder"
+        selection
+            include
+                item
+                    id "conf::p1"
+        projection
+            options
+                rrp_plan "Long names"
+                rrp_levels "Not started at all; Partly in place for some teams; In place and checked by someone outside the team; Reviewed by the audit group; Reviewed and tested by someone outside the company; Kept up to date every quarter"
+        background
+            color "#ffffff"

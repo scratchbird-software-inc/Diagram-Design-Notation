@@ -135,7 +135,12 @@ test('the worked example (rrp-worked): columns, band, ladder names, head, rows, 
     assert.equal(m.caption, '3 plans: 1 mitigate, 1 avoid, 1 accept; 2 lower, 1 same');
     assert.deepEqual(m.rows.map(r => r.change), ['lower', 'same', 'lower']);
     assert.deepEqual(m.rows.map(r => r.number), [1, 2, 3]);
-    WORKED
+    assert.deepEqual(m.colW, [44, 220, 112, 110, 160, 200, 120, 120, 72, 130, 180, 90]);
+    assert.equal(m.tableW, 1558);
+    assert.deepEqual(m.band, {x: 32, y: 64, width: 1558, height: 65});
+    assert.equal(m.headH, 28);
+    assert.deepEqual(m.heights, [59, 44, 44]);
+    assert.deepEqual({...m.strip, width: Math.round(m.strip.width * 100) / 100}, {x: 32, y: 344, width: 420.5, height: 28});
 });
 test('the ladder boxes are filled up to and including the level and empty after it', () => {
     const s = flat('rrp-worked'), boxes = s.rects.filter(r => near(r.width, 10) && near(r.height, 10));
