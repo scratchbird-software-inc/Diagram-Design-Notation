@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Add a second mail relay."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-206"
+                type "standard"
+                affected "Mail relay"
+                plan "Build the relay."
+                approvals "Dana Okoye approved; Sam Patel: approved"
+                status "approved"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "An approval record with no colon is an error: it is drawn as written, without a chip; the record that parses has its chip"
+        selection
+            include
+                item
+                    id "conf::c1"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

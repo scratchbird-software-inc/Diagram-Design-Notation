@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Replace the wireless access points."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-202"
+                type "standard"
+                affected "Floor 1 wireless"
+                plan "Swap after hours."
+                criteria "Signal survey passed; Guest Network Works; Cables labelled"
+                met "  SIGNAL SURVEY PASSED ; guest network works"
+                approvals "Facilities lead: approved"
+                status "approved"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "Items written in other capitals and with spaces at both ends (  SIGNAL SURVEY PASSED , guest network works) match the criteria: no diagnostic, the criteria are drawn as written in criteria"
+        selection
+            include
+                item
+                    id "conf::c1"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

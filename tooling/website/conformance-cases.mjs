@@ -2837,3 +2837,107 @@ moView('mon-many', 'Fourteen sources and twelve events: the tables grow downward
 ]);
 moView('mon-note-element', 'A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)', [...MO_SOURCES.slice(0, 2), ...MO_EVENTS.slice(0, 2), el('n1', 'note', 'Reviewed with the on-call team', { app: at(0, 0, 150, 60) })]);
 moView('mon-dark', 'The snapshot under the night theme: the band, the chips (white chip, coloured outline and dot), the bars, their filled parts, the markers, the ticks and the labels keep their contrast', [...MO_SOURCES, ...MO_EVENTS]); theme('night');
+
+// 92. Change enablement (rendering-change-enablement): a header band with the log name and the note; one table with the columns No., Change (id, title, note), Type, Affected (one object on each line), Plan, Review criteria (each criterion on its own line with a small box, filled with a tick when a met item matches it, then each met item that matches no criterion with a filled ticked box and the words (not in criteria), then the tally p of n), Approval records (each record on its own line: the person as written and a white chip with a coloured outline and dot for approved, rejected or deferred), Status (a chip) and Outcome (a chip with the result under it); the changes stand in the order written and are numbered 1, 2, 3; a caption gives the number of changes and a count for each status in the fixed order. Rows grow and no text is cut.
+const cgC = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_chg: { kind: 'change', ...x } } } });
+const CG_OPT = { chg_log: 'Production changes, week 51', chg_note: 'Approvals here are only records of what people wrote. This log does not approve or schedule anything.' };
+const cgView = (slug, title, elements, options = CG_OPT) => add(slug, title, ['rendering-change-enablement'], { profile: 'chg.log@1', elements, relations: [], view: { projection: { options } } });
+const CG_ROWS = [
+  cgC('c1', 'Upgrade the database server to the next minor version.', { id: 'CHG-201', type: 'standard', affected: 'Orders database; Reporting database', plan: 'Apply the vendor patch in the Tuesday window, then restart both services.', criteria: 'Backup restored in test; Orders open without errors; Reports match last week', met: 'Backup restored in test; Orders open without errors; Reports match last week', approvals: 'Dana Okoye: approved; Sam Patel: approved', status: 'closed', outcome: 'successful', result: 'Both services were back in 12 minutes. Reports matched.' }),
+  cgC('c2', 'Replace the office wireless access points.', { id: 'CHG-202', type: 'standard', affected: 'Floor 1 wireless; Floor 2 wireless', plan: 'Swap one floor at a time after hours.', criteria: 'Signal survey passed; Guest network works', met: 'Signal survey passed', approvals: 'Facilities lead: approved', status: 'implemented', outcome: 'partial', result: 'Floor 1 is done. Floor 2 waits for a late delivery.' }),
+  cgC('c3', 'Move the nightly backup to 01:00.', { id: 'CHG-203', type: 'standard', affected: 'Backup schedule', plan: 'Change the start time and watch the first two runs.', criteria: 'No overlap with batch jobs; Backup ends before 05:00', met: 'No overlap with batch jobs', approvals: 'Sam Patel: approved', status: 'scheduled' }),
+  cgC('c4', 'Emergency fix for the payment form timeout.', { id: 'CHG-204', type: 'emergency', affected: 'Payment form; Checkout service', plan: 'Raise the timeout from 5 to 15 seconds and watch the error rate.', criteria: 'Error rate below usual; Test payment completes', met: 'Error rate below usual; Test payment completes', approvals: 'Dana Okoye: approved; Night duty manager: approved', status: 'closed', outcome: 'rolled back', result: 'Rolled back when the checkout service slowed down. A different fix is planned.' }),
+  cgC('c5', 'Retire the old file share.', { id: 'CHG-205', type: 'standard', affected: 'Old file share; Shortcut script', plan: 'Copy the files to the team drive, then make the share read-only.', criteria: 'Owners confirm the copy', approvals: 'Lena Brandt: deferred', status: 'proposed' }),
+  cgC('c6', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay on the spare server and add it to the sending list.', criteria: 'Test mail arrives; Old relay still works', approvals: 'Dana Okoye: approved', status: 'approved' }),
+  cgC('c7', 'Rename the staging servers.', { id: 'CHG-207', type: 'standard', affected: 'Staging servers', plan: 'Rename each server and update the monitoring list.', criteria: 'Monitoring still finds every server', approvals: 'Sam Patel: rejected', status: 'cancelled', note: 'Dropped: the names are used in other teams scripts.' }),
+  cgC('c8', 'Turn on two-step sign-in for the admin accounts.', { id: 'CHG-208', type: 'standard', affected: 'Admin accounts', plan: 'Enrol the admins in groups of five.', criteria: 'Every admin enrolled; Break-glass account tested', met: 'Every admin enrolled', approvals: 'Dana Okoye: approved; Lena Brandt: approved', status: 'implemented', outcome: 'failed', result: 'Three admins were locked out and the change was stopped.' }),
+];
+cgView('chg-full', 'A full log: the band with the log name and the note, eight changes across all six statuses and all four outcomes, criteria ticked and empty with their tallies, approval records with all three decisions, affected lists, results and the caption', CG_ROWS);
+cgView('chg-worked', 'The worked example of the chapter: three changes with a ticked and an empty criterion box, an approval record with its chip, a status chip and an outcome with its result, and the caption', [
+  cgC('p1', 'Patch the web server', { id: 'C-1', type: 'standard', affected: 'Web server', plan: 'Patch at night', criteria: 'Backup taken; Site up', met: 'backup taken', approvals: 'Ana: approved', status: 'closed', outcome: 'successful', result: 'Site stayed up' }),
+  cgC('p2', 'Move the printer', { id: 'C-2', type: 'emergency', affected: 'Printer; Cable', plan: 'Move it', approvals: 'Ben: deferred; Cleo: approved', status: 'scheduled' }),
+  cgC('p3', 'Rename the share', { id: 'C-3', criteria: 'Owner agrees', status: 'proposed' }),
+], { chg_log: 'Demo' });
+cgView('chg-no-criteria', 'A change with no criteria: the Review criteria cell is empty and no tally is drawn; a change with criteria has its tally', [
+  cgC('c1', 'Move the nightly backup to 01:00.', { id: 'CHG-203', type: 'standard', affected: 'Backup schedule', plan: 'Change the start time.', approvals: 'Sam Patel: approved', status: 'scheduled' }),
+  cgC('c2', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', criteria: 'Test mail arrives; Old relay still works', met: 'Test mail arrives', status: 'proposed' }),
+]);
+cgView('chg-all-met', 'A change with every criterion met: all boxes are filled with a tick and the tally is 3 of 3; nothing says that the change was good', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', criteria: 'Backup restored in test; Orders open; Reports match', met: 'Backup restored in test; Orders open; Reports match', approvals: 'Dana Okoye: approved', status: 'implemented', outcome: 'successful', result: 'All three checks passed.' }),
+]);
+cgView('chg-met-extra', 'A met item that matches no criterion is a warning: it is drawn on its own line after the criteria with a filled ticked box and the words (not in criteria); it is not counted in the tally', [
+  cgC('c1', 'Replace the wireless access points.', { id: 'CHG-202', type: 'standard', affected: 'Floor 1 wireless', plan: 'Swap after hours.', criteria: 'Signal survey passed; Guest network works', met: 'Signal survey passed; Cables labelled', approvals: 'Facilities lead: approved', status: 'implemented', outcome: 'partial', result: 'Guest network still to do.' }),
+]);
+cgView('chg-criteria-case', 'Items written in other capitals and with spaces at both ends (  SIGNAL SURVEY PASSED , guest network works) match the criteria: no diagnostic, the criteria are drawn as written in criteria', [
+  cgC('c1', 'Replace the wireless access points.', { id: 'CHG-202', type: 'standard', affected: 'Floor 1 wireless', plan: 'Swap after hours.', criteria: 'Signal survey passed; Guest Network Works; Cables labelled', met: '  SIGNAL SURVEY PASSED ; guest network works', approvals: 'Facilities lead: approved', status: 'approved' }),
+]);
+cgView('chg-approval-no-colon', 'An approval record with no colon is an error: it is drawn as written, without a chip; the record that parses has its chip', [
+  cgC('c1', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', approvals: 'Dana Okoye approved; Sam Patel: approved', status: 'approved' }),
+]);
+cgView('chg-decision-unknown', 'A decision that is not approved, rejected or deferred is an error (also approved in capitals): the word is drawn as written in a grey chip', [
+  cgC('c1', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', approvals: 'Dana Okoye: agreed; Sam Patel: Approved; Lena Brandt: approved', status: 'approved' }),
+]);
+cgView('chg-who-colon', 'A Who text with a colon is split at the last colon: Change board: night shift is the person and deferred the decision', [
+  cgC('c1', 'Retire the old file share.', { id: 'CHG-205', type: 'standard', affected: 'Old file share', plan: 'Copy the files.', approvals: 'Change board: night shift: deferred; Ops: Dana: approved', status: 'proposed' }),
+]);
+cgView('chg-no-approval', 'A scheduled, implemented or closed change with no approved record is a warning (status without a recorded approval): the Approval records cell holds only what was written (here a deferred record, none and none)', [
+  cgC('c1', 'Move the nightly backup to 01:00.', { id: 'CHG-203', type: 'standard', affected: 'Backup schedule', plan: 'Change the start time.', approvals: 'Sam Patel: deferred', status: 'scheduled' }),
+  cgC('c2', 'Replace the wireless access points.', { id: 'CHG-202', type: 'standard', affected: 'Floor 1 wireless', plan: 'Swap after hours.', status: 'implemented', outcome: 'successful', result: 'Done.' }),
+  cgC('c3', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', status: 'proposed' }),
+]);
+cgView('chg-rejected-scheduled', 'A rejected record on a change whose status is scheduled is a warning; the same record on a proposed change is not', [
+  cgC('c1', 'Move the nightly backup to 01:00.', { id: 'CHG-203', type: 'standard', affected: 'Backup schedule', plan: 'Change the start time.', approvals: 'Sam Patel: approved; Lena Brandt: rejected', status: 'scheduled' }),
+  cgC('c2', 'Rename the staging servers.', { id: 'CHG-207', type: 'standard', affected: 'Staging servers', plan: 'Rename each server.', approvals: 'Sam Patel: rejected', status: 'proposed' }),
+]);
+cgView('chg-outcome-early', 'An outcome on a proposed change is a warning (an outcome too early): the chip and the result are drawn as written', [
+  cgC('c1', 'Retire the old file share.', { id: 'CHG-205', type: 'standard', affected: 'Old file share', plan: 'Copy the files.', approvals: 'Lena Brandt: deferred', status: 'proposed', outcome: 'successful', result: 'Written too early.' }),
+]);
+cgView('chg-closed-no-outcome', 'A closed change with no outcome is a warning: the Outcome cell is empty', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved', status: 'closed' }),
+]);
+cgView('chg-no-plan', 'A change with no plan is a warning: the Plan cell is empty', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', approvals: 'Dana Okoye: approved', status: 'approved' }),
+  cgC('c2', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+]);
+cgView('chg-no-affected', 'A change with no affected objects is a warning: the Affected cell is empty', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+  cgC('c2', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+]);
+cgView('chg-status-unknown', 'A status that is not one of the six words is an error (also Closed in capitals): the word is drawn as written in a grey chip and the change is counted in the first number of the caption only', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved', status: 'in progress' }),
+  cgC('c2', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', approvals: 'Dana Okoye: approved', status: 'Closed', outcome: 'successful' }),
+  cgC('c3', 'Retire the old file share.', { id: 'CHG-205', type: 'standard', affected: 'Old file share', plan: 'Copy the files.', status: 'proposed' }),
+]);
+cgView('chg-status-missing', 'A change with no status is accepted: the Status cell is blank and the change is counted in the first number of the caption only', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved' }),
+  cgC('c2', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+]);
+cgView('chg-outcome-unknown', 'An outcome that is not one of the four words is an error: the word is drawn as written in a grey chip with the result under it', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved', status: 'closed', outcome: 'great success', result: 'Everything worked.' }),
+]);
+cgView('chg-kind-unknown', 'A kind other than change is an error: the change is drawn like any other', [
+  cgC('c1', 'Upgrade the database server.', { kind: 'release', id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+  cgC('c2', 'Add a second mail relay.', { id: 'CHG-206', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+]);
+cgView('chg-kind-missing', 'A change with no kind is accepted: no diagnostic, it is drawn like any other change', [
+  el('c1', 'object', 'Upgrade the database server.', { def: { metadata: { x_chg: { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved', status: 'approved' } } } }),
+]);
+cgView('chg-duplicate-ids', 'Two changes with the same id text (compared ignoring capitals and spaces at both ends) are a warning: both are drawn as written', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+  cgC('c2', 'Add a second mail relay.', { id: ' chg-201 ', type: 'standard', affected: 'Mail relay', plan: 'Build the relay.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+]);
+cgView('chg-no-log', 'No log name is a warning while drafting and an error in a review: the band holds the note only', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', approvals: 'Dana Okoye: approved', status: 'approved' }),
+], { chg_note: 'Draft, not yet named.' });
+cgView('chg-empty', 'A log with no changes is a warning: the band and the table head are drawn and the caption is 0 changes (the only element is a note, which is unavoidable because a picture needs one element to belong to)', [el('n1', 'note', 'Nothing is written yet')]);
+const CG_LONG = 'The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards';
+cgView('chg-long-text', 'Long text wraps at spaces in every column (log name, note, id, change, note, type, affected, plan, criteria, met, approval person, status chip and outcome with its result) and a word wider than its column widens the column; rows grow and nothing is cut', [
+  cgC('c1', CG_LONG, { id: 'CHG-Antidisestablishmentarianism-0042', type: 'a change type with a long name that needs more than one line', affected: CG_LONG + '; Antidisestablishmentarianism-server-0042; Short', plan: CG_LONG, criteria: CG_LONG + '; Short item; Antidisestablishmentarianism-check-0042', met: CG_LONG.toUpperCase() + '; Antidisestablishmentarianism-extra-0042', approvals: 'The regional operations manager together with the head of the night shift: approved; Antidisestablishmentarianism-approver-0042: rejected', status: 'implemented', outcome: 'rolled back', result: CG_LONG, note: 'A long note under the change, written by the infrastructure team for the second quarter review.' }),
+  cgC('c2', 'Short change', { id: 'C-2', type: 'standard', affected: 'One', plan: 'Do it', criteria: 'Item', met: 'Item', approvals: 'Ana: approved', status: 'approved' }),
+], { chg_log: 'The cabling and scanner changes of the distribution centre, including the card terminals in the shops and the web checkout', chg_note: 'Written by the infrastructure team for the second quarter review. This note is long on purpose, so that it wraps in the band.' });
+cgView('chg-many', 'Fourteen changes with all six statuses and all four outcomes: the table grows downward row by row and the caption counts all of them', Array.from({ length: 14 }, (_, i) => cgC('c' + (i + 1), 'Change number ' + (i + 1), { id: 'CHG-' + (300 + i), type: i % 4 === 3 ? 'emergency' : 'standard', affected: 'System ' + (i % 5 + 1) + (i % 3 === 0 ? '; System ' + (i % 5 + 2) : ''), plan: 'Plan for change ' + (i + 1), criteria: 'Check A' + (i % 3 ? '; Check B' : ''), met: i % 2 ? 'Check A' : undefined, approvals: i % 6 === 0 ? 'Dana: approved; Sam: deferred' : 'Dana: approved', status: ['proposed', 'approved', 'scheduled', 'implemented', 'closed', 'cancelled'][i % 6], ...(i % 6 === 3 || i % 6 === 4 ? { outcome: ['successful', 'partial', 'failed', 'rolled back'][i % 4], result: 'Observed result ' + (i + 1) } : {}) })));
+cgView('chg-many-approvals', 'One change with six approval records (all three decisions, one person with a long name, one record split at the last colon): every record is on its own line and the row grows to hold them all', [
+  cgC('c1', 'Upgrade the database server.', { id: 'CHG-201', type: 'standard', affected: 'Orders database', plan: 'Apply the patch.', criteria: 'Backup restored in test', met: 'Backup restored in test', approvals: 'Dana Okoye: approved; Sam Patel: approved; Lena Brandt: deferred; Change board: night shift: rejected; The head of infrastructure and the regional operations manager: approved; Ana: deferred', status: 'scheduled' }),
+]);
+cgView('chg-note-element', 'A note element of the drawing stands to the right of the band and the table (the widest block sets the position)', [...CG_ROWS.slice(0, 2), el('n1', 'note', 'Reviewed with the service desk', { app: at(0, 0, 150, 60) })]);
+cgView('chg-dark', 'The log under the night theme: the band, the chips (white chip, coloured outline and dot), the criteria boxes with their ticks (a filled box takes the accent of the theme and the tick the surface colour), the empty boxes and the table cells keep their contrast', CG_ROWS); theme('night');

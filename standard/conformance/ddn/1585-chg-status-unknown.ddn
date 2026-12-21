@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Upgrade the database server."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-201"
+                type "standard"
+                affected "Orders database"
+                plan "Apply the patch."
+                approvals "Dana Okoye: approved"
+                status "in progress"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Add a second mail relay."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-206"
+                type "standard"
+                affected "Mail relay"
+                plan "Build the relay."
+                approvals "Dana Okoye: approved"
+                status "Closed"
+                outcome "successful"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Retire the old file share."
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-205"
+                type "standard"
+                affected "Old file share"
+                plan "Copy the files."
+                status "proposed"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "A status that is not one of the six words is an error (also Closed in capitals): the word is drawn as written in a grey chip and the change is counted in the first number of the caption only"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

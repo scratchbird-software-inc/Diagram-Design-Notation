@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-Antidisestablishmentarianism-0042"
+                type "a change type with a long name that needs more than one line"
+                affected "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards; Antidisestablishmentarianism-server-0042; Short"
+                plan "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+                criteria "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards; Short item; Antidisestablishmentarianism-check-0042"
+                met "THE WHOLE OF THE REGIONAL DISTRIBUTION CENTRE NEEDS A SECOND NETWORK CABLE RUN TO THE LOADING DOCK BEFORE THE WINTER SALE STARTS AND EVERY SCANNER HAS TO BE TESTED AGAIN AFTERWARDS; Antidisestablishmentarianism-extra-0042"
+                approvals "The regional operations manager together with the head of the night shift: approved; Antidisestablishmentarianism-approver-0042: rejected"
+                status "implemented"
+                outcome "rolled back"
+                result "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+                note "A long note under the change, written by the infrastructure team for the second quarter review."
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Short change"
+        metadata
+            x_chg
+                kind "change"
+                id "C-2"
+                type "standard"
+                affected "One"
+                plan "Do it"
+                criteria "Item"
+                met "Item"
+                approvals "Ana: approved"
+                status "approved"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every column (log name, note, id, change, note, type, affected, plan, criteria, met, approval person, status chip and outcome with its result) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+        projection
+            options
+                chg_log "The cabling and scanner changes of the distribution centre, including the card terminals in the shops and the web checkout"
+                chg_note "Written by the infrastructure team for the second quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

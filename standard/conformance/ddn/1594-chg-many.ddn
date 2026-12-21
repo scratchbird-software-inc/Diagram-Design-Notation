@@ -1,0 +1,267 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Change number 1"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-300"
+                type "standard"
+                affected "System 1; System 2"
+                plan "Plan for change 1"
+                criteria "Check A"
+                approvals "Dana: approved; Sam: deferred"
+                status "proposed"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Change number 2"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-301"
+                type "standard"
+                affected "System 2"
+                plan "Plan for change 2"
+                criteria "Check A; Check B"
+                met "Check A"
+                approvals "Dana: approved"
+                status "approved"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Change number 3"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-302"
+                type "standard"
+                affected "System 3"
+                plan "Plan for change 3"
+                criteria "Check A; Check B"
+                approvals "Dana: approved"
+                status "scheduled"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Change number 4"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-303"
+                type "emergency"
+                affected "System 4; System 5"
+                plan "Plan for change 4"
+                criteria "Check A"
+                met "Check A"
+                approvals "Dana: approved"
+                status "implemented"
+                outcome "rolled back"
+                result "Observed result 4"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        title "Change number 5"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-304"
+                type "standard"
+                affected "System 5"
+                plan "Plan for change 5"
+                criteria "Check A; Check B"
+                approvals "Dana: approved"
+                status "closed"
+                outcome "successful"
+                result "Observed result 5"
+
+element "conf::c6" as "object"
+    with
+        id "conf::c6"
+        title "Change number 6"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-305"
+                type "standard"
+                affected "System 1"
+                plan "Plan for change 6"
+                criteria "Check A; Check B"
+                met "Check A"
+                approvals "Dana: approved"
+                status "cancelled"
+
+element "conf::c7" as "object"
+    with
+        id "conf::c7"
+        title "Change number 7"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-306"
+                type "standard"
+                affected "System 2; System 3"
+                plan "Plan for change 7"
+                criteria "Check A"
+                approvals "Dana: approved; Sam: deferred"
+                status "proposed"
+
+element "conf::c8" as "object"
+    with
+        id "conf::c8"
+        title "Change number 8"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-307"
+                type "emergency"
+                affected "System 3"
+                plan "Plan for change 8"
+                criteria "Check A; Check B"
+                met "Check A"
+                approvals "Dana: approved"
+                status "approved"
+
+element "conf::c9" as "object"
+    with
+        id "conf::c9"
+        title "Change number 9"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-308"
+                type "standard"
+                affected "System 4"
+                plan "Plan for change 9"
+                criteria "Check A; Check B"
+                approvals "Dana: approved"
+                status "scheduled"
+
+element "conf::c10" as "object"
+    with
+        id "conf::c10"
+        title "Change number 10"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-309"
+                type "standard"
+                affected "System 5; System 6"
+                plan "Plan for change 10"
+                criteria "Check A"
+                met "Check A"
+                approvals "Dana: approved"
+                status "implemented"
+                outcome "partial"
+                result "Observed result 10"
+
+element "conf::c11" as "object"
+    with
+        id "conf::c11"
+        title "Change number 11"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-310"
+                type "standard"
+                affected "System 1"
+                plan "Plan for change 11"
+                criteria "Check A; Check B"
+                approvals "Dana: approved"
+                status "closed"
+                outcome "failed"
+                result "Observed result 11"
+
+element "conf::c12" as "object"
+    with
+        id "conf::c12"
+        title "Change number 12"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-311"
+                type "emergency"
+                affected "System 2"
+                plan "Plan for change 12"
+                criteria "Check A; Check B"
+                met "Check A"
+                approvals "Dana: approved"
+                status "cancelled"
+
+element "conf::c13" as "object"
+    with
+        id "conf::c13"
+        title "Change number 13"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-312"
+                type "standard"
+                affected "System 3; System 4"
+                plan "Plan for change 13"
+                criteria "Check A"
+                approvals "Dana: approved; Sam: deferred"
+                status "proposed"
+
+element "conf::c14" as "object"
+    with
+        id "conf::c14"
+        title "Change number 14"
+        metadata
+            x_chg
+                kind "change"
+                id "CHG-313"
+                type "standard"
+                affected "System 4"
+                plan "Plan for change 14"
+                criteria "Check A; Check B"
+                met "Check A"
+                approvals "Dana: approved"
+                status "approved"
+
+view "view" as "chg.log@1"
+    with
+        id "view"
+        title "Fourteen changes with all six statuses and all four outcomes: the table grows downward row by row and the caption counts all of them"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::c8"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::c10"
+                item
+                    id "conf::c11"
+                item
+                    id "conf::c12"
+                item
+                    id "conf::c13"
+                item
+                    id "conf::c14"
+        projection
+            options
+                chg_log "Production changes, week 51"
+                chg_note "Approvals here are only records of what people wrote. This log does not approve or schedule anything."
+        background
+            color "#ffffff"

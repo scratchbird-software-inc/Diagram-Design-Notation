@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1569,
+ "count": 1597,
  "cases": [
   {
    "name": "001-card-short",
@@ -12564,6 +12564,230 @@
     "rendering-monitoring"
    ],
    "items": 21
+  },
+  {
+   "name": "1570-chg-full",
+   "title": "A full log: the band with the log name and the note, eight changes across all six statuses and all four outcomes, criteria ticked and empty with their tallies, approval records with all three decisions, affected lists, results and the caption",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1571-chg-worked",
+   "title": "The worked example of the chapter: three changes with a ticked and an empty criterion box, an approval record with its chip, a status chip and an outcome with its result, and the caption",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1572-chg-no-criteria",
+   "title": "A change with no criteria: the Review criteria cell is empty and no tally is drawn; a change with criteria has its tally",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1573-chg-all-met",
+   "title": "A change with every criterion met: all boxes are filled with a tick and the tally is 3 of 3; nothing says that the change was good",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1574-chg-met-extra",
+   "title": "A met item that matches no criterion is a warning: it is drawn on its own line after the criteria with a filled ticked box and the words (not in criteria); it is not counted in the tally",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1575-chg-criteria-case",
+   "title": "Items written in other capitals and with spaces at both ends (  SIGNAL SURVEY PASSED , guest network works) match the criteria: no diagnostic, the criteria are drawn as written in criteria",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1576-chg-approval-no-colon",
+   "title": "An approval record with no colon is an error: it is drawn as written, without a chip; the record that parses has its chip",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1577-chg-decision-unknown",
+   "title": "A decision that is not approved, rejected or deferred is an error (also approved in capitals): the word is drawn as written in a grey chip",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1578-chg-who-colon",
+   "title": "A Who text with a colon is split at the last colon: Change board: night shift is the person and deferred the decision",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1579-chg-no-approval",
+   "title": "A scheduled, implemented or closed change with no approved record is a warning (status without a recorded approval): the Approval records cell holds only what was written (here a deferred record, none and none)",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1580-chg-rejected-scheduled",
+   "title": "A rejected record on a change whose status is scheduled is a warning; the same record on a proposed change is not",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1581-chg-outcome-early",
+   "title": "An outcome on a proposed change is a warning (an outcome too early): the chip and the result are drawn as written",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1582-chg-closed-no-outcome",
+   "title": "A closed change with no outcome is a warning: the Outcome cell is empty",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1583-chg-no-plan",
+   "title": "A change with no plan is a warning: the Plan cell is empty",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1584-chg-no-affected",
+   "title": "A change with no affected objects is a warning: the Affected cell is empty",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1585-chg-status-unknown",
+   "title": "A status that is not one of the six words is an error (also Closed in capitals): the word is drawn as written in a grey chip and the change is counted in the first number of the caption only",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1586-chg-status-missing",
+   "title": "A change with no status is accepted: the Status cell is blank and the change is counted in the first number of the caption only",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1587-chg-outcome-unknown",
+   "title": "An outcome that is not one of the four words is an error: the word is drawn as written in a grey chip with the result under it",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1588-chg-kind-unknown",
+   "title": "A kind other than change is an error: the change is drawn like any other",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1589-chg-kind-missing",
+   "title": "A change with no kind is accepted: no diagnostic, it is drawn like any other change",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1590-chg-duplicate-ids",
+   "title": "Two changes with the same id text (compared ignoring capitals and spaces at both ends) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1591-chg-no-log",
+   "title": "No log name is a warning while drafting and an error in a review: the band holds the note only",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1592-chg-empty",
+   "title": "A log with no changes is a warning: the band and the table head are drawn and the caption is 0 changes (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1593-chg-long-text",
+   "title": "Long text wraps at spaces in every column (log name, note, id, change, note, type, affected, plan, criteria, met, approval person, status chip and outcome with its result) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1594-chg-many",
+   "title": "Fourteen changes with all six statuses and all four outcomes: the table grows downward row by row and the caption counts all of them",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 18
+  },
+  {
+   "name": "1595-chg-many-approvals",
+   "title": "One change with six approval records (all three decisions, one person with a long name, one record split at the last colon): every record is on its own line and the row grows to hold them all",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1596-chg-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the table (the widest block sets the position)",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1597-chg-dark",
+   "title": "The log under the night theme: the band, the chips (white chip, coloured outline and dot), the criteria boxes with their ticks (a filled box takes the accent of the theme and the tick the surface colour), the empty boxes and the table cells keep their contrast",
+   "rules": [
+    "rendering-change-enablement"
+   ],
+   "items": 12
   }
  ]
 }
