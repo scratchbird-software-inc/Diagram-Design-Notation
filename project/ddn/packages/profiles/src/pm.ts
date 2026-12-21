@@ -8,7 +8,7 @@ export const PM_KINDS = ['event', 'factor', 'action'] as const;
 export const PM_STATUSES = ['open', 'in progress', 'done', 'dropped'] as const;
 export interface PmInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly time?: unknown; readonly source?: unknown; readonly category?: unknown; readonly evidence?: unknown; readonly owner?: unknown; readonly due?: unknown; readonly status?: unknown; readonly addresses?: unknown; readonly note?: unknown }
 export type PmCode = 'DDN-PM-TITLE' | 'DDN-PM-KIND' | 'DDN-PM-STATUS' | 'DDN-PM-ADDRESS' | 'DDN-PM-UNADDRESSED' | 'DDN-PM-ACTION' | 'DDN-PM-DONE' | 'DDN-PM-EVIDENCE' | 'DDN-PM-TIME' | 'DDN-PM-DUPLICATE' | 'DDN-PM-EMPTY';
-/** `incomplete` marks something that is only missing (the title): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
+/** `incomplete` marks something that is only missing (the title, a kind): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface PmIssue { readonly code: PmCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 export interface PmEvent { readonly key: string; readonly title: string; readonly time: string; readonly source: string; readonly note: string }
 export interface PmFactor { readonly key: string; readonly number: number; readonly title: string; readonly category: string; readonly evidence: string; readonly note: string }
@@ -39,7 +39,7 @@ export function computePm(inputs: readonly PmInput[], title: unknown): PmResult 
             factors.push({ key: s.key, number: factors.length + 1, title: t, category: clean(s.category), evidence: clean(s.evidence), note: clean(s.note) });
             if (!clean(s.evidence)) issues.push({ code: 'DDN-PM-EVIDENCE', message: 'This factor has no evidence', key: s.key });
         } else if (kind === 'action') raw.push(s);
-        else { others.push({ key: s.key, title: t, kind }); issues.push({ code: 'DDN-PM-KIND', message: kind ? `The kind "${kind}" is not one of event, factor, action` : 'This element has no kind (event, factor or action)', key: s.key, error: true }); }
+        else { others.push({ key: s.key, title: t, kind }); issues.push(kind ? { code: 'DDN-PM-KIND', message: `The kind "${kind}" is not one of event, factor, action`, key: s.key, error: true } : { code: 'DDN-PM-KIND', message: 'This element has no kind: write x_pm.kind event, factor or action', key: s.key, incomplete: true }); }
     }
     // An address matches the first factor with the same title.
     const byTitle = new Map<string, number>();

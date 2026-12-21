@@ -16,7 +16,7 @@ The catalogue entry includes "Postmortem timeline, contributing factors, impact,
 | `object` element with `x_pm.kind event` | An **event**: one row of the Timeline, in the order written |
 | `object` element with `x_pm.kind factor` | A **factor**: one card of Contributing factors, numbered F1, F2, ... in the order written |
 | `object` element with `x_pm.kind action` | An **action**: one row of the table of Follow-up actions, numbered A1, A2, ... in the order written |
-| `object` element with no kind or another kind | Listed under a last heading, **Kind missing or unknown** (an error) |
+| `object` element with no kind or another kind | Listed under a last heading, **Kind missing or unknown** (an unknown kind is an error; a missing kind is a warning while drafting and an error in a review) |
 | `note` | A note of the drawing. It stands to the right. It is not an entry |
 
 No role was added and the profile has no relation. Entries of one kind keep the order in which they are written; the three kinds are grouped into their own sections wherever they stand in the file.
@@ -37,7 +37,7 @@ On an entry (`metadata.x_pm`), all optional, all text as written except where a 
 
 | Field | On | Meaning |
 |---|---|---|
-| `kind` | all | `event`, `factor` or `action`. Missing or any other word is an error |
+| `kind` | all | `event`, `factor` or `action`. Any other word is an error; a missing kind is a warning while drafting and an error in a review |
 | `time` | event | When it happened, as written (never parsed; may be a clock time, a date, "day 2"). Drawn in the left column |
 | `source` | event | Where the observation comes from, as written. Drawn under the event after the word `Source:` |
 | `category` | factor | A label as written (optional). Drawn above the factor in small bold type |
@@ -72,7 +72,7 @@ The factor numbers (F1, F2, ... in the order written), the action numbers (A1, A
 | Code | When |
 |---|---|
 | `DDN-PM-TITLE` | No `pm_title`: a warning while drafting, an error in a review |
-| `DDN-PM-KIND` | A missing or unknown kind: an error |
+| `DDN-PM-KIND` | An unknown kind: an error. A missing kind: a warning while drafting, an error in a review |
 | `DDN-PM-STATUS` | An unknown status word: an error |
 | `DDN-PM-ADDRESS` | An `addresses` item that matches no factor: an error |
 | `DDN-PM-UNADDRESSED` | A factor that no action addresses (factor with no follow-up action): a warning. The warning is about the record only |
