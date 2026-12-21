@@ -11,8 +11,8 @@ const { completeProfileIds } = await load('profiles');
 const { projectSnapshot, availableProjectionProfiles } = await load('presentation');
 const { resolveProperties } = await load('defaults');
 test('complete profile fixtures and presentation routing exactly cover the adopted152 identities', () => {
-    assert.equal(completeProfileIds.length, 211);
-    assert.equal(new Set(allFixtureProfiles).size, 211);
+    assert.equal(completeProfileIds.length, 212);
+    assert.equal(new Set(allFixtureProfiles).size, 212);
     assert.deepEqual([...allFixtureProfiles].sort(), [...completeProfileIds].sort());
     assert.deepEqual([...availableProjectionProfiles].sort(), [...completeProfileIds].sort());
 });

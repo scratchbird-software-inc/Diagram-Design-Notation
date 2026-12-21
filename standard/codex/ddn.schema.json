@@ -12266,6 +12266,25 @@
         },
         "req_note": {
           "$ref": "#/$defs/text"
+        },
+        "mon_board": {
+          "$ref": "#/$defs/text"
+        },
+        "mon_asof": {
+          "$ref": "#/$defs/text"
+        },
+        "mon_stale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "mon_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12703,6 +12722,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "mon.board@1",
             "req.board@1",
             "pm.record@1",
             "rrp.plan@1",
@@ -43647,6 +43667,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "mon.board@1",
             "req.board@1",
             "pm.record@1",
             "rrp.plan@1",
@@ -45083,6 +45104,33 @@
                 "req_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07028",
+                  "x-ddn-storage": "authored"
+                },
+                "mon_board": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07029",
+                  "x-ddn-storage": "authored"
+                },
+                "mon_asof": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07030",
+                  "x-ddn-storage": "authored"
+                },
+                "mon_stale": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/number"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07031",
+                  "x-ddn-storage": "authored"
+                },
+                "mon_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07032",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48737,6 +48785,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "mon.board@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_mon.board@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56496,6 +56583,33 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07028",
                   "x-ddn-storage": "authored"
+                },
+                "mon_board": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07029",
+                  "x-ddn-storage": "authored"
+                },
+                "mon_asof": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07030",
+                  "x-ddn-storage": "authored"
+                },
+                "mon_stale": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/number"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07031",
+                  "x-ddn-storage": "authored"
+                },
+                "mon_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07032",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -64094,6 +64208,9 @@
         },
         "x_req": {
           "$ref": "#/$defs/meta_x_req_object"
+        },
+        "x_mon": {
+          "$ref": "#/$defs/meta_x_mon_object"
         }
       },
       "required": [],
@@ -65248,6 +65365,9 @@
         },
         "x_req": {
           "$ref": "#/$defs/partial_meta_x_req_object"
+        },
+        "x_mon": {
+          "$ref": "#/$defs/partial_meta_x_mon_object"
         }
       },
       "required": [],
@@ -237011,6 +237131,263 @@
         "note": {
           "type": "string",
           "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_mon.board@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "mon_board": {
+          "$ref": "#/$defs/text"
+        },
+        "mon_asof": {
+          "$ref": "#/$defs/text"
+        },
+        "mon_stale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "mon_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_mon_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bad": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "age": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "warn": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "crit": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_mon_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bad": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "age": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "warn": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "crit": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
         }
       },
       "additionalProperties": false

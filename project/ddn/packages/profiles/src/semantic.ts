@@ -34,6 +34,7 @@ import { computeAir } from './air.js';
 import { computeRrp } from './rrp.js';
 import { computePm } from './pm.js';
 import { computeReq } from './req.js';
+import { computeMon } from './mon.js';
 import { computeCte } from './cte.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
@@ -644,6 +645,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         // The record name and the stages (warnings while drafting, errors in a review), too few or repeated stages, an unknown kind and a stage that is not one of the stages (errors); a missing stage, a provided item that matches no needs item, a request at the last stage with information outstanding or no evidence, a request with no owner, an id written twice and an empty record are warnings (the checks are in req.ts). A missing kind is accepted. Nothing here provisions, fulfils or decides anything, and nothing measures age or service levels.
         const found = computeReq(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_req')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, id: x.id, requester: x.requester, owner: x.owner, needs: x.needs, provided: x.provided, stage: x.stage, evidence: x.evidence, note: x.note }; }),
             getPath(view.record, 'projection.options.req_board'), getPath(view.record, 'projection.options.req_stages'));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'mon.board@1') {
+        // The snapshot name and the as-of moment (warnings while drafting, errors in a review), an unknown kind, a number that is not finite or a negative age, a mon_stale that is not above 0, warn and crit on the wrong sides of each other, a bad word that is not above or below, min not below max and an unknown severity (errors); a source with no value, an event whose source matches no source title, a source title written twice and an empty snapshot are warnings (the checks are in mon.ts). A missing kind is accepted as a source. Nothing here ingests, alerts or says that anything is healthy.
+        const found = computeMon(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_mon')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, value: x.value, unit: x.unit, age: x.age, observed: x.observed, warn: x.warn, crit: x.crit, bad: x.bad, min: x.min, max: x.max, note: x.note, time: x.time, source: x.source, severity: x.severity }; }),
+            getPath(view.record, 'projection.options.mon_board'), getPath(view.record, 'projection.options.mon_asof'), getPath(view.record, 'projection.options.mon_stale'));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
