@@ -12224,6 +12224,15 @@
         },
         "air_note": {
           "$ref": "#/$defs/text"
+        },
+        "cte_map": {
+          "$ref": "#/$defs/text"
+        },
+        "cte_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "cte_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12661,6 +12670,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "cte.map@1",
             "air.risk@1",
             "csf.profile@1",
             "tm.model@1",
@@ -43601,6 +43611,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "cte.map@1",
             "air.risk@1",
             "csf.profile@1",
             "tm.model@1",
@@ -44963,6 +44974,21 @@
                 "air_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07014",
+                  "x-ddn-storage": "authored"
+                },
+                "cte_map": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07015",
+                  "x-ddn-storage": "authored"
+                },
+                "cte_scope": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07016",
+                  "x-ddn-storage": "authored"
+                },
+                "cte_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07017",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48617,6 +48643,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "cte.map@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_cte.map@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56149,6 +56214,21 @@
                 "air_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07014",
+                  "x-ddn-storage": "authored"
+                },
+                "cte_map": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07015",
+                  "x-ddn-storage": "authored"
+                },
+                "cte_scope": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07016",
+                  "x-ddn-storage": "authored"
+                },
+                "cte_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07017",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -63736,6 +63816,9 @@
         },
         "x_air": {
           "$ref": "#/$defs/meta_x_air_item"
+        },
+        "x_cte": {
+          "$ref": "#/$defs/meta_x_cte_item"
         }
       },
       "required": [],
@@ -64878,6 +64961,9 @@
         },
         "x_air": {
           "$ref": "#/$defs/partial_meta_x_air_item"
+        },
+        "x_cte": {
+          "$ref": "#/$defs/partial_meta_x_cte_item"
         }
       },
       "required": [],
@@ -197291,6 +197377,9 @@
         },
         "x_dd": {
           "$ref": "#/$defs/meta_x_dd_arrow"
+        },
+        "x_cte": {
+          "$ref": "#/$defs/meta_x_cte_mapping"
         }
       },
       "required": [],
@@ -197325,6 +197414,9 @@
         },
         "x_dd": {
           "$ref": "#/$defs/partial_meta_x_dd_arrow"
+        },
+        "x_cte": {
+          "$ref": "#/$defs/partial_meta_x_cte_mapping"
         }
       },
       "required": [],
@@ -236082,6 +236174,150 @@
           "minLength": 1
         },
         "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_cte.map@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "cte_map": {
+          "$ref": "#/$defs/text"
+        },
+        "cte_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "cte_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_cte_item": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_cte_item": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_cte_mapping": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_cte_mapping": {
+      "type": "object",
+      "properties": {
+        "coverage": {
           "type": "string",
           "minLength": 1
         }

@@ -573361,5 +573361,424 @@
     ],
     "derivation": [],
     "nested_children": {}
+  },
+  "cte.map@1": {
+    "id": "cte.map@1",
+    "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
+    "decision": "GO-PRESERVE-OPEN",
+    "scope": "Control-to-evidence map (initial pack): one record of the controls (or claims) an organisation says it meets, the pieces of evidence it holds and which evidence is offered for which control. A header band holds the name of the map, its scope and a note. Two columns stand under it: the controls stacked on the left and the evidence items stacked on the right, each a card (the id and title in bold, then labelled lines for the fields written; a control card also carries the review word as a chip with a coloured outline and dot). A mapping is a straight arrow from a control card to an evidence item, read \"is evidenced by\", with a small number badge; a numbered list under the caption gives each mapping as \"n. control evidenced by evidence (coverage)\". A caption gives \"c controls, e evidence items, m mappings\" and the review counts. It records what the author wrote: it never certifies compliance, never says that evidence is sufficient, never treats one mapping as proof that two controls or frameworks are equivalent and never evaluates the evidence itself.",
+    "projection": "graph",
+    "diagram_families": [
+      "Control-to-evidence map"
+    ],
+    "method": "MT01",
+    "workarea": "WA01",
+    "may_be_embedded_in_native_workarea": true,
+    "view_contracts": [
+      "VW05"
+    ],
+    "catalogue": [
+      "C107"
+    ],
+    "related_catalogue": [],
+    "open_modules": [
+      "AP01",
+      "AP02",
+      "AP03",
+      "AP04",
+      "AP05",
+      "AP09"
+    ],
+    "closed_optional_modules": [
+      "AP11",
+      "AP12",
+      "AP13",
+      "AP14"
+    ],
+    "edition": "OPEN standalone; CLOSED adds shared services only",
+    "inherits": null,
+    "runtime_rebadge": null,
+    "primary_palette": [
+      "object"
+    ],
+    "context_roles": [
+      "note"
+    ],
+    "palette_interpretation": "Guided creation roles plus explicitly selected context",
+    "relation_roles": [
+      "sysml.trace"
+    ],
+    "relation_endpoint_contracts": [
+      {
+        "profile": "cte.map@1",
+        "role": "sysml.trace",
+        "source_roles": [
+          "object"
+        ],
+        "target_roles": [
+          "object"
+        ],
+        "source_selectors": [
+          "object"
+        ],
+        "target_selectors": [
+          "object"
+        ],
+        "member_endpoints": false,
+        "self_allowed": true,
+        "canonical_pattern": "RL16",
+        "canonical_direction": "same",
+        "further_restrictions": "Profile semantic rules and member/metadata-owner checks apply after registry checks."
+      }
+    ],
+    "element_bindings": {
+      "object": "EL07",
+      "note": "EL30"
+    },
+    "relation_bindings": {
+      "sysml.trace": {
+        "pattern": "RL16",
+        "direction": "same"
+      }
+    },
+    "element_footprint": [
+      "EL07",
+      "EL30"
+    ],
+    "relation_footprint": [
+      "RL16"
+    ],
+    "metadata_editor_fields": [
+      "x_cte"
+    ],
+    "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+    "permitted_projection_properties": [
+      "kind",
+      "profile",
+      "inputs",
+      "analysis_budget",
+      "traces",
+      "iso",
+      "depth"
+    ],
+    "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
+    "standard_overrides": {
+      "projection.kind": "graph",
+      "projection.profile": "cte.map@1"
+    },
+    "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
+    "profile_rules": [
+      "The view options (all text) are cte_map (the name of the map as written; required), cte_scope (the system or period covered, as written; optional) and cte_note (optional). All three are prefixed so that they cannot be mistaken for another profile's options (scale and others are used elsewhere). A control is an element with the role object and x_cte.kind control (a missing kind is accepted as control): the title is the control or claim statement; x_cte.id is the identifier as written (for example AC-2; never validated or matched to any framework), x_cte.version, x_cte.scope and x_cte.owner (the responsible role) are text as written, x_cte.review is one of the fixed lowercase words draft, in review, reviewed, rejected (missing is allowed and drawn blank) and x_cte.note is an optional note. An evidence item is an element with the role object and x_cte.kind evidence: the title is the name of the evidence; x_cte.id, x_cte.version, x_cte.date (never parsed), x_cte.source (where it is kept), x_cte.owner and x_cte.note are text as written. Elements with the role note stand to the right.",
+      "A mapping is a connect with the relation role sysml.trace written from a CONTROL to an EVIDENCE item, and is read \"the control is evidenced by the evidence item\" (the arrow points at the evidence). The optional x_cte.coverage on the mapping is text as written (for example partial: staging only); it is drawn in the list under the diagram and never interpreted. Mappings are processed in the order written and numbered 1, 2, 3 in that order; a mapping that is not from a control to an evidence item, or that joins an element to itself, is not drawn and not counted (DDN-CTE-LINK); a mapping written twice is drawn and counted once. Under the header band the two columns are headed Controls and Evidence; the cards stand in the order written. Lines run from the right edge of a control card to the left edge of an evidence card and may cross; the number on each line and the numbered list tell the mappings apart. Every card and row grows to hold every word.",
+      "The only derived values are the badge numbers and the caption \"c controls, e evidence items, m mappings\" followed, when at least one control has a review word, by \"r reviewed, i in review, d draft, x rejected\" (a count of zero is left out; the singular control, evidence item and mapping for 1). There is no score, percentage, coverage claim or complete statement, and no diagnostic about the number of controls or evidence items or about coverage of any framework.",
+      "DDN-CTE-MAP: no cte_map is a warning while drafting and an error in a review. DDN-CTE-KIND (error): an unknown x_cte.kind. DDN-CTE-REVIEW (error): a review word that is not draft, in review, reviewed or rejected (a missing word is allowed). DDN-CTE-LINK (error): a mapping from an element that is not a control, to an element that is not an evidence item, or from an element to itself. DDN-CTE-UNMAPPED (warning): a control with no evidence (control without evidence; the warning is only about the record, never a compliance statement). DDN-CTE-UNUSED (warning): an evidence item mapped to no control. DDN-CTE-REVIEWED (warning): a control with review reviewed and no evidence (reviewed without evidence). DDN-CTE-DUPLICATE (warning): two controls or two evidence items with the same id text (ignoring capital letters and extra spaces), or the same mapping written twice. DDN-CTE-EMPTY (warning): no controls. Not in version 1: certification, legal sufficiency claims, equivalence mapping between frameworks (a mapping is only control to evidence in one record), evidence storage or hashing, collection automation, freshness or expiry calculation, scoring, approvals as authority."
+    ],
+    "baseline_declared_validation": [
+      "a map name is written (DDN-CTE-MAP: a warning while drafting, an error in a review)",
+      "kind is control or evidence (DDN-CTE-KIND: an error)",
+      "the review word is draft, in review, reviewed or rejected (DDN-CTE-REVIEW: an error; missing is allowed)",
+      "a mapping goes from a control to an evidence item and not from an element to itself (DDN-CTE-LINK: an error)",
+      "a control has evidence (warning DDN-CTE-UNMAPPED); a reviewed control has evidence (warning DDN-CTE-REVIEWED)",
+      "an evidence item is mapped to a control (warning DDN-CTE-UNUSED)",
+      "no id written twice among controls or among evidence items and no mapping written twice (warning DDN-CTE-DUPLICATE)",
+      "at least one control (warning DDN-CTE-EMPTY)",
+      "existing core contracts"
+    ],
+    "baseline_declared_exclusions": [
+      "certification",
+      "legal sufficiency claims",
+      "equivalence mapping between frameworks (a mapping is only control to evidence in one record)",
+      "evidence storage or hashing",
+      "collection automation",
+      "freshness or expiry calculation",
+      "scoring",
+      "approvals as authority",
+      "claiming that a control is met, that evidence is sufficient or that the map is complete"
+    ],
+    "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
+    "designer_commands": [
+      "Write the map name in the view as cte_map (and cte_scope and cte_note if they apply); create one object for each control (x_cte.kind control, with id, version, scope, owner and review) and one object for each evidence item (x_cte.kind evidence, with id, version, date, source and owner), in the order you want them shown; connect each control to the evidence offered for it with a sysml.trace relation (and x_cte.coverage if you want to say how much it covers)."
+    ],
+    "viewer_commands": [
+      "load and verify",
+      "render",
+      "pan/zoom/navigate",
+      "inspect source and diagnostics",
+      "receive supplied revisioned updates",
+      "export supported local snapshot"
+    ],
+    "viewer_editing": false,
+    "projection_operation": "Create typed nodes/member ports and role-scoped connectors; select graph layout; retain legal frames/routes/placements.",
+    "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+    "renderer": "ddn-interaction.js \u2192 ddn-render.js + ddn-shapes.js",
+    "algorithm_sources": [
+      "evidence/source/notation/runtime/ddn-profiles.js",
+      "evidence/source/notation/runtime/ddn-profile-quality.js",
+      "evidence/source/notation/runtime/ddn-contracts.js",
+      "evidence/source/notation/runtime/ddn-engine.js",
+      "evidence/source/notation/runtime/ddn-layout.js",
+      "evidence/source/notation/runtime/ddn-render.js"
+    ],
+    "source_conditions": [],
+    "baseline_observed": {
+      "suites": [
+        "cte"
+      ],
+      "renders": 0,
+      "placeholder_renders": 0,
+      "kinds": [
+        "object"
+      ],
+      "relations": [
+        "sysml.trace"
+      ],
+      "object_properties": [
+        "x_cte"
+      ],
+      "field_properties": [],
+      "port_properties": [],
+      "relation_properties": [
+        "x_cte"
+      ],
+      "diagnostics": [
+        "DDN-CTE-MAP",
+        "DDN-CTE-KIND",
+        "DDN-CTE-REVIEW",
+        "DDN-CTE-LINK",
+        "DDN-CTE-UNMAPPED",
+        "DDN-CTE-UNUSED",
+        "DDN-CTE-REVIEWED",
+        "DDN-CTE-DUPLICATE",
+        "DDN-CTE-EMPTY"
+      ]
+    },
+    "witness": "examples/cte-v1/witness.json",
+    "example_entry": "examples/cte-v1/cte.ddn",
+    "example_files": [
+      "examples/cte-v1/cte.ddn"
+    ],
+    "regression_suites": [
+      {
+        "suite": "cte",
+        "source": "project/tests/ddn/verification/cte.test.mjs",
+        "tests": []
+      }
+    ],
+    "acceptance_requirements": [
+      "Replay baseline witness with matching profile, no placeholder and valid source IDs.",
+      "Preserve this profile's declared rules, algorithms, limits and negative suite results.",
+      "Verify omitted defaults and file > CSS > standard precedence without cross-profile leakage.",
+      "Keep viewer read-only; designer source mutations are undoable and revisioned.",
+      "Permit unfinished drafts; require profile completion checks before acceptance.",
+      "Maintain source/occurrence/contributor identity through edits, render and snapshot.",
+      "Reject invalid role/member endpoints and invalid metadata owners/types.",
+      "Preserve deterministic ordering, numeric plans and explicit unknown/missing states.",
+      "Apply publication font/extent/overflow checks and revision provenance."
+    ],
+    "output_contract": "common-contract.md#outputs-and-edition-boundary",
+    "implementation_state": "Added 2026-12 (catalogue C107, control-to-evidence mapping): profile contract, x_cte metadata on controls, evidence items and mappings, the cte_map, cte_scope and cte_note options, the header band, the two columns of cards with review chips, the mapping lines with badges and the numbered list, and the caption counts.",
+    "baseline_path_base": "../2026-10-profile-contracts/",
+    "projection_schema": "profile_cte.map@1",
+    "defaults": {},
+    "property_bindings": [
+      "P00002",
+      "P00009",
+      "P00015",
+      "P00021",
+      "P00027",
+      "P00033",
+      "P00039",
+      "P00046",
+      "P00049",
+      "P00064",
+      "P00065",
+      "P00066",
+      "P00067",
+      "P00068",
+      "P00069",
+      "P00070",
+      "P00071",
+      "P00072",
+      "P00073",
+      "P00074",
+      "P00075",
+      "P00076",
+      "P00077",
+      "P00078",
+      "P00079",
+      "P00080",
+      "P00081",
+      "P00082",
+      "P00083",
+      "P00084",
+      "P00085",
+      "P00086",
+      "P00087",
+      "P00088",
+      "P00089",
+      "P00156",
+      "P00161",
+      "P00166",
+      "P00171",
+      "P00176",
+      "P00181",
+      "P00186",
+      "P00191",
+      "P00196",
+      "P00201",
+      "P00206",
+      "P00211",
+      "P00216",
+      "P00221",
+      "P00226",
+      "P00231",
+      "P00236",
+      "P00241",
+      "P00246",
+      "P00251",
+      "P00256",
+      "P00261",
+      "P00267",
+      "P00273",
+      "P00279",
+      "P00285",
+      "P00291",
+      "P00297",
+      "P00303",
+      "P00309",
+      "P00315",
+      "P00321",
+      "P00327",
+      "P00333",
+      "P00339",
+      "P00345",
+      "P00351",
+      "P00357",
+      "P00363",
+      "P00369",
+      "P00375",
+      "P00381",
+      "P00387",
+      "P00389",
+      "P00391",
+      "P00393",
+      "P00395",
+      "P00397",
+      "P00399",
+      "P00401",
+      "P00403",
+      "P00405",
+      "P00407",
+      "P00409",
+      "P00411",
+      "P00413",
+      "P00415",
+      "P00417",
+      "P00419",
+      "P00421",
+      "P00423",
+      "P00425",
+      "P00497",
+      "P00498",
+      "P00502",
+      "P00507",
+      "P00508",
+      "P00509",
+      "P00510",
+      "P00511",
+      "P00512",
+      "P00513",
+      "P00514",
+      "P00518",
+      "P00520",
+      "P00523",
+      "P00539",
+      "P00545",
+      "P00546",
+      "P00551",
+      "P00552",
+      "P00559",
+      "P00570",
+      "P00571",
+      "P00572",
+      "P00573",
+      "P00574",
+      "P00575",
+      "P00576",
+      "P00591",
+      "P00592",
+      "P00593",
+      "P00594",
+      "P00595",
+      "P00596",
+      "P00597",
+      "P00598",
+      "P00599",
+      "P00600",
+      "P00601",
+      "P00602",
+      "P00603",
+      "P00604",
+      "P00605",
+      "P00606",
+      "P00607",
+      "P00608",
+      "P00609",
+      "P00610",
+      "P00611",
+      "P00612",
+      "P00613",
+      "P00614",
+      "P00615",
+      "P00616",
+      "P00617",
+      "P00618",
+      "P00619",
+      "P00620",
+      "P00621",
+      "P00622",
+      "P00623",
+      "P00624",
+      "P00625",
+      "P00626",
+      "P00627",
+      "P00628",
+      "P00629",
+      "P00630",
+      "P00631",
+      "P00632",
+      "P00633",
+      "P00634",
+      "P00635",
+      "P00636",
+      "P00687",
+      "P00691",
+      "P00693",
+      "P00696",
+      "P00701",
+      "P00702",
+      "P00703",
+      "P00704",
+      "P00705",
+      "P00706",
+      "P00707",
+      "P00708",
+      "P00709"
+    ],
+    "element_contracts": {
+      "object": "kind_object",
+      "note": "kind_note"
+    },
+    "relation_contracts": {
+      "sysml.trace": "relation_sysml.trace"
+    },
+    "label": "Control-to-evidence map",
+    "lineage": [
+      "MT01",
+      "VW05",
+      "cte.map@1"
+    ],
+    "derivation": [],
+    "nested_children": {}
   }
 }

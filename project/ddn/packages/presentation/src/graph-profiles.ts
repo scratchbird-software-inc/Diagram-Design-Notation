@@ -29,6 +29,7 @@ import { computeAdr, adrCaption } from '../../profiles/src/adr.js';
 import { computeTm, tmCaption } from '../../profiles/src/tm.js';
 import { computeCsf, csfCaption } from '../../profiles/src/csf.js';
 import { computeAir, airCaption } from '../../profiles/src/air.js';
+import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
@@ -3614,6 +3615,142 @@ function airRisk(entries: readonly ProjectedRecord[], frame: Bounds, viewPropert
     return out;
 }
 /**
+ * cte.map@1 (catalogue C107): one control-to-evidence map. A header band holds the map name, its scope and a note as written; under it two columns stand side by side, headed Controls (left) and Evidence (right), each
+ * a stack of cards in the order written. A card holds the id and the title in bold, then one labelled line for each field the author wrote (a control: Version, Scope, Owner, Note; an evidence item: Version, Date, Source, Owner,
+ * Note); a control card ends with the review word as a chip (white, with an outline and a dot of one colour for each word, so that it is read on a light and on a dark surface). The mappings (sysml.trace connectors, written from
+ * a control to the evidence item offered for it) are straight arrows from the right edge of the control card to the left edge of the evidence card, each with a small number badge; the numbered list under the caption gives each
+ * mapping as "n. control evidenced by evidence (coverage)", so no authored text is ever left out for lack of room (the lines may cross). The cards, the numbers, the caption and the checks come from computeCte (the rules are in
+ * CTE-RULES.md); nothing here certifies compliance, judges evidence or says that two controls are equivalent. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same
+ * picture: the arithmetic is in rendering-control-evidence.md. Cards grow to hold every word. Notes stand to the right.
+ */
+function cteMap(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const linkEnds = edges.map(e => { const a = endEntry(e, 0, objects, all), b = endEntry(e, 1, objects, all); return [e, a && b ? [a, b] as const : undefined] as const; });
+    const result = computeCte(objects.map(n => { const x = object(metadata(n.definition.record, 'x_cte')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, id: x.id, version: x.version, scope: x.scope, owner: x.owner, review: x.review, date: x.date, source: x.source, note: x.note }; }),
+        linkEnds.flatMap(([e, p]) => p ? [{ key: key(e), from: key(p[0]), to: key(p[1]), coverage: object(metadata(e.definition.record, 'x_cte')).coverage }] : []), options.cte_map);
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', mapName = trimmed(options.cte_map), scope = trimmed(options.cte_scope), note = trimmed(options.cte_note);
+    const PAD = 10, STRIPE = 5, CARD_MIN = 260, GAP_X = 150, GAP_Y = 16, MIN_H = 48, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, HEAD = 24, CHIP_H = 20, CHIP_GAP = 6;
+    const BADGE_R = 9, BADGE_AT = 24, BADGE_STEP = 20, HEAD_LEN = 10, HEAD_HALF = 4, LINK_STEP = 8, LIST_LINE = 17, LIST_GAP = 6, LIST_INDENT = 28, LIST_SIZE = 13, NAME = 16, NAME_LINE = 20, BAND_PAD = 8, BAND_GAP = 16;
+    const ink = '#1e293b', slate = '#64748b', line_ = '#94a3b8', blue = '#1d4ed8';
+    // The chip of each review word: white (the night theme turns it into the surface colour, and the word takes the ink of the theme) with an outline and a dot of one mid-tone colour that is seen on both a light and a dark surface; any other word has a grey chip.
+    const dot: Record<string, string> = { draft: '#64748b', 'in review': '#d97706', reviewed: '#16a34a', rejected: '#dc2626' };
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width), chipW = (word: string) => whole(word, SMALL) + 26;
+    const round = (v: number) => Math.round(v * 100) / 100;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const left = frame.x + 32, top = frame.y + 64;
+    // The cards: the fields in a fixed order, each as one labelled line (the label and the text are wrapped together).
+    const fields = (x: { readonly version: string; readonly owner: string; readonly note: string; readonly scope?: string; readonly date?: string; readonly source?: string }): string[] =>
+        ([['Version', x.version], ['Scope', x.scope ?? ''], ['Date', x.date ?? ''], ['Source', x.source ?? ''], ['Owner', x.owner], ['Note', x.note]] as const).filter(([, v]) => v).map(([l, v]) => `${l}: ${v}`);
+    const heading = (x: { readonly id: string; readonly title: string }) => [x.id, x.title].filter(Boolean).join(' ') || '-';
+    const specs = [...result.controls.map(c => ({ item: c, head: heading(c), lines: fields(c), chip: c.review })), ...result.evidence.map(e => ({ item: e, head: heading(e), lines: fields(e), chip: '' }))];
+    const need = Math.max(...specs.flatMap(s => [widest(s.head, TITLE), ...s.lines.map(l => widest(l, TEXT)), s.chip ? chipW(s.chip) : 0]).map(w => w + 2 * PAD + STRIPE), widest('Controls', TITLE), widest('Evidence', TITLE));
+    const CARD_W = Math.max(CARD_MIN, need), textW = CARD_W - 2 * PAD - STRIPE, totalW = 2 * CARD_W + GAP_X, xs = [left, left + CARD_W + GAP_X];
+    const info = new Map(specs.map(s => {
+        const headLines = wrap(s.head, textW, TITLE), fieldLines = s.lines.flatMap(l => wrap(l, textW, TEXT));
+        return [s.item.key, { ...s, headLines, fieldLines, height: Math.max(MIN_H, PAD + TITLE_LINE * headLines.length + (fieldLines.length ? 4 + LINE * fieldLines.length : 0) + (s.chip ? CHIP_GAP + CHIP_H : 0) + PAD) }] as const;
+    }));
+    // The header band: the map name, then the scope and the note as written; as wide as the columns, or wider when a word needs it.
+    const bandW = Math.max(totalW, widest(mapName, NAME) + 2 * PAD, widest(scope ? 'Scope: ' + scope : '', TITLE) + 2 * PAD, widest(note, SMALL) + 2 * PAD), bandText = bandW - 2 * PAD;
+    const nameLines = mapName ? wrap(mapName, bandText, NAME) : [], scopeLines = scope ? wrap('Scope: ' + scope, bandText, TITLE) : [], noteLines = note ? wrap(note, bandText, SMALL) : [];
+    let colsTop = top;
+    if (nameLines.length || scopeLines.length || noteLines.length) {
+        const parts = [NAME_LINE * nameLines.length, TITLE_LINE * scopeLines.length, SMALL_LINE * noteLines.length].filter(h => h > 0);
+        const height = BAND_PAD + parts.reduce((a, b) => a + b, 0) + 4 * (parts.length - 1) + BAND_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + BAND_PAD;
+        nameLines.forEach((l, j) => prims.push(label(l, left + PAD, by + NAME + NAME_LINE * j, NAME, ink, { 'font-weight': 700 }))); by += nameLines.length ? NAME_LINE * nameLines.length + 4 : 0;
+        scopeLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink))); by += scopeLines.length ? TITLE_LINE * scopeLines.length + 4 : 0;
+        noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        out.push(mark(owner, view, 'cte-band', b, prims, [mapName ? 'Map: ' + mapName : '', scope ? 'Scope: ' + scope : '', note].filter(Boolean).join('. ')));
+        colsTop = top + height + BAND_GAP;
+    }
+    // The columns: a heading, then the cards 16 apart.
+    const boxes = new Map<string, Bounds>();
+    let colsBottom = colsTop + HEAD;
+    ([['Controls', result.controls], ['Evidence', result.evidence]] as const).forEach(([name, list], c) => {
+        out.push(mark(owner, view, 'cte-head-' + name.toLowerCase(), { x: xs[c]!, y: colsTop, width: CARD_W, height: HEAD }, [label(name, xs[c]!, colsTop + 16, TITLE, ink, { 'font-weight': 700 })], name));
+        let y = colsTop + HEAD;
+        for (const item of list) { const card = info.get(item.key)!; boxes.set(item.key, { x: xs[c]!, y, width: CARD_W, height: card.height }); y += card.height + GAP_Y; }
+        colsBottom = Math.max(colsBottom, list.length ? y - GAP_Y : colsTop + HEAD);
+    });
+    const cardOut: ProjectedRecord[] = [];
+    for (const [list, stripe, what] of [[result.controls, '#3b82f6', 'Control'], [result.evidence, '#10b981', 'Evidence']] as const) {
+        for (const item of list) {
+            const card = info.get(item.key)!, b = boxes.get(item.key)!, entry = byKey.get(item.key); if (!entry) continue;
+            const tx = b.x + PAD + STRIPE, prims: Primitive[] = [rounded(b, '#ffffff', slate, 8, 1.5), box({ x: b.x + 1, y: b.y + 8, width: STRIPE, height: b.height - 16 }, stripe, 'none', 0)];
+            let c = b.y + PAD;
+            card.headLines.forEach((l, i) => prims.push(label(l, tx, c + TITLE + TITLE_LINE * i, TITLE, ink, { 'font-weight': 700 }))); c += TITLE_LINE * card.headLines.length;
+            if (card.fieldLines.length) { card.fieldLines.forEach((l, i) => prims.push(label(l, tx, c + 4 + TEXT + LINE * i, TEXT, ink))); c += 4 + LINE * card.fieldLines.length; }
+            if (card.chip) {
+                const colour = dot[card.chip] ?? line_, cb = { x: tx, y: c + CHIP_GAP, width: chipW(card.chip), height: CHIP_H };
+                prims.push(rounded(cb, '#ffffff', colour, 10, 1.5), oval({ x: cb.x + 6, y: cb.y + 6, width: 8, height: 8 }, colour, colour, 1), label(card.chip, cb.x + 18, cb.y + 14, SMALL, ink, { 'font-weight': 700 }));
+            }
+            cardOut.push(changed(entry, b, prims, `${what}: ${card.head}` + (card.chip ? `; review ${card.chip}` : '')));
+        }
+    }
+    // The mappings: from the right edge of the control card to the left edge of the evidence card, in the order written. Where several mappings meet one card their ends are 8 apart around the middle of the edge (closer when the card is low:
+    // the step is at most (height - 16) / (n - 1)), in the order written. The badge stands on the line 24 from its start; when it would touch an earlier badge or a card it is moved 20 at a time along the line, first on from the start and then back from the end.
+    const linkOut: ProjectedRecord[] = [], badgeOut: ProjectedRecord[] = [], badges: Point[] = [], drawn = new Set<string>(), byPair = new Map(result.links.map(l => [l.from + '\u0000' + l.to, l] as const));
+    const slots = (pick: (l: { from: string; to: string }) => string) => { const seen = new Map<string, number>(), total = new Map<string, number>(); for (const l of result.links) total.set(pick(l), (total.get(pick(l)) ?? 0) + 1); return { total, next: (l: { from: string; to: string }) => { const i = seen.get(pick(l)) ?? 0; seen.set(pick(l), i + 1); return i; } }; };
+    const fromSlots = slots(l => l.from), toSlots = slots(l => l.to);
+    const spread = (b: Bounds, n: number, i: number) => round(b.y + b.height / 2 + (i - (n - 1) / 2) * (n > 1 ? Math.min(LINK_STEP, Math.floor((b.height - 16) / (n - 1))) : 0));
+    const placed = new Map<string, { p0: Point; p1: Point }>();
+    for (const l of result.links) { const a = boxes.get(l.from)!, z = boxes.get(l.to)!; placed.set(l.key, { p0: [a.x + a.width, spread(a, fromSlots.total.get(l.from)!, fromSlots.next(l))], p1: [z.x, spread(z, toSlots.total.get(l.to)!, toSlots.next(l))] }); }
+    for (const [edge, pair] of linkEnds) {
+        if (!pair) continue;
+        const id = key(pair[0]) + '\u0000' + key(pair[1]), link = byPair.get(id);
+        if (!link || drawn.has(id)) continue;
+        drawn.add(id);
+        const { p0, p1 } = placed.get(link.key)!, l2 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), d: Point = [(p1[0] - p0[0]) / l2, (p1[1] - p0[1]) / l2], base: Point = [p1[0] - HEAD_LEN * d[0], p1[1] - HEAD_LEN * d[1]];
+        const prims: Primitive[] = [line(p0, p1, slate, 1.5), polygon([p1, [round(base[0] - HEAD_HALF * d[1]), round(base[1] + HEAD_HALF * d[0])], [round(base[0] + HEAD_HALF * d[1]), round(base[1] - HEAD_HALF * d[0])]], slate, slate, 1)];
+        const bounds: Bounds = { x: Math.min(p0[0], p1[0]), y: Math.min(p0[1], p1[1]), width: Math.abs(p1[0] - p0[0]), height: Math.abs(p1[1] - p0[1]) };
+        const from = info.get(link.from)!, to = info.get(link.to)!;
+        linkOut.push(changed(edge, bounds, prims, `Mapping ${link.number}: ${cteName(from.item)} evidenced by ${cteName(to.item)}` + (link.coverage ? ` (${link.coverage})` : '')));
+        const d0 = Math.min(BADGE_AT, l2 / 2), dists: number[] = [];
+        for (let k = 0; d0 + BADGE_STEP * k <= l2 - d0 - BADGE_STEP * k + 1e-9; k++) dists.push(d0 + BADGE_STEP * k, l2 - d0 - BADGE_STEP * k);
+        const at0: Point = [round(p0[0] + d[0] * d0), round(p0[1] + d[1] * d0)];
+        const at = dists.filter(dist => dist > 0 && dist < l2).map((dist): Point => [round(p0[0] + d[0] * dist), round(p0[1] + d[1] * dist)])
+            .find(c => !badges.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < 2 * BADGE_R + 2) && ![...boxes.values()].some(r => Math.hypot(c[0] - Math.min(Math.max(c[0], r.x), r.x + r.width), c[1] - Math.min(Math.max(c[1], r.y), r.y + r.height)) < BADGE_R + 2)) ?? at0;
+        badges.push(at);
+        const bb = { x: round(at[0] - BADGE_R), y: round(at[1] - BADGE_R), width: 2 * BADGE_R, height: 2 * BADGE_R };
+        badgeOut.push(mark(owner, view, 'cte-badge-' + link.number, bb, [oval(bb, '#ffffff', ink, 1.5), label(String(link.number), at[0], round(at[1] + 4), SMALL, ink, { 'font-weight': 600, 'text-anchor': 'middle' })], `Mapping ${link.number}`));
+    }
+    // The caption under the columns, the numbered list under the caption, and the notes to the right.
+    const caption = cteCaption(result), strip = { x: left, y: colsBottom + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'cte-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let y = strip.y + strip.height + 20;
+    const texts = result.links.map(l => { const a = info.get(l.from)!, z = info.get(l.to)!; return { l, text: `${cteName(a.item)} evidenced by ${cteName(z.item)}` + (l.coverage ? ` (${l.coverage})` : '') }; });
+    const listW = Math.max(totalW, ...texts.map(t => LIST_INDENT + widest(t.text, LIST_SIZE)));
+    for (const { l, text } of texts) {
+        const lines = wrap(text, listW - LIST_INDENT, LIST_SIZE), b = { x: left, y, width: listW, height: LIST_LINE * lines.length };
+        out.push(mark(owner, view, 'cte-list-' + l.number, b, [label(`${l.number}.`, left, y + 13, LIST_SIZE, ink, { 'font-weight': 600 }), ...lines.map((t, i) => label(t, left + LIST_INDENT, y + 13 + LIST_LINE * i, LIST_SIZE, ink))], `${l.number}. ${text}`));
+        y += b.height + LIST_GAP;
+    }
+    let noteY = colsTop;
+    for (const nt of notesIn) {
+        const b = { x: left + Math.max(bandW, totalW) + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return [...cardOut, ...linkOut, ...badgeOut, ...out];
+}
+/**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
  * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
@@ -6653,6 +6790,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(qplanSheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'adr.log@1')
         return { entries: resolvedText(adrLog(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'cte.map@1')
+        return { entries: resolvedText(cteMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'air.risk@1')
         return { entries: resolvedText(airRisk(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')
