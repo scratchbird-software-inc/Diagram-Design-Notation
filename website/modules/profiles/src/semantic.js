@@ -30,6 +30,7 @@ import { computeKano } from './kano.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
+import { computeRrp } from './rrp.js';
 import { computeCte } from './cte.js';
 import { computeSpag } from './spag.js';
 import { computeOoo } from './ooo.js';
@@ -921,6 +922,13 @@ export function completeProfileDiagnostics(view, records, review = false) {
     if (profileId === 'air.risk@1') {
         // The system name and the purpose and a missing response (warnings while drafting, errors in a review), an unknown kind, response or status, a stakeholder that no element has, a stage that is not in air_stages and a repeated stage name (errors); a risk with no stakeholder or no stage, an accepted or monitored risk with no evaluation, a mitigated, transferred or avoided risk with no action, a repeated title and no risk are warnings (the checks are in air.ts). Nothing here judges a system or scores a risk.
         const found = computeAir(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_air')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, interest: x.interest, stakeholders: x.stakeholders, stage: x.stage, framework: x.framework, evaluation: x.evaluation, response: x.response, action: x.action, status: x.status, note: x.note }; }), getPath(view.record, 'projection.options.air_system'), getPath(view.record, 'projection.options.air_purpose'), getPath(view.record, 'projection.options.air_stages'));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'rrp.plan@1') {
+        // The plan name, the levels and a response (warnings while drafting, errors in a review), too few or repeated levels, an unknown kind, response or status and an assessment that is not a level (errors); a missing assessment, an accepted plan with no one named, actions with no owner, no trigger, an assessment that rises, a closed plan with no evidence, an id written twice and no plan are warnings (the checks are in rrp.ts). Nothing here accepts a risk, schedules a remedy, scores a risk or says that a plan is adequate.
+        const found = computeRrp(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_rrp')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, id: x.id, response: x.response, owner: x.owner, trigger: x.trigger, actions: x.actions, before: x.before, after: x.after, accepted_by: x.accepted_by, evidence: x.evidence, status: x.status, note: x.note }; }), getPath(view.record, 'projection.options.rrp_plan'), getPath(view.record, 'projection.options.rrp_levels'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
