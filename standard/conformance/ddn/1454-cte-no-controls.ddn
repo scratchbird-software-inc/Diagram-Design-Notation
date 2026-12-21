@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Leaver checklist export"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-01"
+                version "2"
+                date "2026-03-31"
+                source "HR system, report 14"
+                owner "HR"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Identity provider log sample"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-02"
+                date "2026-03-30"
+                source "Log archive, folder auth"
+                owner "IT service desk"
+
+view "view" as "cte.map@1"
+    with
+        id "view"
+        title "A map with evidence and no control is a warning (no control): only the Evidence column has cards and the caption is 0 controls, 2 evidence items, 0 mappings"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+        projection
+            options
+                cte_map "Customer portal: access controls"
+                cte_scope "Customer portal, January to March"
+                cte_note "The mapping is the team's own reading. Nobody outside the team has checked it."
+        background
+            color "#ffffff"

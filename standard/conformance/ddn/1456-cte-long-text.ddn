@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Accounts of everybody who has left the company, including contractors and people on long leave, are removed within five working days of the last day and the removal is written down"
+        metadata
+            x_cte
+                kind "control"
+                id "AC-2.1.7"
+                version "The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it"
+                scope "The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it"
+                owner "The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it"
+                review "in review"
+                note "The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Export of the leaver checklist from the staff system, with the names of the people who ticked each line and the day they ticked it"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-2026-03-0014"
+                version "The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it"
+                date "the last working day of March, at about five in the afternoon"
+                source "The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it"
+                owner "The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it"
+                note "The whole text is long on purpose so that it wraps at spaces inside the card and the card grows to hold every word of it"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e1"
+        metadata
+            x_cte
+                coverage "A coverage text that is long on purpose: it covers the accounts of staff and contractors in the main office and in two shops, but not the accounts of the suppliers, which are kept by another team"
+
+view "view" as "cte.map@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every field (map, scope, note, title, id, version, scope, owner, note, date, source, coverage) and the cards, the band and the list lines grow; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::l1"
+        projection
+            options
+                cte_map "The access controls of the customer portal and of the shop terminals, with the evidence that the team holds for each one"
+                cte_scope "The customer portal, the shop terminals and the back office, from January to the end of March, in production and in the test system"
+                cte_note "The mapping is the team's own reading and was not checked by anyone outside it. This note is long on purpose so that it wraps inside the band."
+        background
+            color "#ffffff"

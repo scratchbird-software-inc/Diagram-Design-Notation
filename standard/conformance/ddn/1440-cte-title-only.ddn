@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Accounts are removed when a person leaves the company."
+        metadata
+            x_cte
+                kind "control"
+                id "AC-2"
+                review "reviewed"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Leaver checklist export"
+        metadata
+            x_cte
+                kind "evidence"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title ""
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-02"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e1"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::e2"
+
+view "view" as "cte.map@1"
+    with
+        id "view"
+        title "An evidence item with only a title: the card is the title alone; an evidence item with only an id is the id alone; the list names evidence by id when one is written and by title otherwise"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+                cte_map "Customer portal: access controls"
+                cte_scope "Customer portal, January to March"
+                cte_note "The mapping is the team's own reading. Nobody outside the team has checked it."
+        background
+            color "#ffffff"

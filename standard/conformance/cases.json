@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1436,
+ "count": 1460,
  "cases": [
   {
    "name": "001-card-short",
@@ -11500,6 +11500,198 @@
     "rendering-ai-risk"
    ],
    "items": 18
+  },
+  {
+   "name": "1437-cte-full",
+   "title": "A full map: the band with the name, the scope and the note, six controls (all four review words and one with none), seven evidence items, nine numbered mappings (EV-02 is shared by three controls, AC-2 has two evidence items) with coverage texts in the list, and the caption 6 controls, 7 evidence items, 9 mappings; 2 reviewed, 1 in review, 1 draft, 1 rejected",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 45
+  },
+  {
+   "name": "1438-cte-worked",
+   "title": "The worked example of the chapter: the map Demo, two controls (one with all fields and the review word draft, one with only an id and a title), two evidence items and three mappings, the second with a coverage text",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 18
+  },
+  {
+   "name": "1439-cte-no-id",
+   "title": "A control with no id: the card starts with the title in bold; the numbered list names the control by its title",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1440-cte-title-only",
+   "title": "An evidence item with only a title: the card is the title alone; an evidence item with only an id is the id alone; the list names evidence by id when one is written and by title otherwise",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1441-cte-unmapped",
+   "title": "A control with no evidence is a warning (control without evidence): the card is drawn like any other and has no line; nothing is said about compliance",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1442-cte-unused",
+   "title": "An evidence item mapped to no control is a warning: the card is drawn like any other and has no line",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1443-cte-reviewed-bare",
+   "title": "A control with the review word reviewed and no evidence is a warning (reviewed without evidence, in addition to the warning control without evidence); a draft control with no evidence has the first warning only",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1444-cte-review-unknown",
+   "title": "A review word that is not one of the four is an error (Reviewed with a capital letter is another word): it is drawn as written in a grey chip and is not counted in the caption",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 18
+  },
+  {
+   "name": "1445-cte-review-missing",
+   "title": "No review word is allowed and drawn blank: no chip and no diagnostic; the caption has no review part when no control has a review word",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1446-cte-link-reverse",
+   "title": "A mapping written from an evidence item to a control is an error: it is not drawn and not counted (the other mapping is)",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1447-cte-link-controls",
+   "title": "A mapping between two controls is an error: it is not drawn and not counted",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1448-cte-link-evidence",
+   "title": "A mapping between two evidence items is an error: it is not drawn and not counted",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1449-cte-link-self",
+   "title": "A mapping from a control to itself is an error: it is not drawn and not counted",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1450-cte-kind-unknown",
+   "title": "An unknown kind is an error: the element is still drawn as a control (a missing kind is accepted as a control: the second card)",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1451-cte-duplicate-ids",
+   "title": "Two controls with the same id and two evidence items with the same id (compared ignoring capitals and extra spaces) are warnings: all four cards are drawn as written",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1452-cte-duplicate-link",
+   "title": "The same mapping written twice is a warning: it is drawn and counted once, with one badge and one line in the list",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1453-cte-no-map",
+   "title": "No map name is a warning while drafting and an error in a review: the band holds the scope and the note only",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1454-cte-no-controls",
+   "title": "A map with evidence and no control is a warning (no control): only the Evidence column has cards and the caption is 0 controls, 2 evidence items, 0 mappings",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1455-cte-fan",
+   "title": "One control with five evidence items and one evidence item with four controls: the line ends are spread 8 apart around the middle of the card edge, the badges are moved along the lines when they would touch, and the numbered list names every mapping",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 38
+  },
+  {
+   "name": "1456-cte-long-text",
+   "title": "Long text wraps at spaces in every field (map, scope, note, title, id, version, scope, owner, note, date, source, coverage) and the cards, the band and the list lines grow; nothing is cut",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1457-cte-long-word",
+   "title": "A word wider than the room is never split: the cards and the columns are made wide enough for it",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1458-cte-many",
+   "title": "Ten controls and twelve evidence items with seventeen mappings: the cards stack top to bottom, the columns have different heights, the straight lines cross, each with its own badge, and the list under the caption names every mapping",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 78
+  },
+  {
+   "name": "1459-cte-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the columns",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1460-cte-dark",
+   "title": "The map under the night theme: the band, the cards with their stripes, the review chips (white chip, coloured outline and dot), the lines, the badges and the list keep their contrast and every word stays readable",
+   "rules": [
+    "rendering-control-evidence"
+   ],
+   "items": 45
   }
  ]
 }

@@ -1,0 +1,109 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Sign-in is protected"
+        metadata
+            x_cte
+                kind "control"
+                id "AC-1"
+                version "2"
+                scope "Web"
+                owner "IT"
+                review "draft"
+                note "Draft"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Backups are tested"
+        metadata
+            x_cte
+                kind "control"
+                id "BK-1"
+
+element "conf::x" as "object"
+    with
+        id "conf::x"
+        title "Policy"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-1"
+                version "3"
+                date "May"
+                source "Wiki"
+                owner "Ana"
+
+element "conf::y" as "object"
+    with
+        id "conf::y"
+        title "Restore log"
+        metadata
+            x_cte
+                kind "evidence"
+                id "EV-2"
+
+relation "conf::l1" as "sysml.trace"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::x"
+
+relation "conf::l2" as "sysml.trace"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::y"
+        metadata
+            x_cte
+                coverage "monthly"
+
+relation "conf::l3" as "sysml.trace"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::y"
+
+view "view" as "cte.map@1"
+    with
+        id "view"
+        title "The worked example of the chapter: the map Demo, two controls (one with all fields and the review word draft, one with only an id and a title), two evidence items and three mappings, the second with a coverage text"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::x"
+                item
+                    id "conf::y"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+                cte_map "Demo"
+                cte_scope "Web shop"
+        background
+            color "#ffffff"
