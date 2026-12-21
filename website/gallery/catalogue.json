@@ -2496,6 +2496,18 @@
       "name": "Postmortem record",
       "summary": "Lists what happened, the factors the author names, and the follow-up actions with evidence.",
       "third": "sketch"
+    },
+    {
+      "id": "req.board@1",
+      "title": "IT requests, week 12",
+      "entry": "examples/basics/195-request-management.ddn",
+      "view": "it-requests",
+      "svg": "gallery/profiles/req-board-1.svg",
+      "description": "req.board@1: each request with who asked, who owns it, the information required and provided, how far it has progressed along the stages the author names, and the fulfilment evidence.",
+      "audience": "proc",
+      "name": "Request management",
+      "summary": "Lists each request, its owner, the information still missing, and how far it has got.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9151,13 +9163,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-194-postmortem.ddn.svg"
+    },
+    {
+      "id": "examples-basics-195-request-management.ddn",
+      "entry": "examples/basics/195-request-management.ddn",
+      "title": "IT requests, week 12",
+      "views": [
+        {
+          "id": "it-requests",
+          "title": "IT requests, week 12",
+          "profile": "req.board@1",
+          "elements": 6,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-195-request-management.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 208,
+    "profiles": 209,
     "sheets": 9,
-    "entries": 248,
-    "views": 560,
+    "entries": 249,
+    "views": 561,
     "audiences": 7
   },
   "audiences": [
