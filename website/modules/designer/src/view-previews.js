@@ -114,6 +114,7 @@ const profiles = {
     'cte.map@1': ['cte'],
     'rrp.plan@1': ['rrp'],
     'pm.record@1': ['pm'],
+    'req.board@1': ['req'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
@@ -819,6 +820,11 @@ function preview(document, example) {
             rect(2, 2, 78, 8, colours[1], 2);
             line(14, 16, 14, 58, muted, 1);
             [18, 32, 46].forEach((y, k) => { rect(11, y, 6, 6, colours[3], 3); rect(22, y, k === 1 ? 40 : 54, 5, colours[2], 2); line(22, y + 8, 22 + (k === 1 ? 22 : 30), y + 8, muted, 1); });
+            break;
+        }
+        case 'req': {
+            rect(2, 2, 78, 8, colours[1], 2);
+            [16, 28, 40, 52].forEach((y, k) => { rect(4, y, 5, 5, colours[3], 1); rect(12, y, k === 1 ? 36 : 48, 5, colours[2], 2); rect(58, y + 1, 3, 3, colours[0], 1); rect(63, y + 1, 3, 3, k < 2 ? colours[0] : muted, 1); rect(68, y + 1, 3, 3, k < 1 ? colours[0] : muted, 1); });
             break;
         }
         case 'air': {
