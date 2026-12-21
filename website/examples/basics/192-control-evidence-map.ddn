@@ -1,0 +1,94 @@
+version ddn-next-1
+
+view AccessMap as cte.map@1
+    with
+        id "access-map"
+        title "Control-to-evidence map: customer portal access"
+        projection
+            options
+                cte_map "Customer portal: access controls"
+                cte_scope "Customer portal, January to March"
+                cte_note "The mapping is the team's own reading. Nobody outside the team has checked it."
+    element C1 as object : Accounts are removed when a person leaves the company.
+        with
+            metadata.x_cte.kind control
+            metadata.x_cte.id "AC-2"
+            metadata.x_cte.version "3"
+            metadata.x_cte.scope "All staff accounts"
+            metadata.x_cte.owner "IT service desk"
+            metadata.x_cte.review "reviewed"
+    element C2 as object : Administrators sign in with a second factor.
+        with
+            metadata.x_cte.kind control
+            metadata.x_cte.id "AC-7"
+            metadata.x_cte.version "2"
+            metadata.x_cte.scope "Production only"
+            metadata.x_cte.owner "Security lead"
+            metadata.x_cte.review "in review"
+    element C3 as object : Access rights are reviewed every quarter.
+        with
+            metadata.x_cte.kind control
+            metadata.x_cte.id "AC-6"
+            metadata.x_cte.version "1"
+            metadata.x_cte.owner "Team leaders"
+            metadata.x_cte.review "draft"
+    element C4 as object : Shared accounts are not allowed.
+        with
+            metadata.x_cte.kind control
+            metadata.x_cte.id "AC-5"
+            metadata.x_cte.owner "Security lead"
+            metadata.x_cte.review "rejected"
+            metadata.x_cte.note "Sent back: the build robot needs one."
+    element E1 as object : Leaver checklist export
+        with
+            metadata.x_cte.kind evidence
+            metadata.x_cte.id "EV-01"
+            metadata.x_cte.version "2"
+            metadata.x_cte.date "2026-03-31"
+            metadata.x_cte.source "HR system, report 14"
+            metadata.x_cte.owner "HR"
+    element E2 as object : Identity provider log sample
+        with
+            metadata.x_cte.kind evidence
+            metadata.x_cte.id "EV-02"
+            metadata.x_cte.date "2026-03-30"
+            metadata.x_cte.source "Log archive, folder auth"
+            metadata.x_cte.owner "IT service desk"
+    element E3 as object : Second factor policy
+        with
+            metadata.x_cte.kind evidence
+            metadata.x_cte.id "EV-03"
+            metadata.x_cte.version "5"
+            metadata.x_cte.source "Policy wiki"
+            metadata.x_cte.owner "Security lead"
+    element E4 as object : Quarterly access review sheet
+        with
+            metadata.x_cte.kind evidence
+            metadata.x_cte.id "EV-04"
+            metadata.x_cte.date "2026-01-15"
+            metadata.x_cte.source "Shared drive, audit"
+    element E5 as object : Staging sign-in screenshot
+        with
+            metadata.x_cte.kind evidence
+            metadata.x_cte.id "EV-05"
+            metadata.x_cte.source "Shared drive, audit"
+    element E6 as object : Build robot exception note
+        with
+            metadata.x_cte.kind evidence
+            metadata.x_cte.id "EV-06"
+            metadata.x_cte.date "2026-02-10"
+            metadata.x_cte.source "Ticket SEC-118"
+            metadata.x_cte.owner "Security lead"
+    connect C1 to E1 as sysml.trace
+    connect C1 to E2 as sysml.trace
+        with
+            metadata.x_cte.coverage "sample of 20 leavers"
+    connect C2 to E3 as sysml.trace
+    connect C2 to E5 as sysml.trace
+        with
+            metadata.x_cte.coverage "partial: staging only"
+    connect C3 to E4 as sysml.trace
+    connect C3 to E2 as sysml.trace
+    connect C4 to E6 as sysml.trace
+        with
+            metadata.x_cte.coverage "explains the one exception"
