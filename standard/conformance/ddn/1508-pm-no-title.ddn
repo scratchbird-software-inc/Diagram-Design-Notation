@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The checkout page began to show errors for some customers."
+        metadata
+            x_pm
+                kind "event"
+                time "09:12"
+                source "Support queue"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "The on-call engineer was paged by the error alarm."
+        metadata
+            x_pm
+                kind "event"
+                time "09:20"
+                source "Alarm system"
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "No title is a warning while drafting and an error in a review: the band holds the incident, the summary, the impact and the note only"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+        projection
+            options
+                pm_incident "INC-2041, 3 May, 09:12 to 11:40"
+                pm_summary "New price rules made every order slow, and some customers could not pay for about 80 minutes."
+                pm_impact "About 1,200 customers saw errors at checkout. 310 orders were retried by hand."
+                pm_note "Written by the checkout team. These are the facts as the team recorded them."
+        background
+            color "#ffffff"

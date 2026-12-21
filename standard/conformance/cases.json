@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1488,
+ "count": 1513,
  "cases": [
   {
    "name": "001-card-short",
@@ -11916,6 +11916,206 @@
     "rendering-risk-response"
    ],
    "items": 12
+  },
+  {
+   "name": "1489-pm-full",
+   "title": "A full record: the band with the title, incident, summary, impact and note, eight events with times and sources (one with a note), five factors (four with a category, one with a note), six actions with all four statuses (one addressing two factors) and the caption 8 events, 5 factors, 6 actions: 3 open, 1 in progress, 1 done, 1 dropped",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 27
+  },
+  {
+   "name": "1490-pm-worked",
+   "title": "The worked example of the chapter: three events, two factors and three actions (open, done and in progress, one addressing both factors) and the caption 3 events, 2 factors, 3 actions: 1 open, 1 in progress, 1 done",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1491-pm-header-minimal",
+   "title": "Only a title: the band holds the title and nothing else (the incident, the summary, the impact and the note are not written, so no small heading is drawn)",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1492-pm-no-events",
+   "title": "No events: the Timeline heading is drawn with the words none written (a record may start with factors)",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1493-pm-no-factors",
+   "title": "No factors: the Contributing factors heading is drawn with the words none written; each action addresses no factor (a warning for each) and the Addresses cell is empty",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1494-pm-no-actions",
+   "title": "No actions: the Follow-up actions heading is drawn with the words none written and no table; each factor is a warning (factor with no follow-up action)",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1495-pm-two-addresses",
+   "title": "An action that addresses two factors: the Addresses cell shows both numbers, F1, F3, in rising order",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1496-pm-action-nothing",
+   "title": "An action that addresses no factor is a warning (it addresses no factor): the Addresses cell is empty",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1497-pm-address-unmatched",
+   "title": "An address that matches no factor is an error: the Addresses cell holds the numbers of the factors that did match and never the unmatched text (the first action has one match and one miss, the second has only a miss)",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1498-pm-address-case",
+   "title": "An address written in other capitals and with spaces at both ends (  THE PRICE RULES WERE RELEASED WITHOUT A LOAD TEST. , the alarm sent only one page, at the end of a long delay.) matches the factor: no diagnostic, F1 and F2 are drawn",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1499-pm-unaddressed",
+   "title": "A factor that no action addresses is a warning (factor with no follow-up action): the factor is drawn as the others",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1500-pm-factor-no-evidence",
+   "title": "A factor with no evidence is a warning: the card has no evidence line",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1501-pm-event-no-time",
+   "title": "An event with no time is a warning: the time column is empty for that row and the dot is drawn as the others",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1502-pm-done-no-evidence",
+   "title": "A done action with no evidence is a warning (done without follow-up evidence): the Evidence cell is empty",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1503-pm-action-no-owner",
+   "title": "An action with no owner is a warning: the Owner cell is empty",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1504-pm-status-unknown",
+   "title": "An unknown status word is an error: the word is drawn as written in a grey chip and the action is left out of the status counts (the status Done with a capital is also unknown; a missing status draws no chip)",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1505-pm-kind-missing",
+   "title": "An element with no kind is an error: it is listed under the last heading Kind missing or unknown, and it is not counted in the caption",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1506-pm-kind-unknown",
+   "title": "An element with an unknown kind is an error: it is listed under the last heading with the kind as written",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1507-pm-duplicates",
+   "title": "Two factors with the same title (compared ignoring capitals and spaces at both ends) and two actions with the same title are a warning each: both are drawn as written, an address matches the first factor with that title and the second factor is a warning (no follow-up action)",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1508-pm-no-title",
+   "title": "No title is a warning while drafting and an error in a review: the band holds the incident, the summary, the impact and the note only",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1509-pm-empty",
+   "title": "A record with no events, factors or actions is a warning: the three headings are drawn, each with the words none written, and the caption 0 events, 0 factors, 0 actions (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1510-pm-long-text",
+   "title": "Long text wraps at spaces in every field (title, incident, summary, impact, note, event time, text, source and note, factor category, text, evidence and note, action text, note, owner, due, addresses and evidence) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1511-pm-many",
+   "title": "Twenty events, eight factors and twelve actions with all four statuses: the sections grow downward row by row, the rule runs through all twenty dots, the Addresses cells grow to hold several numbers and the caption counts all of them",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 48
+  },
+  {
+   "name": "1512-pm-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the sections (the widest block sets the position)",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1513-pm-dark",
+   "title": "The record under the night theme: the band, the dots and the rule of the timeline, the factor cards, the table cells and the status chips (white chip, coloured outline and dot) keep their contrast",
+   "rules": [
+    "rendering-postmortem"
+   ],
+   "items": 27
   }
  ]
 }

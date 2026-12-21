@@ -1,0 +1,118 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The shop site was slow"
+        metadata
+            x_pm
+                kind "event"
+                time "09:00"
+                source "Monitor"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "The team added servers"
+        metadata
+            x_pm
+                kind "event"
+                time "10:30"
+                source "Log"
+                note "Two servers"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "The site was normal again"
+        metadata
+            x_pm
+                kind "event"
+                time "11:00"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "No load test"
+        metadata
+            x_pm
+                kind "factor"
+                category "Process"
+                evidence "Checklist"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Late alarm"
+        metadata
+            x_pm
+                kind "factor"
+                evidence "Alarm settings"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Add a load test"
+        metadata
+            x_pm
+                kind "action"
+                owner "Ana"
+                due "31 May"
+                status "open"
+                addresses "No load test"
+                evidence "Plan"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Page sooner"
+        metadata
+            x_pm
+                kind "action"
+                owner "Ben"
+                due "June"
+                status "done"
+                addresses "Late alarm; No load test"
+                evidence "Alarm settings of 2 June"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Write steps"
+        metadata
+            x_pm
+                kind "action"
+                owner "Cleo"
+                status "in progress"
+                addresses "late alarm"
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "The worked example of the chapter: three events, two factors and three actions (open, done and in progress, one addressing both factors) and the caption 3 events, 2 factors, 3 actions: 1 open, 1 in progress, 1 done"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+        projection
+            options
+                pm_title "Slow shop"
+                pm_incident "INC-7"
+                pm_summary "The site was slow."
+                pm_impact "All shoppers."
+        background
+            color "#ffffff"

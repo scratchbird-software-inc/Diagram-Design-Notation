@@ -1,0 +1,260 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The checkout page began to show errors for some customers."
+        metadata
+            x_pm
+                kind "event"
+                time "09:12"
+                source "Support queue"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "The on-call engineer was paged by the error alarm."
+        metadata
+            x_pm
+                kind "event"
+                time "09:20"
+                source "Alarm system"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "The team found that the new price rules were slowing every order."
+        metadata
+            x_pm
+                kind "event"
+                time "09:41"
+                source "On-call notes"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        title "The team switched the price rules back to the old version."
+        metadata
+            x_pm
+                kind "event"
+                time "10:05"
+                source "Release log"
+                note "The switch took 20 minutes because the old version had to be rebuilt."
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        title "Order times returned to normal."
+        metadata
+            x_pm
+                kind "event"
+                time "10:32"
+                source "Order dashboard"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        title "A first customer note was sent by the support team."
+        metadata
+            x_pm
+                kind "event"
+                time "10:50"
+                source "Support log"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        title "The team checked every open order for errors."
+        metadata
+            x_pm
+                kind "event"
+                time "11:15"
+                source "Order report"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        title "The incident was closed."
+        metadata
+            x_pm
+                kind "event"
+                time "11:40"
+                source "Incident record"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "The price rules were released without a load test."
+        metadata
+            x_pm
+                kind "factor"
+                category "Release process"
+                evidence "The release checklist of 2 May has no load-test step."
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "The alarm sent only one page, at the end of a long delay."
+        metadata
+            x_pm
+                kind "factor"
+                category "Monitoring"
+                evidence "Alarm settings show a 10 minute wait before paging."
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        title "The old version could not be restored quickly."
+        metadata
+            x_pm
+                kind "factor"
+                category "Release process"
+                evidence "Rebuild log of 3 May: 20 minutes."
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        title "The support team had no short note to give customers."
+        metadata
+            x_pm
+                kind "factor"
+                category "Communication"
+                evidence "Support log of 3 May: no customer note was ready."
+                note "The first note was written during the incident."
+
+element "conf::f5" as "object"
+    with
+        id "conf::f5"
+        title "The checkout team was on a holiday rota."
+        metadata
+            x_pm
+                kind "factor"
+                evidence "Rota of 3 May."
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Add a load test to the release checklist"
+        metadata
+            x_pm
+                kind "action"
+                owner "Release manager"
+                due "31 May"
+                status "done"
+                addresses "The price rules were released without a load test."
+                evidence "Version 7 of the checklist."
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Page the on-call engineer after 2 minutes of errors"
+        metadata
+            x_pm
+                kind "action"
+                owner "Platform lead"
+                due "24 May"
+                status "in progress"
+                addresses "The alarm sent only one page, at the end of a long delay."
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Keep the last good build ready to restore"
+        metadata
+            x_pm
+                kind "action"
+                owner "Platform lead"
+                due "7 June"
+                status "open"
+                addresses "The old version could not be restored quickly."
+                note "Needs a second build server."
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Write a customer note for checkout problems"
+        metadata
+            x_pm
+                kind "action"
+                owner "Support lead"
+                due "31 May"
+                status "open"
+                addresses "The support team had no short note to give customers."
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Review the holiday rota for the sale weeks"
+        metadata
+            x_pm
+                kind "action"
+                owner "Team manager"
+                due "30 June"
+                status "dropped"
+                addresses "The checkout team was on a holiday rota."
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Run a yearly practice of the whole incident steps"
+        metadata
+            x_pm
+                kind "action"
+                owner "Platform lead"
+                due "Each March"
+                status "open"
+                addresses "The alarm sent only one page, at the end of a long delay.; The old version could not be restored quickly."
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "A full record: the band with the title, incident, summary, impact and note, eight events with times and sources (one with a note), five factors (four with a category, one with a note), six actions with all four statuses (one addressing two factors) and the caption 8 events, 5 factors, 6 actions: 3 open, 1 in progress, 1 done, 1 dropped"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+        projection
+            options
+                pm_title "Checkout outage of 3 May"
+                pm_incident "INC-2041, 3 May, 09:12 to 11:40"
+                pm_summary "New price rules made every order slow, and some customers could not pay for about 80 minutes."
+                pm_impact "About 1,200 customers saw errors at checkout. 310 orders were retried by hand."
+                pm_note "Written by the checkout team. These are the facts as the team recorded them."
+        background
+            color "#ffffff"
