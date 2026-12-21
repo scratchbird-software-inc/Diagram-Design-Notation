@@ -82,7 +82,7 @@ The mappings are not routed: lines may cross each other. The numbered list (sect
 Each mapping has a **badge** that carries its number, drawn after all the cards and lines. It is a circle of radius **9** (an ellipse, bounds `(cx − 9, cy − 9, 18, 18)`), filled `#ffffff`, outlined `#1e293b`, 1.5 wide, with the number centred in it: the text at `(cx, cy + 4)`,
 size 11, weight 600, `text-anchor` middle. The centre is on the line, at the distance `d0 = min(24, length / 2)` from `p0` (`length = |p1 − p0|`), rounded to two decimals.
 
-A badge is **clear** when its centre is at least `2 × 9 + 2 = 20` from the centre of every earlier badge, and at least `9 + 2 = 11` from every card (the distance from the centre to the card's rectangle). The candidate distances along the line are, in this order, `d0`, `length − d0`,
+A badge is **clear** when its centre is at least `2 × 9 + 2 = 20` from the centre of every earlier badge, at least `9 + 2 = 11` from every card (the distance from the centre to the card's rectangle) and at least `9 + 2 = 11` from the line of every *other* mapping (the distance from the centre to the line segment `p0 p1`, so that a badge never sits on a line that is not its own). The candidate distances along the line are, in this order, `d0`, `length − d0`,
 `d0 + 20`, `length − d0 − 20`, `d0 + 40`, `length − d0 − 40` and so on, as long as `d0 + 20 k` is no more than `length − d0 − 20 k`. The first clear candidate is taken; if none is clear, the badge stays at `d0`. The badges are placed in the order of the mappings.
 
 ## 9. The caption and the numbered list
@@ -137,5 +137,5 @@ All come from the conformance cases `cte-*`, tested by `rendering-control-eviden
 1. **Words in other languages.** The words drawn inside the picture (`Controls`, `Evidence`, `Scope:`, the labels `Version`, `Scope`, `Date`, `Source`, `Owner` and `Note`, the words `evidenced by`, and the words of the caption) are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has
    no general way to translate words drawn inside a picture (the same open point as for the earlier types). The review words themselves are the fixed words of the notation.
 2. **No routing.** Straight lines may cross each other. The numbered list therefore always names every mapping.
-3. **A badge in a very crowded picture** may still touch another badge or a card when every candidate place was taken (section 8).
+3. **A badge in a very crowded picture** may still touch another badge, a card or another line when every candidate place was taken (section 8).
 4. **Not in this version:** certification, legal sufficiency, a mapping between frameworks, evidence storage or hashing, collection, freshness or expiry, scoring, approvals as authority.

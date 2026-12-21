@@ -62,6 +62,8 @@ function model(controls, evidence, links, opts) {
     const listW = Math.max(totalW, ...list.map(t => LIST_INDENT + widest(t.text, LIST_SIZE)));
     return {cards, CARD_W, textW, totalW, xs, band, colsTop, colsBottom, boxes, kept, caption, list, listW, byKey};
 }
+// The distance from a point to a line segment (section 8).
+const toSegment = (c, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((c[0] - a[0]) * dx + (c[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(c[0] - a[0] - t * dx, c[1] - a[1] - t * dy); };
 const textsOf = prims => prims.filter(q => q.kind === 'text').flatMap(q => q.runs);
 function check(slug, controls, evidence, links, opts, notes = 0) {
     const scene = load(slug), m = model(controls, evidence, links, opts), items = scene.items.slice(1), {CARD_W} = m, L = m.kept.length, N = controls.length + evidence.length, B = m.band ? 1 : 0;
@@ -92,7 +94,7 @@ function check(slug, controls, evidence, links, opts, notes = 0) {
         sameNums(prims[1].d, [...p1, r2(base[0] - HEAD_HALF * d[1]), r2(base[1] + HEAD_HALF * d[0]), r2(base[0] + HEAD_HALF * d[1]), r2(base[1] - HEAD_HALF * d[0])], slug + ' head ' + k.number);
         const d0 = Math.min(BADGE_AT, l2 / 2), at0 = [r2(p0[0] + d[0] * d0), r2(p0[1] + d[1] * d0)], dists = [];
         for (let q = 0; d0 + BADGE_STEP * q <= l2 - d0 - BADGE_STEP * q + 1e-9; q++) dists.push(d0 + BADGE_STEP * q, l2 - d0 - BADGE_STEP * q);
-        const clear = c => !badges.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < 2 * BADGE_R + 2) && ![...m.boxes.values()].some(r => Math.hypot(c[0] - Math.min(Math.max(c[0], r.x), r.x + r.w), c[1] - Math.min(Math.max(c[1], r.y), r.y + r.h)) < BADGE_R + 2);
+        const clear = c => !badges.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < 2 * BADGE_R + 2) && ![...m.boxes.values()].some(r => Math.hypot(c[0] - Math.min(Math.max(c[0], r.x), r.x + r.w), c[1] - Math.min(Math.max(c[1], r.y), r.y + r.h)) < BADGE_R + 2) && !m.kept.some(o => o !== k && toSegment(c, o.p0, o.p1) < BADGE_R + 2);
         const at = dists.filter(dist => dist > 0 && dist < l2).map(dist => [r2(p0[0] + d[0] * dist), r2(p0[1] + d[1] * dist)]).find(clear) ?? at0;
         badges.push(at);
         const bp = items[N + L + i].primitives;
