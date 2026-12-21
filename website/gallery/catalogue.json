@@ -2460,6 +2460,18 @@
       "name": "AI risk record",
       "summary": "Lists an AI system's risks, who they affect, how they were checked and what is done.",
       "third": "sketch"
+    },
+    {
+      "id": "cte.map@1",
+      "title": "Customer portal: access controls",
+      "entry": "examples/basics/192-control-evidence-map.ddn",
+      "view": "access-map",
+      "svg": "gallery/profiles/cte-map-1.svg",
+      "description": "cte.map@1: the controls an organisation says it meets, the evidence it holds, and which evidence is offered for which control, with review status.",
+      "audience": "proc",
+      "name": "Control evidence map",
+      "summary": "Lists the controls an organisation claims, the evidence offered for each, and review status.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9070,13 +9082,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-191-ai-risk-assessment.ddn.svg"
+    },
+    {
+      "id": "examples-basics-192-control-evidence-map.ddn",
+      "entry": "examples/basics/192-control-evidence-map.ddn",
+      "title": "Customer portal: access controls",
+      "views": [
+        {
+          "id": "access-map",
+          "title": "Customer portal: access controls",
+          "profile": "cte.map@1",
+          "elements": 10,
+          "relations": 7
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-192-control-evidence-map.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 205,
+    "profiles": 206,
     "sheets": 9,
-    "entries": 245,
-    "views": 557,
+    "entries": 246,
+    "views": 558,
     "audiences": 7
   },
   "audiences": [
