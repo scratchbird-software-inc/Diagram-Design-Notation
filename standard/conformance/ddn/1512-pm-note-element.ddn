@@ -1,0 +1,86 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The checkout page began to show errors for some customers."
+        metadata
+            x_pm
+                kind "event"
+                time "09:12"
+                source "Support queue"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "The on-call engineer was paged by the error alarm."
+        metadata
+            x_pm
+                kind "event"
+                time "09:20"
+                source "Alarm system"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "The price rules were released without a load test."
+        metadata
+            x_pm
+                kind "factor"
+                category "Release process"
+                evidence "The release checklist of 2 May has no load-test step."
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Add a load test to the release checklist"
+        metadata
+            x_pm
+                kind "action"
+                owner "Release manager"
+                due "31 May"
+                status "done"
+                addresses "The price rules were released without a load test."
+                evidence "Version 7 of the checklist."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the audit group"
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the sections (the widest block sets the position)"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::n1"
+        projection
+            options
+                pm_title "Checkout outage of 3 May"
+                pm_incident "INC-2041, 3 May, 09:12 to 11:40"
+                pm_summary "New price rules made every order slow, and some customers could not pay for about 80 minutes."
+                pm_impact "About 1,200 customers saw errors at checkout. 310 orders were retried by hand."
+                pm_note "Written by the checkout team. These are the facts as the team recorded them."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

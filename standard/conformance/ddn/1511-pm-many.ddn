@@ -1,0 +1,513 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Event number 1 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "09:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Event number 2 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "09:15"
+                source "Source 2"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Event number 3 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "09:30"
+                source "Source 3"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        title "Event number 4 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "09:45"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        title "Event number 5 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "10:00"
+                source "Source 5"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        title "Event number 6 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "10:15"
+                source "Source 6"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        title "Event number 7 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "10:30"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        title "Event number 8 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "10:45"
+                source "Source 8"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        title "Event number 9 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "11:00"
+                source "Source 9"
+
+element "conf::e10" as "object"
+    with
+        id "conf::e10"
+        title "Event number 10 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "11:15"
+
+element "conf::e11" as "object"
+    with
+        id "conf::e11"
+        title "Event number 11 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "11:30"
+                source "Source 11"
+
+element "conf::e12" as "object"
+    with
+        id "conf::e12"
+        title "Event number 12 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "11:45"
+                source "Source 12"
+
+element "conf::e13" as "object"
+    with
+        id "conf::e13"
+        title "Event number 13 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "12:00"
+
+element "conf::e14" as "object"
+    with
+        id "conf::e14"
+        title "Event number 14 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "12:15"
+                source "Source 14"
+
+element "conf::e15" as "object"
+    with
+        id "conf::e15"
+        title "Event number 15 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "12:30"
+                source "Source 15"
+
+element "conf::e16" as "object"
+    with
+        id "conf::e16"
+        title "Event number 16 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "12:45"
+
+element "conf::e17" as "object"
+    with
+        id "conf::e17"
+        title "Event number 17 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "13:00"
+                source "Source 17"
+
+element "conf::e18" as "object"
+    with
+        id "conf::e18"
+        title "Event number 18 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "13:15"
+                source "Source 18"
+
+element "conf::e19" as "object"
+    with
+        id "conf::e19"
+        title "Event number 19 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "13:30"
+
+element "conf::e20" as "object"
+    with
+        id "conf::e20"
+        title "Event number 20 happened"
+        metadata
+            x_pm
+                kind "event"
+                time "13:45"
+                source "Source 20"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Factor number 1"
+        metadata
+            x_pm
+                kind "factor"
+                evidence "Evidence 1"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Factor number 2"
+        metadata
+            x_pm
+                kind "factor"
+                category "Process"
+                evidence "Evidence 2"
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        title "Factor number 3"
+        metadata
+            x_pm
+                kind "factor"
+                evidence "Evidence 3"
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        title "Factor number 4"
+        metadata
+            x_pm
+                kind "factor"
+                category "Process"
+                evidence "Evidence 4"
+
+element "conf::f5" as "object"
+    with
+        id "conf::f5"
+        title "Factor number 5"
+        metadata
+            x_pm
+                kind "factor"
+                evidence "Evidence 5"
+
+element "conf::f6" as "object"
+    with
+        id "conf::f6"
+        title "Factor number 6"
+        metadata
+            x_pm
+                kind "factor"
+                category "Process"
+                evidence "Evidence 6"
+
+element "conf::f7" as "object"
+    with
+        id "conf::f7"
+        title "Factor number 7"
+        metadata
+            x_pm
+                kind "factor"
+                evidence "Evidence 7"
+
+element "conf::f8" as "object"
+    with
+        id "conf::f8"
+        title "Factor number 8"
+        metadata
+            x_pm
+                kind "factor"
+                category "Process"
+                evidence "Evidence 8"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Action number 1"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 1"
+                due "Week 1"
+                status "open"
+                addresses "Factor number 1"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Action number 2"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 2"
+                due "Week 2"
+                status "in progress"
+                addresses "Factor number 2; Factor number 5"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Action number 3"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 3"
+                due "Week 3"
+                status "done"
+                addresses "Factor number 3; Factor number 6; Factor number 8"
+                evidence "Evidence for action 3"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Action number 4"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 4"
+                due "Week 4"
+                status "dropped"
+                addresses "Factor number 4"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Action number 5"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 1"
+                due "Week 5"
+                status "open"
+                addresses "Factor number 5; Factor number 8"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Action number 6"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 2"
+                due "Week 6"
+                status "in progress"
+                addresses "Factor number 6; Factor number 1; Factor number 3"
+
+element "conf::a7" as "object"
+    with
+        id "conf::a7"
+        title "Action number 7"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 3"
+                due "Week 7"
+                status "done"
+                addresses "Factor number 7"
+                evidence "Evidence for action 7"
+
+element "conf::a8" as "object"
+    with
+        id "conf::a8"
+        title "Action number 8"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 4"
+                due "Week 8"
+                status "dropped"
+                addresses "Factor number 8; Factor number 3"
+
+element "conf::a9" as "object"
+    with
+        id "conf::a9"
+        title "Action number 9"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 1"
+                due "Week 9"
+                status "open"
+                addresses "Factor number 1; Factor number 4; Factor number 6"
+
+element "conf::a10" as "object"
+    with
+        id "conf::a10"
+        title "Action number 10"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 2"
+                due "Week 10"
+                status "in progress"
+                addresses "Factor number 2"
+
+element "conf::a11" as "object"
+    with
+        id "conf::a11"
+        title "Action number 11"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 3"
+                due "Week 11"
+                status "done"
+                addresses "Factor number 3; Factor number 6"
+                evidence "Evidence for action 11"
+
+element "conf::a12" as "object"
+    with
+        id "conf::a12"
+        title "Action number 12"
+        metadata
+            x_pm
+                kind "action"
+                owner "Owner 4"
+                due "Week 12"
+                status "dropped"
+                addresses "Factor number 4; Factor number 7; Factor number 1"
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "Twenty events, eight factors and twelve actions with all four statuses: the sections grow downward row by row, the rule runs through all twenty dots, the Addresses cells grow to hold several numbers and the caption counts all of them"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+                item
+                    id "conf::e10"
+                item
+                    id "conf::e11"
+                item
+                    id "conf::e12"
+                item
+                    id "conf::e13"
+                item
+                    id "conf::e14"
+                item
+                    id "conf::e15"
+                item
+                    id "conf::e16"
+                item
+                    id "conf::e17"
+                item
+                    id "conf::e18"
+                item
+                    id "conf::e19"
+                item
+                    id "conf::e20"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::f7"
+                item
+                    id "conf::f8"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::a7"
+                item
+                    id "conf::a8"
+                item
+                    id "conf::a9"
+                item
+                    id "conf::a10"
+                item
+                    id "conf::a11"
+                item
+                    id "conf::a12"
+        projection
+            options
+                pm_title "Checkout outage of 3 May"
+                pm_incident "INC-2041, 3 May, 09:12 to 11:40"
+                pm_summary "New price rules made every order slow, and some customers could not pay for about 80 minutes."
+                pm_impact "About 1,200 customers saw errors at checkout. 310 orders were retried by hand."
+                pm_note "Written by the checkout team. These are the facts as the team recorded them."
+        background
+            color "#ffffff"

@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The checkout page began to show errors for some customers."
+        metadata
+            x_pm
+                kind "event"
+                time "09:12"
+                source "Support queue"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "The on-call engineer was paged by the error alarm."
+        metadata
+            x_pm
+                kind "event"
+                time "09:20"
+                source "Alarm system"
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "Only a title: the band holds the title and nothing else (the incident, the summary, the impact and the note are not written, so no small heading is drawn)"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+        projection
+            options
+                pm_title "Checkout outage of 3 May"
+        background
+            color "#ffffff"

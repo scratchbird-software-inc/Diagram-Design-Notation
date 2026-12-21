@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards"
+        metadata
+            x_pm
+                kind "event"
+                time "Saturday the third of May, at about a quarter past nine in the morning"
+                source "The call log of the regional operations desk together with the night shift notes"
+                note "A note on the event that is long enough to need three lines in a column of this width, written as the author wrote it."
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Antidisestablishmentarianism-event-text-0042"
+        metadata
+            x_pm
+                kind "event"
+                time "Antidisestablishmentarianism-0042"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards"
+        metadata
+            x_pm
+                kind "factor"
+                category "A category that is long enough to wrap onto a second line of small type"
+                evidence "The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards"
+                note "A factor note long enough to need two lines of small type in a card of this width."
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Short factor"
+        metadata
+            x_pm
+                kind "factor"
+                evidence "Note"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards"
+        metadata
+            x_pm
+                kind "action"
+                owner "The regional operations manager together with the head of the night shift"
+                due "The end of the second quarter after the next review"
+                status "in progress"
+                addresses "The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards; Short factor"
+                evidence "The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards"
+                note "An action note long enough to need two lines of small type in a column of this width."
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Short action"
+        metadata
+            x_pm
+                kind "action"
+                owner "Ana"
+                due "June"
+                status "done"
+                addresses "Short factor"
+                evidence "Antidisestablishmentarianism-register-entry-0042"
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every field (title, incident, summary, impact, note, event time, text, source and note, factor category, text, evidence and note, action text, note, owner, due, addresses and evidence) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+        projection
+            options
+                pm_title "The distribution centre outage of the winter sale, including the card terminals in the shops and the web checkout"
+                pm_incident "INC-2041.EXTENDED-REFERENCE, Saturday the third of May at nine in the morning to eleven forty in the morning"
+                pm_summary "The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards"
+                pm_impact "The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards. The whole of the regional distribution centre lost power for more than a day during the winter sale and every order picked on paper had to be keyed in again by hand afterwards"
+                pm_note "Written by the checkout team for the second quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

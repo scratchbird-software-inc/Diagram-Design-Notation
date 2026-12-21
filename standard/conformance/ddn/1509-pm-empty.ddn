@@ -1,0 +1,24 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing is written yet"
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "A record with no events, factors or actions is a warning: the three headings are drawn, each with the words none written, and the caption 0 events, 0 factors, 0 actions (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                pm_title "Checkout outage of 3 May"
+                pm_incident "INC-2041, 3 May, 09:12 to 11:40"
+                pm_summary "New price rules made every order slow, and some customers could not pay for about 80 minutes."
+                pm_impact "About 1,200 customers saw errors at checkout. 310 orders were retried by hand."
+                pm_note "Written by the checkout team. These are the facts as the team recorded them."
+        background
+            color "#ffffff"

@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The checkout page began to show errors for some customers."
+        metadata
+            x_pm
+                kind "event"
+                time "09:12"
+                source "Support queue"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "The on-call engineer was paged by the error alarm."
+        metadata
+            x_pm
+                kind "event"
+                time "09:20"
+                source "Alarm system"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "The team found that the new price rules were slowing every order."
+        metadata
+            x_pm
+                kind "event"
+                time "09:41"
+                source "On-call notes"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "The price rules were released without a load test."
+        metadata
+            x_pm
+                kind "factor"
+                category "Release process"
+                evidence "The release checklist of 2 May has no load-test step."
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "The alarm sent only one page, at the end of a long delay."
+        metadata
+            x_pm
+                kind "factor"
+                category "Monitoring"
+                evidence "Alarm settings show a 10 minute wait before paging."
+
+view "view" as "pm.record@1"
+    with
+        id "view"
+        title "No actions: the Follow-up actions heading is drawn with the words none written and no table; each factor is a warning (factor with no follow-up action)"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                pm_title "Checkout outage of 3 May"
+                pm_incident "INC-2041, 3 May, 09:12 to 11:40"
+                pm_summary "New price rules made every order slow, and some customers could not pay for about 80 minutes."
+                pm_impact "About 1,200 customers saw errors at checkout. 310 orders were retried by hand."
+                pm_note "Written by the checkout team. These are the facts as the team recorded them."
+        background
+            color "#ffffff"
