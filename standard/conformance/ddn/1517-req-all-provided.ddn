@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Set up a desk for a new starter."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-201"
+                requester "Maya Chen"
+                owner "Ravi"
+                needs "Desk number; Chair; Monitor"
+                provided "Desk number; Chair; Monitor"
+                stage "in progress"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A request with every needs item provided: all boxes are filled with a tick and the tally is 3 of 3; nothing says that the request is complete"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

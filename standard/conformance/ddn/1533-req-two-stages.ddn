@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "New laptop for a starter on Monday."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-101"
+                requester "Maya Chen"
+                owner "Ravi"
+                needs "Start date"
+                provided "Start date"
+                stage "open"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Reset the shared mailbox password."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-102"
+                requester "Omar Reyes"
+                owner "Ravi"
+                needs "Mailbox name"
+                provided "Mailbox name"
+                stage "closed"
+                evidence "Email"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A ladder of two stages: two boxes in the band and two small boxes in each strip"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                req_board "Two stages"
+                req_stages "open; closed"
+        background
+            color "#ffffff"

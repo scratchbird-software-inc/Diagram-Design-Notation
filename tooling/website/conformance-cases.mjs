@@ -2606,3 +2606,99 @@ pmView('pm-many', 'Twenty events, eight factors and twelve actions with all four
 ]);
 pmView('pm-note-element', 'A note element of the drawing stands to the right of the band and the sections (the widest block sets the position)', [...PM_EVENTS.slice(0, 2), PM_FACTORS[0], PM_ACTIONS[0], el('n1', 'note', 'Reviewed with the audit group', { app: at(0, 0, 150, 60) })]);
 pmView('pm-dark', 'The record under the night theme: the band, the dots and the rule of the timeline, the factor cards, the table cells and the status chips (white chip, coloured outline and dot) keep their contrast', [...PM_EVENTS, ...PM_FACTORS, ...PM_ACTIONS]); theme('night');
+// 90. Request management (rendering-request-management): a header band with the record name, the ladder of stage names from req_stages (a row of boxes left to right with an arrow between neighbours) and the note; under it one table with the columns No., Request, Requester, Owner, Information, Progress and Evidence; the requests stand in the order written and are numbered 1, 2, 3; the Information cell draws each needs item on its own line with a small box (filled with a tick when a provided item matches it, empty otherwise), then each provided item that matches no needs item with a filled box and the words (not in needs), then the tally p of n; the Progress cell shows the stage name and the strip of small boxes filled up to the stage; a caption gives the number of requests and a count for each stage in the author's order.
+const rqR = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_req: { kind: 'request', ...x } } } });
+const RQ_STAGES = 'received; information needed; in progress; fulfilled';
+const RQ_OPT = { req_board: 'IT requests, week 12', req_stages: RQ_STAGES, req_note: 'Stages are our own words. Nobody outside the team has checked the information.' };
+const rqView = (slug, title, elements, options = RQ_OPT) => add(slug, title, ['rendering-request-management'], { profile: 'req.board@1', elements, relations: [], view: { projection: { options } } });
+const RQ_ROWS = [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', needs: 'Start date; Manager approval; Desk location', provided: 'Start date; Manager approval', stage: 'information needed', note: 'Waiting for the desk plan.' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', needs: 'Who is asking; Mailbox name', provided: 'who is asking; Mailbox name', stage: 'fulfilled', evidence: 'Closing email from the mailbox owner' }),
+  rqR('r3', 'Access to the finance reports folder.', { id: 'REQ-103', requester: 'Priya Nair', owner: 'Lena', needs: 'Manager approval; Training certificate', provided: 'Manager approval', stage: 'information needed' }),
+  rqR('r4', 'Install design software on two machines.', { id: 'REQ-104', requester: 'Tom Alvarez', owner: 'Lena', needs: 'Licence number; Machine names', provided: 'Licence number; Machine names', stage: 'in progress' }),
+  rqR('r5', 'Move the team printer to the second floor.', { id: 'REQ-105', requester: 'Sam Okoye', owner: 'Ravi', stage: 'in progress' }),
+  rqR('r6', 'Add a guest to the meeting room system.', { id: 'REQ-106', requester: 'Ines Berg', owner: 'Lena', needs: 'Guest name; Visit date', provided: 'Guest name; Visit date', stage: 'received' }),
+  rqR('r7', 'Replace a broken monitor.', { id: 'REQ-107', requester: 'Jo Park', owner: 'Ravi', needs: 'Asset number; Floor; Desk number', stage: 'received' }),
+  rqR('r8', 'Open a shared calendar for the support team.', { id: 'REQ-108', requester: 'Kai Lund', owner: 'Lena', needs: 'Team name; Calendar owner', provided: 'Team name; Calendar owner', stage: 'fulfilled', evidence: 'Screenshot of the shared calendar' }),
+];
+rqView('req-full', 'A full record: the band with the record name, the ladder of four stage names and the note, eight requests across all four stages with ticked and empty information boxes, owners, evidence, a request with no needs (no tally) and the caption', RQ_ROWS);
+rqView('req-worked', 'The worked example of the chapter: three stages (new, working, done), three requests with a ticked and an empty information box, one request with no needs and the caption', [
+  rqR('p1', 'Change the door code', { id: 'R-1', requester: 'Ana', owner: 'Ben', needs: 'Old code; New code', provided: 'old code', stage: 'working' }),
+  rqR('p2', 'Order paper', { id: 'R-2', requester: 'Cleo', owner: 'Dan', stage: 'new' }),
+  rqR('p3', 'Fix the tap', { id: 'R-3', requester: 'Eve', owner: 'Dan', needs: 'Room', provided: 'Room', stage: 'done', evidence: 'Photo' }),
+], { req_board: 'Demo', req_stages: 'new; working; done' });
+rqView('req-no-needs', 'A request with no needs items: the Information cell is empty and no tally is drawn; a request with needs items has its tally', [
+  rqR('r1', 'Move the team printer to the second floor.', { id: 'REQ-105', requester: 'Sam Okoye', owner: 'Ravi', stage: 'in progress' }),
+  rqR('r2', 'Add a guest to the meeting room system.', { id: 'REQ-106', requester: 'Ines Berg', owner: 'Lena', needs: 'Guest name; Visit date', provided: 'Guest name', stage: 'received' }),
+]);
+rqView('req-all-provided', 'A request with every needs item provided: all boxes are filled with a tick and the tally is 3 of 3; nothing says that the request is complete', [
+  rqR('r1', 'Set up a desk for a new starter.', { id: 'REQ-201', requester: 'Maya Chen', owner: 'Ravi', needs: 'Desk number; Chair; Monitor', provided: 'Desk number; Chair; Monitor', stage: 'in progress' }),
+]);
+rqView('req-provided-extra', 'A provided item that matches no needs item is a warning: it is drawn on its own line after the needs items with a filled ticked box and the words (not in needs); it is not counted in the tally', [
+  rqR('r1', 'Install design software on two machines.', { id: 'REQ-104', requester: 'Tom Alvarez', owner: 'Lena', needs: 'Licence number; Machine names', provided: 'Licence number; Purchase order; Quote', stage: 'in progress' }),
+  rqR('r2', 'Reset a password.', { id: 'REQ-109', requester: 'Omar Reyes', owner: 'Ravi', needs: 'Who is asking', provided: 'Who is asking', stage: 'received' }),
+]);
+rqView('req-item-case', 'Items written in other capitals and with spaces at both ends (  START DATE , manager approval) match the needs items: no diagnostic, the needs items are drawn as written in needs', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', needs: 'Start date; Manager Approval; Desk location', provided: '  START DATE ; manager approval', stage: 'information needed' }),
+]);
+rqView('req-stage-missing', 'A request with no stage is a warning: the Progress cell is empty apart from a strip of empty boxes, and the request is counted in the first number of the caption only', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', needs: 'Start date', provided: 'Start date' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', stage: 'received' }),
+]);
+rqView('req-stage-unknown', 'A stage that is not one of the stages is an error: the text is drawn as written, the strip is empty and the request is counted in the first number of the caption only', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', stage: 'on hold' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', stage: 'In Progress' }),
+]);
+rqView('req-stages-one', 'req_stages with one name is an error: the ladder has one box and the strip has one box', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', stage: 'open' }),
+], { req_board: 'IT requests', req_stages: 'open' });
+rqView('req-stages-repeat', 'A stage name written twice (also in other capitals) is an error: both names are drawn in the ladder and the first one is used when a stage is read', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', stage: 'Done' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', stage: 'open' }),
+], { req_board: 'IT requests', req_stages: 'open; done; Done' });
+rqView('req-stages-missing', 'No req_stages is a warning while drafting and an error in a review: no stage can be read, so the stages are drawn as written without a ladder or a strip and the caption has the number of requests only', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', needs: 'Start date', provided: 'Start date', stage: 'received' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', stage: 'fulfilled' }),
+], { req_board: 'IT requests, week 12', req_note: 'Draft, stages not decided yet.' });
+rqView('req-no-board', 'No record name is a warning while drafting and an error in a review: the band holds the ladder and the note only', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', stage: 'received' }),
+], { req_stages: RQ_STAGES, req_note: 'Draft, not yet named.' });
+rqView('req-kind-unknown', 'A kind other than request is an error: the request is drawn like any other', [
+  rqR('r1', 'New laptop for a starter on Monday.', { kind: 'ticket', id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', stage: 'received' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', stage: 'received' }),
+]);
+rqView('req-kind-missing', 'A request with no kind is accepted: no diagnostic, it is drawn like any other request', [
+  el('r1', 'object', 'New laptop for a starter on Monday.', { def: { metadata: { x_req: { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', stage: 'received' } } } }),
+]);
+rqView('req-fulfilled-outstanding', 'A request at the last stage with information outstanding is a warning (fulfilled with information outstanding): the empty box and the tally 1 of 2 show what is missing', [
+  rqR('r1', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', needs: 'Who is asking; Mailbox name', provided: 'Mailbox name', stage: 'fulfilled', evidence: 'Closing email from the mailbox owner' }),
+]);
+rqView('req-fulfilled-no-evidence', 'A request at the last stage with no evidence is a warning (fulfilled without evidence): the Evidence cell is empty', [
+  rqR('r1', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', needs: 'Mailbox name', provided: 'Mailbox name', stage: 'fulfilled' }),
+]);
+rqView('req-no-owner', 'A request with no owner is a warning: the Owner cell is empty', [
+  rqR('r1', 'Move the team printer to the second floor.', { id: 'REQ-105', requester: 'Sam Okoye', stage: 'received' }),
+  rqR('r2', 'Add a guest to the meeting room system.', { id: 'REQ-106', requester: 'Ines Berg', owner: 'Lena', stage: 'received' }),
+]);
+rqView('req-duplicate-ids', 'Two requests with the same id text (compared ignoring capitals and spaces at both ends) are a warning: both are drawn as written', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', stage: 'received' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: ' req-101 ', requester: 'Omar Reyes', owner: 'Ravi', stage: 'received' }),
+]);
+rqView('req-empty', 'A record with no requests is a warning: the band and the table head are drawn and the caption is 0 requests (the only element is a note, which is unavoidable because a picture needs one element to belong to)', [el('n1', 'note', 'Nothing is written yet')]);
+rqView('req-two-stages', 'A ladder of two stages: two boxes in the band and two small boxes in each strip', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', needs: 'Start date', provided: 'Start date', stage: 'open' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', needs: 'Mailbox name', provided: 'Mailbox name', stage: 'closed', evidence: 'Email' }),
+], { req_board: 'Two stages', req_stages: 'open; closed' });
+rqView('req-eight-stages', 'A ladder of eight stages with long names: the chips wrap onto a second line of the band and each strip has eight small boxes, the Progress column widens to hold the strip', [
+  rqR('r1', 'New laptop for a starter on Monday.', { id: 'REQ-101', requester: 'Maya Chen', owner: 'Ravi', needs: 'Start date; Manager approval', provided: 'Start date', stage: 'waiting for the requester' }),
+  rqR('r2', 'Reset the shared mailbox password.', { id: 'REQ-102', requester: 'Omar Reyes', owner: 'Ravi', needs: 'Mailbox name', provided: 'Mailbox name', stage: 'handed over to the customer', evidence: 'Closing email' }),
+  rqR('r3', 'Add a guest to the meeting room system.', { id: 'REQ-106', requester: 'Ines Berg', owner: 'Lena', stage: 'received' }),
+], { req_board: 'Requests with eight stages', req_stages: 'received; checked for completeness; waiting for the requester; ready to start; in progress; in review by the owner; handed over to the customer; closed after thirty days' });
+const RQ_LONG = 'The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards';
+rqView('req-long-text', 'Long text wraps at spaces in every column (record name, note, stage names, id, request, note, requester, owner, needs items, provided items, stage and evidence) and a word wider than its column widens the column; rows grow and nothing is cut', [
+  rqR('r1', RQ_LONG, { id: 'REQ-Antidisestablishmentarianism-0042', requester: 'The regional operations manager together with the head of the night shift', owner: 'The infrastructure team lead together with the cabling contractor', needs: RQ_LONG + '; Short item; Antidisestablishmentarianism-document-0042', provided: RQ_LONG.toUpperCase() + '; Antidisestablishmentarianism-extra-0042', stage: 'a stage with a long name that needs more than one line in a cell', evidence: RQ_LONG, note: 'A request note long enough to need two lines of small type in a column of this width.' }),
+  rqR('r2', 'Short request', { id: 'R-2', requester: 'Ana', owner: 'Ben', needs: 'Item', provided: 'Item', stage: 'received' }),
+], { req_board: 'The cabling and scanner requests of the distribution centre, including the card terminals in the shops and the web checkout', req_stages: 'received; a stage with a long name that needs more than one line in a cell; closed', req_note: 'Written by the infrastructure team for the second quarter review. This note is long on purpose, so that it wraps in the band.' });
+rqView('req-many', 'Sixteen requests with all four stages and several needs items: the table grows downward row by row, the tallies count the matched items and the caption counts all of them', Array.from({ length: 16 }, (_, i) => rqR('r' + (i + 1), 'Request number ' + (i + 1), { id: 'REQ-' + (300 + i), requester: 'Person ' + (i % 5 + 1), owner: i % 7 === 6 ? undefined : 'Owner ' + (i % 3 + 1), needs: Array.from({ length: i % 4 }, (_, k) => 'Item ' + (k + 1)).join('; ') || undefined, provided: Array.from({ length: (i + 1) % 3 }, (_, k) => 'Item ' + (k + 1)).join('; ') || undefined, stage: i % 4 === 3 ? undefined : ['received', 'information needed', 'in progress', 'fulfilled'][i % 4], evidence: i % 4 === 3 ? undefined : i % 4 === 0 ? 'Note ' + (i + 1) : undefined })));
+rqView('req-note-element', 'A note element of the drawing stands to the right of the band and the table (the widest block sets the position)', [...RQ_ROWS.slice(0, 2), el('n1', 'note', 'Reviewed with the service desk', { app: at(0, 0, 150, 60) })]);
+rqView('req-dark', 'The record under the night theme: the band, the ladder, the information boxes with their ticks (a filled box takes the accent of the theme and the tick the surface colour), the empty boxes, the progress strips and the table cells keep their contrast', [...RQ_ROWS, rqR('r9', 'Install a label printer.', { id: 'REQ-109', requester: 'Pat Doyle', owner: 'Lena', needs: 'Printer model', provided: 'Printer model; Purchase order', stage: 'in progress' })]); theme('night');

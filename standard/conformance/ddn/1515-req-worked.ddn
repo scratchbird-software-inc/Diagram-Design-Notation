@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Change the door code"
+        metadata
+            x_req
+                kind "request"
+                id "R-1"
+                requester "Ana"
+                owner "Ben"
+                needs "Old code; New code"
+                provided "old code"
+                stage "working"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Order paper"
+        metadata
+            x_req
+                kind "request"
+                id "R-2"
+                requester "Cleo"
+                owner "Dan"
+                stage "new"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Fix the tap"
+        metadata
+            x_req
+                kind "request"
+                id "R-3"
+                requester "Eve"
+                owner "Dan"
+                needs "Room"
+                provided "Room"
+                stage "done"
+                evidence "Photo"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "The worked example of the chapter: three stages (new, working, done), three requests with a ticked and an empty information box, one request with no needs and the caption"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+        projection
+            options
+                req_board "Demo"
+                req_stages "new; working; done"
+        background
+            color "#ffffff"

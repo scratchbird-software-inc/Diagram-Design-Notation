@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Reset the shared mailbox password."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-102"
+                requester "Omar Reyes"
+                owner "Ravi"
+                needs "Mailbox name"
+                provided "Mailbox name"
+                stage "fulfilled"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A request at the last stage with no evidence is a warning (fulfilled without evidence): the Evidence cell is empty"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

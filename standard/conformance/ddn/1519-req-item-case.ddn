@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "New laptop for a starter on Monday."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-101"
+                requester "Maya Chen"
+                owner "Ravi"
+                needs "Start date; Manager Approval; Desk location"
+                provided "  START DATE ; manager approval"
+                stage "information needed"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "Items written in other capitals and with spaces at both ends (  START DATE , manager approval) match the needs items: no diagnostic, the needs items are drawn as written in needs"
+        selection
+            include
+                item
+                    id "conf::r1"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

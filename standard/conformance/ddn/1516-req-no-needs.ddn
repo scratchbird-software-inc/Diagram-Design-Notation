@@ -1,0 +1,45 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Move the team printer to the second floor."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-105"
+                requester "Sam Okoye"
+                owner "Ravi"
+                stage "in progress"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Add a guest to the meeting room system."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-106"
+                requester "Ines Berg"
+                owner "Lena"
+                needs "Guest name; Visit date"
+                provided "Guest name"
+                stage "received"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A request with no needs items: the Information cell is empty and no tally is drawn; a request with needs items has its tally"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+                req_board "IT requests, week 12"
+                req_stages "received; information needed; in progress; fulfilled"
+                req_note "Stages are our own words. Nobody outside the team has checked the information."
+        background
+            color "#ffffff"

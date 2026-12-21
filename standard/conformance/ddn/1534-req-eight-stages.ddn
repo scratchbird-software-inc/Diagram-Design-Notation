@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "New laptop for a starter on Monday."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-101"
+                requester "Maya Chen"
+                owner "Ravi"
+                needs "Start date; Manager approval"
+                provided "Start date"
+                stage "waiting for the requester"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Reset the shared mailbox password."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-102"
+                requester "Omar Reyes"
+                owner "Ravi"
+                needs "Mailbox name"
+                provided "Mailbox name"
+                stage "handed over to the customer"
+                evidence "Closing email"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Add a guest to the meeting room system."
+        metadata
+            x_req
+                kind "request"
+                id "REQ-106"
+                requester "Ines Berg"
+                owner "Lena"
+                stage "received"
+
+view "view" as "req.board@1"
+    with
+        id "view"
+        title "A ladder of eight stages with long names: the chips wrap onto a second line of the band and each strip has eight small boxes, the Progress column widens to hold the strip"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                req_board "Requests with eight stages"
+                req_stages "received; checked for completeness; waiting for the requester; ready to start; in progress; in review by the owner; handed over to the customer; closed after thirty days"
+        background
+            color "#ffffff"
