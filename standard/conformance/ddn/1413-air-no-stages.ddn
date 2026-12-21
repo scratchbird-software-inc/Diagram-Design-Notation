@@ -1,0 +1,85 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Loan applicants"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They need a fair and explainable decision about a loan."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Credit officers"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They use the score and answer questions about it."
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Applicants from some postcodes may be turned down more often because of the training data."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Loan applicants; Credit officers"
+                stage "a stage of my own"
+                framework "MAP 1.1; MEASURE 2.11"
+                evaluation "Approval rates compared across postcode groups on last year's data; the gap was larger than the team expected."
+                response "mitigate"
+                action "Rebalance the training data and repeat the comparison before release."
+                status "in progress"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "An officer may accept the score without checking it."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers"
+                framework "MANAGE 2.1"
+                response "mitigate"
+                action "Show the main reasons next to the score and ask for a written note on every override."
+                status "open"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "The model may drift when customer income patterns change."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers; Banking regulator"
+                stage "Launch week"
+                framework "MEASURE 2.4; MANAGE 4.1"
+                evaluation "Monthly check of the score against actual repayments on a sample of 500 loans."
+                response "monitor"
+                action "Review the monthly check at the risk meeting."
+                status "open"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "No air_stages: no strip is drawn, the stage text of each risk is drawn as written without checking, and there is no diagnostic about stages (a risk with no stage has a blank cell)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
+        background
+            color "#ffffff"

@@ -1,0 +1,193 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Loan applicants"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They need a fair and explainable decision about a loan."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Credit officers"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They use the score and answer questions about it."
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Banking regulator"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "It expects the bank to explain how decisions are made."
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Data protection office"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "It watches how personal data is used."
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Applicants from some postcodes may be turned down more often because of the training data."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Loan applicants; Credit officers"
+                stage "data"
+                framework "MAP 1.1; MEASURE 2.11"
+                evaluation "Approval rates compared across postcode groups on last year's data; the gap was larger than the team expected."
+                response "mitigate"
+                action "Rebalance the training data and repeat the comparison before release."
+                status "in progress"
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "An officer may accept the score without checking it."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers"
+                stage "deployment"
+                framework "MANAGE 2.1"
+                response "mitigate"
+                action "Show the main reasons next to the score and ask for a written note on every override."
+                status "open"
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "The model may drift when customer income patterns change."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers; Banking regulator"
+                stage "operation"
+                framework "MEASURE 2.4; MANAGE 4.1"
+                evaluation "Monthly check of the score against actual repayments on a sample of 500 loans."
+                response "monitor"
+                action "Review the monthly check at the risk meeting."
+                status "open"
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Personal data may be kept longer than the loan needs."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Data protection office; Loan applicants"
+                stage "data"
+                framework "GOVERN 1.1"
+                response "mitigate"
+                action "Delete training extracts after ninety days."
+                status "done"
+
+element "conf::r5" as "object"
+    with
+        id "conf::r5"
+        title "The model cannot explain a refusal in plain words."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Loan applicants; Banking regulator"
+                stage "evaluation"
+                framework "MEASURE 2.9"
+                evaluation "Tested with ten officers: seven could explain a refusal, three could not."
+                response "accept"
+                status "open"
+
+element "conf::r6" as "object"
+    with
+        id "conf::r6"
+        title "The supplier of the scoring library may change it without notice."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers"
+                stage "operation"
+                framework "GOVERN 6.1"
+                evaluation "Supplier contract read: changes need thirty days of notice."
+                response "transfer"
+                action "Keep the notice clause and pin the library version."
+                status "done"
+
+element "conf::r7" as "object"
+    with
+        id "conf::r7"
+        title "Applicants may not know that a model helped decide."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Loan applicants"
+                stage "deployment"
+                framework "GOVERN 4.2"
+                response "avoid"
+                action "Do not use the model for loans under review by an ombudsman."
+                status "in progress"
+
+element "conf::r8" as "object"
+    with
+        id "conf::r8"
+        title "Training data may include loans that were refused for reasons no longer used."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Data protection office"
+                stage "training"
+                framework "MAP 2.3"
+                evaluation "Sample of 200 old files read by two officers: twelve used reasons that are no longer allowed."
+                response "accept"
+                status "done"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "The record under the night theme: the band, the stage boxes and arrows, the stakeholder chips, the table cells and the response chips (white chip, coloured outline and dot) keep their contrast and every word stays readable"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
+                air_stages "design; data; training; evaluation; deployment; operation"
+                air_note "Mapped by hand to the four functions of the NIST AI RMF. The mapping is the team's own reading."
+        style
+            theme "night"
+        background
+            color "#ffffff"

@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Loan applicants"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They need a fair and explainable decision about a loan."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Credit officers"
+        metadata
+            x_air
+                kind "stakeholder"
+                interest "They use the score and answer questions about it."
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "An officer may accept the score without checking it."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "  LOAN APPLICANTS ;credit OFFICERS"
+                stage "deployment"
+                framework "MANAGE 2.1"
+                response "mitigate"
+                action "Show the main reasons next to the score."
+                status "open"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "A stakeholder name written in other capitals and with spaces at both ends (  LOAN APPLICANTS ,credit OFFICERS) matches the stakeholder: no diagnostic, the names are drawn as written in the risk"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::r1"
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
+                air_stages "design; data; training; evaluation; deployment; operation"
+                air_note "Mapped by hand to the four functions of the NIST AI RMF. The mapping is the team's own reading."
+        background
+            color "#ffffff"

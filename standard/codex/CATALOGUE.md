@@ -149,7 +149,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C103 | Bowtie analysis | GO | fault.tree@1, event.tree@1 | 29 / 19 |
 | C104 | Threat modelling | GO | tm.model@1 | 28 / 21 |
 | C105 | Cybersecurity current and target profiles | GO | csf.profile@1 | 32 / 24 |
-| C106 | AI risk assessment | GO |  | 33 / 23 |
+| C106 | AI risk assessment | GO | air.risk@1 | 33 / 23 |
 | C107 | Control-to-evidence mapping | GO |  | 35 / 25 |
 | C108 | Risk response planning | GO |  | 32 / 25 |
 | C109 | Incident response | GO | incident.timeline@1 | 36 / 27 |

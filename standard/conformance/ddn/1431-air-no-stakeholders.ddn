@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "An officer may accept the score without checking it."
+        metadata
+            x_air
+                kind "risk"
+                stakeholders "Credit officers"
+                stage "deployment"
+                framework "MANAGE 2.1"
+                response "mitigate"
+                action "Show the main reasons next to the score and ask for a written note on every override."
+                status "open"
+
+element "conf::q2" as "object"
+    with
+        id "conf::q2"
+        title "The model may drift when customer income patterns change."
+        metadata
+            x_air
+                kind "risk"
+                stage "operation"
+                framework "MEASURE 2.4"
+                evaluation "Monthly check on a sample."
+                response "monitor"
+                status "open"
+
+element "conf::q3" as "object"
+    with
+        id "conf::q3"
+        title "Personal data may be kept longer than the loan needs."
+        metadata
+            x_air
+                kind "risk"
+                stage "data"
+                response "mitigate"
+                action "Delete extracts after ninety days."
+                status "done"
+
+view "view" as "air.risk@1"
+    with
+        id "view"
+        title "Risks and no stakeholder element: a risk with no stakeholders is a warning (each one), a risk that names one is an error because no element has it; no chips are drawn and the caption ends with 0 stakeholders"
+        selection
+            include
+                item
+                    id "conf::r2"
+                item
+                    id "conf::q2"
+                item
+                    id "conf::q3"
+        projection
+            options
+                air_system "Loan approval model"
+                air_purpose "Gives credit officers a recommended decision and the main reasons for each consumer loan application."
+                air_stages "design; data; training; evaluation; deployment; operation"
+                air_note "Mapped by hand to the four functions of the NIST AI RMF. The mapping is the team's own reading."
+        background
+            color "#ffffff"
