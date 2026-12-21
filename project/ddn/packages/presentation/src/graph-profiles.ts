@@ -33,6 +33,7 @@ import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
 import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
 import { computePm, pmCaption } from '../../profiles/src/pm.js';
 import { computeReq, reqCaption } from '../../profiles/src/req.js';
+import { computeMon, monCaption, monFraction, monNumber } from '../../profiles/src/mon.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
@@ -4034,6 +4035,190 @@ function reqBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProper
     return out;
 }
 /**
+ * mon.board@1 (catalogue C113): one monitoring snapshot. A header band holds the name, the as-of moment, the stale limit and the note, all as written. Under it stand two sections, Sources and Events, each with a heading and,
+ * when it has no entries, the words none written. The Sources table has the columns Source (the identity and, in smaller type, the reading's own time), Value (number and unit), Gauge (the state chip, a bar from the minimum to
+ * the maximum with a filled part up to the value, a marker above the bar, a tick for each threshold and the labels of the ends and the thresholds), Age (minutes and the chip fresh or stale) and Note. The Events table has the
+ * columns Time, Severity (a chip), Source and Event. An element whose kind is neither source nor event is listed under a last heading. A caption gives the counts. The states, the freshness words, the ranges, the gauge
+ * positions and the caption come from computeMon (the rules are in MON-RULES.md); nothing here ingests data, judges health or sends an alert. Every number is a fixed constant or the label estimate (graphLabelBounds), so
+ * each program can compute the same picture: the arithmetic is in rendering-monitoring.md. Rows grow to hold every word. Notes stand to the right.
+ */
+function monBoard(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const result = computeMon(objects.map(n => { const x = object(metadata(n.definition.record, 'x_mon')); return { key: key(n), title: titleOf(n.definition.record), kind: x.kind, value: x.value, unit: x.unit, age: x.age, observed: x.observed, warn: x.warn, crit: x.crit, bad: x.bad, min: x.min, max: x.max, note: x.note, time: x.time, source: x.source, severity: x.severity }; }), options.mon_board, options.mon_asof, options.mon_stale);
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', board = trimmed(options.mon_board), asof = trimmed(options.mon_asof), note = trimmed(options.mon_note);
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, HEAD = 15, RCHIP_H = 20, BAR = 10, MARK_ROW = 14, LABEL_GAP = 6;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // The chip of each word: white (the night theme turns it into the surface colour, and the word takes the ink of the theme) with an outline and a dot of one mid-tone colour; any other word has a grey chip. The bar, its filled part
+    // and the marker take the accent of a dark theme (a fill equal to the ink would vanish there); the ticks are filled shapes with no outline, not lines, because high-contrast and dark themes recolour lines.
+    const dot: Record<string, string> = { ok: '#16a34a', warning: '#d97706', critical: '#dc2626', fresh: '#16a34a', stale: '#d97706', info: '#2563eb' };
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.accent : ink;
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const { sources, events, others } = result, left = frame.x + 32, top = frame.y + 64;
+    const chipW = (word: string) => whole(word, SMALL) + 26, need = (w: number) => w + 2 * CELL_PAD;
+    const chip = (x: number, y: number, word: string): Primitive[] => { const colour = dot[word] ?? line_; return [rounded({ x, y, width: chipW(word), height: RCHIP_H }, '#ffffff', colour, 10, 1.5), oval({ x: x + 6, y: y + 6, width: 8, height: 8 }, colour, colour, 1), label(word, x + 18, y + 14, SMALL, ink, { 'font-weight': 700 })]; };
+    // The labels under a gauge: the minimum, the maximum, then warn and crit. A label is centred under its tick (kept inside the bar's width); one for a threshold outside the range starts or ends at the bar and says (off scale).
+    // Each label goes on the first line (from the top) where it keeps at least 6 from every label already there.
+    const labelsOf = (s: (typeof sources)[number]) => {
+        const items: { text: string; v: number; at: 'start' | 'end' | 'tick'; tick?: string }[] = [];
+        if (s.range) items.push({ text: monNumber(s.range.min), v: s.range.min, at: 'start' }, { text: monNumber(s.range.max), v: s.range.max, at: 'end' });
+        for (const [word, v, colour] of [['warn', s.warn, '#d97706'], ['crit', s.crit, '#dc2626']] as const) if (v !== undefined) {
+            const out_ = s.range && (v < s.range.min ? 'low' : v > s.range.max ? 'high' : '');
+            items.push({ text: `${word} ${monNumber(v)}${out_ ? ' (off scale)' : ''}`, v, at: !s.range || out_ === 'low' ? 'start' : out_ === 'high' ? 'end' : 'tick', ...(s.range && !out_ ? { tick: colour } : {}) });
+        }
+        return items;
+    };
+    const placeLabels = (s: (typeof sources)[number], barW: number) => {
+        const placed: { text: string; x0: number; x1: number; row: number; tick?: string; v: number }[] = [];
+        for (const it of labelsOf(s)) {
+            const w = whole(it.text, SMALL), x0 = it.at === 'start' ? 0 : it.at === 'end' ? barW - w : Math.min(Math.max(monFraction(it.v, s.range!) * barW - w / 2, 0), barW - w);
+            let row = 0; while (placed.some(q => q.row === row && x0 < q.x1 + LABEL_GAP && x0 + w > q.x0 - LABEL_GAP)) row++;
+            placed.push({ text: it.text, x0, x1: x0 + w, row, v: it.v, ...(it.tick ? { tick: it.tick } : {}) });
+        }
+        return placed;
+    };
+    // The Sources table: a base width for each column, or more when one word of the column (or of its heading) is wider than the room for text.
+    const sHeads = ['Source', 'Value', 'Gauge', 'Age', 'Note'], sBase = [190, 100, 240, 110, 180];
+    const valueText = (s: (typeof sources)[number]) => [s.value !== undefined ? monNumber(s.value) : s.written, s.unit].filter(Boolean).join(' ');
+    const ageText = (s: (typeof sources)[number]) => s.age !== undefined ? monNumber(s.age) + ' min' : s.ageWritten;
+    const sMax = (c: number, ...widths: number[]) => Math.max(sBase[c]!, need(widest(sHeads[c]!, SMALL)), ...widths.map(need));
+    const sW = [
+        sMax(0, ...sources.flatMap(s => [widest(s.title, TEXT), widest(s.observed, SMALL)])),
+        sMax(1, ...sources.map(s => widest(valueText(s), TEXT))),
+        sMax(2, ...sources.flatMap(s => [s.state ? chipW(s.state) : 0, ...(s.scale ? labelsOf(s).map(l => whole(l.text, SMALL)) : [whole('no scale', SMALL)])])),
+        sMax(3, ...sources.flatMap(s => [widest(ageText(s), TEXT), s.fresh ? chipW(s.fresh) : 0])),
+        sMax(4, ...sources.map(s => widest(s.note, TEXT))),
+    ];
+    const eHeads = ['Time', 'Severity', 'Source', 'Event'], eBase = [130, 112, 170, 360];
+    const eMax = (c: number, ...widths: number[]) => Math.max(eBase[c]!, need(widest(eHeads[c]!, SMALL)), ...widths.map(need));
+    const eW = [eMax(0, ...events.map(e => widest(e.time, TEXT))), eMax(1, ...events.filter(e => e.severity).map(e => chipW(e.severity))), eMax(2, ...events.map(e => widest(e.source, TEXT))), eMax(3, ...events.flatMap(e => [widest(e.title, TEXT), widest(e.note, SMALL)]))];
+    const sum = (a: number[]) => a.reduce((x, y) => x + y, 0), at = (a: number[], c: number) => sum(a.slice(0, c));
+    const sTable = sum(sW), eTable = sum(eW);
+    // The header band: the name, the as-of moment, the stale limit, then the note.
+    const asofText = asof ? 'As of ' + asof : '', staleText = result.stale !== undefined ? `Stale after ${monNumber(result.stale)} min` : '';
+    const bandW = Math.max(sTable, eTable, 360, widest(board, 16) + 2 * PAD, widest(asofText, TITLE) + 2 * PAD, widest(staleText, TITLE) + 2 * PAD, widest(note, TITLE) + 2 * PAD), bandText = bandW - 2 * PAD, wide = Math.max(bandW, sTable, eTable);
+    const boardLines = board ? wrap(board, bandText, 16) : [], infoLines = [asofText, staleText, note].filter(Boolean).flatMap(t => wrap(t, bandText, TITLE));
+    let y = top;
+    if (boardLines.length || infoLines.length) {
+        const parts = [boardLines.length ? 20 * boardLines.length : 0, TITLE_LINE * infoLines.length].filter(h => h > 0);
+        const height = CARD_PAD + sum(parts) + 4 * Math.max(0, parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        boardLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 }))); by += boardLines.length ? 20 * boardLines.length + 4 : 0;
+        infoLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'mon-band', b, prims, [board ? 'Snapshot: ' + board : '', asofText, staleText, note].filter(Boolean).join('. ')));
+        y = top + height + BLOCK_GAP;
+    }
+    // A section heading, and the words none written under it when the section has no entries.
+    const heading = (text: string, id: string, empty: boolean) => {
+        const hb = { x: left, y, width: wide, height: HEAD + 9 };
+        out.push(mark(owner, view, id, empty ? { ...hb, height: hb.height + 22 } : hb, [label(text, left, y + HEAD, HEAD, ink, { 'font-weight': 700 }), ...(empty ? [label('none written', left + PAD, y + HEAD + 9 + 14, TEXT, ink, { opacity: .75 })] : [])], empty ? `${text}: none written` : text));
+        y += HEAD + 9 + (empty ? 22 : 0);
+    };
+    const headRow = (heads: string[], widths: number[], id: string) => {
+        const lines = heads.map((h, c) => wrap(h, widths[c]! - 2 * CELL_PAD, SMALL)), height = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...lines.map(l => l.length))), p: Primitive[] = [];
+        heads.forEach((_, c) => {
+            p.push(rounded({ x: left + at(widths, c), y, width: widths[c]!, height }, '#f1f5f9', pale, 4, 1));
+            lines[c]!.forEach((l, j) => p.push(label(l, left + at(widths, c) + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+        });
+        out.push(mark(owner, view, id, { x: left, y, width: sum(widths), height }, p, 'Columns: ' + heads.join(', '))); y += height;
+    };
+    // Sources.
+    heading('Sources', 'mon-sources', !sources.length);
+    if (sources.length) {
+        headRow(sHeads, sW, 'mon-source-head');
+        sources.forEach((s, i) => {
+            const inner = (c: number) => sW[c]! - 2 * CELL_PAD, x = (c: number) => left + at(sW, c) + CELL_PAD, p: Primitive[] = [];
+            const titleL = wrap(s.title, inner(0), TEXT), obsL = wrap(s.observed, inner(0), SMALL), valL = wrap(valueText(s), inner(1), TEXT), ageL = wrap(ageText(s), inner(3), TEXT), noteL = wrap(s.note, inner(4), TEXT);
+            const barW = inner(2), labels = s.scale && s.range ? placeLabels(s, barW) : [], rowsN = labels.length ? Math.max(...labels.map(l => l.row)) + 1 : 0;
+            const gaugeTop = CELL_PAD + (s.state ? RCHIP_H + 4 : 0), gaugeH = s.scale ? gaugeTop + MARK_ROW + BAR + 5 + SMALL_LINE * rowsN + (s.range ? 0 : SMALL_LINE) + CELL_PAD : 0;
+            const ageH = 2 * CELL_PAD + LINE * ageL.length + (s.fresh ? 4 + RCHIP_H : 0);
+            const height = Math.max(MIN_ROW, 2 * CELL_PAD + LINE * titleL.length + SMALL_LINE * obsL.length, 2 * CELL_PAD + LINE * valL.length, gaugeH, ageH, 2 * CELL_PAD + LINE * noteL.length), ry = y;
+            const rb = { x: left, y: ry, width: sTable, height };
+            sHeads.forEach((_, c) => p.push(rounded({ x: left + at(sW, c), y: ry, width: sW[c]!, height }, c === 0 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+            titleL.forEach((l, j) => p.push(label(l, x(0), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            obsL.forEach((l, j) => p.push(label(l, x(0), ry + CELL_PAD + LINE * titleL.length + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            valL.forEach((l, j) => p.push(label(l, x(1), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            if (s.state) p.push(...chip(x(2), ry + CELL_PAD, s.state));
+            if (s.scale) {
+                const barY = ry + gaugeTop + MARK_ROW, bx = x(2), pos = (v: number) => bx + monFraction(v, s.range!) * barW;
+                if (s.range) {
+                    p.push(rounded({ x: bx, y: barY, width: barW, height: BAR }, '#ffffff', line_, 3, 1));
+                    if (s.value !== undefined && monFraction(s.value, s.range) > 0) p.push(rounded({ x: bx, y: barY, width: pos(s.value) - bx, height: BAR }, boxInk, 'none', 3, 0));
+                    for (const l of labels) if (l.tick) p.push(rounded({ x: pos(l.v) - 1, y: barY - 3, width: 2, height: BAR + 6 }, l.tick, 'none', 0, 0));
+                    if (s.value !== undefined) {
+                        const mx = pos(s.value);
+                        p.push(polygon([[mx, barY - 1], [mx - 5, barY - 9], [mx + 5, barY - 9]], boxInk, 'none', 0));
+                        if (s.off) p.push(label('off scale', s.off === 'high' ? mx - 8 - whole('off scale', SMALL) : mx + 8, barY - 3, SMALL, ink, { opacity: .75 }));
+                    }
+                    labels.forEach(l => p.push(label(l.text, bx + l.x0, barY + BAR + 5 + SMALL + SMALL_LINE * l.row, SMALL, ink, { opacity: .75 })));
+                } else p.push(rounded({ x: bx, y: barY, width: barW, height: BAR }, '#ffffff', line_, 3, 1), label('no scale', bx, barY + BAR + 5 + SMALL, SMALL, ink, { opacity: .75 }));
+            }
+            ageL.forEach((l, j) => p.push(label(l, x(3), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            if (s.fresh) p.push(...chip(x(3), ry + CELL_PAD + LINE * ageL.length + 4, s.fresh));
+            noteL.forEach((l, j) => p.push(label(l, x(4), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            const e = byKey.get(s.key), description = `Source ${s.title}` + (valueText(s) ? `: ${valueText(s)}` : '') + (s.state ? `; ${s.state}` : '') + (s.fresh ? `; ${s.fresh}` : '') + (s.off ? '; off scale' : '');
+            out.push(e ? changed(e, rb, p, description) : mark(owner, view, 'mon-source-' + i, rb, p, description));
+            y += height;
+        });
+    }
+    // Events.
+    y += BLOCK_GAP;
+    heading('Events', 'mon-events', !events.length);
+    if (events.length) {
+        headRow(eHeads, eW, 'mon-event-head');
+        events.forEach((ev, i) => {
+            const inner = (c: number) => eW[c]! - 2 * CELL_PAD, x = (c: number) => left + at(eW, c) + CELL_PAD, p: Primitive[] = [];
+            const timeL = wrap(ev.time, inner(0), TEXT), srcL = wrap(ev.source, inner(2), TEXT), titleL = wrap(ev.title, inner(3), TEXT), noteL = wrap(ev.note, inner(3), SMALL);
+            const height = Math.max(MIN_ROW, 2 * CELL_PAD + LINE * timeL.length, ev.severity ? 2 * CELL_PAD + RCHIP_H : 0, 2 * CELL_PAD + LINE * srcL.length, 2 * CELL_PAD + LINE * titleL.length + SMALL_LINE * noteL.length), ry = y, rb = { x: left, y: ry, width: eTable, height };
+            eHeads.forEach((_, c) => p.push(rounded({ x: left + at(eW, c), y: ry, width: eW[c]!, height }, c === 0 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+            timeL.forEach((l, j) => p.push(label(l, x(0), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            if (ev.severity) p.push(...chip(x(1), ry + CELL_PAD, ev.severity));
+            srcL.forEach((l, j) => p.push(label(l, x(2), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            titleL.forEach((l, j) => p.push(label(l, x(3), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            noteL.forEach((l, j) => p.push(label(l, x(3), ry + CELL_PAD + LINE * titleL.length + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            const el = byKey.get(ev.key), description = `Event: ${ev.time ? ev.time + ': ' : ''}${ev.title}` + (ev.severity ? `; ${ev.severity}` : '');
+            out.push(el ? changed(el, rb, p, description) : mark(owner, view, 'mon-event-' + i, rb, p, description));
+            y += height;
+        });
+    }
+    // Elements whose kind is neither source nor event.
+    if (others.length) {
+        y += BLOCK_GAP; heading('Kind not understood', 'mon-others', false);
+        others.forEach(o => {
+            const lines = wrap(o.title + ` (kind written: ${o.kind})`, wide - 2 * PAD, TEXT), height = 2 * 2 + LINE * lines.length, b = { x: left, y, width: wide, height };
+            const p = lines.map((l, j) => label(l, left + PAD, y + 2 + TEXT + LINE * j, TEXT, ink)), el = byKey.get(o.key);
+            out.push(el ? changed(el, b, p, o.title) : mark(owner, view, 'mon-other-' + o.key, b, p, o.title)); y += height;
+        });
+    }
+    // The caption under the last section, and the notes to the right.
+    const caption = monCaption(result), strip = { x: left, y: y + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'mon-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + wide + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * pm.record@1 (catalogue C110): one postmortem record. A header band holds the title, the incident, the summary, the impact and the note, all as written. Under it stand three sections in the order Timeline, Contributing
  * factors and Follow-up actions, each with a heading and, when it has no entries, the words none written. The Timeline lists the events in the order written: the time (as written) in a left column, a vertical rule with a
  * dot for each event, the event text and, in smaller type, the source and the note. The factors stand as cards numbered F1, F2, ... in the order written, each with its category (small bold type), the factor text, the evidence
@@ -7253,6 +7438,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(rrpPlan(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'req.board@1')
         return { entries: resolvedText(reqBoard(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'mon.board@1')
+        return { entries: resolvedText(monBoard(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pm.record@1')
         return { entries: resolvedText(pmRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')

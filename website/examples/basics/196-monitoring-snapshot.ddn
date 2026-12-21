@@ -1,0 +1,107 @@
+version ddn-next-1
+
+view ProductionCheck as mon.board@1
+    with
+        id "production-check"
+        title "Monitoring snapshot: Production, evening check"
+        projection
+            options
+                mon_board "Production, evening check"
+                mon_asof "2026-12-20 21:30 UTC"
+                mon_stale 15
+                mon_note "Numbers were copied from the dashboards by the on-call engineer. Nothing here is live."
+    element S1 as object : web-front / response time
+        with
+            metadata.x_mon.kind source
+            metadata.x_mon.value 212
+            metadata.x_mon.unit "ms"
+            metadata.x_mon.age 2
+            metadata.x_mon.observed "21:28:10"
+            metadata.x_mon.warn 250
+            metadata.x_mon.crit 400
+            metadata.x_mon.min 0
+            metadata.x_mon.max 500
+            metadata.x_mon.note "Slow but inside the limit."
+    element S2 as object : db-primary / cpu
+        with
+            metadata.x_mon.kind source
+            metadata.x_mon.value 94
+            metadata.x_mon.unit "%"
+            metadata.x_mon.age 3
+            metadata.x_mon.observed "21:27:45"
+            metadata.x_mon.warn 75
+            metadata.x_mon.crit 90
+            metadata.x_mon.note "Above the critical line."
+    element S3 as object : db-primary / free disk
+        with
+            metadata.x_mon.kind source
+            metadata.x_mon.value 18
+            metadata.x_mon.unit "%"
+            metadata.x_mon.age 4
+            metadata.x_mon.observed "21:26:30"
+            metadata.x_mon.warn 25
+            metadata.x_mon.crit 10
+            metadata.x_mon.bad below
+            metadata.x_mon.max 100
+            metadata.x_mon.note "Low disk: below warn."
+    element S4 as object : queue-orders / backlog
+        with
+            metadata.x_mon.kind source
+            metadata.x_mon.value 1240
+            metadata.x_mon.unit "messages"
+            metadata.x_mon.age 31
+            metadata.x_mon.observed "20:59:02"
+            metadata.x_mon.warn 1000
+            metadata.x_mon.crit 2500
+            metadata.x_mon.note "Reading is old."
+    element S5 as object : cache / hit rate
+        with
+            metadata.x_mon.kind source
+            metadata.x_mon.value 97.5
+            metadata.x_mon.unit "%"
+            metadata.x_mon.age 1
+            metadata.x_mon.observed "21:29:00"
+            metadata.x_mon.warn 90
+            metadata.x_mon.crit 80
+            metadata.x_mon.bad below
+            metadata.x_mon.max 100
+    element S6 as object : backup-nightly / last run
+        with
+            metadata.x_mon.kind source
+            metadata.x_mon.value 26
+            metadata.x_mon.unit "hours"
+            metadata.x_mon.age 8
+            metadata.x_mon.observed "21:22:00"
+            metadata.x_mon.max 48
+            metadata.x_mon.note "No thresholds written for this one."
+    element E1 as object : Disk alert acknowledged by the database team.
+        with
+            metadata.x_mon.kind event
+            metadata.x_mon.time "21:12"
+            metadata.x_mon.source "db-primary / free disk"
+            metadata.x_mon.severity warning
+    element E2 as object : CPU on the primary stayed above 90 percent for ten minutes.
+        with
+            metadata.x_mon.kind event
+            metadata.x_mon.time "21:20"
+            metadata.x_mon.source "db-primary / cpu"
+            metadata.x_mon.severity critical
+            metadata.x_mon.note "Paged the on-call engineer."
+    element E3 as object : Order queue consumer restarted.
+        with
+            metadata.x_mon.kind event
+            metadata.x_mon.time "20:58"
+            metadata.x_mon.source "queue-orders / backlog"
+            metadata.x_mon.severity info
+    element E4 as object : Nightly backup finished.
+        with
+            metadata.x_mon.kind event
+            metadata.x_mon.time "03:12"
+            metadata.x_mon.source "backup-nightly / last run"
+            metadata.x_mon.severity info
+            metadata.x_mon.note "Reported by the backup tool."
+    element E5 as object : Load balancer certificate renewed.
+        with
+            metadata.x_mon.kind event
+            metadata.x_mon.time "19:40"
+            metadata.x_mon.severity info
