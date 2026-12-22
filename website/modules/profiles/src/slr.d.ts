@@ -44,9 +44,11 @@ export interface SlrRow {
     /** The goal word as written; `goalKnown` is true when it is atleast or atmost. */
     readonly goal: string;
     readonly goalKnown: boolean;
-    /** The observation used (observed, or good / total x 100), or undefined when none can be used; `observedWritten` holds what was written when it is not a number. */
+    /** The observation used (observed, or good / total x 100), or undefined when none can be used; `observedWritten`, `goodWritten` and `totalWritten` then hold what was written ('' when nothing), so that it can still be drawn as written. */
     readonly observation: number | undefined;
     readonly observedWritten: string;
+    readonly goodWritten: string;
+    readonly totalWritten: string;
     /** True when the observation is computed from good and total (then good and total are numbers). */
     readonly computed: boolean;
     readonly good: number | undefined;
