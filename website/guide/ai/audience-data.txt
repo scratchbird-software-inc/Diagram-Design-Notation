@@ -3,6 +3,8 @@ Tables, links between records and how data is stored.
 
 PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
 
+  chebotko.conceptual@1 - Chebotko conceptual model: Shows the things a Cassandra design keeps, their attributes and how they relate.
+  chebotko.logical@1 - Chebotko logical model: Shows each table with its partition key, clustering columns and static columns marked.
 * chen.basic@1 - Entity-relationship (Chen): Shows things you keep records about and how they connect.
   chen.binary@2 - Chen, links between two things: Chen style, where each link joins exactly two things.
   chen.nary@3 - Chen, links between many things: Chen style, where one link can join three or more things.

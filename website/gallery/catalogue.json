@@ -2580,6 +2580,30 @@
       "name": "Role access record",
       "summary": "Shows who holds each role and what each role is recorded as allowed or denied.",
       "third": "sketch"
+    },
+    {
+      "id": "chebotko.conceptual@1",
+      "title": "Video sharing: conceptual data model",
+      "entry": "examples/basics/202-chebotko-conceptual.ddn",
+      "view": "video-sharing",
+      "svg": "gallery/profiles/chebotko-conceptual-1.svg",
+      "description": "chebotko.conceptual@1: the entities, attributes and relationships of a Cassandra design, with the key attributes underlined and the cardinality at both ends of each relationship.",
+      "audience": "data",
+      "name": "Chebotko conceptual model",
+      "summary": "Shows the things a Cassandra design keeps, their attributes and how they relate.",
+      "third": "sketch"
+    },
+    {
+      "id": "chebotko.logical@1",
+      "title": "Video sharing tables",
+      "entry": "examples/basics/203-chebotko-logical.ddn",
+      "view": "video-tables",
+      "svg": "gallery/profiles/chebotko-logical-1.svg",
+      "description": "chebotko.logical@1: the tables of a Cassandra design, each column marked as partition key, clustering key with its sort direction, static or collection.",
+      "audience": "data",
+      "name": "Chebotko logical model",
+      "summary": "Shows each table with its partition key, clustering columns and static columns marked.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9340,13 +9364,43 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-201-role-based-access.ddn.svg"
+    },
+    {
+      "id": "examples-basics-202-chebotko-conceptual.ddn",
+      "entry": "examples/basics/202-chebotko-conceptual.ddn",
+      "title": "Video sharing: conceptual data model",
+      "views": [
+        {
+          "id": "video-sharing",
+          "title": "Video sharing: conceptual data model",
+          "profile": "chebotko.conceptual@1",
+          "elements": 3,
+          "relations": 3
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-202-chebotko-conceptual.ddn.svg"
+    },
+    {
+      "id": "examples-basics-203-chebotko-logical.ddn",
+      "entry": "examples/basics/203-chebotko-logical.ddn",
+      "title": "Video sharing tables",
+      "views": [
+        {
+          "id": "video-tables",
+          "title": "Video sharing tables",
+          "profile": "chebotko.logical@1",
+          "elements": 2,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-203-chebotko-logical.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 215,
+    "profiles": 217,
     "sheets": 9,
-    "entries": 255,
-    "views": 567,
+    "entries": 257,
+    "views": 569,
     "audiences": 7
   },
   "audiences": [

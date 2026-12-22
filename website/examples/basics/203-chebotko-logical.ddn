@@ -1,0 +1,182 @@
+version ddn-next-1
+
+element "shop.videolog::by_user" as "table"
+    with
+        id "shop.videolog::by_user"
+        title "videos_by_user"
+        members
+            item
+                id "shop.videolog::by_user.user_id"
+            item
+                id "shop.videolog::by_user.day"
+            item
+                id "shop.videolog::by_user.video_id"
+            item
+                id "shop.videolog::by_user.user_name"
+            item
+                id "shop.videolog::by_user.title"
+            item
+                id "shop.videolog::by_user.tags"
+
+element "shop.videolog::by_user.user_id" as "field"
+    with
+        id "shop.videolog::by_user.user_id"
+        title "user_id"
+        properties
+            datatype "uuid"
+            key "partition"
+        content
+            parent
+                id "shop.videolog::by_user"
+            ordinal 0
+
+element "shop.videolog::by_user.day" as "field"
+    with
+        id "shop.videolog::by_user.day"
+        title "day"
+        properties
+            datatype "date"
+            key "clustering"
+            sort "desc"
+        content
+            parent
+                id "shop.videolog::by_user"
+            ordinal 1
+
+element "shop.videolog::by_user.video_id" as "field"
+    with
+        id "shop.videolog::by_user.video_id"
+        title "video_id"
+        properties
+            datatype "uuid"
+            key "clustering"
+            sort "asc"
+        content
+            parent
+                id "shop.videolog::by_user"
+            ordinal 2
+
+element "shop.videolog::by_user.user_name" as "field"
+    with
+        id "shop.videolog::by_user.user_name"
+        title "user_name"
+        properties
+            datatype "text"
+        content
+            parent
+                id "shop.videolog::by_user"
+            ordinal 3
+        metadata
+            x_member
+                static true
+
+element "shop.videolog::by_user.title" as "field"
+    with
+        id "shop.videolog::by_user.title"
+        title "title"
+        properties
+            datatype "text"
+        content
+            parent
+                id "shop.videolog::by_user"
+            ordinal 4
+
+element "shop.videolog::by_user.tags" as "field"
+    with
+        id "shop.videolog::by_user.tags"
+        title "tags"
+        properties
+            datatype "text"
+            shape "set"
+        content
+            parent
+                id "shop.videolog::by_user"
+            ordinal 5
+
+element "shop.videolog::by_video" as "table"
+    with
+        id "shop.videolog::by_video"
+        title "comments_by_video"
+        members
+            item
+                id "shop.videolog::by_video.video_id"
+            item
+                id "shop.videolog::by_video.sent"
+            item
+                id "shop.videolog::by_video.video_title"
+            item
+                id "shop.videolog::by_video.user_id"
+            item
+                id "shop.videolog::by_video.text"
+
+element "shop.videolog::by_video.video_id" as "field"
+    with
+        id "shop.videolog::by_video.video_id"
+        title "video_id"
+        properties
+            datatype "uuid"
+            key "partition"
+        content
+            parent
+                id "shop.videolog::by_video"
+            ordinal 0
+
+element "shop.videolog::by_video.sent" as "field"
+    with
+        id "shop.videolog::by_video.sent"
+        title "sent"
+        properties
+            datatype "timeuuid"
+            key "clustering"
+            sort "desc"
+        content
+            parent
+                id "shop.videolog::by_video"
+            ordinal 1
+
+element "shop.videolog::by_video.video_title" as "field"
+    with
+        id "shop.videolog::by_video.video_title"
+        title "video_title"
+        properties
+            datatype "text"
+        content
+            parent
+                id "shop.videolog::by_video"
+            ordinal 2
+        metadata
+            x_member
+                static true
+
+element "shop.videolog::by_video.user_id" as "field"
+    with
+        id "shop.videolog::by_video.user_id"
+        title "user_id"
+        properties
+            datatype "uuid"
+        content
+            parent
+                id "shop.videolog::by_video"
+            ordinal 3
+
+element "shop.videolog::by_video.text" as "field"
+    with
+        id "shop.videolog::by_video.text"
+        title "text"
+        properties
+            datatype "text"
+        content
+            parent
+                id "shop.videolog::by_video"
+            ordinal 4
+
+view "video-tables" as "chebotko.logical@1"
+    with
+        id "video-tables"
+        title "Video sharing tables"
+        selection
+            include
+                item
+                    id "shop.videolog::by_user"
+                item
+                    id "shop.videolog::by_video"
