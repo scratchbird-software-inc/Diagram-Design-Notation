@@ -42,7 +42,7 @@ Each section is a table; its columns, left to right, with the least width of eac
 | Issues | No. 44, Issue 220, Raised by 110, Concerns 110, Status 112, Evidence 180, Confirmed 100 |
 | Handoffs | No. 44, Handoff 220, From 100, To 100, Time 90, Concerns 110, Evidence 180, Confirmed 100 |
 
-A column is also at least `widest(heading, 11) + 12`, and at least `widest(...) + 12` of every **part** its cells hold (section 7): the width of a text part is `widest(text, size)`, of a chip `whole(word, 11) + 26` (section 8), of a Confirmed part `max(CONF_W, widest(agreed, 12))` (section 9). The No. column is also at least `whole(prefix + count of entries, 13) + 12`. A section with no entry has no table; its columns are not used.
+A column is also at least `widest(heading, 11) + 12`, and at least `widest(...) + 12` of every **part** its cells hold (section 7): the width of a text part is `widest(text, size)`, of a chip `whole(word, 11) + 26` (section 8), of a Confirmed part `max(CONF_W, widest(agreed, 12))` (section 9). The No. column is also at least `whole(prefix + count of entries, 13) + 12`. A section with no entry draws no table, but its least widths still count in `tableW` (so `wide` is never below 944, the least width of the Handoffs table, even when that section is empty).
 
 `tableW` is the largest of the widths of the tables (the sum of the columns). The **width of every section** and of the band is
 
@@ -79,7 +79,7 @@ The part is `16 + 15 x lines` high, `lines` being the lines of the `agreed` word
 
 ## 10. The last heading
 
-When an element has no kind or an unknown kind, the heading `Kind missing or unknown` follows the last section (16 below it, taking 24). Each such element is one block of text (12, 15 per line, wrapped at `wide - 24`, from `left + 12`, first baseline `2 + 12` below its start): its title and `(kind written: the word)`, or `(no kind written)`. A block is `4 + 15 x lines` high. They are not counted in the caption.
+When an element has no kind or an unknown kind, the heading `Kind missing or unknown` follows the last section (16 below it, taking 24). Each such element is one block of text (12, 15 per line, wrapped at `wide - 24`, from `left + 12`, first baseline `2 + 12` below its start): its title and `(kind written: the word)`, or `(no kind written)`. A block is `4 + 15 x lines` high. They are not counted in the caption (neither in a count nor in `k`).
 
 ## 11. The caption and the notes
 

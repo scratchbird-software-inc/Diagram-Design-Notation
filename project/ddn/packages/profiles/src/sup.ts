@@ -35,7 +35,7 @@ export function computeSup(inputs: readonly SupInput[], options: { readonly reco
         if (k === 'commitment' && (status === 'delivered' || status === 'accepted') && !clean(s.evidence)) p('DDN-SUP-EVIDENCE', 'Delivered or accepted with no evidence');
         const ok = (SUP_AGREED as readonly string[]).includes(agreed), list = lists[(SUP_KINDS as readonly string[]).includes(k) ? k : '']!;
         if (words?.includes(status)) counts[(k === 'issue' ? 'issue ' : '') + status] = (counts[(k === 'issue' ? 'issue ' : '') + status] ?? 0) + 1;
-        if (agreed === 'both') both++;
+        if (agreed === 'both' && list !== lists['']) both++;
         list.push({ key, kind: k, number: list.length + 1, title: clean(s.title), id: clean(s.id), who, when: clean(k === 'handoff' ? s.time : s.due), status, known: !!words?.includes(status), concern: at >= 0 ? `C${at + 1} ${raw[at]}` : text, evidence: clean(s.evidence), agreed, ticks: [ok && (agreed === 'both' || agreed === 'buyer'), ok && (agreed === 'both' || agreed === 'supplier')], note: clean(s.note) });
     }
     for (const [k, word] of [['commitment', 'commitments'], ['issue', 'issues']] as const) {

@@ -58,6 +58,10 @@ test('the ticks follow the agreed word and the caption counts are written as spe
  assert.equal(cap({kind:'commitment',id:'a',status:'open',agreed:'both'},{kind:'issue',id:'b',status:'open'},{kind:'handoff',agreed:'both'}),'1 commitment, 1 issue, 1 handoff: open 1, issue open 1; 2 confirmed by both');
  assert.equal(cap({kind:'commitment',id:'a',status:'later'},{kind:'issue',id:'b',status:'delivered'}),'1 commitment, 1 issue, 0 handoffs: 0 confirmed by both');
 });
+test('an element with an unknown or missing kind is not counted in the caption, not even in the entries confirmed by both',()=>{
+ const r=q.computeSup([{key:'x',title:'X',kind:'payment',agreed:'both',status:'open'},{key:'y',title:'Y',agreed:'both'},{key:'z',title:'Z',kind:'commitment',id:'1',agreed:'both'}],{record:'R',buyer:'B',supplier:'S'});
+ assert.equal(r.both,1);assert.equal(q.supCaption(r),'1 commitment, 0 issues, 0 handoffs: 1 confirmed by both');assert.equal(r.others.length,2);
+});
 test('DDN-SUP-RECORD is a warning while drafting and an error in a review, for the record name and for each party',async()=>{
  for(const o of [{sup_buyer:'Buyer Co',sup_supplier:'Supplier Ltd'},{sup_record:'R',sup_supplier:'Supplier Ltd'},{sup_record:'R',sup_buyer:'Buyer Co'}]){
   const text=view(o,co('K1',{party:undefined}));

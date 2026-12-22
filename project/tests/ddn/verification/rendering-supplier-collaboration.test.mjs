@@ -155,6 +155,10 @@ test('the caption: three counts always written, singular for 1, zero status coun
     assert.equal(model('sup-empty').caption, '0 commitments, 0 issues, 0 handoffs: 0 confirmed by both');
     assert.equal(model('sup-status-missing').caption, '1 commitment, 1 issue, 0 handoffs: 1 confirmed by both');
 });
+test('an empty section draws no table but its least widths still count: wide is never below 944', () => {
+    for (const slug of ['sup-empty', 'sup-no-handoffs', 'sup-no-commitments']) assert.ok(model(slug).wide >= 944, slug);
+    assert.equal(model('sup-empty').wide, 944);
+});
 test('a section with no entries has its heading and the words none written; an element with no kind or an unknown kind is listed under the last heading', () => {
     for (const [slug, n] of [['sup-no-commitments', 1], ['sup-no-issues', 1], ['sup-no-handoffs', 1], ['sup-empty', 3]]) assert.equal(model(slug).texts.filter(t => t.t === 'none written').length, n, slug);
     for (const slug of ['sup-kind-unknown', 'sup-kind-missing']) assert.ok(model(slug).texts.some(t => t.t === 'Kind missing or unknown'), slug);
