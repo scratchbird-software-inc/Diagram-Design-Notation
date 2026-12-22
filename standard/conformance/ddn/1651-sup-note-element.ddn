@@ -1,0 +1,82 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver 20,000 printed cartons to the packing line."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri 9 Oct"
+                status "accepted"
+                evidence "Goods-in note GN-4471 and the count sheet."
+                agreed "both"
+                note "Counted on arrival by the night shift."
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Hold the carton price for the whole quarter."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Kestrel Packaging"
+                due "31 Dec"
+                status "open"
+                agreed "supplier"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Two cartons in each pallet were crushed."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q1"
+                raised "Northfield Foods"
+                commitment "K1"
+                status "resolved"
+                evidence "Photo set P-12 and the credit request sent on 12 Oct."
+                agreed "both"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the purchasing team"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::n1"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

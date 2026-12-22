@@ -1,0 +1,83 @@
+version ddn-next-1
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Two cartons in each pallet were crushed."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q1"
+                raised "Northfield Foods"
+                commitment "K1"
+                status "resolved"
+                evidence "Photo set P-12 and the credit request sent on 12 Oct."
+                agreed "both"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "The sample colour does not match the approved proof."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q2"
+                raised "Northfield Foods"
+                commitment "K3"
+                status "open"
+                evidence "Proof PR-88 and the sample side by side."
+                agreed "buyer"
+                note "Waiting for a second sample."
+
+element "conf::H1" as "object"
+    with
+        id "conf::H1"
+        title "The print proof for approval."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H1"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Tue 6 Oct, 10:30"
+                commitment "K3"
+                evidence "Proof PR-88 sent by email."
+                agreed "both"
+
+element "conf::H2" as "object"
+    with
+        id "conf::H2"
+        title "Cartons handed over at the dock."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H2"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Fri 9 Oct, 06:15"
+                commitment "K1"
+                evidence "Goods-in note GN-4471."
+                agreed "both"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "No commitments: the Commitments heading is drawn with the words none written, the other two sections are drawn as usual and the caption starts with 0 commitments"
+        selection
+            include
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::H1"
+                item
+                    id "conf::H2"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

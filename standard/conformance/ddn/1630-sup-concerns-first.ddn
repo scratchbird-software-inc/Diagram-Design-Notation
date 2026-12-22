@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver the cartons."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri"
+                status "open"
+                agreed "none"
+
+element "conf::K1b" as "object"
+    with
+        id "conf::K1b"
+        title "Deliver the lids."
+        metadata
+            x_sup
+                kind "commitment"
+                id " k1 "
+                party "Kestrel Packaging"
+                due "Sat"
+                status "open"
+                agreed "none"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Late."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q1"
+                raised "Northfield Foods"
+                commitment "  K1 "
+                status "open"
+                agreed "none"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "Two commitments with the same id text (a warning): an issue that concerns that id is matched to the first, ignoring capital letters and spaces at both ends, and drawn as C1 followed by the id as written on the commitment"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K1b"
+                item
+                    id "conf::Q1"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

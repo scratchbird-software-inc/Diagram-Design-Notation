@@ -1,0 +1,188 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver 20,000 printed cartons to the packing line."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri 9 Oct"
+                status "accepted"
+                evidence "Goods-in note GN-4471 and the count sheet."
+                agreed "both"
+                note "Counted on arrival by the night shift."
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Hold the carton price for the whole quarter."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Kestrel Packaging"
+                due "31 Dec"
+                status "open"
+                agreed "supplier"
+
+element "conf::K3" as "object"
+    with
+        id "conf::K3"
+        title "Send a sample of the new window carton for approval."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K3"
+                party "Kestrel Packaging"
+                due "Mon 2 Nov"
+                status "delivered"
+                evidence "Sample box delivered to the design office, photo attached."
+                agreed "buyer"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Issue number 1"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q1"
+                raised "Northfield Foods"
+                commitment "K1"
+                status "open"
+                agreed "both"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "Issue number 2"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q2"
+                raised "Kestrel Packaging"
+                commitment "K2"
+                status "resolved"
+                evidence "Evidence 2"
+                agreed "buyer"
+
+element "conf::Q3" as "object"
+    with
+        id "conf::Q3"
+        title "Issue number 3"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q3"
+                raised "Northfield Foods"
+                commitment "K3"
+                status "withdrawn"
+                agreed "supplier"
+
+element "conf::Q4" as "object"
+    with
+        id "conf::Q4"
+        title "Issue number 4"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q4"
+                raised "Kestrel Packaging"
+                commitment "K1"
+                status "open"
+                evidence "Evidence 4"
+                agreed "none"
+
+element "conf::Q5" as "object"
+    with
+        id "conf::Q5"
+        title "Issue number 5"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q5"
+                raised "Northfield Foods"
+                commitment "K2"
+                status "resolved"
+                agreed "both"
+
+element "conf::Q6" as "object"
+    with
+        id "conf::Q6"
+        title "Issue number 6"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q6"
+                raised "Kestrel Packaging"
+                commitment "K3"
+                status "withdrawn"
+                evidence "Evidence 6"
+                agreed "buyer"
+
+element "conf::Q7" as "object"
+    with
+        id "conf::Q7"
+        title "Issue number 7"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q7"
+                raised "Northfield Foods"
+                commitment "K1"
+                status "open"
+                agreed "supplier"
+
+element "conf::Q8" as "object"
+    with
+        id "conf::Q8"
+        title "Issue number 8"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q8"
+                raised "Kestrel Packaging"
+                commitment "K2"
+                status "resolved"
+                evidence "Evidence 8"
+                agreed "none"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "Eight issues across all three statuses, each concerning one of three commitments: the numbers run I1 to I8 and every Concerns cell holds a C number and the id"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+                item
+                    id "conf::K3"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::Q3"
+                item
+                    id "conf::Q4"
+                item
+                    id "conf::Q5"
+                item
+                    id "conf::Q6"
+                item
+                    id "conf::Q7"
+                item
+                    id "conf::Q8"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

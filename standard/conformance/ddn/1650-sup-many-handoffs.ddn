@@ -1,0 +1,197 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver 20,000 printed cartons to the packing line."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri 9 Oct"
+                status "accepted"
+                evidence "Goods-in note GN-4471 and the count sheet."
+                agreed "both"
+                note "Counted on arrival by the night shift."
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Hold the carton price for the whole quarter."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Kestrel Packaging"
+                due "31 Dec"
+                status "open"
+                agreed "supplier"
+
+element "conf::K3" as "object"
+    with
+        id "conf::K3"
+        title "Send a sample of the new window carton for approval."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K3"
+                party "Kestrel Packaging"
+                due "Mon 2 Nov"
+                status "delivered"
+                evidence "Sample box delivered to the design office, photo attached."
+                agreed "buyer"
+
+element "conf::H1" as "object"
+    with
+        id "conf::H1"
+        title "Handoff number 1"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H1"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Day 1"
+                commitment "K1"
+                agreed "both"
+
+element "conf::H2" as "object"
+    with
+        id "conf::H2"
+        title "Handoff number 2"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H2"
+                from "Northfield Foods"
+                to "Kestrel Packaging"
+                time "Day 2"
+                commitment "K2"
+                evidence "Note 2"
+                agreed "buyer"
+
+element "conf::H3" as "object"
+    with
+        id "conf::H3"
+        title "Handoff number 3"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H3"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Day 3"
+                commitment "K3"
+                evidence "Note 3"
+                agreed "supplier"
+
+element "conf::H4" as "object"
+    with
+        id "conf::H4"
+        title "Handoff number 4"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H4"
+                from "Northfield Foods"
+                to "Kestrel Packaging"
+                time "Day 4"
+                commitment "K1"
+                agreed "none"
+
+element "conf::H5" as "object"
+    with
+        id "conf::H5"
+        title "Handoff number 5"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H5"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Day 5"
+                commitment "K2"
+                evidence "Note 5"
+                agreed "both"
+
+element "conf::H6" as "object"
+    with
+        id "conf::H6"
+        title "Handoff number 6"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H6"
+                from "Northfield Foods"
+                to "Kestrel Packaging"
+                time "Day 6"
+                commitment "K3"
+                evidence "Note 6"
+                agreed "buyer"
+
+element "conf::H7" as "object"
+    with
+        id "conf::H7"
+        title "Handoff number 7"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H7"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Day 7"
+                commitment "K1"
+                agreed "supplier"
+
+element "conf::H8" as "object"
+    with
+        id "conf::H8"
+        title "Handoff number 8"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H8"
+                from "Northfield Foods"
+                to "Kestrel Packaging"
+                time "Day 8"
+                commitment "K2"
+                evidence "Note 8"
+                agreed "none"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "Eight handoffs in both directions, each concerning one of three commitments: the numbers run H1 to H8"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+                item
+                    id "conf::K3"
+                item
+                    id "conf::H1"
+                item
+                    id "conf::H2"
+                item
+                    id "conf::H3"
+                item
+                    id "conf::H4"
+                item
+                    id "conf::H5"
+                item
+                    id "conf::H6"
+                item
+                    id "conf::H7"
+                item
+                    id "conf::H8"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

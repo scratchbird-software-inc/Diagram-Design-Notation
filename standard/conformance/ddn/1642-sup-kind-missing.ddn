@@ -1,0 +1,57 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver 20,000 printed cartons to the packing line."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri 9 Oct"
+                status "accepted"
+                evidence "Goods-in note GN-4471 and the count sheet."
+                agreed "both"
+                note "Counted on arrival by the night shift."
+
+element "conf::H1" as "object"
+    with
+        id "conf::H1"
+        title "The print proof for approval."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H1"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Tue 6 Oct, 10:30"
+                commitment "K3"
+                evidence "Proof PR-88 sent by email."
+                agreed "both"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Something nobody classified"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::H1"
+                item
+                    id "conf::x1"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

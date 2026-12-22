@@ -1,0 +1,229 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver 20,000 printed cartons to the packing line."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri 9 Oct"
+                status "accepted"
+                evidence "Goods-in note GN-4471 and the count sheet."
+                agreed "both"
+                note "Counted on arrival by the night shift."
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Hold the carton price for the whole quarter."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Kestrel Packaging"
+                due "31 Dec"
+                status "open"
+                agreed "supplier"
+
+element "conf::K3" as "object"
+    with
+        id "conf::K3"
+        title "Send a sample of the new window carton for approval."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K3"
+                party "Kestrel Packaging"
+                due "Mon 2 Nov"
+                status "delivered"
+                evidence "Sample box delivered to the design office, photo attached."
+                agreed "buyer"
+
+element "conf::K4" as "object"
+    with
+        id "conf::K4"
+        title "Give 10 working days of notice before each order is due."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K4"
+                party "Northfield Foods"
+                due "Each month"
+                status "disputed"
+                evidence "Email of 12 Oct and the supplier reply of 14 Oct."
+                agreed "none"
+                note "Both sides read the wording differently."
+
+element "conf::K5" as "object"
+    with
+        id "conf::K5"
+        title "Collect empty pallets with each delivery."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K5"
+                party "Kestrel Packaging"
+                due "Each delivery"
+                status "open"
+                agreed "none"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Two cartons in each pallet were crushed."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q1"
+                raised "Northfield Foods"
+                commitment "K1"
+                status "resolved"
+                evidence "Photo set P-12 and the credit request sent on 12 Oct."
+                agreed "both"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "The sample colour does not match the approved proof."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q2"
+                raised "Northfield Foods"
+                commitment "K3"
+                status "open"
+                evidence "Proof PR-88 and the sample side by side."
+                agreed "buyer"
+                note "Waiting for a second sample."
+
+element "conf::Q3" as "object"
+    with
+        id "conf::Q3"
+        title "The price list shows a fuel charge that was not in the quote."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q3"
+                raised "Northfield Foods"
+                commitment "K2"
+                status "open"
+                agreed "none"
+
+element "conf::Q4" as "object"
+    with
+        id "conf::Q4"
+        title "Pallet collection was asked for twice."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q4"
+                raised "Kestrel Packaging"
+                commitment "K5"
+                status "withdrawn"
+                agreed "supplier"
+                note "The second request was a mistake."
+
+element "conf::H1" as "object"
+    with
+        id "conf::H1"
+        title "The print proof for approval."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H1"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Tue 6 Oct, 10:30"
+                commitment "K3"
+                evidence "Proof PR-88 sent by email."
+                agreed "both"
+
+element "conf::H2" as "object"
+    with
+        id "conf::H2"
+        title "Cartons handed over at the dock."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H2"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Fri 9 Oct, 06:15"
+                commitment "K1"
+                evidence "Goods-in note GN-4471."
+                agreed "both"
+
+element "conf::H3" as "object"
+    with
+        id "conf::H3"
+        title "Signed sample approval returned."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H3"
+                from "Northfield Foods"
+                to "Kestrel Packaging"
+                time "Thu 5 Nov"
+                commitment "K3"
+                agreed "buyer"
+                note "Signature scan attached."
+
+element "conf::H4" as "object"
+    with
+        id "conf::H4"
+        title "Pallet collection list."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H4"
+                from "Northfield Foods"
+                to "Kestrel Packaging"
+                time "Mon 12 Oct"
+                commitment "K5"
+                agreed "none"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "The record under the night theme: the band and the two party boxes, the chips (white chip, coloured outline and dot), the boxes B and S (a ticked box takes the accent of the theme and the tick, a filled shape, the surface colour), the empty boxes and the table cells keep their contrast"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+                item
+                    id "conf::K3"
+                item
+                    id "conf::K4"
+                item
+                    id "conf::K5"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::Q3"
+                item
+                    id "conf::Q4"
+                item
+                    id "conf::H1"
+                item
+                    id "conf::H2"
+                item
+                    id "conf::H3"
+                item
+                    id "conf::H4"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        style
+            theme "night"
+        background
+            color "#ffffff"

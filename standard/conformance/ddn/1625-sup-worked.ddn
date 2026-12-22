@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver the cartons"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Supplier Ltd"
+                due "9 Oct"
+                status "accepted"
+                evidence "Goods-in note"
+                agreed "both"
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Hold the price"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Supplier Ltd"
+                due "31 Dec"
+                status "open"
+                agreed "supplier"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Crushed cartons"
+        metadata
+            x_sup
+                kind "issue"
+                id "Q1"
+                raised "Buyer Co"
+                commitment "K1"
+                status "open"
+                agreed "buyer"
+
+element "conf::H1" as "object"
+    with
+        id "conf::H1"
+        title "Cartons at the dock"
+        metadata
+            x_sup
+                kind "handoff"
+                id "H1"
+                from "Supplier Ltd"
+                to "Buyer Co"
+                time "9 Oct"
+                commitment "K2"
+                agreed "none"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "The worked example of the chapter: two commitments (one accepted and confirmed by both, one open and confirmed by the supplier), one issue concerning the first (open, confirmed by the buyer) and one handoff of the second, with the numbers, the Concerns matches, the ticks and the caption"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::H1"
+        projection
+            options
+                sup_record "Demo"
+                sup_buyer "Buyer Co"
+                sup_supplier "Supplier Ltd"
+        background
+            color "#ffffff"

@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Give 10 working days of notice."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Northfield Foods"
+                due "Each month"
+                status "disputed"
+                evidence "Email of 12 Oct."
+                agreed "both"
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Hold the carton price for the whole quarter."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Kestrel Packaging"
+                due "31 Dec"
+                status "open"
+                agreed "supplier"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "A disputed commitment confirmed by both is a warning (disputed but confirmed by both): both boxes are ticked and the chip says disputed"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"
