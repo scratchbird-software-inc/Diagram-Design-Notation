@@ -1,0 +1,45 @@
+DDN RECIPE rbac.record@1: Role-based access record
+USE FOR: Which roles exist, who holds them, and what each role is recorded as allowed or denied on each resource?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Access as rbac.record@1
+    with
+        projection
+            options
+                rbac_record "Bakery shop access"
+                rbac_scope "Order screen."
+    element R1 as object : Counter staff
+        with
+            metadata.x_rbac.kind "role"
+            metadata.x_rbac.holders "Ana; Ben"
+    element R2 as object : Manager
+        with
+            metadata.x_rbac.kind "role"
+            metadata.x_rbac.holders "Chidi"
+            metadata.x_rbac.inherits "Counter staff"
+    element S1 as object : Orders
+        with
+            metadata.x_rbac.kind "resource"
+    element G1 as object : Take orders
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Counter staff"
+            metadata.x_rbac.resource "Orders"
+            metadata.x_rbac.actions "read; write"
+    element G2 as object : No deleting
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Counter staff"
+            metadata.x_rbac.resource "Orders"
+            metadata.x_rbac.actions "delete"
+            metadata.x_rbac.effect "deny"
+
+NOTES:
+- One `object` per role, resource or grant; `kind` is `role`, `resource` or `grant`. `rbac_record` is required.
+- `holders` and `inherits` are semicolon lists; a grant's `role` and `resource` must equal a title (capitals and end spaces ignored), else it is listed as not placed.
+- `actions` are only `read`, `write`, `delete`, `admin`, `approve`, `none`; `effect` is `allow` (default) or `deny`.
+- It records only what was written: inheritance is shown, never worked out. Optional: `rbac_note`, `id`, `note`.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

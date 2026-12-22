@@ -2568,6 +2568,18 @@
       "name": "Validation plan",
       "summary": "Shows the intended use, the scenarios tried, what was seen and the result the author recorded.",
       "third": "sketch"
+    },
+    {
+      "id": "rbac.record@1",
+      "title": "Bakery shop systems, roles and access",
+      "entry": "examples/basics/201-role-based-access.ddn",
+      "view": "shop-access",
+      "svg": "gallery/profiles/rbac-record-1.svg",
+      "description": "rbac.record@1: the roles an author lists, who holds each role, the resources, and the actions each role is recorded as allowed or denied on each resource, as a roles list and a matrix.",
+      "audience": "proc",
+      "name": "Role access record",
+      "summary": "Shows who holds each role and what each role is recorded as allowed or denied.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9313,13 +9325,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-200-validation-plan.ddn.svg"
+    },
+    {
+      "id": "examples-basics-201-role-based-access.ddn",
+      "entry": "examples/basics/201-role-based-access.ddn",
+      "title": "Bakery shop systems, roles and access",
+      "views": [
+        {
+          "id": "shop-access",
+          "title": "Bakery shop systems, roles and access",
+          "profile": "rbac.record@1",
+          "elements": 22,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-201-role-based-access.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 214,
+    "profiles": 215,
     "sheets": 9,
-    "entries": 254,
-    "views": 566,
+    "entries": 255,
+    "views": 567,
     "audiences": 7
   },
   "audiences": [
