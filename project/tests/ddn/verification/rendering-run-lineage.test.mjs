@@ -196,7 +196,7 @@ test('arrows end on the run box 1/(2n), 3/(2n), ... of its height from the top, 
 test('an input that matches no dataset is drawn as written in a box with a dashed outline and no number', () => {
     const m = check('runlin-input-unmatched'), s = flat('runlin-input-unmatched');
     assert.equal(m.dashed.length, 2);
-    assert.ok(s.texts.some(q => q.t === 'A report nobody listed'));
+    assert.ok(s.texts.some(q => q.t.startsWith('A report')) && s.texts.some(q => q.t.startsWith('The old tape')));
 });
 test('a job with no runs shows the words no runs written; runs without a job and datasets not used have their headings', () => {
     assert.ok(flat('runlin-no-runs').texts.some(q => q.t === 'no runs written'));
@@ -210,6 +210,8 @@ test('under the night theme no mark is drawn with a line alone: every arrowhead 
     assert.ok(m.heads.length >= 10 && s.polys.length === m.heads.length);
     for (const p of s.polys) assert.ok(p.fill && p.fill !== 'none' && lightness(p.fill) < .6, p.fill);
     for (const d of s.ovals) assert.ok(d.fill && d.fill !== 'none' && lightness(d.fill) < .6, d.fill);
+    // No fill sits where the night theme keeps it (relative luminance above 0.6 up to 0.85) while its text is turned light: it would vanish.
+    for (const r of s.rects) if (r.fill && r.fill.startsWith('#')) assert.ok(lightness(r.fill) <= .6 || lightness(r.fill) > .85, r.fill);
     const chips = s.rects.filter(r => near(r.height, 18) && r.width > 40);
     assert.ok(chips.length >= 10);
     for (const r of chips) { assert.notEqual(r.fill, 'none'); assert.ok(lightness(r.stroke) < .6, r.stroke); }

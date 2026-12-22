@@ -1,0 +1,527 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "Job number 1"
+        metadata
+            x_runlin
+                kind "job"
+
+element "conf::J2" as "object"
+    with
+        id "conf::J2"
+        title "Job number 2"
+        metadata
+            x_runlin
+                kind "job"
+
+element "conf::J3" as "object"
+    with
+        id "conf::J3"
+        title "Job number 3"
+        metadata
+            x_runlin
+                kind "job"
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Dataset number 1"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Dataset number 2"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D3" as "object"
+    with
+        id "conf::D3"
+        title "Dataset number 3"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D4" as "object"
+    with
+        id "conf::D4"
+        title "Dataset number 4"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D5" as "object"
+    with
+        id "conf::D5"
+        title "Dataset number 5"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D6" as "object"
+    with
+        id "conf::D6"
+        title "Dataset number 6"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D7" as "object"
+    with
+        id "conf::D7"
+        title "Dataset number 7"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D8" as "object"
+    with
+        id "conf::D8"
+        title "Dataset number 8"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D9" as "object"
+    with
+        id "conf::D9"
+        title "Dataset number 9"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D10" as "object"
+    with
+        id "conf::D10"
+        title "Dataset number 10"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D11" as "object"
+    with
+        id "conf::D11"
+        title "Dataset number 11"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::D12" as "object"
+    with
+        id "conf::D12"
+        title "Dataset number 12"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Run number 1"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 1"
+                state "running"
+                inputs "Dataset number 1; Dataset number 2; Dataset number 3; Dataset number 4; Dataset number 5; Dataset number 6"
+                outputs "Dataset number 1"
+                started "2026-01-01"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "Run number 2"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 2"
+                state "completed"
+                inputs "Dataset number 2"
+                outputs "Dataset number 3; Dataset number 4; Dataset number 5; Dataset number 6; Dataset number 7; Dataset number 8"
+                started "2026-01-02"
+
+element "conf::Q3" as "object"
+    with
+        id "conf::Q3"
+        title "Run number 3"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 3"
+                state "failed"
+                inputs "Dataset number 3; Dataset number 4"
+                outputs "Dataset number 5"
+                started "2026-01-03"
+
+element "conf::Q4" as "object"
+    with
+        id "conf::Q4"
+        title "Run number 4"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 1"
+                state "aborted"
+                inputs "Dataset number 4; Dataset number 5; Dataset number 6"
+                outputs "Dataset number 7; Dataset number 8"
+                started "2026-01-04"
+
+element "conf::Q5" as "object"
+    with
+        id "conf::Q5"
+        title "Run number 5"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 2"
+                state "unknown"
+                inputs "Dataset number 5; Dataset number 6; Dataset number 7; Dataset number 8; Dataset number 9; Dataset number 10"
+                outputs "Dataset number 9"
+                started "2026-01-05"
+
+element "conf::Q6" as "object"
+    with
+        id "conf::Q6"
+        title "Run number 6"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 3"
+                state "running"
+                inputs "Dataset number 6"
+                outputs "Dataset number 11; Dataset number 12; Dataset number 1; Dataset number 2; Dataset number 3; Dataset number 4"
+                started "2026-01-06"
+
+element "conf::Q7" as "object"
+    with
+        id "conf::Q7"
+        title "Run number 7"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 1"
+                state "completed"
+                inputs "Dataset number 7; Dataset number 8"
+                outputs "Dataset number 1"
+                started "2026-01-07"
+
+element "conf::Q8" as "object"
+    with
+        id "conf::Q8"
+        title "Run number 8"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 2"
+                state "failed"
+                inputs "Dataset number 8; Dataset number 9; Dataset number 10"
+                outputs "Dataset number 3; Dataset number 4"
+                started "2026-01-08"
+
+element "conf::Q9" as "object"
+    with
+        id "conf::Q9"
+        title "Run number 9"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 3"
+                state "aborted"
+                inputs "Dataset number 9; Dataset number 10; Dataset number 11; Dataset number 12; Dataset number 1; Dataset number 2"
+                outputs "Dataset number 5"
+                started "2026-01-09"
+
+element "conf::Q10" as "object"
+    with
+        id "conf::Q10"
+        title "Run number 10"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 1"
+                state "unknown"
+                inputs "Dataset number 10"
+                outputs "Dataset number 7; Dataset number 8; Dataset number 9; Dataset number 10; Dataset number 11; Dataset number 12"
+                started "2026-01-10"
+
+element "conf::Q11" as "object"
+    with
+        id "conf::Q11"
+        title "Run number 11"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 2"
+                state "running"
+                inputs "Dataset number 11; Dataset number 12"
+                outputs "Dataset number 9"
+                started "2026-01-11"
+
+element "conf::Q12" as "object"
+    with
+        id "conf::Q12"
+        title "Run number 12"
+        metadata
+            x_runlin
+                kind "run"
+                job "Job number 3"
+                state "completed"
+                inputs "Dataset number 12; Dataset number 1; Dataset number 2"
+                outputs "Dataset number 11; Dataset number 12"
+                started "2026-01-12"
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Event number 1"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 1"
+                type "start"
+                time "2026-01-01 12:00"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Event number 2"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 2"
+                type "running"
+                time "2026-01-02 12:00"
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Event number 3"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 3"
+                type "complete"
+                time "2026-01-03 12:00"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Event number 4"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 4"
+                type "fail"
+                time "2026-01-04 12:00"
+
+element "conf::E5" as "object"
+    with
+        id "conf::E5"
+        title "Event number 5"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 5"
+                type "abort"
+                time "2026-01-05 12:00"
+
+element "conf::E6" as "object"
+    with
+        id "conf::E6"
+        title "Event number 6"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 6"
+                type "other"
+                time "2026-01-06 12:00"
+
+element "conf::E7" as "object"
+    with
+        id "conf::E7"
+        title "Event number 7"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 7"
+                type "start"
+                time "2026-01-07 12:00"
+
+element "conf::E8" as "object"
+    with
+        id "conf::E8"
+        title "Event number 8"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 8"
+                type "running"
+                time "2026-01-08 12:00"
+
+element "conf::E9" as "object"
+    with
+        id "conf::E9"
+        title "Event number 9"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 9"
+                type "complete"
+                time "2026-01-09 12:00"
+
+element "conf::E10" as "object"
+    with
+        id "conf::E10"
+        title "Event number 10"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 10"
+                type "fail"
+                time "2026-01-10 12:00"
+
+element "conf::E11" as "object"
+    with
+        id "conf::E11"
+        title "Event number 11"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 11"
+                type "abort"
+                time "2026-01-11 12:00"
+
+element "conf::E12" as "object"
+    with
+        id "conf::E12"
+        title "Event number 12"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 12"
+                type "other"
+                time "2026-01-12 12:00"
+
+element "conf::E13" as "object"
+    with
+        id "conf::E13"
+        title "Event number 13"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 1"
+                type "start"
+                time "2026-01-13 12:00"
+
+element "conf::E14" as "object"
+    with
+        id "conf::E14"
+        title "Event number 14"
+        metadata
+            x_runlin
+                kind "event"
+                run "Run number 2"
+                type "running"
+                time "2026-01-14 12:00"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "Twelve runs of three jobs with six inputs and six outputs each for some runs, and fourteen events: rows grow with the boxes, the arrows end 1/(2n), 3/(2n), ... of the run box from its top and never cross, and the caption counts them"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::J2"
+                item
+                    id "conf::J3"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::D3"
+                item
+                    id "conf::D4"
+                item
+                    id "conf::D5"
+                item
+                    id "conf::D6"
+                item
+                    id "conf::D7"
+                item
+                    id "conf::D8"
+                item
+                    id "conf::D9"
+                item
+                    id "conf::D10"
+                item
+                    id "conf::D11"
+                item
+                    id "conf::D12"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::Q3"
+                item
+                    id "conf::Q4"
+                item
+                    id "conf::Q5"
+                item
+                    id "conf::Q6"
+                item
+                    id "conf::Q7"
+                item
+                    id "conf::Q8"
+                item
+                    id "conf::Q9"
+                item
+                    id "conf::Q10"
+                item
+                    id "conf::Q11"
+                item
+                    id "conf::Q12"
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+                item
+                    id "conf::E5"
+                item
+                    id "conf::E6"
+                item
+                    id "conf::E7"
+                item
+                    id "conf::E8"
+                item
+                    id "conf::E9"
+                item
+                    id "conf::E10"
+                item
+                    id "conf::E11"
+                item
+                    id "conf::E12"
+                item
+                    id "conf::E13"
+                item
+                    id "conf::E14"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+        background
+            color "#ffffff"

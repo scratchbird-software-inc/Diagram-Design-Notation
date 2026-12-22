@@ -5278,7 +5278,7 @@ function runlinRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewPr
     // The job sections, in the order written: the job strip, then one row for each run of the job (or the words no runs written).
     jobs.forEach((j, ji) => {
         const w = bandW - 2 * PAD, t = wrap(j.title, w, TITLE), idL = wrap(j.id, w, SMALL), noteL = wrap(j.note, w, SMALL), height = 2 * CARD_PAD + SMALL_LINE + TITLE_LINE * t.length + SMALL_LINE * (idL.length + noteL.length), b = { x: left, y, width: bandW, height };
-        const p: Primitive[] = [rounded(b, '#dbeafe', blue, 8, 1.5), label('J' + j.number, left + PAD, y + CARD_PAD + SMALL, SMALL, ink, { 'font-weight': 700 })];
+        const p: Primitive[] = [rounded(b, '#e8f0fe', blue, 8, 2), label('J' + j.number, left + PAD, y + CARD_PAD + SMALL, SMALL, ink, { 'font-weight': 700 })];
         let ty = y + CARD_PAD + SMALL_LINE;
         t.forEach((l, k) => p.push(label(l, left + PAD, ty + TITLE + TITLE_LINE * k, TITLE, ink, { 'font-weight': 700 }))); ty += TITLE_LINE * t.length;
         idL.forEach((l, k) => p.push(label(l, left + PAD, ty + SMALL + SMALL_LINE * k, SMALL, ink, { opacity: .75 }))); ty += SMALL_LINE * idL.length;

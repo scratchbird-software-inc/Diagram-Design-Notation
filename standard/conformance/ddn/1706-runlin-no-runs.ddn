@@ -1,0 +1,106 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "Load orders"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-load"
+                note "Reads the nightly export."
+
+element "conf::J2" as "object"
+    with
+        id "conf::J2"
+        title "Build daily sales"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-build"
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Orders export"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-orders"
+                note "The file the till system leaves each night."
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Customer list"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-customers"
+
+element "conf::D3" as "object"
+    with
+        id "conf::D3"
+        title "Cleaned orders"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-clean"
+
+element "conf::Q3" as "object"
+    with
+        id "conf::Q3"
+        title "build-0101"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0101-b"
+                job "Build daily sales"
+                state "completed"
+                started "2026-01-01 01:15"
+                ended "2026-01-01 01:48"
+                inputs "Cleaned orders; Customer list"
+                outputs "Daily sales table; Customer segments"
+                note "Segments are rebuilt each night."
+
+element "conf::Q4" as "object"
+    with
+        id "conf::Q4"
+        title "build-0102"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0102-b"
+                job "Build daily sales"
+                state "running"
+                started "2026-01-02 02:00"
+                inputs "Cleaned orders"
+                outputs "Daily sales table"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "A job with no runs draws the job strip and the words no runs written (no diagnostic); the next job follows"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::J2"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::D3"
+                item
+                    id "conf::Q3"
+                item
+                    id "conf::Q4"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+        background
+            color "#ffffff"

@@ -1,0 +1,87 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "Load orders"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-load"
+                note "Reads the nightly export."
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Orders export"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-orders"
+                note "The file the till system leaves each night."
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Customer list"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-customers"
+
+element "conf::D3" as "object"
+    with
+        id "conf::D3"
+        title "Cleaned orders"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-clean"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "load-0101"
+        metadata
+            x_runlin
+                kind "run"
+                job "LOAD ORDERS"
+                state "completed"
+                inputs " orders EXPORT"
+                outputs "cleaned orders "
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Load started"
+        metadata
+            x_runlin
+                kind "event"
+                run " LOAD-0101"
+                type "start"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "Job, dataset and run texts that differ from the written titles only in capital letters or in spaces at both ends match (no diagnostic); the boxes show the titles as the elements wrote them"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::D3"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::E1"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+        background
+            color "#ffffff"

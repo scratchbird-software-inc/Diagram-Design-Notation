@@ -1,0 +1,107 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-Antidisestablishmentarianism-0042"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-Antidisestablishmentarianism-0007"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Short"
+        metadata
+            x_runlin
+                kind "dataset"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-Antidisestablishmentarianism-0001"
+                job "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                state "completed"
+                started "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                ended "Antidisestablishmentarianism-ended-late"
+                inputs "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards; The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards in the archive"
+                outputs "Short"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "Orphan run"
+        metadata
+            x_runlin
+                kind "run"
+                job "A job with a very long unmatched name that has to wrap in the box"
+                state "failed"
+                inputs "Short"
+                outputs "An output with a very long unmatched name that has to wrap in the box"
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_runlin
+                kind "event"
+                run "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                type "start"
+                time "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards on the second shift"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "A run that the text does not match"
+        metadata
+            x_runlin
+                kind "event"
+                run "Antidisestablishmentarianism run that nobody wrote down"
+                type "fail"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every part (record, namespace, note, job, id, note, dataset, id, note, run label, id, note, start, end, job text, unmatched input, event, event note and time) and a word wider than its box widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                runlin_record "The pallet, label and till lineage for the distribution centre, including the card terminals in the shops"
+                runlin_namespace "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                runlin_note "Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

@@ -2582,6 +2582,18 @@
       "third": "sketch"
     },
     {
+      "id": "runlin.record@1",
+      "title": "Nightly sales pipeline",
+      "entry": "examples/basics/204-run-lineage.ddn",
+      "view": "nightly-pipeline",
+      "svg": "gallery/profiles/runlin-record-1.svg",
+      "description": "runlin.record@1: the jobs an author lists, the runs of those jobs, the datasets each run read and wrote, and the run events, as jobs with run rows, dataset boxes, arrows and an events table.",
+      "audience": "proc",
+      "name": "Run lineage record",
+      "summary": "Shows which jobs ran, what each run read and wrote, and what happened in each run.",
+      "third": "sketch"
+    },
+    {
       "id": "chebotko.conceptual@1",
       "title": "Video sharing: conceptual data model",
       "entry": "examples/basics/202-chebotko-conceptual.ddn",
@@ -5146,7 +5158,7 @@
           "id": "board",
           "title": "Opening a second bakery: three ways it could go",
           "profile": "scen.board@1",
-          "elements": 23,
+          "elements": 21,
           "relations": 0
         }
       ],
@@ -9394,13 +9406,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-203-chebotko-logical.ddn.svg"
+    },
+    {
+      "id": "examples-basics-204-run-lineage.ddn",
+      "entry": "examples/basics/204-run-lineage.ddn",
+      "title": "Nightly sales pipeline",
+      "views": [
+        {
+          "id": "nightly-pipeline",
+          "title": "Nightly sales pipeline",
+          "profile": "runlin.record@1",
+          "elements": 21,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-204-run-lineage.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 217,
+    "profiles": 218,
     "sheets": 9,
-    "entries": 257,
-    "views": 569,
+    "entries": 258,
+    "views": 570,
     "audiences": 7
   },
   "audiences": [

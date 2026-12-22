@@ -1,0 +1,85 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "Load orders"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-load"
+                note "Reads the nightly export."
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Orders export"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-orders"
+                note "The file the till system leaves each night."
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Customer list"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-customers"
+
+element "conf::D3" as "object"
+    with
+        id "conf::D3"
+        title "Cleaned orders"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-clean"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "load-0101"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0101-a"
+                job "Load orders"
+                state "completed"
+                started "2026-01-01 01:00"
+                ended "2026-01-01 01:12"
+                inputs "Orders export"
+                outputs "Cleaned orders"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Something nobody classified"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::D3"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::x1"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+        background
+            color "#ffffff"

@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1703,
+ "count": 1726,
  "cases": [
   {
    "name": "001-card-short",
@@ -13636,6 +13636,190 @@
     "rendering-role-based-access"
    ],
    "items": 22
+  },
+  {
+   "name": "1704-runlin-full",
+   "title": "A full record: the band with the record name, the namespace and the note, three jobs, six runs across all five states, six datasets (a dataset used by several runs is drawn once for each use), eight events across all six types and the caption",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 22
+  },
+  {
+   "name": "1705-runlin-worked",
+   "title": "The worked example of the chapter: one job with two runs (one completed, one failed), three datasets, two events, with the dataset boxes, the arrows and their heads, the run boxes with the chips, the events table and the caption",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1706-runlin-no-runs",
+   "title": "A job with no runs draws the job strip and the words no runs written (no diagnostic); the next job follows",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1707-runlin-run-without-job",
+   "title": "A run that names no job, and a run whose job matches no job (the text is drawn as written), is a warning: both stand under the heading Runs without a job, after the job sections",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1708-runlin-job-by-id",
+   "title": "A run whose job text matches only the id of a job (spaces and capital letters ignored) is placed in that job: no diagnostic",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1709-runlin-case-match",
+   "title": "Job, dataset and run texts that differ from the written titles only in capital letters or in spaces at both ends match (no diagnostic); the boxes show the titles as the elements wrote them",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1710-runlin-input-unmatched",
+   "title": "An input or output that names no dataset is a warning: it is drawn as the text as written in a box with a dashed outline, with an arrow like any other",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1711-runlin-unused-datasets",
+   "title": "Datasets named by no run are a warning for each: they stand under the heading Datasets not used, in rows, in the order written",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1712-runlin-event-no-run",
+   "title": "An event that names no run, and an event whose run matches no run, are warnings: the table draws the text as written (or no run written) in the Run column",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1713-runlin-event-state",
+   "title": "A run whose state is completed but that has a fail event (and a run that is failed but has a complete event) is a warning, once for each run: state and events disagree; both are drawn as written",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1714-runlin-no-io",
+   "title": "A run with no inputs and no outputs is a warning: the run box stands alone in its row, with no arrow",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1715-runlin-state-unknown",
+   "title": "A run state that is not running, completed, failed, aborted or unknown (also Completed with a capital) is an error: the word is drawn as written in a grey chip and the run is counted in no state; a run with no state is drawn as unknown and counted",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1716-runlin-type-unknown",
+   "title": "An event type that is not start, running, complete, fail, abort or other is an error: the word is drawn as written in a grey chip; an event with no type is drawn as other",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1717-runlin-kind-unknown",
+   "title": "A kind that is not dataset, job, run or event is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1718-runlin-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1719-runlin-duplicates",
+   "title": "Two jobs, two datasets and two runs with the same title (compared ignoring capital letters and spaces at both ends) are warnings: all of them are drawn and a text is matched to the first",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1720-runlin-no-record",
+   "title": "No record name is a warning while drafting and an error in a review: the band holds the namespace and the note only",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1721-runlin-no-namespace",
+   "title": "No namespace: the band holds the record name only, with no Namespace heading",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1722-runlin-empty",
+   "title": "A record with no job is a warning: the band, the datasets under Datasets not used and the caption 0 jobs",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1723-runlin-long-text",
+   "title": "Long text wraps at spaces in every part (record, namespace, note, job, id, note, dataset, id, note, run label, id, note, start, end, job text, unmatched input, event, event note and time) and a word wider than its box widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1724-runlin-many-runs",
+   "title": "Twelve runs of three jobs with six inputs and six outputs each for some runs, and fourteen events: rows grow with the boxes, the arrows end 1/(2n), 3/(2n), ... of the run box from its top and never cross, and the caption counts them",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 34
+  },
+  {
+   "name": "1725-runlin-note-element",
+   "title": "A note element of the drawing stands to the right of the sections and the table (the widest block sets the position)",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1726-runlin-dark",
+   "title": "The record under the night theme: the band, the job strips, the dataset and run boxes, the chips (white chip, coloured outline and dot), the arrows and their filled heads, the dashed box of an unmatched dataset and the table keep their contrast",
+   "rules": [
+    "rendering-run-lineage"
+   ],
+   "items": 23
   }
  ]
 }
