@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Pages answer quickly."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-2"
+                service "Web shop"
+                window "Calendar month"
+                measure "95th percentile response time"
+                unit "ms"
+                target 800
+                goal "atmost"
+                observed 742
+
+view "view" as "slr.review@1"
+    with
+        id "view"
+        title "No review name is a warning while drafting and an error in a review: the band holds the agreement and the note only"
+        selection
+            include
+                item
+                    id "conf::s2"
+        projection
+            options
+                slr_agreement "Hosting agreement, schedule 2"
+                slr_note "Draft, not yet named."
+        background
+            color "#ffffff"

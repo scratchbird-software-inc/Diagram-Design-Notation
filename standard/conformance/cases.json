@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1597,
+ "count": 1623,
  "cases": [
   {
    "name": "001-card-short",
@@ -12786,6 +12786,214 @@
    "title": "The log under the night theme: the band, the chips (white chip, coloured outline and dot), the criteria boxes with their ticks (a filled box takes the accent of the theme and the tick the surface colour), the empty boxes and the table cells keep their contrast",
    "rules": [
     "rendering-change-enablement"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1598-slr-full",
+   "title": "A full review: the band with the review name, the agreement and the note, eight objectives (availability computed from good and total, latency, error rate, both goals, met and missed, one exactly on its target) with the gauge, the result chip and the signed margin, and the caption",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1599-slr-worked",
+   "title": "The worked example of the chapter: three objectives, one computed from good and total with a written range, one at most and met, one at most and missed, the margins with their signs, and the caption",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1600-slr-no-observation",
+   "title": "An objective with a target and no observation is a warning: no observation, no marker, no result and no margin; the gauge shows the target tick; the caption counts the objective in n only",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1601-slr-observed-and-good",
+   "title": "An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the target and the written words are drawn",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1602-slr-only-good",
+   "title": "Only good, without total, is an error: no observation and no result",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1603-slr-total-zero",
+   "title": "A total of 0 is an error (the total must be greater than 0): no observation, no result",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1604-slr-good-over-total",
+   "title": "A good number greater than the total is an error: no observation, no result",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1605-slr-good-negative",
+   "title": "A negative good number is an error: no observation, no result",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1606-slr-target-not-number",
+   "title": "A target that is not a finite number is an error: the text is drawn as written in the Target cell, with no symbol, no tick, no result and no margin; an observed that is not a number is drawn as written in the Observed cell",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1607-slr-no-goal",
+   "title": "A target with no goal is a warning: the number is drawn with no symbol, there is no result, and the margin is still drawn (it needs only the target and the observation)",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1608-slr-goal-unknown",
+   "title": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): no symbol and no result",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1609-slr-no-window",
+   "title": "An objective with no window is a warning: the Window cell is empty and everything else is drawn",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1610-slr-range-error",
+   "title": "A minimum that is not below the maximum is an error: no gauge range, the words no scale and the target label; the result and the margin are still computed",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1611-slr-off-scale",
+   "title": "An observation outside the written range is drawn at the nearest end with the words off scale (above the maximum, below the minimum); a target outside the range is labelled (off scale) and has no tick",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1612-slr-float-noise",
+   "title": "The 12 significant digit rule: 0.1 + 0.2 is written as 0.30000000000000004 and is met against an at most target of 0.3 and an at least target of 0.3 (the margin is 0); one third of a hundred is computed as 33.3333333333 and meets a target of 33.3333333333 exactly",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1613-slr-display-rounding",
+   "title": "Display rounds to at most 4 decimals but the comparison does not: 2 of 3 is 66.6666666667 and is drawn as 66.6667, the target 66.6667 is missed, and the margin of -0.0000333333 is drawn as -0 (the sign is kept); an observation of 12.3 against 12.3 is met with margin 0",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1614-slr-computed-unit",
+   "title": "A computed observation takes the unit % unless a unit is written (here pct is kept); an observed number takes only the unit written",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1615-slr-kind-unknown",
+   "title": "A kind other than objective is an error: the objective is drawn like any other",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1616-slr-kind-missing",
+   "title": "An objective with no kind is accepted: no diagnostic, drawn like any other",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1617-slr-duplicate-ids",
+   "title": "Two objectives with the same id text (compared ignoring capitals and spaces at both ends) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1618-slr-no-review",
+   "title": "No review name is a warning while drafting and an error in a review: the band holds the agreement and the note only",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1619-slr-empty",
+   "title": "A review with no objectives is a warning: the band and the table head are drawn and the caption is 0 objectives (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1620-slr-long-text",
+   "title": "Long text wraps at spaces in every column (review name, agreement, note, id, objective, service, measure, window, unit, target, observed, margin and note) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1621-slr-many",
+   "title": "Fourteen objectives, goals both ways, computed and typed observations, met and missed: the table grows downward row by row and the caption counts all of them",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 18
+  },
+  {
+   "name": "1622-slr-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the table (the widest block sets the position)",
+   "rules": [
+    "rendering-service-level-review"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1623-slr-dark",
+   "title": "The review under the night theme: the band, the chips (white chip, coloured outline and dot), the gauge bar, its filled part, the target tick (a filled shape) and the observation marker take colours that stay readable, and the table cells keep their contrast",
+   "rules": [
+    "rendering-service-level-review"
    ],
    "items": 12
   }

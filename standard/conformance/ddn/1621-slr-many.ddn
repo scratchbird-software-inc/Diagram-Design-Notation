@@ -1,0 +1,274 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Objective number 1"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-100"
+                service "Service 1"
+                window "Month"
+                measure "measure 1"
+                unit "ms"
+                target 99.9
+                goal "atmost"
+                observed 99.95
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Objective number 2"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-101"
+                service "Service 2"
+                window "Quarter"
+                measure "measure 2"
+                unit "%"
+                target 800
+                goal "atleast"
+                good 91
+                total 100
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Objective number 3"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-102"
+                service "Service 3"
+                window "Month"
+                measure "measure 3"
+                unit "%"
+                target 0.5
+                goal "atmost"
+                observed 0.62
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Objective number 4"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-103"
+                service "Service 4"
+                window "Quarter"
+                measure "measure 4"
+                unit "ms"
+                target 95
+                goal "atmost"
+                good 93
+                total 100
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Objective number 5"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-104"
+                service "Service 1"
+                window "Month"
+                measure "measure 5"
+                unit "%"
+                target 250
+                goal "atleast"
+                observed 301
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Objective number 6"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-105"
+                service "Service 2"
+                window "Quarter"
+                measure "measure 6"
+                unit "%"
+                target 99
+                goal "atleast"
+                good 95
+                total 100
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Objective number 7"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-106"
+                service "Service 3"
+                window "Month"
+                measure "measure 7"
+                unit "ms"
+                target 99.9
+                goal "atmost"
+                observed 99.95
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Objective number 8"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-107"
+                service "Service 4"
+                window "Quarter"
+                measure "measure 8"
+                unit "%"
+                target 800
+                goal "atleast"
+                good 97
+                total 100
+
+element "conf::s9" as "object"
+    with
+        id "conf::s9"
+        title "Objective number 9"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-108"
+                service "Service 1"
+                window "Month"
+                measure "measure 9"
+                unit "%"
+                target 0.5
+                goal "atmost"
+                observed 0.62
+
+element "conf::s10" as "object"
+    with
+        id "conf::s10"
+        title "Objective number 10"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-109"
+                service "Service 2"
+                window "Quarter"
+                measure "measure 10"
+                unit "ms"
+                target 95
+                goal "atmost"
+                good 99
+                total 100
+
+element "conf::s11" as "object"
+    with
+        id "conf::s11"
+        title "Objective number 11"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-110"
+                service "Service 3"
+                window "Month"
+                measure "measure 11"
+                unit "%"
+                target 250
+                goal "atleast"
+                observed 301
+
+element "conf::s12" as "object"
+    with
+        id "conf::s12"
+        title "Objective number 12"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-111"
+                service "Service 4"
+                window "Quarter"
+                measure "measure 12"
+                unit "%"
+                target 99
+                goal "atleast"
+                good 101
+                total 100
+
+element "conf::s13" as "object"
+    with
+        id "conf::s13"
+        title "Objective number 13"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-112"
+                service "Service 1"
+                window "Month"
+                measure "measure 13"
+                unit "ms"
+                target 99.9
+                goal "atmost"
+                observed 99.95
+
+element "conf::s14" as "object"
+    with
+        id "conf::s14"
+        title "Objective number 14"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-113"
+                service "Service 2"
+                window "Quarter"
+                measure "measure 14"
+                unit "%"
+                target 800
+                goal "atleast"
+                good 103
+                total 100
+
+view "view" as "slr.review@1"
+    with
+        id "view"
+        title "Fourteen objectives, goals both ways, computed and typed observations, met and missed: the table grows downward row by row and the caption counts all of them"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::s11"
+                item
+                    id "conf::s12"
+                item
+                    id "conf::s13"
+                item
+                    id "conf::s14"
+        projection
+            options
+                slr_review "Hosting service, November 2026"
+                slr_agreement "Hosting agreement, schedule 2 (service levels)"
+                slr_note "Observations are the figures the monitoring team gave us. Nothing here reads the agreement."
+        background
+            color "#ffffff"

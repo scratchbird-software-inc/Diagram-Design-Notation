@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "The web shop is reachable."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-1"
+                window "Calendar month"
+                target 99.9
+                goal "atleast"
+                observed 99.95
+                unit "%"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Pages answer quickly."
+        metadata
+            x_slr
+                kind "objective"
+                id " slo-1 "
+                window "Calendar month"
+                target 800
+                goal "atmost"
+                observed 742
+                unit "ms"
+
+view "view" as "slr.review@1"
+    with
+        id "view"
+        title "Two objectives with the same id text (compared ignoring capitals and spaces at both ends) are a warning: both are drawn as written"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                slr_review "Hosting service, November 2026"
+                slr_agreement "Hosting agreement, schedule 2 (service levels)"
+                slr_note "Observations are the figures the monitoring team gave us. Nothing here reads the agreement."
+        background
+            color "#ffffff"
