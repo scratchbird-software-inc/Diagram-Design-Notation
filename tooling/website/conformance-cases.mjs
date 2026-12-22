@@ -3267,3 +3267,83 @@ rbView('rbac-wide-matrix', 'Twelve roles and eight resources with grants spread 
 ]);
 rbView('rbac-note-element', 'A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)', [...RB_R.slice(0, 2), ...RB_S.slice(0, 2), RB_G[0], RB_G[1], el('n1', 'note', 'Reviewed with the shop manager', { app: at(0, 0, 150, 60) })]);
 rbView('rbac-dark', 'The record under the night theme: the band, the chips (white chip, coloured outline and dot), the deny squares (filled shapes, never stroked-only marks), the head cells and the matrix cells keep their contrast', RB_ALL); theme('night');
+
+// 97. Run lineage record (rendering-run-lineage): a header band with the record name, the word Namespace with the namespace as written and the note; for each job in the order written a job strip (J1, the title, the id and the note) and one row for each run of the job (the matched inputs as dataset boxes, arrows with filled arrowheads into the run box with its state chip, the start and end as written, arrows out to the matched outputs); an input or output that matches no dataset as written text in a box with a dashed outline; the heading Runs without a job; the heading Datasets not used; the events table with type chips; the caption; elements with no kind or an unknown kind under the last heading; and the checks (DDN-RUNLIN-RECORD, -KIND, -STATE, -TYPE, -JOB, -DATASET, -RUN, -EVENTSTATE, -UNUSED, -NOIO, -DUPLICATE, -EMPTY).
+const rlJ = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_runlin: { kind: 'job', ...x } } } });
+const rlD = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_runlin: { kind: 'dataset', ...x } } } });
+const rlR = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_runlin: { kind: 'run', ...x } } } });
+const rlE = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_runlin: { kind: 'event', ...x } } } });
+const RL_OPT = { runlin_record: 'Nightly sales pipeline', runlin_namespace: 'sales-warehouse / nightly', runlin_note: 'What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed.' };
+const rlView = (slug, title, elements, options = RL_OPT) => add(slug, title, ['rendering-run-lineage'], { profile: 'runlin.record@1', elements, relations: [], view: { projection: { options } } });
+const RL_J = [
+  rlJ('J1', 'Load orders', { id: 'job-load', note: 'Reads the nightly export.' }),
+  rlJ('J2', 'Build daily sales', { id: 'job-build' }),
+  rlJ('J3', 'Publish report', { id: 'job-publish', note: 'Sends the report to the shop managers.' }),
+];
+const RL_D = [
+  rlD('D1', 'Orders export', { id: 'ds-orders', note: 'The file the till system leaves each night.' }),
+  rlD('D2', 'Customer list', { id: 'ds-customers' }),
+  rlD('D3', 'Cleaned orders', { id: 'ds-clean' }),
+  rlD('D4', 'Daily sales table', { id: 'ds-sales' }),
+  rlD('D5', 'Customer segments', { id: 'ds-segments' }),
+  rlD('D6', 'Sales report', { id: 'ds-report' }),
+];
+const RL_R = [
+  rlR('Q1', 'load-0101', { id: 'run-0101-a', job: 'Load orders', state: 'completed', started: '2026-01-01 01:00', ended: '2026-01-01 01:12', inputs: 'Orders export', outputs: 'Cleaned orders' }),
+  rlR('Q2', 'load-0102', { id: 'run-0102-a', job: 'Load orders', state: 'failed', started: '2026-01-02 01:00', ended: '2026-01-02 01:03', inputs: 'Orders export' }),
+  rlR('Q3', 'build-0101', { id: 'run-0101-b', job: 'Build daily sales', state: 'completed', started: '2026-01-01 01:15', ended: '2026-01-01 01:48', inputs: 'Cleaned orders; Customer list', outputs: 'Daily sales table; Customer segments', note: 'Segments are rebuilt each night.' }),
+  rlR('Q4', 'build-0102', { id: 'run-0102-b', job: 'Build daily sales', state: 'running', started: '2026-01-02 02:00', inputs: 'Cleaned orders', outputs: 'Daily sales table' }),
+  rlR('Q5', 'publish-0101', { id: 'run-0101-c', job: 'job-publish', state: 'aborted', started: '2026-01-01 06:00', ended: '2026-01-01 06:01', inputs: 'Daily sales table', outputs: 'Sales report' }),
+  rlR('Q6', 'publish-0102', { id: 'run-0102-c', job: 'Publish report', state: 'unknown', inputs: 'Daily sales table; Customer segments', outputs: 'Sales report' }),
+];
+const RL_E = [
+  rlE('E1', 'Load started', { run: 'load-0101', type: 'start', time: '2026-01-01 01:00' }),
+  rlE('E2', 'Load finished', { run: 'load-0101', type: 'complete', time: '2026-01-01 01:12', note: 'Cleaned orders written.' }),
+  rlE('E3', 'Source file missing', { run: 'load-0102', type: 'fail', time: '2026-01-02 01:03' }),
+  rlE('E4', 'Build started', { run: 'build-0101', type: 'start', time: '2026-01-01 01:15' }),
+  rlE('E5', 'Build finished', { run: 'build-0101', type: 'complete', time: '2026-01-01 01:48' }),
+  rlE('E6', 'Build is still working', { run: 'build-0102', type: 'running', time: '2026-01-02 02:30' }),
+  rlE('E7', 'Stopped by the operator', { run: 'publish-0101', type: 'abort', time: '2026-01-01 06:01', note: 'Sent again by hand later.' }),
+  rlE('E8', 'Waiting for the operator', { run: 'publish-0102', type: 'other', time: '2026-01-02 06:00' }),
+];
+const RL_ALL = [...RL_J, ...RL_D, ...RL_R, ...RL_E];
+rlView('runlin-full', 'A full record: the band with the record name, the namespace and the note, three jobs, six runs across all five states, six datasets (a dataset used by several runs is drawn once for each use), eight events across all six types and the caption', RL_ALL);
+rlView('runlin-worked', 'The worked example of the chapter: one job with two runs (one completed, one failed), three datasets, two events, with the dataset boxes, the arrows and their heads, the run boxes with the chips, the events table and the caption', [
+  rlJ('J1', 'Load', { id: 'j' }), rlD('D1', 'Orders'), rlD('D2', 'Clean', { id: 'c' }), rlD('D3', 'Spare'),
+  rlR('Q1', 'run-1', { job: 'Load', state: 'completed', started: 'Mon 01:00', ended: 'Mon 01:10', inputs: 'Orders', outputs: 'Clean' }),
+  rlR('Q2', 'run-2', { job: 'load', state: 'failed', inputs: 'Orders; Spare' }),
+  rlE('E1', 'Done', { run: 'run-1', type: 'complete', time: 'Mon 01:10' }), rlE('E2', 'Stopped', { run: 'run-2', type: 'fail', note: 'Disk full' }),
+], { runlin_record: 'Demo', runlin_namespace: 'shop' });
+rlView('runlin-no-runs', 'A job with no runs draws the job strip and the words no runs written (no diagnostic); the next job follows', [RL_J[0], RL_J[1], ...RL_D.slice(0, 3), RL_R[2], RL_R[3]]);
+rlView('runlin-run-without-job', 'A run that names no job, and a run whose job matches no job (the text is drawn as written), is a warning: both stand under the heading Runs without a job, after the job sections', [RL_J[0], ...RL_D.slice(0, 4), RL_R[0], rlR('Q7', 'orphan-0001', { state: 'completed', inputs: 'Cleaned orders', outputs: 'Daily sales table' }), rlR('Q8', 'orphan-0002', { job: 'Nightly clean-up', state: 'failed', inputs: 'Orders export' })]);
+rlView('runlin-job-by-id', 'A run whose job text matches only the id of a job (spaces and capital letters ignored) is placed in that job: no diagnostic', [RL_J[0], ...RL_D.slice(0, 3), rlR('Q1', 'load-0101', { job: '  JOB-LOAD ', state: 'completed', inputs: 'ds-orders', outputs: ' DS-CLEAN' })]);
+rlView('runlin-case-match', 'Job, dataset and run texts that differ from the written titles only in capital letters or in spaces at both ends match (no diagnostic); the boxes show the titles as the elements wrote them', [RL_J[0], ...RL_D.slice(0, 3), rlR('Q1', 'load-0101', { job: 'LOAD ORDERS', state: 'completed', inputs: ' orders EXPORT', outputs: 'cleaned orders ' }), rlE('E1', 'Load started', { run: ' LOAD-0101', type: 'start' })]);
+rlView('runlin-input-unmatched', 'An input or output that names no dataset is a warning: it is drawn as the text as written in a box with a dashed outline, with an arrow like any other', [RL_J[0], RL_D[0], RL_D[2], rlR('Q1', 'load-0101', { job: 'Load orders', state: 'completed', inputs: 'Orders export; The old tape archive', outputs: 'Cleaned orders; A report nobody listed' })]);
+rlView('runlin-unused-datasets', 'Datasets named by no run are a warning for each: they stand under the heading Datasets not used, in rows, in the order written', [RL_J[0], ...RL_D, RL_R[0], rlD('D7', 'Quarterly budget', { id: 'ds-budget', note: 'Kept for the audit.' })]);
+rlView('runlin-event-no-run', 'An event that names no run, and an event whose run matches no run, are warnings: the table draws the text as written (or no run written) in the Run column', [RL_J[0], ...RL_D.slice(0, 3), RL_R[0], rlE('E1', 'Load started', { run: 'load-0101', type: 'start' }), rlE('E2', 'Something happened somewhere', { type: 'other', time: 'unknown' }), rlE('E3', 'A run nobody wrote', { run: 'load-9999', type: 'fail' })]);
+rlView('runlin-event-state', 'A run whose state is completed but that has a fail event (and a run that is failed but has a complete event) is a warning, once for each run: state and events disagree; both are drawn as written', [RL_J[0], ...RL_D.slice(0, 3), RL_R[0], RL_R[1], rlE('E1', 'Load finished', { run: 'load-0101', type: 'complete' }), rlE('E2', 'Load failed in the end', { run: 'load-0101', type: 'fail' }), rlE('E3', 'Load finished after all', { run: 'load-0102', type: 'complete' })]);
+rlView('runlin-no-io', 'A run with no inputs and no outputs is a warning: the run box stands alone in its row, with no arrow', [RL_J[0], rlR('Q1', 'load-0101', { job: 'Load orders', state: 'completed', started: '2026-01-01 01:00' }), rlR('Q2', 'load-0102', { job: 'Load orders', state: 'running', inputs: 'Orders export' }), RL_D[0]]);
+rlView('runlin-state-unknown', 'A run state that is not running, completed, failed, aborted or unknown (also Completed with a capital) is an error: the word is drawn as written in a grey chip and the run is counted in no state; a run with no state is drawn as unknown and counted', [RL_J[0], ...RL_D.slice(0, 3), rlR('Q1', 'load-0101', { job: 'Load orders', state: 'Completed', inputs: 'Orders export', outputs: 'Cleaned orders' }), rlR('Q2', 'load-0102', { job: 'Load orders', state: 'finished', inputs: 'Orders export' }), rlR('Q3', 'load-0103', { job: 'Load orders', inputs: 'Orders export' })]);
+rlView('runlin-type-unknown', 'An event type that is not start, running, complete, fail, abort or other is an error: the word is drawn as written in a grey chip; an event with no type is drawn as other', [RL_J[0], ...RL_D.slice(0, 3), RL_R[0], rlE('E1', 'Load started', { run: 'load-0101', type: 'started' }), rlE('E2', 'Load finished', { run: 'load-0101', type: 'Complete' }), rlE('E3', 'Something else', { run: 'load-0101' })]);
+rlView('runlin-kind-unknown', 'A kind that is not dataset, job, run or event is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted', [RL_J[0], ...RL_D.slice(0, 3), RL_R[0], el('x1', 'object', 'A schedule somebody drew', { def: { metadata: { x_runlin: { kind: 'schedule' } } } })]);
+rlView('runlin-kind-missing', 'An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted', [RL_J[0], ...RL_D.slice(0, 3), RL_R[0], el('x1', 'object', 'Something nobody classified')]);
+rlView('runlin-duplicates', 'Two jobs, two datasets and two runs with the same title (compared ignoring capital letters and spaces at both ends) are warnings: all of them are drawn and a text is matched to the first', [RL_J[0], rlJ('J1b', ' LOAD orders', { id: 'job-load-2' }), RL_D[0], rlD('D1b', 'orders export', { id: 'ds-orders-2' }), RL_D[2], RL_R[0], rlR('Q1b', ' LOAD-0101', { job: 'Load orders', state: 'failed', inputs: 'Orders export' })]);
+rlView('runlin-no-record', 'No record name is a warning while drafting and an error in a review: the band holds the namespace and the note only', RL_ALL.slice(0, 12), { runlin_namespace: RL_OPT.runlin_namespace, runlin_note: 'Draft, not yet named.' });
+rlView('runlin-no-namespace', 'No namespace: the band holds the record name only, with no Namespace heading', RL_ALL.slice(0, 12), { runlin_record: RL_OPT.runlin_record });
+rlView('runlin-empty', 'A record with no job is a warning: the band, the datasets under Datasets not used and the caption 0 jobs', [RL_D[0], RL_D[1]]);
+const RL_LONG = 'The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards';
+rlView('runlin-long-text', 'Long text wraps at spaces in every part (record, namespace, note, job, id, note, dataset, id, note, run label, id, note, start, end, job text, unmatched input, event, event note and time) and a word wider than its box widens the column; rows grow and nothing is cut', [
+  rlJ('J1', RL_LONG, { id: 'job-Antidisestablishmentarianism-0042', note: RL_LONG }),
+  rlD('D1', RL_LONG, { id: 'ds-Antidisestablishmentarianism-0007', note: RL_LONG }), rlD('D2', 'Short'),
+  rlR('Q1', RL_LONG, { id: 'run-Antidisestablishmentarianism-0001', job: RL_LONG, state: 'completed', started: RL_LONG, ended: 'Antidisestablishmentarianism-ended-late', inputs: RL_LONG + '; ' + RL_LONG + ' in the archive', outputs: 'Short', note: RL_LONG }),
+  rlR('Q2', 'Orphan run', { job: 'A job with a very long unmatched name that has to wrap in the box', state: 'failed', inputs: 'Short', outputs: 'An output with a very long unmatched name that has to wrap in the box' }),
+  rlE('E1', RL_LONG, { run: RL_LONG, type: 'start', time: RL_LONG + ' on the second shift', note: RL_LONG }), rlE('E2', 'A run that the text does not match', { run: 'Antidisestablishmentarianism run that nobody wrote down', type: 'fail' }),
+], { runlin_record: 'The pallet, label and till lineage for the distribution centre, including the card terminals in the shops', runlin_namespace: RL_LONG + ' ' + RL_LONG, runlin_note: 'Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band.' });
+rlView('runlin-many-runs', 'Twelve runs of three jobs with six inputs and six outputs each for some runs, and fourteen events: rows grow with the boxes, the arrows end 1/(2n), 3/(2n), ... of the run box from its top and never cross, and the caption counts them', [
+  ...Array.from({ length: 3 }, (_, i) => rlJ('J' + (i + 1), 'Job number ' + (i + 1))),
+  ...Array.from({ length: 12 }, (_, i) => rlD('D' + (i + 1), 'Dataset number ' + (i + 1))),
+  ...Array.from({ length: 12 }, (_, i) => rlR('Q' + (i + 1), 'Run number ' + (i + 1), { job: 'Job number ' + (i % 3 + 1), state: ['running', 'completed', 'failed', 'aborted', 'unknown'][i % 5], inputs: Array.from({ length: i % 4 === 0 ? 6 : i % 4 }, (_, k) => 'Dataset number ' + ((i + k) % 12 + 1)).join('; '), outputs: Array.from({ length: i % 4 === 1 ? 6 : 1 + i % 2 }, (_, k) => 'Dataset number ' + ((i * 2 + k) % 12 + 1)).join('; '), started: '2026-01-' + String(i + 1).padStart(2, '0') })),
+  ...Array.from({ length: 14 }, (_, i) => rlE('E' + (i + 1), 'Event number ' + (i + 1), { run: 'Run number ' + (i % 12 + 1), type: ['start', 'running', 'complete', 'fail', 'abort', 'other'][i % 6], time: '2026-01-' + String(i + 1).padStart(2, '0') + ' 12:00' })),
+]);
+rlView('runlin-note-element', 'A note element of the drawing stands to the right of the sections and the table (the widest block sets the position)', [...RL_J.slice(0, 1), ...RL_D.slice(0, 3), RL_R[0], RL_E[0], el('n1', 'note', 'Reviewed with the shop manager', { app: at(0, 0, 150, 60) })]);
+rlView('runlin-dark', 'The record under the night theme: the band, the job strips, the dataset and run boxes, the chips (white chip, coloured outline and dot), the arrows and their filled heads, the dashed box of an unmatched dataset and the table keep their contrast', [...RL_ALL, rlR('Q7', 'load-0103', { job: 'Load orders', state: 'failed', inputs: 'Orders export; A file nobody listed' })]); theme('night');

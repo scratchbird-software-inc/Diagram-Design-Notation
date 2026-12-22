@@ -5207,7 +5207,7 @@ function runlinRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewPr
     // The event table: the widths of the columns; the last column takes what the band has left.
     const eHeads = ['No.', 'Run', 'Type', 'Time', 'Event'], runName = (e: (typeof events)[number]) => e.runAt >= 0 ? `R${runs[e.runAt]!.number} ${runs[e.runAt]!.title}` : e.run || 'no run written';
     const eW = [Math.max(44, need(whole('E' + events.length, TITLE))), Math.max(200, need(Math.max(0, ...events.map(e => widest(runName(e), TEXT))))), Math.max(90, need(Math.max(0, ...events.map(e => chipW(e.type))))), Math.max(140, need(Math.max(0, ...events.map(e => widest(e.time, TEXT)))))];
-    const eMin = eW.reduce((a, b) => a + b, 0) + Math.max(260, need(Math.max(0, ...events.map(e => Math.max(widest(e.title, TEXT), widest(e.note, SMALL))))));
+    const eMin = !events.length ? 0 : eW.reduce((a, b) => a + b, 0) + Math.max(260, need(Math.max(0, ...events.map(e => Math.max(widest(e.title, TEXT), widest(e.note, SMALL))))));
     const bandW = Math.max(rowW, eMin, 360, widest(record, 16) + 2 * PAD, widest(namespace, TITLE) + 2 * PAD, widest(note, SMALL) + 2 * PAD), bandText = bandW - 2 * PAD;
     eW.push(bandW - eW.reduce((a, b) => a + b, 0));
     const eX = eW.map((_, c) => left + eW.slice(0, c).reduce((a, b) => a + b, 0));
@@ -5252,10 +5252,10 @@ function runlinRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewPr
         const ins = r.inputs.map(dsBox), outs = r.outputs.map(dsBox), stack = (l: { height: number }[]) => l.reduce((s, b) => s + b.height, 0) + BOX_GAP * Math.max(0, l.length - 1);
         const height = Math.max(runH, stack(ins), stack(outs)), p: Primitive[] = [];
         const side = (list: typeof ins, x: number, toRun: boolean) => {
-            let cy = ry + Math.round((height - stack(list)) / 2);
+            let cy = ry + (height - stack(list)) / 2;
             list.forEach((b, k) => {
                 p.push(...b.draw(x, cy));
-                const mid = cy + b.height / 2, at = Math.round(ry + height * (2 * k + 1) / (2 * list.length));
+                const mid = cy + b.height / 2, at = r2(ry + height * (2 * k + 1) / (2 * list.length));
                 p.push(...(toRun ? arrow([x + dsW, mid], [runX, at]) : arrow([runX + runW, at], [x, mid])));
                 cy += b.height + BOX_GAP;
             });
