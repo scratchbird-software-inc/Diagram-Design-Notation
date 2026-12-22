@@ -1,0 +1,132 @@
+version ddn-next-1
+
+view SupplierRecord as sup.record@1
+    with
+        id "packaging-supply"
+        title "Supplier collaboration: packaging supply, Q4 2026"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees; nothing here reads the contract or judges either side."
+    element K1 as object : Deliver 20,000 printed cartons to the packing line.
+        with
+            metadata.x_sup.kind "commitment"
+            metadata.x_sup.id "K1"
+            metadata.x_sup.party "Kestrel Packaging"
+            metadata.x_sup.due "Fri 9 Oct"
+            metadata.x_sup.status "accepted"
+            metadata.x_sup.evidence "Goods-in note GN-4471 and the count sheet."
+            metadata.x_sup.agreed "both"
+            metadata.x_sup.note "Counted on arrival by the night shift."
+    element K2 as object : Hold the carton price for the whole quarter.
+        with
+            metadata.x_sup.kind "commitment"
+            metadata.x_sup.id "K2"
+            metadata.x_sup.party "Kestrel Packaging"
+            metadata.x_sup.due "31 Dec"
+            metadata.x_sup.status "open"
+            metadata.x_sup.agreed "supplier"
+    element K3 as object : Send a sample of the new window carton for approval.
+        with
+            metadata.x_sup.kind "commitment"
+            metadata.x_sup.id "K3"
+            metadata.x_sup.party "Kestrel Packaging"
+            metadata.x_sup.due "Mon 2 Nov"
+            metadata.x_sup.status "delivered"
+            metadata.x_sup.evidence "Sample box delivered to the design office, photo attached."
+            metadata.x_sup.agreed "buyer"
+    element K4 as object : Give 10 working days of notice before each order is due.
+        with
+            metadata.x_sup.kind "commitment"
+            metadata.x_sup.id "K4"
+            metadata.x_sup.party "Northfield Foods"
+            metadata.x_sup.due "Each month"
+            metadata.x_sup.status "disputed"
+            metadata.x_sup.evidence "Email of 12 Oct and the supplier reply of 14 Oct."
+            metadata.x_sup.agreed "none"
+            metadata.x_sup.note "Both sides read the wording differently."
+    element K5 as object : Collect empty pallets with each delivery.
+        with
+            metadata.x_sup.kind "commitment"
+            metadata.x_sup.id "K5"
+            metadata.x_sup.party "Kestrel Packaging"
+            metadata.x_sup.due "Each delivery"
+            metadata.x_sup.status "open"
+            metadata.x_sup.agreed "none"
+    element Q1 as object : Two cartons in each pallet were crushed.
+        with
+            metadata.x_sup.kind "issue"
+            metadata.x_sup.id "Q1"
+            metadata.x_sup.raised "Northfield Foods"
+            metadata.x_sup.commitment "K1"
+            metadata.x_sup.status "resolved"
+            metadata.x_sup.evidence "Photo set P-12 and the credit request sent on 12 Oct."
+            metadata.x_sup.agreed "both"
+    element Q2 as object : The sample colour does not match the approved proof.
+        with
+            metadata.x_sup.kind "issue"
+            metadata.x_sup.id "Q2"
+            metadata.x_sup.raised "Northfield Foods"
+            metadata.x_sup.commitment "K3"
+            metadata.x_sup.status "open"
+            metadata.x_sup.evidence "Proof PR-88 and the sample side by side."
+            metadata.x_sup.agreed "buyer"
+            metadata.x_sup.note "Waiting for a second sample."
+    element Q3 as object : The price list shows a fuel charge that was not in the quote.
+        with
+            metadata.x_sup.kind "issue"
+            metadata.x_sup.id "Q3"
+            metadata.x_sup.raised "Northfield Foods"
+            metadata.x_sup.commitment "K2"
+            metadata.x_sup.status "open"
+            metadata.x_sup.agreed "none"
+    element Q4 as object : Pallet collection was asked for twice.
+        with
+            metadata.x_sup.kind "issue"
+            metadata.x_sup.id "Q4"
+            metadata.x_sup.raised "Kestrel Packaging"
+            metadata.x_sup.commitment "K5"
+            metadata.x_sup.status "withdrawn"
+            metadata.x_sup.agreed "supplier"
+            metadata.x_sup.note "The second request was a mistake."
+    element H1 as object : From the supplier: the print proof for approval.
+        with
+            metadata.x_sup.kind "handoff"
+            metadata.x_sup.id "H1"
+            metadata.x_sup.from "Kestrel Packaging"
+            metadata.x_sup.to "Northfield Foods"
+            metadata.x_sup.time "Tue 6 Oct, 10:30"
+            metadata.x_sup.commitment "K3"
+            metadata.x_sup.evidence "Proof PR-88 sent by email."
+            metadata.x_sup.agreed "both"
+    element H2 as object : Cartons handed over at the dock.
+        with
+            metadata.x_sup.kind "handoff"
+            metadata.x_sup.id "H2"
+            metadata.x_sup.from "Kestrel Packaging"
+            metadata.x_sup.to "Northfield Foods"
+            metadata.x_sup.time "Fri 9 Oct, 06:15"
+            metadata.x_sup.commitment "K1"
+            metadata.x_sup.evidence "Goods-in note GN-4471."
+            metadata.x_sup.agreed "both"
+    element H3 as object : Signed sample approval returned.
+        with
+            metadata.x_sup.kind "handoff"
+            metadata.x_sup.id "H3"
+            metadata.x_sup.from "Northfield Foods"
+            metadata.x_sup.to "Kestrel Packaging"
+            metadata.x_sup.time "Thu 5 Nov"
+            metadata.x_sup.commitment "K3"
+            metadata.x_sup.agreed "buyer"
+            metadata.x_sup.note "Signature scan attached."
+    element H4 as object : Pallet collection list.
+        with
+            metadata.x_sup.kind "handoff"
+            metadata.x_sup.id "H4"
+            metadata.x_sup.from "Northfield Foods"
+            metadata.x_sup.to "Kestrel Packaging"
+            metadata.x_sup.time "Mon 12 Oct"
+            metadata.x_sup.commitment "K5"
+            metadata.x_sup.agreed "none"

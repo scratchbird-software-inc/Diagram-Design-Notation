@@ -12300,6 +12300,18 @@
         },
         "slr_note": {
           "$ref": "#/$defs/text"
+        },
+        "sup_record": {
+          "$ref": "#/$defs/text"
+        },
+        "sup_buyer": {
+          "$ref": "#/$defs/text"
+        },
+        "sup_supplier": {
+          "$ref": "#/$defs/text"
+        },
+        "sup_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12737,6 +12749,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "sup.record@1",
             "slr.review@1",
             "chg.log@1",
             "mon.board@1",
@@ -43684,6 +43697,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "sup.record@1",
             "slr.review@1",
             "chg.log@1",
             "mon.board@1",
@@ -45175,6 +45189,26 @@
                 "slr_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07037",
+                  "x-ddn-storage": "authored"
+                },
+                "sup_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07038",
+                  "x-ddn-storage": "authored"
+                },
+                "sup_buyer": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07039",
+                  "x-ddn-storage": "authored"
+                },
+                "sup_supplier": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07040",
+                  "x-ddn-storage": "authored"
+                },
+                "sup_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07041",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48829,6 +48863,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "sup.record@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_sup.record@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56757,6 +56830,26 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07037",
                   "x-ddn-storage": "authored"
+                },
+                "sup_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07038",
+                  "x-ddn-storage": "authored"
+                },
+                "sup_buyer": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07039",
+                  "x-ddn-storage": "authored"
+                },
+                "sup_supplier": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07040",
+                  "x-ddn-storage": "authored"
+                },
+                "sup_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07041",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -64364,6 +64457,9 @@
         },
         "x_slr": {
           "$ref": "#/$defs/meta_x_slr_object"
+        },
+        "x_sup": {
+          "$ref": "#/$defs/meta_x_sup_object"
         }
       },
       "required": [],
@@ -65527,6 +65623,9 @@
         },
         "x_slr": {
           "$ref": "#/$defs/partial_meta_x_slr_object"
+        },
+        "x_sup": {
+          "$ref": "#/$defs/partial_meta_x_sup_object"
         }
       },
       "required": [],
@@ -237938,6 +238037,164 @@
               "minLength": 1
             }
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_sup.record@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "sup_record": {
+          "$ref": "#/$defs/text"
+        },
+        "sup_buyer": {
+          "$ref": "#/$defs/text"
+        },
+        "sup_supplier": {
+          "$ref": "#/$defs/text"
+        },
+        "sup_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_sup_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "party": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raised": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commitment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agreed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_sup_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "party": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raised": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commitment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agreed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false

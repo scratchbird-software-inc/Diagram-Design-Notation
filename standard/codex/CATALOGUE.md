@@ -160,7 +160,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C114 | Change enablement | GO | chg.log@1 | 34 / 22 |
 | C115 | Release and deployment coordination | GO | git.history@1 | 36 / 26 |
 | C116 | Service-level and performance reviews | GO | slr.review@1 | 35 / 26 |
-| C117 | Supplier collaboration | GO |  | 36 / 26 |
+| C117 | Supplier collaboration | GO | sup.record@1 | 36 / 26 |
 | C118 | Organisation structure | GO | org.tree@1 | 27 / 20 |
 | C119 | Role and responsibility design | GO |  | 29 / 23 |
 | C120 | Capability development planning | GO |  | 37 / 27 |

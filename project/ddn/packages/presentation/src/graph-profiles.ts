@@ -32,6 +32,7 @@ import { computeAir, airCaption } from '../../profiles/src/air.js';
 import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
 import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
 import { computePm, pmCaption } from '../../profiles/src/pm.js';
+import { computeSup, supCaption } from '../../profiles/src/sup.js';
 import { computeReq, reqCaption } from '../../profiles/src/req.js';
 import { computeChg, chgCaption } from '../../profiles/src/chg.js';
 import { computeMon, monCaption, monFraction, monNumber } from '../../profiles/src/mon.js';
@@ -4692,6 +4693,153 @@ function pmRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProper
     return out;
 }
 /**
+ * sup.record@1 (catalogue C117): one supplier collaboration record. A header band holds the name of the record, the two parties as two labelled boxes (the words Buyer and Supplier, then the party names as written) and the note.
+ * Under it stand three sections in the order Commitments, Issues and Handoffs, each with a heading and, when it has no entries, the words none written. Each section is a table with its own columns: No. (C1, I1, H1), the entry
+ * (the identifier, the text as written and the note), the parties, the due date or the time as written, the Concerns match (the number and identifier of the matched commitment, or the text as written), a status chip (a white chip
+ * with a coloured outline and dot for each word, so that it is read on a light and on a dark surface), the evidence and the Confirmed cell: two small boxes labelled B and S, each filled with the ink of the theme (the accent of a
+ * dark theme) and ticked when that side confirmed, then the agreed word as written. An element whose kind is missing or unknown is listed under a last heading. A caption gives the counts. The numbers, the matches, the caption and
+ * the checks come from computeSup (the rules are in SUP-RULES.md); nothing here executes a contract, handles payments, qualifies or ranks a supplier or says that anything is late: a tick is only a written record. Every number is a
+ * fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-supplier-collaboration.md. Rows grow to hold every word. Notes stand to the right.
+ */
+function supRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const result = computeSup(objects.map(n => { const x = object(metadata(n.definition.record, 'x_sup')); return { ...x, key: key(n), title: titleOf(n.definition.record) }; }), { record: options.sup_record, buyer: options.sup_buyer, supplier: options.sup_supplier });
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', note = trimmed(options.sup_note), { record, buyer, supplier } = result;
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, BOX = 10, RCHIP_H = 20, HEAD = 15, PGAP = 12;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    const dot: Record<string, string> = { open: '#2563eb', delivered: '#d97706', accepted: '#16a34a', disputed: '#dc2626', resolved: '#16a34a', withdrawn: '#64748b' };
+    // Dark theme: a box filled with the theme's own ink would vanish (the dark-surface mapping turns every fill lighter than 0.97 into the surface), so the filled boxes take the accent of the theme under a dark theme and the tick
+    // takes the surface colour of the theme there (white under any other theme). The tick is a filled shape with no outline, not a line, because the dark-surface and high-contrast mappings recolour lines.
+    const theme = themeInfo(pathValue(viewProperties, 'style.theme')), boxInk = theme?.dark ? theme.accent : ink, tickInk = theme?.dark ? theme.surface : '#ffffff';
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const left = frame.x + 32, top = frame.y + 64, chipW = (word: string) => whole(word, SMALL) + 26, step = (s: number) => s === 16 ? 20 : s === TITLE ? TITLE_LINE : s === TEXT ? LINE : SMALL_LINE;
+    // The Confirmed cell: the box B, the box S (each followed by its letter), then the word as written.
+    const B_X = 0, S_X = BOX + 3 + whole('B', SMALL) + 8, CONF_W = S_X + BOX + 3 + whole('S', SMALL);
+    type Part = { t: 'text'; text: string; size: number; bold?: boolean; dim?: boolean } | { t: 'chip'; word: string; known: boolean } | { t: 'conf'; e: (typeof result.commitments)[number] };
+    const text = (s: string, size: number = TEXT, bold = false, dim = false): Part[] => s ? [{ t: 'text', text: s, size, bold, dim }] : [];
+    const entry = (e: (typeof result.commitments)[number]): Part[] => [...text(e.id, TITLE, true), ...text(e.title), ...text(e.note, SMALL, false, true)];
+    const chip = (e: (typeof result.commitments)[number]): Part[] => e.status ? [{ t: 'chip', word: e.status, known: e.known }] : [];
+    const confirmed = (e: (typeof result.commitments)[number]): Part[] => [{ t: 'conf', e }];
+    type Col = { head: string; base: number; cell: (e: (typeof result.commitments)[number]) => Part[] };
+    const sections: { id: string; title: string; prefix: string; list: typeof result.commitments; cols: Col[] }[] = [
+        { id: 'commitments', title: 'Commitments', prefix: 'C', list: result.commitments, cols: [{ head: 'No.', base: 44, cell: e => text('C' + e.number, TITLE, true) }, { head: 'Commitment', base: 220, cell: entry }, { head: 'Party', base: 110, cell: e => text(e.who[0]!) }, { head: 'Due', base: 90, cell: e => text(e.when) }, { head: 'Status', base: 112, cell: chip }, { head: 'Evidence', base: 180, cell: e => text(e.evidence) }, { head: 'Confirmed', base: 100, cell: confirmed }] },
+        { id: 'issues', title: 'Issues', prefix: 'I', list: result.issues, cols: [{ head: 'No.', base: 44, cell: e => text('I' + e.number, TITLE, true) }, { head: 'Issue', base: 220, cell: entry }, { head: 'Raised by', base: 110, cell: e => text(e.who[0]!) }, { head: 'Concerns', base: 110, cell: e => text(e.concern) }, { head: 'Status', base: 112, cell: chip }, { head: 'Evidence', base: 180, cell: e => text(e.evidence) }, { head: 'Confirmed', base: 100, cell: confirmed }] },
+        { id: 'handoffs', title: 'Handoffs', prefix: 'H', list: result.handoffs, cols: [{ head: 'No.', base: 44, cell: e => text('H' + e.number, TITLE, true) }, { head: 'Handoff', base: 220, cell: entry }, { head: 'From', base: 100, cell: e => text(e.who[0]!) }, { head: 'To', base: 100, cell: e => text(e.who[1]!) }, { head: 'Time', base: 90, cell: e => text(e.when) }, { head: 'Concerns', base: 110, cell: e => text(e.concern) }, { head: 'Evidence', base: 180, cell: e => text(e.evidence) }, { head: 'Confirmed', base: 100, cell: confirmed }] },
+    ];
+    const need = (w: number) => w + 2 * CELL_PAD;
+    const partW = (p: Part) => p.t === 'text' ? widest(p.text, p.size) : p.t === 'chip' ? chipW(p.word) : Math.max(CONF_W, widest(p.e.agreed, TEXT));
+    // The columns of each table: a base width, or more when one word of the column (or of its heading) is wider than the room for text.
+    const widths = sections.map(s => s.cols.map((c, i) => Math.max(c.base, need(widest(c.head, SMALL)), ...s.list.flatMap(e => c.cell(e).map(p => need(partW(p)))), i === 0 ? need(whole(s.prefix + s.list.length, TITLE)) : 0)));
+    const tableW = Math.max(...widths.map(w => w.reduce((a, b) => a + b, 0)));
+    const partyW = Math.max(widest(buyer, TITLE), widest(supplier, TITLE), widest('Supplier', SMALL)) + 2 * CARD_PAD;
+    const wide = Math.max(tableW, 360, widest(record, 16) + 2 * PAD, widest(note, TITLE) + 2 * PAD, 2 * partyW + PGAP + 2 * PAD), bandText = wide - 2 * PAD, boxW = Math.floor((bandText - PGAP) / 2);
+    let y = top;
+    // The header band: the record name, the two party boxes, then the note as written.
+    const recordLines = record ? wrap(record, bandText, 16) : [], noteLines = note ? wrap(note, bandText, TITLE) : [];
+    const buyerL = wrap(buyer, boxW - 2 * CARD_PAD, TITLE), supplierL = wrap(supplier, boxW - 2 * CARD_PAD, TITLE), boxH = CARD_PAD + SMALL_LINE + TITLE_LINE * Math.max(1, buyerL.length, supplierL.length) + CARD_PAD;
+    {
+        const parts = [recordLines.length ? 20 * recordLines.length : 0, boxH, TITLE_LINE * noteLines.length].filter(h => h > 0);
+        const height = CARD_PAD + parts.reduce((a, b) => a + b, 0) + 4 * (parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: wide, height };
+        const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        recordLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 }))); by += recordLines.length ? 20 * recordLines.length + 4 : 0;
+        ([['Buyer', buyerL, left + PAD], ['Supplier', supplierL, left + PAD + boxW + PGAP]] as const).forEach(([word, lines, px]) => {
+            prims.push(rounded({ x: px, y: by, width: boxW, height: boxH }, '#ffffff', pale, 6, 1), label(word, px + CARD_PAD, by + CARD_PAD + SMALL, SMALL, ink, { 'font-weight': 700, opacity: .75 }));
+            lines.forEach((l, j) => prims.push(label(l, px + CARD_PAD, by + CARD_PAD + SMALL_LINE + TITLE + TITLE_LINE * j, TITLE, ink)));
+        });
+        by += boxH + 4;
+        noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink)));
+        out.push(mark(owner, view, 'sup-band', b, prims, [record ? 'Record: ' + record : '', 'Buyer: ' + buyer, 'Supplier: ' + supplier, note].filter(Boolean).join('. ')));
+        y = top + height;
+    }
+    // A section heading, and the words none written under it when the section has no entries.
+    const heading = (title: string, id: string, empty: boolean) => {
+        y += BLOCK_GAP;
+        const hb = { x: left, y, width: wide, height: HEAD + 9 + (empty ? 22 : 0) };
+        out.push(mark(owner, view, id, hb, [label(title, left, y + HEAD, HEAD, ink, { 'font-weight': 700 }), ...(empty ? [label('none written', left + PAD, y + HEAD + 9 + 14, TEXT, ink, { opacity: .75 })] : [])], empty ? `${title}: none written` : title));
+        y += hb.height;
+    };
+    sections.forEach((s, si) => {
+        heading(s.title, 'sup-' + s.id, !s.list.length);
+        if (!s.list.length) return;
+        const colW = widths[si]!, W = colW.reduce((a, b) => a + b, 0), colX = colW.map((_, c) => left + colW.slice(0, c).reduce((a, b) => a + b, 0));
+        const headLines = s.cols.map((c, i) => wrap(c.head, colW[i]! - 2 * CELL_PAD, SMALL)), headH = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length)));
+        const headPrims: Primitive[] = [];
+        s.cols.forEach((_, c) => {
+            headPrims.push(rounded({ x: colX[c]!, y, width: colW[c]!, height: headH }, '#f1f5f9', pale, 4, 1));
+            headLines[c]!.forEach((l, j) => headPrims.push(label(l, colX[c]! + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+        });
+        out.push(mark(owner, view, 'sup-head-' + s.id, { x: left, y, width: W, height: headH }, headPrims, 'Columns: ' + s.cols.map(c => c.head).join(', ')));
+        y += headH;
+        s.list.forEach((e, i) => {
+            // The cells of a row: the parts of each cell stand one under the other; a text part is wrapped at the width of the column less 12.
+            const cells = s.cols.map((c, ci) => c.cell(e).map(p => {
+                const inner = colW[ci]! - 2 * CELL_PAD, lines = p.t === 'text' ? wrap(p.text, inner, p.size) : p.t === 'conf' ? wrap(p.e.agreed, inner, TEXT) : [];
+                return { p, lines, height: p.t === 'text' ? step(p.size) * lines.length : p.t === 'chip' ? RCHIP_H : 16 + LINE * lines.length };
+            }));
+            const height = Math.max(MIN_ROW, ...cells.map(c => 2 * CELL_PAD + c.reduce((a, x) => a + x.height, 0))), rb = { x: left, y, width: W, height }, prims: Primitive[] = [];
+            s.cols.forEach((_, c) => prims.push(rounded({ x: colX[c]!, y, width: colW[c]!, height }, c < 2 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+            cells.forEach((cell, ci) => {
+                let ty = y + CELL_PAD; const cx = colX[ci]! + CELL_PAD;
+                for (const { p, lines, height: h } of cell) {
+                    if (p.t === 'text') lines.forEach((l, j) => prims.push(label(l, cx, ty + p.size + step(p.size) * j, p.size, ink, { ...(p.bold ? { 'font-weight': 700 } : {}), ...(p.dim ? { opacity: .75 } : {}) })));
+                    else if (p.t === 'chip') { const colour = p.known ? dot[p.word]! : line_; prims.push(rounded({ x: cx, y: ty, width: chipW(p.word), height: RCHIP_H }, '#ffffff', colour, 10, 1.5), oval({ x: cx + 6, y: ty + 6, width: 8, height: 8 }, colour, colour, 1), label(p.word, cx + 18, ty + 14, SMALL, ink, { 'font-weight': 700 })); }
+                    else {
+                        // Two boxes, each followed by its letter; a ticked box is filled with the ink and holds a filled tick (a shape with no outline).
+                        ([['B', B_X, p.e.ticks[0]], ['S', S_X, p.e.ticks[1]]] as const).forEach(([letter, dx, on]) => {
+                            const bx = cx + dx, by = ty + 3;
+                            prims.push(rounded({ x: bx, y: by, width: BOX, height: BOX }, on ? boxInk : 'none', boxInk, 1, 1));
+                            if (on) prims.push(polygon([[bx + 1.2, by + 5.2], [bx + 2.4, by + 4], [bx + 4.2, by + 5.8], [bx + 7.6, by + 1.8], [bx + 8.8, by + 3], [bx + 4.2, by + 8.2]], tickInk, 'none', 0));
+                            prims.push(label(letter, bx + BOX + 3, ty + 12, SMALL, ink));
+                        });
+                        lines.forEach((l, j) => prims.push(label(l, cx, ty + 16 + TEXT + LINE * j, TEXT, ink)));
+                    }
+                    ty += h;
+                }
+            });
+            const el = byKey.get(e.key), d = `${s.prefix}${e.number}: ${e.title}` + (e.status ? `; ${e.status}` : '') + (e.agreed ? `; agreed ${e.agreed}` : '');
+            out.push(el ? changed(el, rb, prims, d) : mark(owner, view, `sup-row-${s.id}-${i}`, rb, prims, d));
+            y += height;
+        });
+    });
+    // Elements whose kind is missing or unknown.
+    if (result.others.length) {
+        heading('Kind missing or unknown', 'sup-others', false);
+        result.others.forEach(o => {
+            const lines = wrap(o.title + (o.kind ? ` (kind written: ${o.kind})` : ' (no kind written)'), wide - 2 * PAD, TEXT), height = 2 * 2 + LINE * lines.length, b = { x: left, y, width: wide, height };
+            const p = lines.map((l, j) => label(l, left + PAD, y + 2 + TEXT + LINE * j, TEXT, ink)), el = byKey.get(o.key);
+            out.push(el ? changed(el, b, p, o.title) : mark(owner, view, 'sup-other-' + o.key, b, p, o.title)); y += height;
+        });
+    }
+    // The caption under the last section, and the notes to the right.
+    const caption = supCaption(result), strip = { x: left, y: y + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'sup-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + wide + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
  * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
@@ -7745,6 +7893,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(slrReview(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mon.board@1')
         return { entries: resolvedText(monBoard(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'sup.record@1')
+        return { entries: resolvedText(supRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pm.record@1')
         return { entries: resolvedText(pmRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')

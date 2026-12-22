@@ -23,6 +23,7 @@ export interface PmOther { readonly key: string; readonly title: string; readonl
 export interface PmResult { readonly events: readonly PmEvent[]; readonly factors: readonly PmFactor[]; readonly actions: readonly PmAction[]; readonly others: readonly PmOther[]; readonly counts: Readonly<Record<(typeof PM_STATUSES)[number], number>>; readonly issues: readonly PmIssue[] }
 
 const clean = (value: unknown): string => typeof value === 'string' ? value.trim() : typeof value === 'number' && Number.isFinite(value) ? String(value) : '';
+export const pmClean = clean;
 /** Two texts are the same when they are equal ignoring capital letters and spaces at both ends. */
 export const pmSame = (text: string): string => text.trim().toLowerCase();
 /** A list: split at every semicolon, each item trimmed, empty items dropped. */
