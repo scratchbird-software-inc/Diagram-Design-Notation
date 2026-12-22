@@ -1,0 +1,37 @@
+DDN RECIPE slr.review@1: Service-level review
+USE FOR: Did each service level we wrote down get met in the period, by how much, and from which supplied figures?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Review as slr.review@1
+    with
+        projection
+            options
+                slr_review "Hosting service, November 2026"
+                slr_agreement "Hosting agreement, schedule 2"
+    element S1 as object : The web shop is reachable.
+        with
+            metadata.x_slr.id "SLO-1"
+            metadata.x_slr.window "Calendar month"
+            metadata.x_slr.target 99.9
+            metadata.x_slr.goal "atleast"
+            metadata.x_slr.good 43178
+            metadata.x_slr.total 43200
+    element S2 as object : Pages answer quickly.
+        with
+            metadata.x_slr.id "SLO-2"
+            metadata.x_slr.window "Calendar month"
+            metadata.x_slr.unit "ms"
+            metadata.x_slr.target 800
+            metadata.x_slr.goal "atmost"
+            metadata.x_slr.observed 742
+
+NOTES:
+- One `object` per objective (title = the objective; `kind` may be left out or be `objective`). Also optional: `service`, `measure`, `note`, `min`, `max` (the gauge range).
+- `target` and the observation are numbers you copy in. Write EITHER `observed` OR `good` and `total` (then the observation is good / total x 100, unit `%`).
+- `goal` is `atleast` or `atmost` (lowercase). The result `met` or `missed` is drawn for you; exactly on the target is `met`. The margin is observation minus target.
+- `slr_review` is required text; `slr_agreement` and `slr_note` are optional.
+- Warnings: no window, a target with no goal or no observation, a repeated id. No penalties, credits, scores or contract reading.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
