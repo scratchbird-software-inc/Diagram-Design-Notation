@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing is written yet"
+
+view "view" as "slr.review@1"
+    with
+        id "view"
+        title "A review with no objectives is a warning: the band and the table head are drawn and the caption is 0 objectives (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                slr_review "Hosting service, November 2026"
+                slr_agreement "Hosting agreement, schedule 2 (service levels)"
+                slr_note "Observations are the figures the monitoring team gave us. Nothing here reads the agreement."
+        background
+            color "#ffffff"

@@ -2532,6 +2532,18 @@
       "name": "Change log",
       "summary": "Lists each change with its plan, review criteria, recorded approvals, status and outcome.",
       "third": "sketch"
+    },
+    {
+      "id": "slr.review@1",
+      "title": "Hosting service, November 2026",
+      "entry": "examples/basics/198-service-level-review.ddn",
+      "view": "hosting-review",
+      "svg": "gallery/profiles/slr-review-1.svg",
+      "description": "slr.review@1: each service-level objective with its window, target, the observation typed in or computed from good and total, a gauge, the met or missed result and the margin.",
+      "audience": "proc",
+      "name": "Service-level review",
+      "summary": "Compares each service-level target with a supplied or computed observation, met or missed.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9232,13 +9244,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-197-change-log.ddn.svg"
+    },
+    {
+      "id": "examples-basics-198-service-level-review.ddn",
+      "entry": "examples/basics/198-service-level-review.ddn",
+      "title": "Hosting service, November 2026",
+      "views": [
+        {
+          "id": "hosting-review",
+          "title": "Hosting service, November 2026",
+          "profile": "slr.review@1",
+          "elements": 6,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-198-service-level-review.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 211,
+    "profiles": 212,
     "sheets": 9,
-    "entries": 251,
-    "views": 563,
+    "entries": 252,
+    "views": 564,
     "audiences": 7
   },
   "audiences": [

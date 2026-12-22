@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-Antidisestablishmentarianism-0042"
+                service "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+                measure "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+                window "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+                unit "Antidisestablishmentarianism-units"
+                target 99.9
+                goal "atleast"
+                good 43178
+                total 43200
+                note "The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Short objective"
+        metadata
+            x_slr
+                kind "objective"
+                id "S-2"
+                window "Month"
+                unit "ms"
+                target 800
+                goal "atmost"
+                observed 742
+
+view "view" as "slr.review@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every column (review name, agreement, note, id, objective, service, measure, window, unit, target, observed, margin and note) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                slr_review "The hosting, backup and scanner service levels of the distribution centre, including the card terminals in the shops and the web checkout"
+                slr_agreement "Master services agreement with the regional hosting company, schedule 2, as amended in the spring and signed by both sides"
+                slr_note "Written by the infrastructure team for the second quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

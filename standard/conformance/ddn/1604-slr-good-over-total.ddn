@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "The web shop is reachable."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-1"
+                window "Calendar month"
+                target 99.9
+                goal "atleast"
+                good 43300
+                total 43200
+
+view "view" as "slr.review@1"
+    with
+        id "view"
+        title "A good number greater than the total is an error: no observation, no result"
+        selection
+            include
+                item
+                    id "conf::s1"
+        projection
+            options
+                slr_review "Hosting service, November 2026"
+                slr_agreement "Hosting agreement, schedule 2 (service levels)"
+                slr_note "Observations are the figures the monitoring team gave us. Nothing here reads the agreement."
+        background
+            color "#ffffff"

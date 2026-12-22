@@ -2941,3 +2941,104 @@ cgView('chg-many-approvals', 'One change with six approval records (all three de
 ]);
 cgView('chg-note-element', 'A note element of the drawing stands to the right of the band and the table (the widest block sets the position)', [...CG_ROWS.slice(0, 2), el('n1', 'note', 'Reviewed with the service desk', { app: at(0, 0, 150, 60) })]);
 cgView('chg-dark', 'The log under the night theme: the band, the chips (white chip, coloured outline and dot), the criteria boxes with their ticks (a filled box takes the accent of the theme and the tick the surface colour), the empty boxes and the table cells keep their contrast', CG_ROWS); theme('night');
+
+// 93. Service-level review (rendering-service-level-review): a header band with the review name, the agreement and the note; one table with the columns No., Objective (id, title, then Service: and Measure: in small type), Window, Target (the symbol >= or <=, the number and the unit), Observed (the number and unit; for a computed observation the words computed from good / total with the good and total numbers), Gauge (a bar from the minimum to the maximum with a filled part, a target tick and its label, an observation marker and the labels of the ends), Result (a white chip with a coloured outline and dot for met or missed), Margin (observation minus target with an explicit sign) and Note; the objectives stand in the order written and are numbered 1, 2, 3; a caption gives the number of objectives and how many are met and missed. Rows grow and no text is cut.
+const slO = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_slr: { kind: 'objective', ...x } } } });
+const SL_OPT = { slr_review: 'Hosting service, November 2026', slr_agreement: 'Hosting agreement, schedule 2 (service levels)', slr_note: 'Observations are the figures the monitoring team gave us. Nothing here reads the agreement.' };
+const slView = (slug, title, elements, options = SL_OPT) => add(slug, title, ['rendering-service-level-review'], { profile: 'slr.review@1', elements, relations: [], view: { projection: { options } } });
+const SL_ROWS = [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', service: 'Web shop', window: 'Calendar month', measure: 'availability', target: 99.9, goal: 'atleast', good: 43178, total: 43200, min: 99, max: 100, note: 'Counted as minutes with a good probe answer.' }),
+  slO('s2', 'Pages answer quickly.', { id: 'SLO-2', service: 'Web shop', window: 'Calendar month', measure: '95th percentile response time', unit: 'ms', target: 800, goal: 'atmost', observed: 742 }),
+  slO('s3', 'Orders are saved without errors.', { id: 'SLO-3', service: 'Order service', window: 'Calendar month', measure: 'error rate', unit: '%', target: 0.5, goal: 'atmost', observed: 0.62, note: 'Two bad deploys on the 8th and the 19th.' }),
+  slO('s4', 'Backups finish every night.', { id: 'SLO-4', service: 'Backup service', window: 'Calendar month', measure: 'nights with a finished backup', unit: 'nights', target: 30, goal: 'atleast', observed: 30, min: 0, max: 40 }),
+  slO('s5', 'Support answers urgent calls.', { id: 'SLO-5', service: 'Support desk', window: 'Each urgent call', measure: 'minutes to first answer', unit: 'min', target: 15, goal: 'atmost', observed: 11.25 }),
+  slO('s6', 'Disk space is kept free.', { id: 'SLO-6', service: 'File storage', window: 'Calendar month', measure: 'free space', unit: '%', target: 20, goal: 'atleast', observed: 14.5 }),
+  slO('s7', 'Restores work when asked.', { id: 'SLO-7', service: 'Backup service', window: 'Quarter', measure: 'test restores that worked', target: 95, goal: 'atleast', good: 18, total: 20 }),
+  slO('s8', 'Mail is delivered quickly.', { id: 'SLO-8', service: 'Mail relay', window: 'Calendar month', measure: 'seconds to deliver', unit: 's', target: 30, goal: 'atmost', observed: 41.5 }),
+];
+slView('slr-full', 'A full review: the band with the review name, the agreement and the note, eight objectives (availability computed from good and total, latency, error rate, both goals, met and missed, one exactly on its target) with the gauge, the result chip and the signed margin, and the caption', SL_ROWS);
+slView('slr-worked', 'The worked example of the chapter: three objectives, one computed from good and total with a written range, one at most and met, one at most and missed, the margins with their signs, and the caption', [
+  slO('p1', 'Pages answer quickly', { id: 'S-1', window: 'Month', unit: 'ms', target: 800, goal: 'atmost', observed: 742 }),
+  slO('p2', 'Few errors', { id: 'S-2', window: 'Month', unit: '%', target: 0.5, goal: 'atmost', observed: 0.62 }),
+  slO('p3', 'Site is up', { id: 'S-3', window: 'Month', target: 99.9, goal: 'atleast', good: 43178, total: 43200, min: 99, max: 100 }),
+], { slr_review: 'Demo' });
+slView('slr-no-observation', 'An objective with a target and no observation is a warning: no observation, no marker, no result and no margin; the gauge shows the target tick; the caption counts the objective in n only', [
+  SL_ROWS[1], slO('s9', 'Disk space is kept free.', { id: 'SLO-6', window: 'Calendar month', unit: '%', target: 20, goal: 'atleast' }),
+]);
+slView('slr-observed-and-good', 'An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the target and the written words are drawn', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', observed: 99.95, good: 43178, total: 43200 }),
+]);
+slView('slr-only-good', 'Only good, without total, is an error: no observation and no result', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', good: 43178 }),
+  slO('s2', 'Orders are saved.', { id: 'SLO-2', window: 'Calendar month', target: 99, goal: 'atleast', total: 5000 }),
+]);
+slView('slr-total-zero', 'A total of 0 is an error (the total must be greater than 0): no observation, no result', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', good: 0, total: 0 }),
+]);
+slView('slr-good-over-total', 'A good number greater than the total is an error: no observation, no result', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', good: 43300, total: 43200 }),
+]);
+slView('slr-good-negative', 'A negative good number is an error: no observation, no result', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', good: -5, total: 43200 }),
+]);
+slView('slr-target-not-number', 'A target that is not a finite number is an error: the text is drawn as written in the Target cell, with no symbol, no tick, no result and no margin; an observed that is not a number is drawn as written in the Observed cell', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 'three nines', goal: 'atleast', observed: 99.95 }),
+  slO('s2', 'Pages answer quickly.', { id: 'SLO-2', window: 'Calendar month', unit: 'ms', target: 800, goal: 'atmost', observed: 'fast' }),
+]);
+slView('slr-no-goal', 'A target with no goal is a warning: the number is drawn with no symbol, there is no result, and the margin is still drawn (it needs only the target and the observation)', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, observed: 99.95, unit: '%' }),
+]);
+slView('slr-goal-unknown', 'A goal that is not atleast or atmost is an error (also AtLeast in capitals): no symbol and no result', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'above', observed: 99.95, unit: '%' }),
+  slO('s2', 'Pages answer quickly.', { id: 'SLO-2', window: 'Calendar month', target: 800, goal: 'AtLeast', observed: 742, unit: 'ms' }),
+]);
+slView('slr-no-window', 'An objective with no window is a warning: the Window cell is empty and everything else is drawn', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', target: 99.9, goal: 'atleast', observed: 99.95, unit: '%' }),
+]);
+slView('slr-range-error', 'A minimum that is not below the maximum is an error: no gauge range, the words no scale and the target label; the result and the margin are still computed', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', observed: 99.95, unit: '%', min: 100, max: 99 }),
+  slO('s2', 'Pages answer quickly.', { id: 'SLO-2', window: 'Calendar month', target: 800, goal: 'atmost', observed: 742, unit: 'ms', min: 50, max: 50 }),
+]);
+slView('slr-off-scale', 'An observation outside the written range is drawn at the nearest end with the words off scale (above the maximum, below the minimum); a target outside the range is labelled (off scale) and has no tick', [
+  slO('s1', 'Above the written maximum', { id: 'OFF-1', window: 'Month', target: 50, goal: 'atleast', observed: 120, min: 0, max: 100 }),
+  slO('s2', 'Below the written minimum', { id: 'OFF-2', window: 'Month', target: 50, goal: 'atleast', observed: -5, min: 0, max: 100 }),
+  slO('s3', 'Target above the written maximum', { id: 'OFF-3', window: 'Month', target: 150, goal: 'atmost', observed: 60, min: 0, max: 100 }),
+  slO('s4', 'Target below the written minimum', { id: 'OFF-4', window: 'Month', target: -20, goal: 'atleast', observed: 60, min: 0, max: 100 }),
+]);
+slView('slr-float-noise', 'The 12 significant digit rule: 0.1 + 0.2 is written as 0.30000000000000004 and is met against an at most target of 0.3 and an at least target of 0.3 (the margin is 0); one third of a hundred is computed as 33.3333333333 and meets a target of 33.3333333333 exactly', [
+  slO('s1', 'At most, written as 0.1 + 0.2', { id: 'NOISE-1', window: 'Month', target: 0.3, goal: 'atmost', observed: 0.1 + 0.2 }),
+  slO('s2', 'At least, written as 0.1 + 0.2', { id: 'NOISE-2', window: 'Month', target: 0.3, goal: 'atleast', observed: 0.1 + 0.2 }),
+  slO('s3', 'Computed from 1 of 3', { id: 'NOISE-3', window: 'Month', target: 33.3333333333, goal: 'atleast', good: 1, total: 3 }),
+]);
+slView('slr-display-rounding', 'Display rounds to at most 4 decimals but the comparison does not: 2 of 3 is 66.6666666667 and is drawn as 66.6667, the target 66.6667 is missed, and the margin of -0.0000333333 is drawn as -0 (the sign is kept); an observation of 12.3 against 12.3 is met with margin 0', [
+  slO('s1', 'Computed from 2 of 3', { id: 'ROUND-1', window: 'Month', target: 66.6667, goal: 'atleast', good: 2, total: 3 }),
+  slO('s2', 'Many decimals typed in', { id: 'ROUND-2', window: 'Month', unit: 's', target: 1.5, goal: 'atmost', observed: 1.23456789 }),
+  slO('s3', 'Exactly on the target', { id: 'ROUND-3', window: 'Month', unit: 's', target: 12.3, goal: 'atmost', observed: 12.3 }),
+]);
+slView('slr-computed-unit', 'A computed observation takes the unit % unless a unit is written (here pct is kept); an observed number takes only the unit written', [
+  slO('s1', 'Computed, no unit written', { id: 'U-1', window: 'Month', target: 90, goal: 'atleast', good: 93, total: 100 }),
+  slO('s2', 'Computed, unit written', { id: 'U-2', window: 'Month', unit: 'pct', target: 90, goal: 'atleast', good: 93, total: 100 }),
+  slO('s3', 'Observed, no unit written', { id: 'U-3', window: 'Month', target: 90, goal: 'atleast', observed: 93 }),
+]);
+slView('slr-kind-unknown', 'A kind other than objective is an error: the objective is drawn like any other', [
+  slO('s1', 'The web shop is reachable.', { ...{ id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', observed: 99.95, unit: '%' }, kind: 'penalty' }),
+]);
+slView('slr-kind-missing', 'An objective with no kind is accepted: no diagnostic, drawn like any other', [
+  el('s1', 'object', 'The web shop is reachable.', { def: { metadata: { x_slr: { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', observed: 99.95, unit: '%' } } } }),
+]);
+slView('slr-duplicate-ids', 'Two objectives with the same id text (compared ignoring capitals and spaces at both ends) are a warning: both are drawn as written', [
+  slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', observed: 99.95, unit: '%' }),
+  slO('s2', 'Pages answer quickly.', { id: ' slo-1 ', window: 'Calendar month', target: 800, goal: 'atmost', observed: 742, unit: 'ms' }),
+]);
+slView('slr-no-review', 'No review name is a warning while drafting and an error in a review: the band holds the agreement and the note only', [
+  SL_ROWS[1],
+], { slr_agreement: 'Hosting agreement, schedule 2', slr_note: 'Draft, not yet named.' });
+slView('slr-empty', 'A review with no objectives is a warning: the band and the table head are drawn and the caption is 0 objectives (the only element is a note, which is unavoidable because a picture needs one element to belong to)', [el('n1', 'note', 'Nothing is written yet')]);
+const SL_LONG = 'The whole of the regional distribution centre needs a second network cable run to the loading dock before the winter sale starts and every scanner has to be tested again afterwards';
+slView('slr-long-text', 'Long text wraps at spaces in every column (review name, agreement, note, id, objective, service, measure, window, unit, target, observed, margin and note) and a word wider than its column widens the column; rows grow and nothing is cut', [
+  slO('s1', SL_LONG, { id: 'SLO-Antidisestablishmentarianism-0042', service: SL_LONG, measure: SL_LONG, window: SL_LONG, unit: 'Antidisestablishmentarianism-units', target: 99.9, goal: 'atleast', good: 43178, total: 43200, note: SL_LONG }),
+  slO('s2', 'Short objective', { id: 'S-2', window: 'Month', unit: 'ms', target: 800, goal: 'atmost', observed: 742 }),
+], { slr_review: 'The hosting, backup and scanner service levels of the distribution centre, including the card terminals in the shops and the web checkout', slr_agreement: 'Master services agreement with the regional hosting company, schedule 2, as amended in the spring and signed by both sides', slr_note: 'Written by the infrastructure team for the second quarter review. This note is long on purpose, so that it wraps in the band.' });
+slView('slr-many', 'Fourteen objectives, goals both ways, computed and typed observations, met and missed: the table grows downward row by row and the caption counts all of them', Array.from({ length: 14 }, (_, i) => slO('s' + (i + 1), 'Objective number ' + (i + 1), { id: 'SLO-' + (100 + i), service: 'Service ' + (i % 4 + 1), window: i % 2 ? 'Quarter' : 'Month', measure: 'measure ' + (i + 1), unit: i % 3 === 0 ? 'ms' : '%', target: [99.9, 800, 0.5, 95, 250, 99][i % 6], goal: i % 3 === 0 || i % 6 === 2 ? 'atmost' : 'atleast', ...(i % 2 ? { good: 90 + i, total: 100 } : { observed: [99.95, 742, 0.62, 94.9, 301, 99.5][i % 6] }) })));
+slView('slr-note-element', 'A note element of the drawing stands to the right of the band and the table (the widest block sets the position)', [...SL_ROWS.slice(0, 2), el('n1', 'note', 'Reviewed with the service desk', { app: at(0, 0, 150, 60) })]);
+slView('slr-dark', 'The review under the night theme: the band, the chips (white chip, coloured outline and dot), the gauge bar, its filled part, the target tick (a filled shape) and the observation marker take colours that stay readable, and the table cells keep their contrast', SL_ROWS); theme('night');

@@ -1,0 +1,165 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "The web shop is reachable."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-1"
+                service "Web shop"
+                window "Calendar month"
+                measure "availability"
+                target 99.9
+                goal "atleast"
+                good 43178
+                total 43200
+                min 99
+                max 100
+                note "Counted as minutes with a good probe answer."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Pages answer quickly."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-2"
+                service "Web shop"
+                window "Calendar month"
+                measure "95th percentile response time"
+                unit "ms"
+                target 800
+                goal "atmost"
+                observed 742
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Orders are saved without errors."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-3"
+                service "Order service"
+                window "Calendar month"
+                measure "error rate"
+                unit "%"
+                target 0.5
+                goal "atmost"
+                observed 0.62
+                note "Two bad deploys on the 8th and the 19th."
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Backups finish every night."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-4"
+                service "Backup service"
+                window "Calendar month"
+                measure "nights with a finished backup"
+                unit "nights"
+                target 30
+                goal "atleast"
+                observed 30
+                min 0
+                max 40
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Support answers urgent calls."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-5"
+                service "Support desk"
+                window "Each urgent call"
+                measure "minutes to first answer"
+                unit "min"
+                target 15
+                goal "atmost"
+                observed 11.25
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Disk space is kept free."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-6"
+                service "File storage"
+                window "Calendar month"
+                measure "free space"
+                unit "%"
+                target 20
+                goal "atleast"
+                observed 14.5
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Restores work when asked."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-7"
+                service "Backup service"
+                window "Quarter"
+                measure "test restores that worked"
+                target 95
+                goal "atleast"
+                good 18
+                total 20
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Mail is delivered quickly."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-8"
+                service "Mail relay"
+                window "Calendar month"
+                measure "seconds to deliver"
+                unit "s"
+                target 30
+                goal "atmost"
+                observed 41.5
+
+view "view" as "slr.review@1"
+    with
+        id "view"
+        title "A full review: the band with the review name, the agreement and the note, eight objectives (availability computed from good and total, latency, error rate, both goals, met and missed, one exactly on its target) with the gauge, the result chip and the signed margin, and the caption"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+        projection
+            options
+                slr_review "Hosting service, November 2026"
+                slr_agreement "Hosting agreement, schedule 2 (service levels)"
+                slr_note "Observations are the figures the monitoring team gave us. Nothing here reads the agreement."
+        background
+            color "#ffffff"

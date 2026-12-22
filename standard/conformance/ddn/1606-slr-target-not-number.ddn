@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "The web shop is reachable."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-1"
+                window "Calendar month"
+                target "three nines"
+                goal "atleast"
+                observed 99.95
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Pages answer quickly."
+        metadata
+            x_slr
+                kind "objective"
+                id "SLO-2"
+                window "Calendar month"
+                unit "ms"
+                target 800
+                goal "atmost"
+                observed "fast"
+
+view "view" as "slr.review@1"
+    with
+        id "view"
+        title "A target that is not a finite number is an error: the text is drawn as written in the Target cell, with no symbol, no tick, no result and no margin; an observed that is not a number is drawn as written in the Observed cell"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+        projection
+            options
+                slr_review "Hosting service, November 2026"
+                slr_agreement "Hosting agreement, schedule 2 (service levels)"
+                slr_note "Observations are the figures the monitoring team gave us. Nothing here reads the agreement."
+        background
+            color "#ffffff"
