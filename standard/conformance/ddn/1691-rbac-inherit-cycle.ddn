@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "Counter staff"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Ana"
+                inherits "Shop manager"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title "Shop manager"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Chidi"
+                inherits "Owner"
+
+element "conf::R3" as "object"
+    with
+        id "conf::R3"
+        title "Owner"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Hana"
+                inherits "Counter staff"
+
+element "conf::R4" as "object"
+    with
+        id "conf::R4"
+        title "Baker"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Dara"
+                inherits "Owner"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Orders"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-orders"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "Roles that inherit from each other in a cycle are one warning: the inherits lines are drawn as recorded and never resolved"
+        selection
+            include
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::R3"
+                item
+                    id "conf::R4"
+                item
+                    id "conf::S1"
+        projection
+            options
+                rbac_record "Bakery shop systems, roles and access"
+                rbac_scope "The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops."
+                rbac_note "What the owner wrote down. Nothing here checks, grants or enforces access, and an inherited role is shown, never worked out."
+        background
+            color "#ffffff"

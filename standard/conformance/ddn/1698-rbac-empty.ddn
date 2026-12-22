@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Orders"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-orders"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "A record with no roles is a warning: the band, the head of the matrix (the corner and the resource) and the caption 0 roles, 1 resource"
+        selection
+            include
+                item
+                    id "conf::S1"
+        projection
+            options
+                rbac_record "Bakery shop systems, roles and access"
+                rbac_scope "The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops."
+                rbac_note "What the owner wrote down. Nothing here checks, grants or enforces access, and an inherited role is shown, never worked out."
+        background
+            color "#ffffff"

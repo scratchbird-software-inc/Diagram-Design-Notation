@@ -1,0 +1,620 @@
+version ddn-next-1
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "Role number 1"
+        metadata
+            x_rbac
+                kind "role"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title "Role number 2"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Person 2"
+
+element "conf::R3" as "object"
+    with
+        id "conf::R3"
+        title "Role number 3"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Person 3"
+
+element "conf::R4" as "object"
+    with
+        id "conf::R4"
+        title "Role number 4"
+        metadata
+            x_rbac
+                kind "role"
+                inherits "Role number 3"
+
+element "conf::R5" as "object"
+    with
+        id "conf::R5"
+        title "Role number 5"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Person 5"
+
+element "conf::R6" as "object"
+    with
+        id "conf::R6"
+        title "Role number 6"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Person 6"
+
+element "conf::R7" as "object"
+    with
+        id "conf::R7"
+        title "Role number 7"
+        metadata
+            x_rbac
+                kind "role"
+
+element "conf::R8" as "object"
+    with
+        id "conf::R8"
+        title "Role number 8"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Person 8"
+                inherits "Role number 7"
+
+element "conf::R9" as "object"
+    with
+        id "conf::R9"
+        title "Role number 9"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Person 9"
+
+element "conf::R10" as "object"
+    with
+        id "conf::R10"
+        title "Role number 10"
+        metadata
+            x_rbac
+                kind "role"
+
+element "conf::R11" as "object"
+    with
+        id "conf::R11"
+        title "Role number 11"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Person 11"
+
+element "conf::R12" as "object"
+    with
+        id "conf::R12"
+        title "Role number 12"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Person 12"
+                inherits "Role number 11"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Resource number 1"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Resource number 2"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::S3" as "object"
+    with
+        id "conf::S3"
+        title "Resource number 3"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::S4" as "object"
+    with
+        id "conf::S4"
+        title "Resource number 4"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::S5" as "object"
+    with
+        id "conf::S5"
+        title "Resource number 5"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::S6" as "object"
+    with
+        id "conf::S6"
+        title "Resource number 6"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::S7" as "object"
+    with
+        id "conf::S7"
+        title "Resource number 7"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::S8" as "object"
+    with
+        id "conf::S8"
+        title "Resource number 8"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::G1" as "object"
+    with
+        id "conf::G1"
+        title "Grant 1"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 1"
+                resource "Resource number 1"
+                actions "read"
+
+element "conf::G2" as "object"
+    with
+        id "conf::G2"
+        title "Grant 2"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 2"
+                resource "Resource number 4"
+                actions "read; write"
+
+element "conf::G3" as "object"
+    with
+        id "conf::G3"
+        title "Grant 3"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 3"
+                resource "Resource number 7"
+                actions "approve"
+
+element "conf::G4" as "object"
+    with
+        id "conf::G4"
+        title "Grant 4"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 4"
+                resource "Resource number 2"
+                actions "delete; admin"
+
+element "conf::G5" as "object"
+    with
+        id "conf::G5"
+        title "Grant 5"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 5"
+                resource "Resource number 5"
+                actions "none"
+
+element "conf::G6" as "object"
+    with
+        id "conf::G6"
+        title "Grant 6"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 6"
+                resource "Resource number 8"
+                actions "read"
+
+element "conf::G7" as "object"
+    with
+        id "conf::G7"
+        title "Grant 7"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 7"
+                resource "Resource number 3"
+                actions "read; write"
+                effect "deny"
+
+element "conf::G8" as "object"
+    with
+        id "conf::G8"
+        title "Grant 8"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 8"
+                resource "Resource number 6"
+                actions "approve"
+
+element "conf::G9" as "object"
+    with
+        id "conf::G9"
+        title "Grant 9"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 9"
+                resource "Resource number 1"
+                actions "delete; admin"
+
+element "conf::G10" as "object"
+    with
+        id "conf::G10"
+        title "Grant 10"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 10"
+                resource "Resource number 4"
+                actions "none"
+
+element "conf::G11" as "object"
+    with
+        id "conf::G11"
+        title "Grant 11"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 11"
+                resource "Resource number 7"
+                actions "read"
+
+element "conf::G12" as "object"
+    with
+        id "conf::G12"
+        title "Grant 12"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 12"
+                resource "Resource number 2"
+                actions "read; write"
+
+element "conf::G13" as "object"
+    with
+        id "conf::G13"
+        title "Grant 13"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 1"
+                resource "Resource number 5"
+                actions "approve"
+
+element "conf::G14" as "object"
+    with
+        id "conf::G14"
+        title "Grant 14"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 2"
+                resource "Resource number 8"
+                actions "delete; admin"
+                effect "deny"
+
+element "conf::G15" as "object"
+    with
+        id "conf::G15"
+        title "Grant 15"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 3"
+                resource "Resource number 3"
+                actions "none"
+
+element "conf::G16" as "object"
+    with
+        id "conf::G16"
+        title "Grant 16"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 4"
+                resource "Resource number 6"
+                actions "read"
+
+element "conf::G17" as "object"
+    with
+        id "conf::G17"
+        title "Grant 17"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 5"
+                resource "Resource number 1"
+                actions "read; write"
+
+element "conf::G18" as "object"
+    with
+        id "conf::G18"
+        title "Grant 18"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 6"
+                resource "Resource number 4"
+                actions "approve"
+
+element "conf::G19" as "object"
+    with
+        id "conf::G19"
+        title "Grant 19"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 7"
+                resource "Resource number 7"
+                actions "delete; admin"
+
+element "conf::G20" as "object"
+    with
+        id "conf::G20"
+        title "Grant 20"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 8"
+                resource "Resource number 2"
+                actions "none"
+
+element "conf::G21" as "object"
+    with
+        id "conf::G21"
+        title "Grant 21"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 9"
+                resource "Resource number 5"
+                actions "read"
+                effect "deny"
+
+element "conf::G22" as "object"
+    with
+        id "conf::G22"
+        title "Grant 22"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 10"
+                resource "Resource number 8"
+                actions "read; write"
+
+element "conf::G23" as "object"
+    with
+        id "conf::G23"
+        title "Grant 23"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 11"
+                resource "Resource number 3"
+                actions "approve"
+
+element "conf::G24" as "object"
+    with
+        id "conf::G24"
+        title "Grant 24"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 12"
+                resource "Resource number 6"
+                actions "delete; admin"
+
+element "conf::G25" as "object"
+    with
+        id "conf::G25"
+        title "Grant 25"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 1"
+                resource "Resource number 1"
+                actions "none"
+
+element "conf::G26" as "object"
+    with
+        id "conf::G26"
+        title "Grant 26"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 2"
+                resource "Resource number 4"
+                actions "read"
+
+element "conf::G27" as "object"
+    with
+        id "conf::G27"
+        title "Grant 27"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 3"
+                resource "Resource number 7"
+                actions "read; write"
+
+element "conf::G28" as "object"
+    with
+        id "conf::G28"
+        title "Grant 28"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 4"
+                resource "Resource number 2"
+                actions "approve"
+                effect "deny"
+
+element "conf::G29" as "object"
+    with
+        id "conf::G29"
+        title "Grant 29"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 5"
+                resource "Resource number 5"
+                actions "delete; admin"
+
+element "conf::G30" as "object"
+    with
+        id "conf::G30"
+        title "Grant 30"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Role number 6"
+                resource "Resource number 8"
+                actions "none"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "Twelve roles and eight resources with grants spread across the cells: a wide matrix, the numbers run R1 to R12 and S1 to S8, rows grow with the chips and the caption counts them"
+        selection
+            include
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::R3"
+                item
+                    id "conf::R4"
+                item
+                    id "conf::R5"
+                item
+                    id "conf::R6"
+                item
+                    id "conf::R7"
+                item
+                    id "conf::R8"
+                item
+                    id "conf::R9"
+                item
+                    id "conf::R10"
+                item
+                    id "conf::R11"
+                item
+                    id "conf::R12"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+                item
+                    id "conf::S3"
+                item
+                    id "conf::S4"
+                item
+                    id "conf::S5"
+                item
+                    id "conf::S6"
+                item
+                    id "conf::S7"
+                item
+                    id "conf::S8"
+                item
+                    id "conf::G1"
+                item
+                    id "conf::G2"
+                item
+                    id "conf::G3"
+                item
+                    id "conf::G4"
+                item
+                    id "conf::G5"
+                item
+                    id "conf::G6"
+                item
+                    id "conf::G7"
+                item
+                    id "conf::G8"
+                item
+                    id "conf::G9"
+                item
+                    id "conf::G10"
+                item
+                    id "conf::G11"
+                item
+                    id "conf::G12"
+                item
+                    id "conf::G13"
+                item
+                    id "conf::G14"
+                item
+                    id "conf::G15"
+                item
+                    id "conf::G16"
+                item
+                    id "conf::G17"
+                item
+                    id "conf::G18"
+                item
+                    id "conf::G19"
+                item
+                    id "conf::G20"
+                item
+                    id "conf::G21"
+                item
+                    id "conf::G22"
+                item
+                    id "conf::G23"
+                item
+                    id "conf::G24"
+                item
+                    id "conf::G25"
+                item
+                    id "conf::G26"
+                item
+                    id "conf::G27"
+                item
+                    id "conf::G28"
+                item
+                    id "conf::G29"
+                item
+                    id "conf::G30"
+        projection
+            options
+                rbac_record "Bakery shop systems, roles and access"
+                rbac_scope "The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops."
+                rbac_note "What the owner wrote down. Nothing here checks, grants or enforces access, and an inherited role is shown, never worked out."
+        background
+            color "#ffffff"

@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "Counter staff"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-counter"
+                holders "Ana; Ben"
+                note "Works the till and the order screen."
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title "Shop manager"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-manager"
+                holders "Chidi"
+                inherits "Counter staff"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Orders"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-orders"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Price list"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-prices"
+                note "The prices shown on the screen."
+
+element "conf::G1" as "object"
+    with
+        id "conf::G1"
+        title "Take orders"
+        metadata
+            x_rbac
+                kind "grant"
+                role "  COUNTER staff "
+                resource " orders"
+                actions "read"
+
+element "conf::G2" as "object"
+    with
+        id "conf::G2"
+        title "See prices"
+        metadata
+            x_rbac
+                kind "grant"
+                role "shop MANAGER"
+                resource "PRICE LIST "
+                actions "read; write"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "Role and resource texts that differ from the written titles only in capital letters or in spaces at both ends match (no diagnostic): the grant is placed in the cell of the role and resource as the elements wrote them"
+        selection
+            include
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+                item
+                    id "conf::G1"
+                item
+                    id "conf::G2"
+        projection
+            options
+                rbac_record "Bakery shop systems, roles and access"
+                rbac_scope "The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops."
+                rbac_note "What the owner wrote down. Nothing here checks, grants or enforces access, and an inherited role is shown, never worked out."
+        background
+            color "#ffffff"

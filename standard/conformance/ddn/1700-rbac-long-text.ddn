@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-Antidisestablishmentarianism-0042"
+                holders "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards; Antidisestablishmentarianism committee"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title "Antidisestablishmentarianism committee"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Ana"
+                inherits "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-Antidisestablishmentarianism-0007"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Short"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::G1" as "object"
+    with
+        id "conf::G1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_rbac
+                kind "grant"
+                role "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                resource "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                actions "read; write; delete; admin; approve"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::G2" as "object"
+    with
+        id "conf::G2"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Somebody with a very long unmatched name that has to wrap"
+                resource "Short"
+                actions "read"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every part (record, scope, note, role, id, note, holders, inherits, resource, id, note, grant title and note, the unplaced grant) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+                item
+                    id "conf::G1"
+                item
+                    id "conf::G2"
+        projection
+            options
+                rbac_record "The pallet, label and till access for the distribution centre, including the card terminals in the shops"
+                rbac_scope "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                rbac_note "Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

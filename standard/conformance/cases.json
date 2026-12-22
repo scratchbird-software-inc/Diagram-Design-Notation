@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1676,
+ "count": 1703,
  "cases": [
   {
    "name": "001-card-short",
@@ -13420,6 +13420,222 @@
     "rendering-validation-plan"
    ],
    "items": 17
+  },
+  {
+   "name": "1677-rbac-full",
+   "title": "A full record: the band with the record name, the scope and the note, five roles with holders (two with inheritance), five resources, twelve grants across all six actions with allow and deny, the matrix with its chips and the caption",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 22
+  },
+  {
+   "name": "1678-rbac-worked",
+   "title": "The worked example of the chapter: two roles (one inheriting from the other), two resources and three grants (one deny), with the roles list, the matrix cells, the chips, the square and the caption",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1679-rbac-unmatched-role",
+   "title": "A grant that names a role that no element has is a warning: it is drawn under Grants not placed as written text and in no cell",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1680-rbac-unmatched-resource",
+   "title": "A grant that names a resource that no element has is a warning: it is drawn under Grants not placed as written text and in no cell",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1681-rbac-no-role-named",
+   "title": "A grant that names no role and no resource gets two warnings: Grants not placed shows no role written and no resource written",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1682-rbac-case-match",
+   "title": "Role and resource texts that differ from the written titles only in capital letters or in spaces at both ends match (no diagnostic): the grant is placed in the cell of the role and resource as the elements wrote them",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1683-rbac-merged-cell",
+   "title": "Two grants for the same role and resource stand in the same cell, one block under the other in the order written, each with its chips and its title and note",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1684-rbac-conflict",
+   "title": "An allow and a deny for the same role, resource and action are a warning (recorded both allow and deny): both chips are drawn, the allow chip and the deny chip with its square",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1685-rbac-action-unknown",
+   "title": "An action word that is not read, write, delete, admin, approve or none (also Read with a capital) is an error: the word is drawn as written in a grey chip",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1686-rbac-none-with-other",
+   "title": "none written with another action is a warning: both chips are drawn; none alone is not",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1687-rbac-no-actions",
+   "title": "A grant with no action is a warning: its title is drawn in the cell without a chip",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1688-rbac-effect-unknown",
+   "title": "An effect other than allow or deny is an error: the chip is grey with the effect as written in front of the action, and the grant is counted in the grants only",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1689-rbac-inherit-unmatched",
+   "title": "An inherits title that matches no role is a warning: the title is drawn as written after inherits:",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1690-rbac-inherit-self",
+   "title": "A role that inherits from itself is a warning: the title is drawn as recorded",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1691-rbac-inherit-cycle",
+   "title": "Roles that inherit from each other in a cycle are one warning: the inherits lines are drawn as recorded and never resolved",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 16
+  },
+  {
+   "name": "1692-rbac-no-holders",
+   "title": "A role with no holders is a warning: the Holders cell is empty",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1693-rbac-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1694-rbac-kind-unknown",
+   "title": "A kind that is not role, resource or grant is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1695-rbac-duplicates",
+   "title": "Two roles and two resources with the same title (compared ignoring capital letters and spaces at both ends) are warnings: all of them are drawn and a grant is placed against the first",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1696-rbac-no-record",
+   "title": "No record name is a warning while drafting and an error in a review: the band holds the scope and the note only",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 21
+  },
+  {
+   "name": "1697-rbac-no-scope",
+   "title": "No scope: the band holds the record name only, with no Scope heading",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 21
+  },
+  {
+   "name": "1698-rbac-empty",
+   "title": "A record with no roles is a warning: the band, the head of the matrix (the corner and the resource) and the caption 0 roles, 1 resource",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1699-rbac-no-resources",
+   "title": "Roles but no resources: the roles list and a matrix of the corner and the role rows only; every grant is under Grants not placed",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1700-rbac-long-text",
+   "title": "Long text wraps at spaces in every part (record, scope, note, role, id, note, holders, inherits, resource, id, note, grant title and note, the unplaced grant) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1701-rbac-wide-matrix",
+   "title": "Twelve roles and eight resources with grants spread across the cells: a wide matrix, the numbers run R1 to R12 and S1 to S8, rows grow with the chips and the caption counts them",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 39
+  },
+  {
+   "name": "1702-rbac-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1703-rbac-dark",
+   "title": "The record under the night theme: the band, the chips (white chip, coloured outline and dot), the deny squares (filled shapes, never stroked-only marks), the head cells and the matrix cells keep their contrast",
+   "rules": [
+    "rendering-role-based-access"
+   ],
+   "items": 22
   }
  ]
 }

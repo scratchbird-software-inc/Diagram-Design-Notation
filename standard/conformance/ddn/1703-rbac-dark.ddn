@@ -1,0 +1,297 @@
+version ddn-next-1
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "Counter staff"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-counter"
+                holders "Ana; Ben"
+                note "Works the till and the order screen."
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title "Shop manager"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-manager"
+                holders "Chidi"
+                inherits "Counter staff"
+
+element "conf::R3" as "object"
+    with
+        id "conf::R3"
+        title "Baker"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-baker"
+                holders "Dara; Eli; Farah"
+
+element "conf::R4" as "object"
+    with
+        id "conf::R4"
+        title "Accountant"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-accounts"
+                holders "Gus (outside firm)"
+                note "Visits on Fridays."
+
+element "conf::R5" as "object"
+    with
+        id "conf::R5"
+        title "Owner"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-owner"
+                holders "Hana"
+                inherits "Shop manager; Accountant"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Orders"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-orders"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Price list"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-prices"
+                note "The prices shown on the screen."
+
+element "conf::S3" as "object"
+    with
+        id "conf::S3"
+        title "Till reports"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-tills"
+
+element "conf::S4" as "object"
+    with
+        id "conf::S4"
+        title "Recipes"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-recipes"
+
+element "conf::S5" as "object"
+    with
+        id "conf::S5"
+        title "Staff rota"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-rota"
+
+element "conf::G1" as "object"
+    with
+        id "conf::G1"
+        title "Take and change orders"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Counter staff"
+                resource "Orders"
+                actions "read; write"
+
+element "conf::G2" as "object"
+    with
+        id "conf::G2"
+        title "See prices"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Counter staff"
+                resource "Price list"
+                actions "read"
+
+element "conf::G3" as "object"
+    with
+        id "conf::G3"
+        title "No deleting orders at the till"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Counter staff"
+                resource "Orders"
+                actions "delete"
+                effect "deny"
+                note "Orders are only closed, never removed."
+
+element "conf::G4" as "object"
+    with
+        id "conf::G4"
+        title "Approve a refund"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Shop manager"
+                resource "Orders"
+                actions "approve"
+
+element "conf::G5" as "object"
+    with
+        id "conf::G5"
+        title "Change prices"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Shop manager"
+                resource "Price list"
+                actions "read; write"
+
+element "conf::G6" as "object"
+    with
+        id "conf::G6"
+        title "Read the till reports"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Shop manager"
+                resource "Till reports"
+                actions "read"
+
+element "conf::G7" as "object"
+    with
+        id "conf::G7"
+        title "Read the recipes"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Baker"
+                resource "Recipes"
+                actions "read"
+
+element "conf::G8" as "object"
+    with
+        id "conf::G8"
+        title "Bakers do not see prices"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Baker"
+                resource "Price list"
+                actions "none"
+
+element "conf::G9" as "object"
+    with
+        id "conf::G9"
+        title "Edit the recipes"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Baker"
+                resource "Recipes"
+                actions "write"
+                effect "deny"
+                note "Only the owner edits recipes."
+
+element "conf::G10" as "object"
+    with
+        id "conf::G10"
+        title "Check the books"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Accountant"
+                resource "Till reports"
+                actions "read; approve"
+
+element "conf::G11" as "object"
+    with
+        id "conf::G11"
+        title "Run the shop"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Owner"
+                resource "Staff rota"
+                actions "read; write; admin"
+
+element "conf::G12" as "object"
+    with
+        id "conf::G12"
+        title "Edit the recipes"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Owner"
+                resource "Recipes"
+                actions "read; write; delete"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "The record under the night theme: the band, the chips (white chip, coloured outline and dot), the deny squares (filled shapes, never stroked-only marks), the head cells and the matrix cells keep their contrast"
+        selection
+            include
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::R3"
+                item
+                    id "conf::R4"
+                item
+                    id "conf::R5"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+                item
+                    id "conf::S3"
+                item
+                    id "conf::S4"
+                item
+                    id "conf::S5"
+                item
+                    id "conf::G1"
+                item
+                    id "conf::G2"
+                item
+                    id "conf::G3"
+                item
+                    id "conf::G4"
+                item
+                    id "conf::G5"
+                item
+                    id "conf::G6"
+                item
+                    id "conf::G7"
+                item
+                    id "conf::G8"
+                item
+                    id "conf::G9"
+                item
+                    id "conf::G10"
+                item
+                    id "conf::G11"
+                item
+                    id "conf::G12"
+        projection
+            options
+                rbac_record "Bakery shop systems, roles and access"
+                rbac_scope "The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops."
+                rbac_note "What the owner wrote down. Nothing here checks, grants or enforces access, and an inherited role is shown, never worked out."
+        style
+            theme "night"
+        background
+            color "#ffffff"
