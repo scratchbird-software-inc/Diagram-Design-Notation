@@ -1,5 +1,5 @@
 TITLE: Supplier collaboration
-USE FOR: What did a buyer and a supplier each promise, what went wrong, what changed hands, and which side has confirmed each entry?
+USE FOR: What did a buyer and a supplier each promise, what went wrong, what changed hands, and who confirmed each entry?
 EXAMPLE:
 version ddn-next-1
 
@@ -15,29 +15,18 @@ view Record as sup.record@1
             metadata.x_sup.kind "commitment"
             metadata.x_sup.id "K1"
             metadata.x_sup.party "Kestrel Packaging"
-            metadata.x_sup.due "Fri 9 Oct"
             metadata.x_sup.status "accepted"
             metadata.x_sup.evidence "Goods-in note GN-4471."
             metadata.x_sup.agreed "both"
     element Q1 as object : Two cartons in each pallet were crushed.
         with
             metadata.x_sup.kind "issue"
-            metadata.x_sup.id "Q1"
             metadata.x_sup.raised "Northfield Foods"
             metadata.x_sup.commitment "K1"
             metadata.x_sup.status "open"
             metadata.x_sup.agreed "buyer"
-    element H1 as object : Cartons handed over at the dock.
-        with
-            metadata.x_sup.kind "handoff"
-            metadata.x_sup.from "Kestrel Packaging"
-            metadata.x_sup.to "Northfield Foods"
-            metadata.x_sup.time "Fri 9 Oct, 06:15"
-            metadata.x_sup.commitment "K1"
-            metadata.x_sup.agreed "both"
 NOTES:
-- One `object` per entry; `kind` is `commitment`, `issue` or `handoff` (lowercase). The title is the commitment, the issue or what was handed over.
-- `sup_record`, `sup_buyer` and `sup_supplier` are required text. A party text (`party`, `raised`, `from`, `to`) should match one of the two names, ignoring capitals and spaces at both ends.
-- Commitment status: `open`, `delivered`, `accepted` or `disputed`. Issue status: `open`, `resolved` or `withdrawn`. `agreed` is `both`, `buyer`, `supplier` or `none`: it only records who said they agree.
-- An issue or handoff names a commitment by its `id` text; the match is drawn as C1 and the id. Due dates and times are text as written, never parsed.
-- Warnings: a party that matches neither name, a commitment text that matches nothing, disputed but confirmed by both, delivered or accepted with no evidence, a repeated id. No payments, scores or contract reading.
+- One `object` per entry; `kind` is `commitment`, `issue` or `handoff`. A handoff has `from`, `to` and `time` instead of `party`.
+- `sup_record`, `sup_buyer`, `sup_supplier` are required. Party texts must match one of the two names (capitals and end spaces ignored).
+- Commitment `status`: open, delivered, accepted, disputed. Issue: open, resolved, withdrawn. `agreed`: both, buyer, supplier, none (only a record of who agrees).
+- An issue or handoff names a commitment by its `id`. Dates are plain text. Optional: `due`, `evidence`, `note`, `sup_note`.
