@@ -1,6 +1,6 @@
 {
  "case": "1608-slr-goal-unknown",
- "title": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): no symbol and no result",
+ "title": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): the word is drawn as written in place of the symbol, and there is no result",
  "rules": [
   "rendering-service-level-review"
  ],
@@ -11,7 +11,7 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 1298,
+    "width": 1592.829,
     "height": 434
    },
    "transform": [
@@ -28,7 +28,7 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 1298,
+      "width": 1592.829,
       "height": 434
      },
      "paint": {
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): no symbol and no result",
+       "text": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): the word is drawn as written in place of the symbol, and there is no result",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,404H1278",
+     "d": "M20,404H1572.829",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -596,7 +596,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "99.9 %",
+       "text": "above 99.9 %",
        "x": 412,
        "y": 200,
        "fontKey": "sans",
@@ -908,9 +908,24 @@
      "kind": "text",
      "runs": [
       {
-       "text": "800 ms",
+       "text": "AtLeast 800",
        "x": 412,
        "y": 269,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "ms",
+       "x": 412,
+       "y": 284,
        "fontKey": "sans",
        "style": {
         "font-size": 12,

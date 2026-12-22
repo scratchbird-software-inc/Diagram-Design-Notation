@@ -63,10 +63,10 @@ export function model(slug) {
         const off = observation === undefined || !range ? '' : r12(observation) < r12(min) ? 'low' : r12(observation) > r12(max) ? 'high' : '';
         const scale = [x.target, x.observed, x.good, x.min, x.max].some(given);
         const withUnit = s => [s, unit].filter(Boolean).join(' ');
-        const targetText = target !== undefined ? [goal === 'atleast' ? '>=' : goal === 'atmost' ? '<=' : '', withUnit(show(target))].filter(Boolean).join(' ') : given(x.target) ? String(x.target) : '';
-        const observedText = observation !== undefined ? withUnit(show(observation)) : given(x.observed) && observedN === undefined ? String(x.observed) : '';
+        const targetText = target !== undefined ? [goal === 'atleast' ? '>=' : goal === 'atmost' ? '<=' : goal, withUnit(show(target))].filter(Boolean).join(' ') : given(x.target) ? String(x.target) : '';
+        const observedText = observation !== undefined ? withUnit(show(observation)) : given(x.observed) ? String(x.observed) : '';
         return {number: i + 1, id: clean(x.id), title: clean(o.title), service: clean(x.service) ? 'Service: ' + clean(x.service) : '', measure: clean(x.measure) ? 'Measure: ' + clean(x.measure) : '', window: clean(x.window), note: clean(x.note),
-            target, observation, result, margin, range, pos, off, scale, computed, goodText: computed ? 'good ' + show(goodN) : '', totalText: computed ? 'total ' + show(totalN) : '', targetText, observedText, marginText: margin === undefined ? '' : withUnit(signed(margin))};
+            target, observation, result, margin, range, pos, off, scale, computed, goodText: computed ? 'good ' + show(goodN) : observation === undefined && given(x.good) ? 'good ' + String(x.good) : '', totalText: computed ? 'total ' + show(totalN) : observation === undefined && given(x.total) ? 'total ' + String(x.total) : '', targetText, observedText, marginText: margin === undefined ? '' : withUnit(signed(margin))};
     });
     const met = rows.filter(r => r.result === 'met').length, missed = rows.filter(r => r.result === 'missed').length;
     const caption = `${rows.length} ${rows.length === 1 ? 'objective' : 'objectives'}${met || missed ? ': ' + [met ? `${met} met` : '', missed ? `${missed} missed` : ''].filter(Boolean).join(', ') : ''}`;
@@ -123,7 +123,7 @@ export function model(slug) {
     for (const r of rows) {
         const w = k => W[k] - 12, idL = r.id ? wrap(r.id, w(1), 13) : [], titleL = wrap(r.title, w(1), 12), svcL = wrap(r.service, w(1), 11), msrL = wrap(r.measure, w(1), 11);
         const winL = wrap(r.window, w(2), 12), tgtL = wrap(r.targetText, w(3), 12), obsL = wrap(r.observedText, w(4), 12), marL = wrap(r.marginText, w(7), 12), noteL = wrap(r.note, w(8), 12);
-        const compL = r.computed ? [...wrap(COMPUTED, w(4), 11), ...wrap(r.goodText, w(4), 11), ...wrap(r.totalText, w(4), 11)] : [];
+        const compL = [...(r.computed ? wrap(COMPUTED, w(4), 11) : []), ...wrap(r.goodText, w(4), 11), ...wrap(r.totalText, w(4), 11)];
         const barW = w(5), labels = r.scale ? place(r, barW) : [], rowsN = labels.length ? Math.max(...labels.map(l => l.row)) + 1 : 0, gaugeH = r.scale ? 6 + 14 + 10 + 5 + 14 * rowsN + 6 : 0;
         const h = Math.max(28, 12 + 17 * idL.length + 15 * titleL.length + 14 * (svcL.length + msrL.length), 12 + 15 * winL.length, 12 + 15 * tgtL.length, 12 + 15 * obsL.length + 14 * compL.length, gaugeH, 12 + (r.result ? 20 : 0), 12 + 15 * marL.length, 12 + 15 * noteL.length), ry = y;
         HEADS.forEach((_, k) => rects.push({x: X[k], y: ry, width: W[k], height: h}));

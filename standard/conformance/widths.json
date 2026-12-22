@@ -10854,8 +10854,36 @@
    "fontKey": "sans",
    "size": 11,
    "weight": 400,
+   "text": "good -5",
+   "width": 41.352
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "good 0",
+   "width": 36.706
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
    "text": "good 1",
    "width": 34.241
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "good 101",
+   "width": 45.654
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "good 103",
+   "width": 47.975
   },
   {
    "fontKey": "sans",
@@ -10877,6 +10905,13 @@
    "weight": 400,
    "text": "good 43178",
    "width": 61.016
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "good 43300",
+   "width": 64.34
   },
   {
    "fontKey": "sans",
@@ -18939,6 +18974,13 @@
    "fontKey": "sans",
    "size": 11,
    "weight": 400,
+   "text": "total 0",
+   "width": 32.613
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
    "text": "total 100",
    "width": 44.027
   },
@@ -18962,6 +19004,13 @@
    "weight": 400,
    "text": "total 43200",
    "width": 60.162
+  },
+  {
+   "fontKey": "sans",
+   "size": 11,
+   "weight": 400,
+   "text": "total 5000",
+   "width": 53.018
   },
   {
    "fontKey": "sans",
@@ -26877,13 +26926,6 @@
    "fontKey": "sans",
    "size": 12,
    "weight": 400,
-   "text": "800 ms",
-   "width": 42.785
-  },
-  {
-   "fontKey": "sans",
-   "size": 12,
-   "weight": 400,
    "text": "82 %",
    "width": 29.9
   },
@@ -27684,6 +27726,13 @@
    "weight": 400,
    "text": "about 50000 euros",
    "width": 108.393
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "above 99.9 %",
+   "width": 78.48
   },
   {
    "fontKey": "sans",
@@ -29105,6 +29154,13 @@
    "weight": 400,
    "text": "At most, written as 0.1 +",
    "width": 135.029
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "AtLeast 800",
+   "width": 68.807
   },
   {
    "fontKey": "sans",
@@ -36434,6 +36490,13 @@
    "weight": 400,
    "text": "Move the team printer to",
    "width": 139.301
+  },
+  {
+   "fontKey": "sans",
+   "size": 12,
+   "weight": 400,
+   "text": "ms",
+   "width": 16.846
   },
   {
    "fontKey": "sans",
@@ -153185,8 +153248,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
-   "text": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): no symbol and no result",
-   "width": 1024.831
+   "text": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): the word is drawn as written in place of the symbol, and there is no result",
+   "width": 1552.829
   },
   {
    "fontKey": "sans",
@@ -153199,8 +153262,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
-   "text": "A good number greater than the total is an error: no observation, no result",
-   "width": 794.339
+   "text": "A good number greater than the total is an error: no observation and no result; the written good and total are drawn as written",
+   "width": 1351.218
   },
   {
    "fontKey": "sans",
@@ -154424,8 +154487,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
-   "text": "A negative good number is an error: no observation, no result",
-   "width": 660.835
+   "text": "A negative good number is an error: no observation and no result; the written good and total are drawn as written",
+   "width": 1217.714
   },
   {
    "fontKey": "sans",
@@ -156412,8 +156475,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
-   "text": "A total of 0 is an error (the total must be greater than 0): no observation, no result",
-   "width": 876.419
+   "text": "A total of 0 is an error (the total must be greater than 0): no observation and no result; the written good and total are drawn as written",
+   "width": 1433.298
   },
   {
    "fontKey": "sans",
@@ -157672,8 +157735,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
-   "text": "An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the target and the written words are drawn",
-   "width": 2016.887
+   "text": "An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the written numbers are drawn as written (the observed number in the Observed cell and under it good and total in small type, without the words computed from)",
+   "width": 3295.271
   },
   {
    "fontKey": "sans",
@@ -159933,8 +159996,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 400,
-   "text": "Only good, without total, is an error: no observation and no result",
-   "width": 699.169
+   "text": "Only good, without total (and only total, without good), is an error: no observation, no marker and no result; the written number is drawn as written in small type in the Observed cell",
+   "width": 1934.168
   },
   {
    "fontKey": "sans",
@@ -164189,8 +164252,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
-   "text": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): no symbol and no result",
-   "width": 1074.142
+   "text": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): the word is drawn as written in place of the symbol, and there is no result",
+   "width": 1626.441
   },
   {
    "fontKey": "sans",
@@ -164203,8 +164266,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
-   "text": "A good number greater than the total is an error: no observation, no result",
-   "width": 832.481
+   "text": "A good number greater than the total is an error: no observation and no result; the written good and total are drawn as written",
+   "width": 1414.655
   },
   {
    "fontKey": "sans",
@@ -165428,8 +165491,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
-   "text": "A negative good number is an error: no observation, no result",
-   "width": 691.907
+   "text": "A negative good number is an error: no observation and no result; the written good and total are drawn as written",
+   "width": 1274.081
   },
   {
    "fontKey": "sans",
@@ -167416,8 +167479,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
-   "text": "A total of 0 is an error (the total must be greater than 0): no observation, no result",
-   "width": 917.82
+   "text": "A total of 0 is an error (the total must be greater than 0): no observation and no result; the written good and total are drawn as written",
+   "width": 1499.994
   },
   {
    "fontKey": "sans",
@@ -168676,8 +168739,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
-   "text": "An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the target and the written words are drawn",
-   "width": 2111.625
+   "text": "An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the written numbers are drawn as written (the observed number in the Observed cell and under it good and total in small type, without the words computed from)",
+   "width": 3447.541
   },
   {
    "fontKey": "sans",
@@ -170937,8 +171000,8 @@
    "fontKey": "sans",
    "size": 24,
    "weight": 700,
-   "text": "Only good, without total, is an error: no observation and no result",
-   "width": 733.886
+   "text": "Only good, without total (and only total, without good), is an error: no observation, no marker and no result; the written number is drawn as written in small type in the Observed cell",
+   "width": 2027.917
   },
   {
    "fontKey": "sans",

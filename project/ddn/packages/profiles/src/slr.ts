@@ -22,8 +22,8 @@ export interface SlrRow {
     readonly target: number | undefined; readonly targetWritten: string;
     /** The goal word as written; `goalKnown` is true when it is atleast or atmost. */
     readonly goal: string; readonly goalKnown: boolean;
-    /** The observation used (observed, or good / total x 100), or undefined when none can be used; `observedWritten` holds what was written when it is not a number. */
-    readonly observation: number | undefined; readonly observedWritten: string;
+    /** The observation used (observed, or good / total x 100), or undefined when none can be used; `observedWritten`, `goodWritten` and `totalWritten` then hold what was written ('' when nothing), so that it can still be drawn as written. */
+    readonly observation: number | undefined; readonly observedWritten: string; readonly goodWritten: string; readonly totalWritten: string;
     /** True when the observation is computed from good and total (then good and total are numbers). */
     readonly computed: boolean; readonly good: number | undefined; readonly total: number | undefined;
     /** '' when the target, the goal or the observation is missing or unusable. */
@@ -75,8 +75,8 @@ export function computeSlr(inputs: readonly SlrInput[], review: unknown): SlrRes
         const off = observation === undefined || !range ? '' : r12(observation) < r12(range.min) ? 'low' : r12(observation) > r12(range.max) ? 'high' : '';
         const result = target === undefined || !goalKnown || observation === undefined ? '' : (goal === 'atleast' ? r12(observation) >= r12(target) : r12(observation) <= r12(target)) ? 'met' : 'missed';
         const margin = target === undefined || observation === undefined ? undefined : r12(r12(observation) - r12(target));
-        const text = (v: unknown, n: number | undefined) => n === undefined && given(v) ? String(v) : '';
-        return { key: s.key, number: i + 1, title: clean(s.title), id, service: clean(s.service), window: clean(s.window), measure: clean(s.measure), note: clean(s.note), unit: clean(s.unit) || (computed ? '%' : ''), target, targetWritten: text(s.target, target), goal, goalKnown, observation, observedWritten: text(s.observed, observed), computed, good: computed ? good : undefined, total: computed ? total : undefined, result, margin, range, off, scale: [s.target, s.observed, s.good, s.min, s.max].some(given) };
+        const text = (v: unknown, n: number | undefined) => n === undefined && given(v) ? String(v) : '', kept = (v: unknown) => observation === undefined && given(v) ? String(v) : '';
+        return { key: s.key, number: i + 1, title: clean(s.title), id, service: clean(s.service), window: clean(s.window), measure: clean(s.measure), note: clean(s.note), unit: clean(s.unit) || (computed ? '%' : ''), target, targetWritten: text(s.target, target), goal, goalKnown, observation, observedWritten: kept(s.observed), goodWritten: kept(s.good), totalWritten: kept(s.total), computed, good: computed ? good : undefined, total: computed ? total : undefined, result, margin, range, off, scale: [s.target, s.observed, s.good, s.min, s.max].some(given) };
     });
     if (!rows.length) issues.push({ code: 'DDN-SLR-EMPTY', message: 'No objective is written' });
     return { rows, met: rows.filter(r => r.result === 'met').length, missed: rows.filter(r => r.result === 'missed').length, issues };

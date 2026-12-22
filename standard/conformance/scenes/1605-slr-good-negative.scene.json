@@ -1,6 +1,6 @@
 {
  "case": "1605-slr-good-negative",
- "title": "A negative good number is an error: no observation, no result",
+ "title": "A negative good number is an error: no observation and no result; the written good and total are drawn as written",
  "rules": [
   "rendering-service-level-review"
  ],
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A negative good number is an error: no observation, no result",
+       "text": "A negative good number is an error: no observation and no result; the written good and total are drawn as written",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -603,6 +603,38 @@
        "style": {
         "font-size": 12,
         "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "good -5",
+       "x": 522,
+       "y": 199,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "total 43200",
+       "x": 522,
+       "y": 213,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.75
        }
       }
      ]

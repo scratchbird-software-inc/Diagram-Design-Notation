@@ -12815,7 +12815,7 @@
   },
   {
    "name": "1601-slr-observed-and-good",
-   "title": "An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the target and the written words are drawn",
+   "title": "An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the written numbers are drawn as written (the observed number in the Observed cell and under it good and total in small type, without the words computed from)",
    "rules": [
     "rendering-service-level-review"
    ],
@@ -12823,7 +12823,7 @@
   },
   {
    "name": "1602-slr-only-good",
-   "title": "Only good, without total, is an error: no observation and no result",
+   "title": "Only good, without total (and only total, without good), is an error: no observation, no marker and no result; the written number is drawn as written in small type in the Observed cell",
    "rules": [
     "rendering-service-level-review"
    ],
@@ -12831,7 +12831,7 @@
   },
   {
    "name": "1603-slr-total-zero",
-   "title": "A total of 0 is an error (the total must be greater than 0): no observation, no result",
+   "title": "A total of 0 is an error (the total must be greater than 0): no observation and no result; the written good and total are drawn as written",
    "rules": [
     "rendering-service-level-review"
    ],
@@ -12839,7 +12839,7 @@
   },
   {
    "name": "1604-slr-good-over-total",
-   "title": "A good number greater than the total is an error: no observation, no result",
+   "title": "A good number greater than the total is an error: no observation and no result; the written good and total are drawn as written",
    "rules": [
     "rendering-service-level-review"
    ],
@@ -12847,7 +12847,7 @@
   },
   {
    "name": "1605-slr-good-negative",
-   "title": "A negative good number is an error: no observation, no result",
+   "title": "A negative good number is an error: no observation and no result; the written good and total are drawn as written",
    "rules": [
     "rendering-service-level-review"
    ],
@@ -12871,7 +12871,7 @@
   },
   {
    "name": "1608-slr-goal-unknown",
-   "title": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): no symbol and no result",
+   "title": "A goal that is not atleast or atmost is an error (also AtLeast in capitals): the word is drawn as written in place of the symbol, and there is no result",
    "rules": [
     "rendering-service-level-review"
    ],

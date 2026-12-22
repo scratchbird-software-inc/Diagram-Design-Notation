@@ -127,6 +127,18 @@ test('DDN-SLR-GOOD, RANGE, WINDOW, DUPLICATE and EMPTY with the words of the bri
  const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['DDN-SLR-EMPTY']);
  assert.deepEqual(codes(await verify(view(OPT,...Array.from({length:30},(_,i)=>row('O'+i,{id:'S-'+i}))),'review')),[]);
 });
+test('a written number or goal word that cannot be used is still drawn as written',async()=>{
+ const drawn=async m=>(await all(view(OPT,row('A',m)))).join(' | ');
+ let t=await drawn({observed:99.95,good:43178,total:43200});for(const s of ['99.95','good 43178','total 43200'])assert.ok(t.includes(s),s);assert.ok(!t.includes('computed from'));
+ t=await drawn({observed:undefined,good:5});assert.ok(t.includes('good 5'));
+ t=await drawn({observed:undefined,total:7});assert.ok(t.includes('total 7'));
+ t=await drawn({observed:undefined,good:0,total:0});assert.ok(t.includes('good 0')&&t.includes('total 0'));
+ t=await drawn({observed:undefined,good:6,total:5});assert.ok(t.includes('good 6')&&t.includes('total 5'));
+ t=await drawn({observed:undefined,good:-3,total:5});assert.ok(t.includes('good -3')&&t.includes('total 5'));
+ t=await drawn({observed:undefined,good:'many',total:5});assert.ok(t.includes('good many'));
+ t=await drawn({goal:'above'});assert.ok(t.includes('above 99.9 %'));
+ t=await drawn({goal:'AtLeast',target:800,unit:'ms'});assert.ok(t.includes('AtLeast'));
+});
 test('all authored text is drawn and no penalty, credit, score or average statement appears',async()=>{
  const long='word '.repeat(60).trim();
  const t=await all(view({...OPT,slr_agreement:'The agreement, as written.',slr_note:'A note, as written.'},row('A',{service:long,measure:long,window:long,note:long,unit:'ms',observed:undefined,good:99,total:100})));
