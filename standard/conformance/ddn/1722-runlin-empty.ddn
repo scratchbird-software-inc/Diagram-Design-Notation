@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Orders export"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-orders"
+                note "The file the till system leaves each night."
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Customer list"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-customers"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "A record with no job is a warning: the band, the datasets under Datasets not used and the caption 0 jobs"
+        selection
+            include
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+        background
+            color "#ffffff"

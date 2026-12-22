@@ -1,0 +1,166 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "Load orders"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-load"
+                note "Reads the nightly export."
+
+element "conf::J2" as "object"
+    with
+        id "conf::J2"
+        title "Build daily sales"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-build"
+
+element "conf::J3" as "object"
+    with
+        id "conf::J3"
+        title "Publish report"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-publish"
+                note "Sends the report to the shop managers."
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Orders export"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-orders"
+                note "The file the till system leaves each night."
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Customer list"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-customers"
+
+element "conf::D3" as "object"
+    with
+        id "conf::D3"
+        title "Cleaned orders"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-clean"
+
+element "conf::D4" as "object"
+    with
+        id "conf::D4"
+        title "Daily sales table"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-sales"
+
+element "conf::D5" as "object"
+    with
+        id "conf::D5"
+        title "Customer segments"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-segments"
+
+element "conf::D6" as "object"
+    with
+        id "conf::D6"
+        title "Sales report"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-report"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "load-0101"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0101-a"
+                job "Load orders"
+                state "completed"
+                started "2026-01-01 01:00"
+                ended "2026-01-01 01:12"
+                inputs "Orders export"
+                outputs "Cleaned orders"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "load-0102"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0102-a"
+                job "Load orders"
+                state "failed"
+                started "2026-01-02 01:00"
+                ended "2026-01-02 01:03"
+                inputs "Orders export"
+
+element "conf::Q3" as "object"
+    with
+        id "conf::Q3"
+        title "build-0101"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0101-b"
+                job "Build daily sales"
+                state "completed"
+                started "2026-01-01 01:15"
+                ended "2026-01-01 01:48"
+                inputs "Cleaned orders; Customer list"
+                outputs "Daily sales table; Customer segments"
+                note "Segments are rebuilt each night."
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "No namespace: the band holds the record name only, with no Namespace heading"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::J2"
+                item
+                    id "conf::J3"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::D3"
+                item
+                    id "conf::D4"
+                item
+                    id "conf::D5"
+                item
+                    id "conf::D6"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::Q3"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+        background
+            color "#ffffff"

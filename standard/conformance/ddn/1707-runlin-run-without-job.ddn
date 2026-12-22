@@ -1,0 +1,115 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "Load orders"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-load"
+                note "Reads the nightly export."
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Orders export"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-orders"
+                note "The file the till system leaves each night."
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Customer list"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-customers"
+
+element "conf::D3" as "object"
+    with
+        id "conf::D3"
+        title "Cleaned orders"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-clean"
+
+element "conf::D4" as "object"
+    with
+        id "conf::D4"
+        title "Daily sales table"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-sales"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "load-0101"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0101-a"
+                job "Load orders"
+                state "completed"
+                started "2026-01-01 01:00"
+                ended "2026-01-01 01:12"
+                inputs "Orders export"
+                outputs "Cleaned orders"
+
+element "conf::Q7" as "object"
+    with
+        id "conf::Q7"
+        title "orphan-0001"
+        metadata
+            x_runlin
+                kind "run"
+                state "completed"
+                inputs "Cleaned orders"
+                outputs "Daily sales table"
+
+element "conf::Q8" as "object"
+    with
+        id "conf::Q8"
+        title "orphan-0002"
+        metadata
+            x_runlin
+                kind "run"
+                job "Nightly clean-up"
+                state "failed"
+                inputs "Orders export"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "A run that names no job, and a run whose job matches no job (the text is drawn as written), is a warning: both stand under the heading Runs without a job, after the job sections"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::D3"
+                item
+                    id "conf::D4"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q7"
+                item
+                    id "conf::Q8"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+        background
+            color "#ffffff"

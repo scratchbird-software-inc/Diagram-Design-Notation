@@ -1,0 +1,100 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "Load orders"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-load"
+                note "Reads the nightly export."
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Orders export"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-orders"
+                note "The file the till system leaves each night."
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Customer list"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-customers"
+
+element "conf::D3" as "object"
+    with
+        id "conf::D3"
+        title "Cleaned orders"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-clean"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "load-0101"
+        metadata
+            x_runlin
+                kind "run"
+                job "Load orders"
+                state "Completed"
+                inputs "Orders export"
+                outputs "Cleaned orders"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "load-0102"
+        metadata
+            x_runlin
+                kind "run"
+                job "Load orders"
+                state "finished"
+                inputs "Orders export"
+
+element "conf::Q3" as "object"
+    with
+        id "conf::Q3"
+        title "load-0103"
+        metadata
+            x_runlin
+                kind "run"
+                job "Load orders"
+                inputs "Orders export"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "A run state that is not running, completed, failed, aborted or unknown (also Completed with a capital) is an error: the word is drawn as written in a grey chip and the run is counted in no state; a run with no state is drawn as unknown and counted"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::D3"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::Q3"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+        background
+            color "#ffffff"

@@ -1,0 +1,337 @@
+version ddn-next-1
+
+element "conf::J1" as "object"
+    with
+        id "conf::J1"
+        title "Load orders"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-load"
+                note "Reads the nightly export."
+
+element "conf::J2" as "object"
+    with
+        id "conf::J2"
+        title "Build daily sales"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-build"
+
+element "conf::J3" as "object"
+    with
+        id "conf::J3"
+        title "Publish report"
+        metadata
+            x_runlin
+                kind "job"
+                id "job-publish"
+                note "Sends the report to the shop managers."
+
+element "conf::D1" as "object"
+    with
+        id "conf::D1"
+        title "Orders export"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-orders"
+                note "The file the till system leaves each night."
+
+element "conf::D2" as "object"
+    with
+        id "conf::D2"
+        title "Customer list"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-customers"
+
+element "conf::D3" as "object"
+    with
+        id "conf::D3"
+        title "Cleaned orders"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-clean"
+
+element "conf::D4" as "object"
+    with
+        id "conf::D4"
+        title "Daily sales table"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-sales"
+
+element "conf::D5" as "object"
+    with
+        id "conf::D5"
+        title "Customer segments"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-segments"
+
+element "conf::D6" as "object"
+    with
+        id "conf::D6"
+        title "Sales report"
+        metadata
+            x_runlin
+                kind "dataset"
+                id "ds-report"
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "load-0101"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0101-a"
+                job "Load orders"
+                state "completed"
+                started "2026-01-01 01:00"
+                ended "2026-01-01 01:12"
+                inputs "Orders export"
+                outputs "Cleaned orders"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "load-0102"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0102-a"
+                job "Load orders"
+                state "failed"
+                started "2026-01-02 01:00"
+                ended "2026-01-02 01:03"
+                inputs "Orders export"
+
+element "conf::Q3" as "object"
+    with
+        id "conf::Q3"
+        title "build-0101"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0101-b"
+                job "Build daily sales"
+                state "completed"
+                started "2026-01-01 01:15"
+                ended "2026-01-01 01:48"
+                inputs "Cleaned orders; Customer list"
+                outputs "Daily sales table; Customer segments"
+                note "Segments are rebuilt each night."
+
+element "conf::Q4" as "object"
+    with
+        id "conf::Q4"
+        title "build-0102"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0102-b"
+                job "Build daily sales"
+                state "running"
+                started "2026-01-02 02:00"
+                inputs "Cleaned orders"
+                outputs "Daily sales table"
+
+element "conf::Q5" as "object"
+    with
+        id "conf::Q5"
+        title "publish-0101"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0101-c"
+                job "job-publish"
+                state "aborted"
+                started "2026-01-01 06:00"
+                ended "2026-01-01 06:01"
+                inputs "Daily sales table"
+                outputs "Sales report"
+
+element "conf::Q6" as "object"
+    with
+        id "conf::Q6"
+        title "publish-0102"
+        metadata
+            x_runlin
+                kind "run"
+                id "run-0102-c"
+                job "Publish report"
+                state "unknown"
+                inputs "Daily sales table; Customer segments"
+                outputs "Sales report"
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Load started"
+        metadata
+            x_runlin
+                kind "event"
+                run "load-0101"
+                type "start"
+                time "2026-01-01 01:00"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Load finished"
+        metadata
+            x_runlin
+                kind "event"
+                run "load-0101"
+                type "complete"
+                time "2026-01-01 01:12"
+                note "Cleaned orders written."
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Source file missing"
+        metadata
+            x_runlin
+                kind "event"
+                run "load-0102"
+                type "fail"
+                time "2026-01-02 01:03"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Build started"
+        metadata
+            x_runlin
+                kind "event"
+                run "build-0101"
+                type "start"
+                time "2026-01-01 01:15"
+
+element "conf::E5" as "object"
+    with
+        id "conf::E5"
+        title "Build finished"
+        metadata
+            x_runlin
+                kind "event"
+                run "build-0101"
+                type "complete"
+                time "2026-01-01 01:48"
+
+element "conf::E6" as "object"
+    with
+        id "conf::E6"
+        title "Build is still working"
+        metadata
+            x_runlin
+                kind "event"
+                run "build-0102"
+                type "running"
+                time "2026-01-02 02:30"
+
+element "conf::E7" as "object"
+    with
+        id "conf::E7"
+        title "Stopped by the operator"
+        metadata
+            x_runlin
+                kind "event"
+                run "publish-0101"
+                type "abort"
+                time "2026-01-01 06:01"
+                note "Sent again by hand later."
+
+element "conf::E8" as "object"
+    with
+        id "conf::E8"
+        title "Waiting for the operator"
+        metadata
+            x_runlin
+                kind "event"
+                run "publish-0102"
+                type "other"
+                time "2026-01-02 06:00"
+
+element "conf::Q7" as "object"
+    with
+        id "conf::Q7"
+        title "load-0103"
+        metadata
+            x_runlin
+                kind "run"
+                job "Load orders"
+                state "failed"
+                inputs "Orders export; A file nobody listed"
+
+view "view" as "runlin.record@1"
+    with
+        id "view"
+        title "The record under the night theme: the band, the job strips, the dataset and run boxes, the chips (white chip, coloured outline and dot), the arrows and their filled heads, the dashed box of an unmatched dataset and the table keep their contrast"
+        selection
+            include
+                item
+                    id "conf::J1"
+                item
+                    id "conf::J2"
+                item
+                    id "conf::J3"
+                item
+                    id "conf::D1"
+                item
+                    id "conf::D2"
+                item
+                    id "conf::D3"
+                item
+                    id "conf::D4"
+                item
+                    id "conf::D5"
+                item
+                    id "conf::D6"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::Q3"
+                item
+                    id "conf::Q4"
+                item
+                    id "conf::Q5"
+                item
+                    id "conf::Q6"
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+                item
+                    id "conf::E5"
+                item
+                    id "conf::E6"
+                item
+                    id "conf::E7"
+                item
+                    id "conf::E8"
+                item
+                    id "conf::Q7"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+        style
+            theme "night"
+        background
+            color "#ffffff"
