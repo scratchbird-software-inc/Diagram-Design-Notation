@@ -29,7 +29,7 @@ element "conf::s2" as "object"
 view "view" as "slr.review@1"
     with
         id "view"
-        title "Only good, without total, is an error: no observation and no result"
+        title "Only good, without total (and only total, without good), is an error: no observation, no marker and no result; the written number is drawn as written in small type in the Observed cell"
         selection
             include
                 item

@@ -2965,20 +2965,20 @@ slView('slr-worked', 'The worked example of the chapter: three objectives, one c
 slView('slr-no-observation', 'An objective with a target and no observation is a warning: no observation, no marker, no result and no margin; the gauge shows the target tick; the caption counts the objective in n only', [
   SL_ROWS[1], slO('s9', 'Disk space is kept free.', { id: 'SLO-6', window: 'Calendar month', unit: '%', target: 20, goal: 'atleast' }),
 ]);
-slView('slr-observed-and-good', 'An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the target and the written words are drawn', [
+slView('slr-observed-and-good', 'An observed number written together with good and total is an error: the observation is not used, so there is no marker, no result and no margin; the written numbers are drawn as written (the observed number in the Observed cell and under it good and total in small type, without the words computed from)', [
   slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', observed: 99.95, good: 43178, total: 43200 }),
 ]);
-slView('slr-only-good', 'Only good, without total, is an error: no observation and no result', [
+slView('slr-only-good', 'Only good, without total (and only total, without good), is an error: no observation, no marker and no result; the written number is drawn as written in small type in the Observed cell', [
   slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', good: 43178 }),
   slO('s2', 'Orders are saved.', { id: 'SLO-2', window: 'Calendar month', target: 99, goal: 'atleast', total: 5000 }),
 ]);
-slView('slr-total-zero', 'A total of 0 is an error (the total must be greater than 0): no observation, no result', [
+slView('slr-total-zero', 'A total of 0 is an error (the total must be greater than 0): no observation and no result; the written good and total are drawn as written', [
   slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', good: 0, total: 0 }),
 ]);
-slView('slr-good-over-total', 'A good number greater than the total is an error: no observation, no result', [
+slView('slr-good-over-total', 'A good number greater than the total is an error: no observation and no result; the written good and total are drawn as written', [
   slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', good: 43300, total: 43200 }),
 ]);
-slView('slr-good-negative', 'A negative good number is an error: no observation, no result', [
+slView('slr-good-negative', 'A negative good number is an error: no observation and no result; the written good and total are drawn as written', [
   slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'atleast', good: -5, total: 43200 }),
 ]);
 slView('slr-target-not-number', 'A target that is not a finite number is an error: the text is drawn as written in the Target cell, with no symbol, no tick, no result and no margin; an observed that is not a number is drawn as written in the Observed cell', [
@@ -2988,7 +2988,7 @@ slView('slr-target-not-number', 'A target that is not a finite number is an erro
 slView('slr-no-goal', 'A target with no goal is a warning: the number is drawn with no symbol, there is no result, and the margin is still drawn (it needs only the target and the observation)', [
   slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, observed: 99.95, unit: '%' }),
 ]);
-slView('slr-goal-unknown', 'A goal that is not atleast or atmost is an error (also AtLeast in capitals): no symbol and no result', [
+slView('slr-goal-unknown', 'A goal that is not atleast or atmost is an error (also AtLeast in capitals): the word is drawn as written in place of the symbol, and there is no result', [
   slO('s1', 'The web shop is reachable.', { id: 'SLO-1', window: 'Calendar month', target: 99.9, goal: 'above', observed: 99.95, unit: '%' }),
   slO('s2', 'Pages answer quickly.', { id: 'SLO-2', window: 'Calendar month', target: 800, goal: 'AtLeast', observed: 742, unit: 'ms' }),
 ]);

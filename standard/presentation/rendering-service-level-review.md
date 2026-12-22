@@ -31,7 +31,7 @@ A number is **shown** with at most 4 decimals and trailing zeros removed (`42.12
 These are the only calculations. **Rounding.** Every number that is compared, and the computed percentage, is first rounded to 12 significant digits, so that `0.1 + 0.2` (which is 0.30000000000000004) is `0.3`.
 
 **The observation.** It is `observed` when that is written as a finite number; or, when `good` and `total` are written, **good / total x 100** (each rounded to 12 significant digits, the quotient times 100 rounded again), drawn with the words `computed from good / total`.
-**There is no observation** when anything about it is wrong: `observed` and `good` or `total` together, only one of `good` and `total`, a `good` or `total` or `observed` that is not a finite number, a negative `good`, a `total` that is not above 0, or a `good` above the `total`
+**There is no observation** (and no marker, no result and no margin; the written `observed`, `good` and `total` are still drawn as written, section 4) when anything about it is wrong: `observed` and `good` or `total` together, only one of `good` and `total`, a `good` or `total` or `observed` that is not a finite number, a negative `good`, a `total` that is not above 0, or a `good` above the `total`
 (each of these is an error). The **unit** is the written `unit`; a computed observation with no `unit` has the unit `%`; an observed number with no `unit` has none.
 
 **The result.** The **goal** is one of the words `atleast` and `atmost`. With a target, a goal and an observation: the result is `met` when the goal is `atleast` and `observation >= target`, or the goal is `atmost` and `observation <= target`; otherwise `missed`.
@@ -52,14 +52,14 @@ An objective with no result is counted only in `n`. There is no percentage of ob
 
 The table has the columns **No.**, **Objective**, **Window**, **Target**, **Observed**, **Gauge**, **Result**, **Margin** and **Note**, at least `44, 210, 120, 110, 140, 240, 100, 90, 180` wide. Each column is also at least `widest(heading, 11) + 12`.
 
-A **chip** (section 7) for a word is `whole(word, 11) + 26` wide. The **target text** is the symbol `>=` (goal `atleast`) or `<=` (goal `atmost`; no symbol for any other goal), a space, the target shown and, after a space, the unit; a target that is not a number is the text as written, with no symbol.
-The **observed text** is the observation shown, a space and the unit (or the text written, for an `observed` that is not a number). The **margin text** is the margin shown (section 3), a space and the unit. The **service line** is `Service: ` and the service, the **measure line** is `Measure: ` and the measure; each is left out when nothing is written.
+A **chip** (section 7) for a word is `whole(word, 11) + 26` wide. The **target text** is the symbol `>=` (goal `atleast`) or `<=` (goal `atmost`; for any other goal word the word as written, and nothing when no goal is written), a space, the target shown and, after a space, the unit; a target that is not a number is the text as written, with no symbol.
+The **observed text** is the observation shown, a space and the unit; when there is no observation it is the `observed` as written (a number or text, with no unit), or nothing when none is written. The **good line** is `good ` and the good number shown when the observation is computed, and, when there is no observation, `good ` and the `good` as written; the **total line** is the same with `total`; each is left out when nothing is written. The **margin text** is the margin shown (section 3), a space and the unit. The **service line** is `Service: ` and the service, the **measure line** is `Measure: ` and the measure; each is left out when nothing is written.
 
 - No.: `whole(count, 13) + 12`.
 - Objective: `widest(x, 13) + 12` for the identifier, `widest(x, 12) + 12` for the title and `widest(x, 11) + 12` for the service line and the measure line.
 - Window: `widest(x, 12) + 12`.
 - Target: `widest(target text, 12) + 12`.
-- Observed: `widest(observed text, 12) + 12`; when the observation is computed, also `whole(computed from good / total, 11) + 12` and `widest(x, 11) + 12` for the good line and the total line.
+- Observed: `widest(observed text, 12) + 12`; also `widest(x, 11) + 12` for the good line and the total line and, when the observation is computed, `whole(computed from good / total, 11) + 12`.
 - Gauge: `whole(label, 11) + 12` for every gauge label (section 7).
 - Result: the chip width of the word plus 12.
 - Margin: `widest(margin text, 12) + 12`. Note: `widest(x, 12) + 12`.
@@ -87,7 +87,7 @@ A row starts where the head (or the previous row) ended. Its nine cells are roun
 - No.: the number (13, bold 700; first baseline `6 + 13`).
 - Objective: the identifier (13, bold 700, 17 per line; first baseline `6 + 13`), then the title (12, 15 per line), then the service line and the measure line (11, opacity 0.75, 14 per line); each block starts where the one above ended.
 - Window, Target, Margin and Note: the text (12, 15 per line; first baseline `6 + 12`).
-- Observed: the observed text (12, 15 per line), then, when computed, `computed from good / total`, `good ` and the good number shown, and `total ` and the total number shown (11, opacity 0.75, 14 per line; the first baseline is `6 + 15 x observed lines + 11`).
+- Observed: the observed text (12, 15 per line), then, when computed, the words `computed from good / total`, then the good line and the total line (11, opacity 0.75, 14 per line; the first baseline is `6 + 15 x observed lines + 11`). The good and total lines are also drawn, without the words, when the numbers cannot be used.
 - Result: the chip, at (cell left + 6, row top + 6).
 - Gauge: below.
 
@@ -108,7 +108,7 @@ The colour of the outline and the dot is `met` `#16a34a` and `missed` `#dc2626`.
 
 The **gauge height** is `6 + 14 + 10 + 5 + 14 x labelLines + 6`; an objective with no gauge has none. A gauge with no observation has no filled part and no marker.
 
-The **row height** is the largest of 28, `12 + 17 x identifier lines + 15 x title lines + 14 x (service lines + measure lines)`, `12 + 15 x lines` for Window, Target, Margin and Note, `12 + 15 x observed lines + 14 x computed lines`, the gauge height and 32 when there is a chip (`12 + 20`).
+The **row height** is the largest of 28, `12 + 17 x identifier lines + 15 x title lines + 14 x (service lines + measure lines)`, `12 + 15 x lines` for Window, Target, Margin and Note, `12 + 15 x observed lines + 14 x (the lines of the words, the good line and the total line)`, the gauge height and 32 when there is a chip (`12 + 20`).
 
 ## 8. The caption and the notes
 

@@ -1,6 +1,6 @@
 {
  "case": "1602-slr-only-good",
- "title": "Only good, without total, is an error: no observation and no result",
+ "title": "Only good, without total (and only total, without good), is an error: no observation, no marker and no result; the written number is drawn as written in small type in the Observed cell",
  "rules": [
   "rendering-service-level-review"
  ],
@@ -11,7 +11,7 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 1298,
+    "width": 1974.168,
     "height": 434
    },
    "transform": [
@@ -28,7 +28,7 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 1298,
+      "width": 1974.168,
       "height": 434
      },
      "paint": {
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Only good, without total, is an error: no observation and no result",
+       "text": "Only good, without total (and only total, without good), is an error: no observation, no marker and no result; the written number is drawn as written in small type in the Observed cell",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,404H1278",
+     "d": "M20,404H1954.168",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -608,6 +608,22 @@
      ]
     },
     {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "good 43178",
+       "x": 522,
+       "y": 199,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.75
+       }
+      }
+     ]
+    },
+    {
      "kind": "path",
      "d": "M665,202H887Q890,202 890,205V209Q890,212 887,212H665Q662,212 662,209V205Q662,202 665,202Z",
      "paint": {
@@ -867,6 +883,22 @@
        "style": {
         "font-size": 12,
         "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "total 5000",
+       "x": 522,
+       "y": 268,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933",
+        "opacity": 0.75
        }
       }
      ]

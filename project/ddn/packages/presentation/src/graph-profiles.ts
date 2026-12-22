@@ -4217,9 +4217,9 @@ function slrReview(entries: readonly ProjectedRecord[], frame: Bounds, viewPrope
     const chip = (x: number, y: number, word: string): Primitive[] => { const colour = dot[word] ?? line_; return [rounded({ x, y, width: chipW(word), height: RCHIP_H }, '#ffffff', colour, 10, 1.5), oval({ x: x + 6, y: y + 6, width: 8, height: 8 }, colour, colour, 1), label(word, x + 18, y + 14, SMALL, ink, { 'font-weight': 700 })]; };
     type Row = (typeof rows)[number];
     const withUnit = (n: string, r: Row) => [n, r.unit].filter(Boolean).join(' ');
-    const targetText = (r: Row) => r.target === undefined ? r.targetWritten : [r.goal === 'atleast' ? '>=' : r.goal === 'atmost' ? '<=' : '', withUnit(monNumber(r.target), r)].filter(Boolean).join(' ');
+    const targetText = (r: Row) => r.target === undefined ? r.targetWritten : [r.goal === 'atleast' ? '>=' : r.goal === 'atmost' ? '<=' : r.goal, withUnit(monNumber(r.target), r)].filter(Boolean).join(' ');
     const observedText = (r: Row) => r.observation !== undefined ? withUnit(monNumber(r.observation), r) : r.observedWritten;
-    const COMPUTED = 'computed from good / total', goodText = (r: Row) => r.computed ? `good ${monNumber(r.good!)}` : '', totalText = (r: Row) => r.computed ? `total ${monNumber(r.total!)}` : '';
+    const COMPUTED = 'computed from good / total', goodText = (r: Row) => r.computed ? `good ${monNumber(r.good!)}` : r.goodWritten ? `good ${r.goodWritten}` : '', totalText = (r: Row) => r.computed ? `total ${monNumber(r.total!)}` : r.totalWritten ? `total ${r.totalWritten}` : '';
     const marginText = (r: Row) => r.margin === undefined ? '' : withUnit(slrMargin(r.margin), r);
     // The labels under a gauge: the minimum, the maximum, then the target. A label is centred under its tick (kept inside the bar's width); one for a target outside the range starts or ends at the bar and says (off scale).
     // Each label goes on the first line (from the top) where it keeps at least 6 from every label already there.
@@ -4286,7 +4286,7 @@ function slrReview(entries: readonly ProjectedRecord[], frame: Bounds, viewPrope
         const inner = (c: number) => colW[c]! - 2 * CELL_PAD, x = (c: number) => colX[c]! + CELL_PAD, p: Primitive[] = [];
         const idL = r.id ? wrap(r.id, inner(1), TITLE) : [], titleL = wrap(r.title, inner(1), TEXT), svcL = wrap(serviceText(r), inner(1), SMALL), msrL = wrap(measureText(r), inner(1), SMALL);
         const winL = wrap(r.window, inner(2), TEXT), tgtL = wrap(targetText(r), inner(3), TEXT), obsL = wrap(observedText(r), inner(4), TEXT), marL = wrap(marginText(r), inner(7), TEXT), noteL = wrap(r.note, inner(8), TEXT);
-        const compH = r.computed ? SMALL_LINE * (wrap(COMPUTED, inner(4), SMALL).length + wrap(goodText(r), inner(4), SMALL).length + wrap(totalText(r), inner(4), SMALL).length) : 0;
+        const compL = [...(r.computed ? wrap(COMPUTED, inner(4), SMALL) : []), ...wrap(goodText(r), inner(4), SMALL), ...wrap(totalText(r), inner(4), SMALL)], compH = SMALL_LINE * compL.length;
         const barW = inner(5), labels = r.scale ? placeLabels(r, barW) : [], rowsN = labels.length ? Math.max(...labels.map(l => l.row)) + 1 : 0;
         const gaugeH = r.scale ? CELL_PAD + MARK_ROW + BAR + 5 + SMALL_LINE * rowsN + CELL_PAD : 0;
         const height = Math.max(MIN_ROW, 2 * CELL_PAD + TITLE_LINE * idL.length + LINE * titleL.length + SMALL_LINE * (svcL.length + msrL.length), 2 * CELL_PAD + LINE * winL.length, 2 * CELL_PAD + LINE * tgtL.length, 2 * CELL_PAD + LINE * obsL.length + compH, gaugeH, 2 * CELL_PAD + (r.result ? RCHIP_H : 0), 2 * CELL_PAD + LINE * marL.length, 2 * CELL_PAD + LINE * noteL.length);
@@ -4300,7 +4300,7 @@ function slrReview(entries: readonly ProjectedRecord[], frame: Bounds, viewPrope
         winL.forEach((l, j) => p.push(label(l, x(2), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
         tgtL.forEach((l, j) => p.push(label(l, x(3), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
         obsL.forEach((l, j) => p.push(label(l, x(4), ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
-        if (r.computed) [...wrap(COMPUTED, inner(4), SMALL), ...wrap(goodText(r), inner(4), SMALL), ...wrap(totalText(r), inner(4), SMALL)].forEach((l, j) => p.push(label(l, x(4), ry + CELL_PAD + LINE * obsL.length + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        compL.forEach((l, j) => p.push(label(l, x(4), ry + CELL_PAD + LINE * obsL.length + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
         if (r.scale) {
             const barY = ry + CELL_PAD + MARK_ROW, bx = x(5), pos = (v: number) => bx + monFraction(v, r.range!) * barW;
             p.push(rounded({ x: bx, y: barY, width: barW, height: BAR }, '#ffffff', line_, 3, 1));
