@@ -5011,7 +5011,7 @@ function rbacRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
     const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, CHIP_H = 18, CHIP_GAP = 4, GRANT_GAP = 6;
     const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
     // The colour of the chip of each action: one mid-tone for each word (white chip, outline and dot or square in the colour), so that it is read on a light and on a dark surface; any other word has a grey chip.
-    const tone: Record<string, string> = { read: '#2563eb', write: '#d97706', delete: '#dc2626', admin: '#7c3aed', approve: '#16a34a', none: '#64748b' };
+    const tone: Record<string, string> = { read: '#3b82f6', write: '#d97706', delete: '#ef4444', admin: '#8b5cf6', approve: '#16a34a', none: '#64748b' };
     const wrap = (text: string, limit: number, size: number): string[] => {
         const lines: string[] = []; let current = '';
         for (const word of text.split(/\s+/).filter(Boolean)) {
