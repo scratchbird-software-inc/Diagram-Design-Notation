@@ -1,0 +1,115 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+
+element "conf::P2" as "object"
+    with
+        id "conf::P2"
+        title "Shop manager"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Concern 2"
+
+element "conf::P3" as "object"
+    with
+        id "conf::P3"
+        title "Bakers"
+        metadata
+            x_val
+                kind "stakeholder"
+
+element "conf::P4" as "object"
+    with
+        id "conf::P4"
+        title "Customers"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Concern 4"
+
+element "conf::P5" as "object"
+    with
+        id "conf::P5"
+        title "Delivery drivers"
+        metadata
+            x_val
+                kind "stakeholder"
+
+element "conf::P6" as "object"
+    with
+        id "conf::P6"
+        title "The cleaning team"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Concern 6"
+
+element "conf::P7" as "object"
+    with
+        id "conf::P7"
+        title "Accounts"
+        metadata
+            x_val
+                kind "stakeholder"
+
+element "conf::P8" as "object"
+    with
+        id "conf::P8"
+        title "The landlord"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Concern 8"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Take an order."
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "Counter staff; Shop manager; Bakers; Customers; Delivery drivers; The cleaning team; Accounts; The landlord"
+                criteria "Order saved"
+                met "Order saved"
+                observed "Seen."
+                result "passed"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "Eight stakeholders: the chips run left to right and a chip that would pass the right edge of the band starts a new line"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::P2"
+                item
+                    id "conf::P3"
+                item
+                    id "conf::P4"
+                item
+                    id "conf::P5"
+                item
+                    id "conf::P6"
+                item
+                    id "conf::P7"
+                item
+                    id "conf::P8"
+                item
+                    id "conf::S1"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+        background
+            color "#ffffff"

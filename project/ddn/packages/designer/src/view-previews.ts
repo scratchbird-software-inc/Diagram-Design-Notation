@@ -121,6 +121,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'chg.log@1': ['chg'],
     'slr.review@1': ['slr'],
     'sup.record@1': ['sup'],
+    'val.plan@1': ['val'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
@@ -499,6 +500,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'sup': {
             rect(2,2,36,10,colours[1]!,2);rect(44,2,36,10,colours[2]!,2);[18,32,46].forEach((y,k)=>{rect(2,y,78,10,colours[1]!,2);rect(6,y+3,22,4,muted,1);rect(34,y+2,16,6,colours[k===1?0:3]!,3);rect(60,y+2,6,6,colours[3]!,1);rect(69,y+2,6,6,k===0?colours[3]!:colours[1]!,1);});
+            break;
+        }
+        case 'val': {
+            rect(2,2,78,8,colours[1]!,2);[2,22,42,62].forEach((x,k)=>rect(x,14,16,7,colours[k%2?2:3]!,3));[28,40,52].forEach((y,k)=>{rect(4,y,5,5,colours[3]!,1);rect(12,y,18,5,muted,1);rect(36,y+1,5,3,colours[3]!,1);rect(44,y+1,5,3,k<2?colours[3]!:muted,1);rect(56,y,10,5,muted,1);rect(68,y,10,5,colours[[0,1,2][k]!]!,2);});
             break;
         }
         case 'slr': {

@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::P2" as "object"
+    with
+        id "conf::P2"
+        title "Antidisestablishmentarianism committee"
+        metadata
+            x_val
+                kind "stakeholder"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_val
+                kind "scenario"
+                id "S-Antidisestablishmentarianism-0042"
+                stakeholders "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards; Antidisestablishmentarianism committee; Somebody with a very long unmatched name that has to wrap"
+                criteria "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards; Short; Antidisestablishmentarianism-criterion"
+                met "Short; The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards; An unmatched met item that is long enough to wrap in its cell"
+                observed "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                result "inconclusive"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every column and in the chips (plan, intended use, note, stakeholder, concern, id, scenario, note, criteria, observed and result word) and a word wider than its column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::P2"
+                item
+                    id "conf::S1"
+        projection
+            options
+                val_plan "The packaging, pallet and label checks for the distribution centre, including the card terminals in the shops"
+                val_use "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                val_note "Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

@@ -34,6 +34,7 @@ import { computeAir } from './air.js';
 import { computeRrp } from './rrp.js';
 import { computePm } from './pm.js';
 import { computeSup } from './sup.js';
+import { computeVal } from './val.js';
 import { computeReq } from './req.js';
 import { computeChg } from './chg.js';
 import { computeMon } from './mon.js';
@@ -676,6 +677,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         // The record name and the two party names (warnings while drafting, errors in a review), an unknown or missing kind, an unknown status or agreed word (errors); a party text that matches neither party, a handoff from a party to itself, a commitment text that matches no commitment, a disputed commitment confirmed by both, a delivered or accepted commitment with no evidence, an id written twice and an empty record are warnings (the checks are in sup.ts). Nothing here executes a contract, handles payments, qualifies or ranks a supplier or says that anything is late.
         const o = object(getPath(view.record, 'projection.options'));
         const found = computeSup(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_sup')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.sup_record, buyer: o.sup_buyer, supplier: o.sup_supplier });
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.problems) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'val.plan@1') {
+        // The plan name and the intended use (warnings while drafting, errors in a review), an unknown or missing kind, an unknown result word and a stakeholder that no element has (errors); a scenario with no stakeholders or no criteria, a met item that matches no criterion, a passed scenario with a criterion not recorded as met or with no observation, a stakeholder named by no scenario, an id or a stakeholder title written twice and a plan with no scenario are warnings (the checks are in val.ts). Nothing here certifies fitness for use, decides that a scenario passed or judges how well the scenarios cover the intended use.
+        const o = object(getPath(view.record, 'projection.options'));
+        const found = computeVal(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_val')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { plan: o.val_plan, use: o.val_use });
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.problems) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

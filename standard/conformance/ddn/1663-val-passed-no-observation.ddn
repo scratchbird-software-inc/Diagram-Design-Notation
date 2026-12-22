@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs to take an order in under a minute."
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Take an order."
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "Counter staff"
+                criteria "Order saved"
+                met "Order saved"
+                result "passed"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Print a slip."
+        metadata
+            x_val
+                kind "scenario"
+                id "S2"
+                stakeholders "Counter staff"
+                criteria "Slip printed"
+                result "failed"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "A passed scenario with no observation is a warning: the Observed cell is empty; a failed scenario with no observation is not"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+        background
+            color "#ffffff"

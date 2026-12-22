@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs to take an order in under a minute."
+
+element "conf::P2" as "object"
+    with
+        id "conf::P2"
+        title "Shop manager"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs every order of the day listed at closing."
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Take an order."
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "  COUNTER staff ;shop MANAGER"
+                criteria "Order saved; Total shown"
+                met " order SAVED ;  total shown"
+                observed "Seen."
+                result "passed"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "Stakeholder and met texts that differ from the written ones only in capital letters or in spaces at both ends match (no diagnostic): the matched title is drawn as the stakeholder element wrote it"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::P2"
+                item
+                    id "conf::S1"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+        background
+            color "#ffffff"

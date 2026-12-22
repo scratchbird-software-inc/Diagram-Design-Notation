@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Quick"
+
+element "conf::P2" as "object"
+    with
+        id "conf::P2"
+        title "Customers"
+        metadata
+            x_val
+                kind "stakeholder"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Take an order"
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "Staff; Customers"
+                criteria "Saved; Total shown"
+                met "Saved; Total shown"
+                observed "Seen"
+                result "passed"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Print a slip"
+        metadata
+            x_val
+                kind "scenario"
+                id "S2"
+                stakeholders "Customers"
+                criteria "Number shown; Prints fast"
+                met "Number shown"
+                observed "Slow"
+                result "failed"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "The worked example of the chapter: two stakeholders and two scenarios (one passed with every criterion met, one failed with one of two criteria met), with the chips, the boxes, the ticks, the tallies and the caption"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::P2"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+        projection
+            options
+                val_plan "Demo"
+                val_use "Take orders"
+        background
+            color "#ffffff"

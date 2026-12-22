@@ -1,0 +1,88 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs to take an order in under a minute."
+
+element "conf::P2" as "object"
+    with
+        id "conf::P2"
+        title "Shop manager"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs every order of the day listed at closing."
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Take a three-item order while the queue is eight people long."
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "Counter staff; Customers"
+                criteria "Order saved in under a minute; Customer sees the total; No paper used"
+                met "Order saved in under a minute; Customer sees the total; No paper used"
+                observed "Timed at 48 seconds in the Monday rush. The total showed on the second screen."
+                result "passed"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Change an order after it was paid."
+        metadata
+            x_val
+                kind "scenario"
+                id "S2"
+                stakeholders "Counter staff; Shop manager"
+                criteria "Change is allowed before baking starts; Refund shown as a separate line"
+                met "Change is allowed before baking starts"
+                observed "The change worked. The refund line was missing."
+                result "failed"
+                note "Needs a second try after the fix."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the shop manager"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the band and the table (the widest block sets the position)"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::P2"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+                item
+                    id "conf::n1"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

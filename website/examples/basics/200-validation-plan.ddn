@@ -1,0 +1,97 @@
+version ddn-next-1
+
+view ValidationPlan as val.plan@1
+    with
+        id "counter-ordering"
+        title "Validation plan: counter ordering, spring release"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+    element P1 as object : Counter staff
+        with
+            metadata.x_val.kind "stakeholder"
+            metadata.x_val.concern "Needs to take an order in under a minute."
+    element P2 as object : Shop manager
+        with
+            metadata.x_val.kind "stakeholder"
+            metadata.x_val.concern "Needs every order of the day listed at closing."
+    element P3 as object : Bakers
+        with
+            metadata.x_val.kind "stakeholder"
+            metadata.x_val.concern "Needs tomorrow's quantities by product."
+    element P4 as object : Customers
+        with
+            metadata.x_val.kind "stakeholder"
+            metadata.x_val.concern "Must not wait while staff type."
+    element S1 as object : Take a three-item order while the queue is eight people long.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S1"
+            metadata.x_val.stakeholders "Counter staff; Customers"
+            metadata.x_val.criteria "Order saved in under a minute; Customer sees the total; No paper used"
+            metadata.x_val.met "Order saved in under a minute; Customer sees the total; No paper used"
+            metadata.x_val.observed "Timed at 48 seconds in the Monday rush. The total showed on the second screen."
+            metadata.x_val.result "passed"
+    element S2 as object : Change an order after it was paid.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S2"
+            metadata.x_val.stakeholders "Counter staff; Shop manager"
+            metadata.x_val.criteria "Change is allowed before baking starts; Refund shown as a separate line"
+            metadata.x_val.met "Change is allowed before baking starts"
+            metadata.x_val.observed "The change worked. The refund line was missing."
+            metadata.x_val.result "failed"
+            metadata.x_val.note "Needs a second try after the fix."
+    element S3 as object : List all orders at closing time.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S3"
+            metadata.x_val.stakeholders "Shop manager"
+            metadata.x_val.criteria "Every order of the day is listed; Totals match the till"
+            metadata.x_val.met "Every order of the day is listed"
+            metadata.x_val.observed "The list was complete. The totals have not been compared with the till yet."
+            metadata.x_val.result "inconclusive"
+    element S4 as object : Show tomorrow's quantities to the bakers.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S4"
+            metadata.x_val.stakeholders "Bakers; Shop manager"
+            metadata.x_val.criteria "Quantities are grouped by product; The list is ready by 18:00"
+            metadata.x_val.result "not run"
+    element S5 as object : Keep working when the shop wifi drops.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S5"
+            metadata.x_val.stakeholders "Counter staff"
+            metadata.x_val.criteria "Orders are kept on the tablet; Orders are sent when the wifi returns"
+            metadata.x_val.met "Orders are kept on the tablet; Orders are sent when the wifi returns"
+            metadata.x_val.observed "Wifi switched off for 10 minutes. All 6 orders arrived afterwards."
+            metadata.x_val.result "passed"
+    element S6 as object : Read an order back to a customer.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S6"
+            metadata.x_val.stakeholders "Customers; Counter staff"
+            metadata.x_val.criteria "The order is shown in large type"
+            metadata.x_val.met "The order is shown in large type"
+            metadata.x_val.observed "Read from two metres away."
+            metadata.x_val.result "passed"
+    element S7 as object : Print a pickup slip.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S7"
+            metadata.x_val.stakeholders "Customers"
+            metadata.x_val.criteria "Slip shows the order number; Slip prints in under 5 seconds"
+            metadata.x_val.met "Slip shows the order number"
+            metadata.x_val.observed "The number was shown. Printing took 9 seconds."
+            metadata.x_val.result "failed"
+    element S8 as object : Train a new person on the app.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S8"
+            metadata.x_val.stakeholders "Counter staff; Shop manager"
+            metadata.x_val.criteria "A new person takes an order after 15 minutes of training"
+            metadata.x_val.result "not run"
+            metadata.x_val.note "Planned for the next hire."
