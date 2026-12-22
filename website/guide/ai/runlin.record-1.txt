@@ -1,0 +1,41 @@
+DDN RECIPE runlin.record@1: Run lineage record
+USE FOR: Which jobs ran, what each run read and wrote, and what happened in each run?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Lineage as runlin.record@1
+    with
+        projection
+            options
+                runlin_record "Nightly sales"
+                runlin_namespace "warehouse"
+    element J1 as object : Load orders
+        with
+            metadata.x_runlin.kind "job"
+    element D1 as object : Orders export
+        with
+            metadata.x_runlin.kind "dataset"
+    element D2 as object : Cleaned orders
+        with
+            metadata.x_runlin.kind "dataset"
+    element R1 as object : load-0101
+        with
+            metadata.x_runlin.kind "run"
+            metadata.x_runlin.job "Load orders"
+            metadata.x_runlin.state "completed"
+            metadata.x_runlin.inputs "Orders export"
+            metadata.x_runlin.outputs "Cleaned orders"
+    element E1 as object : Load finished
+        with
+            metadata.x_runlin.kind "event"
+            metadata.x_runlin.run "load-0101"
+            metadata.x_runlin.type "complete"
+
+NOTES:
+- One `object` per job, dataset, run or event; `kind` is `job`, `dataset`, `run` or `event`. `runlin_record` is required.
+- A run's `job`, `inputs`, `outputs` (semicolon lists) and an event's `run` must equal a title or `id` (capitals and end spaces ignored).
+- `state`: `running`, `completed`, `failed`, `aborted`, `unknown`. Event `type`: `start`, `running`, `complete`, `fail`, `abort`, `other`.
+- It records only what was written: nothing runs or is checked. Optional: `started`, `ended`, `time`, `id`, `note`.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

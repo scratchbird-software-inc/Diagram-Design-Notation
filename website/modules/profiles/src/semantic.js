@@ -35,6 +35,7 @@ import { computePm } from './pm.js';
 import { computeSup } from './sup.js';
 import { computeVal } from './val.js';
 import { computeRbac } from './rbac.js';
+import { computeRunlin } from './runlin.js';
 import { computeReq } from './req.js';
 import { computeChg } from './chg.js';
 import { computeMon } from './mon.js';
@@ -996,6 +997,14 @@ export function completeProfileDiagnostics(view, records, review = false) {
         // The record name and a kind that is missing (warnings while drafting, errors in a review), an unknown kind, an unknown action word and an effect that is not allow or deny (errors); a grant that names no role or no resource of the record, an inherits title that matches no role, a role that inherits from itself or in a cycle, an allow and a deny for the same role, resource and action, two roles or two resources with the same title, a role with no holders, none written with another action and a record with no role are warnings (the checks are in rbac.ts). Nothing here evaluates or enforces access, resolves an inheritance or judges how powerful a role is.
         const o = object(getPath(view.record, 'projection.options'));
         const found = computeRbac(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_rbac')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.rbac_record, scope: o.rbac_scope });
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.problems)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'runlin.record@1') {
+        // The record name and a kind that is missing (warnings while drafting, errors in a review), an unknown kind, an unknown run state and an unknown event type (errors); a run that names no job or whose job matches none, an input or output that matches no dataset, an event that names no run or whose run matches none, a state that disagrees with the events, a dataset named by no run, a run with no inputs and outputs, two jobs, datasets or runs with the same title and a record with no job are warnings (the checks are in runlin.ts).
+        const o = object(getPath(view.record, 'projection.options'));
+        const found = computeRunlin(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_runlin')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.runlin_record, namespace: o.runlin_namespace });
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.problems)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
