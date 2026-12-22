@@ -1,0 +1,23 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing is written yet"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "A record with no entries is a warning: the band, three headings with the words none written and the caption 0 commitments, 0 issues, 0 handoffs: 0 confirmed by both (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

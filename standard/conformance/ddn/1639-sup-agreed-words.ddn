@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Both."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri"
+                status "open"
+                agreed "both"
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Buyer."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Kestrel Packaging"
+                due "Fri"
+                status "open"
+                agreed "buyer"
+
+element "conf::K3" as "object"
+    with
+        id "conf::K3"
+        title "Supplier."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K3"
+                party "Kestrel Packaging"
+                due "Fri"
+                status "open"
+                agreed "supplier"
+
+element "conf::K4" as "object"
+    with
+        id "conf::K4"
+        title "None."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K4"
+                party "Kestrel Packaging"
+                due "Fri"
+                status "open"
+                agreed "none"
+
+element "conf::K5" as "object"
+    with
+        id "conf::K5"
+        title "Missing."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K5"
+                party "Kestrel Packaging"
+                due "Fri"
+                status "open"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "The four agreed words one after the other (both, buyer, supplier, none) and a missing word: both ticked, the first ticked, the second ticked, neither, and neither with no word"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+                item
+                    id "conf::K3"
+                item
+                    id "conf::K4"
+                item
+                    id "conf::K5"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

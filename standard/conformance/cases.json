@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1623,
+ "count": 1652,
  "cases": [
   {
    "name": "001-card-short",
@@ -12996,6 +12996,238 @@
     "rendering-service-level-review"
    ],
    "items": 12
+  },
+  {
+   "name": "1624-sup-full",
+   "title": "A full record: the band with the record name, the two party boxes and the note, five commitments across all four statuses, four issues across all three statuses concerning commitments, four handoffs, all four agreed words with their ticks, the Concerns matches and the caption",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 22
+  },
+  {
+   "name": "1625-sup-worked",
+   "title": "The worked example of the chapter: two commitments (one accepted and confirmed by both, one open and confirmed by the supplier), one issue concerning the first (open, confirmed by the buyer) and one handoff of the second, with the numbers, the Concerns matches, the ticks and the caption",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1626-sup-no-commitments",
+   "title": "No commitments: the Commitments heading is drawn with the words none written, the other two sections are drawn as usual and the caption starts with 0 commitments",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1627-sup-no-issues",
+   "title": "No issues: the Issues heading is drawn with the words none written",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1628-sup-no-handoffs",
+   "title": "No handoffs: the Handoffs heading is drawn with the words none written",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1629-sup-concerns-missing",
+   "title": "An issue and a handoff that concern a commitment id nobody wrote are warnings: the Concerns cell holds the text as written, with no C number; an issue with no commitment text has an empty cell",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1630-sup-concerns-first",
+   "title": "Two commitments with the same id text (a warning): an issue that concerns that id is matched to the first, ignoring capital letters and spaces at both ends, and drawn as C1 followed by the id as written on the commitment",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1631-sup-party-case",
+   "title": "A party text that differs from the name only in capital letters or in spaces at both ends matches (no diagnostic) and is drawn as written",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1632-sup-party-unmatched",
+   "title": "A party, raised, from or to text that matches neither party is a warning: it is drawn as written",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1633-sup-from-equals-to",
+   "title": "A handoff whose from equals its to (ignoring capital letters and spaces at both ends) is a warning: it is drawn as written",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1634-sup-disputed-both",
+   "title": "A disputed commitment confirmed by both is a warning (disputed but confirmed by both): both boxes are ticked and the chip says disputed",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1635-sup-no-evidence",
+   "title": "A delivered or accepted commitment with no evidence is a warning: the Evidence cell is empty; an open commitment with no evidence is not",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1636-sup-status-commitment",
+   "title": "A commitment status that is not open, delivered, accepted or disputed (also Open with a capital, and resolved, which belongs to issues) is an error: the word is drawn as written in a grey chip and is not counted",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1637-sup-status-issue",
+   "title": "An issue status that is not open, resolved or withdrawn (delivered belongs to commitments) is an error: the word is drawn as written in a grey chip and is not counted",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1638-sup-status-missing",
+   "title": "A missing status is allowed: no chip is drawn and the entry is not counted in a status",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1639-sup-agreed-words",
+   "title": "The four agreed words one after the other (both, buyer, supplier, none) and a missing word: both ticked, the first ticked, the second ticked, neither, and neither with no word",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1640-sup-agreed-unknown",
+   "title": "An agreed word that is not both, buyer, supplier or none (also Both with a capital) is an error: the word is drawn as written and neither box is ticked",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1641-sup-kind-unknown",
+   "title": "A kind that is not commitment, issue or handoff is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1642-sup-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1643-sup-duplicate-ids",
+   "title": "Two commitments with the same id text and two issues with the same id text (compared ignoring capital letters and spaces at both ends) are warnings: all four are drawn; two handoffs with the same id are not a diagnostic",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1644-sup-no-record",
+   "title": "No record name is a warning while drafting and an error in a review: the band holds the two party boxes and the note only",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1645-sup-no-parties",
+   "title": "Missing party names are warnings while drafting and errors in a review: the two boxes are drawn with their labels Buyer and Supplier and no name; a party text then matches nothing and is a warning",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1646-sup-empty",
+   "title": "A record with no entries is a warning: the band, three headings with the words none written and the caption 0 commitments, 0 issues, 0 handoffs: 0 confirmed by both (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1647-sup-long-text",
+   "title": "Long text wraps at spaces in every column of the three tables (record, buyer, supplier, note, id, entry, note, party, due, status word, evidence, raised by, concerns, from, to, time and agreed word) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1648-sup-many-commitments",
+   "title": "Twelve commitments, all four statuses and all four agreed words: the table grows downward row by row, the numbers run C1 to C12 and the caption counts them",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 19
+  },
+  {
+   "name": "1649-sup-many-issues",
+   "title": "Eight issues across all three statuses, each concerning one of three commitments: the numbers run I1 to I8 and every Concerns cell holds a C number and the id",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 19
+  },
+  {
+   "name": "1650-sup-many-handoffs",
+   "title": "Eight handoffs in both directions, each concerning one of three commitments: the numbers run H1 to H8",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 19
+  },
+  {
+   "name": "1651-sup-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1652-sup-dark",
+   "title": "The record under the night theme: the band and the two party boxes, the chips (white chip, coloured outline and dot), the boxes B and S (a ticked box takes the accent of the theme and the tick, a filled shape, the surface colour), the empty boxes and the table cells keep their contrast",
+   "rules": [
+    "rendering-supplier-collaboration"
+   ],
+   "items": 22
   }
  ]
 }

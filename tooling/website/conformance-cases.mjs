@@ -3042,3 +3042,94 @@ slView('slr-long-text', 'Long text wraps at spaces in every column (review name,
 slView('slr-many', 'Fourteen objectives, goals both ways, computed and typed observations, met and missed: the table grows downward row by row and the caption counts all of them', Array.from({ length: 14 }, (_, i) => slO('s' + (i + 1), 'Objective number ' + (i + 1), { id: 'SLO-' + (100 + i), service: 'Service ' + (i % 4 + 1), window: i % 2 ? 'Quarter' : 'Month', measure: 'measure ' + (i + 1), unit: i % 3 === 0 ? 'ms' : '%', target: [99.9, 800, 0.5, 95, 250, 99][i % 6], goal: i % 3 === 0 || i % 6 === 2 ? 'atmost' : 'atleast', ...(i % 2 ? { good: 90 + i, total: 100 } : { observed: [99.95, 742, 0.62, 94.9, 301, 99.5][i % 6] }) })));
 slView('slr-note-element', 'A note element of the drawing stands to the right of the band and the table (the widest block sets the position)', [...SL_ROWS.slice(0, 2), el('n1', 'note', 'Reviewed with the service desk', { app: at(0, 0, 150, 60) })]);
 slView('slr-dark', 'The review under the night theme: the band, the chips (white chip, coloured outline and dot), the gauge bar, its filled part, the target tick (a filled shape) and the observation marker take colours that stay readable, and the table cells keep their contrast', SL_ROWS); theme('night');
+
+// 94. Supplier collaboration (rendering-supplier-collaboration): a header band with the record name, the two parties as two labelled boxes (Buyer and Supplier) and the note; three sections (Commitments, Issues, Handoffs), each with a heading and, when it has no entries, the words none written; each section is a table (No. as C1, I1 or H1, the entry with its identifier and note, the parties, the due date or time as written, the Concerns match, a status chip, the evidence and the Confirmed cell with the boxes B and S ticked from the agreed word); an element whose kind is missing or unknown is listed under a last heading; a caption gives the counts and how many entries are confirmed by both. Cases 1624 to 1651.
+const suC = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_sup: { kind: 'commitment', id, ...x } } } });
+const suI = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_sup: { kind: 'issue', id, ...x } } } });
+const suH = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_sup: { kind: 'handoff', id, ...x } } } });
+const SU_B = 'Northfield Foods', SU_S = 'Kestrel Packaging';
+const SU_OPT = { sup_record: 'Packaging supply, Q4 2026', sup_buyer: SU_B, sup_supplier: SU_S, sup_note: 'What each side wrote down. A tick only records that a side said it agrees.' };
+const suView = (slug, title, elements, options = SU_OPT) => add(slug, title, ['rendering-supplier-collaboration'], { profile: 'sup.record@1', elements, relations: [], view: { projection: { options } } });
+const SU_C = [
+  suC('K1', 'Deliver 20,000 printed cartons to the packing line.', { party: SU_S, due: 'Fri 9 Oct', status: 'accepted', evidence: 'Goods-in note GN-4471 and the count sheet.', agreed: 'both', note: 'Counted on arrival by the night shift.' }),
+  suC('K2', 'Hold the carton price for the whole quarter.', { party: SU_S, due: '31 Dec', status: 'open', agreed: 'supplier' }),
+  suC('K3', 'Send a sample of the new window carton for approval.', { party: SU_S, due: 'Mon 2 Nov', status: 'delivered', evidence: 'Sample box delivered to the design office, photo attached.', agreed: 'buyer' }),
+  suC('K4', 'Give 10 working days of notice before each order is due.', { party: SU_B, due: 'Each month', status: 'disputed', evidence: 'Email of 12 Oct and the supplier reply of 14 Oct.', agreed: 'none', note: 'Both sides read the wording differently.' }),
+  suC('K5', 'Collect empty pallets with each delivery.', { party: SU_S, due: 'Each delivery', status: 'open', agreed: 'none' }),
+];
+const SU_I = [
+  suI('Q1', 'Two cartons in each pallet were crushed.', { raised: SU_B, commitment: 'K1', status: 'resolved', evidence: 'Photo set P-12 and the credit request sent on 12 Oct.', agreed: 'both' }),
+  suI('Q2', 'The sample colour does not match the approved proof.', { raised: SU_B, commitment: 'K3', status: 'open', evidence: 'Proof PR-88 and the sample side by side.', agreed: 'buyer', note: 'Waiting for a second sample.' }),
+  suI('Q3', 'The price list shows a fuel charge that was not in the quote.', { raised: SU_B, commitment: 'K2', status: 'open', agreed: 'none' }),
+  suI('Q4', 'Pallet collection was asked for twice.', { raised: SU_S, commitment: 'K5', status: 'withdrawn', agreed: 'supplier', note: 'The second request was a mistake.' }),
+];
+const SU_H = [
+  suH('H1', 'The print proof for approval.', { from: SU_S, to: SU_B, time: 'Tue 6 Oct, 10:30', commitment: 'K3', evidence: 'Proof PR-88 sent by email.', agreed: 'both' }),
+  suH('H2', 'Cartons handed over at the dock.', { from: SU_S, to: SU_B, time: 'Fri 9 Oct, 06:15', commitment: 'K1', evidence: 'Goods-in note GN-4471.', agreed: 'both' }),
+  suH('H3', 'Signed sample approval returned.', { from: SU_B, to: SU_S, time: 'Thu 5 Nov', commitment: 'K3', agreed: 'buyer', note: 'Signature scan attached.' }),
+  suH('H4', 'Pallet collection list.', { from: SU_B, to: SU_S, time: 'Mon 12 Oct', commitment: 'K5', agreed: 'none' }),
+];
+const SU_ALL = [...SU_C, ...SU_I, ...SU_H];
+suView('sup-full', 'A full record: the band with the record name, the two party boxes and the note, five commitments across all four statuses, four issues across all three statuses concerning commitments, four handoffs, all four agreed words with their ticks, the Concerns matches and the caption', SU_ALL);
+suView('sup-worked', 'The worked example of the chapter: two commitments (one accepted and confirmed by both, one open and confirmed by the supplier), one issue concerning the first (open, confirmed by the buyer) and one handoff of the second, with the numbers, the Concerns matches, the ticks and the caption', [
+  suC('K1', 'Deliver the cartons', { party: 'Supplier Ltd', due: '9 Oct', status: 'accepted', evidence: 'Goods-in note', agreed: 'both' }),
+  suC('K2', 'Hold the price', { party: 'Supplier Ltd', due: '31 Dec', status: 'open', agreed: 'supplier' }),
+  suI('Q1', 'Crushed cartons', { raised: 'Buyer Co', commitment: 'K1', status: 'open', agreed: 'buyer' }),
+  suH('H1', 'Cartons at the dock', { from: 'Supplier Ltd', to: 'Buyer Co', time: '9 Oct', commitment: 'K2', agreed: 'none' }),
+], { sup_record: 'Demo', sup_buyer: 'Buyer Co', sup_supplier: 'Supplier Ltd' });
+suView('sup-no-commitments', 'No commitments: the Commitments heading is drawn with the words none written, the other two sections are drawn as usual and the caption starts with 0 commitments', [...SU_I.slice(0, 2), ...SU_H.slice(0, 2)]);
+suView('sup-no-issues', 'No issues: the Issues heading is drawn with the words none written', [...SU_C.slice(0, 3), ...SU_H.slice(0, 2)]);
+suView('sup-no-handoffs', 'No handoffs: the Handoffs heading is drawn with the words none written', [...SU_C.slice(0, 3), ...SU_I.slice(0, 2)]);
+suView('sup-concerns-missing', 'An issue and a handoff that concern a commitment id nobody wrote are warnings: the Concerns cell holds the text as written, with no C number; an issue with no commitment text has an empty cell', [
+  SU_C[0], suI('Q1', 'Two cartons were crushed.', { raised: SU_B, commitment: 'K99', status: 'open', agreed: 'none' }), suI('Q2', 'A question with no commitment.', { raised: SU_S, status: 'open', agreed: 'none' }), suH('H1', 'Handed over.', { from: SU_S, to: SU_B, time: 'Fri', commitment: 'PO 7731', agreed: 'none' }),
+]);
+suView('sup-concerns-first', 'Two commitments with the same id text (a warning): an issue that concerns that id is matched to the first, ignoring capital letters and spaces at both ends, and drawn as C1 followed by the id as written on the commitment', [
+  suC('K1', 'Deliver the cartons.', { party: SU_S, due: 'Fri', status: 'open', agreed: 'none' }), suC('K1b', 'Deliver the lids.', { id: ' k1 ', party: SU_S, due: 'Sat', status: 'open', agreed: 'none' }),
+  suI('Q1', 'Late.', { raised: SU_B, commitment: '  K1 ', status: 'open', agreed: 'none' }),
+]);
+suView('sup-party-case', 'A party text that differs from the name only in capital letters or in spaces at both ends matches (no diagnostic) and is drawn as written', [
+  suC('K1', 'Deliver the cartons.', { party: '  KESTREL packaging ', due: 'Fri', status: 'open', agreed: 'none' }), suI('Q1', 'Crushed.', { raised: 'northfield foods', commitment: 'k1', status: 'open', agreed: 'none' }), suH('H1', 'Handed over.', { from: ' kestrel PACKAGING', to: 'NORTHFIELD FOODS ', time: 'Fri', commitment: 'K1', agreed: 'none' }),
+]);
+suView('sup-party-unmatched', 'A party, raised, from or to text that matches neither party is a warning: it is drawn as written', [
+  suC('K1', 'Deliver the cartons.', { party: 'Somebody Else', due: 'Fri', status: 'open', agreed: 'none' }), suI('Q1', 'Crushed.', { raised: 'The warehouse', commitment: 'K1', status: 'open', agreed: 'none' }), suH('H1', 'Handed over.', { from: 'The haulier', to: SU_B, time: 'Fri', commitment: 'K1', agreed: 'none' }),
+]);
+suView('sup-from-equals-to', 'A handoff whose from equals its to (ignoring capital letters and spaces at both ends) is a warning: it is drawn as written', [SU_C[0], suH('H1', 'Moved between sites.', { from: SU_S, to: ' kestrel packaging', time: 'Fri', commitment: 'K1', agreed: 'none' })]);
+suView('sup-disputed-both', 'A disputed commitment confirmed by both is a warning (disputed but confirmed by both): both boxes are ticked and the chip says disputed', [suC('K1', 'Give 10 working days of notice.', { party: SU_B, due: 'Each month', status: 'disputed', evidence: 'Email of 12 Oct.', agreed: 'both' }), SU_C[1]]);
+suView('sup-no-evidence', 'A delivered or accepted commitment with no evidence is a warning: the Evidence cell is empty; an open commitment with no evidence is not', [suC('K1', 'Deliver the cartons.', { party: SU_S, due: 'Fri', status: 'delivered', agreed: 'none' }), suC('K2', 'Hold the price.', { party: SU_S, due: 'Dec', status: 'accepted', agreed: 'both' }), suC('K3', 'Send a sample.', { party: SU_S, due: 'Nov', status: 'open', agreed: 'none' })]);
+suView('sup-status-commitment', 'A commitment status that is not open, delivered, accepted or disputed (also Open with a capital, and resolved, which belongs to issues) is an error: the word is drawn as written in a grey chip and is not counted', [
+  suC('K1', 'Deliver the cartons.', { party: SU_S, due: 'Fri', status: 'done', agreed: 'none' }), suC('K2', 'Hold the price.', { party: SU_S, due: 'Dec', status: 'Open', agreed: 'none' }), suC('K3', 'Send a sample.', { party: SU_S, due: 'Nov', status: 'resolved', agreed: 'none' }), SU_C[4],
+]);
+suView('sup-status-issue', 'An issue status that is not open, resolved or withdrawn (delivered belongs to commitments) is an error: the word is drawn as written in a grey chip and is not counted', [
+  SU_C[1], suI('Q1', 'Crushed.', { raised: SU_B, commitment: 'K2', status: 'delivered', agreed: 'none' }), suI('Q2', 'Late.', { raised: SU_B, commitment: 'K2', status: 'closed', agreed: 'none' }), suI('Q3', 'Wrong colour.', { raised: SU_B, commitment: 'K2', status: 'withdrawn', agreed: 'none' }),
+]);
+suView('sup-status-missing', 'A missing status is allowed: no chip is drawn and the entry is not counted in a status', [suC('K1', 'Deliver the cartons.', { party: SU_S, due: 'Fri', agreed: 'both' }), suI('Q1', 'Crushed.', { raised: SU_B, commitment: 'K1', agreed: 'none' })]);
+suView('sup-agreed-words', 'The four agreed words one after the other (both, buyer, supplier, none) and a missing word: both ticked, the first ticked, the second ticked, neither, and neither with no word', [
+  suC('K1', 'Both.', { party: SU_S, due: 'Fri', status: 'open', agreed: 'both' }), suC('K2', 'Buyer.', { party: SU_S, due: 'Fri', status: 'open', agreed: 'buyer' }), suC('K3', 'Supplier.', { party: SU_S, due: 'Fri', status: 'open', agreed: 'supplier' }), suC('K4', 'None.', { party: SU_S, due: 'Fri', status: 'open', agreed: 'none' }), suC('K5', 'Missing.', { party: SU_S, due: 'Fri', status: 'open' }),
+]);
+suView('sup-agreed-unknown', 'An agreed word that is not both, buyer, supplier or none (also Both with a capital) is an error: the word is drawn as written and neither box is ticked', [
+  suC('K1', 'Deliver the cartons.', { party: SU_S, due: 'Fri', status: 'open', agreed: 'Both' }), suC('K2', 'Hold the price.', { party: SU_S, due: 'Dec', status: 'open', agreed: 'yes' }), suI('Q1', 'Crushed.', { raised: SU_B, commitment: 'K1', status: 'open', agreed: 'buyer and supplier' }),
+]);
+suView('sup-kind-unknown', 'A kind that is not commitment, issue or handoff is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted', [
+  SU_C[0], SU_I[0], el('x1', 'object', 'A payment of 4,000', { def: { metadata: { x_sup: { kind: 'payment', id: 'P1' } } } }),
+]);
+suView('sup-kind-missing', 'An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted', [SU_C[0], SU_H[0], el('x1', 'object', 'Something nobody classified')]);
+suView('sup-duplicate-ids', 'Two commitments with the same id text and two issues with the same id text (compared ignoring capital letters and spaces at both ends) are warnings: all four are drawn; two handoffs with the same id are not a diagnostic', [
+  suC('K1', 'Deliver the cartons.', { party: SU_S, due: 'Fri', status: 'open', agreed: 'none' }), suC('K1b', 'Deliver the lids.', { id: ' k1', party: SU_S, due: 'Sat', status: 'open', agreed: 'none' }),
+  suI('Q1', 'Crushed.', { raised: SU_B, commitment: 'K1', status: 'open', agreed: 'none' }), suI('Q1b', 'Dented.', { id: 'q1 ', raised: SU_B, commitment: 'K1', status: 'open', agreed: 'none' }),
+  suH('H1', 'Handed over.', { from: SU_S, to: SU_B, time: 'Fri', commitment: 'K1', agreed: 'none' }), suH('H1b', 'Handed over again.', { id: 'H1', from: SU_S, to: SU_B, time: 'Sat', commitment: 'K1', agreed: 'none' }),
+]);
+suView('sup-no-record', 'No record name is a warning while drafting and an error in a review: the band holds the two party boxes and the note only', SU_ALL.slice(0, 3), { sup_buyer: SU_B, sup_supplier: SU_S, sup_note: 'Draft, not yet named.' });
+suView('sup-no-parties', 'Missing party names are warnings while drafting and errors in a review: the two boxes are drawn with their labels Buyer and Supplier and no name; a party text then matches nothing and is a warning', SU_ALL.slice(0, 3), { sup_record: 'Packaging supply, Q4 2026' });
+suView('sup-empty', 'A record with no entries is a warning: the band, three headings with the words none written and the caption 0 commitments, 0 issues, 0 handoffs: 0 confirmed by both (the only element is a note, which is unavoidable because a picture needs one element to belong to)', [el('n1', 'note', 'Nothing is written yet')]);
+const SU_LONG = 'The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards';
+suView('sup-long-text', 'Long text wraps at spaces in every column of the three tables (record, buyer, supplier, note, id, entry, note, party, due, status word, evidence, raised by, concerns, from, to, time and agreed word) and a word wider than its column widens the column; rows grow and nothing is cut', [
+  suC('K1', SU_LONG, { id: 'K-Antidisestablishmentarianism-0042', party: SU_LONG, due: SU_LONG, status: 'accepted', evidence: SU_LONG, agreed: 'both', note: SU_LONG }),
+  suI('Q1', SU_LONG, { id: 'Q-Antidisestablishmentarianism-0043', raised: SU_LONG, commitment: 'K-Antidisestablishmentarianism-0042', status: 'open', evidence: SU_LONG, agreed: 'buyer', note: SU_LONG }),
+  suI('Q2', 'Concerns a long text that matches nothing.', { raised: SU_B, commitment: SU_LONG, status: 'resolved', agreed: 'Antidisestablishmentarianism' }),
+  suH('H1', SU_LONG, { from: SU_LONG, to: SU_LONG, time: SU_LONG, commitment: 'K-Antidisestablishmentarianism-0042', evidence: SU_LONG, agreed: 'supplier', note: SU_LONG }),
+], { sup_record: 'The packaging, pallet and label supply for the distribution centre, including the card terminals in the shops', sup_buyer: 'The regional distribution company of the northern group, including its shops', sup_supplier: 'Antidisestablishmentarianism Packaging and Pallet Wrapping Company Limited', sup_note: 'Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band.' });
+suView('sup-many-commitments', 'Twelve commitments, all four statuses and all four agreed words: the table grows downward row by row, the numbers run C1 to C12 and the caption counts them', Array.from({ length: 12 }, (_, i) => suC('K' + (i + 1), 'Commitment number ' + (i + 1), { party: i % 2 ? SU_B : SU_S, due: 'Week ' + (i + 1), status: ['open', 'delivered', 'accepted', 'disputed'][i % 4], evidence: i % 4 === 1 || i % 4 === 2 ? 'Evidence ' + (i + 1) : undefined, agreed: ['both', 'buyer', 'supplier', 'none'][(i + (i >> 2)) % 4] })));
+suView('sup-many-issues', 'Eight issues across all three statuses, each concerning one of three commitments: the numbers run I1 to I8 and every Concerns cell holds a C number and the id', [...SU_C.slice(0, 3), ...Array.from({ length: 8 }, (_, i) => suI('Q' + (i + 1), 'Issue number ' + (i + 1), { raised: i % 2 ? SU_S : SU_B, commitment: 'K' + (i % 3 + 1), status: ['open', 'resolved', 'withdrawn'][i % 3], evidence: i % 2 ? 'Evidence ' + (i + 1) : undefined, agreed: ['both', 'buyer', 'supplier', 'none'][i % 4] }))]);
+suView('sup-many-handoffs', 'Eight handoffs in both directions, each concerning one of three commitments: the numbers run H1 to H8', [...SU_C.slice(0, 3), ...Array.from({ length: 8 }, (_, i) => suH('H' + (i + 1), 'Handoff number ' + (i + 1), { from: i % 2 ? SU_B : SU_S, to: i % 2 ? SU_S : SU_B, time: 'Day ' + (i + 1), commitment: 'K' + (i % 3 + 1), evidence: i % 3 ? 'Note ' + (i + 1) : undefined, agreed: ['both', 'buyer', 'supplier', 'none'][i % 4] }))]);
+suView('sup-note-element', 'A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)', [...SU_ALL.slice(0, 2), SU_I[0], el('n1', 'note', 'Reviewed with the purchasing team', { app: at(0, 0, 150, 60) })]);
+suView('sup-dark', 'The record under the night theme: the band and the two party boxes, the chips (white chip, coloured outline and dot), the boxes B and S (a ticked box takes the accent of the theme and the tick, a filled shape, the surface colour), the empty boxes and the table cells keep their contrast', SU_ALL); theme('night');

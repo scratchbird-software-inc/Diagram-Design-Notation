@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver 20,000 printed cartons to the packing line."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri 9 Oct"
+                status "accepted"
+                evidence "Goods-in note GN-4471 and the count sheet."
+                agreed "both"
+                note "Counted on arrival by the night shift."
+
+element "conf::H1" as "object"
+    with
+        id "conf::H1"
+        title "Moved between sites."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H1"
+                from "Kestrel Packaging"
+                to " kestrel packaging"
+                time "Fri"
+                commitment "K1"
+                agreed "none"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "A handoff whose from equals its to (ignoring capital letters and spaces at both ends) is a warning: it is drawn as written"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::H1"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

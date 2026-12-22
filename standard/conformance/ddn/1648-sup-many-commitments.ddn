@@ -1,0 +1,202 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Commitment number 1"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Week 1"
+                status "open"
+                agreed "both"
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Commitment number 2"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Northfield Foods"
+                due "Week 2"
+                status "delivered"
+                evidence "Evidence 2"
+                agreed "buyer"
+
+element "conf::K3" as "object"
+    with
+        id "conf::K3"
+        title "Commitment number 3"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K3"
+                party "Kestrel Packaging"
+                due "Week 3"
+                status "accepted"
+                evidence "Evidence 3"
+                agreed "supplier"
+
+element "conf::K4" as "object"
+    with
+        id "conf::K4"
+        title "Commitment number 4"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K4"
+                party "Northfield Foods"
+                due "Week 4"
+                status "disputed"
+                agreed "none"
+
+element "conf::K5" as "object"
+    with
+        id "conf::K5"
+        title "Commitment number 5"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K5"
+                party "Kestrel Packaging"
+                due "Week 5"
+                status "open"
+                agreed "buyer"
+
+element "conf::K6" as "object"
+    with
+        id "conf::K6"
+        title "Commitment number 6"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K6"
+                party "Northfield Foods"
+                due "Week 6"
+                status "delivered"
+                evidence "Evidence 6"
+                agreed "supplier"
+
+element "conf::K7" as "object"
+    with
+        id "conf::K7"
+        title "Commitment number 7"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K7"
+                party "Kestrel Packaging"
+                due "Week 7"
+                status "accepted"
+                evidence "Evidence 7"
+                agreed "none"
+
+element "conf::K8" as "object"
+    with
+        id "conf::K8"
+        title "Commitment number 8"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K8"
+                party "Northfield Foods"
+                due "Week 8"
+                status "disputed"
+                agreed "both"
+
+element "conf::K9" as "object"
+    with
+        id "conf::K9"
+        title "Commitment number 9"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K9"
+                party "Kestrel Packaging"
+                due "Week 9"
+                status "open"
+                agreed "supplier"
+
+element "conf::K10" as "object"
+    with
+        id "conf::K10"
+        title "Commitment number 10"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K10"
+                party "Northfield Foods"
+                due "Week 10"
+                status "delivered"
+                evidence "Evidence 10"
+                agreed "none"
+
+element "conf::K11" as "object"
+    with
+        id "conf::K11"
+        title "Commitment number 11"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K11"
+                party "Kestrel Packaging"
+                due "Week 11"
+                status "accepted"
+                evidence "Evidence 11"
+                agreed "both"
+
+element "conf::K12" as "object"
+    with
+        id "conf::K12"
+        title "Commitment number 12"
+        metadata
+            x_sup
+                kind "commitment"
+                id "K12"
+                party "Northfield Foods"
+                due "Week 12"
+                status "disputed"
+                agreed "buyer"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "Twelve commitments, all four statuses and all four agreed words: the table grows downward row by row, the numbers run C1 to C12 and the caption counts them"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+                item
+                    id "conf::K3"
+                item
+                    id "conf::K4"
+                item
+                    id "conf::K5"
+                item
+                    id "conf::K6"
+                item
+                    id "conf::K7"
+                item
+                    id "conf::K8"
+                item
+                    id "conf::K9"
+                item
+                    id "conf::K10"
+                item
+                    id "conf::K11"
+                item
+                    id "conf::K12"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

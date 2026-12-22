@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver 20,000 printed cartons to the packing line."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri 9 Oct"
+                status "accepted"
+                evidence "Goods-in note GN-4471 and the count sheet."
+                agreed "both"
+                note "Counted on arrival by the night shift."
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Two cartons in each pallet were crushed."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q1"
+                raised "Northfield Foods"
+                commitment "K1"
+                status "resolved"
+                evidence "Photo set P-12 and the credit request sent on 12 Oct."
+                agreed "both"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "A payment of 4,000"
+        metadata
+            x_sup
+                kind "payment"
+                id "P1"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "A kind that is not commitment, issue or handoff is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::x1"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

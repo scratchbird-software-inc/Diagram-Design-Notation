@@ -2544,6 +2544,18 @@
       "name": "Service-level review",
       "summary": "Compares each service-level target with a supplied or computed observation, met or missed.",
       "third": "sketch"
+    },
+    {
+      "id": "sup.record@1",
+      "title": "Packaging supply, Q4 2026",
+      "entry": "examples/basics/199-supplier-collaboration.ddn",
+      "view": "packaging-supply",
+      "svg": "gallery/profiles/sup-record-1.svg",
+      "description": "sup.record@1: the commitments a buyer and a supplier made, the issues raised, the handoffs between them, the evidence and who has confirmed each entry.",
+      "audience": "proc",
+      "name": "Supplier collaboration",
+      "summary": "Shows what a buyer and a supplier promised, raised and handed over, and who confirmed.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9259,13 +9271,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-198-service-level-review.ddn.svg"
+    },
+    {
+      "id": "examples-basics-199-supplier-collaboration.ddn",
+      "entry": "examples/basics/199-supplier-collaboration.ddn",
+      "title": "Packaging supply, Q4 2026",
+      "views": [
+        {
+          "id": "packaging-supply",
+          "title": "Packaging supply, Q4 2026",
+          "profile": "sup.record@1",
+          "elements": 13,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-199-supplier-collaboration.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 212,
+    "profiles": 213,
     "sheets": 9,
-    "entries": 252,
-    "views": 564,
+    "entries": 253,
+    "views": 565,
     "audiences": 7
   },
   "audiences": [

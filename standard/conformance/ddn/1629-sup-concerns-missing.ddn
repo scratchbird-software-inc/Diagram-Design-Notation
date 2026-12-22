@@ -1,0 +1,78 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver 20,000 printed cartons to the packing line."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri 9 Oct"
+                status "accepted"
+                evidence "Goods-in note GN-4471 and the count sheet."
+                agreed "both"
+                note "Counted on arrival by the night shift."
+
+element "conf::Q1" as "object"
+    with
+        id "conf::Q1"
+        title "Two cartons were crushed."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q1"
+                raised "Northfield Foods"
+                commitment "K99"
+                status "open"
+                agreed "none"
+
+element "conf::Q2" as "object"
+    with
+        id "conf::Q2"
+        title "A question with no commitment."
+        metadata
+            x_sup
+                kind "issue"
+                id "Q2"
+                raised "Kestrel Packaging"
+                status "open"
+                agreed "none"
+
+element "conf::H1" as "object"
+    with
+        id "conf::H1"
+        title "Handed over."
+        metadata
+            x_sup
+                kind "handoff"
+                id "H1"
+                from "Kestrel Packaging"
+                to "Northfield Foods"
+                time "Fri"
+                commitment "PO 7731"
+                agreed "none"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "An issue and a handoff that concern a commitment id nobody wrote are warnings: the Concerns cell holds the text as written, with no C number; an issue with no commitment text has an empty cell"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::Q1"
+                item
+                    id "conf::Q2"
+                item
+                    id "conf::H1"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"

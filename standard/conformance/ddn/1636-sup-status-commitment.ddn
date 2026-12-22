@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::K1" as "object"
+    with
+        id "conf::K1"
+        title "Deliver the cartons."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K1"
+                party "Kestrel Packaging"
+                due "Fri"
+                status "done"
+                agreed "none"
+
+element "conf::K2" as "object"
+    with
+        id "conf::K2"
+        title "Hold the price."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K2"
+                party "Kestrel Packaging"
+                due "Dec"
+                status "Open"
+                agreed "none"
+
+element "conf::K3" as "object"
+    with
+        id "conf::K3"
+        title "Send a sample."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K3"
+                party "Kestrel Packaging"
+                due "Nov"
+                status "resolved"
+                agreed "none"
+
+element "conf::K5" as "object"
+    with
+        id "conf::K5"
+        title "Collect empty pallets with each delivery."
+        metadata
+            x_sup
+                kind "commitment"
+                id "K5"
+                party "Kestrel Packaging"
+                due "Each delivery"
+                status "open"
+                agreed "none"
+
+view "view" as "sup.record@1"
+    with
+        id "view"
+        title "A commitment status that is not open, delivered, accepted or disputed (also Open with a capital, and resolved, which belongs to issues) is an error: the word is drawn as written in a grey chip and is not counted"
+        selection
+            include
+                item
+                    id "conf::K1"
+                item
+                    id "conf::K2"
+                item
+                    id "conf::K3"
+                item
+                    id "conf::K5"
+        projection
+            options
+                sup_record "Packaging supply, Q4 2026"
+                sup_buyer "Northfield Foods"
+                sup_supplier "Kestrel Packaging"
+                sup_note "What each side wrote down. A tick only records that a side said it agrees."
+        background
+            color "#ffffff"
