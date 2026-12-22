@@ -1,0 +1,123 @@
+version ddn-next-1
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "Counter staff"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-counter"
+                holders "Ana; Ben"
+                note "Works the till and the order screen."
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title "Shop manager"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-manager"
+                holders "Chidi"
+                inherits "Counter staff"
+
+element "conf::R3" as "object"
+    with
+        id "conf::R3"
+        title "Baker"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-baker"
+                holders "Dara; Eli; Farah"
+
+element "conf::R4" as "object"
+    with
+        id "conf::R4"
+        title "Accountant"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-accounts"
+                holders "Gus (outside firm)"
+                note "Visits on Fridays."
+
+element "conf::R5" as "object"
+    with
+        id "conf::R5"
+        title "Owner"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-owner"
+                holders "Hana"
+                inherits "Shop manager; Accountant"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Orders"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-orders"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Price list"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-prices"
+                note "The prices shown on the screen."
+
+element "conf::S3" as "object"
+    with
+        id "conf::S3"
+        title "Till reports"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-tills"
+
+element "conf::S4" as "object"
+    with
+        id "conf::S4"
+        title "Recipes"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-recipes"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "No record name is a warning while drafting and an error in a review: the band holds the scope and the note only"
+        selection
+            include
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::R3"
+                item
+                    id "conf::R4"
+                item
+                    id "conf::R5"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+                item
+                    id "conf::S3"
+                item
+                    id "conf::S4"
+        projection
+            options
+                rbac_scope "The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops."
+                rbac_note "Draft, not yet named."
+        background
+            color "#ffffff"

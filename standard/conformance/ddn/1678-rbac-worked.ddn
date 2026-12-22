@@ -1,0 +1,98 @@
+version ddn-next-1
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "Staff"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Ana; Ben"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title "Manager"
+        metadata
+            x_rbac
+                kind "role"
+                holders "Chidi"
+                inherits "staff"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Orders"
+        metadata
+            x_rbac
+                kind "resource"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Prices"
+        metadata
+            x_rbac
+                kind "resource"
+                id "p"
+
+element "conf::G1" as "object"
+    with
+        id "conf::G1"
+        title "Take orders"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Staff"
+                resource "Orders"
+                actions "read; write"
+
+element "conf::G2" as "object"
+    with
+        id "conf::G2"
+        title "No price changes"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Staff"
+                resource "Prices"
+                actions "write"
+                effect "deny"
+
+element "conf::G3" as "object"
+    with
+        id "conf::G3"
+        title "Approve refunds"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Manager"
+                resource "Orders"
+                actions "approve"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "The worked example of the chapter: two roles (one inheriting from the other), two resources and three grants (one deny), with the roles list, the matrix cells, the chips, the square and the caption"
+        selection
+            include
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+                item
+                    id "conf::G1"
+                item
+                    id "conf::G2"
+                item
+                    id "conf::G3"
+        projection
+            options
+                rbac_record "Demo"
+                rbac_scope "Shop"
+        background
+            color "#ffffff"

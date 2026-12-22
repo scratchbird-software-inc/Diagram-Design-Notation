@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "Counter staff"
+        metadata
+            x_rbac
+                kind "role"
+                id "role-counter"
+                holders "Ana; Ben"
+                note "Works the till and the order screen."
+
+element "conf::R9" as "object"
+    with
+        id "conf::R9"
+        title "Night watch"
+        metadata
+            x_rbac
+                kind "role"
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Orders"
+        metadata
+            x_rbac
+                kind "resource"
+                id "res-orders"
+
+element "conf::G1" as "object"
+    with
+        id "conf::G1"
+        title "Take and change orders"
+        metadata
+            x_rbac
+                kind "grant"
+                role "Counter staff"
+                resource "Orders"
+                actions "read; write"
+
+view "view" as "rbac.record@1"
+    with
+        id "view"
+        title "A role with no holders is a warning: the Holders cell is empty"
+        selection
+            include
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R9"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::G1"
+        projection
+            options
+                rbac_record "Bakery shop systems, roles and access"
+                rbac_scope "The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops."
+                rbac_note "What the owner wrote down. Nothing here checks, grants or enforces access, and an inherited role is shown, never worked out."
+        background
+            color "#ffffff"
