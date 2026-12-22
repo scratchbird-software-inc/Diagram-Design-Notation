@@ -1,0 +1,143 @@
+version ddn-next-1
+
+view NightlyPipeline as runlin.record@1
+    with
+        id "nightly-pipeline"
+        title "Run lineage record: the nightly sales pipeline"
+        projection
+            options
+                runlin_record "Nightly sales pipeline"
+                runlin_namespace "sales-warehouse / nightly"
+                runlin_note "What the team wrote down about two nights. Nothing here runs the jobs or checks that a run really read or wrote what is listed."
+    element J1 as object : Load orders
+        with
+            metadata.x_runlin.kind "job"
+            metadata.x_runlin.id "job-load"
+            metadata.x_runlin.note "Reads the nightly export."
+    element J2 as object : Build daily sales
+        with
+            metadata.x_runlin.kind "job"
+            metadata.x_runlin.id "job-build"
+    element J3 as object : Publish report
+        with
+            metadata.x_runlin.kind "job"
+            metadata.x_runlin.id "job-publish"
+            metadata.x_runlin.note "Sends the report to the shop managers."
+    element D1 as object : Orders export
+        with
+            metadata.x_runlin.kind "dataset"
+            metadata.x_runlin.id "ds-orders"
+            metadata.x_runlin.note "The file the till system leaves each night."
+    element D2 as object : Customer list
+        with
+            metadata.x_runlin.kind "dataset"
+            metadata.x_runlin.id "ds-customers"
+    element D3 as object : Cleaned orders
+        with
+            metadata.x_runlin.kind "dataset"
+            metadata.x_runlin.id "ds-clean"
+    element D4 as object : Daily sales table
+        with
+            metadata.x_runlin.kind "dataset"
+            metadata.x_runlin.id "ds-sales"
+    element D5 as object : Customer segments
+        with
+            metadata.x_runlin.kind "dataset"
+            metadata.x_runlin.id "ds-segments"
+    element D6 as object : Sales report
+        with
+            metadata.x_runlin.kind "dataset"
+            metadata.x_runlin.id "ds-report"
+    element Q1 as object : load-0101
+        with
+            metadata.x_runlin.kind "run"
+            metadata.x_runlin.id "run-0101-a"
+            metadata.x_runlin.job "Load orders"
+            metadata.x_runlin.state "completed"
+            metadata.x_runlin.started "2026-01-01 01:00"
+            metadata.x_runlin.ended "2026-01-01 01:12"
+            metadata.x_runlin.inputs "Orders export"
+            metadata.x_runlin.outputs "Cleaned orders"
+    element Q2 as object : load-0102
+        with
+            metadata.x_runlin.kind "run"
+            metadata.x_runlin.id "run-0102-a"
+            metadata.x_runlin.job "Load orders"
+            metadata.x_runlin.state "failed"
+            metadata.x_runlin.started "2026-01-02 01:00"
+            metadata.x_runlin.ended "2026-01-02 01:03"
+            metadata.x_runlin.inputs "Orders export"
+    element Q3 as object : build-0101
+        with
+            metadata.x_runlin.kind "run"
+            metadata.x_runlin.id "run-0101-b"
+            metadata.x_runlin.job "Build daily sales"
+            metadata.x_runlin.state "completed"
+            metadata.x_runlin.started "2026-01-01 01:15"
+            metadata.x_runlin.ended "2026-01-01 01:48"
+            metadata.x_runlin.inputs "Cleaned orders; Customer list"
+            metadata.x_runlin.outputs "Daily sales table; Customer segments"
+            metadata.x_runlin.note "Segments are rebuilt each night."
+    element Q4 as object : build-0102
+        with
+            metadata.x_runlin.kind "run"
+            metadata.x_runlin.id "run-0102-b"
+            metadata.x_runlin.job "Build daily sales"
+            metadata.x_runlin.state "running"
+            metadata.x_runlin.started "2026-01-02 02:00"
+            metadata.x_runlin.inputs "Cleaned orders"
+            metadata.x_runlin.outputs "Daily sales table"
+    element Q5 as object : publish-0101
+        with
+            metadata.x_runlin.kind "run"
+            metadata.x_runlin.id "run-0101-c"
+            metadata.x_runlin.job "job-publish"
+            metadata.x_runlin.state "aborted"
+            metadata.x_runlin.started "2026-01-01 06:00"
+            metadata.x_runlin.ended "2026-01-01 06:01"
+            metadata.x_runlin.inputs "Daily sales table"
+            metadata.x_runlin.outputs "Sales report"
+    element E1 as object : Load started
+        with
+            metadata.x_runlin.kind "event"
+            metadata.x_runlin.run "load-0101"
+            metadata.x_runlin.type "start"
+            metadata.x_runlin.time "2026-01-01 01:00"
+    element E2 as object : Load finished
+        with
+            metadata.x_runlin.kind "event"
+            metadata.x_runlin.run "load-0101"
+            metadata.x_runlin.type "complete"
+            metadata.x_runlin.time "2026-01-01 01:12"
+            metadata.x_runlin.note "Cleaned orders written."
+    element E3 as object : Source file missing
+        with
+            metadata.x_runlin.kind "event"
+            metadata.x_runlin.run "load-0102"
+            metadata.x_runlin.type "fail"
+            metadata.x_runlin.time "2026-01-02 01:03"
+    element E4 as object : Build started
+        with
+            metadata.x_runlin.kind "event"
+            metadata.x_runlin.run "build-0101"
+            metadata.x_runlin.type "start"
+            metadata.x_runlin.time "2026-01-01 01:15"
+    element E5 as object : Build finished
+        with
+            metadata.x_runlin.kind "event"
+            metadata.x_runlin.run "build-0101"
+            metadata.x_runlin.type "complete"
+            metadata.x_runlin.time "2026-01-01 01:48"
+    element E6 as object : Build is still working
+        with
+            metadata.x_runlin.kind "event"
+            metadata.x_runlin.run "build-0102"
+            metadata.x_runlin.type "running"
+            metadata.x_runlin.time "2026-01-02 02:30"
+    element E7 as object : Stopped by the operator
+        with
+            metadata.x_runlin.kind "event"
+            metadata.x_runlin.run "publish-0101"
+            metadata.x_runlin.type "abort"
+            metadata.x_runlin.time "2026-01-01 06:01"
+            metadata.x_runlin.note "Sent again by hand later."

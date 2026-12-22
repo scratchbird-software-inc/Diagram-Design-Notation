@@ -35,6 +35,7 @@ import { computePm, pmCaption } from '../../profiles/src/pm.js';
 import { computeSup, supCaption } from '../../profiles/src/sup.js';
 import { computeVal, valCaption } from '../../profiles/src/val.js';
 import { computeRbac, rbacCaption } from '../../profiles/src/rbac.js';
+import { computeRunlin, runlinCaption } from '../../profiles/src/runlin.js';
 import { computeReq, reqCaption } from '../../profiles/src/req.js';
 import { computeChg, chgCaption } from '../../profiles/src/chg.js';
 import { computeMon, monCaption, monFraction, monNumber } from '../../profiles/src/mon.js';
@@ -5162,6 +5163,191 @@ function rbacRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
     return out;
 }
 /**
+ * runlin.record@1 (catalogue C091): one run lineage record. A header band holds the name of the record, the word Namespace with the namespace as written, and the note. For each job in the order written stands a section: the job strip (J1, the title,
+ * the id and the note) and under it one row for each run of that job in the order written. A row has three columns joined by arrows: on the left one dataset box for each matched input in the order written, in the middle the run box (R1, the run label, the id,
+ * a chip with the state, the start and end as written, the note), on the right one dataset box for each matched output. A dataset used by several runs is drawn once for each use. An input or output that matches no dataset is drawn as the text as written in
+ * a box with a dashed outline. A job with no runs has the words no runs written. Runs that name no job (or whose job matches none) stand under the heading Runs without a job, with the job text as written; datasets named by no run stand under the heading
+ * Datasets not used; the events stand in a table (No., Run, Type, Time, Event). An arrow is a straight line with a filled arrowhead. A caption gives the counts. The matches, the numbers, the caption and the checks come from computeRunlin (the rules are
+ * in RUNLIN-RULES.md); the record only writes down what the author wrote: nothing here schedules, runs or captures anything or checks that a run really read or wrote what is listed. Every number is a fixed constant or the label estimate
+ * (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-run-lineage.md. Boxes and rows grow to hold every word. Notes stand to the right.
+ */
+function runlinRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const result = computeRunlin(objects.map(n => { const x = object(metadata(n.definition.record, 'x_runlin')); return { ...x, key: key(n), title: titleOf(n.definition.record) }; }), { record: options.runlin_record, namespace: options.runlin_namespace });
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', note = trimmed(options.runlin_note), record = result.record, namespace = result.namespace;
+    const PAD = 12, BOX_PAD = 8, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, ROW_GAP = 12, BOX_GAP = 8, CHIP_H = 18, ARROW_GAP = 56, HEAD_LEN = 10, HEAD_HALF = 5, DS_MIN = 150, RUN_MIN = 240;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8', slate = '#64748b';
+    // The colour of the chip of each state and of each event type: one mid-tone for each word (white chip, outline and dot in the colour); any other word has a grey chip.
+    const tone: Record<string, string> = { running: '#2563eb', completed: '#16a34a', failed: '#dc2626', aborted: '#d97706', unknown: slate, start: '#2563eb', complete: '#16a34a', fail: '#dc2626', abort: '#d97706', other: slate };
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const chipW = (word: string) => whole(word, SMALL) + 26, need = (w: number) => w + 2 * CELL_PAD, r2 = (v: number) => Math.round(v * 100) / 100;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const left = frame.x + 32, top = frame.y + 64, { jobs, datasets, runs, events } = result;
+    const chip = (word: string, x: number, y: number): Primitive[] => [rounded({ x, y, width: chipW(word), height: CHIP_H }, '#ffffff', tone[word] ?? line_, 9, 1.5), oval({ x: x + 6, y: y + 5, width: 8, height: 8 }, tone[word] ?? line_, tone[word] ?? line_, 1), label(word, x + 18, y + 13, SMALL, ink, { 'font-weight': 700 })];
+    // The widths of the columns of a run row: dataset boxes (the dataset texts, the written texts of an input or output that matches nothing), the run box (what a run holds and its chip).
+    const useTexts = runs.flatMap(r => [...r.inputs, ...r.outputs].filter(u => u.at < 0).map(u => u.text));
+    const dsW = Math.max(DS_MIN, 2 * BOX_PAD + Math.max(0, ...datasets.flatMap(d => [widest(d.title, TEXT), widest(d.id, SMALL), widest(d.note, SMALL), whole('D' + d.number, SMALL)]), ...useTexts.map(t => widest(t, TEXT))));
+    const jobText = (r: (typeof runs)[number]) => r.jobAt < 0 && r.job ? 'job: ' + r.job : '', startText = (r: (typeof runs)[number]) => r.started ? 'started: ' + r.started : '', endText = (r: (typeof runs)[number]) => r.ended ? 'ended: ' + r.ended : '';
+    const runW = Math.max(RUN_MIN, 2 * BOX_PAD + Math.max(0, ...runs.flatMap(r => [widest(r.title, TEXT), widest(r.id, SMALL), widest(r.note, SMALL), widest(jobText(r), SMALL), widest(startText(r), SMALL), widest(endText(r), SMALL), chipW(r.state), whole('R' + r.number, SMALL)])));
+    const runX = left + dsW + ARROW_GAP, outX = runX + runW + ARROW_GAP, rowW = outX + dsW - left;
+    // The event table: the widths of the columns; the last column takes what the band has left.
+    const eHeads = ['No.', 'Run', 'Type', 'Time', 'Event'], runName = (e: (typeof events)[number]) => e.runAt >= 0 ? `R${runs[e.runAt]!.number} ${runs[e.runAt]!.title}` : e.run || 'no run written';
+    const eW = [Math.max(44, need(whole('E' + events.length, TITLE))), Math.max(200, need(Math.max(0, ...events.map(e => widest(runName(e), TEXT))))), Math.max(90, need(Math.max(0, ...events.map(e => chipW(e.type))))), Math.max(140, need(Math.max(0, ...events.map(e => widest(e.time, TEXT)))))];
+    const eMin = eW.reduce((a, b) => a + b, 0) + Math.max(260, need(Math.max(0, ...events.map(e => Math.max(widest(e.title, TEXT), widest(e.note, SMALL))))));
+    const bandW = Math.max(rowW, eMin, 360, widest(record, 16) + 2 * PAD, widest(namespace, TITLE) + 2 * PAD, widest(note, SMALL) + 2 * PAD), bandText = bandW - 2 * PAD;
+    eW.push(bandW - eW.reduce((a, b) => a + b, 0));
+    const eX = eW.map((_, c) => left + eW.slice(0, c).reduce((a, b) => a + b, 0));
+    const recLines = record ? wrap(record, bandText, 16) : [], nsLines = namespace ? wrap(namespace, bandText, TITLE) : [], noteLines = note ? wrap(note, bandText, SMALL) : [];
+    let y = top, end = top;
+    // The header band: the record name, the namespace under a small heading, then the note.
+    if (recLines.length || nsLines.length || noteLines.length) {
+        const parts = [recLines.length ? 20 * recLines.length : 0, nsLines.length ? SMALL_LINE + TITLE_LINE * nsLines.length : 0, SMALL_LINE * noteLines.length].filter(h => h > 0);
+        const height = CARD_PAD + parts.reduce((a, b) => a + b, 0) + 4 * Math.max(0, parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        recLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 }))); by += recLines.length ? 20 * recLines.length + 4 : 0;
+        if (nsLines.length) { prims.push(label('Namespace', left + PAD, by + SMALL, SMALL, ink, { 'font-weight': 700 })); by += SMALL_LINE; nsLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink))); by += TITLE_LINE * nsLines.length + 4; }
+        noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        out.push(mark(owner, view, 'runlin-band', b, prims, [record ? 'Record: ' + record : '', namespace ? 'Namespace: ' + namespace : '', note].filter(Boolean).join('. ')));
+        end = top + height; y = end + BLOCK_GAP;
+    }
+    const heading = (text: string, id: string) => { out.push(mark(owner, view, id, { x: left, y, width: bandW, height: SMALL_LINE }, [label(text, left, y + SMALL, SMALL, ink, { 'font-weight': 700 })], text)); y += SMALL_LINE + 4; };
+    // A dataset box (a copy for each use): the number, the title, the id and the note; a text that matches no dataset is the text as written in a box with a dashed outline.
+    const dsBox = (u: { text: string; at: number }) => {
+        const w = dsW - 2 * BOX_PAD, d = u.at >= 0 ? datasets[u.at]! : undefined, t = wrap(d ? d.title : u.text, w, TEXT), i = d ? wrap(d.id, w, SMALL) : [], n = d ? wrap(d.note, w, SMALL) : [];
+        const height = 2 * BOX_PAD + (d ? SMALL_LINE : 0) + LINE * t.length + SMALL_LINE * (i.length + n.length);
+        return { height, draw: (x: number, by: number): Primitive[] => {
+            const p: Primitive[] = [d ? rounded({ x, y: by, width: dsW, height }, '#f1f5f9', line_, 6, 1.5) : rounded({ x, y: by, width: dsW, height }, '#ffffff', slate, 6, 1.5, '4 3')];
+            let ty = by + BOX_PAD;
+            if (d) { p.push(label('D' + d.number, x + BOX_PAD, ty + SMALL, SMALL, ink, { 'font-weight': 700 })); ty += SMALL_LINE; }
+            t.forEach((l, j) => p.push(label(l, x + BOX_PAD, ty + TEXT + LINE * j, TEXT, ink, { 'font-weight': d ? 600 : 400 }))); ty += LINE * t.length;
+            i.forEach((l, j) => p.push(label(l, x + BOX_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 }))); ty += SMALL_LINE * i.length;
+            n.forEach((l, j) => p.push(label(l, x + BOX_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            return p;
+        } };
+    };
+    // A straight arrow from a to the tip z: the line stops at the base of the head, the head is a filled triangle (10 long, 5 to each side).
+    const arrow = (a: [number, number], z: [number, number]): Primitive[] => {
+        const len = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1, ux = (z[0] - a[0]) / len, uy = (z[1] - a[1]) / len, base: [number, number] = [r2(z[0] - HEAD_LEN * ux), r2(z[1] - HEAD_LEN * uy)];
+        return [line(a, base, slate, 1.5), polygon([z, [r2(base[0] - HEAD_HALF * uy), r2(base[1] + HEAD_HALF * ux)], [r2(base[0] + HEAD_HALF * uy), r2(base[1] - HEAD_HALF * ux)]], slate, slate, 1)];
+    };
+    // One row for a run: the input boxes (a stack, centred on the row), the run box (the whole height of the row), the output boxes; the arrows end at the run box 1/(2n), 3/(2n), ... of its height from the top.
+    const runRow = (r: (typeof runs)[number], ry: number) => {
+        const w = runW - 2 * BOX_PAD, t = wrap(r.title, w, TEXT), idL = wrap(r.id, w, SMALL), jobL = wrap(jobText(r), w, SMALL), stL = wrap(startText(r), w, SMALL), enL = wrap(endText(r), w, SMALL), noteL = wrap(r.note, w, SMALL);
+        const runH = 2 * BOX_PAD + SMALL_LINE + LINE * t.length + SMALL_LINE * idL.length + 4 + CHIP_H + 4 + SMALL_LINE * (jobL.length + stL.length + enL.length + noteL.length);
+        const ins = r.inputs.map(dsBox), outs = r.outputs.map(dsBox), stack = (l: { height: number }[]) => l.reduce((s, b) => s + b.height, 0) + BOX_GAP * Math.max(0, l.length - 1);
+        const height = Math.max(runH, stack(ins), stack(outs)), p: Primitive[] = [];
+        const side = (list: typeof ins, x: number, toRun: boolean) => {
+            let cy = ry + Math.round((height - stack(list)) / 2);
+            list.forEach((b, k) => {
+                p.push(...b.draw(x, cy));
+                const mid = cy + b.height / 2, at = Math.round(ry + height * (2 * k + 1) / (2 * list.length));
+                p.push(...(toRun ? arrow([x + dsW, mid], [runX, at]) : arrow([runX + runW, at], [x, mid])));
+                cy += b.height + BOX_GAP;
+            });
+        };
+        side(ins, left, true); side(outs, outX, false);
+        p.push(rounded({ x: runX, y: ry, width: runW, height }, '#ffffff', blue, 8, 1.5));
+        let ty = ry + BOX_PAD;
+        p.push(label('R' + r.number, runX + BOX_PAD, ty + SMALL, SMALL, ink, { 'font-weight': 700 })); ty += SMALL_LINE;
+        t.forEach((l, j) => p.push(label(l, runX + BOX_PAD, ty + TEXT + LINE * j, TEXT, ink, { 'font-weight': 600 }))); ty += LINE * t.length;
+        idL.forEach((l, j) => p.push(label(l, runX + BOX_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 }))); ty += SMALL_LINE * idL.length + 4;
+        p.push(...chip(r.state, runX + BOX_PAD, ty)); ty += CHIP_H + 4;
+        for (const lines of [jobL, stL, enL]) { lines.forEach((l, j) => p.push(label(l, runX + BOX_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink))); ty += SMALL_LINE * lines.length; }
+        noteL.forEach((l, j) => p.push(label(l, runX + BOX_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        const names = (list: readonly { text: string }[]) => list.map(u => u.text).join(', ') || 'none';
+        const e = byKey.get(r.key), description = `Run R${r.number}: ${r.title}, ${r.state}; inputs: ${names(r.inputs)}; outputs: ${names(r.outputs)}`, b = { x: left, y: ry, width: rowW, height };
+        out.push(e ? changed(e, b, p, description) : mark(owner, view, 'runlin-run-' + r.number, b, p, description));
+        return height;
+    };
+    const rows = (list: typeof runs) => { list.forEach((r, k) => { y += runRow(r, y) + (k < list.length - 1 ? ROW_GAP : 0); }); end = y; y += BLOCK_GAP; };
+    // The job sections, in the order written: the job strip, then one row for each run of the job (or the words no runs written).
+    jobs.forEach((j, ji) => {
+        const w = bandW - 2 * PAD, t = wrap(j.title, w, TITLE), idL = wrap(j.id, w, SMALL), noteL = wrap(j.note, w, SMALL), height = 2 * CARD_PAD + SMALL_LINE + TITLE_LINE * t.length + SMALL_LINE * (idL.length + noteL.length), b = { x: left, y, width: bandW, height };
+        const p: Primitive[] = [rounded(b, '#dbeafe', blue, 8, 1.5), label('J' + j.number, left + PAD, y + CARD_PAD + SMALL, SMALL, ink, { 'font-weight': 700 })];
+        let ty = y + CARD_PAD + SMALL_LINE;
+        t.forEach((l, k) => p.push(label(l, left + PAD, ty + TITLE + TITLE_LINE * k, TITLE, ink, { 'font-weight': 700 }))); ty += TITLE_LINE * t.length;
+        idL.forEach((l, k) => p.push(label(l, left + PAD, ty + SMALL + SMALL_LINE * k, SMALL, ink, { opacity: .75 }))); ty += SMALL_LINE * idL.length;
+        noteL.forEach((l, k) => p.push(label(l, left + PAD, ty + SMALL + SMALL_LINE * k, SMALL, ink, { opacity: .75 })));
+        const e = byKey.get(j.key), mine = runs.filter(r => r.jobAt === ji);
+        out.push(e ? changed(e, b, p, `Job J${j.number}: ${j.title}`) : mark(owner, view, 'runlin-job-' + ji, b, p, `Job J${j.number}`));
+        y += height + 8;
+        if (mine.length) rows(mine); else { out.push(mark(owner, view, 'runlin-norun-' + ji, { x: left, y, width: bandW, height: LINE }, [label('no runs written', left + PAD, y + TEXT, TEXT, ink, { opacity: .75 })], `Job J${j.number} has no runs written`)); end = y + LINE; y = end + BLOCK_GAP; }
+    });
+    const loose = runs.filter(r => r.jobAt < 0);
+    if (loose.length) { heading('Runs without a job', 'runlin-loose'); rows(loose); }
+    // Datasets named by no run: boxes in rows, as many in a row as the band holds (12 apart).
+    if (result.unused.length) {
+        heading('Datasets not used', 'runlin-unused');
+        const per = Math.max(1, Math.floor((bandW + 12) / (dsW + 12))), made = result.unused.map(i => ({ d: datasets[i]!, b: dsBox({ text: '', at: i }) }));
+        for (let s = 0; s < made.length; s += per) {
+            const group = made.slice(s, s + per), height = Math.max(...group.map(g => g.b.height));
+            group.forEach((g, k) => { const x = left + k * (dsW + 12), e = byKey.get(g.d.key), b = { x, y, width: dsW, height: g.b.height }; out.push(e ? changed(e, b, g.b.draw(x, y), `Dataset D${g.d.number}: ${g.d.title}, named by no run`) : mark(owner, view, 'runlin-ds-' + g.d.number, b, g.b.draw(x, y), `Dataset D${g.d.number}`)); });
+            y += height + BOX_GAP;
+        }
+        end = y - BOX_GAP; y = end + BLOCK_GAP;
+    }
+    // The events: the head row, then one row for each event in the order written.
+    if (events.length) {
+        heading('Events', 'runlin-events');
+        const headH = MIN_ROW, hp: Primitive[] = [];
+        eHeads.forEach((h, c) => { hp.push(rounded({ x: eX[c]!, y, width: eW[c]!, height: headH }, '#f1f5f9', pale, 4, 1)); hp.push(label(h, eX[c]! + CELL_PAD, y + CELL_PAD + SMALL + 2, SMALL, ink, { 'font-weight': 700 })); });
+        out.push(mark(owner, view, 'runlin-events-head', { x: left, y, width: bandW, height: headH }, hp, 'Columns: ' + eHeads.join(', ')));
+        let ey = y + headH;
+        events.forEach(e => {
+            const inner = (c: number) => eW[c]! - 2 * CELL_PAD, runL = wrap(runName(e), inner(1), TEXT), timeL = wrap(e.time, inner(3), TEXT), titleL = wrap(e.title, inner(4), TEXT), noteL = wrap(e.note, inner(4), SMALL);
+            const height = Math.max(MIN_ROW, 2 * CELL_PAD + LINE * runL.length, 2 * CELL_PAD + CHIP_H, 2 * CELL_PAD + LINE * timeL.length, 2 * CELL_PAD + LINE * titleL.length + SMALL_LINE * noteL.length), p: Primitive[] = [];
+            eHeads.forEach((_, c) => p.push(rounded({ x: eX[c]!, y: ey, width: eW[c]!, height }, c === 0 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+            p.push(label('E' + e.number, eX[0]! + CELL_PAD, ey + CELL_PAD + TITLE, TITLE, ink, { 'font-weight': 700 }));
+            runL.forEach((l, j) => p.push(label(l, eX[1]! + CELL_PAD, ey + CELL_PAD + TEXT + LINE * j, TEXT, ink, e.runAt < 0 ? { opacity: .75 } : {})));
+            p.push(...chip(e.type, eX[2]! + CELL_PAD, ey + CELL_PAD));
+            timeL.forEach((l, j) => p.push(label(l, eX[3]! + CELL_PAD, ey + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            titleL.forEach((l, j) => p.push(label(l, eX[4]! + CELL_PAD, ey + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            noteL.forEach((l, j) => p.push(label(l, eX[4]! + CELL_PAD, ey + CELL_PAD + LINE * titleL.length + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            const el = byKey.get(e.key), b = { x: left, y: ey, width: bandW, height }, description = `Event E${e.number}: ${e.title}; ${e.type}; run ${runName(e)}` + (e.time ? `; ${e.time}` : '');
+            out.push(el ? changed(el, b, p, description) : mark(owner, view, 'runlin-event-' + e.number, b, p, description));
+            ey += height;
+        });
+        end = ey; y = end + BLOCK_GAP;
+    }
+    // Elements whose kind is missing or unknown: a heading and one entry of written text for each.
+    if (result.others.length) {
+        heading('Kind missing or unknown', 'runlin-others');
+        for (const o of result.others) {
+            const text = o.title + (o.kind ? ` (kind written: ${o.kind})` : ' (no kind written)'), lines = wrap(text, bandW - 2 * PAD, TEXT), height = 2 * 2 + LINE * lines.length, b = { x: left, y, width: bandW, height };
+            const p = lines.map((l, j) => label(l, left + PAD, y + 2 + TEXT + LINE * j, TEXT, ink)), el = byKey.get(o.key);
+            out.push(el ? changed(el, b, p, text) : mark(owner, view, 'runlin-others-' + o.key, b, p, text)); y += height;
+        }
+        end = y; y += BLOCK_GAP;
+    }
+    // The caption under the last block, and the notes to the right.
+    const caption = runlinCaption(result), strip = { x: left, y: end + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'runlin-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + bandW + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
  * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
@@ -8221,6 +8407,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(valPlan(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'rbac.record@1')
         return { entries: resolvedText(rbacRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'runlin.record@1')
+        return { entries: resolvedText(runlinRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pm.record@1')
         return { entries: resolvedText(pmRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')
