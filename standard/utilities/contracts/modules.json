@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/slr.review@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "slr.review@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/chg.log@1",
       "dependencies": [
         "rules-common"
@@ -2661,6 +2671,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "slr.review@1",
     "chg.log@1",
     "mon.board@1",
     "req.board@1",

@@ -1,0 +1,83 @@
+version ddn-next-1
+
+view HostingReview as slr.review@1
+    with
+        id "hosting-review"
+        title "Service-level review: hosting service, November 2026"
+        projection
+            options
+                slr_review "Hosting service, November 2026"
+                slr_agreement "Hosting agreement, schedule 2 (service levels)"
+                slr_note "Observations are the figures the monitoring team gave us. Nothing here reads the agreement."
+    element S1 as object : The web shop is reachable.
+        with
+            metadata.x_slr.kind objective
+            metadata.x_slr.id "SLO-1"
+            metadata.x_slr.service "Web shop"
+            metadata.x_slr.window "Calendar month"
+            metadata.x_slr.measure "availability"
+            metadata.x_slr.target 99.9
+            metadata.x_slr.goal "atleast"
+            metadata.x_slr.good 43178
+            metadata.x_slr.total 43200
+            metadata.x_slr.min 99
+            metadata.x_slr.max 100
+            metadata.x_slr.note "Counted as minutes with a good probe answer."
+    element S2 as object : Pages answer quickly.
+        with
+            metadata.x_slr.kind objective
+            metadata.x_slr.id "SLO-2"
+            metadata.x_slr.service "Web shop"
+            metadata.x_slr.window "Calendar month"
+            metadata.x_slr.measure "95th percentile response time"
+            metadata.x_slr.unit "ms"
+            metadata.x_slr.target 800
+            metadata.x_slr.goal "atmost"
+            metadata.x_slr.observed 742
+    element S3 as object : Orders are saved without errors.
+        with
+            metadata.x_slr.kind objective
+            metadata.x_slr.id "SLO-3"
+            metadata.x_slr.service "Order service"
+            metadata.x_slr.window "Calendar month"
+            metadata.x_slr.measure "error rate"
+            metadata.x_slr.unit "%"
+            metadata.x_slr.target 0.5
+            metadata.x_slr.goal "atmost"
+            metadata.x_slr.observed 0.62
+            metadata.x_slr.note "Two bad deploys on the 8th and the 19th."
+    element S4 as object : Backups finish every night.
+        with
+            metadata.x_slr.kind objective
+            metadata.x_slr.id "SLO-4"
+            metadata.x_slr.service "Backup service"
+            metadata.x_slr.window "Calendar month"
+            metadata.x_slr.measure "nights with a finished backup"
+            metadata.x_slr.target 30
+            metadata.x_slr.goal "atleast"
+            metadata.x_slr.observed 30
+            metadata.x_slr.unit "nights"
+            metadata.x_slr.min 0
+            metadata.x_slr.max 40
+    element S5 as object : Support answers urgent calls.
+        with
+            metadata.x_slr.kind objective
+            metadata.x_slr.id "SLO-5"
+            metadata.x_slr.service "Support desk"
+            metadata.x_slr.window "Each urgent call"
+            metadata.x_slr.measure "minutes to first answer"
+            metadata.x_slr.unit "min"
+            metadata.x_slr.target 15
+            metadata.x_slr.goal "atmost"
+            metadata.x_slr.observed 11.25
+    element S6 as object : Disk space is kept free.
+        with
+            metadata.x_slr.kind objective
+            metadata.x_slr.id "SLO-6"
+            metadata.x_slr.service "File storage"
+            metadata.x_slr.window "Calendar month"
+            metadata.x_slr.measure "free space"
+            metadata.x_slr.unit "%"
+            metadata.x_slr.target 20
+            metadata.x_slr.goal "atleast"
+            metadata.x_slr.observed 24.5
