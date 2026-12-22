@@ -34,6 +34,7 @@ import { computeRrp } from './rrp.js';
 import { computePm } from './pm.js';
 import { computeSup } from './sup.js';
 import { computeVal } from './val.js';
+import { computeRbac } from './rbac.js';
 import { computeReq } from './req.js';
 import { computeChg } from './chg.js';
 import { computeMon } from './mon.js';
@@ -987,6 +988,14 @@ export function completeProfileDiagnostics(view, records, review = false) {
         // The plan name and the intended use (warnings while drafting, errors in a review), an unknown or missing kind, an unknown result word and a stakeholder that no element has (errors); a scenario with no stakeholders or no criteria, a met item that matches no criterion, a passed scenario with a criterion not recorded as met or with no observation, a stakeholder named by no scenario, an id or a stakeholder title written twice and a plan with no scenario are warnings (the checks are in val.ts). Nothing here certifies fitness for use, decides that a scenario passed or judges how well the scenarios cover the intended use.
         const o = object(getPath(view.record, 'projection.options'));
         const found = computeVal(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_val')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { plan: o.val_plan, use: o.val_use });
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.problems)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'rbac.record@1') {
+        // The record name and a kind that is missing (warnings while drafting, errors in a review), an unknown kind, an unknown action word and an effect that is not allow or deny (errors); a grant that names no role or no resource of the record, an inherits title that matches no role, a role that inherits from itself or in a cycle, an allow and a deny for the same role, resource and action, two roles or two resources with the same title, a role with no holders, none written with another action and a record with no role are warnings (the checks are in rbac.ts). Nothing here evaluates or enforces access, resolves an inheritance or judges how powerful a role is.
+        const o = object(getPath(view.record, 'projection.options'));
+        const found = computeRbac(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_rbac')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.rbac_record, scope: o.rbac_scope });
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.problems)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
