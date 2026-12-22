@@ -26,7 +26,7 @@ The [completed property/default codex and reconciled schemas](../codex/README.md
 | [Inferred decisions](11-notation-decisions.md) | Concrete choices made under the owner's delegation; distinguishes them from explicit owner decisions |
 | [Notation coverage](12-notation-coverage.md) | Enumerated routes for all 151 retained profiles, 375 element roles, 185 relation roles, core vocabulary and property trees; bounded audit, not implementation evidence |
 | [Semantic persistence contract](../codex/CONTRACT.md) | Typed records, file identity, status/acceptance, document views, dynamic data and versioned defaults reconciled; software implementation remains separate |
-| [Information coverage](../codex/CATALOGUE.md) | All 308 catalogue entries mapped to fixed element/relation/property/view/workarea/application contracts; preserves inclusion decisions |
+| [Information coverage](../codex/CATALOGUE.md) | All 309 catalogue entries mapped to fixed element/relation/property/view/workarea/application contracts; preserves inclusion decisions |
 
 The [default profile examples](examples/default-profiles.json) describe two concrete proposed sets of overrides and their inherited sources. They are early worked examples; the completed codex now supplies the authoritative settings and inherited defaults for every registered catalogue/role.
 

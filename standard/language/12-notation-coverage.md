@@ -10,7 +10,7 @@ The [language reference](09-language-reference.md) provides generic forms for re
 | Retained element roles | 375 |
 | Retained relation roles | 185 |
 | Baseline shared property records | 262 |
-| Catalogue entries with their existing inclusion boundaries | 308 |
+| Catalogue entries with their existing inclusion boundaries | 309 |
 
 Structural types use dedicated forms such as workarea, view, use, document, data and notes. Other registered types use element plus a typed with block. Relationships use connect or, where registered, ordered endpoint declarations. Generic notation never makes an inapplicable property legal or converts an excluded capability into an included one.
 

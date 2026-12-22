@@ -34,6 +34,7 @@ import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
 import { computePm, pmCaption } from '../../profiles/src/pm.js';
 import { computeSup, supCaption } from '../../profiles/src/sup.js';
 import { computeVal, valCaption } from '../../profiles/src/val.js';
+import { computeRbac, rbacCaption } from '../../profiles/src/rbac.js';
 import { computeReq, reqCaption } from '../../profiles/src/req.js';
 import { computeChg, chgCaption } from '../../profiles/src/chg.js';
 import { computeMon, monCaption, monFraction, monNumber } from '../../profiles/src/mon.js';
@@ -4991,6 +4992,176 @@ function valPlan(entries: readonly ProjectedRecord[], frame: Bounds, viewPropert
     return out;
 }
 /**
+ * rbac.record@1 (new catalogue entry C158): one role-based access record. A header band holds the name of the record, the word Scope with the scope as written, and the note. Under the heading Roles stands the roles list, one table
+ * with the columns No. (R1, R2, ...), Role (the title, then the id and the note), Holders (one on each line, as written) and Inherits (inherits: and the titles as recorded, the matched role title or the item as written; never
+ * resolved into permissions). Under the heading Recorded grants stands the matrix: a head row (a corner cell Role, then one cell for each resource with S1, S2, ..., the title, the id and the note) and one row for each role (R1 and the
+ * title), in the order written. A cell draws, for each grant recorded for that role and resource in the order written, one chip for each action, one under the other (a white chip with a coloured outline and a dot; a deny grant has
+ * a filled square instead of the dot and the prefix deny), then the title and the note of the grant in a smaller line; the cell is empty when there is no grant. A grant that names no role or no resource of the record is listed
+ * under the heading Grants not placed as written text. A caption gives the counts. The rows, the placement, the numbers, the caption and the checks come from computeRbac (the rules are in RBAC-RULES.md); the record only writes down
+ * what the author wrote: nothing here evaluates, grants or enforces access, resolves an inheritance or judges whether the arrangement is safe. Every number is a fixed constant or the label estimate (graphLabelBounds), so each
+ * program can compute the same picture: the arithmetic is in rendering-role-based-access.md. Columns and rows grow to hold every word. Notes stand to the right.
+ */
+function rbacRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const result = computeRbac(objects.map(n => { const x = object(metadata(n.definition.record, 'x_rbac')); return { ...x, key: key(n), title: titleOf(n.definition.record) }; }), { record: options.rbac_record, scope: options.rbac_scope });
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', note = trimmed(options.rbac_note), record = result.record, scope = result.scope;
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, CHIP_H = 18, CHIP_GAP = 4, GRANT_GAP = 6;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8';
+    // The colour of the chip of each action: one mid-tone for each word (white chip, outline and dot or square in the colour), so that it is read on a light and on a dark surface; any other word has a grey chip.
+    const tone: Record<string, string> = { read: '#2563eb', write: '#d97706', delete: '#dc2626', admin: '#7c3aed', approve: '#16a34a', none: '#64748b' };
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const need = (w: number) => w + 2 * CELL_PAD, chipW = (word: string) => whole(word, SMALL) + 26;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const left = frame.x + 32, top = frame.y + 64, roles = result.roles, resources = result.resources, placed = result.grants.filter(g => g.roleAt >= 0 && g.resourceAt >= 0), unplaced = result.grants.filter(g => g.roleAt < 0 || g.resourceAt < 0);
+    // The chips of a grant: one for each action in the order written. A deny grant has the prefix deny and a square; a grant with an effect that is neither allow nor deny has that word as prefix and a grey chip.
+    const chipsOf = (g: (typeof result.grants)[number]) => g.actions.map(a => ({ text: g.effect === 'allow' ? a : `${g.effect} ${a}`, colour: g.effect === 'allow' || g.effect === 'deny' ? tone[a] ?? line_ : line_, square: g.effect === 'deny' }));
+    const cellOf = (ri: number, ci: number) => placed.filter(g => g.roleAt === ri && g.resourceAt === ci);
+    // The roles list.
+    const rHeads = ['No.', 'Role', 'Holders', 'Inherits'], rBase = [44, 200, 200, 220], inhText = (r: (typeof roles)[number]) => r.inherits.length ? 'inherits: ' + r.inherits.join('; ') : '';
+    const rMax = (c: number, ...widths: number[]) => Math.max(rBase[c]!, need(widest(rHeads[c]!, SMALL)), ...widths.map(need));
+    const rW = [
+        rMax(0, whole('R' + roles.length, TITLE)),
+        rMax(1, ...roles.flatMap(r => [widest(r.title, TEXT), widest(r.id, SMALL), widest(r.note, SMALL)])),
+        rMax(2, ...roles.flatMap(r => r.holders.map(h => widest(h, TEXT)))),
+        rMax(3, ...roles.map(r => widest(inhText(r), TEXT))),
+    ];
+    const rolesW = roles.length ? rW.reduce((a, b) => a + b, 0) : 0, rX = rW.map((_, c) => left + rW.slice(0, c).reduce((a, b) => a + b, 0));
+    // The matrix: the width of the first column and of every resource column, from the head cells and from everything a cell holds.
+    const grid = roles.length > 0 || resources.length > 0;
+    const c0 = Math.max(150, need(widest('Role', SMALL)), ...roles.map(r => need(Math.max(widest(r.title, TEXT), whole('R' + r.number, SMALL)))));
+    const cW = resources.map((s, ci) => Math.max(130, need(Math.max(widest(s.title, TEXT), widest(s.id, SMALL), widest(s.note, SMALL), whole('S' + s.number, SMALL))),
+        ...roles.flatMap((_, ri) => cellOf(ri, ci).flatMap(g => [...chipsOf(g).map(c => need(chipW(c.text))), need(widest(g.title, SMALL)), need(widest(g.note, SMALL))]))));
+    const gridW = grid ? c0 + cW.reduce((a, b) => a + b, 0) : 0, gX = cW.map((_, ci) => left + c0 + cW.slice(0, ci).reduce((a, b) => a + b, 0));
+    const bandW = Math.max(rolesW, gridW, 360, widest(record, 16) + 2 * PAD, widest(scope, TITLE) + 2 * PAD, widest(note, SMALL) + 2 * PAD), bandText = bandW - 2 * PAD;
+    const recLines = record ? wrap(record, bandText, 16) : [], scopeLines = scope ? wrap(scope, bandText, TITLE) : [], noteLines = note ? wrap(note, bandText, SMALL) : [];
+    let y = top, end = top;
+    // The header band: the record name, the scope under a small heading, then the note.
+    if (recLines.length || scopeLines.length || noteLines.length) {
+        const parts = [recLines.length ? 20 * recLines.length : 0, scopeLines.length ? SMALL_LINE + TITLE_LINE * scopeLines.length : 0, SMALL_LINE * noteLines.length].filter(h => h > 0);
+        const height = CARD_PAD + parts.reduce((a, b) => a + b, 0) + 4 * Math.max(0, parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        recLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 }))); by += recLines.length ? 20 * recLines.length + 4 : 0;
+        if (scopeLines.length) { prims.push(label('Scope', left + PAD, by + SMALL, SMALL, ink, { 'font-weight': 700 })); by += SMALL_LINE; scopeLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink))); by += TITLE_LINE * scopeLines.length + 4; }
+        noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        out.push(mark(owner, view, 'rbac-band', b, prims, [record ? 'Record: ' + record : '', scope ? 'Scope: ' + scope : '', note].filter(Boolean).join('. ')));
+        end = top + height; y = end + BLOCK_GAP;
+    }
+    const heading = (text: string, id: string) => { out.push(mark(owner, view, id, { x: left, y, width: bandW, height: SMALL_LINE }, [label(text, left, y + SMALL, SMALL, ink, { 'font-weight': 700 })], text)); y += SMALL_LINE + 4; };
+    // The roles list: the head row, then one row for each role in the order written.
+    if (roles.length) {
+        heading('Roles', 'rbac-roles');
+        const headLines = rHeads.map((h, c) => wrap(h, rW[c]! - 2 * CELL_PAD, SMALL)), headH = Math.max(MIN_ROW, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length))), hp: Primitive[] = [];
+        rHeads.forEach((_, c) => { hp.push(rounded({ x: rX[c]!, y, width: rW[c]!, height: headH }, '#f1f5f9', pale, 4, 1)); headLines[c]!.forEach((l, j) => hp.push(label(l, rX[c]! + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 }))); });
+        out.push(mark(owner, view, 'rbac-roles-head', { x: left, y, width: rolesW, height: headH }, hp, 'Columns: ' + rHeads.join(', ')));
+        let ry = y + headH;
+        roles.forEach((r, i) => {
+            const inner = (c: number) => rW[c]! - 2 * CELL_PAD, titleL = wrap(r.title, inner(1), TEXT), idL = wrap(r.id, inner(1), SMALL), noteL = wrap(r.note, inner(1), SMALL);
+            const holdL = r.holders.map(h => wrap(h, inner(2), TEXT)), holdN = holdL.reduce((s, l) => s + l.length, 0), inhL = wrap(inhText(r), inner(3), TEXT);
+            const height = Math.max(MIN_ROW, 2 * CELL_PAD + LINE * titleL.length + SMALL_LINE * (idL.length + noteL.length), 2 * CELL_PAD + LINE * holdN, 2 * CELL_PAD + LINE * inhL.length);
+            const rb = { x: left, y: ry, width: rolesW, height }, p: Primitive[] = [];
+            rHeads.forEach((_, c) => p.push(rounded({ x: rX[c]!, y: ry, width: rW[c]!, height }, c < 2 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+            p.push(label('R' + r.number, rX[0]! + CELL_PAD, ry + CELL_PAD + TITLE, TITLE, ink, { 'font-weight': 700 }));
+            let ty = ry + CELL_PAD;
+            titleL.forEach((l, j) => p.push(label(l, rX[1]! + CELL_PAD, ty + TEXT + LINE * j, TEXT, ink, { 'font-weight': 600 }))); ty += LINE * titleL.length;
+            idL.forEach((l, j) => p.push(label(l, rX[1]! + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 }))); ty += SMALL_LINE * idL.length;
+            noteL.forEach((l, j) => p.push(label(l, rX[1]! + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            let hi = 0;
+            holdL.forEach(lines => lines.forEach(l => { p.push(label(l, rX[2]! + CELL_PAD, ry + CELL_PAD + TEXT + LINE * hi, TEXT, ink)); hi++; }));
+            inhL.forEach((l, j) => p.push(label(l, rX[3]! + CELL_PAD, ry + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            const e = byKey.get(r.key), description = `Role R${r.number}: ${r.title}` + (r.holders.length ? `; held by ${r.holders.join(', ')}` : '') + (inhText(r) ? `; ${inhText(r)}` : '');
+            out.push(e ? changed(e, rb, p, description) : mark(owner, view, 'rbac-role-' + i, rb, p, description));
+            ry += height;
+        });
+        end = ry; y = end + BLOCK_GAP;
+    }
+    // The matrix: the head row (the corner and one cell for each resource), then one row for each role.
+    if (grid) {
+        heading('Recorded grants', 'rbac-grid');
+        const resText = resources.map(s => ({ s, t: wrap(s.title, cW[s.number - 1]! - 2 * CELL_PAD, TEXT), i: wrap(s.id, cW[s.number - 1]! - 2 * CELL_PAD, SMALL), n: wrap(s.note, cW[s.number - 1]! - 2 * CELL_PAD, SMALL) }));
+        const headH = Math.max(MIN_ROW, 2 * CELL_PAD + SMALL_LINE, ...resText.map(r => 2 * CELL_PAD + SMALL_LINE + LINE * r.t.length + SMALL_LINE * (r.i.length + r.n.length)));
+        const hp: Primitive[] = [rounded({ x: left, y, width: c0, height: headH }, '#f1f5f9', pale, 4, 1), label('Role', left + CELL_PAD, y + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700 })];
+        out.push(mark(owner, view, 'rbac-grid-corner', { x: left, y, width: c0, height: headH }, hp, 'Role'));
+        resText.forEach(r => {
+            const ci = r.s.number - 1, b = { x: gX[ci]!, y, width: cW[ci]!, height: headH }, p: Primitive[] = [rounded(b, '#f1f5f9', pale, 4, 1)];
+            p.push(label('S' + r.s.number, b.x + CELL_PAD, y + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700 }));
+            let ty = y + CELL_PAD + SMALL_LINE;
+            r.t.forEach((l, j) => p.push(label(l, b.x + CELL_PAD, ty + TEXT + LINE * j, TEXT, ink, { 'font-weight': 600 }))); ty += LINE * r.t.length;
+            r.i.forEach((l, j) => p.push(label(l, b.x + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 }))); ty += SMALL_LINE * r.i.length;
+            r.n.forEach((l, j) => p.push(label(l, b.x + CELL_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            const e = byKey.get(r.s.key), description = `Resource S${r.s.number}: ${r.s.title}`;
+            out.push(e ? changed(e, b, p, description) : mark(owner, view, 'rbac-resource-' + ci, b, p, description));
+        });
+        let gy = y + headH;
+        roles.forEach((r, ri) => {
+            const titleL = wrap(r.title, c0 - 2 * CELL_PAD, TEXT);
+            // What a cell holds: for each grant a block (its chips one under the other, 4 apart, then the title and the note in a smaller line); the blocks are 6 apart.
+            const cells = resources.map((_, ci) => cellOf(ri, ci).map(g => { const w = cW[ci]! - 2 * CELL_PAD, chips = chipsOf(g), text = [...wrap(g.title, w, SMALL), ...wrap(g.note, w, SMALL)]; return { chips, text, height: (chips.length ? chips.length * CHIP_H + (chips.length - 1) * CHIP_GAP : 0) + (chips.length && text.length ? 2 : 0) + SMALL_LINE * text.length }; }));
+            const inside = (blocks: { height: number }[]) => blocks.length ? blocks.reduce((s, b) => s + b.height, 0) + GRANT_GAP * (blocks.length - 1) : 0;
+            const height = Math.max(MIN_ROW, 2 * CELL_PAD + SMALL_LINE + LINE * titleL.length, ...cells.map(c => 2 * CELL_PAD + inside(c)));
+            const rb = { x: left, y: gy, width: gridW, height }, p: Primitive[] = [rounded({ x: left, y: gy, width: c0, height }, '#f1f5f9', pale, 4, 1)];
+            p.push(label('R' + r.number, left + CELL_PAD, gy + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700 }));
+            titleL.forEach((l, j) => p.push(label(l, left + CELL_PAD, gy + CELL_PAD + SMALL_LINE + TEXT + LINE * j, TEXT, ink, { 'font-weight': 600 })));
+            resources.forEach((_, ci) => {
+                p.push(rounded({ x: gX[ci]!, y: gy, width: cW[ci]!, height }, '#ffffff', pale, 4, 1));
+                let cy = gy + CELL_PAD;
+                cells[ci]!.forEach(blk => {
+                    blk.chips.forEach((c, k) => {
+                        const cb = { x: gX[ci]! + CELL_PAD, y: cy, width: chipW(c.text), height: CHIP_H };
+                        p.push(rounded(cb, '#ffffff', c.colour, 9, 1.5), c.square ? rounded({ x: cb.x + 6, y: cb.y + 5, width: 8, height: 8 }, c.colour, c.colour, 1, 1) : oval({ x: cb.x + 6, y: cb.y + 5, width: 8, height: 8 }, c.colour, c.colour, 1), label(c.text, cb.x + 18, cb.y + 13, SMALL, ink, { 'font-weight': 700 }));
+                        cy += CHIP_H + (k < blk.chips.length - 1 ? CHIP_GAP : 0);
+                    });
+                    if (blk.chips.length && blk.text.length) cy += 2;
+                    blk.text.forEach((l, j) => p.push(label(l, gX[ci]! + CELL_PAD, cy + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+                    cy += SMALL_LINE * blk.text.length + GRANT_GAP;
+                });
+            });
+            out.push(mark(owner, view, 'rbac-grid-row-' + ri, rb, p, `Role R${r.number} ${r.title}: ` + (resources.map((s, ci) => { const g = cellOf(ri, ci); return g.length ? `S${s.number} ` + g.map(x => `${x.effect} ${x.actions.join(', ')}`).join('; ') : ''; }).filter(Boolean).join('; ') || 'no grants')));
+            gy += height;
+        });
+        end = gy; y = end + BLOCK_GAP;
+    }
+    // Grants that name no role or no resource of the record, and elements whose kind is missing or unknown: a heading and one entry of written text for each.
+    const entriesOf = (title: string, id: string, list: { key: string; text: string }[]) => {
+        if (!list.length) return;
+        heading(title, id);
+        list.forEach(o => {
+            const lines = wrap(o.text, bandW - 2 * PAD, TEXT), height = 2 * 2 + LINE * lines.length, b = { x: left, y, width: bandW, height };
+            const p = lines.map((l, j) => label(l, left + PAD, y + 2 + TEXT + LINE * j, TEXT, ink)), el = byKey.get(o.key);
+            out.push(el ? changed(el, b, p, o.text) : mark(owner, view, id + '-' + o.key, b, p, o.text)); y += height;
+        });
+        end = y; y += BLOCK_GAP;
+    };
+    entriesOf('Grants not placed', 'rbac-unplaced', unplaced.map(g => ({ key: g.key, text: `${g.title || 'Grant'} (${[g.role ? `role: ${g.role}` : 'no role written', g.resource ? `resource: ${g.resource}` : 'no resource written', g.actions.length ? `actions: ${g.actions.join(', ')}` : '', `effect: ${g.effect}`, g.note ? `note: ${g.note}` : ''].filter(Boolean).join('; ')})` })));
+    entriesOf('Kind missing or unknown', 'rbac-others', result.others.map(o => ({ key: o.key, text: o.title + (o.kind ? ` (kind written: ${o.kind})` : ' (no kind written)') })));
+    // The caption under the last block, and the notes to the right.
+    const caption = rbacCaption(result), strip = { x: left, y: end + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'rbac-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + bandW + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
  * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
@@ -8048,6 +8219,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(supRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'val.plan@1')
         return { entries: resolvedText(valPlan(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'rbac.record@1')
+        return { entries: resolvedText(rbacRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pm.record@1')
         return { entries: resolvedText(pmRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')

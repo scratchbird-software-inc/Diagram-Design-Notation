@@ -201,6 +201,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C155 | BIM issue coordination | GO |  | 31 / 24 |
 | C156 | BIM information requirements | GO |  | 31 / 25 |
 | C157 | Emissions inventory documentation | GO |  | 36 / 26 |
+| C158 | Role-based access record | GO | rbac.record@1 | 29 / 23 |
 | BF001 | C4-style context/container/component views via c4.*@1 profiles with boundary frames | PRESERVE-SCOPE |  | 3 / 3 |
 | BF002 | geometry-ordered free endpoint slots and bounded coupled side/slot refinement | PRESERVE-SCOPE |  | 7 / 4 |
 | BF003 | frame_overflow expand/confine scoped-frame growth and member clamping | PRESERVE-SCOPE |  | 5 / 4 |

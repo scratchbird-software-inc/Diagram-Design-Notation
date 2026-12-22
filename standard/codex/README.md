@@ -16,7 +16,7 @@ Contract `ddn-next-1`. Existing runtime 0.8.0 supplies the baseline. Owner decis
 | retained kinds | 375 |
 | retained relations | 185 |
 | profiles | 151 |
-| catalogue | 308 |
+| catalogue | 309 |
 
 [All property settings](PROPERTIES.md) · [Every catalogue item](CATALOGUE.md) · [Every profile](PROFILES.md) · [Core elements](CORE.md) · [Relations](RELATIONS.md)
 
