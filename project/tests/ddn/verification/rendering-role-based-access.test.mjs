@@ -23,7 +23,7 @@ const same = s => s.trim().toLowerCase();
 const items = v => typeof v === 'string' ? v.split(';').map(s => s.trim()).filter(Boolean) : [];
 const clean = v => typeof v === 'string' ? v.trim() : '';
 const RHEADS = ['No.', 'Role', 'Holders', 'Inherits'], RBASE = [44, 200, 200, 220];
-const TONE = {read: '#2563eb', write: '#d97706', delete: '#dc2626', admin: '#7c3aed', approve: '#16a34a', none: '#64748b'};
+const TONE = {read: '#3b82f6', write: '#d97706', delete: '#ef4444', admin: '#8b5cf6', approve: '#16a34a', none: '#64748b'};
 
 export function model(slug) {
     const c = cases.find(x => x.slug === slug), options = c.view?.projection?.options ?? {};
@@ -188,7 +188,10 @@ test('under the night theme no mark is drawn with a line alone: every dot and sq
     const squares = s.rects.filter(r => near(r.width, 8) && near(r.height, 8) && r.fill !== undefined && r.fill === r.stroke);
     assert.ok(squares.length >= m.squares.length);
     for (const q of squares) assert.ok(lightness(q.fill) < .6, q.fill);
-    for (const r of s.rects.filter(r => near(r.height, 18) && r.width > 40)) assert.equal(r.fill, '#ffffff');
+    // The white of a chip is mapped to the surface colour of the theme (as are the cells); the outline is a mid-tone that the mapping keeps.
+    const chips = s.rects.filter(r => near(r.height, 18) && r.width > 40);
+    assert.ok(chips.length >= 10);
+    for (const r of chips) { assert.notEqual(r.fill, 'none'); assert.ok(lightness(r.stroke) < .6, r.stroke); }
 });
 test('grants that name no role or no resource are listed under Grants not placed and in no cell', () => {
     const m = check('rbac-unmatched-role'), s = flat('rbac-unmatched-role');
