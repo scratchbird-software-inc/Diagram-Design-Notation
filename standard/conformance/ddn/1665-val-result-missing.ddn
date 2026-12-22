@@ -1,0 +1,56 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs to take an order in under a minute."
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Take an order."
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "Counter staff"
+                criteria "Order saved"
+                met "Order saved"
+
+element "conf::S5" as "object"
+    with
+        id "conf::S5"
+        title "Keep working when the shop wifi drops."
+        metadata
+            x_val
+                kind "scenario"
+                id "S5"
+                stakeholders "Counter staff"
+                criteria "Orders are kept on the tablet; Orders are sent when the wifi returns"
+                met "Orders are kept on the tablet; Orders are sent when the wifi returns"
+                observed "Wifi switched off for 10 minutes. All 6 orders arrived afterwards."
+                result "passed"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "A missing result is allowed: no chip is drawn and the scenario is counted in the first number of the caption only"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S5"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+        background
+            color "#ffffff"

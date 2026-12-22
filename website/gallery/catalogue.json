@@ -2556,6 +2556,18 @@
       "name": "Supplier collaboration",
       "summary": "Shows what a buyer and a supplier promised, raised and handed over, and who confirmed.",
       "third": "sketch"
+    },
+    {
+      "id": "val.plan@1",
+      "title": "Counter ordering app, spring release",
+      "entry": "examples/basics/200-validation-plan.ddn",
+      "view": "counter-ordering",
+      "svg": "gallery/profiles/val-plan-1.svg",
+      "description": "val.plan@1: what a thing is meant to be used for, who it matters to, the scenarios chosen to test it, the criteria, what was seen and the result the author recorded.",
+      "audience": "proc",
+      "name": "Validation plan",
+      "summary": "Shows the intended use, the scenarios tried, what was seen and the result the author recorded.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9286,13 +9298,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-199-supplier-collaboration.ddn.svg"
+    },
+    {
+      "id": "examples-basics-200-validation-plan.ddn",
+      "entry": "examples/basics/200-validation-plan.ddn",
+      "title": "Counter ordering app, spring release",
+      "views": [
+        {
+          "id": "counter-ordering",
+          "title": "Counter ordering app, spring release",
+          "profile": "val.plan@1",
+          "elements": 12,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-200-validation-plan.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 213,
+    "profiles": 214,
     "sheets": 9,
-    "entries": 253,
-    "views": 565,
+    "entries": 254,
+    "views": 566,
     "audiences": 7
   },
   "audiences": [

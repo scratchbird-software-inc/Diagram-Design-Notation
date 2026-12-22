@@ -1,0 +1,29 @@
+TITLE: Validation plan
+USE FOR: Is this thing fit for its intended use? Which scenarios were chosen, what were the criteria, what was seen and what result did the author record?
+EXAMPLE:
+version ddn-next-1
+
+view Plan as val.plan@1
+    with
+        projection
+            options
+                val_plan "Counter ordering app"
+                val_use "Take orders at the counter without paper."
+    element P1 as object : Counter staff
+        with
+            metadata.x_val.kind "stakeholder"
+            metadata.x_val.concern "Needs speed."
+    element S1 as object : Take a three-item order in the rush.
+        with
+            metadata.x_val.kind "scenario"
+            metadata.x_val.id "S1"
+            metadata.x_val.stakeholders "Counter staff"
+            metadata.x_val.criteria "Saved in a minute; Total shown"
+            metadata.x_val.met "Saved in a minute"
+            metadata.x_val.observed "48 seconds; total not shown."
+            metadata.x_val.result "failed"
+NOTES:
+- One `object` per stakeholder or scenario; `kind` is `stakeholder` or `scenario`. `val_plan` and `val_use` are required.
+- Lists use semicolons. `stakeholders` must be titles of stakeholder elements; `met` items must match `criteria` items (capitals and end spaces ignored).
+- `result` is exactly `not run`, `passed`, `failed` or `inconclusive`; it is only what the author records.
+- A `passed` scenario should have every criterion in `met` and an `observed` text. Optional: `note`, `val_note`.

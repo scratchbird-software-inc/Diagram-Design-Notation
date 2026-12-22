@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1652,
+ "count": 1676,
  "cases": [
   {
    "name": "001-card-short",
@@ -13228,6 +13228,198 @@
     "rendering-supplier-collaboration"
    ],
    "items": 22
+  },
+  {
+   "name": "1653-val-full",
+   "title": "A full plan: the band with the plan name, the intended use and the note, four stakeholder chips with their concerns, eight scenarios across all four results with criteria ticked and not, the matched stakeholder titles, the tallies, the observations and the caption",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1654-val-worked",
+   "title": "The worked example of the chapter: two stakeholders and two scenarios (one passed with every criterion met, one failed with one of two criteria met), with the chips, the boxes, the ticks, the tallies and the caption",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1655-val-no-criteria",
+   "title": "A scenario with no criteria is a warning: the cell is empty and there is no tally",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1656-val-all-met",
+   "title": "Every criterion of a scenario is recorded as met: all boxes are ticked and the tally is n of n",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1657-val-met-extra",
+   "title": "A met item that matches no criterion is a warning: it is drawn after the criteria with a ticked box and the words (not in criteria), and is not counted in the tally",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1658-val-case-match",
+   "title": "Stakeholder and met texts that differ from the written ones only in capital letters or in spaces at both ends match (no diagnostic): the matched title is drawn as the stakeholder element wrote it",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1659-val-no-stakeholders",
+   "title": "A scenario with no stakeholders is a warning: the cell is empty",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1660-val-stakeholder-unknown",
+   "title": "A scenario that names a stakeholder that no element has is an error: the text is drawn as written next to the matched title",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1661-val-unused-stakeholder",
+   "title": "A stakeholder named by no scenario is a warning: its chip is still drawn",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1662-val-passed-outstanding",
+   "title": "A passed scenario with a criterion not recorded as met is a warning (passed with criteria outstanding): the box stays empty, the tally is 1 of 2 and the chip says passed",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1663-val-passed-no-observation",
+   "title": "A passed scenario with no observation is a warning: the Observed cell is empty; a failed scenario with no observation is not",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1664-val-result-unknown",
+   "title": "A result that is not not run, passed, failed or inconclusive (also Passed with a capital) is an error: the word is drawn as written in a grey chip and is not counted",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1665-val-result-missing",
+   "title": "A missing result is allowed: no chip is drawn and the scenario is counted in the first number of the caption only",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1666-val-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1667-val-kind-unknown",
+   "title": "A kind that is not stakeholder or scenario is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1668-val-duplicates",
+   "title": "Two scenarios with the same id text (compared ignoring capital letters and spaces at both ends) and two stakeholders with the same title are warnings: all of them are drawn",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1669-val-no-plan",
+   "title": "No plan name is a warning while drafting and an error in a review: the band holds the intended use and the note only",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1670-val-no-use",
+   "title": "No intended use is a warning while drafting and an error in a review: the band holds the plan name only, with no Intended use heading",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1671-val-empty",
+   "title": "A plan with no scenarios is a warning (and the stakeholder is named by no scenario, a second warning): the band, the chip, the table head and the caption 0 scenarios; 1 stakeholder",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1672-val-long-text",
+   "title": "Long text wraps at spaces in every column and in the chips (plan, intended use, note, stakeholder, concern, id, scenario, note, criteria, observed and result word) and a word wider than its column widens the column; rows grow and nothing is cut",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1673-val-many-scenarios",
+   "title": "Fourteen scenarios, all four results and a different number of criteria: the table grows downward row by row, the numbers run 1 to 14 and the caption counts them",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 21
+  },
+  {
+   "name": "1674-val-many-stakeholders",
+   "title": "Eight stakeholders: the chips run left to right and a chip that would pass the right edge of the band starts a new line",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1675-val-note-element",
+   "title": "A note element of the drawing stands to the right of the band and the table (the widest block sets the position)",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1676-val-dark",
+   "title": "The plan under the night theme: the band, the chips, the result chips (white chip, coloured outline and dot), the boxes (a ticked box takes the accent of the theme and the tick, a filled shape, the surface colour), the empty boxes and the table cells keep their contrast",
+   "rules": [
+    "rendering-validation-plan"
+   ],
+   "items": 17
   }
  ]
 }

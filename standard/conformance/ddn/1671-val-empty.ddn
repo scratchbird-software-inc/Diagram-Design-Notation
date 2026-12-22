@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs to take an order in under a minute."
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "A plan with no scenarios is a warning (and the stakeholder is named by no scenario, a second warning): the band, the chip, the table head and the caption 0 scenarios; 1 stakeholder"
+        selection
+            include
+                item
+                    id "conf::P1"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+        background
+            color "#ffffff"

@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs to take an order in under a minute."
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Take a three-item order while the queue is eight people long."
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "Counter staff; Customers"
+                criteria "Order saved in under a minute; Customer sees the total; No paper used"
+                met "Order saved in under a minute; Customer sees the total; No paper used"
+                observed "Timed at 48 seconds in the Monday rush. The total showed on the second screen."
+                result "passed"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "A risk of rain"
+        metadata
+            x_val
+                kind "risk"
+                id "R1"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "A kind that is not stakeholder or scenario is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::x1"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+        background
+            color "#ffffff"

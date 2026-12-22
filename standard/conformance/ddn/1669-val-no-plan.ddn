@@ -1,0 +1,91 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs to take an order in under a minute."
+
+element "conf::P2" as "object"
+    with
+        id "conf::P2"
+        title "Shop manager"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs every order of the day listed at closing."
+
+element "conf::P3" as "object"
+    with
+        id "conf::P3"
+        title "Bakers"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs tomorrow's quantities by product."
+
+element "conf::P4" as "object"
+    with
+        id "conf::P4"
+        title "Customers"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Must not wait while staff type."
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Take a three-item order while the queue is eight people long."
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "Counter staff; Customers"
+                criteria "Order saved in under a minute; Customer sees the total; No paper used"
+                met "Order saved in under a minute; Customer sees the total; No paper used"
+                observed "Timed at 48 seconds in the Monday rush. The total showed on the second screen."
+                result "passed"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Change an order after it was paid."
+        metadata
+            x_val
+                kind "scenario"
+                id "S2"
+                stakeholders "Counter staff; Shop manager"
+                criteria "Change is allowed before baking starts; Refund shown as a separate line"
+                met "Change is allowed before baking starts"
+                observed "The change worked. The refund line was missing."
+                result "failed"
+                note "Needs a second try after the fix."
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "No plan name is a warning while drafting and an error in a review: the band holds the intended use and the note only"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::P2"
+                item
+                    id "conf::P3"
+                item
+                    id "conf::P4"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+        projection
+            options
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "Draft, not yet named."
+        background
+            color "#ffffff"

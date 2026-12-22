@@ -1,0 +1,251 @@
+version ddn-next-1
+
+element "conf::P1" as "object"
+    with
+        id "conf::P1"
+        title "Counter staff"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs to take an order in under a minute."
+
+element "conf::P2" as "object"
+    with
+        id "conf::P2"
+        title "Shop manager"
+        metadata
+            x_val
+                kind "stakeholder"
+                concern "Needs every order of the day listed at closing."
+
+element "conf::S1" as "object"
+    with
+        id "conf::S1"
+        title "Scenario number 1"
+        metadata
+            x_val
+                kind "scenario"
+                id "S1"
+                stakeholders "Counter staff"
+                criteria "Criterion 1"
+                met "Criterion 1"
+                observed "Observation 1"
+                result "passed"
+
+element "conf::S2" as "object"
+    with
+        id "conf::S2"
+        title "Scenario number 2"
+        metadata
+            x_val
+                kind "scenario"
+                id "S2"
+                stakeholders "Shop manager"
+                criteria "Criterion 1; Criterion 2"
+                met "Criterion 1"
+                observed "Observation 2"
+                result "failed"
+
+element "conf::S3" as "object"
+    with
+        id "conf::S3"
+        title "Scenario number 3"
+        metadata
+            x_val
+                kind "scenario"
+                id "S3"
+                stakeholders "Counter staff"
+                criteria "Criterion 1; Criterion 2; Criterion 3"
+                observed "Observation 3"
+                result "inconclusive"
+
+element "conf::S4" as "object"
+    with
+        id "conf::S4"
+        title "Scenario number 4"
+        metadata
+            x_val
+                kind "scenario"
+                id "S4"
+                stakeholders "Shop manager"
+                criteria "Criterion 1"
+                result "not run"
+
+element "conf::S5" as "object"
+    with
+        id "conf::S5"
+        title "Scenario number 5"
+        metadata
+            x_val
+                kind "scenario"
+                id "S5"
+                stakeholders "Counter staff"
+                criteria "Criterion 1; Criterion 2"
+                met "Criterion 1; Criterion 2"
+                observed "Observation 5"
+                result "passed"
+
+element "conf::S6" as "object"
+    with
+        id "conf::S6"
+        title "Scenario number 6"
+        metadata
+            x_val
+                kind "scenario"
+                id "S6"
+                stakeholders "Shop manager"
+                criteria "Criterion 1; Criterion 2; Criterion 3"
+                met "Criterion 1; Criterion 2"
+                observed "Observation 6"
+                result "failed"
+
+element "conf::S7" as "object"
+    with
+        id "conf::S7"
+        title "Scenario number 7"
+        metadata
+            x_val
+                kind "scenario"
+                id "S7"
+                stakeholders "Counter staff"
+                criteria "Criterion 1"
+                observed "Observation 7"
+                result "inconclusive"
+
+element "conf::S8" as "object"
+    with
+        id "conf::S8"
+        title "Scenario number 8"
+        metadata
+            x_val
+                kind "scenario"
+                id "S8"
+                stakeholders "Shop manager"
+                criteria "Criterion 1; Criterion 2"
+                result "not run"
+
+element "conf::S9" as "object"
+    with
+        id "conf::S9"
+        title "Scenario number 9"
+        metadata
+            x_val
+                kind "scenario"
+                id "S9"
+                stakeholders "Counter staff"
+                criteria "Criterion 1; Criterion 2; Criterion 3"
+                met "Criterion 1; Criterion 2; Criterion 3"
+                observed "Observation 9"
+                result "passed"
+
+element "conf::S10" as "object"
+    with
+        id "conf::S10"
+        title "Scenario number 10"
+        metadata
+            x_val
+                kind "scenario"
+                id "S10"
+                stakeholders "Shop manager"
+                criteria "Criterion 1"
+                observed "Observation 10"
+                result "failed"
+
+element "conf::S11" as "object"
+    with
+        id "conf::S11"
+        title "Scenario number 11"
+        metadata
+            x_val
+                kind "scenario"
+                id "S11"
+                stakeholders "Counter staff"
+                criteria "Criterion 1; Criterion 2"
+                observed "Observation 11"
+                result "inconclusive"
+
+element "conf::S12" as "object"
+    with
+        id "conf::S12"
+        title "Scenario number 12"
+        metadata
+            x_val
+                kind "scenario"
+                id "S12"
+                stakeholders "Shop manager"
+                criteria "Criterion 1; Criterion 2; Criterion 3"
+                result "not run"
+
+element "conf::S13" as "object"
+    with
+        id "conf::S13"
+        title "Scenario number 13"
+        metadata
+            x_val
+                kind "scenario"
+                id "S13"
+                stakeholders "Counter staff"
+                criteria "Criterion 1"
+                met "Criterion 1"
+                observed "Observation 13"
+                result "passed"
+
+element "conf::S14" as "object"
+    with
+        id "conf::S14"
+        title "Scenario number 14"
+        metadata
+            x_val
+                kind "scenario"
+                id "S14"
+                stakeholders "Shop manager"
+                criteria "Criterion 1; Criterion 2"
+                met "Criterion 1"
+                observed "Observation 14"
+                result "failed"
+
+view "view" as "val.plan@1"
+    with
+        id "view"
+        title "Fourteen scenarios, all four results and a different number of criteria: the table grows downward row by row, the numbers run 1 to 14 and the caption counts them"
+        selection
+            include
+                item
+                    id "conf::P1"
+                item
+                    id "conf::P2"
+                item
+                    id "conf::S1"
+                item
+                    id "conf::S2"
+                item
+                    id "conf::S3"
+                item
+                    id "conf::S4"
+                item
+                    id "conf::S5"
+                item
+                    id "conf::S6"
+                item
+                    id "conf::S7"
+                item
+                    id "conf::S8"
+                item
+                    id "conf::S9"
+                item
+                    id "conf::S10"
+                item
+                    id "conf::S11"
+                item
+                    id "conf::S12"
+                item
+                    id "conf::S13"
+                item
+                    id "conf::S14"
+        projection
+            options
+                val_plan "Counter ordering app, spring release"
+                val_use "Let shop staff take, change and hand over customer orders at the counter during the morning rush, without paper."
+                val_note "What the author planned and saw. A result is only the author's word; nothing here decides that the app is fit for use."
+        background
+            color "#ffffff"

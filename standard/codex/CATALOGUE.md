@@ -141,7 +141,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C095 | SysML modelling | NO-GO | sysml.bdd@1, sysml.ibd@1, sysml.parametric@1, sysml.requirements@1, sysml.bdd@2, sysml.ibd@2, sysml.parametric@2, sysml.package@1, sysml.usecase@1, sysml.activity@1, sysml.sequence@1, sysml.statemachine@1 | 6 / 4 |
 | C096 | Requirements traceability | GO | requirements.basic@1, sysml.requirements@1 | 31 / 23 |
 | C097 | Verification matrices | GO | requirements.basic@1 | 29 / 19 |
-| C098 | Validation planning | GO |  | 30 / 19 |
+| C098 | Validation planning | GO | val.plan@1 | 30 / 19 |
 | C099 | Functional and state analysis | GO | state.flat@1, state.composite@1, uml.statemachine@1 | 27 / 19 |
 | C100 | Instrumentation diagrams | NO-GO |  | 3 / 2 |
 | C101 | Electrical diagrams | NO-GO |  | 4 / 3 |
