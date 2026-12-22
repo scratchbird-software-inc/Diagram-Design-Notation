@@ -12330,6 +12330,15 @@
         },
         "rbac_note": {
           "$ref": "#/$defs/text"
+        },
+        "runlin_record": {
+          "$ref": "#/$defs/text"
+        },
+        "runlin_namespace": {
+          "$ref": "#/$defs/text"
+        },
+        "runlin_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12767,6 +12776,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "runlin.record@1",
             "rbac.record@1",
             "val.plan@1",
             "sup.record@1",
@@ -43717,6 +43727,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "runlin.record@1",
             "rbac.record@1",
             "val.plan@1",
             "sup.record@1",
@@ -45261,6 +45272,21 @@
                 "rbac_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07047",
+                  "x-ddn-storage": "authored"
+                },
+                "runlin_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07048",
+                  "x-ddn-storage": "authored"
+                },
+                "runlin_namespace": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07049",
+                  "x-ddn-storage": "authored"
+                },
+                "runlin_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07050",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48915,6 +48941,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "runlin.record@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_runlin.record@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -57010,6 +57075,21 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07047",
                   "x-ddn-storage": "authored"
+                },
+                "runlin_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07048",
+                  "x-ddn-storage": "authored"
+                },
+                "runlin_namespace": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07049",
+                  "x-ddn-storage": "authored"
+                },
+                "runlin_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07050",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -64626,6 +64706,9 @@
         },
         "x_rbac": {
           "$ref": "#/$defs/meta_x_rbac_object"
+        },
+        "x_runlin": {
+          "$ref": "#/$defs/meta_x_runlin_object"
         }
       },
       "required": [],
@@ -65798,6 +65881,9 @@
         },
         "x_rbac": {
           "$ref": "#/$defs/partial_meta_x_rbac_object"
+        },
+        "x_runlin": {
+          "$ref": "#/$defs/partial_meta_x_runlin_object"
         }
       },
       "required": [],
@@ -238607,6 +238693,153 @@
           "minLength": 1
         },
         "effect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_runlin.record@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "runlin_record": {
+          "$ref": "#/$defs/text"
+        },
+        "runlin_namespace": {
+          "$ref": "#/$defs/text"
+        },
+        "runlin_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_runlin_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "job": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ended": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_runlin_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "job": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ended": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
           "type": "string",
           "minLength": 1
         },
