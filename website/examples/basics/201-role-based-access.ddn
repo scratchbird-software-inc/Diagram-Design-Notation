@@ -1,0 +1,137 @@
+version ddn-next-1
+
+view RoleAccess as rbac.record@1
+    with
+        id "shop-access"
+        title "Role-based access record: the bakery shop"
+        projection
+            options
+                rbac_record "Bakery shop systems, roles and access"
+                rbac_scope "The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops."
+                rbac_note "What the owner wrote down. Nothing here checks, grants or enforces access, and an inherited role is shown, never worked out."
+    element R1 as object : Counter staff
+        with
+            metadata.x_rbac.kind "role"
+            metadata.x_rbac.id "role-counter"
+            metadata.x_rbac.holders "Ana; Ben"
+            metadata.x_rbac.note "Works the till and the order screen."
+    element R2 as object : Shop manager
+        with
+            metadata.x_rbac.kind "role"
+            metadata.x_rbac.id "role-manager"
+            metadata.x_rbac.holders "Chidi"
+            metadata.x_rbac.inherits "Counter staff"
+    element R3 as object : Baker
+        with
+            metadata.x_rbac.kind "role"
+            metadata.x_rbac.id "role-baker"
+            metadata.x_rbac.holders "Dara; Eli; Farah"
+    element R4 as object : Accountant
+        with
+            metadata.x_rbac.kind "role"
+            metadata.x_rbac.id "role-accounts"
+            metadata.x_rbac.holders "Gus (outside firm)"
+            metadata.x_rbac.note "Visits on Fridays."
+    element R5 as object : Owner
+        with
+            metadata.x_rbac.kind "role"
+            metadata.x_rbac.id "role-owner"
+            metadata.x_rbac.holders "Hana"
+            metadata.x_rbac.inherits "Shop manager; Accountant"
+    element S1 as object : Orders
+        with
+            metadata.x_rbac.kind "resource"
+            metadata.x_rbac.id "res-orders"
+    element S2 as object : Price list
+        with
+            metadata.x_rbac.kind "resource"
+            metadata.x_rbac.id "res-prices"
+            metadata.x_rbac.note "The prices shown on the screen."
+    element S3 as object : Till reports
+        with
+            metadata.x_rbac.kind "resource"
+            metadata.x_rbac.id "res-tills"
+    element S4 as object : Recipes
+        with
+            metadata.x_rbac.kind "resource"
+            metadata.x_rbac.id "res-recipes"
+    element S5 as object : Staff rota
+        with
+            metadata.x_rbac.kind "resource"
+            metadata.x_rbac.id "res-rota"
+    element G1 as object : Take and change orders
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Counter staff"
+            metadata.x_rbac.resource "Orders"
+            metadata.x_rbac.actions "read; write"
+    element G2 as object : See prices
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Counter staff"
+            metadata.x_rbac.resource "Price list"
+            metadata.x_rbac.actions "read"
+    element G3 as object : No deleting orders at the till
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Counter staff"
+            metadata.x_rbac.resource "Orders"
+            metadata.x_rbac.actions "delete"
+            metadata.x_rbac.effect "deny"
+            metadata.x_rbac.note "Orders are only closed, never removed."
+    element G4 as object : Approve a refund
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Shop manager"
+            metadata.x_rbac.resource "Orders"
+            metadata.x_rbac.actions "approve"
+    element G5 as object : Change prices
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Shop manager"
+            metadata.x_rbac.resource "Price list"
+            metadata.x_rbac.actions "read; write"
+    element G6 as object : Read the till reports
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Shop manager"
+            metadata.x_rbac.resource "Till reports"
+            metadata.x_rbac.actions "read"
+    element G7 as object : Read the recipes
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Baker"
+            metadata.x_rbac.resource "Recipes"
+            metadata.x_rbac.actions "read"
+    element G8 as object : Bakers do not see prices
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Baker"
+            metadata.x_rbac.resource "Price list"
+            metadata.x_rbac.actions "none"
+    element G9 as object : Edit the recipes
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Baker"
+            metadata.x_rbac.resource "Recipes"
+            metadata.x_rbac.actions "write"
+            metadata.x_rbac.effect "deny"
+            metadata.x_rbac.note "Only the owner edits recipes."
+    element G10 as object : Check the books
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Accountant"
+            metadata.x_rbac.resource "Till reports"
+            metadata.x_rbac.actions "read; approve"
+    element G11 as object : Run the shop
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Owner"
+            metadata.x_rbac.resource "Staff rota"
+            metadata.x_rbac.actions "read; write; admin"
+    element G12 as object : Edit the recipes
+        with
+            metadata.x_rbac.kind "grant"
+            metadata.x_rbac.role "Owner"
+            metadata.x_rbac.resource "Recipes"
+            metadata.x_rbac.actions "read; write; delete"

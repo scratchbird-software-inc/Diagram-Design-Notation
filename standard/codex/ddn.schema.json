@@ -12321,6 +12321,15 @@
         },
         "val_note": {
           "$ref": "#/$defs/text"
+        },
+        "rbac_record": {
+          "$ref": "#/$defs/text"
+        },
+        "rbac_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "rbac_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12758,6 +12767,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "rbac.record@1",
             "val.plan@1",
             "sup.record@1",
             "slr.review@1",
@@ -43707,6 +43717,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "rbac.record@1",
             "val.plan@1",
             "sup.record@1",
             "slr.review@1",
@@ -45235,6 +45246,21 @@
                 "val_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07044",
+                  "x-ddn-storage": "authored"
+                },
+                "rbac_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07045",
+                  "x-ddn-storage": "authored"
+                },
+                "rbac_scope": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07046",
+                  "x-ddn-storage": "authored"
+                },
+                "rbac_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07047",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48889,6 +48915,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "rbac.record@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_rbac.record@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56930,6 +56995,21 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07044",
                   "x-ddn-storage": "authored"
+                },
+                "rbac_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07045",
+                  "x-ddn-storage": "authored"
+                },
+                "rbac_scope": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07046",
+                  "x-ddn-storage": "authored"
+                },
+                "rbac_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07047",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -64543,6 +64623,9 @@
         },
         "x_val": {
           "$ref": "#/$defs/meta_x_val_object"
+        },
+        "x_rbac": {
+          "$ref": "#/$defs/meta_x_rbac_object"
         }
       },
       "required": [],
@@ -65712,6 +65795,9 @@
         },
         "x_val": {
           "$ref": "#/$defs/partial_meta_x_val_object"
+        },
+        "x_rbac": {
+          "$ref": "#/$defs/partial_meta_x_rbac_object"
         }
       },
       "required": [],
@@ -238398,6 +238484,129 @@
           "minLength": 1
         },
         "result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_rbac.record@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "rbac_record": {
+          "$ref": "#/$defs/text"
+        },
+        "rbac_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "rbac_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_rbac_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "holders": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inherits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_rbac_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "holders": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inherits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effect": {
           "type": "string",
           "minLength": 1
         },

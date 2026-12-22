@@ -3188,3 +3188,82 @@ vaView('val-many-scenarios', 'Fourteen scenarios, all four results and a differe
 vaView('val-many-stakeholders', 'Eight stakeholders: the chips run left to right and a chip that would pass the right edge of the band starts a new line', [...Array.from({ length: 8 }, (_, i) => vaP('P' + (i + 1), ['Counter staff', 'Shop manager', 'Bakers', 'Customers', 'Delivery drivers', 'The cleaning team', 'Accounts', 'The landlord'][i], i % 2 ? { concern: 'Concern ' + (i + 1) } : {})), vaS('S1', 'Take an order.', { stakeholders: 'Counter staff; Shop manager; Bakers; Customers; Delivery drivers; The cleaning team; Accounts; The landlord', criteria: 'Order saved', met: 'Order saved', observed: 'Seen.', result: 'passed' })]);
 vaView('val-note-element', 'A note element of the drawing stands to the right of the band and the table (the widest block sets the position)', [...VA_P.slice(0, 2), VA_S[0], VA_S[1], el('n1', 'note', 'Reviewed with the shop manager', { app: at(0, 0, 150, 60) })]);
 vaView('val-dark', 'The plan under the night theme: the band, the chips, the result chips (white chip, coloured outline and dot), the boxes (a ticked box takes the accent of the theme and the tick, a filled shape, the surface colour), the empty boxes and the table cells keep their contrast', VA_ALL); theme('night');
+
+// 96. Role-based access record (rendering-role-based-access): a header band with the record name, the word Scope with the scope as written and the note; the roles list (R1, R2, the role with its id and note, the holders one on each line and inherits: with the titles as recorded); the matrix (roles as rows and resources as columns in the order written, S1, S2 in the head) whose cells draw one chip for each action of each grant recorded for that role and resource (a white chip with a coloured outline and dot for allow; a filled square and the word deny for deny) and the title and note of the grant; grants that name no role or no resource are listed under Grants not placed; an element whose kind is missing or unknown is listed under a last heading; a caption gives the counts. Cases 1677 and on.
+const rbR = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_rbac: { kind: 'role', ...x } } } });
+const rbS = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_rbac: { kind: 'resource', ...x } } } });
+const rbG = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_rbac: { kind: 'grant', ...x } } } });
+const RB_OPT = { rbac_record: 'Bakery shop systems, roles and access', rbac_scope: 'The order screen, the price list, the till reports, the recipe book and the staff rota of the three shops.', rbac_note: 'What the owner wrote down. Nothing here checks, grants or enforces access, and an inherited role is shown, never worked out.' };
+const rbView = (slug, title, elements, options = RB_OPT) => add(slug, title, ['rendering-role-based-access'], { profile: 'rbac.record@1', elements, relations: [], view: { projection: { options } } });
+const RB_R = [
+  rbR('R1', 'Counter staff', { id: 'role-counter', holders: 'Ana; Ben', note: 'Works the till and the order screen.' }),
+  rbR('R2', 'Shop manager', { id: 'role-manager', holders: 'Chidi', inherits: 'Counter staff' }),
+  rbR('R3', 'Baker', { id: 'role-baker', holders: 'Dara; Eli; Farah' }),
+  rbR('R4', 'Accountant', { id: 'role-accounts', holders: 'Gus (outside firm)', note: 'Visits on Fridays.' }),
+  rbR('R5', 'Owner', { id: 'role-owner', holders: 'Hana', inherits: 'Shop manager; Accountant' }),
+];
+const RB_S = [
+  rbS('S1', 'Orders', { id: 'res-orders' }),
+  rbS('S2', 'Price list', { id: 'res-prices', note: 'The prices shown on the screen.' }),
+  rbS('S3', 'Till reports', { id: 'res-tills' }),
+  rbS('S4', 'Recipes', { id: 'res-recipes' }),
+  rbS('S5', 'Staff rota', { id: 'res-rota' }),
+];
+const RB_G = [
+  rbG('G1', 'Take and change orders', { role: 'Counter staff', resource: 'Orders', actions: 'read; write' }),
+  rbG('G2', 'See prices', { role: 'Counter staff', resource: 'Price list', actions: 'read' }),
+  rbG('G3', 'No deleting orders at the till', { role: 'Counter staff', resource: 'Orders', actions: 'delete', effect: 'deny', note: 'Orders are only closed, never removed.' }),
+  rbG('G4', 'Approve a refund', { role: 'Shop manager', resource: 'Orders', actions: 'approve' }),
+  rbG('G5', 'Change prices', { role: 'Shop manager', resource: 'Price list', actions: 'read; write' }),
+  rbG('G6', 'Read the till reports', { role: 'Shop manager', resource: 'Till reports', actions: 'read' }),
+  rbG('G7', 'Read the recipes', { role: 'Baker', resource: 'Recipes', actions: 'read' }),
+  rbG('G8', 'Bakers do not see prices', { role: 'Baker', resource: 'Price list', actions: 'none' }),
+  rbG('G9', 'Edit the recipes', { role: 'Baker', resource: 'Recipes', actions: 'write', effect: 'deny', note: 'Only the owner edits recipes.' }),
+  rbG('G10', 'Check the books', { role: 'Accountant', resource: 'Till reports', actions: 'read; approve' }),
+  rbG('G11', 'Run the shop', { role: 'Owner', resource: 'Staff rota', actions: 'read; write; admin' }),
+  rbG('G12', 'Edit the recipes', { role: 'Owner', resource: 'Recipes', actions: 'read; write; delete' }),
+];
+const RB_ALL = [...RB_R, ...RB_S, ...RB_G];
+rbView('rbac-full', 'A full record: the band with the record name, the scope and the note, five roles with holders (two with inheritance), five resources, twelve grants across all six actions with allow and deny, the matrix with its chips and the caption', RB_ALL);
+rbView('rbac-worked', 'The worked example of the chapter: two roles (one inheriting from the other), two resources and three grants (one deny), with the roles list, the matrix cells, the chips, the square and the caption', [
+  rbR('R1', 'Staff', { holders: 'Ana; Ben' }), rbR('R2', 'Manager', { holders: 'Chidi', inherits: 'staff' }), rbS('S1', 'Orders'), rbS('S2', 'Prices', { id: 'p' }),
+  rbG('G1', 'Take orders', { role: 'Staff', resource: 'Orders', actions: 'read; write' }),
+  rbG('G2', 'No price changes', { role: 'Staff', resource: 'Prices', actions: 'write', effect: 'deny' }),
+  rbG('G3', 'Approve refunds', { role: 'Manager', resource: 'Orders', actions: 'approve' }),
+], { rbac_record: 'Demo', rbac_scope: 'Shop' });
+rbView('rbac-unmatched-role', 'A grant that names a role that no element has is a warning: it is drawn under Grants not placed as written text and in no cell', [...RB_R.slice(0, 2), RB_S[0], RB_G[0], rbG('G13', 'Close the shop', { role: 'The night watch', resource: 'Orders', actions: 'admin', note: 'Written by mistake.' })]);
+rbView('rbac-unmatched-resource', 'A grant that names a resource that no element has is a warning: it is drawn under Grants not placed as written text and in no cell', [...RB_R.slice(0, 2), RB_S[0], RB_G[0], rbG('G13', 'Open the safe', { role: 'Shop manager', resource: 'The safe', actions: 'read; admin', effect: 'deny' })]);
+rbView('rbac-no-role-named', 'A grant that names no role and no resource gets two warnings: Grants not placed shows no role written and no resource written', [RB_R[0], RB_S[0], rbG('G13', 'A grant with nothing named', { actions: 'read' })]);
+rbView('rbac-case-match', 'Role and resource texts that differ from the written titles only in capital letters or in spaces at both ends match (no diagnostic): the grant is placed in the cell of the role and resource as the elements wrote them', [RB_R[0], RB_R[1], RB_S[0], RB_S[1], rbG('G1', 'Take orders', { role: '  COUNTER staff ', resource: ' orders', actions: 'read' }), rbG('G2', 'See prices', { role: 'shop MANAGER', resource: 'PRICE LIST ', actions: 'read; write' })]);
+rbView('rbac-merged-cell', 'Two grants for the same role and resource stand in the same cell, one block under the other in the order written, each with its chips and its title and note', [RB_R[0], RB_S[0], RB_S[1], rbG('G1', 'Take orders', { role: 'Counter staff', resource: 'Orders', actions: 'read; write' }), rbG('G2', 'Look at old orders', { role: 'Counter staff', resource: 'Orders', actions: 'read', note: 'Last month only.' }), rbG('G3', 'See prices', { role: 'Counter staff', resource: 'Price list', actions: 'read' })]);
+rbView('rbac-conflict', 'An allow and a deny for the same role, resource and action are a warning (recorded both allow and deny): both chips are drawn, the allow chip and the deny chip with its square', [RB_R[0], RB_S[0], rbG('G1', 'Take orders', { role: 'Counter staff', resource: 'Orders', actions: 'read; write' }), rbG('G2', 'No reading at night', { role: 'Counter staff', resource: 'Orders', actions: 'read', effect: 'deny' })]);
+rbView('rbac-action-unknown', 'An action word that is not read, write, delete, admin, approve or none (also Read with a capital) is an error: the word is drawn as written in a grey chip', [RB_R[0], RB_S[0], rbG('G1', 'Take orders', { role: 'Counter staff', resource: 'Orders', actions: 'Read; execute; write' })]);
+rbView('rbac-none-with-other', 'none written with another action is a warning: both chips are drawn; none alone is not', [RB_R[0], RB_R[2], RB_S[0], RB_S[1], rbG('G1', 'Nothing and reading', { role: 'Counter staff', resource: 'Orders', actions: 'none; read' }), rbG('G2', 'Nothing at all', { role: 'Baker', resource: 'Price list', actions: 'none' })]);
+rbView('rbac-no-actions', 'A grant with no action is a warning: its title is drawn in the cell without a chip', [RB_R[0], RB_S[0], rbG('G1', 'A grant with no action written', { role: 'Counter staff', resource: 'Orders', note: 'Still to be decided.' })]);
+rbView('rbac-effect-unknown', 'An effect other than allow or deny is an error: the chip is grey with the effect as written in front of the action, and the grant is counted in the grants only', [RB_R[0], RB_S[0], rbG('G1', 'Take orders', { role: 'Counter staff', resource: 'Orders', actions: 'read', effect: 'permit' }), rbG('G2', 'Look at orders', { role: 'Counter staff', resource: 'Orders', actions: 'read; write', effect: 'allow' })]);
+rbView('rbac-inherit-unmatched', 'An inherits title that matches no role is a warning: the title is drawn as written after inherits:', [rbR('R1', 'Counter staff', { holders: 'Ana', inherits: 'Trainee; counter STAFF ' }), rbR('R2', 'Shop manager', { holders: 'Chidi', inherits: 'Counter staff; The old manager' }), RB_S[0]]);
+rbView('rbac-inherit-self', 'A role that inherits from itself is a warning: the title is drawn as recorded', [rbR('R1', 'Counter staff', { holders: 'Ana', inherits: ' counter staff' }), RB_S[0]]);
+rbView('rbac-inherit-cycle', 'Roles that inherit from each other in a cycle are one warning: the inherits lines are drawn as recorded and never resolved', [rbR('R1', 'Counter staff', { holders: 'Ana', inherits: 'Shop manager' }), rbR('R2', 'Shop manager', { holders: 'Chidi', inherits: 'Owner' }), rbR('R3', 'Owner', { holders: 'Hana', inherits: 'Counter staff' }), rbR('R4', 'Baker', { holders: 'Dara', inherits: 'Owner' }), RB_S[0]]);
+rbView('rbac-no-holders', 'A role with no holders is a warning: the Holders cell is empty', [RB_R[0], rbR('R9', 'Night watch'), RB_S[0], RB_G[0]]);
+rbView('rbac-kind-missing', 'An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted', [RB_R[0], RB_S[0], RB_G[0], el('x1', 'object', 'Something nobody classified')]);
+rbView('rbac-kind-unknown', 'A kind that is not role, resource or grant is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted', [RB_R[0], RB_S[0], RB_G[0], el('x1', 'object', 'A person called Ana', { def: { metadata: { x_rbac: { kind: 'user', id: 'U1' } } } })]);
+rbView('rbac-duplicates', 'Two roles and two resources with the same title (compared ignoring capital letters and spaces at both ends) are warnings: all of them are drawn and a grant is placed against the first', [RB_R[0], rbR('R1b', ' counter STAFF', { holders: 'Zoe' }), RB_S[0], rbS('S1b', 'orders', { id: 'second' }), RB_G[0]]);
+rbView('rbac-no-record', 'No record name is a warning while drafting and an error in a review: the band holds the scope and the note only', RB_ALL.slice(0, 9), { rbac_scope: RB_OPT.rbac_scope, rbac_note: 'Draft, not yet named.' });
+rbView('rbac-no-scope', 'No scope: the band holds the record name only, with no Scope heading', RB_ALL.slice(0, 9), { rbac_record: RB_OPT.rbac_record });
+rbView('rbac-empty', 'A record with no roles is a warning: the band, the head of the matrix (the corner and the resource) and the caption 0 roles, 1 resource', [RB_S[0]]);
+rbView('rbac-no-resources', 'Roles but no resources: the roles list and a matrix of the corner and the role rows only; every grant is under Grants not placed', [RB_R[0], RB_R[1], RB_G[0]]);
+const RB_LONG = 'The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards';
+rbView('rbac-long-text', 'Long text wraps at spaces in every part (record, scope, note, role, id, note, holders, inherits, resource, id, note, grant title and note, the unplaced grant) and a word wider than its column widens the column; rows grow and nothing is cut', [
+  rbR('R1', RB_LONG, { id: 'role-Antidisestablishmentarianism-0042', holders: RB_LONG + '; Antidisestablishmentarianism committee', note: RB_LONG }),
+  rbR('R2', 'Antidisestablishmentarianism committee', { holders: 'Ana', inherits: RB_LONG }),
+  rbS('S1', RB_LONG, { id: 'res-Antidisestablishmentarianism-0007', note: RB_LONG }), rbS('S2', 'Short'),
+  rbG('G1', RB_LONG, { role: RB_LONG, resource: RB_LONG, actions: 'read; write; delete; admin; approve', note: RB_LONG }),
+  rbG('G2', RB_LONG, { role: 'Somebody with a very long unmatched name that has to wrap', resource: 'Short', actions: 'read', note: RB_LONG }),
+], { rbac_record: 'The pallet, label and till access for the distribution centre, including the card terminals in the shops', rbac_scope: RB_LONG + ' ' + RB_LONG, rbac_note: 'Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band.' });
+rbView('rbac-wide-matrix', 'Twelve roles and eight resources with grants spread across the cells: a wide matrix, the numbers run R1 to R12 and S1 to S8, rows grow with the chips and the caption counts them', [
+  ...Array.from({ length: 12 }, (_, i) => rbR('R' + (i + 1), 'Role number ' + (i + 1), { holders: i % 3 ? 'Person ' + (i + 1) : undefined, ...(i % 4 === 3 ? { inherits: 'Role number ' + i } : {}) })),
+  ...Array.from({ length: 8 }, (_, i) => rbS('S' + (i + 1), 'Resource number ' + (i + 1))),
+  ...Array.from({ length: 30 }, (_, i) => rbG('G' + (i + 1), 'Grant ' + (i + 1), { role: 'Role number ' + (i % 12 + 1), resource: 'Resource number ' + (i * 3 % 8 + 1), actions: [['read'], ['read', 'write'], ['approve'], ['delete', 'admin'], ['none']][i % 5].join('; '), ...(i % 7 === 6 ? { effect: 'deny' } : {}) })),
+]);
+rbView('rbac-note-element', 'A note element of the drawing stands to the right of the band and the tables (the widest block sets the position)', [...RB_R.slice(0, 2), ...RB_S.slice(0, 2), RB_G[0], RB_G[1], el('n1', 'note', 'Reviewed with the shop manager', { app: at(0, 0, 150, 60) })]);
+rbView('rbac-dark', 'The record under the night theme: the band, the chips (white chip, coloured outline and dot), the deny squares (filled shapes, never stroked-only marks), the head cells and the matrix cells keep their contrast', RB_ALL); theme('night');
