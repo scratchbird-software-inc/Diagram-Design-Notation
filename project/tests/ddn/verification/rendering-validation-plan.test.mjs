@@ -131,3 +131,43 @@ function check(slug) {
     return m;
 }
 const slugs = cases.filter(c => c.profile === 'val.plan@1').map(c => c.slug);
+
+test('the worked example (val-worked): columns, band, chips, head, rows, boxes, ticks, result chips and caption follow the chapter', () => {
+    const m = check('val-worked');
+    assert.equal(m.caption, '2 scenarios: passed 1, failed 1; 2 stakeholders');
+    assert.deepEqual(m.rows.map(r => `${r.p} of ${r.criteria.length}`), ['2 of 2', '1 of 2']);
+    assert.deepEqual(m.colW, [44, 220, 150, 240, 200, 120]);
+    assert.equal(m.tableW, 974);
+    assert.deepEqual(m.band, {x: 32, y: 64, width: 974, height: 71});
+    assert.deepEqual(m.chips.map(c => [c.width, c.height]), [[63, 47], [95, 31]]);
+    assert.equal(m.headH, 28);
+    assert.deepEqual(m.heights, [60, 60]);
+    assert.deepEqual({...m.strip, width: Math.round(m.strip.width * 100) / 100}, {x: 32, y: 404, width: 375.65, height: 28});
+    const s = flat('val-worked');
+    assert.ok(s.paths.includes('M453.2,274.2L454.4,273L456.2,274.8L459.6,270.8L460.8,272L456.2,277.2Z'));
+    for (const r of [{x: 32, y: 169, width: 63, height: 47}, {x: 103, y: 169, width: 95, height: 31}, {x: 892, y: 266, width: 77, height: 20}, {x: 898, y: 272, width: 8, height: 8}, {x: 892, y: 326, width: 72, height: 20}])
+        assert.ok(s.rects.some(q => near(q.x, r.x) && near(q.y, r.y) && near(q.width, r.width) && near(q.height, r.height)), JSON.stringify(r));
+    for (const [t, x, y] of [['Intended use', 44, 107], ['Stakeholders', 32, 162], ['2 of 2', 452, 311], ['1 of 2', 452, 371], ['passed', 910, 280]])
+        assert.ok(s.texts.some(q => q.t === t && near(q.x, x) && near(q.y, y)), t);
+});
+test('the criteria boxes are filled with a tick when a met item matches and empty otherwise', () => {
+    const s = flat('val-worked'), boxes = s.rects.filter(r => near(r.width, 10) && near(r.height, 10));
+    assert.equal(boxes.length, 4);
+    assert.deepEqual(boxes.map(b => b.fill !== 'none'), [true, true, true, false]);
+    assert.equal(s.paths.filter(d => /^M[\d.]+,[\d.]+(L[\d.]+,[\d.]+){5}Z$/.test(d)).length, 3);
+});
+test('under the night theme the filled boxes keep a fill that the dark-surface mapping leaves alone and the tick is a filled shape with no outline in the surface colour', () => {
+    const lightness = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+    const prims = load('val-dark').items.flatMap(it => it.primitives ?? []);
+    const boxes = prims.filter(p => p.kind === 'path' && p.paint && (p.d.match(/Q/g) || []).length === 4 && (() => { const n = [...p.d.matchAll(/Q(-?[\d.]+),(-?[\d.]+)/g)].map(m => Number(m[1])); return Math.max(...n) - Math.min(...n) === 10; })());
+    const filled = boxes.filter(p => p.paint.fill !== 'none');
+    assert.ok(filled.length >= 8 && boxes.length > filled.length);
+    for (const p of filled) assert.ok(lightness(p.paint.fill) <= .85, p.paint.fill);
+    const ticks = prims.filter(p => p.kind === 'path' && /^M[\d.]+,[\d.]+(L[\d.]+,[\d.]+){5}Z$/.test(p.d));
+    assert.ok(ticks.length >= 8);
+    for (const t of ticks) { assert.equal(t.paint.stroke, 'none'); assert.ok(lightness(t.paint.fill) < .6, t.paint.fill); }
+});
+test('every conformance case of the profile is recomputed from the chapter and found in its scene', () => {
+    assert.equal(slugs.length, 24);
+    for (const slug of slugs) check(slug);
+});
