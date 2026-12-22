@@ -32,6 +32,7 @@ import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
 import { computeRrp } from './rrp.js';
 import { computePm } from './pm.js';
+import { computeSup } from './sup.js';
 import { computeReq } from './req.js';
 import { computeChg } from './chg.js';
 import { computeMon } from './mon.js';
@@ -971,6 +972,14 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const found = computeSlr(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_slr')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, id: x.id, service: x.service, window: x.window, measure: x.measure, unit: x.unit, target: x.target, goal: x.goal, observed: x.observed, good: x.good, total: x.total, min: x.min, max: x.max, note: x.note }; }), getPath(view.record, 'projection.options.slr_review'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'sup.record@1') {
+        // The record name and the two party names (warnings while drafting, errors in a review), an unknown or missing kind, an unknown status or agreed word (errors); a party text that matches neither party, a handoff from a party to itself, a commitment text that matches no commitment, a disputed commitment confirmed by both, a delivered or accepted commitment with no evidence, an id written twice and an empty record are warnings (the checks are in sup.ts). Nothing here executes a contract, handles payments, qualifies or ranks a supplier or says that anything is late.
+        const o = object(getPath(view.record, 'projection.options'));
+        const found = computeSup(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_sup')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.sup_record, buyer: o.sup_buyer, supplier: o.sup_supplier });
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.problems)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'cte.map@1') {
