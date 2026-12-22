@@ -134,7 +134,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C088 | Entity relationship diagrams | GO | chen.basic@1, chen.binary@2, chen.nary@3, erd.crowfoot@1, orm.basic@1, dimensional.star@1 | 30 / 20 |
 | C089 | Data-flow diagrams | GO | dfd.gane_sarson@1, dfd.yourdon@1 | 28 / 21 |
 | C090 | Dataset lineage | GO | lineage.dataset@1 | 29 / 23 |
-| C091 | Job and run lineage | GO |  | 34 / 26 |
+| C091 | Job and run lineage | GO | runlin.record@1 | 34 / 26 |
 | C092 | Provenance graphs | GO |  | 34 / 24 |
 | C093 | Concept maps | GO | mindmap.basic@1, concept.map@1 | 28 / 19 |
 | C094 | Linked terminology and definitions | GO |  | 28 / 19 |
