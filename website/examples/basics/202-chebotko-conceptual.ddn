@@ -1,0 +1,173 @@
+version ddn-next-1
+
+element "shop.video::user" as "entity"
+    with
+        id "shop.video::user"
+        title "User"
+        members
+            item
+                id "shop.video::user.id"
+            item
+                id "shop.video::user.name"
+            item
+                id "shop.video::user.email"
+
+element "shop.video::user.id" as "field"
+    with
+        id "shop.video::user.id"
+        title "user id"
+        content
+            parent
+                id "shop.video::user"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "shop.video::user.name" as "field"
+    with
+        id "shop.video::user.name"
+        title "name"
+        content
+            parent
+                id "shop.video::user"
+            ordinal 1
+
+element "shop.video::user.email" as "field"
+    with
+        id "shop.video::user.email"
+        title "email"
+        content
+            parent
+                id "shop.video::user"
+            ordinal 2
+
+element "shop.video::video" as "entity"
+    with
+        id "shop.video::video"
+        title "Video"
+        members
+            item
+                id "shop.video::video.id"
+            item
+                id "shop.video::video.title"
+            item
+                id "shop.video::video.added"
+
+element "shop.video::video.id" as "field"
+    with
+        id "shop.video::video.id"
+        title "video id"
+        content
+            parent
+                id "shop.video::video"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "shop.video::video.title" as "field"
+    with
+        id "shop.video::video.title"
+        title "title"
+        content
+            parent
+                id "shop.video::video"
+            ordinal 1
+
+element "shop.video::video.added" as "field"
+    with
+        id "shop.video::video.added"
+        title "added on"
+        content
+            parent
+                id "shop.video::video"
+            ordinal 2
+
+element "shop.video::tag" as "entity"
+    with
+        id "shop.video::tag"
+        title "Tag"
+        members
+            item
+                id "shop.video::tag.id"
+            item
+                id "shop.video::tag.label"
+
+element "shop.video::tag.id" as "field"
+    with
+        id "shop.video::tag.id"
+        title "tag id"
+        content
+            parent
+                id "shop.video::tag"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "shop.video::tag.label" as "field"
+    with
+        id "shop.video::tag.label"
+        title "label"
+        content
+            parent
+                id "shop.video::tag"
+            ordinal 1
+
+relation "shop.video::uploads" as "assoc"
+    with
+        id "shop.video::uploads"
+        title "uploads"
+        endpoints
+            item
+                definition
+                    id "shop.video::user"
+            item
+                definition
+                    id "shop.video::video"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "shop.video::tagged" as "assoc"
+    with
+        id "shop.video::tagged"
+        title "tagged with"
+        endpoints
+            item
+                definition
+                    id "shop.video::video"
+            item
+                definition
+                    id "shop.video::tag"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 0
+                    max "many"
+
+view "video-sharing" as "chebotko.conceptual@1"
+    with
+        id "video-sharing"
+        title "Video sharing: conceptual data model"
+        selection
+            include
+                item
+                    id "shop.video::user"
+                item
+                    id "shop.video::video"
+                item
+                    id "shop.video::tag"
+                item
+                    id "shop.video::uploads"
+                item
+                    id "shop.video::tagged"
