@@ -1,0 +1,132 @@
+version ddn-next-1
+
+view QuarterlyReport as prov.record@1
+    with
+        id "quarterly-report"
+        title "Provenance record: how the quarterly report was made"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+    element E1 as object : Final report
+        with
+            metadata.x_prov.kind "entity"
+            metadata.x_prov.id "final"
+            metadata.x_prov.note "The version the shops received."
+    element E2 as object : Draft report
+        with
+            metadata.x_prov.kind "entity"
+            metadata.x_prov.id "draft"
+            metadata.x_prov.note "Version 1, sent to the editor."
+    element E3 as object : Cleaned data
+        with
+            metadata.x_prov.kind "entity"
+            metadata.x_prov.id "clean-data"
+    element E4 as object : Sales data
+        with
+            metadata.x_prov.kind "entity"
+            metadata.x_prov.id "sales-data"
+            metadata.x_prov.note "The monthly export from the till system."
+    element T1 as object : Review and publish
+        with
+            metadata.x_prov.kind "activity"
+            metadata.x_prov.id "publish"
+            metadata.x_prov.started "2026-04-05"
+            metadata.x_prov.ended "2026-04-05"
+            metadata.x_prov.note "The editor changed two paragraphs."
+    element T2 as object : Write the draft
+        with
+            metadata.x_prov.kind "activity"
+            metadata.x_prov.id "write"
+            metadata.x_prov.started "2026-04-02"
+            metadata.x_prov.ended "2026-04-03"
+    element T3 as object : Clean the data
+        with
+            metadata.x_prov.kind "activity"
+            metadata.x_prov.id "clean"
+            metadata.x_prov.started "2026-04-01 09:00"
+            metadata.x_prov.ended "2026-04-01 09:40"
+    element A1 as object : Ben Okoye
+        with
+            metadata.x_prov.kind "agent"
+            metadata.x_prov.id "ben"
+            metadata.x_prov.note "Editor."
+    element A2 as object : Ana Silva
+        with
+            metadata.x_prov.kind "agent"
+            metadata.x_prov.id "ana"
+            metadata.x_prov.note "Data analyst."
+    element A3 as object : Report builder
+        with
+            metadata.x_prov.kind "agent"
+            metadata.x_prov.id "builder"
+            metadata.x_prov.note "The software that runs the cleaning script."
+    element R1 as object : The cleaning read the monthly export.
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "used"
+            metadata.x_prov.from "Clean the data"
+            metadata.x_prov.to "Sales data"
+            metadata.x_prov.role "input file"
+            metadata.x_prov.time "2026-04-01 09:00"
+    element R2 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "generated"
+            metadata.x_prov.from "Cleaned data"
+            metadata.x_prov.to "Clean the data"
+    element R3 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "used"
+            metadata.x_prov.from "Write the draft"
+            metadata.x_prov.to "Cleaned data"
+    element R4 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "generated"
+            metadata.x_prov.from "Draft report"
+            metadata.x_prov.to "Write the draft"
+            metadata.x_prov.time "2026-04-03"
+    element R5 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "used"
+            metadata.x_prov.from "Review and publish"
+            metadata.x_prov.to "Draft report"
+            metadata.x_prov.role "text to check"
+    element R6 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "generated"
+            metadata.x_prov.from "Final report"
+            metadata.x_prov.to "Review and publish"
+            metadata.x_prov.time "2026-04-05"
+    element R7 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "derived"
+            metadata.x_prov.from "Final report"
+            metadata.x_prov.to "Draft report"
+            metadata.x_prov.note "With two changes by the editor."
+    element R8 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "attributed"
+            metadata.x_prov.from "Final report"
+            metadata.x_prov.to "Ben Okoye"
+            metadata.x_prov.role "editor"
+    element R9 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "associated"
+            metadata.x_prov.from "Write the draft"
+            metadata.x_prov.to "Ana Silva"
+            metadata.x_prov.role "author"
+    element R10 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "delegated"
+            metadata.x_prov.from "Report builder"
+            metadata.x_prov.to "Ana Silva"
+            metadata.x_prov.role "runs the cleaning for her"

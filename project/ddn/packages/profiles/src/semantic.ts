@@ -37,6 +37,7 @@ import { computeSup } from './sup.js';
 import { computeVal } from './val.js';
 import { computeRbac } from './rbac.js';
 import { computeRunlin } from './runlin.js';
+import { computeProv } from './prov.js';
 import { computeReq } from './req.js';
 import { computeChg } from './chg.js';
 import { computeMon } from './mon.js';
@@ -701,6 +702,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         // The record name and a kind that is missing (warnings while drafting, errors in a review), an unknown kind, an unknown run state and an unknown event type (errors); a run that names no job or whose job matches none, an input or output that matches no dataset, an event that names no run or whose run matches none, a state that disagrees with the events, a dataset named by no run, a run with no inputs and outputs, two jobs, datasets or runs with the same title and a record with no job are warnings (the checks are in runlin.ts).
         const o = object(getPath(view.record, 'projection.options'));
         const found = computeRunlin(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_runlin')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.runlin_record, namespace: o.runlin_namespace });
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.problems) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'prov.record@1') {
+        // The record name and a kind that is missing (warnings while drafting, errors in a review), an unknown kind and an unknown relation type (errors); a missing type, a relation end that matches no element, ends of the wrong kinds, a relation from an element to itself, a derivation cycle, a duplicate title or relation, an element named by no relation and a record with no element are warnings (the checks are in prov.ts). Nothing here checks that anything happened or that the provenance is true.
+        const o = object(getPath(view.record, 'projection.options'));
+        const found = computeProv(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_prov')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.prov_record });
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.problems) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

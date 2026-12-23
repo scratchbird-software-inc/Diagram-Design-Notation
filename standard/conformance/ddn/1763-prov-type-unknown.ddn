@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Cleaned data"
+        metadata
+            x_prov
+                kind "entity"
+                id "clean-data"
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Write the draft"
+        metadata
+            x_prov
+                kind "activity"
+                id "write"
+                started "2026-04-02"
+                ended "2026-04-03"
+
+element "conf::A2" as "object"
+    with
+        id "conf::A2"
+        title "Ana Silva"
+        metadata
+            x_prov
+                kind "agent"
+                id "ana"
+                note "Data analyst."
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "Used"
+                from "Write the draft"
+                to "Cleaned data"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "wasInfluencedBy"
+                from "Write the draft"
+                to "Ana Silva"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "A relation type that is not used, generated, derived, attributed, associated or delegated (also Used with a capital) is an error: the word is drawn as written, the line is drawn and the relation is counted under no type"
+        selection
+            include
+                item
+                    id "conf::E3"
+                item
+                    id "conf::T2"
+                item
+                    id "conf::A2"
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"

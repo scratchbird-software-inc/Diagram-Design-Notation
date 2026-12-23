@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Final report"
+        metadata
+            x_prov
+                kind "entity"
+                id "final"
+                note "The version the shops received."
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Draft report"
+        metadata
+            x_prov
+                kind "entity"
+                id "draft"
+                note "Version 1, sent to the editor."
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Write the draft"
+        metadata
+            x_prov
+                kind "activity"
+                id "write"
+                started "2026-04-02"
+                ended "2026-04-03"
+
+element "conf::A2" as "object"
+    with
+        id "conf::A2"
+        title "Ana Silva"
+        metadata
+            x_prov
+                kind "agent"
+                id "ana"
+                note "Data analyst."
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "Elements and no relation: every element is a warning for being named by no relation, there is no Relations table and the caption counts 0 relations"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::T2"
+                item
+                    id "conf::A2"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"

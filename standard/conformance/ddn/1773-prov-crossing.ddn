@@ -1,0 +1,229 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Final report"
+        metadata
+            x_prov
+                kind "entity"
+                id "final"
+                note "The version the shops received."
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Draft report"
+        metadata
+            x_prov
+                kind "entity"
+                id "draft"
+                note "Version 1, sent to the editor."
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Cleaned data"
+        metadata
+            x_prov
+                kind "entity"
+                id "clean-data"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Sales data"
+        metadata
+            x_prov
+                kind "entity"
+                id "sales-data"
+                note "The monthly export from the till system."
+
+element "conf::T1" as "object"
+    with
+        id "conf::T1"
+        title "Review and publish"
+        metadata
+            x_prov
+                kind "activity"
+                id "publish"
+                started "2026-04-05"
+                ended "2026-04-05"
+                note "The editor changed two paragraphs."
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Write the draft"
+        metadata
+            x_prov
+                kind "activity"
+                id "write"
+                started "2026-04-02"
+                ended "2026-04-03"
+
+element "conf::T3" as "object"
+    with
+        id "conf::T3"
+        title "Clean the data"
+        metadata
+            x_prov
+                kind "activity"
+                id "clean"
+                started "2026-04-01 09:00"
+                ended "2026-04-01 09:40"
+
+element "conf::A1" as "object"
+    with
+        id "conf::A1"
+        title "Ben Okoye"
+        metadata
+            x_prov
+                kind "agent"
+                id "ben"
+                note "Editor."
+
+element "conf::A3" as "object"
+    with
+        id "conf::A3"
+        title "Report builder"
+        metadata
+            x_prov
+                kind "agent"
+                id "builder"
+                note "The software that runs the cleaning script."
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Final report"
+                to "Report builder"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Sales data"
+                to "Ben Okoye"
+
+element "conf::R3" as "object"
+    with
+        id "conf::R3"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Draft report"
+                to "Ben Okoye"
+
+element "conf::R4" as "object"
+    with
+        id "conf::R4"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Cleaned data"
+                to "Report builder"
+
+element "conf::R5" as "object"
+    with
+        id "conf::R5"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "derived"
+                from "Final report"
+                to "Sales data"
+
+element "conf::R6" as "object"
+    with
+        id "conf::R6"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "delegated"
+                from "Ben Okoye"
+                to "Report builder"
+
+element "conf::R7" as "object"
+    with
+        id "conf::R7"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Review and publish"
+                to "Sales data"
+
+element "conf::R8" as "object"
+    with
+        id "conf::R8"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Final report"
+                to "Clean the data"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (two agents only, so that the agent row is shifted: a line keeps to a gap between the activity boxes where one exists, else it passes behind a box) and a derived line joins two entities with two boxes between them and passes behind them"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+                item
+                    id "conf::T1"
+                item
+                    id "conf::T2"
+                item
+                    id "conf::T3"
+                item
+                    id "conf::A1"
+                item
+                    id "conf::A3"
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::R3"
+                item
+                    id "conf::R4"
+                item
+                    id "conf::R5"
+                item
+                    id "conf::R6"
+                item
+                    id "conf::R7"
+                item
+                    id "conf::R8"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"

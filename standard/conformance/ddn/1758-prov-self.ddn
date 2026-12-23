@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Draft report"
+        metadata
+            x_prov
+                kind "entity"
+                id "draft"
+                note "Version 1, sent to the editor."
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Cleaned data"
+        metadata
+            x_prov
+                kind "entity"
+                id "clean-data"
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "derived"
+                from "Draft report"
+                to "draft"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "derived"
+                from "Draft report"
+                to "Cleaned data"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "A relation from an element to itself is a warning: no line can be drawn, so the row of the table says line not drawn"
+        selection
+            include
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"
