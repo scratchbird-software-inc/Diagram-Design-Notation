@@ -65,6 +65,7 @@ import type { ProjectedRecord } from './project-core.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
+import { estimateText } from './text-estimate.js';
 import { graphCatalogue } from './graph-catalogue.js';
 import { nodeGlyph, coreCardText, metadata, arrowMarker, sketchPrimitive, shadowPrimitive, line, label, box, oval, path, polygon, rounded, type Point } from './graph-glyphs.js';
 // Chen-style projection profiles (chen.*, chebotko.conceptual@1) share one renderer.
@@ -86,6 +87,16 @@ export function dimensionLevels(entry: ProjectedRecord, all: readonly LocatedRec
     nodes.forEach(k => depth.set(k, 0));
     for (let i = 0; i <= nodes.size; i++) for (const [a, b] of links) if (depth.get(b)! < depth.get(a)! + 1) { if (i === nodes.size) return { links, depth, ok: false }; depth.set(b, depth.get(a)! + 1); }
     return { links, depth, ok: true };
+}
+/** Chebotko logical table card (`rendering-chebotko-logical.md`): the marker cell is as wide as its text, the name cell as wide as the widest `name: type`,
+ * the queries the table serves wrap under the rows, and every height is exactly what is drawn. Widths use the label estimate, which is never narrower than the font. */
+function chebotkoCard(entry: ProjectedRecord, role: string, title: string, rows: readonly { readonly cells?: readonly string[] }[], width: number, textScale: number) {
+    const m = (value: string) => estimateText(value, 12), queries = array(object(metadata(entry.definition.record, 'x_chebotko')).queries).map(String).filter(Boolean);
+    const marker = Math.max(44, ...rows.map(r => m(r.cells?.[1] ?? '') + 20)), name = Math.max(0, ...rows.map(r => m(r.cells?.[0] ?? '') + 20));
+    const w = Math.max(width, name + marker, ...queries.flatMap(q => q.split(/\s+/).map(word => m(word) + 42)));
+    const lines = queries.map(q => wrapCell(q, w - 42, m, Infinity).lines), head = coreCardText(role, title, w, textScale).height;
+    const rowsEnd = head + rows.length * 22 + 5, count = lines.reduce((n, l) => n + l.length, 0);
+    return { width: w, marker, queries: lines, head, rowsEnd, height: queries.length ? rowsEnd + 8 + 14 + count * 15 + (queries.length - 1) * 4 + 8 : rowsEnd + 10 };
 }
 function compartmentRows(entry: ProjectedRecord, all: readonly LocatedRecord[], profile: string): {
     group: string;
@@ -246,10 +257,12 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
         const header=coreCardText(role,title,bounds.width,textScale);
         if(!preserveBounds && pathValue(effective,'size.height')===undefined) bounds={...bounds,height:Math.max(bounds.height,header.height)};
     }
+    const card=decorated&&profile==='chebotko.logical@1'&&typeof entry.appearance?.record.size!=='object'?chebotkoCard(entry,role,title,rows,bounds.width,textScale):undefined;
     if(role==='orm.facttype')bounds={...bounds,height:Math.max(bounds.height,112+rows.length*24)};
     const levels=profile==='dimensional.star@1'?dimensionLevels(entry,all):undefined,lanes=levels?.ok?levels.links.length*8:0;
     if (decorated)
         bounds = { ...bounds, height: Math.max(bounds.height, (58 + rows.length * 23 + new Set(rows.map(r => r.group)).size * 18) * Math.max(1, textScale) + (nativeCard ? coreCardText(role,title,bounds.width,textScale).height : 0)), width: Math.max(bounds.width, ...rows.map(r => Math.min(520, r.label.length * 7 * textScale + 24 + lanes))) };
+    if(card)bounds={...bounds,width:card.width,height:card.height};
     const typed = role.startsWith('uaf.') || role.startsWith('req.') || role.startsWith('sysml.') || role.startsWith('soaml.') || ['uml.class','uml.device','uml.executionenv','uml.artifact','uml.interface', 'uml.enumeration', 'uml.stereotype', 'uml.metaclass','c4.component','c4.deploymentnode','sdl.signalset','sdl.procedure','flow.offpage','idef0.activity'].includes(role);
     const actorType=roleDescriptor(role)?.render.silhouette==='actor';
     const typeName=str(roleDescriptor(role)?.render.text_label,role.slice(role.indexOf('.')+1));
@@ -258,7 +271,7 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
     const typeHeight=typeLines.length*13*textScale;
     const header=nativeCard?coreCardText(role,title,bounds.width,textScale):undefined;
     const headingHeight=header?.height??(12+typeHeight+titleLines.length*18*textScale+10);
-    if(!preserveBounds && pathValue(effective,'size.height')===undefined && (decorated || typed&&!actorType)) bounds={...bounds,height:Math.max(bounds.height,headingHeight+(decorated?(rows.length*23+new Set(rows.map(row=>row.group)).size*18+8)*Math.max(1,textScale):0))};
+    if(!card && !preserveBounds && pathValue(effective,'size.height')===undefined && (decorated || typed&&!actorType)) bounds={...bounds,height:Math.max(bounds.height,headingHeight+(decorated?(rows.length*23+new Set(rows.map(row=>row.group)).size*18+8)*Math.max(1,textScale):0))};
     let primitives = nodeGlyph(role, record, bounds, { profile, title: decorated || typed&&!actorType ? '' : title, textScale, ...glyphStyle(entry,profile) });
     if (role === 'ui.image') for (const member of memberRecords(entry, all)) {
         const area = object(object(metadata(member.record, 'x_ui')).bounds);
@@ -289,12 +302,18 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
             }
             y += 22 * Math.max(1, textScale);
             if (row.cells) {
-                const split = bounds.x + bounds.width * .35;
+                const split = card ? bounds.x + bounds.width - card.marker : bounds.x + bounds.width * .35;
                 primitives.push(box({ x: bounds.x, y: y - 17, width: bounds.width, height: 22 }, 'none', stroke, .7), line([split, y - 17], [split, y + 5], stroke, .7), label(row.cells[0] ?? '', bounds.x + 8, y, 12), label(row.cells[1] ?? '', split + 8, y, 12));
             }
             else
                 primitives.push(label(row.label, bounds.x + 10, y, 13, '#1e293b', row.style));
             if (row.source) rowY.set(refKey(row.source.ref), y - 4);
+        }
+        if (card?.queries.length) {
+            const top = bounds.y + card.rowsEnd + 8;
+            primitives.push(line([bounds.x, top], [bounds.x + bounds.width, top], stroke, .8), label('QUERIES', bounds.x + 8, top + 14, 10, '#64748b'));
+            let qy = top + 29;
+            for (const lines of card.queries) { lines.forEach((text, i) => { if (!i) primitives.push(label('•', bounds.x + 10, qy, 12, '#1e293b')); primitives.push(label(text, bounds.x + 24, qy, 12, '#1e293b')); qy += 15; }); qy += 4; }
         }
         // The level tree: each part connector runs in its own lane at the right edge, fine to coarse.
         if (levels?.ok) levels.links.forEach(([a, b], k) => {

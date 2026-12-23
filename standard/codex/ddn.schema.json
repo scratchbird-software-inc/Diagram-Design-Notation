@@ -69179,6 +69179,9 @@
         },
         "x_duration": {
           "$ref": "#/$defs/meta_x_duration_object"
+        },
+        "x_chebotko": {
+          "$ref": "#/$defs/meta_x_chebotko_object"
         }
       },
       "required": [],
@@ -69231,6 +69234,9 @@
         },
         "x_duration": {
           "$ref": "#/$defs/partial_meta_x_duration_object"
+        },
+        "x_chebotko": {
+          "$ref": "#/$defs/partial_meta_x_chebotko_object"
         }
       },
       "required": [],
@@ -238846,6 +238852,37 @@
         "note": {
           "type": "string",
           "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_chebotko_object": {
+      "type": "object",
+      "properties": {
+        "queries": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_chebotko_object": {
+      "type": "object",
+      "properties": {
+        "queries": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "additionalProperties": false
