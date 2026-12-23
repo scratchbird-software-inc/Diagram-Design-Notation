@@ -12345,6 +12345,15 @@
         },
         "prov_note": {
           "$ref": "#/$defs/text"
+        },
+        "term_record": {
+          "$ref": "#/$defs/text"
+        },
+        "term_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "term_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12782,6 +12791,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "term.glossary@1",
             "prov.record@1",
             "runlin.record@1",
             "rbac.record@1",
@@ -43734,6 +43744,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "term.glossary@1",
             "prov.record@1",
             "runlin.record@1",
             "rbac.record@1",
@@ -45305,6 +45316,21 @@
                 "prov_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07052",
+                  "x-ddn-storage": "authored"
+                },
+                "term_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07053",
+                  "x-ddn-storage": "authored"
+                },
+                "term_scope": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07054",
+                  "x-ddn-storage": "authored"
+                },
+                "term_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07055",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48959,6 +48985,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "term.glossary@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_term.glossary@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -57157,6 +57222,21 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07052",
                   "x-ddn-storage": "authored"
+                },
+                "term_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07053",
+                  "x-ddn-storage": "authored"
+                },
+                "term_scope": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07054",
+                  "x-ddn-storage": "authored"
+                },
+                "term_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07055",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -64779,6 +64859,9 @@
         },
         "x_prov": {
           "$ref": "#/$defs/meta_x_prov_object"
+        },
+        "x_term": {
+          "$ref": "#/$defs/meta_x_term_object"
         }
       },
       "required": [],
@@ -65957,6 +66040,9 @@
         },
         "x_prov": {
           "$ref": "#/$defs/partial_meta_x_prov_object"
+        },
+        "x_term": {
+          "$ref": "#/$defs/partial_meta_x_term_object"
         }
       },
       "required": [],
@@ -239078,6 +239164,153 @@
           "minLength": 1
         },
         "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_term.glossary@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "term_record": {
+          "$ref": "#/$defs/text"
+        },
+        "term_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "term_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_term_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "broader": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narrower": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replaced_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_term_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "broader": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narrower": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replaced_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
           "type": "string",
           "minLength": 1
         },
