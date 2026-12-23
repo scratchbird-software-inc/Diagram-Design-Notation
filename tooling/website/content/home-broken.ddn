@@ -1,0 +1,17 @@
+version ddn-next-1
+
+view "board" as "kanban.board@1"
+    with
+        id "board"
+        title "Support team board"
+    element "To do" as container
+        element "Update the returns policy page"
+            with
+                metadata
+                    x_kanban
+                        size "XL"
+    element "In progress" as container
+        with
+            metadata
+                x_kanban
+                    wip "three"

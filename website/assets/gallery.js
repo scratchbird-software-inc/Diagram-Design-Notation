@@ -31,44 +31,6 @@
     const audiences = Array.isArray(catalogue.audiences) ? catalogue.audiences : [];
     let tab = audiences.length ? 'audience' : 'profiles';
     let page = 0;
-    // Wide pictures get wide tiles: a picture at least WIDE_RATIO times wider than it is tall spans two columns, and at least
-    // BANNER_RATIO spans three (never more columns than fit: two on a tablet, one on a phone). Change the numbers here.
-    const WIDE_RATIO = 2.4, BANNER_RATIO = 3.4, MAX_COLUMNS = 3, MIN_TILE = 280, COLUMN_GAP = 16, ROW_UNIT = 8, TILE_MARGIN = 16;
-    const ratios = window.DDN_GALLERY_RATIOS || {};
-    const columnsFor = width => Math.max(1, Math.min(MAX_COLUMNS, Math.floor((width + COLUMN_GAP) / (MIN_TILE + COLUMN_GAP))));
-    const spanFor = (ratio, columns) => Math.min(columns, ratio >= BANNER_RATIO ? 3 : ratio >= WIDE_RATIO ? 2 : 1);
-    const fitted = new Set();
-    let fitQueued = false;
-    function fitGrid(grid) {
-        const columns = columnsFor(grid.clientWidth);
-        grid.style.setProperty('--cols', String(columns));
-        grid.classList.add('fitted');
-        const cards = [...grid.children];
-        for (const card of cards) card.style.gridColumn = 'span ' + spanFor(card.dataset.ratio ? Number(card.dataset.ratio) : 0, columns);
-        const heights = cards.map(card => card.getBoundingClientRect().height);
-        cards.forEach((card, index) => { card.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((heights[index] + TILE_MARGIN) / ROW_UNIT)); });
-    }
-    function fitAll() {
-        fitQueued = false;
-        for (const grid of fitted) { if (!grid.isConnected) { fitted.delete(grid); continue; } fitGrid(grid); }
-    }
-    function queueFit() { if (!fitQueued) { fitQueued = true; requestAnimationFrame(fitAll); } }
-    const watcher = typeof ResizeObserver === 'function' ? new ResizeObserver(queueFit) : undefined;
-    /** Take a grid of cards under the fitting rules and keep it fitted as widths, pictures and texts change. */
-    function fit(grid) {
-        fitted.add(grid);
-        watcher?.observe(grid);
-        grid.addEventListener('load', event => {
-            const img = event.target;
-            const card = img.closest('.gallery-card');
-            if (card && !card.dataset.ratio && img.naturalWidth) { card.dataset.ratio = String(img.naturalWidth / img.naturalHeight); }
-            queueFit();
-        }, true);
-        for (const card of grid.children) watcher?.observe(card);
-        fitGrid(grid);
-    }
-    window.addEventListener('resize', queueFit);
-    document.fonts?.ready.then(queueFit);
     const pageSize = 36;
     const families = [...new Set(profiles.map(item => item.id.split(/[.@]/)[0]))].sort();
     for (const id of families) {
@@ -98,7 +60,7 @@
             img.src = root + item.svg;
             img.alt = item.title || item.id;
             img.loading = 'lazy';
-            if (ratios[item.svg]) { figure.dataset.ratio = String(ratios[item.svg]); img.style.aspectRatio = String(ratios[item.svg]); }
+            window.DDN_GALLERY_ASPECT?.(item, figure, img);
             picture.append(img);
         } else picture.append(element('span', 'Open live preview', 'muted'));
         let switcher = null;
@@ -164,7 +126,7 @@
         const row = element('div', undefined, 'row');
         const toggle = element('button', options.open ? '−' : '+', 'x');
         toggle.type = 'button';
-        if (options.leaf) { toggle.classList.add('none'); toggle.disabled = true; toggle.tabIndex = -1; toggle.setAttribute('aria-hidden', 'true'); } else toggle.setAttribute('aria-expanded', String(!!options.open));
+        if (options.leaf) { toggle.classList.add('none'); toggle.disabled = true; toggle.tabIndex = -1; toggle.setAttribute('aria-hidden', 'true'); } else { toggle.setAttribute('aria-expanded', String(!!options.open)); toggle.tabIndex = -1; }
         const link = element('a', label);
         link.href = href;
         if (options.key) tr(link, options.key);
@@ -210,6 +172,35 @@
         });
         root.append(top);
         tree.append(root);
+        tree.addEventListener('keydown', treeKeys);
+        tree.addEventListener('focusin', event => { const link = event.target.closest?.('.row a'); if (link) rove(link); });
+        rove(tree.querySelector('.row a'));
+    }
+    /** Open the group of one audience in the tree (a no-op when it is open). */
+    function expandGroup(id) {
+        const row = tree?.querySelector(`.row[data-group="${id}"]`);
+        const toggle = row?.querySelector('.x');
+        if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+    }
+    // Arrow keys: Up and Down move between the visible rows, Right opens a group, Left closes it. One link is in the tab order.
+    function treeLinks() { return [...tree.querySelectorAll('.row a')].filter(link => !link.closest('ul[hidden]')); }
+    function rove(target) { for (const link of tree.querySelectorAll('.row a')) link.tabIndex = link === target ? 0 : -1; }
+    function treeKeys(event) {
+        const link = event.target.closest?.('.row a');
+        if (!link) return;
+        const links = treeLinks(), at = links.indexOf(link);
+        const toggle = link.parentElement.querySelector('.x:not(.none)');
+        let next;
+        if (event.key === 'ArrowDown') next = links[Math.min(links.length - 1, at + 1)];
+        else if (event.key === 'ArrowUp') next = links[Math.max(0, at - 1)];
+        else if (event.key === 'Home') next = links[0];
+        else if (event.key === 'End') next = links[links.length - 1];
+        else if (event.key === 'ArrowRight' && toggle && toggle.getAttribute('aria-expanded') !== 'true') { toggle.click(); event.preventDefault(); return; }
+        else if (event.key === 'ArrowLeft' && toggle && toggle.getAttribute('aria-expanded') === 'true') { toggle.click(); event.preventDefault(); return; }
+        else return;
+        event.preventDefault();
+        rove(next);
+        next.focus();
     }
     function syncTree() {
         if (!tree) return;
@@ -235,7 +226,7 @@
             grid.append(...members.map(card));
             section.append(grid);
             host.append(section);
-            fit(grid);
+            window.DDN_FIT_GRID?.(grid);
         }
     }
     function render(scroll) {
@@ -260,7 +251,7 @@
         const grid = element('div', undefined, 'gallery-grid');
         grid.append(...items.slice(page * pageSize, (page + 1) * pageSize).map(card));
         host.append(grid);
-        fit(grid);
+        window.DDN_FIT_GRID?.(grid);
         count.textContent = `${items.length} matching ${source === 'profiles' ? 'diagram types' : source === 'sheets' ? 'variations' : 'examples'}${items.length > pageSize ? ` · showing ${page * pageSize + 1}–${Math.min(items.length, (page + 1) * pageSize)}` : ''}`;
         if (items.length > pageSize) {
             const paging = element('nav', undefined, 'pagination');
@@ -302,6 +293,7 @@
         }
         const match = all.profiles.find(item => item.key === key);
         if (match && tab === 'audience' && selected && match.audience !== selected) selected = '';
+        if (match) expandGroup(match.audience);
         if (match && tab === 'audience' && !search.value.trim() && !family.value) {
             render(false);
             document.getElementById(match.key)?.scrollIntoView({ block: 'center' });

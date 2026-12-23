@@ -153,14 +153,14 @@ td p{margin:0}
 /* The sheet: source lines on the left, the drawn picture on the right, tied together by numbered pins. */
 .sheet{position:relative;margin:2.4rem 0 0;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);padding:1.4rem 1.4rem 3.4rem}
 .sheet-cols{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,1fr);gap:2.5rem;align-items:center}
-.sheet-source{margin:0;border:0;background:none;padding:0;font-size:.85rem;line-height:1.7;color:var(--muted);overflow:auto}
+.sheet-source{margin:0;border:0;background:none;padding:0 0 0 2rem;font-size:.85rem;line-height:1.7;color:var(--muted);overflow:auto}
 .sheet-source code{display:block;background:none;border:0;padding:0;color:inherit;white-space:pre;overflow-wrap:normal;font-size:inherit}
-.sheet-source .ln{display:block;position:relative;padding:1px 8px 1px 2.3rem;border-radius:3px}
+.sheet-source .ln{display:block;position:relative;padding:1px 8px;border-radius:3px}
 .sheet-source .hot{color:var(--text);background:var(--selection)}
 .pinned{position:relative}
 .pinned img{display:block;width:100%;height:auto}
 .pin{display:inline-flex;align-items:center;justify-content:center;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--link);color:var(--bg);font:700 .8rem/1 Inter,sans-serif}
-.sheet-source .pin{position:absolute;left:.5rem;top:50%;transform:translateY(-50%);width:1.3rem;height:1.3rem;font-size:.75rem}
+.sheet-source .pin{position:absolute;left:-1.7rem;top:50%;transform:translateY(-50%);width:1.3rem;height:1.3rem;font-size:.75rem}
 .pinned .pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--surface);width:1.6rem;height:1.6rem;font-size:.85rem}
 .sheet-label{position:absolute;right:0;bottom:0;border-top:1px solid var(--border-strong);border-left:1px solid var(--border-strong);padding:.4rem .9rem;color:var(--muted);font:.82rem var(--mono);margin:0}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border-strong);border-radius:4px;margin:2.2rem 0 0;background:var(--surface)}
@@ -329,4 +329,24 @@ dl{grid-template-columns:1fr}dd{margin-bottom:.7rem}
 }
 @media(max-width:430px){.wordmark .name small{display:none}.wordmark .name{max-width:9rem}}
 @media(prefers-reduced-motion:no-preference){a,button,select{transition:background-color .15s,border-color .15s,color .15s}}
+/* Home page: one model drawn in several views, a strip of other diagrams, the three tools, and what is open. */
+.model,.range,.tools,.open-block{margin:3rem 0}
+.model-cols{display:grid;grid-template-columns:minmax(0,22rem) 1fr;gap:1.5rem;align-items:start}
+.model-source,.verify-source,.verify-output{margin:0;border:1px solid var(--border-strong);border-radius:4px;background:var(--input);font:.8rem/1.5 var(--mono);overflow:auto;white-space:pre;padding:.6rem 0}
+.model-source .ln,.verify-source .ln{display:block;padding:0 .8rem;white-space:pre}
+.verify-source .ln.hit{background:color-mix(in srgb,var(--danger) 22%,transparent)}
+.verify-source .ln i{font-style:normal;color:var(--muted);display:inline-block;width:2.2rem;user-select:none}
+.verify-output{padding:.6rem .8rem;border-color:var(--danger);white-space:pre-wrap;overflow-wrap:anywhere}
+.model-pictures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+.tool-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:start}
+.tool-cols .utility-card{display:flex;flex-direction:column;gap:.7rem}
+.tool-cols .utility-card .cta{align-self:flex-start;margin-top:.3rem}
+.tool-cols .gallery-grid{display:block}
+.open-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.open-cols>div{border-top:3px solid var(--brand);padding-top:.7rem}
+.open-cols h3{margin:.2rem 0 .5rem}
+.open-note,.open-summary{max-width:var(--measure,46rem)}
+.open-summary{margin:1.5rem 0;padding:1rem 1.25rem;border-left:4px solid var(--brand);background:var(--surface)}
+.open-summary ul{padding-left:1.2rem}
+@media(max-width:900px){.model-cols,.tool-cols,.open-cols,.model-pictures{grid-template-columns:minmax(0,1fr)}}
 @media print{.site-header,.site-footer,.search-controls,.tab-strip,.gallery-actions,.pagination,.cta-row,.live-embed,.gallery-tree{display:none}body{background:#fff;color:#000}main{max-width:none;padding:0}.card,.gallery-card{break-inside:avoid}.gallery-layout{display:block}}

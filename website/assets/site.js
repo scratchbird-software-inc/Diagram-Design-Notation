@@ -33,7 +33,9 @@
     function applyLanguage() {
         for (const element of document.querySelectorAll('[data-ddn-i18n]')) {
             if (element.dataset.ddnDefault === undefined) element.dataset.ddnDefault = element.textContent;
-            element.textContent = messages[element.dataset.ddnI18n] ?? element.dataset.ddnDefault;
+            const text = messages[element.dataset.ddnI18n];
+            // data-ddn-params holds the page's own numbers; the template's {name} slots take them.
+            element.textContent = text === undefined ? element.dataset.ddnDefault : element.dataset.ddnParams ? text.replace(/\{(\w+)\}/g, (whole, name) => name in JSON.parse(element.dataset.ddnParams) ? String(JSON.parse(element.dataset.ddnParams)[name]) : whole) : text;
         }
         // A block of page text that may hold inline markup (strong, em, code, a): the catalogue text is checked to carry the same markup.
         for (const element of document.querySelectorAll('[data-ddn-i18n-html]')) {

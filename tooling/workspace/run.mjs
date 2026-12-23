@@ -99,6 +99,7 @@ switch(command) {
    compile('ddn',true);
    run(node,['tooling/workspace/ddn-distribution.mjs']);
    run(node,['tooling/website/build-symbols.mjs']);
+   run(node,['tooling/website/build-home-diagnostic.mjs']);
    run('python3',['tooling/website/build-ai-reference.py']);
    run('python3',['tooling/website/build-ai-recipes.py']);
    run('python3',['tooling/website/build-content.py']);
