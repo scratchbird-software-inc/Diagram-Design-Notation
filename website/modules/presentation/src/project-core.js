@@ -599,7 +599,7 @@ export function projectSnapshot(snapshot, options) {
         if (footer)
             viewHeight += 30;
         if (showTitle && !fixedWidth)
-            viewWidth = Math.max(viewWidth, measure(str(chrome.title_text) || title, Math.min(24, num(pathValue(effectiveView, 'style.font_size'), 16) + 8), str(pathValue(effectiveView, 'style.font'), 'sans')) + 40);
+            viewWidth = Math.max(viewWidth, measure(str(chrome.title_text) || title, Math.min(24, num(pathValue(effectiveView, 'style.font_size'), 16) + 8), str(pathValue(effectiveView, 'style.font'), 'sans'), profile.startsWith('chebotko.') ? 700 : undefined) + 40);
         let surfaceTransform;
         if (surface) {
             const fitted = fitSurfaceContent(entries.slice(firstEntry), viewPrimitives, surface, { x: viewX, y: viewY }, chrome, measure);

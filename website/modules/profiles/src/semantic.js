@@ -517,6 +517,8 @@ export function completeProfileDiagnostics(view, records, review = false) {
             const partition = cols.filter(c => prop(c).key === 'partition'), clustering = cols.filter(c => prop(c).key === 'clustering');
             if (!partition.length)
                 incomplete('A Chebotko table needs at least one partition-key column', n.ref);
+            if (!array(object(meta(n, 'x_chebotko')).queries).length)
+                incomplete('A Chebotko table needs the queries it serves (x_chebotko.queries)', n.ref);
             for (const c of [...partition, ...clustering]) {
                 if (prop(c).nullable === true)
                     issue('DDN-CHEBOTKO-KEY-NULLABLE', 'Key columns cannot be nullable', c.ref);
