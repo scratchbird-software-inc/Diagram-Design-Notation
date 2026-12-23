@@ -2594,6 +2594,18 @@
       "third": "sketch"
     },
     {
+      "id": "prov.record@1",
+      "title": "How the quarterly report was made",
+      "entry": "examples/basics/205-provenance-record.ddn",
+      "view": "quarterly-report",
+      "svg": "gallery/profiles/prov-record-1.svg",
+      "description": "prov.record@1: the entities, activities and agents an author lists and the relations stated between them, as three rows of boxes, straight lines with arrowheads and numbered badges, and a table of the relations.",
+      "audience": "proc",
+      "name": "Provenance record",
+      "summary": "Shows what was made, what happened and who was responsible, with the links between them.",
+      "third": "sketch"
+    },
+    {
       "id": "chebotko.conceptual@1",
       "title": "Video sharing: conceptual data model",
       "entry": "examples/basics/202-chebotko-conceptual.ddn",
@@ -9421,13 +9433,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-204-run-lineage.ddn.svg"
+    },
+    {
+      "id": "examples-basics-205-provenance-record.ddn",
+      "entry": "examples/basics/205-provenance-record.ddn",
+      "title": "How the quarterly report was made",
+      "views": [
+        {
+          "id": "quarterly-report",
+          "title": "How the quarterly report was made",
+          "profile": "prov.record@1",
+          "elements": 20,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-205-provenance-record.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 218,
+    "profiles": 219,
     "sheets": 9,
-    "entries": 258,
-    "views": 570,
+    "entries": 259,
+    "views": 571,
     "audiences": 7
   },
   "audiences": [
