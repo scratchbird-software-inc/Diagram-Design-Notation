@@ -1,0 +1,101 @@
+version ddn-next-1
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Draft report"
+        metadata
+            x_prov
+                kind "entity"
+                id "draft"
+                note "Version 1, sent to the editor."
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Cleaned data"
+        metadata
+            x_prov
+                kind "entity"
+                id "clean-data"
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Write the draft"
+        metadata
+            x_prov
+                kind "activity"
+                id "write"
+                started "2026-04-02"
+                ended "2026-04-03"
+
+element "conf::A2" as "object"
+    with
+        id "conf::A2"
+        title "Ana Silva"
+        metadata
+            x_prov
+                kind "agent"
+                id "ana"
+                note "Data analyst."
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "  DRAFT report "
+                to " write THE draft"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "write"
+                to " CLEAN-data "
+
+element "conf::R3" as "object"
+    with
+        id "conf::R3"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "associated"
+                from "WRITE"
+                to "ana"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "Ends that differ from the written titles only in capital letters or in spaces at both ends, and ends that name an id, match (no diagnostic); the table shows the title of the element that matched"
+        selection
+            include
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::T2"
+                item
+                    id "conf::A2"
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::R3"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"

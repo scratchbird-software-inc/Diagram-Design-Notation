@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Write the draft"
+        metadata
+            x_prov
+                kind "activity"
+                id "write"
+                started "2026-04-02"
+                ended "2026-04-03"
+
+element "conf::A2" as "object"
+    with
+        id "conf::A2"
+        title "Ana Silva"
+        metadata
+            x_prov
+                kind "agent"
+                id "ana"
+                note "Data analyst."
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "associated"
+                from "Write the draft"
+                to "Ana Silva"
+                role "author"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "A relation of type associated goes from an activity to an agent: the head is at the agent"
+        selection
+            include
+                item
+                    id "conf::T2"
+                item
+                    id "conf::A2"
+                item
+                    id "conf::R1"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"

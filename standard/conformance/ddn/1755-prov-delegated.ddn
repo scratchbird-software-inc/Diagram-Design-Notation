@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::A3" as "object"
+    with
+        id "conf::A3"
+        title "Report builder"
+        metadata
+            x_prov
+                kind "agent"
+                id "builder"
+                note "The software that runs the cleaning script."
+
+element "conf::A2" as "object"
+    with
+        id "conf::A2"
+        title "Ana Silva"
+        metadata
+            x_prov
+                kind "agent"
+                id "ana"
+                note "Data analyst."
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "delegated"
+                from "Report builder"
+                to "Ana Silva"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "A relation of type delegated goes from an agent to an agent in the same row: the head is at the agent that was acted for"
+        selection
+            include
+                item
+                    id "conf::A3"
+                item
+                    id "conf::A2"
+                item
+                    id "conf::R1"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"
