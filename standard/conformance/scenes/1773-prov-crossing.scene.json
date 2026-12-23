@@ -1,6 +1,6 @@
 {
  "case": "1773-prov-crossing",
- "title": "Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (the line keeps to a gap between the activity boxes where one exists, else it passes behind a box), a derived line and a delegated line join boxes with another box between them and pass behind it",
+ "title": "Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (two agents only, so that the agent row is shifted: a line keeps to a gap between the activity boxes where one exists, else it passes behind a box) and a derived line joins two entities with two boxes between them and passes behind them",
  "rules": [
   "rendering-provenance"
  ],
@@ -11,8 +11,8 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 3551.151,
-    "height": 1049
+    "width": 3994.268,
+    "height": 1077
    },
    "transform": [
     1,
@@ -28,8 +28,8 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 3551.151,
-      "height": 1049
+      "width": 3994.268,
+      "height": 1077
      },
      "paint": {
       "fill": "#ffffff",
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (the line keeps to a gap between the activity boxes where one exists, else it passes behind a box), a derived line and a delegated line join boxes with another box between them and pass behind it",
+       "text": "Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (two agents only, so that the agent row is shifted: a line keeps to a gap between the activity boxes where one exists, else it passes behind a box) and a derived line joins two entities with two boxes between them and passes behind them",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,1019H3531.151",
+     "d": "M20,1047H3974.268",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "prov.record@1",
        "x": 20,
-       "y": 1037,
+       "y": 1065,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -271,7 +271,7 @@
    "bounds": {
     "x": 205,
     "y": 235,
-    "width": 495,
+    "width": 396,
     "height": 289
    },
    "transform": [
@@ -285,7 +285,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M205,524L691.36,240.04",
+     "d": "M205,524L592.92,240.9",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -294,7 +294,7 @@
     },
     {
      "kind": "path",
-     "d": "M700,235L693.88,244.36L688.84,235.72Z",
+     "d": "M601,235L595.87,244.94L589.97,236.86Z",
      "paint": {
       "fill": "#64748b",
       "stroke": "#64748b",
@@ -307,9 +307,9 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 304,
+    "x": 403,
     "y": 235,
-    "width": 495,
+    "width": 396,
     "height": 289
    },
    "transform": [
@@ -323,7 +323,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M799,524L312.64,240.04",
+     "d": "M799,524L411.08,240.9",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -332,7 +332,7 @@
     },
     {
      "kind": "path",
-     "d": "M304,235L315.16,235.72L310.12,244.36Z",
+     "d": "M403,235L414.03,236.86L408.13,244.94Z",
      "paint": {
       "fill": "#64748b",
       "stroke": "#64748b",
@@ -345,9 +345,9 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 502,
+    "x": 365.5,
     "y": 235,
-    "width": 99,
+    "width": 75,
     "height": 289
    },
    "transform": [
@@ -361,7 +361,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M601,524L505.24,244.46",
+     "d": "M365.5,524L437.99,244.68",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -370,7 +370,45 @@
     },
     {
      "kind": "path",
-     "d": "M502,235L509.97,242.84L500.51,246.08Z",
+     "d": "M440.5,235L442.83,245.94L433.15,243.42Z",
+     "paint": {
+      "fill": "#64748b",
+      "stroke": "#64748b",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 563.5,
+    "y": 235,
+    "width": 75,
+    "height": 289
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M563.5,524L635.99,244.68",
+     "paint": {
+      "fill": "none",
+      "stroke": "#64748b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M638.5,235L640.83,245.94L631.15,243.42Z",
      "paint": {
       "fill": "#64748b",
       "stroke": "#64748b",
@@ -421,9 +459,9 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 379,
+    "x": 478,
     "y": 184.5,
-    "width": 246,
+    "width": 48,
     "height": 0
    },
    "transform": [
@@ -437,7 +475,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M379,184.5L615,184.5",
+     "d": "M478,184.5L516,184.5",
      "paint": {
       "fill": "none",
       "stroke": "#64748b",
@@ -446,7 +484,7 @@
     },
     {
      "kind": "path",
-     "d": "M625,184.5L615,189.5L615,179.5Z",
+     "d": "M526,184.5L516,189.5L516,179.5Z",
      "paint": {
       "fill": "#64748b",
       "stroke": "#64748b",
@@ -535,7 +573,7 @@
    "target": "conf::A1",
    "layer": "content",
    "bounds": {
-    "x": 229,
+    "x": 328,
     "y": 134,
     "width": 150,
     "height": 101
@@ -552,7 +590,7 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 229,
+      "x": 328,
       "y": 134,
       "width": 150,
       "height": 101
@@ -565,7 +603,7 @@
     },
     {
      "kind": "path",
-     "d": "M365,134L379,134L379,148Z",
+     "d": "M464,134L478,134L478,148Z",
      "paint": {
       "fill": "#a16207",
       "stroke": "#a16207",
@@ -577,7 +615,7 @@
      "runs": [
       {
        "text": "A1 agent",
-       "x": 237,
+       "x": 336,
        "y": 153,
        "fontKey": "sans",
        "style": {
@@ -593,7 +631,7 @@
      "runs": [
       {
        "text": "Ben Okoye",
-       "x": 237,
+       "x": 336,
        "y": 168,
        "fontKey": "sans",
        "style": {
@@ -609,7 +647,7 @@
      "runs": [
       {
        "text": "ben",
-       "x": 237,
+       "x": 336,
        "y": 182,
        "fontKey": "sans",
        "style": {
@@ -625,114 +663,7 @@
      "runs": [
       {
        "text": "Editor.",
-       "x": 237,
-       "y": 196,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 11,
-        "fill": "#1f2933",
-        "opacity": 0.75
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "target": "conf::A2",
-   "layer": "content",
-   "bounds": {
-    "x": 427,
-    "y": 134,
-    "width": 150,
-    "height": 101
-   },
-   "transform": [
-    1,
-    0,
-    0,
-    1,
-    0,
-    0
-   ],
-   "primitives": [
-    {
-     "kind": "rect",
-     "bounds": {
-      "x": 427,
-      "y": 134,
-      "width": 150,
-      "height": 101
-     },
-     "paint": {
-      "fill": "#fefce8",
-      "stroke": "#a16207",
-      "stroke-width": 1.5
-     }
-    },
-    {
-     "kind": "path",
-     "d": "M563,134L577,134L577,148Z",
-     "paint": {
-      "fill": "#a16207",
-      "stroke": "#a16207",
-      "stroke-width": 1
-     }
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "A2 agent",
-       "x": 435,
-       "y": 153,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 11,
-        "fill": "#1f2933",
-        "font-weight": 700
-       }
-      }
-     ]
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "Ana Silva",
-       "x": 435,
-       "y": 168,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 12,
-        "fill": "#1f2933",
-        "font-weight": 600
-       }
-      }
-     ]
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "ana",
-       "x": 435,
-       "y": 182,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 11,
-        "fill": "#1f2933",
-        "opacity": 0.75
-       }
-      }
-     ]
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "Data analyst.",
-       "x": 435,
+       "x": 336,
        "y": 196,
        "fontKey": "sans",
        "style": {
@@ -749,7 +680,7 @@
    "target": "conf::A3",
    "layer": "content",
    "bounds": {
-    "x": 625,
+    "x": 526,
     "y": 134,
     "width": 150,
     "height": 101
@@ -766,7 +697,7 @@
     {
      "kind": "rect",
      "bounds": {
-      "x": 625,
+      "x": 526,
       "y": 134,
       "width": 150,
       "height": 101
@@ -779,7 +710,7 @@
     },
     {
      "kind": "path",
-     "d": "M761,134L775,134L775,148Z",
+     "d": "M662,134L676,134L676,148Z",
      "paint": {
       "fill": "#a16207",
       "stroke": "#a16207",
@@ -790,8 +721,8 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A3 agent",
-       "x": 633,
+       "text": "A2 agent",
+       "x": 534,
        "y": 153,
        "fontKey": "sans",
        "style": {
@@ -807,7 +738,7 @@
      "runs": [
       {
        "text": "Report builder",
-       "x": 633,
+       "x": 534,
        "y": 168,
        "fontKey": "sans",
        "style": {
@@ -823,7 +754,7 @@
      "runs": [
       {
        "text": "builder",
-       "x": 633,
+       "x": 534,
        "y": 182,
        "fontKey": "sans",
        "style": {
@@ -839,7 +770,7 @@
      "runs": [
       {
        "text": "The software that",
-       "x": 633,
+       "x": 534,
        "y": 196,
        "fontKey": "sans",
        "style": {
@@ -855,7 +786,7 @@
      "runs": [
       {
        "text": "runs the cleaning",
-       "x": 633,
+       "x": 534,
        "y": 210,
        "fontKey": "sans",
        "style": {
@@ -871,7 +802,7 @@
      "runs": [
       {
        "text": "script.",
-       "x": 633,
+       "x": 534,
        "y": 224,
        "fontKey": "sans",
        "style": {
@@ -1736,8 +1667,8 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 399.05,
-    "y": 391.7,
+    "x": 281.14,
+    "y": 447.67,
     "width": 24,
     "height": 24
    },
@@ -1753,8 +1684,8 @@
     {
      "kind": "ellipse",
      "bounds": {
-      "x": 399.05,
-      "y": 391.7,
+      "x": 281.14,
+      "y": 447.67,
       "width": 24,
       "height": 24
      },
@@ -1769,8 +1700,8 @@
      "runs": [
       {
        "text": "R1",
-       "x": 411.05,
-       "y": 406.7,
+       "x": 293.14,
+       "y": 462.67,
        "fontKey": "sans",
        "style": {
         "font-size": 9,
@@ -1787,8 +1718,8 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 580.95,
-    "y": 391.7,
+    "x": 698.86,
+    "y": 447.67,
     "width": 24,
     "height": 24
    },
@@ -1804,8 +1735,8 @@
     {
      "kind": "ellipse",
      "bounds": {
-      "x": 580.95,
-      "y": 391.7,
+      "x": 698.86,
+      "y": 447.67,
       "width": 24,
       "height": 24
      },
@@ -1820,8 +1751,8 @@
      "runs": [
       {
        "text": "R2",
-       "x": 592.95,
-       "y": 406.7,
+       "x": 710.86,
+       "y": 462.67,
        "fontKey": "sans",
        "style": {
         "font-size": 9,
@@ -1838,8 +1769,8 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 512.28,
-    "y": 288.03,
+    "x": 397.03,
+    "y": 344.27,
     "width": 24,
     "height": 24
    },
@@ -1855,8 +1786,8 @@
     {
      "kind": "ellipse",
      "bounds": {
-      "x": 512.28,
-      "y": 288.03,
+      "x": 397.03,
+      "y": 344.27,
       "width": 24,
       "height": 24
      },
@@ -1871,8 +1802,59 @@
      "runs": [
       {
        "text": "R3",
-       "x": 524.28,
-       "y": 303.03,
+       "x": 409.03,
+       "y": 359.27,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 9,
+        "fill": "#1f2933",
+        "font-weight": 700,
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 593.02,
+    "y": 352.01,
+    "width": 24,
+    "height": 24
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 593.02,
+      "y": 352.01,
+      "width": 24,
+      "height": 24
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#1e293b",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "R4",
+       "x": 605.02,
+       "y": 367.01,
        "fontKey": "sans",
        "style": {
         "font-size": 9,
@@ -1921,7 +1903,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "R4",
+       "text": "R5",
        "x": 502,
        "y": 577.5,
        "fontKey": "sans",
@@ -1940,7 +1922,7 @@
    "target": "view",
    "layer": "content",
    "bounds": {
-    "x": 582,
+    "x": 490,
     "y": 172.5,
     "width": 24,
     "height": 24
@@ -1957,7 +1939,7 @@
     {
      "kind": "ellipse",
      "bounds": {
-      "x": 582,
+      "x": 490,
       "y": 172.5,
       "width": 24,
       "height": 24
@@ -1972,8 +1954,8 @@
      "kind": "text",
      "runs": [
       {
-       "text": "R5",
-       "x": 594,
+       "text": "R6",
+       "x": 502,
        "y": 187.5,
        "fontKey": "sans",
        "style": {
@@ -2023,7 +2005,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "R6",
+       "text": "R7",
        "x": 532.75,
        "y": 487,
        "fontKey": "sans",
@@ -2074,7 +2056,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "R7",
+       "text": "R8",
        "x": 433.75,
        "y": 487,
        "fontKey": "sans",
@@ -2563,7 +2545,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A3 Report builder",
+       "text": "A2 Report builder",
        "x": 332,
        "y": 743,
        "fontKey": "sans",
@@ -2838,7 +2820,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "E3 Cleaned data",
+       "text": "E2 Draft report",
        "x": 182,
        "y": 799,
        "fontKey": "sans",
@@ -2853,7 +2835,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A2 Ana Silva",
+       "text": "A1 Ben Okoye",
        "x": 332,
        "y": 799,
        "fontKey": "sans",
@@ -2967,7 +2949,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "derived",
+       "text": "attributed",
        "x": 82,
        "y": 827,
        "fontKey": "sans",
@@ -2983,7 +2965,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "E1 Final report",
+       "text": "E3 Cleaned data",
        "x": 182,
        "y": 827,
        "fontKey": "sans",
@@ -2998,7 +2980,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "E4 Sales data",
+       "text": "A2 Report builder",
        "x": 332,
        "y": 827,
        "fontKey": "sans",
@@ -3112,7 +3094,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "delegated",
+       "text": "derived",
        "x": 82,
        "y": 855,
        "fontKey": "sans",
@@ -3128,7 +3110,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A1 Ben Okoye",
+       "text": "E1 Final report",
        "x": 182,
        "y": 855,
        "fontKey": "sans",
@@ -3143,7 +3125,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A3 Report builder",
+       "text": "E4 Sales data",
        "x": 332,
        "y": 855,
        "fontKey": "sans",
@@ -3163,7 +3145,7 @@
     "x": 32,
     "y": 865,
     "width": 844,
-    "height": 42
+    "height": 28
    },
    "transform": [
     1,
@@ -3176,7 +3158,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M36,865H72Q76,865 76,869V903Q76,907 72,907H36Q32,907 32,903V869Q32,865 36,865Z",
+     "d": "M36,865H72Q76,865 76,869V889Q76,893 72,893H36Q32,893 32,889V869Q32,865 36,865Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -3185,7 +3167,7 @@
     },
     {
      "kind": "path",
-     "d": "M80,865H172Q176,865 176,869V903Q176,907 172,907H80Q76,907 76,903V869Q76,865 80,865Z",
+     "d": "M80,865H172Q176,865 176,869V889Q176,893 172,893H80Q76,893 76,889V869Q76,865 80,865Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3194,7 +3176,7 @@
     },
     {
      "kind": "path",
-     "d": "M180,865H322Q326,865 326,869V903Q326,907 322,907H180Q176,907 176,903V869Q176,865 180,865Z",
+     "d": "M180,865H322Q326,865 326,869V889Q326,893 322,893H180Q176,893 176,889V869Q176,865 180,865Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3203,7 +3185,7 @@
     },
     {
      "kind": "path",
-     "d": "M330,865H472Q476,865 476,869V903Q476,907 472,907H330Q326,907 326,903V869Q326,865 330,865Z",
+     "d": "M330,865H472Q476,865 476,869V889Q476,893 472,893H330Q326,893 326,889V869Q326,865 330,865Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3212,7 +3194,7 @@
     },
     {
      "kind": "path",
-     "d": "M480,865H572Q576,865 576,869V903Q576,907 572,907H480Q476,907 476,903V869Q476,865 480,865Z",
+     "d": "M480,865H572Q576,865 576,869V889Q576,893 572,893H480Q476,893 476,889V869Q476,865 480,865Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3221,7 +3203,7 @@
     },
     {
      "kind": "path",
-     "d": "M580,865H672Q676,865 676,869V903Q676,907 672,907H580Q576,907 576,903V869Q576,865 580,865Z",
+     "d": "M580,865H672Q676,865 676,869V889Q676,893 672,893H580Q576,893 576,889V869Q576,865 580,865Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3230,7 +3212,7 @@
     },
     {
      "kind": "path",
-     "d": "M680,865H872Q876,865 876,869V903Q876,907 872,907H680Q676,907 676,903V869Q676,865 680,865Z",
+     "d": "M680,865H872Q876,865 876,869V889Q876,893 872,893H680Q676,893 676,889V869Q676,865 680,865Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3257,7 +3239,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "used",
+       "text": "delegated",
        "x": 82,
        "y": 883,
        "fontKey": "sans",
@@ -3273,7 +3255,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "T1 Review and",
+       "text": "A1 Ben Okoye",
        "x": 182,
        "y": 883,
        "fontKey": "sans",
@@ -3288,22 +3270,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "publish",
-       "x": 182,
-       "y": 898,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 12,
-        "fill": "#1f2933"
-       }
-      }
-     ]
-    },
-    {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "E4 Sales data",
+       "text": "A2 Report builder",
        "x": 332,
        "y": 883,
        "fontKey": "sans",
@@ -3321,7 +3288,167 @@
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 907,
+    "y": 893,
+    "width": 844,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,893H72Q76,893 76,897V931Q76,935 72,935H36Q32,935 32,931V897Q32,893 36,893Z",
+     "paint": {
+      "fill": "#f1f5f9",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M80,893H172Q176,893 176,897V931Q176,935 172,935H80Q76,935 76,931V897Q76,893 80,893Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M180,893H322Q326,893 326,897V931Q326,935 322,935H180Q176,935 176,931V897Q176,893 180,893Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M330,893H472Q476,893 476,897V931Q476,935 472,935H330Q326,935 326,931V897Q326,893 330,893Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M480,893H572Q576,893 576,897V931Q576,935 572,935H480Q476,935 476,931V897Q476,893 480,893Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M580,893H672Q676,893 676,897V931Q676,935 672,935H580Q576,935 576,931V897Q576,893 580,893Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M680,893H872Q876,893 876,897V931Q876,935 872,935H680Q676,935 676,931V897Q676,893 680,893Z",
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "R7",
+       "x": 38,
+       "y": 911,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "used",
+       "x": 82,
+       "y": 911,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1 Review and",
+       "x": 182,
+       "y": 911,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "publish",
+       "x": 182,
+       "y": 926,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "E4 Sales data",
+       "x": 332,
+       "y": 911,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::R8",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 935,
     "width": 844,
     "height": 28
    },
@@ -3336,7 +3463,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M36,907H72Q76,907 76,911V931Q76,935 72,935H36Q32,935 32,931V911Q32,907 36,907Z",
+     "d": "M36,935H72Q76,935 76,939V959Q76,963 72,963H36Q32,963 32,959V939Q32,935 36,935Z",
      "paint": {
       "fill": "#f1f5f9",
       "stroke": "#cbd5e1",
@@ -3345,7 +3472,7 @@
     },
     {
      "kind": "path",
-     "d": "M80,907H172Q176,907 176,911V931Q176,935 172,935H80Q76,935 76,931V911Q76,907 80,907Z",
+     "d": "M80,935H172Q176,935 176,939V959Q176,963 172,963H80Q76,963 76,959V939Q76,935 80,935Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3354,7 +3481,7 @@
     },
     {
      "kind": "path",
-     "d": "M180,907H322Q326,907 326,911V931Q326,935 322,935H180Q176,935 176,931V911Q176,907 180,907Z",
+     "d": "M180,935H322Q326,935 326,939V959Q326,963 322,963H180Q176,963 176,959V939Q176,935 180,935Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3363,7 +3490,7 @@
     },
     {
      "kind": "path",
-     "d": "M330,907H472Q476,907 476,911V931Q476,935 472,935H330Q326,935 326,931V911Q326,907 330,907Z",
+     "d": "M330,935H472Q476,935 476,939V959Q476,963 472,963H330Q326,963 326,959V939Q326,935 330,935Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3372,7 +3499,7 @@
     },
     {
      "kind": "path",
-     "d": "M480,907H572Q576,907 576,911V931Q576,935 572,935H480Q476,935 476,931V911Q476,907 480,907Z",
+     "d": "M480,935H572Q576,935 576,939V959Q576,963 572,963H480Q476,963 476,959V939Q476,935 480,935Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3381,7 +3508,7 @@
     },
     {
      "kind": "path",
-     "d": "M580,907H672Q676,907 676,911V931Q676,935 672,935H580Q576,935 576,931V911Q576,907 580,907Z",
+     "d": "M580,935H672Q676,935 676,939V959Q676,963 672,963H580Q576,963 576,959V939Q576,935 580,935Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3390,7 +3517,7 @@
     },
     {
      "kind": "path",
-     "d": "M680,907H872Q876,907 876,911V931Q876,935 872,935H680Q676,935 676,931V911Q676,907 680,907Z",
+     "d": "M680,935H872Q876,935 876,939V959Q876,963 872,963H680Q676,963 676,959V939Q676,935 680,935Z",
      "paint": {
       "fill": "#ffffff",
       "stroke": "#cbd5e1",
@@ -3401,9 +3528,9 @@
      "kind": "text",
      "runs": [
       {
-       "text": "R7",
+       "text": "R8",
        "x": 38,
-       "y": 925,
+       "y": 953,
        "fontKey": "sans",
        "style": {
         "font-size": 12,
@@ -3419,7 +3546,7 @@
       {
        "text": "generated",
        "x": 82,
-       "y": 925,
+       "y": 953,
        "fontKey": "sans",
        "style": {
         "font-size": 12,
@@ -3435,7 +3562,7 @@
       {
        "text": "E1 Final report",
        "x": 182,
-       "y": 925,
+       "y": 953,
        "fontKey": "sans",
        "style": {
         "font-size": 12,
@@ -3450,7 +3577,7 @@
       {
        "text": "T3 Clean the data",
        "x": 332,
-       "y": 925,
+       "y": 953,
        "fontKey": "sans",
        "style": {
         "font-size": 12,
@@ -3466,7 +3593,7 @@
    "layer": "content",
    "bounds": {
     "x": 32,
-    "y": 959,
+    "y": 987,
     "width": 805.95,
     "height": 28
    },
@@ -3481,7 +3608,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M38,959H831.95Q837.95,959 837.95,965V981Q837.95,987 831.95,987H38Q32,987 32,981V965Q32,959 38,959Z",
+     "d": "M38,987H831.95Q837.95,987 837.95,993V1009Q837.95,1015 831.95,1015H38Q32,1015 32,1009V993Q32,987 38,987Z",
      "paint": {
       "fill": "#f8fafc",
       "stroke": "#94a3b8",
@@ -3492,9 +3619,9 @@
      "kind": "text",
      "runs": [
       {
-       "text": "4 entities, 3 activities, 3 agents, 7 relations: used 1, generated 1, derived 1, attributed 3, delegated 1",
+       "text": "4 entities, 3 activities, 2 agents, 8 relations: used 1, generated 1, derived 1, attributed 4, delegated 1",
        "x": 40,
-       "y": 978,
+       "y": 1006,
        "fontKey": "sans",
        "style": {
         "font-size": 13,
