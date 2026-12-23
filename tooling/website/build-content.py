@@ -211,7 +211,7 @@ def _kanban_sheet():
     # the kanban.board@1 picture: where each numbered line is drawn (column header, first card, limit chip, blocked card)
     pins = [(1, 130, 64), (2, 22, 152), (3, 476, 89), (4, 258, 228)]
     marks = ''.join(f'<b class="pin" aria-hidden="true" style="left:{x / 980 * 100:.2f}%;top:{y / 497 * 100:.2f}%">{n}</b>' for n, x, y in pins)
-    return ('<div class="sheet"><div class="sheet-cols"><pre class="sheet-source" ' + K('web.home.sheet.label', 'aria-label') + ' aria-label="' + T('web.home.sheet.label') + '"><code>' + '\n'.join(out) + '</code></pre>'
+    return ('<div class="sheet"><div class="sheet-cols"><pre class="sheet-source" ' + K('web.home.sheet.label', 'aria-label') + ' aria-label="' + T('web.home.sheet.label') + '"><code>' + ''.join(out) + '</code></pre>'
             '<figure class="pinned" style="margin:0"><img src="gallery/profiles/kanban-board-1--night.svg" width="980" height="497" ' + K('web.home.sheet.alt', 'alt') + ' alt="' + T('web.home.sheet.alt') + '">' + marks + '</figure></div>'
             '<span class="sheet-label">kanban.board@1 / support team board</span></div>')
 
