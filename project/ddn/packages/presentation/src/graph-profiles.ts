@@ -380,10 +380,65 @@ function decorateNode(entry: ProjectedRecord, all: readonly LocatedRecord[], pro
     if(look==='neo'&&primitives[0]){const shadow=shadowPrimitive(primitives[0]);if(shadow)primitives.unshift(shadow);}
     return changed(entry, bounds, primitives, `${profile}; ${role}; ${status}`);
 }
+interface ChebArc { readonly x: number; readonly y: number; readonly hw: number; readonly ends: readonly [Point, Point] }
+/** chebotko.conceptual@1 placement (`rendering-chebotko-conceptual.md`): the entities stand in one row on a common centre line, ordered so that related entities are neighbours.
+ * A relationship between two neighbours is a diamond between them (the first of a pair); every other one is a diamond above the row, on its own level, joined to the tops of its entities. */
+function chebotkoPlace(nodes: readonly ProjectedRecord[], edges: readonly ProjectedRecord[], all: readonly LocatedRecord[], span: (node: ProjectedRecord) => number, frame: Bounds, effective?: DataRecord): { nodes: ProjectedRecord[]; arcs: Map<ProjectedRecord, ChebArc> } | undefined {
+    if (nodes.length < 2 || edges.some(e => array(object(metadata(e.definition.record, 'x_nary')).ends).length)) return undefined;
+    const rels = edges.flatMap(edge => { const a = endEntry(edge, 0, nodes, all), b = endEntry(edge, 1, nodes, all); return a && b ? [{ edge, a: nodes.indexOf(a), b: nodes.indexOf(b), hw: chebotkoHalf(edge, all, effective) }] : []; });
+    const n = nodes.length;
+    let order = nodes.map((_, i) => i);
+    if (n <= 7) {
+        // The order with the smallest sum of distances between the ends of each relationship; of equal ones, the first in the order the entities were written.
+        let best = Infinity;
+        const permute = (head: number[], rest: number[]): void => {
+            if (!rest.length) { const at = new Map(head.map((v, i) => [v, i])), cost = rels.reduce((sum, r) => sum + Math.abs(at.get(r.a)! - at.get(r.b)!), 0); if (cost < best) { best = cost; order = head; } return; }
+            rest.forEach((v, i) => permute([...head, v], rest.filter((_, j) => j !== i)));
+        };
+        permute([], order);
+    } else {
+        const seen = new Set<number>(), walk = (i: number): void => { if (seen.has(i)) return; seen.add(i); order.push(i); for (const r of rels) { if (r.a === i) walk(r.b); else if (r.b === i) walk(r.a); } };
+        order = []; nodes.forEach((_, i) => walk(i));
+    }
+    const at = new Map(order.map((v, i) => [v, i])), first = new Set<string>(), straight = new Map<ProjectedRecord, number>();
+    for (const r of rels) { const i = at.get(r.a)!, j = at.get(r.b)!, key = Math.min(i, j) + ':' + Math.max(i, j); if (Math.abs(i - j) === 1 && !first.has(key)) { first.add(key); straight.set(r.edge, Math.min(i, j)); } }
+    const F = order.map(v => Math.max(nodes[v]!.item.bounds.width, span(nodes[v]!)));
+    const centre: number[] = [];
+    order.forEach((v, i) => { const w = nodes[v]!.item.bounds.width, need = Math.max(...[...straight].filter(([, k]) => k === i - 1).map(([e]) => 2 * rels.find(r => r.edge === e)!.hw + 150), 300); centre.push(i ? centre[i - 1]! + Math.max((F[i]! + F[i - 1]!) / 2 + 80, (w + nodes[order[i - 1]!]!.item.bounds.width) / 2 + need) : frame.x + 32 + F[0]! / 2); });
+    // Arcs: shortest first, each on the lowest level where its x-range is free.
+    const arcs = rels.filter(r => !straight.has(r.edge)).map(r => ({ ...r, i: at.get(r.a)!, j: at.get(r.b)! })), levels: [number, number][][] = [], level = new Map<ProjectedRecord, number>();
+    const mid = (r: { i: number; j: number }) => (centre[r.i]! + centre[r.j]!) / 2;
+    for (const r of [...arcs].sort((p, q) => Math.abs(p.i - p.j) - Math.abs(q.i - q.j))) {
+        const lo = Math.min(centre[r.i]!, centre[r.j]!, mid(r) - r.hw) - (r.i === r.j ? 60 : 0), hi = Math.max(centre[r.i]!, centre[r.j]!, mid(r) + r.hw) + (r.i === r.j ? 60 : 0);
+        let k = 0; while (levels[k]?.some(([a, b]) => lo < b && a < hi)) k++;
+        (levels[k] ??= []).push([lo, hi]); level.set(r.edge, k);
+    }
+    const height = Math.max(...nodes.map(node => node.item.bounds.height)), top = frame.y + 64 + (levels.length ? 80 + (levels.length - 1) * 110 + Math.max(...arcs.map(r => r.hw)) * 32 / 58 + 12 : 0), line = top + height / 2;
+    const moved = nodes.map((node, v) => { const b = node.item.bounds, i = at.get(v)!, next = { x: centre[i]! - b.width / 2, y: line - b.height / 2, width: b.width, height: b.height }, m = node.item.transform, dx = next.x - b.x, dy = next.y - b.y; return { ...node, item: { ...node.item, bounds: next, transform: [m[0], m[1], m[2], m[3], m[4] + dx, m[5] + dy] as const, hitTargets: node.item.hitTargets.map(hit => ({ ...hit, bounds: { ...hit.bounds, x: hit.bounds.x + dx, y: hit.bounds.y + dy } })) } }; });
+    // Where the lines meet the top of an entity: left-going lines (longest at the left), then its own, then right-going (shortest first); 34 apart.
+    const slots = new Map<string, number>();
+    order.forEach((v, i) => {
+        const here = arcs.flatMap(r => [r.i === i ? { r, end: 0 } : undefined, r.j === i ? { r, end: 1 } : undefined]).filter((s): s is { r: typeof arcs[number]; end: number } => !!s);
+        const side = (s: { r: typeof arcs[number]; end: number }) => { const other = s.end === 0 ? s.r.j : s.r.i; return other < i ? -1 : other > i ? 1 : 0; }, length = (s: { r: typeof arcs[number] }) => Math.abs(s.r.i - s.r.j);
+        const sorted = [...here].sort((p, q) => side(p) - side(q) || side(p) * (length(p) - length(q)) || p.end - q.end);
+        const gap = Math.min(34, (nodes[v]!.item.bounds.width - 40) / Math.max(1, sorted.length - 1));
+        sorted.forEach((s, k) => slots.set(refKey(s.r.edge.definition.ref) + ':' + s.end, centre[i]! + (k - (sorted.length - 1) / 2) * gap));
+    });
+    const result = new Map<ProjectedRecord, ChebArc>();
+    for (const r of arcs) {
+        const topOf = (v: number) => line - nodes[v]!.item.bounds.height / 2, key = refKey(r.edge.definition.ref);
+        result.set(r.edge, { x: mid(r), y: top - 80 - level.get(r.edge)! * 110, hw: r.hw, ends: [[slots.get(key + ':0')!, topOf(r.a)], [slots.get(key + ':1')!, topOf(r.b)]] });
+    }
+    return { nodes: moved, arcs: result };
+}
+/** Half the width of a Chebotko relationship diamond: 58, or wider when the caption would not fit in it. */
+function chebotkoHalf(edge: ProjectedRecord, all: readonly LocatedRecord[], effective?: DataRecord): number {
+    return Math.max(58, Math.ceil(estimateText(relationCaption(edge, edgeLabel(edge, all), effective), 11) / 2 + 24));
+}
 function chen(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], profile: string, diagnostics: Diagnostic[], unavailable: string[],view:LocatedRecord,frame:Bounds,effective?:DataRecord): ProjectedRecord[] {
     const direct=(owner:ProjectedRecord)=>memberRecords(owner,all).filter(member=>{const parent=resolveRecord(all,member.record.parent??pathValue(member.record,'content.parent'),member.file);return !parent||refKey(parent.ref)===refKey(owner.definition.ref);});
     const span=(owner:ProjectedRecord,level=0,trail=new Set<string>()):number=>{const key=refKey(owner.definition.ref);if(level>8||trail.has(key))return 155;const next=new Set(trail);next.add(key);const children=direct(owner);return Math.max(155,children.reduce((sum,member)=>sum+span({...owner,definition:member},level+1,next),0));};
-    const originals=entries.filter(e=>e.definition.record.category!=='relation'),attributeWidth=Math.max(240,...originals.map(node=>span(node))),edges=entries.filter(e=>e.definition.record.category==='relation'),nodes=layoutGraph(originals,edges,all,profile,frame,view,{...effective,layout:{...object(effective?.layout??view.record.layout),gap:attributeWidth+80,row_gap:360}});
+    const originals=entries.filter(e=>e.definition.record.category!=='relation'),attributeWidth=Math.max(240,...originals.map(node=>span(node))),edges=entries.filter(e=>e.definition.record.category==='relation'),laid=layoutGraph(originals,edges,all,profile,frame,view,{...effective,layout:{...object(effective?.layout??view.record.layout),gap:attributeWidth+80,row_gap:360}}),placed=profile==='chebotko.conceptual@1'?chebotkoPlace(laid,edges,all,node=>span(node),frame,effective):undefined,nodes=placed?.nodes??laid;
     const result = nodes.map(node => decorateNode(node, all, profile,true));
     for (const node of [...result]) {
         const b = node.item.bounds, weak = object(metadata(node.definition.record, 'x_chen')).weak;
@@ -424,22 +479,39 @@ function chen(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[]
         }
         if (participants.length < 2)
             continue;
-        const centers = participants.map(n => center(n.item.bounds)), x = centers.reduce((sum, p) => sum + p[0], 0) / centers.length, y = centers.reduce((sum, p) => sum + p[1], 0) / centers.length;
-        const b = { x: x - 58, y: y - 32, width: 116, height: 64 }, ps: Primitive[] = [];
+        const arc = placed?.arcs.get(edge), caption = relationCaption(edge, edgeLabel(edge, all), effective), hw = placed ? chebotkoHalf(edge, all, effective) : 58, hh = hw * 32 / 58;
+        const centers: Point[] = arc ? [...arc.ends] : participants.map(n => center(n.item.bounds)), x = arc ? arc.x : centers.reduce((sum, p) => sum + p[0], 0) / centers.length, y = arc ? arc.y : centers.reduce((sum, p) => sum + p[1], 0) / centers.length;
+        const b = { x: x - hw, y: y - hh, width: 2 * hw, height: 2 * hh }, ps: Primitive[] = [];
         const meta = object(metadata(edge.definition.record, 'x_chen'));
+        if (arc) {
+            // From the diamond's own edge to the top of the entity; the cardinality beside the line near the entity (above a shallow line, outside a steep one).
+            arc.ends.forEach((p, i) => {
+                const dx = p[0] - x, dy = p[1] - y, scale = 1 / (Math.abs(dx) / hw + Math.abs(dy) / hh), from: Point = [x + dx * scale, y + dy * scale], card = object(meta[i === 0 ? 'from' : 'to']);
+                ps.push(line(from, p));
+                if (card.min === undefined && card.max === undefined) return;
+                const text = `(${card.min ?? '?'},${card.max ?? '?'})`, w = estimateText(text, 11), at: Point = [p[0] + (from[0] - p[0]) * .3, p[1] + (from[1] - p[1]) * .3];
+                const flat = Math.abs(dx) >= Math.abs(dy), side = dx >= 0 ? 1 : -1;
+                ps.push(flat ? label(text, at[0], at[1] - 6 - Math.abs(dy / dx) * w / 2, 11, '#1e293b', { 'text-anchor': 'middle' }) : label(text, at[0] + side * (w / 2 + 8), at[1] + 4, 11, '#1e293b', { 'text-anchor': 'middle' }));
+            });
+            ps.push(polygon([[x, b.y], [b.x + b.width, y], [x, b.y + b.height], [b.x, y]]));
+            if (meta.identifying) ps.push(polygon([[x, b.y + 5], [b.x + b.width - 8, y], [x, b.y + b.height - 5], [b.x + 8, y]], 'none'));
+            if (caption) ps.push(label(caption, x, y + 4, 11, '#1e293b', { 'text-anchor': 'middle' }));
+            result.push(changed(edge, finiteBounds([Math.min(b.x, ...arc.ends.map(p => p[0])), Math.min(b.y, ...arc.ends.map(p => p[1]))], [Math.max(b.x + b.width, ...arc.ends.map(p => p[0])), Math.max(b.y + b.height, ...arc.ends.map(p => p[1]))], 12), ps, `Chebotko relationship above the row; ${participants.length} participants`));
+            continue;
+        }
         participants.forEach((node, i) => {
             const p = center(node.item.bounds);
-            ps.push(line(boundaryPoint(b,p),boundaryPoint(node.item.bounds,[x,y])));
+            const near = boundaryPoint(b, p), far = boundaryPoint(node.item.bounds, [x, y]);
+            ps.push(line(near, far));
             const cardinality = object(meta[i === 0 ? 'from' : 'to']);
             const extra = object(array(object(metadata(edge.definition.record, 'x_nary')).ends)[i - 2]);
             const annotation = i > 1 ? [extra.role, extra.multiplicity].filter(Boolean).join(' ') : cardinality.min !== undefined || cardinality.max !== undefined ? `(${cardinality.min ?? '?'},${cardinality.max ?? '?'})` : '';
             if (annotation)
-                ps.push(label(annotation, (x + p[0]) / 2, (y + p[1]) / 2 - 5, 11));
+                ps.push(placed ? label(annotation, (near[0] + far[0]) / 2, y - 5, 11, '#1e293b', { 'text-anchor': 'middle' }) : label(annotation, (x + p[0]) / 2, (y + p[1]) / 2 - 5, 11));
         });
         ps.push(polygon([[x, b.y], [b.x + b.width, y], [x, b.y + b.height], [b.x, y]]));
         if (meta.identifying)
             ps.push(polygon([[x, b.y + 5], [b.x + b.width - 8, y], [x, b.y + b.height - 5], [b.x + 8, y]], 'none'));
-        const caption = relationCaption(edge, edgeLabel(edge, all), effective);
         if (caption) ps.push(label(caption, x, y + 4, 11, '#1e293b', { 'text-anchor': 'middle' }));
         const edgeBounds = finiteBounds([Math.min(b.x, ...centers.map(p => p[0])), Math.min(b.y, ...centers.map(p => p[1]))], [Math.max(b.x + b.width, ...centers.map(p => p[0])), Math.max(b.y + b.height, ...centers.map(p => p[1]))], 12);
         result.push(changed(edge, edgeBounds, ps, `Chen relationship; ${participants.length} participants`));
