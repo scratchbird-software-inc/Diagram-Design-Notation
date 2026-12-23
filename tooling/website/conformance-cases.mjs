@@ -3426,9 +3426,9 @@ const PV_R = [
 ];
 const PV_ALL = [...PV_E, ...PV_T, ...PV_A, ...PV_R];
 pvView('prov-full', 'A full record: the band with the record name and the note, four entities, three activities, three agents, ten relations across all six types (each a straight line with a filled head and a badge), the key, the Relations table and the caption', PV_ALL);
-pvView('prov-worked', 'The worked example of the chapter: one entity, one activity, one agent and two relations; the band, the three rows, the boxes with their markers, the two lines with their heads and badges, the key, the table and the caption', [
-  pvE('E1', 'Report', { id: 'rep' }), pvT('T1', 'Write', { started: 'Mon', ended: 'Tue' }), pvA('A1', 'Ana'),
-  pvR('R1', 'generated', 'Report', 'Write', { time: 'Tue' }), pvR('R2', 'associated', 'write', 'Ana', { role: 'author' }, 'Ana wrote it'),
+pvView('prov-worked', 'The worked example of the chapter: two entities, one activity, one agent and three relations; the band, the three rows, the boxes with their markers, the three lines with their heads and badges (the second line leaves the activity at another place on the edge), the key, the table and the caption', [
+  pvE('E1', 'Data', { id: 'd' }), pvE('E2', 'Report', { id: 'rep' }), pvT('T1', 'Write', { started: 'Mon', ended: 'Tue' }), pvA('A1', 'Ana'),
+  pvR('R1', 'used', 'Write', 'Data', { role: 'input' }), pvR('R2', 'generated', 'Report', 'Write', { time: 'Tue' }), pvR('R3', 'associated', 'write', 'Ana', { role: 'author' }, 'Ana wrote it'),
 ], { prov_record: 'Demo', prov_note: 'A short note' });
 pvView('prov-used', 'A relation of type used goes from an activity to an entity: a line from the bottom edge of the activity box to the top edge of the entity box, the head at the entity', [PV_T[1], PV_E[2], pvR('R1', 'used', 'Write the draft', 'Cleaned data')]);
 pvView('prov-generated', 'A relation of type generated goes from an entity to an activity: the head is at the activity', [PV_T[1], PV_E[1], pvR('R1', 'generated', 'Draft report', 'Write the draft')]);

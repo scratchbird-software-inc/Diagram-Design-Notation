@@ -201,11 +201,11 @@ const slugs = cases.filter(c => c.profile === 'prov.record@1').map(c => c.slug);
 
 test('the worked example (prov-worked): band, rows, boxes, markers, lines with filled heads, badges, key, table and caption follow the chapter', () => {
     const m = check('prov-worked'), s = flat('prov-worked');
-    assert.equal(m.caption, '1 entity, 1 activity, 1 agent, 2 relations: generated 1, associated 1');
-    assert.equal(m.boxW, 150); assert.deepEqual(m.rowH, [48, 84, 48].map((h, k) => m.rowH[k]));
-    assert.equal(m.lines.length, 2); assert.equal(m.heads.length, 2); assert.equal(m.markers.length, 2); assert.equal(m.ovals.length, 2);
+    assert.equal(m.caption, '2 entities, 1 activity, 1 agent, 3 relations: used 1, generated 1, associated 1');
+    assert.equal(m.boxW, 150); assert.deepEqual(m.rowH, [45, 73, 59]); assert.deepEqual(m.rowTop, [134, 259, 412]); assert.equal(m.bandW, 844);
+    assert.deepEqual(m.band, {x: 32, y: 64, width: 844, height: 54});
+    assert.equal(m.lines.length, 3); assert.equal(m.heads.length, 3); assert.equal(m.markers.length, 2); assert.equal(m.ovals.length, 3);
     assert.ok(s.polys.every(p => p.fill !== 'none'));
-    assert.deepEqual(m.band, {x: 32, y: 64, width: m.bandW, height: 8 + 20 + 4 + 14 + 8});
 });
 test('a line runs from the edge of its from box to the edge of its to box, the head at the to end, and every badge is clear of every box, every other line and every earlier badge where the chapter says it can be', () => {
     let tested = 0;
