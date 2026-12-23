@@ -19,7 +19,7 @@ test('every tagged control on every page names a key in the English website cata
             used.add(key);
             if (!tag.startsWith('select')) assert.equal(plain(inner).trim(), english[key], `${path}: ${key}`);
         }
-        for (const [, attribute, key] of html.matchAll(/data-ddn-i18n-(aria-label|title)="([^"]+)"/g)) {
+        for (const [, attribute, key] of html.matchAll(/data-ddn-i18n-(aria-label|title|alt)="([^"]+)"/g)) {
             assert.ok(key in english, `${path}: ${key} (${attribute})`);
             used.add(key);
         }

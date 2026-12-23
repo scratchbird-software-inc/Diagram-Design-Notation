@@ -118,34 +118,80 @@
         figure.append(...(switcher ? [picture, switcher, caption] : [picture, caption]));
         return figure;
     }
-    function thumb(id) {
-        const item = all.profiles.find(entry => entry.profile === id);
-        const link = element('a', undefined, 'thumb');
-        link.href = '#' + item.key;
-        link.setAttribute('aria-label', item.name || item.title);
-        const img = document.createElement('img');
-        img.src = root + item.svg;
-        img.alt = '';
-        img.loading = 'lazy';
-        link.append(img);
-        return link;
+    // The Browse tree: all diagram types, then each audience group, then the diagram types in it. The selected group is the one shown.
+    let selected = '';
+    const tree = document.querySelector('#gallery-tree');
+    const rowFor = (label, count, href, options = {}) => {
+        const row = element('div', undefined, 'row');
+        const toggle = element('button', options.open ? '−' : '+', 'x');
+        toggle.type = 'button';
+        if (options.leaf) { toggle.classList.add('none'); toggle.disabled = true; toggle.tabIndex = -1; toggle.setAttribute('aria-hidden', 'true'); } else toggle.setAttribute('aria-expanded', String(!!options.open));
+        const link = element('a', label);
+        link.href = href;
+        if (options.key) tr(link, options.key);
+        row.append(toggle, link);
+        if (count !== undefined) row.append(element('span', String(count), 'cnt'));
+        return {row, toggle, link};
+    };
+    function buildTree() {
+        if (!tree) return;
+        tree.replaceChildren();
+        tree.append(tr(element('h2', 'Browse'), 'gallery.tree.title'));
+        const root = element('ul'), top = element('li');
+        const all = rowFor('All diagram types', profiles.length, '#audience-all', {open: true, key: 'gallery.tree.all'});
+        all.row.dataset.group = '';
+        const groups = element('ul');
+        top.append(all.row, groups);
+        for (const group of audiences) {
+            const members = profiles.filter(item => item.audience === group.id);
+            const item = element('li'), entry = rowFor(group.title, members.length, '#audience-' + group.id, {key: `gallery.audience.${group.id}.title`});
+            entry.row.dataset.group = group.id;
+            const leaves = element('ul');
+            leaves.hidden = true;
+            for (const member of members) {
+                const leaf = element('li'), line = rowFor(member.name || member.title, undefined, '#profile-' + slug(member.id), {leaf: true, key: `gallery.${member.id}.name`});
+                leaf.append(line.row);
+                leaves.append(leaf);
+            }
+            entry.toggle.addEventListener('click', () => {
+                const open = entry.toggle.getAttribute('aria-expanded') !== 'true';
+                entry.toggle.setAttribute('aria-expanded', String(open));
+                entry.toggle.textContent = open ? '−' : '+';
+                leaves.hidden = !open;
+            });
+            item.append(entry.row, leaves);
+            item._leaves = leaves; item._toggle = entry.toggle;
+            groups.append(item);
+        }
+        all.toggle.addEventListener('click', () => {
+            const open = all.toggle.getAttribute('aria-expanded') !== 'true';
+            all.toggle.setAttribute('aria-expanded', String(open));
+            all.toggle.textContent = open ? '−' : '+';
+            groups.hidden = !open;
+        });
+        root.append(top);
+        tree.append(root);
+    }
+    function syncTree() {
+        if (!tree) return;
+        for (const row of tree.querySelectorAll('.row[data-group]')) {
+            const on = row.dataset.group === selected && tab === 'audience';
+            row.classList.toggle('sel', on);
+            const link = row.querySelector('a');
+            if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+            if (on && row.dataset.group) {
+                const toggle = row.querySelector('.x');
+                if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+            }
+        }
     }
     function renderAudiences() {
-        const nav = element('nav', undefined, 'audience-nav');
-        nav.setAttribute('aria-label', 'Who the diagrams are for');
         for (const group of audiences) {
-            const link = tr(element('a', group.title), `gallery.audience.${group.id}.title`);
-            link.href = '#audience-' + group.id;
-            nav.append(link);
-        }
-        host.append(nav);
-        for (const group of audiences) {
+            if (selected && group.id !== selected) continue;
             const section = element('section', undefined, 'audience-section');
             section.id = 'audience-' + group.id;
             const members = all.profiles.filter(item => item.audience === group.id);
-            const strip = element('div', undefined, 'thumb-strip');
-            strip.append(...group.thumbs.map(thumb));
-            section.append(tr(element('h2', group.title), `gallery.audience.${group.id}.title`), tr(element('p', group.blurb, 'lede'), `gallery.audience.${group.id}.blurb`), strip, element('p', `${members.length} diagram types`, 'count'));
+            section.append(tr(element('h2', group.title), `gallery.audience.${group.id}.title`), tr(element('p', group.blurb, 'lede'), `gallery.audience.${group.id}.blurb`), element('p', `${members.length} diagram types`, 'count'));
             const grid = element('div', undefined, 'gallery-grid');
             grid.append(...members.map(card));
             section.append(grid);
@@ -154,13 +200,14 @@
     }
     function render(scroll) {
         draw(scroll);
+        syncTree();
         window.DDN_APPLY_LANGUAGE?.();
     }
     function draw(scroll) {
         if (tab === 'audience' && !search.value.trim() && !family.value) {
             host.replaceChildren();
             renderAudiences();
-            count.textContent = `${all.profiles.length} diagram types in ${audiences.length} groups`;
+            count.textContent = selected ? `${all.profiles.filter(item => item.audience === selected).length} diagram types in this group` : `${all.profiles.length} diagram types in ${audiences.length} groups`;
             if (scroll) document.querySelector('#gallery-count').scrollIntoView({ block: 'start' });
             return;
         }
@@ -190,6 +237,7 @@
     }
     for (const button of buttons) button.addEventListener('click', () => {
         tab = button.dataset.galleryTab;
+        selected = '';
         page = 0;
         family.value = '';
         for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
@@ -200,7 +248,19 @@
     family.addEventListener('change', () => { page = 0; render(false); });
     function fromHash() {
         const key = decodeURIComponent(location.hash.slice(1));
+        if (key.startsWith('audience-')) {
+            const id = key.slice(9);
+            selected = audiences.some(group => group.id === id) ? id : '';
+            tab = 'audience';
+            search.value = '';
+            family.value = '';
+            for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.galleryTab === tab));
+            render(false);
+            host.scrollIntoView({ block: 'start' });
+            return;
+        }
         const match = all.profiles.find(item => item.key === key);
+        if (match && tab === 'audience' && selected && match.audience !== selected) selected = '';
         if (match && tab === 'audience' && !search.value.trim() && !family.value) {
             render(false);
             document.getElementById(match.key)?.scrollIntoView({ block: 'center' });
@@ -214,6 +274,7 @@
         }
         render(false);
     }
+    buildTree();
     window.addEventListener('hashchange', fromHash);
     fromHash();
 })();
