@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Boat"
+        metadata
+            x_term
+                kind "term"
+                definition "It floats."
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Toy"
+        metadata
+            x_term
+                kind "term"
+                definition "It is for play."
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Toy boat"
+        metadata
+            x_term
+                kind "term"
+                definition "A small boat for the bath."
+                broader "Boat; Toy"
+                narrower "Rubber duck boat"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Rubber duck boat"
+        metadata
+            x_term
+                kind "term"
+                definition "A toy boat shaped like a duck."
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "A term with two broader terms is shown under each of them in the outline; its own children are repeated under both"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+        projection
+            options
+                term_record "Things that float"
+        background
+            color "#ffffff"

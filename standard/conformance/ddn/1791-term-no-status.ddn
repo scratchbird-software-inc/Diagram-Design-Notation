@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "One"
+        metadata
+            x_term
+                kind "term"
+                definition "The first."
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Two"
+        metadata
+            x_term
+                kind "term"
+                definition "The second."
+                broader "One"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "Terms with no status word have no chip and are counted under no status: the caption has no colon"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                term_record "No statuses"
+        background
+            color "#ffffff"

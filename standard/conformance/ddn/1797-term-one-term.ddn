@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Apple"
+        metadata
+            x_term
+                kind "term"
+                definition "A fruit."
+                status "approved"
+                related "Apple pie"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "One term: the caption uses the singular words (1 term, 1 link)"
+        selection
+            include
+                item
+                    id "conf::E1"
+        projection
+            options
+                term_record "Fruit"
+        background
+            color "#ffffff"

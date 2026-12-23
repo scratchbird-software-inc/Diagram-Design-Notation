@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Alpha"
+        metadata
+            x_term
+                kind "term"
+                definition "First."
+                broader "Gamma"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Beta"
+        metadata
+            x_term
+                kind "term"
+                definition "Second."
+                broader "Alpha"
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Gamma"
+        metadata
+            x_term
+                kind "term"
+                definition "Third."
+                broader "Beta"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Delta"
+        metadata
+            x_term
+                kind "term"
+                definition "Fourth, outside the cycle."
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "Broader and narrower links that form a cycle (A is broader than B, B than C and C than A) are one warning, reported once; no term has a parent outside the cycle, so the outline takes the first term as a root and shows each repeat with the word (repeats)"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+        projection
+            options
+                term_record "Cycle"
+        background
+            color "#ffffff"

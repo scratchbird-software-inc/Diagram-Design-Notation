@@ -1,0 +1,25 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Car"
+        metadata
+            x_term
+                kind "term"
+                definition "A road vehicle."
+                aliases "Automobile; Motor; AUTOMOBILE; ;Motor car"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "An alias repeated within a term (ignoring capital letters) is a warning; every alias is drawn, one on each line"
+        selection
+            include
+                item
+                    id "conf::E1"
+        projection
+            options
+                term_record "Aliases"
+        background
+            color "#ffffff"

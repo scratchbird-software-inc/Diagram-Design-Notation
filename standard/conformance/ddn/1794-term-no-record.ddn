@@ -1,0 +1,85 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Food safety"
+        metadata
+            x_term
+                kind "term"
+                id "FS"
+                aliases "Hygiene"
+                definition "Keeping food safe to eat from delivery to the plate."
+                scope "All kitchens"
+                status "approved"
+                narrower "Cross contamination; Cold chain"
+                related "Allergen"
+                source "Kitchen handbook, section 1"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Cross contamination"
+        metadata
+            x_term
+                kind "term"
+                id "CC"
+                aliases "Cross-contact; Carry-over"
+                definition "Germs or allergens moving from one food, hand or tool to another."
+                scope "All kitchens"
+                status "approved"
+                broader "Food safety"
+                related "Allergen"
+                source "Kitchen handbook, section 2"
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Cold chain"
+        metadata
+            x_term
+                kind "term"
+                id "CCH"
+                definition "Keeping chilled food cold at every step, from the supplier to the table."
+                scope "Deliveries and storage"
+                status "approved"
+                broader "Food safety"
+                narrower "Chilled storage"
+                related "Danger zone"
+                source "Kitchen handbook, section 3"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Chilled storage"
+        metadata
+            x_term
+                kind "term"
+                id "CS"
+                aliases "Fridge storage"
+                definition "Food kept in a fridge at the set temperature."
+                scope "Storage"
+                status "draft"
+                broader "Cold chain"
+                note "Wording still to be agreed with the head chef."
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "No glossary name is a warning while drafting and an error in a review: the band holds the scope and the note only"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+        projection
+            options
+                term_scope "Food safety"
+                term_note "Draft, not yet named."
+        background
+            color "#ffffff"

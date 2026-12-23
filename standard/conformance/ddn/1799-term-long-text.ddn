@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_term
+                kind "term"
+                id "Antidisestablishmentarianism-0042"
+                aliases "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards; Antidisestablishmentarianism"
+                definition "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                scope "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                status "approved"
+                broader "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards elsewhere; Short"
+                related "Short"
+                source "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Short"
+        metadata
+            x_term
+                kind "term"
+                definition "Brief."
+                status "deprecated"
+                broader "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                replaced_by "Antidisestablishmentarianism-0042"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every column (name, scope, note, label, id, alias, definition, scope, source, note and links) and a word wider than a column widens the column; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                term_record "The pallet, label and till glossary for the distribution centre, including the card terminals in the shops"
+                term_scope "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                term_note "Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"

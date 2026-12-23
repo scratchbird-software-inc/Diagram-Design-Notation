@@ -1,0 +1,50 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Old name"
+        metadata
+            x_term
+                kind "term"
+                definition "Still approved."
+                status "approved"
+                replaced_by "New name"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "New name"
+        metadata
+            x_term
+                kind "term"
+                definition "Used now."
+                status "draft"
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Older name"
+        metadata
+            x_term
+                kind "term"
+                definition "No status."
+                replaced_by "New name"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "replaced_by on a term that is not deprecated (approved, draft or no status) is a warning; the replaced by line is still drawn"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+        projection
+            options
+                term_record "Renames"
+        background
+            color "#ffffff"

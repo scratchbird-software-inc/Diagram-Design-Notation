@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Parent"
+        metadata
+            x_term
+                kind "term"
+                definition "The upper one."
+                narrower "Child"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Child"
+        metadata
+            x_term
+                kind "term"
+                definition "The lower one."
+                broader "Parent"
+                narrower "Parent"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "A term that is both broader and narrower of the same other term is a warning (and, because the two links point at each other, also a cycle warning)"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                term_record "Both ways"
+        background
+            color "#ffffff"
