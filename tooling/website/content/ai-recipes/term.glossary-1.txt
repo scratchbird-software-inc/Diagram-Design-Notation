@@ -1,0 +1,27 @@
+TITLE: Linked glossary
+USE FOR: Which terms are used, what each means, and how do they link?
+EXAMPLE:
+version ddn-next-1
+
+view Glossary as term.glossary@1
+    with
+        projection
+            options
+                term_record "Weather words"
+    element E1 as object : Water
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.definition "What we drink."
+            metadata.x_term.status "approved"
+            metadata.x_term.narrower "Rain"
+    element E2 as object : Rain
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.aliases "Rainfall"
+            metadata.x_term.definition "Water that falls."
+            metadata.x_term.status "draft"
+NOTES:
+- One `object` per term; `kind` is `term`; the title is the preferred label. `term_record` is required; `term_scope` and `term_note` are optional.
+- `broader`, `narrower`, `related` and `aliases` are lists separated by semicolons; a link must equal a label or `id` (capitals and end spaces ignored). `replaced_by` is one label or id. `status`: `draft`, `approved` or `deprecated`.
+- A link naming no term is drawn in a dashed box with a warning. Optional: `id`, `definition`, `scope`, `source`, `note`.
+- It records only what was written: no word is defined, judged, merged or translated.
