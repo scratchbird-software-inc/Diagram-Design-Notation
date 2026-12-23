@@ -308,7 +308,7 @@ GALLERY_TEXT['gallery.tree.all'] = 'All diagram types'
 
 def _gallery_tree_static():
     """The Browse tree without script: the groups as links to their sections."""
-    return ''.join(f'<li><a href="#audience-{g["id"]}" data-ddn-i18n="gallery.audience.{g["id"]}.title">{esc(g["title"])}</a></li>' for g in _cat['audiences'])
+    return ''.join(f'<li><div class="row"><a href="#audience-{g["id"]}" data-ddn-i18n="gallery.audience.{g["id"]}.title">{esc(g["title"])}</a></div></li>' for g in _cat['audiences'])
 
 
 def _gallery_static():
@@ -364,7 +364,9 @@ for category, items in groups.items():
 guide_body += '</div>'
 page('guide/index.html', 'Field guide', guide_body, active='Guide')
 for index, lesson in enumerate(lessons):
-    body = '<p class="breadcrumbs"><a href="../index.html">Field guide</a> / ' + esc(lesson['category']) + '</p>' + heading(esc(lesson['title']), esc(lesson.get('what', '')), lesson['category'])
+    _shown = next((x for x in _cat['profiles'] if x['id'] == lesson.get('profile')), None)
+    _fig = f'<figure class="lesson-figure"><img src="../../{_shown["svg"]}" alt="{esc(_shown["name"])}: {esc(_shown["summary"])}" loading="lazy"></figure>' if _shown else ''
+    body = _fig + '<p class="breadcrumbs"><a href="../index.html">Field guide</a> / ' + esc(lesson['category']) + '</p>' + heading(esc(lesson['title']), esc(lesson.get('what', '')))
     if lesson.get('profile'):
         body += f'<div class="fact-row"><a class="pill" href="../../reference/profiles/{slug(lesson["profile"])}.html">{esc(lesson["profile"])}</a><span class="pill">New DDN source</span></div>'
     body += actions(lesson['entry'], lesson['view'], '../../')

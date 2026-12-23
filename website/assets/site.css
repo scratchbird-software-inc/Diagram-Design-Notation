@@ -272,6 +272,10 @@ input[type=search]::placeholder{color:var(--muted);opacity:1}
 .lesson-category a{display:block;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;text-decoration:none}
 .lesson-category a:hover{border-color:var(--link)}
 .lesson-category small{display:block;color:var(--muted)}
+/* A lesson's picture: on a light sheet, beside the text on wide screens. */
+.lesson-figure{float:right;width:min(38%,480px);margin:0 0 1.2rem 2rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--sheet);padding:.5rem}
+.lesson-figure img{display:block;width:100%;height:auto}
+@media(max-width:900px){.lesson-figure{float:none;width:100%;margin:0 0 1.2rem}}
 /* Diagram pictures in pages are drawn on a light sheet. */
 main img[src$=".svg"]:not(.logo):not(.family-mark):not([data-brand]){background:var(--sheet)}
 
