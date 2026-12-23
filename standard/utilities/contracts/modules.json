@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/prov.record@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "prov.record@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/runlin.record@1",
       "dependencies": [
         "rules-common"
@@ -2711,6 +2721,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "prov.record@1",
     "runlin.record@1",
     "rbac.record@1",
     "val.plan@1",

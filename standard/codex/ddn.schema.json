@@ -12339,6 +12339,12 @@
         },
         "runlin_note": {
           "$ref": "#/$defs/text"
+        },
+        "prov_record": {
+          "$ref": "#/$defs/text"
+        },
+        "prov_note": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12776,6 +12782,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "prov.record@1",
             "runlin.record@1",
             "rbac.record@1",
             "val.plan@1",
@@ -43727,6 +43734,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "prov.record@1",
             "runlin.record@1",
             "rbac.record@1",
             "val.plan@1",
@@ -45287,6 +45295,16 @@
                 "runlin_note": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07050",
+                  "x-ddn-storage": "authored"
+                },
+                "prov_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07051",
+                  "x-ddn-storage": "authored"
+                },
+                "prov_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07052",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -48941,6 +48959,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "prov.record@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_prov.record@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -57090,6 +57147,16 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07050",
                   "x-ddn-storage": "authored"
+                },
+                "prov_record": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07051",
+                  "x-ddn-storage": "authored"
+                },
+                "prov_note": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07052",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -64709,6 +64776,9 @@
         },
         "x_runlin": {
           "$ref": "#/$defs/meta_x_runlin_object"
+        },
+        "x_prov": {
+          "$ref": "#/$defs/meta_x_prov_object"
         }
       },
       "required": [],
@@ -65884,6 +65954,9 @@
         },
         "x_runlin": {
           "$ref": "#/$defs/partial_meta_x_runlin_object"
+        },
+        "x_prov": {
+          "$ref": "#/$defs/partial_meta_x_prov_object"
         }
       },
       "required": [],
@@ -238883,6 +238956,134 @@
             "type": "string",
             "minLength": 1
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_prov.record@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "prov_record": {
+          "$ref": "#/$defs/text"
+        },
+        "prov_note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_prov_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ended": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_prov_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ended": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false

@@ -135,7 +135,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C089 | Data-flow diagrams | GO | dfd.gane_sarson@1, dfd.yourdon@1 | 28 / 21 |
 | C090 | Dataset lineage | GO | lineage.dataset@1 | 29 / 23 |
 | C091 | Job and run lineage | GO | runlin.record@1 | 34 / 26 |
-| C092 | Provenance graphs | GO |  | 34 / 24 |
+| C092 | Provenance graphs | GO | prov.record@1 | 34 / 24 |
 | C093 | Concept maps | GO | mindmap.basic@1, concept.map@1 | 28 / 19 |
 | C094 | Linked terminology and definitions | GO |  | 28 / 19 |
 | C095 | SysML modelling | NO-GO | sysml.bdd@1, sysml.ibd@1, sysml.parametric@1, sysml.requirements@1, sysml.bdd@2, sysml.ibd@2, sysml.parametric@2, sysml.package@1, sysml.usecase@1, sysml.activity@1, sysml.sequence@1, sysml.statemachine@1 | 6 / 4 |
