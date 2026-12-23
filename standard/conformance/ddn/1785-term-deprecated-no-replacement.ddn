@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Old name"
+        metadata
+            x_term
+                kind "term"
+                definition "No longer used."
+                status "deprecated"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "New name"
+        metadata
+            x_term
+                kind "term"
+                definition "Used now."
+                status "approved"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "A deprecated term with no replaced_by is a warning; the chip is red and the Links cell has no replaced by line"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                term_record "Renames"
+        background
+            color "#ffffff"

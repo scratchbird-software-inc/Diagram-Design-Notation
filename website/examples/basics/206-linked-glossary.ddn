@@ -1,0 +1,117 @@
+version ddn-next-1
+
+view KitchenHandbook as term.glossary@1
+    with
+        id "kitchen-handbook"
+        title "Linked glossary: terms of the kitchen handbook"
+        projection
+            options
+                term_record "Terms of the kitchen handbook"
+                term_scope "Food safety in a restaurant kitchen"
+                term_note "What the handbook calls things. The status words are only the editor's own record."
+    element E1 as object : Food safety
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "FS"
+            metadata.x_term.aliases "Hygiene"
+            metadata.x_term.definition "Keeping food safe to eat from delivery to the plate."
+            metadata.x_term.scope "All kitchens"
+            metadata.x_term.status "approved"
+            metadata.x_term.narrower "Cross contamination; Cold chain"
+            metadata.x_term.related "Allergen"
+            metadata.x_term.source "Kitchen handbook, section 1"
+    element E2 as object : Cross contamination
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "CC"
+            metadata.x_term.aliases "Cross-contact; Carry-over"
+            metadata.x_term.definition "Germs or allergens moving from one food, hand or tool to another."
+            metadata.x_term.scope "All kitchens"
+            metadata.x_term.status "approved"
+            metadata.x_term.broader "Food safety"
+            metadata.x_term.related "Allergen"
+            metadata.x_term.source "Kitchen handbook, section 2"
+    element E3 as object : Cold chain
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "CCH"
+            metadata.x_term.definition "Keeping chilled food cold at every step, from the supplier to the table."
+            metadata.x_term.scope "Deliveries and storage"
+            metadata.x_term.status "approved"
+            metadata.x_term.broader "Food safety"
+            metadata.x_term.narrower "Chilled storage"
+            metadata.x_term.related "Danger zone"
+            metadata.x_term.source "Kitchen handbook, section 3"
+    element E4 as object : Chilled storage
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "CS"
+            metadata.x_term.aliases "Fridge storage"
+            metadata.x_term.definition "Food kept in a fridge at the set temperature."
+            metadata.x_term.scope "Storage"
+            metadata.x_term.status "draft"
+            metadata.x_term.broader "Cold chain"
+            metadata.x_term.note "Wording still to be agreed with the head chef."
+    element E5 as object : Allergen
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "AL"
+            metadata.x_term.definition "A food that can cause a reaction in some people."
+            metadata.x_term.scope "All kitchens"
+            metadata.x_term.status "approved"
+            metadata.x_term.related "Cross contamination"
+            metadata.x_term.source "Kitchen handbook, section 4"
+    element E6 as object : Date marking
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "DM"
+            metadata.x_term.aliases "Dating"
+            metadata.x_term.definition "Putting a date on food so staff know how long it can be kept."
+            metadata.x_term.scope "Storage"
+            metadata.x_term.status "approved"
+            metadata.x_term.narrower "Use-by date; Best-before date; Sell-by date"
+            metadata.x_term.source "Kitchen handbook, section 5"
+    element E7 as object : Use-by date
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "UB"
+            metadata.x_term.aliases "Use by"
+            metadata.x_term.definition "The last day the food may be used; after it, throw the food away."
+            metadata.x_term.scope "Storage"
+            metadata.x_term.status "approved"
+            metadata.x_term.broader "Date marking"
+            metadata.x_term.related "Best-before date"
+            metadata.x_term.source "Kitchen handbook, section 5"
+    element E8 as object : Best-before date
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "BB"
+            metadata.x_term.aliases "Best before"
+            metadata.x_term.definition "The day until which the food keeps its quality."
+            metadata.x_term.scope "Storage"
+            metadata.x_term.status "approved"
+            metadata.x_term.broader "Date marking"
+            metadata.x_term.related "Use-by date"
+            metadata.x_term.source "Kitchen handbook, section 5"
+    element E9 as object : Sell-by date
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "SB"
+            metadata.x_term.definition "A date for the shop, not for the kitchen."
+            metadata.x_term.scope "Storage"
+            metadata.x_term.status "deprecated"
+            metadata.x_term.broader "Date marking"
+            metadata.x_term.replaced_by "Use-by date"
+            metadata.x_term.source "Kitchen handbook, section 5"
+            metadata.x_term.note "Dropped in the 2026 edition."
+    element E10 as object : Danger zone
+        with
+            metadata.x_term.kind "term"
+            metadata.x_term.id "DZ"
+            metadata.x_term.aliases "Temperature danger zone"
+            metadata.x_term.definition "The temperatures between 5 and 60 degrees at which germs grow fastest."
+            metadata.x_term.scope "All kitchens"
+            metadata.x_term.status "draft"
+            metadata.x_term.broader "Food safety"
+            metadata.x_term.related "Cold chain"
+            metadata.x_term.source "Kitchen handbook, section 3"

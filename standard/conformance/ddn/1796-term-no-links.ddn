@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Apple"
+        metadata
+            x_term
+                kind "term"
+                definition "A fruit."
+                status "approved"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Pear"
+        metadata
+            x_term
+                kind "term"
+                definition "Another fruit."
+                status "draft"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "Terms with no links at all: the outline is a flat list of roots in the order written and the caption says 0 links, 0 unmatched"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                term_record "Fruit"
+        background
+            color "#ffffff"

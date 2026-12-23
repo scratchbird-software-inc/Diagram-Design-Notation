@@ -2606,6 +2606,18 @@
       "third": "sketch"
     },
     {
+      "id": "term.glossary@1",
+      "title": "Terms of the kitchen handbook",
+      "entry": "examples/basics/206-linked-glossary.ddn",
+      "view": "kitchen-handbook",
+      "svg": "gallery/profiles/term-glossary-1.svg",
+      "description": "term.glossary@1: the terms an author lists with their aliases, definitions, scopes and status, and the broader, narrower, related and replaced-by links between them, as a table with an indented outline of broader and narrower terms.",
+      "audience": "proc",
+      "name": "Linked glossary",
+      "summary": "Lists terms with their aliases, definitions and status, and the links between them.",
+      "third": "sketch"
+    },
+    {
       "id": "chebotko.conceptual@1",
       "title": "Video sharing: conceptual data model",
       "entry": "examples/basics/202-chebotko-conceptual.ddn",
@@ -9448,13 +9460,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-205-provenance-record.ddn.svg"
+    },
+    {
+      "id": "examples-basics-206-linked-glossary.ddn",
+      "entry": "examples/basics/206-linked-glossary.ddn",
+      "title": "Terms of the kitchen handbook",
+      "views": [
+        {
+          "id": "kitchen-handbook",
+          "title": "Terms of the kitchen handbook",
+          "profile": "term.glossary@1",
+          "elements": 10,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-206-linked-glossary.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 219,
+    "profiles": 220,
     "sheets": 9,
-    "entries": 259,
-    "views": 571,
+    "entries": 260,
+    "views": 572,
     "audiences": 7
   },
   "audiences": [

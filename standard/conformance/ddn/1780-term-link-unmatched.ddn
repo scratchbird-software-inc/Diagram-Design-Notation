@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Lunch"
+        metadata
+            x_term
+                kind "term"
+                definition "The midday meal."
+                broader "Meal; Food"
+                related "Dinner"
+                replaced_by "Midday meal"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Dinner"
+        metadata
+            x_term
+                kind "term"
+                definition "The evening meal."
+                broader "Meal"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "A link that names no term is a warning: it is drawn as written in a dashed box with the words not in this glossary, it is counted under unmatched, and it is not in the outline"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                term_record "Meals"
+        background
+            color "#ffffff"

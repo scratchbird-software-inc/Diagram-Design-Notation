@@ -3477,3 +3477,97 @@ pvView('prov-crossing', 'Relations between boxes that are not next to each other
 ]);
 pvView('prov-note-element', 'A note element of the drawing stands to the right of the bands and the table (the widest block sets the position)', [PV_E[1], PV_T[1], PV_A[1], PV_R[3], PV_R[8], el('n1', 'note', 'Reviewed with the shop manager', { app: at(0, 0, 150, 60) })]);
 pvView('prov-dark', 'The record under the night theme: the band, the three box shapes and the corner marker, the lines with their filled heads, the badges, the key and the table keep their contrast', PV_ALL); theme('night');
+
+// 31. Linked glossary (rendering-terminology): a header band with the glossary name, the scope line and the note; one table of the terms in the order written (No., Term, Aliases, Definition, Scope, Status, Links; the preferred label in bold and then the id; one alias on each line; the definition with the source and the note in smaller type under it; a status chip; the links in the groups broader, narrower, related and replaced by as lines of the form word: number and preferred label, a link that matches no term as a dashed box with the words not in this glossary); under it the outline Broader and narrower (an indented list, roots first, a cycle broken at the first repeat); the caption with the counts; the terms and links are only written down, never judged, merged or translated.
+const glT = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_term: { kind: 'term', ...x } } } });
+const GL_OPT = { term_record: 'Terms of the kitchen handbook', term_scope: 'Food safety in a restaurant kitchen', term_note: "What the handbook calls things. The status words are only the editor's own record." };
+const glView = (slug, title, elements, options = GL_OPT) => add(slug, title, ['rendering-terminology'], { profile: 'term.glossary@1', elements, relations: [], view: { projection: { options } } });
+const GL = [
+  glT('E1', 'Food safety', { id: 'FS', aliases: 'Hygiene', definition: 'Keeping food safe to eat from delivery to the plate.', scope: 'All kitchens', status: 'approved', narrower: 'Cross contamination; Cold chain', related: 'Allergen', source: 'Kitchen handbook, section 1' }),
+  glT('E2', 'Cross contamination', { id: 'CC', aliases: 'Cross-contact; Carry-over', definition: 'Germs or allergens moving from one food, hand or tool to another.', scope: 'All kitchens', status: 'approved', broader: 'Food safety', related: 'Allergen', source: 'Kitchen handbook, section 2' }),
+  glT('E3', 'Cold chain', { id: 'CCH', definition: 'Keeping chilled food cold at every step, from the supplier to the table.', scope: 'Deliveries and storage', status: 'approved', broader: 'Food safety', narrower: 'Chilled storage', related: 'Danger zone', source: 'Kitchen handbook, section 3' }),
+  glT('E4', 'Chilled storage', { id: 'CS', aliases: 'Fridge storage', definition: 'Food kept in a fridge at the set temperature.', scope: 'Storage', status: 'draft', broader: 'Cold chain', note: 'Wording still to be agreed with the head chef.' }),
+  glT('E5', 'Allergen', { id: 'AL', definition: 'A food that can cause a reaction in some people.', scope: 'All kitchens', status: 'approved', related: 'Cross contamination', source: 'Kitchen handbook, section 4' }),
+  glT('E6', 'Date marking', { id: 'DM', aliases: 'Dating', definition: 'Putting a date on food so staff know how long it can be kept.', scope: 'Storage', status: 'approved', narrower: 'Use-by date; Best-before date; Sell-by date', source: 'Kitchen handbook, section 5' }),
+  glT('E7', 'Use-by date', { id: 'UB', aliases: 'Use by', definition: 'The last day the food may be used; after it, throw the food away.', scope: 'Storage', status: 'approved', broader: 'Date marking', related: 'Best-before date', source: 'Kitchen handbook, section 5' }),
+  glT('E8', 'Best-before date', { id: 'BB', aliases: 'Best before', definition: 'The day until which the food keeps its quality.', scope: 'Storage', status: 'approved', broader: 'Date marking', related: 'Use-by date', source: 'Kitchen handbook, section 5' }),
+  glT('E9', 'Sell-by date', { id: 'SB', definition: 'A date for the shop, not for the kitchen.', scope: 'Storage', status: 'deprecated', broader: 'Date marking', replaced_by: 'Use-by date', source: 'Kitchen handbook, section 5', note: 'Dropped in the 2026 edition.' }),
+  glT('E10', 'Danger zone', { id: 'DZ', aliases: 'Temperature danger zone', definition: 'The temperatures between 5 and 60 degrees at which germs grow fastest.', scope: 'All kitchens', status: 'draft', broader: 'Food safety', related: 'Cold chain', source: 'Kitchen handbook, section 3' }),
+];
+glView('term-full', 'A full glossary: the band with the glossary name, the scope and the note, ten terms across the three statuses with aliases, definitions, scopes, sources and notes, broader, narrower and related links, a deprecated term replaced by another, the outline with a three-level hierarchy and the roots Food safety, Allergen and Date marking, and the caption', GL);
+glView('term-worked', 'The worked example of the chapter: three terms, a broader and a narrower link, one related link and the caption; the band, the table with its rows, the outline and the caption', [
+  glT('E1', 'Water', { id: 'w', definition: 'What we drink.', status: 'approved', narrower: 'Rain' }),
+  glT('E2', 'Rain', { id: 'r', aliases: 'Rainfall', definition: 'Water that falls.', status: 'draft', related: 'WATER ' }),
+  glT('E3', 'Snow', { definition: 'Frozen rain.', broader: 'rain' }),
+], { term_record: 'Demo', term_scope: 'Weather' });
+glView('term-outline', 'The outline Broader and narrower with three levels and two roots: the children of a term stand under it one level further in, in the order written; a parent named only by a narrower link counts too', [
+  glT('E1', 'Animal', { definition: 'A living thing that moves.', narrower: 'Dog; Cat' }), glT('E2', 'Dog', { definition: 'A pet that barks.', narrower: 'Puppy' }), glT('E3', 'Puppy', { definition: 'A young dog.', broader: 'Dog' }),
+  glT('E4', 'Cat', { definition: 'A pet that purrs.', broader: 'Animal' }), glT('E5', 'Plant', { definition: 'A living thing that grows.' }), glT('E6', 'Tree', { definition: 'A tall plant.', broader: 'Plant' }),
+], { term_record: 'Living things' });
+glView('term-multi-parent', 'A term with two broader terms is shown under each of them in the outline; its own children are repeated under both', [
+  glT('E1', 'Boat', { definition: 'It floats.' }), glT('E2', 'Toy', { definition: 'It is for play.' }), glT('E3', 'Toy boat', { definition: 'A small boat for the bath.', broader: 'Boat; Toy', narrower: 'Rubber duck boat' }), glT('E4', 'Rubber duck boat', { definition: 'A toy boat shaped like a duck.' }),
+], { term_record: 'Things that float' });
+glView('term-link-unmatched', 'A link that names no term is a warning: it is drawn as written in a dashed box with the words not in this glossary, it is counted under unmatched, and it is not in the outline', [
+  glT('E1', 'Lunch', { definition: 'The midday meal.', broader: 'Meal; Food', related: 'Dinner', replaced_by: 'Midday meal' }), glT('E2', 'Dinner', { definition: 'The evening meal.', broader: 'Meal' }),
+], { term_record: 'Meals' });
+glView('term-case-match', 'Links that differ from the written label only in capital letters or in spaces at both ends, and links that name an id, match (no diagnostic); the Links cell shows the number and the label of the term that matched', [
+  glT('E1', 'Water', { id: 'W1', definition: 'What we drink.' }), glT('E2', 'Ice', { id: 'I1', definition: 'Frozen water.', broader: '  WATER ', related: 'w1' }), glT('E3', 'Steam', { id: 'S1', definition: 'Hot water gas.', broader: ' i1; water ', replaced_by: ' ice' , status: 'deprecated' }),
+], { term_record: 'Case and ids' });
+glView('term-self', 'A link from a term to itself is a warning: it matches that term (the line shows its own number) and is not used in the outline', [
+  glT('E1', 'Loop', { definition: 'Goes round.', related: 'loop', broader: 'LOOP' }), glT('E2', 'Circle', { definition: 'A round line.', broader: 'Loop' }),
+], { term_record: 'Self links' });
+glView('term-cycle', 'Broader and narrower links that form a cycle (A is broader than B, B than C and C than A) are one warning, reported once; no term has a parent outside the cycle, so the outline takes the first term as a root and shows each repeat with the word (repeats)', [
+  glT('E1', 'Alpha', { definition: 'First.', broader: 'Gamma' }), glT('E2', 'Beta', { definition: 'Second.', broader: 'Alpha' }), glT('E3', 'Gamma', { definition: 'Third.', broader: 'Beta' }), glT('E4', 'Delta', { definition: 'Fourth, outside the cycle.' }),
+], { term_record: 'Cycle' });
+glView('term-both', 'A term that is both broader and narrower of the same other term is a warning (and, because the two links point at each other, also a cycle warning)', [
+  glT('E1', 'Parent', { definition: 'The upper one.', narrower: 'Child' }), glT('E2', 'Child', { definition: 'The lower one.', broader: 'Parent', narrower: 'Parent' }),
+], { term_record: 'Both ways' });
+glView('term-deprecated-no-replacement', 'A deprecated term with no replaced_by is a warning; the chip is red and the Links cell has no replaced by line', [
+  glT('E1', 'Old name', { definition: 'No longer used.', status: 'deprecated' }), glT('E2', 'New name', { definition: 'Used now.', status: 'approved' }),
+], { term_record: 'Renames' });
+glView('term-replaced-not-deprecated', 'replaced_by on a term that is not deprecated (approved, draft or no status) is a warning; the replaced by line is still drawn', [
+  glT('E1', 'Old name', { definition: 'Still approved.', status: 'approved', replaced_by: 'New name' }), glT('E2', 'New name', { definition: 'Used now.', status: 'draft' }), glT('E3', 'Older name', { definition: 'No status.', replaced_by: 'New name' }),
+], { term_record: 'Renames' });
+glView('term-no-definition', 'A term with no definition is a warning: the Definition cell is empty (the source and the note, when written, still stand there)', [
+  glT('E1', 'Defined', { definition: 'Has a definition.' }), glT('E2', 'Undefined', { source: 'To be written', note: 'Ask the team.' }),
+], { term_record: 'Definitions' });
+glView('term-duplicates', 'Two terms with the same label (ignoring capital letters and spaces at both ends) and a label that is the alias of another term are warnings: all are drawn, a link is matched to the first term', [
+  glT('E1', 'Bank', { definition: 'Where money is kept.', aliases: 'Lender' }), glT('E2', ' BANK ', { definition: 'The side of a river.' }), glT('E3', 'Lender', { definition: 'Someone who lends.' }), glT('E4', 'Shore', { definition: 'Land by water.', related: 'bank' }),
+], { term_record: 'Duplicates' });
+glView('term-alias-repeated', 'An alias repeated within a term (ignoring capital letters) is a warning; every alias is drawn, one on each line', [
+  glT('E1', 'Car', { definition: 'A road vehicle.', aliases: 'Automobile; Motor; AUTOMOBILE; ;Motor car' }),
+], { term_record: 'Aliases' });
+glView('term-status-unknown', 'A status that is not draft, approved or deprecated (also Approved with a capital) is an error: the word is drawn as written in a grey chip and the term is counted under no status', [
+  glT('E1', 'One', { definition: 'The first.', status: 'Approved' }), glT('E2', 'Two', { definition: 'The second.', status: 'final' }), glT('E3', 'Three', { definition: 'The third.', status: 'approved' }),
+], { term_record: 'Statuses' });
+glView('term-no-status', 'Terms with no status word have no chip and are counted under no status: the caption has no colon', [
+  glT('E1', 'One', { definition: 'The first.' }), glT('E2', 'Two', { definition: 'The second.', broader: 'One' }),
+], { term_record: 'No statuses' });
+glView('term-kind-unknown', 'A kind that is not term is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted', [
+  glT('E1', 'Real term', { definition: 'It counts.' }), el('x1', 'object', 'A scheme somebody drew', { def: { metadata: { x_term: { kind: 'scheme' } } } }),
+], { term_record: 'Kinds' });
+glView('term-kind-missing', 'An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted', [
+  glT('E1', 'Real term', { definition: 'It counts.' }), el('x1', 'object', 'Something nobody classified'),
+], { term_record: 'Kinds' });
+glView('term-no-record', 'No glossary name is a warning while drafting and an error in a review: the band holds the scope and the note only', GL.slice(0, 4), { term_scope: 'Food safety', term_note: 'Draft, not yet named.' });
+glView('term-no-band', 'No glossary name, scope or note: there is no band, and the table starts under the heading Terms', GL.slice(0, 2), {});
+glView('term-no-links', 'Terms with no links at all: the outline is a flat list of roots in the order written and the caption says 0 links, 0 unmatched', [
+  glT('E1', 'Apple', { definition: 'A fruit.', status: 'approved' }), glT('E2', 'Pear', { definition: 'Another fruit.', status: 'draft' }),
+], { term_record: 'Fruit' });
+glView('term-one-term', 'One term: the caption uses the singular words (1 term, 1 link)', [glT('E1', 'Apple', { definition: 'A fruit.', status: 'approved', related: 'Apple pie' })], { term_record: 'Fruit' });
+glView('term-empty', 'A glossary with no term is a warning: the heading Terms and the words none written, the heading Broader and narrower and the words none written, and the caption 0 terms (the only element is a note, which stands to the right)', [el('n1', 'note', 'Nothing is written yet', { app: at(0, 0, 150, 60) })], { term_record: 'Nothing written yet' });
+const GL_LONG = 'The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards';
+glView('term-long-text', 'Long text wraps at spaces in every column (name, scope, note, label, id, alias, definition, scope, source, note and links) and a word wider than a column widens the column; rows grow and nothing is cut', [
+  glT('E1', GL_LONG, { id: 'Antidisestablishmentarianism-0042', aliases: GL_LONG + '; Antidisestablishmentarianism', definition: GL_LONG, scope: GL_LONG, status: 'approved', broader: GL_LONG + ' elsewhere; Short', related: 'Short', source: GL_LONG, note: GL_LONG }),
+  glT('E2', 'Short', { definition: 'Brief.', status: 'deprecated', broader: GL_LONG, replaced_by: 'Antidisestablishmentarianism-0042' }),
+], { term_record: 'The pallet, label and till glossary for the distribution centre, including the card terminals in the shops', term_scope: GL_LONG, term_note: 'Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band.' });
+glView('term-many', 'Sixteen terms with many links (broader, narrower, related, replaced by and three unmatched): the rows grow, the outline has two roots and four levels, and the caption counts the links', [
+  ...Array.from({ length: 16 }, (_, i) => glT('E' + (i + 1), 'Term number ' + (i + 1), {
+    id: 't' + (i + 1), ...(i % 3 ? {} : { aliases: 'Alias ' + (i + 1) }), definition: 'The definition of term ' + (i + 1) + '.', scope: i % 2 ? 'Area B' : 'Area A', status: ['draft', 'approved', 'deprecated'][i % 3],
+    ...(i > 1 && i < 8 ? { broader: 'Term number ' + (i >> 1) } : i >= 8 ? { broader: 'Term number ' + (i - 6) + '; t' + (i - 7) } : {}),
+    ...(i === 0 ? { narrower: 'Term number 2; Term number 3; Term number 99' } : {}), related: i % 4 === 0 ? 'Term number ' + (16 - i) + '; Unknown ' + i : 'Term number ' + (i + 1 > 16 ? 1 : i + 1),
+    ...(i % 3 === 2 ? { replaced_by: 'Term number ' + (i - 1) } : {}),
+  })),
+], { term_record: 'Sixteen terms', term_scope: 'A test of many links' });
+glView('term-note-element', 'A note element of the drawing stands to the right of the table (the widest block sets the position)', [GL[0], GL[1], el('n1', 'note', 'Reviewed with the head chef', { app: at(0, 0, 150, 60) })]);
+glView('term-dark', 'The glossary under the night theme: the band, the table, the chips, the dashed boxes of the unmatched links, the outline and the caption keep their contrast', [...GL.slice(0, 5), glT('E6', 'Odd one', { definition: 'Has a link that matches nothing.', status: 'deprecated', broader: 'Nowhere', replaced_by: 'Nothing' })]); theme('night');

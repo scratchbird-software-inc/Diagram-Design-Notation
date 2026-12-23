@@ -38,6 +38,7 @@ import { computeVal } from './val.js';
 import { computeRbac } from './rbac.js';
 import { computeRunlin } from './runlin.js';
 import { computeProv } from './prov.js';
+import { computeTerm } from './term.js';
 import { computeReq } from './req.js';
 import { computeChg } from './chg.js';
 import { computeMon } from './mon.js';
@@ -709,6 +710,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         // The record name and a kind that is missing (warnings while drafting, errors in a review), an unknown kind and an unknown relation type (errors); a missing type, a relation end that matches no element, ends of the wrong kinds, a relation from an element to itself, a derivation cycle, a duplicate title or relation, an element named by no relation and a record with no element are warnings (the checks are in prov.ts). Nothing here checks that anything happened or that the provenance is true.
         const o = object(getPath(view.record, 'projection.options'));
         const found = computeProv(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_prov')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.prov_record });
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.problems) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'term.glossary@1') {
+        // The glossary name and a kind that is missing (warnings while drafting, errors in a review), an unknown kind and an unknown status (errors); a link that matches no term, a link to the term itself, a cycle among the broader and narrower links or a term that is both broader and narrower of another, a deprecated term with no replacement or a replacement on a term that is not deprecated, a term with no definition, a duplicate label or a label that is another term's alias, an alias written twice and a glossary with no term are warnings (the checks are in term.ts). Nothing here decides what a word means or judges a definition.
+        const o = object(getPath(view.record, 'projection.options'));
+        const found = computeTerm(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_term')); return { ...x, key: key(n), title: text(n.record.title) || text(n.record.name) }; }), { record: o.term_record });
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.problems) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

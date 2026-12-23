@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Loop"
+        metadata
+            x_term
+                kind "term"
+                definition "Goes round."
+                related "loop"
+                broader "LOOP"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Circle"
+        metadata
+            x_term
+                kind "term"
+                definition "A round line."
+                broader "Loop"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "A link from a term to itself is a warning: it matches that term (the line shows its own number) and is not used in the outline"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                term_record "Self links"
+        background
+            color "#ffffff"

@@ -1,0 +1,280 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Term number 1"
+        metadata
+            x_term
+                kind "term"
+                id "t1"
+                aliases "Alias 1"
+                definition "The definition of term 1."
+                scope "Area A"
+                status "draft"
+                narrower "Term number 2; Term number 3; Term number 99"
+                related "Term number 16; Unknown 0"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Term number 2"
+        metadata
+            x_term
+                kind "term"
+                id "t2"
+                definition "The definition of term 2."
+                scope "Area B"
+                status "approved"
+                related "Term number 2"
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Term number 3"
+        metadata
+            x_term
+                kind "term"
+                id "t3"
+                definition "The definition of term 3."
+                scope "Area A"
+                status "deprecated"
+                broader "Term number 1"
+                related "Term number 3"
+                replaced_by "Term number 1"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Term number 4"
+        metadata
+            x_term
+                kind "term"
+                id "t4"
+                aliases "Alias 4"
+                definition "The definition of term 4."
+                scope "Area B"
+                status "draft"
+                broader "Term number 1"
+                related "Term number 4"
+
+element "conf::E5" as "object"
+    with
+        id "conf::E5"
+        title "Term number 5"
+        metadata
+            x_term
+                kind "term"
+                id "t5"
+                definition "The definition of term 5."
+                scope "Area A"
+                status "approved"
+                broader "Term number 2"
+                related "Term number 12; Unknown 4"
+
+element "conf::E6" as "object"
+    with
+        id "conf::E6"
+        title "Term number 6"
+        metadata
+            x_term
+                kind "term"
+                id "t6"
+                definition "The definition of term 6."
+                scope "Area B"
+                status "deprecated"
+                broader "Term number 2"
+                related "Term number 6"
+                replaced_by "Term number 4"
+
+element "conf::E7" as "object"
+    with
+        id "conf::E7"
+        title "Term number 7"
+        metadata
+            x_term
+                kind "term"
+                id "t7"
+                aliases "Alias 7"
+                definition "The definition of term 7."
+                scope "Area A"
+                status "draft"
+                broader "Term number 3"
+                related "Term number 7"
+
+element "conf::E8" as "object"
+    with
+        id "conf::E8"
+        title "Term number 8"
+        metadata
+            x_term
+                kind "term"
+                id "t8"
+                definition "The definition of term 8."
+                scope "Area B"
+                status "approved"
+                broader "Term number 3"
+                related "Term number 8"
+
+element "conf::E9" as "object"
+    with
+        id "conf::E9"
+        title "Term number 9"
+        metadata
+            x_term
+                kind "term"
+                id "t9"
+                definition "The definition of term 9."
+                scope "Area A"
+                status "deprecated"
+                broader "Term number 2; t1"
+                related "Term number 8; Unknown 8"
+                replaced_by "Term number 7"
+
+element "conf::E10" as "object"
+    with
+        id "conf::E10"
+        title "Term number 10"
+        metadata
+            x_term
+                kind "term"
+                id "t10"
+                aliases "Alias 10"
+                definition "The definition of term 10."
+                scope "Area B"
+                status "draft"
+                broader "Term number 3; t2"
+                related "Term number 10"
+
+element "conf::E11" as "object"
+    with
+        id "conf::E11"
+        title "Term number 11"
+        metadata
+            x_term
+                kind "term"
+                id "t11"
+                definition "The definition of term 11."
+                scope "Area A"
+                status "approved"
+                broader "Term number 4; t3"
+                related "Term number 11"
+
+element "conf::E12" as "object"
+    with
+        id "conf::E12"
+        title "Term number 12"
+        metadata
+            x_term
+                kind "term"
+                id "t12"
+                definition "The definition of term 12."
+                scope "Area B"
+                status "deprecated"
+                broader "Term number 5; t4"
+                related "Term number 12"
+                replaced_by "Term number 10"
+
+element "conf::E13" as "object"
+    with
+        id "conf::E13"
+        title "Term number 13"
+        metadata
+            x_term
+                kind "term"
+                id "t13"
+                aliases "Alias 13"
+                definition "The definition of term 13."
+                scope "Area A"
+                status "draft"
+                broader "Term number 6; t5"
+                related "Term number 4; Unknown 12"
+
+element "conf::E14" as "object"
+    with
+        id "conf::E14"
+        title "Term number 14"
+        metadata
+            x_term
+                kind "term"
+                id "t14"
+                definition "The definition of term 14."
+                scope "Area B"
+                status "approved"
+                broader "Term number 7; t6"
+                related "Term number 14"
+
+element "conf::E15" as "object"
+    with
+        id "conf::E15"
+        title "Term number 15"
+        metadata
+            x_term
+                kind "term"
+                id "t15"
+                definition "The definition of term 15."
+                scope "Area A"
+                status "deprecated"
+                broader "Term number 8; t7"
+                related "Term number 15"
+                replaced_by "Term number 13"
+
+element "conf::E16" as "object"
+    with
+        id "conf::E16"
+        title "Term number 16"
+        metadata
+            x_term
+                kind "term"
+                id "t16"
+                aliases "Alias 16"
+                definition "The definition of term 16."
+                scope "Area B"
+                status "draft"
+                broader "Term number 9; t8"
+                related "Term number 16"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "Sixteen terms with many links (broader, narrower, related, replaced by and three unmatched): the rows grow, the outline has two roots and four levels, and the caption counts the links"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+                item
+                    id "conf::E5"
+                item
+                    id "conf::E6"
+                item
+                    id "conf::E7"
+                item
+                    id "conf::E8"
+                item
+                    id "conf::E9"
+                item
+                    id "conf::E10"
+                item
+                    id "conf::E11"
+                item
+                    id "conf::E12"
+                item
+                    id "conf::E13"
+                item
+                    id "conf::E14"
+                item
+                    id "conf::E15"
+                item
+                    id "conf::E16"
+        projection
+            options
+                term_record "Sixteen terms"
+                term_scope "A test of many links"
+        background
+            color "#ffffff"

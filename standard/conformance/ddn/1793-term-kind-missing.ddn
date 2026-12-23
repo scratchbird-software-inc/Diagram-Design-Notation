@@ -1,0 +1,31 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Real term"
+        metadata
+            x_term
+                kind "term"
+                definition "It counts."
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Something nobody classified"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::x1"
+        projection
+            options
+                term_record "Kinds"
+        background
+            color "#ffffff"
