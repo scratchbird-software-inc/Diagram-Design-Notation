@@ -20,7 +20,7 @@ async function tiles(width) {
     const page = await browser.newPage({viewport: {width, height: 900}});
     try {
         await page.goto(pathToFileURL(join(site, 'gallery/index.html')).href + '?lang=en');
-        await page.waitForFunction(() => document.querySelectorAll('.gallery-grid.fitted > figure').length === 218);
+        await page.waitForFunction(count => document.querySelectorAll('.gallery-grid.fitted > figure').length === count, catalogue.profiles.length);
         await page.waitForTimeout(400);
         return await page.evaluate(() => ({
             overflow: document.documentElement.scrollWidth > innerWidth,

@@ -21,7 +21,7 @@ test('modern website uses local brand variants and four persistent interface the
   const iframe=new URL(await page.locator('iframe.live-embed').getAttribute('src'));assert.equal(iframe.searchParams.get('theme'),theme);
   await page.screenshot({path:join(reports,'home-'+theme+'.png')});
  }
- await page.goto(url('features/index.html'));assert.equal(await page.locator('html').getAttribute('data-theme'),'warm');
+ await page.goto(url('features/index.html'));assert.equal(await page.locator('html').getAttribute('data-theme'),'contrast-dark');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
 });
@@ -32,7 +32,7 @@ test('mobile navigation, theme handoff and explicit tool themes remain usable of
  assert.equal(await page.getByRole('button',{name:'Menu',exact:true}).getAttribute('aria-expanded'),'true');assert.equal(await page.getByRole('navigation',{name:'Main',exact:true}).isVisible(),true);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:join(reports,'mobile-navigation.png')});
  await page.keyboard.press('Escape');assert.equal(await page.getByRole('button',{name:'Menu',exact:true}).getAttribute('aria-expanded'),'false');
- await page.getByRole('link',{name:'Open designer',exact:true}).first().click();await page.waitForFunction(()=>document.documentElement.dataset.ready==='true');assert.equal(new URL(page.url()).searchParams.get('theme'),'midnight');assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'),'midnight');
+ await page.getByRole('link',{name:'Open the designer',exact:true}).first().click();await page.waitForFunction(()=>document.documentElement.dataset.ready==='true');assert.equal(new URL(page.url()).searchParams.get('theme'),'midnight');assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'),'midnight');
  await page.goto(url('features/appearance.html')+'?theme=warm');await page.getByRole('link',{name:'Dark designer',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.ready==='true');assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'),'dark');
  assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
 });

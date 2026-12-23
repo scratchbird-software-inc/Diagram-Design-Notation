@@ -40,7 +40,7 @@ test('?lang= translates the chrome, keeps English for what is not translated, an
     assert.equal(names[0], french['web.nav.home']); assert.equal(names[2], french['web.nav.gallery']);
     assert.equal(names[1], french['web.nav.features']);
     const bar = await page.locator('.project-bar').innerText();
-    assert.ok(bar.startsWith(french['web.project.bar'].split('{licence}')[0].trim()) && bar.includes('Parrainé par'), bar);
+    assert.ok(bar.startsWith(french['web.project.bar'].split('{notation}')[0].trim()) && bar.includes('Parrainé par'), bar);
     assert.equal(await page.locator('.project-bar a[rel=license]').getAttribute('href') !== null, true, 'the licence link survives');
     assert.equal(await page.locator('.project-bar a[data-slot=sponsor]').getAttribute('href'), 'https://scratchbird.ca');
     assert.equal(await page.locator('button.nav-toggle').textContent(), french['web.menu']);
