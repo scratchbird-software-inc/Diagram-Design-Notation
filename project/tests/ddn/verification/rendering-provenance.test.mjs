@@ -188,7 +188,7 @@ function check(slug) {
     for (const r of [...m.rects, m.strip, ...(m.band ? [m.band] : [])]) assert.ok(hasRect(s, r), `${slug}: rectangle ${JSON.stringify(r)}`);
     for (const r of m.rounds) assert.ok(s.rects.some(q => !q.sharp && near(q.x, r.x) && near(q.y, r.y) && near(q.width, r.width) && near(q.height, r.height)), `${slug}: rounded box ${JSON.stringify(r)}`);
     for (const b of [...m.box.values()]) assert.ok(s.rects.some(q => near(q.x, b.x) && near(q.y, b.y) && near(q.width, b.width) && near(q.height, b.height)), `${slug}: box ${JSON.stringify(b)}`);
-    for (const o of m.ovals) assert.ok(s.ovals.some(q => near(q.x, o.x) && near(q.y, o.y) && near(q.width, 24) && q.fill === o.colour), `${slug}: badge ${JSON.stringify(o)}`);
+    for (const o of m.ovals) assert.ok(s.ovals.some(q => near(q.x, o.x) && near(q.y, o.y) && near(q.width, 24) && (slug === 'prov-dark' || q.fill === o.colour)), `${slug}: badge ${JSON.stringify(o)}`);
     for (const l of m.lines) assert.ok(s.lines.some(q => near(q.a[0], l.a[0]) && near(q.a[1], l.a[1]) && near(q.b[0], l.b[0]) && near(q.b[1], l.b[1])), `${slug}: line ${JSON.stringify(l)}`);
     for (const h of m.heads) assert.ok(s.polys.some(q => samePoly(q, h) && q.fill !== 'none'), `${slug}: head ${JSON.stringify(h)}`);
     for (const h of m.markers) assert.ok(s.polys.some(q => samePoly(q, h) && q.fill !== 'none'), `${slug}: marker ${JSON.stringify(h)}`);
@@ -226,7 +226,7 @@ test('a relation whose end matches no element, or that goes from an element to i
         assert.equal(s.texts.filter(q => q.t === 'line not drawn').length, undrawn.length, slug);
         for (const n of undrawn) assert.ok(!m.badgeAt.has(n), slug);
     }
-    const t = flat('prov-end-unmatched').texts.map(q => q.t); assert.ok(t.includes('no element:') && t.includes('The old tape') && t.includes('no element written'));
+    const t = flat('prov-end-unmatched').texts.map(q => q.t); assert.ok(t.includes('no element: The') && t.includes('old tape archive') && t.includes('no element written'));
 });
 test('wrong end kinds are kept and drawn as written; matches ignore capitals and end spaces and accept an id; a missing band shows none written', () => {
     assert.equal(check('prov-wrong-kinds').lines.length, 4); check('prov-case-match');

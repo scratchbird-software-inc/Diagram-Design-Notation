@@ -83,16 +83,6 @@ element "conf::A1" as "object"
                 id "ben"
                 note "Editor."
 
-element "conf::A2" as "object"
-    with
-        id "conf::A2"
-        title "Ana Silva"
-        metadata
-            x_prov
-                kind "agent"
-                id "ana"
-                note "Data analyst."
-
 element "conf::A3" as "object"
     with
         id "conf::A3"
@@ -133,8 +123,8 @@ element "conf::R3" as "object"
             x_prov
                 kind "relation"
                 type "attributed"
-                from "Cleaned data"
-                to "Ana Silva"
+                from "Draft report"
+                to "Ben Okoye"
 
 element "conf::R4" as "object"
     with
@@ -143,9 +133,9 @@ element "conf::R4" as "object"
         metadata
             x_prov
                 kind "relation"
-                type "derived"
-                from "Final report"
-                to "Sales data"
+                type "attributed"
+                from "Cleaned data"
+                to "Report builder"
 
 element "conf::R5" as "object"
     with
@@ -154,9 +144,9 @@ element "conf::R5" as "object"
         metadata
             x_prov
                 kind "relation"
-                type "delegated"
-                from "Ben Okoye"
-                to "Report builder"
+                type "derived"
+                from "Final report"
+                to "Sales data"
 
 element "conf::R6" as "object"
     with
@@ -165,13 +155,24 @@ element "conf::R6" as "object"
         metadata
             x_prov
                 kind "relation"
-                type "used"
-                from "Review and publish"
-                to "Sales data"
+                type "delegated"
+                from "Ben Okoye"
+                to "Report builder"
 
 element "conf::R7" as "object"
     with
         id "conf::R7"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Review and publish"
+                to "Sales data"
+
+element "conf::R8" as "object"
+    with
+        id "conf::R8"
         title ""
         metadata
             x_prov
@@ -183,7 +184,7 @@ element "conf::R7" as "object"
 view "view" as "prov.record@1"
     with
         id "view"
-        title "Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (the line keeps to a gap between the activity boxes where one exists, else it passes behind a box), a derived line and a delegated line join boxes with another box between them and pass behind it"
+        title "Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (two agents only, so that the agent row is shifted: a line keeps to a gap between the activity boxes where one exists, else it passes behind a box) and a derived line joins two entities with two boxes between them and passes behind them"
         selection
             include
                 item
@@ -203,8 +204,6 @@ view "view" as "prov.record@1"
                 item
                     id "conf::A1"
                 item
-                    id "conf::A2"
-                item
                     id "conf::A3"
                 item
                     id "conf::R1"
@@ -220,6 +219,8 @@ view "view" as "prov.record@1"
                     id "conf::R6"
                 item
                     id "conf::R7"
+                item
+                    id "conf::R8"
         projection
             options
                 prov_record "How the quarterly report was made"

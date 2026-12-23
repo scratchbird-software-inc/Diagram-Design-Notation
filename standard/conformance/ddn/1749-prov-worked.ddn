@@ -3,6 +3,15 @@ version ddn-next-1
 element "conf::E1" as "object"
     with
         id "conf::E1"
+        title "Data"
+        metadata
+            x_prov
+                kind "entity"
+                id "d"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
         title "Report"
         metadata
             x_prov
@@ -34,14 +43,26 @@ element "conf::R1" as "object"
         metadata
             x_prov
                 kind "relation"
+                type "used"
+                from "Write"
+                to "Data"
+                role "input"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
                 type "generated"
                 from "Report"
                 to "Write"
                 time "Tue"
 
-element "conf::R2" as "object"
+element "conf::R3" as "object"
     with
-        id "conf::R2"
+        id "conf::R3"
         title "Ana wrote it"
         metadata
             x_prov
@@ -54,11 +75,13 @@ element "conf::R2" as "object"
 view "view" as "prov.record@1"
     with
         id "view"
-        title "The worked example of the chapter: one entity, one activity, one agent and two relations; the band, the three rows, the boxes with their markers, the two lines with their heads and badges, the key, the table and the caption"
+        title "The worked example of the chapter: two entities, one activity, one agent and three relations; the band, the three rows, the boxes with their markers, the three lines with their heads and badges (the second line leaves the activity at another place on the edge), the key, the table and the caption"
         selection
             include
                 item
                     id "conf::E1"
+                item
+                    id "conf::E2"
                 item
                     id "conf::T1"
                 item
@@ -67,6 +90,8 @@ view "view" as "prov.record@1"
                     id "conf::R1"
                 item
                     id "conf::R2"
+                item
+                    id "conf::R3"
         projection
             options
                 prov_record "Demo"
