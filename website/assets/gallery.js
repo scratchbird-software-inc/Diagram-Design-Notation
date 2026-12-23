@@ -172,8 +172,7 @@
         });
         root.append(top);
         tree.append(root);
-        tree.addEventListener('keydown', treeKeys);
-        tree.addEventListener('focusin', event => { const link = event.target.closest?.('.row a'); if (link) rove(link); });
+        if (!tree.dataset.keys) { tree.dataset.keys = 'on'; tree.addEventListener('keydown', treeKeys); tree.addEventListener('focusin', event => { const link = event.target.closest?.('.row a'); if (link) rove(link); }); }
         rove(tree.querySelector('.row a'));
     }
     /** Open the group of one audience in the tree (a no-op when it is open). */
