@@ -2,6 +2,7 @@ import {galleryFontEnvironment} from './gallery-fonts.mjs';
 import {matchesGalleryVerification} from './verification-expectations.mjs';
 import {exampleFiles} from './example-sources.mjs';
 import {lookText} from './gallery-looks.mjs';
+import {sketchEffect,assertSketchVisible,SKETCH_MINIMUM_SHARE} from './sketch-effect.mjs';
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync,existsSync}from'node:fs';
 import{join,dirname}from'node:path';
 import{pathToFileURL}from'node:url';
@@ -54,8 +55,10 @@ for(const item of catalogue.profiles){
  const rendered=evidence.find(e=>e.entry===item.entry)?.views.find(v=>v.id===item.view);
  const standard=readFileSync(join(destination,rendered.svg),'utf8');
  lookSvgs.set(item.id+':night',await renderLook(item,'night'));
- let third=item.third;
- if(!third){third='sketch';const guess=await renderLook(item,'sketch');if(guess!==await renderLook(item,'plain'))lookSvgs.set(item.id+':sketch',guess);else third='forest';}
+ // The Sketch look is shown only where the hand-drawn look really redraws the picture (see sketch-effect.mjs); a card that declares it otherwise fails the build.
+ let third=item.third;const plain=await renderLook(item,'plain');
+ if(third==='sketch')assertSketchVisible(item.id,plain,await renderLook(item,'sketch'),standard);
+ if(!third){const guess=await renderLook(item,'sketch');third=sketchEffect(plain,guess).share>=SKETCH_MINIMUM_SHARE&&guess!==standard?'sketch':'forest';if(third==='sketch')lookSvgs.set(item.id+':sketch',guess);}
  if(!lookSvgs.has(item.id+':'+third))lookSvgs.set(item.id+':'+third,await renderLook(item,third));
  thirdLooks[item.id]=third;
  if(lookSvgs.size%40<2)console.log('Rendered looks for '+Object.keys(thirdLooks).length+'/'+catalogue.profiles.length+' diagram types');
