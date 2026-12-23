@@ -12,17 +12,20 @@
      --link, --selection, --focus      links, selected row, focus ring (focus at least 3:1)
      --accent2, --on-accent2, --accent2-text   the amber accent, text on it, and amber text on a surface
      --success, --warning, --danger, --info    status colours; always paired with a word or a symbol
-   Themes: dark (navy, the default), light, midnight, warm, contrast-light, contrast-dark.
+   Themes: dark (navy), light, midnight (violet), warm (brown), forest (green), graphite (neutral grey), contrast-light, contrast-dark.
+     --logo-a and --logo-b: the two tones of the logo mark (upper feathers, lower body), at least 3:1 on the page background.
    The ids dark, light, midnight, warm and the contrast pair are the same ids the tools accept, so the page theme is
    handed to the tools unchanged. */
 @font-face{font-family:Inter;src:url('fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 
-:root,:root[data-theme=dark]{--bg:#06122b;--surface:#0d2147;--input:#081a3a;--text:#edf2fb;--muted:#a9bce0;--border:#243a6b;--border-strong:#7f96c9;--brand:#0077b6;--brand-hover:#005f92;--on-brand:#ffffff;--link:#90e0ef;--selection:#123a78;--focus:#caf0f8;--accent2:#ffc765;--on-accent2:#1a1200;--accent2-text:#ffd166;--success:#6dff8b;--warning:#ffd166;--danger:#ffb4b4;--info:#90e0ef;--grid:#90e0ef0f;color-scheme:dark}
-:root[data-theme=light]{--bg:#edf2fb;--surface:#ffffff;--input:#f7fafd;--text:#0b1f3a;--muted:#475c78;--border:#b9d9ea;--border-strong:#4f7f9e;--brand:#0077b6;--brand-hover:#005f92;--on-brand:#ffffff;--link:#005f92;--selection:#caf0f8;--focus:#0077b6;--accent2:#e8a33d;--on-accent2:#3a2600;--accent2-text:#8a4b00;--success:#17743a;--warning:#8a4b00;--danger:#b00020;--info:#006a8e;--grid:#0077b612;color-scheme:light}
-:root[data-theme=midnight]{--bg:#0b0a1a;--surface:#15142b;--input:#0f0e22;--text:#f5f3ff;--muted:#b9b5d2;--border:#38345a;--border-strong:#8e88c0;--brand:#0077b6;--brand-hover:#005f92;--on-brand:#ffffff;--link:#cfc4ff;--selection:#30264d;--focus:#ded5ff;--accent2:#ffc765;--on-accent2:#1a1200;--accent2-text:#ffd166;--success:#6dff8b;--warning:#ffd166;--danger:#ffb4b4;--info:#90e0ef;--grid:#cfc4ff0d;color-scheme:dark}
-:root[data-theme=warm]{--bg:#faf7f0;--surface:#fffdf8;--input:#f6f0e4;--text:#3f352d;--muted:#6a5a4d;--border:#e1d7c8;--border-strong:#85705a;--brand:#8c542f;--brand-hover:#6d3e21;--on-brand:#ffffff;--link:#6d3e21;--selection:#f1e3d0;--focus:#8c542f;--accent2:#e8a33d;--on-accent2:#3a2600;--accent2-text:#7a4300;--success:#17743a;--warning:#7a4300;--danger:#a8001c;--info:#006a8e;--grid:#8c542f12;color-scheme:light}
-:root[data-theme=contrast-light]{--bg:#ffffff;--surface:#ffffff;--input:#ffffff;--text:#000000;--muted:#262626;--border:#000000;--border-strong:#000000;--brand:#005a8c;--brand-hover:#004468;--on-brand:#ffffff;--link:#004468;--selection:#caf0f8;--focus:#000000;--accent2:#ffb000;--on-accent2:#000000;--accent2-text:#6b3a00;--success:#0b5d1e;--warning:#6b3a00;--danger:#a8001c;--info:#00566e;--grid:transparent;color-scheme:light}
-:root[data-theme=contrast-dark]{--bg:#000000;--surface:#000000;--input:#000000;--text:#ffffff;--muted:#e8e8e8;--border:#ffffff;--border-strong:#ffffff;--brand:#48cae4;--brand-hover:#90e0ef;--on-brand:#000000;--link:#90e0ef;--selection:#003a5c;--focus:#ffffff;--accent2:#ffd166;--on-accent2:#000000;--accent2-text:#ffd166;--success:#6dff8b;--warning:#ffd166;--danger:#ff8a8a;--info:#90e0ef;--grid:transparent;color-scheme:dark}
+:root,:root[data-theme=dark]{--bg:#06122b;--surface:#0d2147;--input:#081a3a;--text:#edf2fb;--muted:#a9bce0;--border:#243a6b;--border-strong:#7f96c9;--brand:#0077b6;--brand-hover:#005f92;--on-brand:#ffffff;--link:#90e0ef;--selection:#123a78;--focus:#caf0f8;--accent2:#ffc765;--on-accent2:#1a1200;--accent2-text:#ffd166;--success:#6dff8b;--warning:#ffd166;--danger:#ffb4b4;--info:#90e0ef;--grid:#90e0ef0f;--logo-a:#edf2fb;--logo-b:#5cc1e8;color-scheme:dark}
+:root[data-theme=light]{--bg:#edf2fb;--surface:#ffffff;--input:#f7fafd;--text:#0b1f3a;--muted:#475c78;--border:#b9d9ea;--border-strong:#4f7f9e;--brand:#0077b6;--brand-hover:#005f92;--on-brand:#ffffff;--link:#005f92;--selection:#caf0f8;--focus:#0077b6;--accent2:#e8a33d;--on-accent2:#3a2600;--accent2-text:#8a4b00;--success:#17743a;--warning:#8a4b00;--danger:#b00020;--info:#006a8e;--grid:#0077b612;--logo-a:#0077b6;--logo-b:#003f63;color-scheme:light}
+:root[data-theme=midnight]{--bg:#0b0a1a;--surface:#15142b;--input:#0f0e22;--text:#f5f3ff;--muted:#b9b5d2;--border:#38345a;--border-strong:#8e88c0;--brand:#0077b6;--brand-hover:#005f92;--on-brand:#ffffff;--link:#cfc4ff;--selection:#30264d;--focus:#ded5ff;--accent2:#ffc765;--on-accent2:#1a1200;--accent2-text:#ffd166;--success:#6dff8b;--warning:#ffd166;--danger:#ffb4b4;--info:#90e0ef;--grid:#cfc4ff0d;--logo-a:#f5f3ff;--logo-b:#b4a2ff;color-scheme:dark}
+:root[data-theme=warm]{--bg:#faf7f0;--surface:#fffdf8;--input:#f6f0e4;--text:#3f352d;--muted:#6a5a4d;--border:#e1d7c8;--border-strong:#85705a;--brand:#8c542f;--brand-hover:#6d3e21;--on-brand:#ffffff;--link:#6d3e21;--selection:#f1e3d0;--focus:#8c542f;--accent2:#e8a33d;--on-accent2:#3a2600;--accent2-text:#7a4300;--success:#17743a;--warning:#7a4300;--danger:#a8001c;--info:#006a8e;--grid:#8c542f12;--logo-a:#8c542f;--logo-b:#4a2e1a;color-scheme:light}
+:root[data-theme=forest]{--bg:#eef3ea;--surface:#fbfdf9;--input:#f4f8f1;--text:#14261a;--muted:#476052;--border:#c3d6c4;--border-strong:#5f8566;--brand:#2f6b3a;--brand-hover:#1f4f2a;--on-brand:#ffffff;--link:#1f5a2d;--selection:#d4e8d0;--focus:#2f6b3a;--accent2:#e8a33d;--on-accent2:#3a2600;--accent2-text:#7a4300;--success:#17743a;--warning:#7a4300;--danger:#a8001c;--info:#006a8e;--logo-a:#2f6b3a;--logo-b:#17391f;--grid:#2f6b3a12;color-scheme:light}
+:root[data-theme=graphite]{--bg:#131517;--surface:#1d2023;--input:#17191c;--text:#eceef0;--muted:#aeb4bb;--border:#353a40;--border-strong:#8a929b;--brand:#667180;--brand-hover:#586371;--on-brand:#ffffff;--link:#cdd3da;--selection:#323a44;--focus:#e6e9ec;--accent2:#ffc765;--on-accent2:#1a1200;--accent2-text:#ffd166;--success:#6dff8b;--warning:#ffd166;--danger:#ffb4b4;--info:#9fd6e8;--logo-a:#eceef0;--logo-b:#9aa0a6;--grid:#ffffff0a;color-scheme:dark}
+:root[data-theme=contrast-light]{--bg:#ffffff;--surface:#ffffff;--input:#ffffff;--text:#000000;--muted:#262626;--border:#000000;--border-strong:#000000;--brand:#005a8c;--brand-hover:#004468;--on-brand:#ffffff;--link:#004468;--selection:#caf0f8;--focus:#000000;--accent2:#ffb000;--on-accent2:#000000;--accent2-text:#6b3a00;--success:#0b5d1e;--warning:#6b3a00;--danger:#a8001c;--info:#00566e;--grid:transparent;--logo-a:#000000;--logo-b:#004468;color-scheme:light}
+:root[data-theme=contrast-dark]{--bg:#000000;--surface:#000000;--input:#000000;--text:#ffffff;--muted:#e8e8e8;--border:#ffffff;--border-strong:#ffffff;--brand:#48cae4;--brand-hover:#90e0ef;--on-brand:#000000;--link:#90e0ef;--selection:#003a5c;--focus:#ffffff;--accent2:#ffd166;--on-accent2:#000000;--accent2-text:#ffd166;--success:#6dff8b;--warning:#ffd166;--danger:#ff8a8a;--info:#90e0ef;--grid:transparent;--logo-a:#ffffff;--logo-b:#90e0ef;color-scheme:dark}
 
 /* Not colour tokens: the light sheet a drawn diagram sits on (the same in every theme, so a diagram looks as it was drawn),
    the type stacks, and the measure of running text. */
@@ -56,23 +59,26 @@ pre code{background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
 .site-header .bar{max-width:1440px;margin:auto;display:flex;align-items:center;gap:.6rem;padding:.8rem 1.25rem;flex-wrap:wrap}
 .wordmark{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--text);flex-shrink:0}
 .wordmark:hover{color:var(--text)}
-.wordmark img.logo{height:41px;width:44px;object-fit:contain;display:block}
+.wordmark .logo{height:41px;width:44px;flex:none;display:block}
+.logo .la{fill:var(--logo-a)}.logo .lb{fill:var(--logo-b)}
 .wordmark .name{display:flex;flex-direction:column;gap:.15rem;font-weight:700;font-size:1rem;line-height:1.15;letter-spacing:-.005em}
 .wordmark .name small{font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:.01em}
 .site-nav{display:flex;gap:.1rem .5rem;margin-left:auto;flex-wrap:wrap;align-items:center;justify-content:flex-end}
-.site-nav a{text-decoration:none;color:var(--text);font-size:.8rem;padding:.35rem 0;white-space:nowrap}
+.site-nav a{text-decoration:none;color:var(--text);font-size:.78rem;padding:.35rem 0;white-space:nowrap}
 .site-nav a:hover{color:var(--link);text-decoration:underline;text-underline-offset:6px}
 .site-nav a.active{color:var(--link);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .header-controls{display:flex;gap:.4rem;align-items:center}
 .site-theme,.site-language{display:flex;align-items:center;color:var(--muted);font-size:.85rem}
-.site-theme select,.site-language select{min-height:38px;max-width:6.5rem;text-overflow:ellipsis;padding:.3rem 1.6rem .3rem .6rem;border:1px solid var(--border-strong);border-radius:4px;font-size:.85rem;background:var(--input);color:var(--text)}
+.site-theme select,.site-language select{min-height:38px;max-width:none;text-overflow:ellipsis;padding:.3rem 1.5rem .3rem .5rem;border:1px solid var(--border-strong);border-radius:4px;font-size:.85rem;background:var(--input);color:var(--text)}
+.site-language select{max-width:9rem}
 .nav-toggle{display:none;background:var(--input);border:1px solid var(--border-strong);border-radius:4px;padding:.45rem .8rem;min-height:38px;font-size:.85rem;color:var(--text)}
-.header-cta{white-space:nowrap;padding:.5rem .9rem;font-size:.85rem}
+.header-cta{white-space:nowrap;padding:.4rem .9rem;font-size:.85rem;min-height:36px}
 
-/* The strip under the header: licence and sponsor. */
-.project-bar{font-size:.85rem;color:var(--muted);padding:.4rem 2rem;border-top:1px solid var(--border);max-width:1440px;margin:auto}
-.project-bar a{color:var(--text);text-underline-offset:3px}
-.project-bar code{background:none;border:0;padding:0}
+/* The strip under the header: which part is open under which licence, and the designer button. */
+.project-bar{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1.2rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted);padding:.4rem 1.25rem;border-top:1px solid var(--border);max-width:1440px;margin:auto}
+.project-bar p{margin:0;flex:1 1 30rem}
+.project-bar a:not(.cta){color:var(--text);text-underline-offset:3px}
+.project-bar .header-cta{margin:.15rem 0}
 
 /* ---------- Buttons ---------- */
 .cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.2;padding:.62rem 1.15rem;border-radius:4px;border:2px solid var(--border-strong);background:transparent;color:var(--link);min-height:42px}
@@ -303,12 +309,11 @@ main img[src$=".svg"]:not(.logo):not(.family-mark):not([data-brand]){background:
 @media(max-width:900px){.gallery-layout{grid-template-columns:minmax(0,1fr)}.gallery-tree{position:static;max-height:none}.sheet-cols{grid-template-columns:minmax(0,1fr);gap:1.2rem}.facts{grid-template-columns:minmax(0,1fr)}.facts>div+div{border-left:0;border-top:1px solid var(--border-strong)}.utility-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
 .site-header .bar{padding:.7rem 1rem;gap:.6rem}
-.wordmark .name{font-size:.95rem}.wordmark .name small{font-size:.75rem}.wordmark img.logo{height:34px;width:37px}
-.header-cta{display:none}
+.wordmark .name{font-size:.95rem}.wordmark .name small{font-size:.75rem}.wordmark .logo{height:34px;width:37px}
 .site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.site-nav.open{display:grid}
 .header-controls{min-width:0;gap:.35rem}
 .site-theme select,.site-language select{max-width:5.8rem;font-size:.8rem;padding-right:1.2rem}
-.project-bar{padding:.4rem 1rem;flex-wrap:wrap;font-size:.8rem}
+.project-bar{padding:.4rem 1rem;font-size:.8rem}
 main,.site-main{padding:1.6rem 1rem 2.6rem}
 .site-footer .inner{padding:1.3rem 1rem}
 .family-grid,.two-column{grid-template-columns:minmax(0,1fr)}

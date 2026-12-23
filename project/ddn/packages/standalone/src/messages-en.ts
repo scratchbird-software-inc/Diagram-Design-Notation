@@ -295,6 +295,8 @@ export const shellMessages = {
     'shell.display.dark': 'Dark',
     'shell.display.midnight': 'Midnight',
     'shell.display.warm': 'Warm',
+    'shell.display.forest': 'Forest',
+    'shell.display.graphite': 'Graphite',
     'shell.display.contrastLight': 'High contrast light',
     'shell.display.contrastDark': 'High contrast dark',
     'shell.display.standard': 'Standard',

@@ -8,8 +8,8 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const css = readFileSync(join(root, 'website/assets/site.css'), 'utf8');
-const themes = ['dark', 'light', 'midnight', 'warm', 'contrast-light', 'contrast-dark'];
-const names = ['bg', 'surface', 'input', 'text', 'muted', 'border', 'border-strong', 'brand', 'brand-hover', 'on-brand', 'link', 'selection', 'focus', 'accent2', 'on-accent2', 'accent2-text', 'success', 'warning', 'danger', 'info'];
+const themes = ['dark', 'light', 'midnight', 'warm', 'forest', 'graphite', 'contrast-light', 'contrast-dark'];
+const names = ['bg', 'surface', 'input', 'text', 'muted', 'border', 'border-strong', 'brand', 'brand-hover', 'on-brand', 'link', 'selection', 'focus', 'accent2', 'on-accent2', 'accent2-text', 'success', 'warning', 'danger', 'info', 'logo-a', 'logo-b'];
 function tokens(theme) {
     const block = new RegExp(String.raw`:root(?:,:root)?\[data-theme=${theme}\]\{([^}]*)\}`).exec(css);
     assert.ok(block, `the ${theme} theme has a token block`);
@@ -34,6 +34,8 @@ for (const theme of themes) test(`${theme}: colour tokens keep their contrast mi
     need('button', 'on-brand', 'brand', 4.5);
     need('button hover', 'on-brand', 'brand-hover', 4.5);
     need('amber', 'on-accent2', 'accent2', 4.5);
-    need('brand outline', 'brand', 'bg', 3) ;
+    need('logo upper tone', 'logo-a', 'bg', 3);
+    need('logo lower tone', 'logo-b', 'bg', 3);
+    need('brand outline', 'brand', 'bg', 3);
     assert.deepEqual(problems, []);
 });

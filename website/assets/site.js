@@ -73,8 +73,8 @@
         languageSelect.addEventListener('change', () => { try { localStorage.setItem(languageKey, languageSelect.value); } catch { /* optional */ } void useLanguage(languageSelect.value); });
     }
     void useLanguage(wanted());
-    const themes = ['system', 'light', 'dark', 'midnight', 'warm', 'contrast-light', 'contrast-dark'];
-    const darkThemes = ['dark', 'midnight', 'contrast-dark'];
+    const themes = ['system', 'light', 'dark', 'midnight', 'warm', 'forest', 'graphite', 'contrast-light', 'contrast-dark'];
+    const darkThemes = ['dark', 'midnight', 'graphite', 'contrast-dark'];
     const preferenceKey = 'ddn.interface.v1';
     const select = document.querySelector('[data-site-theme]');
     // "system" follows the computer: light or dark, and high contrast when more contrast or forced colours are on.
