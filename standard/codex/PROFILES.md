@@ -122,6 +122,7 @@
 | val.plan@1 | graph | MT01 | {} |
 | rbac.record@1 | graph | MT01 | {} |
 | runlin.record@1 | graph | MT01 | {} |
+| prov.record@1 | graph | MT01 | {} |
 | smap.map@1 | graph | MT01 | {} |
 | scen.board@1 | graph | MT01 | {} |
 | dd.diamond@1 | graph | MT01 | {} |
@@ -444,6 +445,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | val.plan@1 | Validation planning | DDN (MT01) | Board and structured canvas (VW05) | — |
 | rbac.record@1 | Role-based access record | DDN (MT01) | Board and structured canvas (VW05) | — |
 | runlin.record@1 | Run lineage record | DDN (MT01) | Board and structured canvas (VW05) | — |
+| prov.record@1 | Provenance record | DDN (MT01) | Board and structured canvas (VW05) | — |
 | smap.map@1 | Strategy map | DDN (MT01) | Board and structured canvas (VW05) | — |
 | scen.board@1 | Scenario board | DDN (MT01) | Board and structured canvas (VW05) | — |
 | dd.diamond@1 | Double Diamond | DDN (MT01) | Board and structured canvas (VW05) | — |

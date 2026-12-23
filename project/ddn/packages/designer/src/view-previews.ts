@@ -124,6 +124,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'val.plan@1': ['val'],
     'rbac.record@1': ['rbac'],
     'runlin.record@1': ['runlin'],
+    'prov.record@1': ['prov'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
@@ -510,6 +511,10 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'runlin': {
             rect(2,2,78,8,colours[1]!,2);[16,30,44].forEach((y,k)=>{rect(2,y,18,10,muted,1);rect(34,y,16,10,colours[(k+1)%4]!,3);rect(64,y,16,10,muted,1);rect(21,y+4,12,2,muted,1);rect(51,y+4,12,2,muted,1);});
+            break;
+        }
+        case 'prov': {
+            rect(2,2,78,8,colours[1]!,2);[8,38,60].forEach(x=>rect(x,14,14,8,muted,1));[4,30,56].forEach((x,k)=>rect(x,28,18,9,colours[(k+1)%4]!,3));[4,22,40,58].forEach((x,k)=>rect(x,48,16,10,muted,k%2?3:1));[[14,22],[39,32],[13,52],[31,52],[49,52]].forEach(([x,y],k)=>rect(x,y,2,2,colours[2]!,1));
             break;
         }
         case 'val': {
