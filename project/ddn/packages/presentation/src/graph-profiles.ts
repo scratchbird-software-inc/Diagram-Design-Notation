@@ -5664,7 +5664,7 @@ function termGlossary(entries: readonly ProjectedRecord[], frame: Bounds, viewPr
     const result = computeTerm(objects.map(n => { const x = object(metadata(n.definition.record, 'x_term')); return { ...x, key: key(n), title: titleOf(n.definition.record) }; }), { record: options.term_record });
     const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', scope = trimmed(options.term_scope), note = trimmed(options.term_note), { record, terms } = result;
     const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, RCHIP_H = 20, HEAD = 15, BOX_PAD = 4, INDENT = 20, OUT_PAD = 2;
-    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8', slate = '#64748b';
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8', slate = '#7b8aa0';
     const dot: Record<string, string> = { draft: '#d97706', approved: '#16a34a', deprecated: '#dc2626' };
     const wrap = (text: string, limit: number, size: number): string[] => {
         const lines: string[] = []; let current = '';
