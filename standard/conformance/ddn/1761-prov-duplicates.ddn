@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Draft report"
+        metadata
+            x_prov
+                kind "entity"
+                id "draft"
+                note "Version 1, sent to the editor."
+
+element "conf::E2b" as "object"
+    with
+        id "conf::E2b"
+        title " DRAFT report"
+        metadata
+            x_prov
+                kind "entity"
+                id "draft-2"
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Write the draft"
+        metadata
+            x_prov
+                kind "activity"
+                id "write"
+                started "2026-04-02"
+                ended "2026-04-03"
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Draft report"
+                to "Write the draft"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "draft REPORT "
+                to "write the draft"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "Two elements with the same title (ignoring capital letters and spaces at both ends) and two identical relations are warnings: all are drawn, a text is matched to the first element"
+        selection
+            include
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E2b"
+                item
+                    id "conf::T2"
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"

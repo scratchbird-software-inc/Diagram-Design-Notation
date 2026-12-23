@@ -5520,7 +5520,7 @@ function provRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
     const rowTop = rowH.map((_, k) => y + rowH.slice(0, k).reduce((a, b) => a + b, 0) + LINE_GAP * k), boxes = new Map<number, Bounds>(), bandOf = new Map<number, number>(), place = new Map<number, number>();
     bands.forEach((b, k) => { const x0 = left + RAIL + r2((contentW - rowW[k]!) / 2); b.forEach((x, i) => { boxes.set(x.at, { x: r2(x0 + i * (boxW + GAP)), y: rowTop[k]!, width: boxW, height: rowH[k]! }); bandOf.set(x.at, k); place.set(x.at, i); }); });
     // The lines. Cross-band: from the bottom edge of the upper box to the top edge of the lower box; same band: from the right edge of the left box to the left edge of the right box. Each end is one of five places (1/2, 1/4, 3/4, 1/8, 7/8 of the edge);
-    // the pairs are tried in the order of the sum of their places, then of the first; the first pair that keeps clear (MARGIN) of the boxes of a band between the two ends and 14 from every earlier end on the same edge is taken, else the first that keeps 14 from the earlier ends, else the middles.
+    // the pairs are tried in the order of the sum of their places, then of the first; the first pair that keeps clear (MARGIN) of the boxes of a band between the two ends and 14 from every earlier end on the same edge (and, for a line inside one band, 14 from the height of every earlier line of that band) is taken, else the first that keeps 14 from the earlier ends, else the middles.
     const FR = [1 / 2, 1 / 4, 3 / 4, 1 / 8, 7 / 8], PAIRS = [0, 1, 2, 3, 4].flatMap(a => [0, 1, 2, 3, 4].map(b => [a, b] as const)).sort((p, q) => p[0] + p[1] - q[0] - q[1] || p[0] - q[0]);
     type Pt = [number, number]; interface Drawn { r: (typeof relations)[number]; a: Pt; z: Pt }
     const crosses = (a: Pt, z: Pt, rects: readonly Bounds[]) => rects.some(q => {
@@ -5543,9 +5543,10 @@ function provRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
         }
         const sameBand = ba === bz, free = (k: string, v: number) => (edges.get(k) ?? []).every(o => Math.abs(o - v) >= ANCHOR_GAP), coord = (k: string, p: Pt) => k.endsWith('b') || k.endsWith('t') ? p[0] : p[1];
         const ends = (i: number, j: number) => ({ a: pa(FR[i]!), z: pz(FR[sameBand ? i : j]!) });
-        const fits = (i: number, j: number, avoid: boolean) => { if (sameBand && i !== j) return false; const e = ends(i, j); return free(ka, coord(ka, e.a)) && free(kz, coord(kz, e.z)) && (!avoid || !crosses(e.a, e.z, between)); };
+        const fits = (i: number, j: number, avoid: boolean) => { if (sameBand && i !== j) return false; const e = ends(i, j); return free(ka, coord(ka, e.a)) && free(kz, coord(kz, e.z)) && (!sameBand || free('row' + ba, e.a[1])) && (!avoid || !crosses(e.a, e.z, between)); };
         const pick = PAIRS.find(([i, j]) => fits(i, j, true)) ?? PAIRS.find(([i, j]) => fits(i, j, false)) ?? [0, 0] as const, e = ends(pick[0], pick[1]);
         (edges.get(ka) ?? edges.set(ka, []).get(ka)!).push(coord(ka, e.a)); (edges.get(kz) ?? edges.set(kz, []).get(kz)!).push(coord(kz, e.z));
+        if (sameBand) (edges.get('row' + ba) ?? edges.set('row' + ba, []).get('row' + ba)!).push(e.a[1]);
         lines.push({ r, a: e.a, z: e.z });
     }
     // The line, then its filled arrowhead (10 long, 5 to each side) with the tip at the to end.

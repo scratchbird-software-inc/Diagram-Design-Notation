@@ -1,0 +1,452 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Entity number 1"
+        metadata
+            x_prov
+                kind "entity"
+                id "e1"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Entity number 2"
+        metadata
+            x_prov
+                kind "entity"
+                id "e2"
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Entity number 3"
+        metadata
+            x_prov
+                kind "entity"
+                id "e3"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Entity number 4"
+        metadata
+            x_prov
+                kind "entity"
+                id "e4"
+
+element "conf::E5" as "object"
+    with
+        id "conf::E5"
+        title "Entity number 5"
+        metadata
+            x_prov
+                kind "entity"
+                id "e5"
+
+element "conf::E6" as "object"
+    with
+        id "conf::E6"
+        title "Entity number 6"
+        metadata
+            x_prov
+                kind "entity"
+                id "e6"
+
+element "conf::T1" as "object"
+    with
+        id "conf::T1"
+        title "Activity number 1"
+        metadata
+            x_prov
+                kind "activity"
+                id "t1"
+                started "Day 1"
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Activity number 2"
+        metadata
+            x_prov
+                kind "activity"
+                id "t2"
+                started "Day 2"
+
+element "conf::T3" as "object"
+    with
+        id "conf::T3"
+        title "Activity number 3"
+        metadata
+            x_prov
+                kind "activity"
+                id "t3"
+                started "Day 3"
+
+element "conf::T4" as "object"
+    with
+        id "conf::T4"
+        title "Activity number 4"
+        metadata
+            x_prov
+                kind "activity"
+                id "t4"
+                started "Day 4"
+
+element "conf::T5" as "object"
+    with
+        id "conf::T5"
+        title "Activity number 5"
+        metadata
+            x_prov
+                kind "activity"
+                id "t5"
+                started "Day 5"
+
+element "conf::T6" as "object"
+    with
+        id "conf::T6"
+        title "Activity number 6"
+        metadata
+            x_prov
+                kind "activity"
+                id "t6"
+                started "Day 6"
+
+element "conf::A1" as "object"
+    with
+        id "conf::A1"
+        title "Agent number 1"
+        metadata
+            x_prov
+                kind "agent"
+                id "a1"
+
+element "conf::A2" as "object"
+    with
+        id "conf::A2"
+        title "Agent number 2"
+        metadata
+            x_prov
+                kind "agent"
+                id "a2"
+
+element "conf::A3" as "object"
+    with
+        id "conf::A3"
+        title "Agent number 3"
+        metadata
+            x_prov
+                kind "agent"
+                id "a3"
+
+element "conf::A4" as "object"
+    with
+        id "conf::A4"
+        title "Agent number 4"
+        metadata
+            x_prov
+                kind "agent"
+                id "a4"
+
+element "conf::A5" as "object"
+    with
+        id "conf::A5"
+        title "Agent number 5"
+        metadata
+            x_prov
+                kind "agent"
+                id "a5"
+
+element "conf::A6" as "object"
+    with
+        id "conf::A6"
+        title "Agent number 6"
+        metadata
+            x_prov
+                kind "agent"
+                id "a6"
+
+element "conf::Ru0" as "object"
+    with
+        id "conf::Ru0"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Activity number 1"
+                to "Entity number 2"
+
+element "conf::Ru1" as "object"
+    with
+        id "conf::Ru1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Activity number 2"
+                to "Entity number 3"
+
+element "conf::Ru2" as "object"
+    with
+        id "conf::Ru2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Activity number 3"
+                to "Entity number 4"
+
+element "conf::Ru3" as "object"
+    with
+        id "conf::Ru3"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Activity number 4"
+                to "Entity number 5"
+
+element "conf::Rg0" as "object"
+    with
+        id "conf::Rg0"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Entity number 1"
+                to "Activity number 3"
+
+element "conf::Rg1" as "object"
+    with
+        id "conf::Rg1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Entity number 3"
+                to "Activity number 4"
+
+element "conf::Rg2" as "object"
+    with
+        id "conf::Rg2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Entity number 5"
+                to "Activity number 5"
+
+element "conf::Rg3" as "object"
+    with
+        id "conf::Rg3"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Entity number 1"
+                to "Activity number 6"
+
+element "conf::Rd0" as "object"
+    with
+        id "conf::Rd0"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "derived"
+                from "Entity number 4"
+                to "Entity number 1"
+
+element "conf::Rd1" as "object"
+    with
+        id "conf::Rd1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "derived"
+                from "Entity number 5"
+                to "Entity number 2"
+
+element "conf::Rd2" as "object"
+    with
+        id "conf::Rd2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "derived"
+                from "Entity number 6"
+                to "Entity number 3"
+
+element "conf::Rt0" as "object"
+    with
+        id "conf::Rt0"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Entity number 1"
+                to "Agent number 6"
+
+element "conf::Rt1" as "object"
+    with
+        id "conf::Rt1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Entity number 2"
+                to "Agent number 5"
+
+element "conf::Rt2" as "object"
+    with
+        id "conf::Rt2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Entity number 3"
+                to "Agent number 4"
+
+element "conf::Ra0" as "object"
+    with
+        id "conf::Ra0"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "associated"
+                from "Activity number 1"
+                to "Agent number 2"
+
+element "conf::Ra1" as "object"
+    with
+        id "conf::Ra1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "associated"
+                from "Activity number 5"
+                to "Agent number 4"
+
+element "conf::Rl0" as "object"
+    with
+        id "conf::Rl0"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "delegated"
+                from "Agent number 1"
+                to "Agent number 3"
+
+element "conf::Rl1" as "object"
+    with
+        id "conf::Rl1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "delegated"
+                from "Agent number 4"
+                to "Agent number 6"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "Six elements in each band and eighteen relations (used 4, generated 4, derived 3, attributed 3, associated 2, delegated 2): the rows are centred, each end is one of five places, and the badges stand clear of the boxes, the other lines and each other"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+                item
+                    id "conf::E5"
+                item
+                    id "conf::E6"
+                item
+                    id "conf::T1"
+                item
+                    id "conf::T2"
+                item
+                    id "conf::T3"
+                item
+                    id "conf::T4"
+                item
+                    id "conf::T5"
+                item
+                    id "conf::T6"
+                item
+                    id "conf::A1"
+                item
+                    id "conf::A2"
+                item
+                    id "conf::A3"
+                item
+                    id "conf::A4"
+                item
+                    id "conf::A5"
+                item
+                    id "conf::A6"
+                item
+                    id "conf::Ru0"
+                item
+                    id "conf::Ru1"
+                item
+                    id "conf::Ru2"
+                item
+                    id "conf::Ru3"
+                item
+                    id "conf::Rg0"
+                item
+                    id "conf::Rg1"
+                item
+                    id "conf::Rg2"
+                item
+                    id "conf::Rg3"
+                item
+                    id "conf::Rd0"
+                item
+                    id "conf::Rd1"
+                item
+                    id "conf::Rd2"
+                item
+                    id "conf::Rt0"
+                item
+                    id "conf::Rt1"
+                item
+                    id "conf::Rt2"
+                item
+                    id "conf::Ra0"
+                item
+                    id "conf::Ra1"
+                item
+                    id "conf::Rl0"
+                item
+                    id "conf::Rl1"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"

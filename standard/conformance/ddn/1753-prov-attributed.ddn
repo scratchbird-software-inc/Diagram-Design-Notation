@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Final report"
+        metadata
+            x_prov
+                kind "entity"
+                id "final"
+                note "The version the shops received."
+
+element "conf::A1" as "object"
+    with
+        id "conf::A1"
+        title "Ben Okoye"
+        metadata
+            x_prov
+                kind "agent"
+                id "ben"
+                note "Editor."
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Final report"
+                to "Ben Okoye"
+                role "editor"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "A relation of type attributed goes from an entity to an agent (two bands apart: the line stays clear of the activity row where it can)"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::A1"
+                item
+                    id "conf::R1"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"

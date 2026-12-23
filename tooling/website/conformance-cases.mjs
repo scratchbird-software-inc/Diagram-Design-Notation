@@ -3393,7 +3393,7 @@ cblView('chebtab-dark', 'The two tables under the night theme: the cells, the ma
 const pvE = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'entity', ...x } } } });
 const pvT = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'activity', ...x } } } });
 const pvA = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'agent', ...x } } } });
-const pvR = (id, type, from, to, x = {}, title = '') => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'relation', ...(type ? { type } : {}), from, to, ...x } } } });
+const pvR = (id, type, from, to, x = {}, title = '') => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'relation', ...(type ? { type } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}), ...x } } } });
 const PV_OPT = { prov_record: 'How the quarterly report was made', prov_note: 'What the team wrote down about the April report. Nothing here checks that it happened this way.' };
 const pvView = (slug, title, elements, options = PV_OPT) => add(slug, title, ['rendering-provenance'], { profile: 'prov.record@1', elements, relations: [], view: { projection: { options } } });
 const PV_E = [
@@ -3470,10 +3470,10 @@ pvView('prov-many', 'Six elements in each band and eighteen relations (used 4, g
   ...[0, 1].map(i => pvR('Ra' + i, 'associated', 'Activity number ' + (i * 4 + 1), 'Agent number ' + (i * 2 + 2))),
   ...[0, 1].map(i => pvR('Rl' + i, 'delegated', 'Agent number ' + (i * 3 + 1), 'Agent number ' + (i * 3 + 3))),
 ]);
-pvView('prov-crossing', 'Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (the line keeps to a gap between the activity boxes where one exists, else it passes behind a box), a derived line and a delegated line join boxes with another box between them and pass behind it', [
-  ...PV_E, ...PV_T, ...PV_A,
-  pvR('R1', 'attributed', 'Final report', 'Report builder'), pvR('R2', 'attributed', 'Sales data', 'Ben Okoye'), pvR('R3', 'attributed', 'Cleaned data', 'Ana Silva'),
-  pvR('R4', 'derived', 'Final report', 'Sales data'), pvR('R5', 'delegated', 'Ben Okoye', 'Report builder'), pvR('R6', 'used', 'Review and publish', 'Sales data'), pvR('R7', 'generated', 'Final report', 'Clean the data'),
+pvView('prov-crossing', 'Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (two agents only, so that the agent row is shifted: a line keeps to a gap between the activity boxes where one exists, else it passes behind a box) and a derived line joins two entities with two boxes between them and passes behind them', [
+  ...PV_E, ...PV_T, PV_A[0], PV_A[2],
+  pvR('R1', 'attributed', 'Final report', 'Report builder'), pvR('R2', 'attributed', 'Sales data', 'Ben Okoye'), pvR('R3', 'attributed', 'Draft report', 'Ben Okoye'), pvR('R4', 'attributed', 'Cleaned data', 'Report builder'),
+  pvR('R5', 'derived', 'Final report', 'Sales data'), pvR('R6', 'delegated', 'Ben Okoye', 'Report builder'), pvR('R7', 'used', 'Review and publish', 'Sales data'), pvR('R8', 'generated', 'Final report', 'Clean the data'),
 ]);
 pvView('prov-note-element', 'A note element of the drawing stands to the right of the bands and the table (the widest block sets the position)', [PV_E[1], PV_T[1], PV_A[1], PV_R[3], PV_R[8], el('n1', 'note', 'Reviewed with the shop manager', { app: at(0, 0, 150, 60) })]);
 pvView('prov-dark', 'The record under the night theme: the band, the three box shapes and the corner marker, the lines with their filled heads, the badges, the key and the table keep their contrast', PV_ALL); theme('night');

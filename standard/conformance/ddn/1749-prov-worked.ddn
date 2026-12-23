@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Report"
+        metadata
+            x_prov
+                kind "entity"
+                id "rep"
+
+element "conf::T1" as "object"
+    with
+        id "conf::T1"
+        title "Write"
+        metadata
+            x_prov
+                kind "activity"
+                started "Mon"
+                ended "Tue"
+
+element "conf::A1" as "object"
+    with
+        id "conf::A1"
+        title "Ana"
+        metadata
+            x_prov
+                kind "agent"
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Report"
+                to "Write"
+                time "Tue"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title "Ana wrote it"
+        metadata
+            x_prov
+                kind "relation"
+                type "associated"
+                from "write"
+                to "Ana"
+                role "author"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "The worked example of the chapter: one entity, one activity, one agent and two relations; the band, the three rows, the boxes with their markers, the two lines with their heads and badges, the key, the table and the caption"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::T1"
+                item
+                    id "conf::A1"
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+        projection
+            options
+                prov_record "Demo"
+                prov_note "A short note"
+        background
+            color "#ffffff"

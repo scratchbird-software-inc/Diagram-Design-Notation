@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Draft report"
+        metadata
+            x_prov
+                kind "entity"
+                id "draft"
+                note "Version 1, sent to the editor."
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Write the draft"
+        metadata
+            x_prov
+                kind "activity"
+                id "write"
+                started "2026-04-02"
+                ended "2026-04-03"
+
+element "conf::A2" as "object"
+    with
+        id "conf::A2"
+        title "Ana Silva"
+        metadata
+            x_prov
+                kind "agent"
+                id "ana"
+                note "Data analyst."
+
+element "conf::R4" as "object"
+    with
+        id "conf::R4"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Draft report"
+                to "Write the draft"
+                time "2026-04-03"
+
+element "conf::R9" as "object"
+    with
+        id "conf::R9"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "associated"
+                from "Write the draft"
+                to "Ana Silva"
+                role "author"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the shop manager"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the bands and the table (the widest block sets the position)"
+        selection
+            include
+                item
+                    id "conf::E2"
+                item
+                    id "conf::T2"
+                item
+                    id "conf::A2"
+                item
+                    id "conf::R4"
+                item
+                    id "conf::R9"
+                item
+                    id "conf::n1"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

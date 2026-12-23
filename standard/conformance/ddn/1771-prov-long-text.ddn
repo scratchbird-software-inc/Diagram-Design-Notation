@@ -1,0 +1,92 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_prov
+                kind "entity"
+                id "ent-Antidisestablishmentarianism-0042"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Short"
+        metadata
+            x_prov
+                kind "entity"
+
+element "conf::T1" as "object"
+    with
+        id "conf::T1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_prov
+                kind "activity"
+                id "act-Antidisestablishmentarianism-0007"
+                started "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                ended "Antidisestablishmentarianism-ended-late"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::A1" as "object"
+    with
+        id "conf::A1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_prov
+                kind "agent"
+                id "agt-Antidisestablishmentarianism-0001"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                to "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                role "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+                time "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards on the second shift"
+                note "The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards"
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Short"
+                to "An agent with a very long unmatched name that has to wrap in the table"
+                role "Antidisestablishmentarianism"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "Long text wraps at spaces in every part (record, note, title, id, started, ended and note of the boxes, type, ends, role, time, title and note of a relation) and a word wider than a box widens every box; rows grow and nothing is cut"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::T1"
+                item
+                    id "conf::A1"
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+        projection
+            options
+                prov_record "The pallet, label and till record for the distribution centre, including the card terminals in the shops"
+                prov_note "Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band."
+        background
+            color "#ffffff"
