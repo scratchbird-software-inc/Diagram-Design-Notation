@@ -797,3 +797,745 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 **Linked glossary (added with `term.glossary@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.term.glossary@1.name` and `.summary` ("Glossaire lié", "Verknüpftes Glossar", "Glosario enlazado", "リンク付き用語集" are the drafter's choices; the English name is "Linked glossary"). The strings that carry the number of profiles ("220 bounded profiles", "all 220 adopted profiles") and of conformance cases ("1802 test cases to check against" and the sentence with 1802) changed in all five languages (only the digits); the stamps were refreshed with `language-source.mjs --stamp`. The drawn words (the headings `Terms` and `Broader and narrower`, the column headings, the group words `broader`, `narrower`, `related` and `replaced by`, `Scope:`, `Source:`, `Note:`, `not in this glossary`, `(repeats)`, `none written` and the caption words) are fixed English, the open point of the drawn labels.
 - 2026-12-23: the gallery's third look is now Forest on every card (the Sketch look was not visibly hand drawn). The line about the looks on the home card and gallery (`c.5e80758c`, was `c.e4ee75ca`) was re-translated in fr, de, es and ja ("in forest green": fr "en vert forêt", de "in Waldgrün", es "en verde bosque", ja フォレストグリーン) and re-stamped. The Sketch label (`gallery.look.sketch`) is kept for when a card qualifies again. The other locales (cs, id, it, ko, pl, pt-BR, ru, sv, zh-Hans, zh-Hant) carry no website page text, so none holds this string.
+
+
+**Live home page: editable hero sheet and view switcher (machine drafts; native review pending)**
+- 47 new keys in `website.json` of every language: the editable sheet (`web.home.live.*`), the view switcher (`web.home.views.*`) and the 27 view names (`web.home.views.name.<view id>`, one for each view of `examples/projections/views.ddn`). All written by the drafting assistant in one pass with the per-language glossary and earlier site terms; none has had a native review or a back-translation. The fr, de, es and ja stamps were refreshed with `language-source.mjs --stamp`.
+- Words to check with a native reader: "viewer" (the tool that draws; fr Visualiseur, de Viewer, es visor, ja ビューア, as on the home page), "verifier" (fr vérificateur, de Prüfer, es verificador, ja 検証ツール), "Reset" and the longer accessible name of that button (`web.home.live.reset.label` must contain the visible word), "view" in the sense of one drawing of the shared file (fr vue, de Ansicht, es vista, ja ビュー), the `{number} of {count}` caption order, and the phrase "Try it" (an invitation, not a command). The named methods (Gane–Sarson, Yourdon, Chen, RACI, CRUD, SWOT, SIPOC, Gantt) are kept as the field writes them, with a local word for "chart", "diagram" and "matrix"; ja writes Gane–Sarson as ゲイン＝サーソン and Yourdon as ヨードン, which a reader who knows the field should confirm.
+- Not translated, by design: the title of each view in the caption under the picture and in the tooltip of a tab (it is the file's own title and is shown as the author wrote it), the words drawn inside the pictures (the open point of the drawn labels), and the verifier's message under the sheet (it is the verifier's own English text, quoted as it is).
+- Not claimed: that "wip" (work in progress), which stays as the file writes it, is understood; the line in the Try-it note quotes the file.
+
+*en*
+- `web.home.live.try`: Try it: change a line, such as wip 3 to wip 2. Nothing is saved.
+- `web.home.live.line`: Line {line} of the file
+- `web.home.live.reset`: Reset
+- `web.home.live.reset.label`: Reset the file to the original
+- `web.home.live.loading`: Loading the viewer…
+- `web.home.live.drawing`: Drawing your change…
+- `web.home.live.drawn`: The picture shows your change.
+- `web.home.live.restored`: The original picture is back.
+- `web.home.live.pins`: The numbered marks on the picture are hidden while you edit.
+- `web.home.live.problem`: The verifier found a problem on line {line}:
+- `web.home.live.problem.hidden`: The verifier found a problem on line {line}, which is not shown here:
+- `web.home.live.kept`: The picture still shows your last good version.
+- `web.home.live.failed`: The viewer could not be loaded, so the picture cannot change.
+- `web.home.live.draw`: The viewer could not draw this file:
+- `web.home.views.text`: This one file states the facts once: who does what in a purchasing process. It then draws them in {count} different views. Choose a view to see it.
+- `web.home.views.label`: Views of the same file
+- `web.home.views.keys`: Move between views with the arrow keys. Press Enter to show one.
+- `web.home.views.line`: The line in the file that asks for this view
+- `web.home.views.caption`: View {number} of {count}: {title}
+- `web.home.views.failed`: That picture could not be loaded.
+- `web.home.views.name.flowchart`: Flowchart
+- `web.home.views.name.responsibility_graph`: Responsibility graph
+- `web.home.views.name.raci`: RACI matrix
+- `web.home.views.name.crud`: CRUD matrix
+- `web.home.views.name.dfd_gane`: Data flow (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Data flow (Yourdon)
+- `web.home.views.name.structure`: Classes and interfaces
+- `web.home.views.name.usecases`: Use cases
+- `web.home.views.name.requirements`: Requirements
+- `web.home.views.name.erd`: Entities and fields
+- `web.home.views.name.chen`: Chen diagram
+- `web.home.views.name.chart_bar`: Bar chart
+- `web.home.views.name.chart_line`: Line chart
+- `web.home.views.name.chart_area`: Area chart
+- `web.home.views.name.chart_pie`: Pie chart
+- `web.home.views.name.chart_donut`: Donut chart
+- `web.home.views.name.scatter`: Scatter chart
+- `web.home.views.name.time_series`: Time series
+- `web.home.views.name.record_table`: Records table
+- `web.home.views.name.decision_table`: Decision table
+- `web.home.views.name.gantt`: Schedule (Gantt)
+- `web.home.views.name.schedule_table`: Schedule table
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Service journey
+- `web.home.views.name.matrix_general`: Relationship matrix
+- `web.home.views.name.shape_atlas`: Shape atlas
+
+*fr*
+- `web.home.live.try`: Essayez : changez une ligne, par exemple wip 3 en wip 2. Rien n’est enregistré.
+- `web.home.live.line`: Ligne {line} du fichier
+- `web.home.live.reset`: Réinitialiser
+- `web.home.live.reset.label`: Réinitialiser le fichier d’origine
+- `web.home.live.loading`: Chargement du visualiseur…
+- `web.home.live.drawing`: Dessin de votre modification…
+- `web.home.live.drawn`: L’image montre votre modification.
+- `web.home.live.restored`: L’image d’origine est de retour.
+- `web.home.live.pins`: Les repères numérotés de l’image sont masqués pendant que vous modifiez.
+- `web.home.live.problem`: Le vérificateur a trouvé un problème à la ligne {line} :
+- `web.home.live.problem.hidden`: Le vérificateur a trouvé un problème à la ligne {line}, qui n’est pas montrée ici :
+- `web.home.live.kept`: L’image montre toujours votre dernière bonne version.
+- `web.home.live.failed`: Le visualiseur n’a pas pu être chargé : l’image ne peut donc pas changer.
+- `web.home.live.draw`: Le visualiseur n’a pas pu dessiner ce fichier :
+- `web.home.views.text`: Ce seul fichier énonce les faits une fois : qui fait quoi dans un processus d’achat. Il les dessine ensuite dans {count} vues différentes. Choisissez une vue pour la voir.
+- `web.home.views.label`: Vues du même fichier
+- `web.home.views.keys`: Passez d’une vue à l’autre avec les flèches. Appuyez sur Entrée pour en afficher une.
+- `web.home.views.line`: La ligne du fichier qui demande cette vue
+- `web.home.views.caption`: Vue {number} sur {count} : {title}
+- `web.home.views.failed`: Cette image n’a pas pu être chargée.
+- `web.home.views.name.flowchart`: Organigramme de flux
+- `web.home.views.name.responsibility_graph`: Graphe des responsabilités
+- `web.home.views.name.raci`: Matrice RACI
+- `web.home.views.name.crud`: Matrice CRUD
+- `web.home.views.name.dfd_gane`: Flux de données (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Flux de données (Yourdon)
+- `web.home.views.name.structure`: Classes et interfaces
+- `web.home.views.name.usecases`: Cas d’utilisation
+- `web.home.views.name.requirements`: Exigences
+- `web.home.views.name.erd`: Entités et champs
+- `web.home.views.name.chen`: Diagramme de Chen
+- `web.home.views.name.chart_bar`: Histogramme
+- `web.home.views.name.chart_line`: Courbe
+- `web.home.views.name.chart_area`: Graphique en aires
+- `web.home.views.name.chart_pie`: Graphique en secteurs
+- `web.home.views.name.chart_donut`: Graphique en anneau
+- `web.home.views.name.scatter`: Nuage de points
+- `web.home.views.name.time_series`: Série temporelle
+- `web.home.views.name.record_table`: Tableau d’enregistrements
+- `web.home.views.name.decision_table`: Table de décision
+- `web.home.views.name.gantt`: Calendrier (Gantt)
+- `web.home.views.name.schedule_table`: Tableau du calendrier
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Parcours de service
+- `web.home.views.name.matrix_general`: Matrice de relations
+- `web.home.views.name.shape_atlas`: Atlas de formes
+
+*de*
+- `web.home.live.try`: Probieren Sie es aus: Ändern Sie eine Zeile, zum Beispiel wip 3 in wip 2. Nichts wird gespeichert.
+- `web.home.live.line`: Zeile {line} der Datei
+- `web.home.live.reset`: Zurücksetzen
+- `web.home.live.reset.label`: Zurücksetzen auf die ursprüngliche Datei
+- `web.home.live.loading`: Der Viewer wird geladen …
+- `web.home.live.drawing`: Ihre Änderung wird gezeichnet …
+- `web.home.live.drawn`: Das Bild zeigt Ihre Änderung.
+- `web.home.live.restored`: Das ursprüngliche Bild ist wieder da.
+- `web.home.live.pins`: Die nummerierten Markierungen im Bild sind ausgeblendet, solange Sie bearbeiten.
+- `web.home.live.problem`: Der Prüfer hat in Zeile {line} ein Problem gefunden:
+- `web.home.live.problem.hidden`: Der Prüfer hat in Zeile {line} ein Problem gefunden, die hier nicht gezeigt wird:
+- `web.home.live.kept`: Das Bild zeigt weiterhin Ihre letzte gute Fassung.
+- `web.home.live.failed`: Der Viewer konnte nicht geladen werden, darum kann sich das Bild nicht ändern.
+- `web.home.live.draw`: Der Viewer konnte diese Datei nicht zeichnen:
+- `web.home.views.text`: Diese eine Datei hält die Fakten nur einmal fest: wer in einem Einkaufsprozess was tut. Dann zeichnet sie diese in {count} verschiedenen Ansichten. Wählen Sie eine Ansicht aus, um sie zu sehen.
+- `web.home.views.label`: Ansichten derselben Datei
+- `web.home.views.keys`: Mit den Pfeiltasten wechseln Sie zwischen den Ansichten. Mit der Eingabetaste zeigen Sie eine an.
+- `web.home.views.line`: Die Zeile in der Datei, die diese Ansicht anfordert
+- `web.home.views.caption`: Ansicht {number} von {count}: {title}
+- `web.home.views.failed`: Dieses Bild konnte nicht geladen werden.
+- `web.home.views.name.flowchart`: Flussdiagramm
+- `web.home.views.name.responsibility_graph`: Verantwortungsgraph
+- `web.home.views.name.raci`: RACI-Matrix
+- `web.home.views.name.crud`: CRUD-Matrix
+- `web.home.views.name.dfd_gane`: Datenfluss (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Datenfluss (Yourdon)
+- `web.home.views.name.structure`: Klassen und Schnittstellen
+- `web.home.views.name.usecases`: Anwendungsfälle
+- `web.home.views.name.requirements`: Anforderungen
+- `web.home.views.name.erd`: Entitäten und Felder
+- `web.home.views.name.chen`: Chen-Diagramm
+- `web.home.views.name.chart_bar`: Balkendiagramm
+- `web.home.views.name.chart_line`: Liniendiagramm
+- `web.home.views.name.chart_area`: Flächendiagramm
+- `web.home.views.name.chart_pie`: Kreisdiagramm
+- `web.home.views.name.chart_donut`: Ringdiagramm
+- `web.home.views.name.scatter`: Streudiagramm
+- `web.home.views.name.time_series`: Zeitreihe
+- `web.home.views.name.record_table`: Datensatztabelle
+- `web.home.views.name.decision_table`: Entscheidungstabelle
+- `web.home.views.name.gantt`: Zeitplan (Gantt)
+- `web.home.views.name.schedule_table`: Zeitplantabelle
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Serviceablauf
+- `web.home.views.name.matrix_general`: Beziehungsmatrix
+- `web.home.views.name.shape_atlas`: Formenatlas
+
+*es*
+- `web.home.live.try`: Pruébelo: cambie una línea, por ejemplo wip 3 por wip 2. No se guarda nada.
+- `web.home.live.line`: Línea {line} del archivo
+- `web.home.live.reset`: Restablecer
+- `web.home.live.reset.label`: Restablecer el archivo original
+- `web.home.live.loading`: Cargando el visor…
+- `web.home.live.drawing`: Dibujando su cambio…
+- `web.home.live.drawn`: La imagen muestra su cambio.
+- `web.home.live.restored`: La imagen original ha vuelto.
+- `web.home.live.pins`: Las marcas numeradas de la imagen se ocultan mientras edita.
+- `web.home.live.problem`: El verificador encontró un problema en la línea {line}:
+- `web.home.live.problem.hidden`: El verificador encontró un problema en la línea {line}, que no se muestra aquí:
+- `web.home.live.kept`: La imagen sigue mostrando su última versión correcta.
+- `web.home.live.failed`: No se pudo cargar el visor, así que la imagen no puede cambiar.
+- `web.home.live.draw`: El visor no pudo dibujar este archivo:
+- `web.home.views.text`: Este único archivo expone los hechos una sola vez: quién hace qué en un proceso de compras. Después los dibuja en {count} vistas distintas. Elija una vista para verla.
+- `web.home.views.label`: Vistas del mismo archivo
+- `web.home.views.keys`: Cambie de vista con las teclas de flecha. Pulse Intro para mostrar una.
+- `web.home.views.line`: La línea del archivo que pide esta vista
+- `web.home.views.caption`: Vista {number} de {count}: {title}
+- `web.home.views.failed`: No se pudo cargar esa imagen.
+- `web.home.views.name.flowchart`: Diagrama de flujo
+- `web.home.views.name.responsibility_graph`: Grafo de responsabilidades
+- `web.home.views.name.raci`: Matriz RACI
+- `web.home.views.name.crud`: Matriz CRUD
+- `web.home.views.name.dfd_gane`: Flujo de datos (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Flujo de datos (Yourdon)
+- `web.home.views.name.structure`: Clases e interfaces
+- `web.home.views.name.usecases`: Casos de uso
+- `web.home.views.name.requirements`: Requisitos
+- `web.home.views.name.erd`: Entidades y campos
+- `web.home.views.name.chen`: Diagrama de Chen
+- `web.home.views.name.chart_bar`: Gráfico de barras
+- `web.home.views.name.chart_line`: Gráfico de líneas
+- `web.home.views.name.chart_area`: Gráfico de áreas
+- `web.home.views.name.chart_pie`: Gráfico circular
+- `web.home.views.name.chart_donut`: Gráfico de anillo
+- `web.home.views.name.scatter`: Gráfico de dispersión
+- `web.home.views.name.time_series`: Serie temporal
+- `web.home.views.name.record_table`: Tabla de registros
+- `web.home.views.name.decision_table`: Tabla de decisión
+- `web.home.views.name.gantt`: Calendario (Gantt)
+- `web.home.views.name.schedule_table`: Tabla de calendario
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Recorrido del servicio
+- `web.home.views.name.matrix_general`: Matriz de relaciones
+- `web.home.views.name.shape_atlas`: Atlas de formas
+
+*ja*
+- `web.home.live.try`: 試してみましょう。たとえば wip 3 を wip 2 に変えてみてください。何も保存されません。
+- `web.home.live.line`: ファイルの {line} 行目
+- `web.home.live.reset`: リセット
+- `web.home.live.reset.label`: リセット：元のファイルに戻す
+- `web.home.live.loading`: ビューアを読み込んでいます…
+- `web.home.live.drawing`: 変更を描いています…
+- `web.home.live.drawn`: 図にあなたの変更が表示されています。
+- `web.home.live.restored`: 元の図に戻りました。
+- `web.home.live.pins`: 編集中は、図の番号付きの印を隠します。
+- `web.home.live.problem`: 検証ツールが {line} 行目に問題を見つけました。
+- `web.home.live.problem.hidden`: 検証ツールが {line} 行目に問題を見つけました（ここには表示されていない行です）。
+- `web.home.live.kept`: 図は、直前の問題のない状態のままです。
+- `web.home.live.failed`: ビューアを読み込めなかったため、図は変わりません。
+- `web.home.live.draw`: ビューアはこのファイルを描けませんでした。
+- `web.home.views.text`: このファイル 1 つに、購買プロセスで誰が何をするかという事実を 1 回だけ書きます。そこから {count} 種類のビューを描きます。ビューを選ぶと見られます。
+- `web.home.views.label`: 同じファイルのビュー
+- `web.home.views.keys`: 矢印キーでビューを切り替えます。Enter キーで表示します。
+- `web.home.views.line`: このビューを求めるファイル内の行
+- `web.home.views.caption`: ビュー {number}／{count}：{title}
+- `web.home.views.failed`: その図を読み込めませんでした。
+- `web.home.views.name.flowchart`: フローチャート
+- `web.home.views.name.responsibility_graph`: 責任のグラフ
+- `web.home.views.name.raci`: RACI マトリクス
+- `web.home.views.name.crud`: CRUD マトリクス
+- `web.home.views.name.dfd_gane`: データフロー（ゲイン＝サーソン）
+- `web.home.views.name.dfd_yourdon`: データフロー（ヨードン）
+- `web.home.views.name.structure`: クラスとインターフェース
+- `web.home.views.name.usecases`: ユースケース
+- `web.home.views.name.requirements`: 要件
+- `web.home.views.name.erd`: エンティティとフィールド
+- `web.home.views.name.chen`: チェン図
+- `web.home.views.name.chart_bar`: 棒グラフ
+- `web.home.views.name.chart_line`: 折れ線グラフ
+- `web.home.views.name.chart_area`: 面グラフ
+- `web.home.views.name.chart_pie`: 円グラフ
+- `web.home.views.name.chart_donut`: ドーナツグラフ
+- `web.home.views.name.scatter`: 散布図
+- `web.home.views.name.time_series`: 時系列
+- `web.home.views.name.record_table`: レコード表
+- `web.home.views.name.decision_table`: デシジョンテーブル
+- `web.home.views.name.gantt`: スケジュール（ガント）
+- `web.home.views.name.schedule_table`: スケジュール表
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: サービスの道のり
+- `web.home.views.name.matrix_general`: 関係マトリクス
+- `web.home.views.name.shape_atlas`: 図形アトラス
+
+*it*
+- `web.home.live.try`: Provalo: cambia una riga, per esempio wip 3 in wip 2. Non viene salvato nulla.
+- `web.home.live.line`: Riga {line} del file
+- `web.home.live.reset`: Reimposta
+- `web.home.live.reset.label`: Reimposta il file originale
+- `web.home.live.loading`: Caricamento del visualizzatore…
+- `web.home.live.drawing`: Disegno della tua modifica…
+- `web.home.live.drawn`: L’immagine mostra la tua modifica.
+- `web.home.live.restored`: L’immagine originale è tornata.
+- `web.home.live.pins`: I segni numerati sull’immagine sono nascosti mentre modifichi.
+- `web.home.live.problem`: Il verificatore ha trovato un problema alla riga {line}:
+- `web.home.live.problem.hidden`: Il verificatore ha trovato un problema alla riga {line}, che qui non è mostrata:
+- `web.home.live.kept`: L’immagine mostra ancora la tua ultima versione corretta.
+- `web.home.live.failed`: Non è stato possibile caricare il visualizzatore, quindi l’immagine non può cambiare.
+- `web.home.live.draw`: Il visualizzatore non è riuscito a disegnare questo file:
+- `web.home.views.text`: Questo unico file dichiara i fatti una volta sola: chi fa che cosa in un processo di acquisto. Poi li disegna in {count} viste diverse. Scegli una vista per vederla.
+- `web.home.views.label`: Viste dello stesso file
+- `web.home.views.keys`: Passa da una vista all’altra con le frecce. Premi Invio per mostrarne una.
+- `web.home.views.line`: La riga del file che richiede questa vista
+- `web.home.views.caption`: Vista {number} di {count}: {title}
+- `web.home.views.failed`: Non è stato possibile caricare quell’immagine.
+- `web.home.views.name.flowchart`: Diagramma di flusso
+- `web.home.views.name.responsibility_graph`: Grafo delle responsabilità
+- `web.home.views.name.raci`: Matrice RACI
+- `web.home.views.name.crud`: Matrice CRUD
+- `web.home.views.name.dfd_gane`: Flusso di dati (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Flusso di dati (Yourdon)
+- `web.home.views.name.structure`: Classi e interfacce
+- `web.home.views.name.usecases`: Casi d’uso
+- `web.home.views.name.requirements`: Requisiti
+- `web.home.views.name.erd`: Entità e campi
+- `web.home.views.name.chen`: Diagramma di Chen
+- `web.home.views.name.chart_bar`: Grafico a barre
+- `web.home.views.name.chart_line`: Grafico a linee
+- `web.home.views.name.chart_area`: Grafico ad aree
+- `web.home.views.name.chart_pie`: Grafico a torta
+- `web.home.views.name.chart_donut`: Grafico ad anello
+- `web.home.views.name.scatter`: Grafico a dispersione
+- `web.home.views.name.time_series`: Serie temporale
+- `web.home.views.name.record_table`: Tabella dei record
+- `web.home.views.name.decision_table`: Tabella decisionale
+- `web.home.views.name.gantt`: Pianificazione (Gantt)
+- `web.home.views.name.schedule_table`: Tabella della pianificazione
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Percorso del servizio
+- `web.home.views.name.matrix_general`: Matrice delle relazioni
+- `web.home.views.name.shape_atlas`: Atlante delle forme
+
+*pt-BR*
+- `web.home.live.try`: Experimente: mude uma linha, por exemplo wip 3 para wip 2. Nada é salvo.
+- `web.home.live.line`: Linha {line} do arquivo
+- `web.home.live.reset`: Redefinir
+- `web.home.live.reset.label`: Redefinir para o arquivo original
+- `web.home.live.loading`: Carregando o visualizador…
+- `web.home.live.drawing`: Desenhando a sua mudança…
+- `web.home.live.drawn`: A imagem mostra a sua mudança.
+- `web.home.live.restored`: A imagem original voltou.
+- `web.home.live.pins`: As marcas numeradas da imagem ficam ocultas enquanto você edita.
+- `web.home.live.problem`: O verificador encontrou um problema na linha {line}:
+- `web.home.live.problem.hidden`: O verificador encontrou um problema na linha {line}, que não aparece aqui:
+- `web.home.live.kept`: A imagem ainda mostra a sua última versão correta.
+- `web.home.live.failed`: Não foi possível carregar o visualizador, então a imagem não pode mudar.
+- `web.home.live.draw`: O visualizador não conseguiu desenhar este arquivo:
+- `web.home.views.text`: Este único arquivo declara os fatos uma só vez: quem faz o quê em um processo de compras. Depois ele os desenha em {count} visualizações diferentes. Escolha uma visualização para vê-la.
+- `web.home.views.label`: Visualizações do mesmo arquivo
+- `web.home.views.keys`: Use as setas para passar de uma visualização à outra. Pressione Enter para mostrar uma.
+- `web.home.views.line`: A linha do arquivo que pede esta visualização
+- `web.home.views.caption`: Visualização {number} de {count}: {title}
+- `web.home.views.failed`: Não foi possível carregar essa imagem.
+- `web.home.views.name.flowchart`: Fluxograma
+- `web.home.views.name.responsibility_graph`: Grafo de responsabilidades
+- `web.home.views.name.raci`: Matriz RACI
+- `web.home.views.name.crud`: Matriz CRUD
+- `web.home.views.name.dfd_gane`: Fluxo de dados (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Fluxo de dados (Yourdon)
+- `web.home.views.name.structure`: Classes e interfaces
+- `web.home.views.name.usecases`: Casos de uso
+- `web.home.views.name.requirements`: Requisitos
+- `web.home.views.name.erd`: Entidades e campos
+- `web.home.views.name.chen`: Diagrama de Chen
+- `web.home.views.name.chart_bar`: Gráfico de barras
+- `web.home.views.name.chart_line`: Gráfico de linhas
+- `web.home.views.name.chart_area`: Gráfico de área
+- `web.home.views.name.chart_pie`: Gráfico de pizza
+- `web.home.views.name.chart_donut`: Gráfico de rosca
+- `web.home.views.name.scatter`: Gráfico de dispersão
+- `web.home.views.name.time_series`: Série temporal
+- `web.home.views.name.record_table`: Tabela de registros
+- `web.home.views.name.decision_table`: Tabela de decisão
+- `web.home.views.name.gantt`: Cronograma (Gantt)
+- `web.home.views.name.schedule_table`: Tabela do cronograma
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Jornada do serviço
+- `web.home.views.name.matrix_general`: Matriz de relações
+- `web.home.views.name.shape_atlas`: Atlas de formas
+
+*ru*
+- `web.home.live.try`: Попробуйте: измените строку, например wip 3 на wip 2. Ничего не сохраняется.
+- `web.home.live.line`: Строка {line} файла
+- `web.home.live.reset`: Сбросить
+- `web.home.live.reset.label`: Сбросить до исходного файла
+- `web.home.live.loading`: Загрузка средства просмотра…
+- `web.home.live.drawing`: Рисуем ваше изменение…
+- `web.home.live.drawn`: На картинке видно ваше изменение.
+- `web.home.live.restored`: Исходная картинка снова на месте.
+- `web.home.live.pins`: Пока вы правите, номера-метки на картинке скрыты.
+- `web.home.live.problem`: Средство проверки нашло проблему в строке {line}:
+- `web.home.live.problem.hidden`: Средство проверки нашло проблему в строке {line}, которая здесь не показана:
+- `web.home.live.kept`: На картинке по-прежнему ваша последняя удачная версия.
+- `web.home.live.failed`: Не удалось загрузить средство просмотра, поэтому картинка не меняется.
+- `web.home.live.draw`: Средство просмотра не смогло нарисовать этот файл:
+- `web.home.views.text`: В этом одном файле факты записаны один раз: кто что делает в процессе закупок. Затем он рисует их в {count} разных видах. Выберите вид, чтобы увидеть его.
+- `web.home.views.label`: Виды одного и того же файла
+- `web.home.views.keys`: Переходите между видами стрелками. Нажмите Enter, чтобы показать вид.
+- `web.home.views.line`: Строка файла, которая запрашивает этот вид
+- `web.home.views.caption`: Вид {number} из {count}: {title}
+- `web.home.views.failed`: Не удалось загрузить эту картинку.
+- `web.home.views.name.flowchart`: Блок-схема
+- `web.home.views.name.responsibility_graph`: Граф ответственности
+- `web.home.views.name.raci`: Матрица RACI
+- `web.home.views.name.crud`: Матрица CRUD
+- `web.home.views.name.dfd_gane`: Поток данных (Гейн–Сарсон)
+- `web.home.views.name.dfd_yourdon`: Поток данных (Йордон)
+- `web.home.views.name.structure`: Классы и интерфейсы
+- `web.home.views.name.usecases`: Варианты использования
+- `web.home.views.name.requirements`: Требования
+- `web.home.views.name.erd`: Сущности и поля
+- `web.home.views.name.chen`: Диаграмма Чена
+- `web.home.views.name.chart_bar`: Столбчатая диаграмма
+- `web.home.views.name.chart_line`: Линейный график
+- `web.home.views.name.chart_area`: Диаграмма с областями
+- `web.home.views.name.chart_pie`: Круговая диаграмма
+- `web.home.views.name.chart_donut`: Кольцевая диаграмма
+- `web.home.views.name.scatter`: Точечная диаграмма
+- `web.home.views.name.time_series`: Временной ряд
+- `web.home.views.name.record_table`: Таблица записей
+- `web.home.views.name.decision_table`: Таблица решений
+- `web.home.views.name.gantt`: График работ (Гант)
+- `web.home.views.name.schedule_table`: Таблица графика
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Путь клиента
+- `web.home.views.name.matrix_general`: Матрица связей
+- `web.home.views.name.shape_atlas`: Атлас форм
+
+*sv*
+- `web.home.live.try`: Prova själv: ändra en rad, till exempel wip 3 till wip 2. Ingenting sparas.
+- `web.home.live.line`: Rad {line} i filen
+- `web.home.live.reset`: Återställ
+- `web.home.live.reset.label`: Återställ till den ursprungliga filen
+- `web.home.live.loading`: Läser in visaren…
+- `web.home.live.drawing`: Ritar din ändring…
+- `web.home.live.drawn`: Bilden visar din ändring.
+- `web.home.live.restored`: Den ursprungliga bilden är tillbaka.
+- `web.home.live.pins`: De numrerade markeringarna på bilden är dolda medan du redigerar.
+- `web.home.live.problem`: Verifieraren hittade ett problem på rad {line}:
+- `web.home.live.problem.hidden`: Verifieraren hittade ett problem på rad {line}, som inte visas här:
+- `web.home.live.kept`: Bilden visar fortfarande din senaste fungerande version.
+- `web.home.live.failed`: Visaren kunde inte läsas in, så bilden kan inte ändras.
+- `web.home.live.draw`: Visaren kunde inte rita den här filen:
+- `web.home.views.text`: Den här enda filen anger fakta en gång: vem som gör vad i en inköpsprocess. Sedan ritar den upp dem i {count} olika vyer. Välj en vy för att se den.
+- `web.home.views.label`: Vyer av samma fil
+- `web.home.views.keys`: Byt vy med piltangenterna. Tryck på Retur för att visa en.
+- `web.home.views.line`: Raden i filen som ber om den här vyn
+- `web.home.views.caption`: Vy {number} av {count}: {title}
+- `web.home.views.failed`: Den bilden kunde inte läsas in.
+- `web.home.views.name.flowchart`: Flödesschema
+- `web.home.views.name.responsibility_graph`: Ansvarsgraf
+- `web.home.views.name.raci`: RACI-matris
+- `web.home.views.name.crud`: CRUD-matris
+- `web.home.views.name.dfd_gane`: Dataflöde (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Dataflöde (Yourdon)
+- `web.home.views.name.structure`: Klasser och gränssnitt
+- `web.home.views.name.usecases`: Användningsfall
+- `web.home.views.name.requirements`: Krav
+- `web.home.views.name.erd`: Entiteter och fält
+- `web.home.views.name.chen`: Chen-diagram
+- `web.home.views.name.chart_bar`: Stapeldiagram
+- `web.home.views.name.chart_line`: Linjediagram
+- `web.home.views.name.chart_area`: Ytdiagram
+- `web.home.views.name.chart_pie`: Cirkeldiagram
+- `web.home.views.name.chart_donut`: Ringdiagram
+- `web.home.views.name.scatter`: Spridningsdiagram
+- `web.home.views.name.time_series`: Tidsserie
+- `web.home.views.name.record_table`: Posttabell
+- `web.home.views.name.decision_table`: Beslutstabell
+- `web.home.views.name.gantt`: Tidsplan (Gantt)
+- `web.home.views.name.schedule_table`: Tidsplanstabell
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Tjänsteresa
+- `web.home.views.name.matrix_general`: Relationsmatris
+- `web.home.views.name.shape_atlas`: Formatlas
+
+*pl*
+- `web.home.live.try`: Wypróbuj: zmień wiersz, na przykład wip 3 na wip 2. Nic nie jest zapisywane.
+- `web.home.live.line`: Wiersz {line} pliku
+- `web.home.live.reset`: Resetuj
+- `web.home.live.reset.label`: Resetuj do oryginalnego pliku
+- `web.home.live.loading`: Wczytywanie przeglądarki…
+- `web.home.live.drawing`: Rysowanie Twojej zmiany…
+- `web.home.live.drawn`: Obraz pokazuje Twoją zmianę.
+- `web.home.live.restored`: Oryginalny obraz wrócił.
+- `web.home.live.pins`: Ponumerowane znaczniki na obrazie są ukryte, dopóki edytujesz.
+- `web.home.live.problem`: Weryfikator znalazł problem w wierszu {line}:
+- `web.home.live.problem.hidden`: Weryfikator znalazł problem w wierszu {line}, którego tu nie widać:
+- `web.home.live.kept`: Obraz nadal pokazuje ostatnią poprawną wersję.
+- `web.home.live.failed`: Nie udało się wczytać przeglądarki, więc obraz nie może się zmienić.
+- `web.home.live.draw`: Przeglądarka nie mogła narysować tego pliku:
+- `web.home.views.text`: Ten jeden plik podaje fakty tylko raz: kto co robi w procesie zakupów. Potem rysuje je w {count} różnych widokach. Wybierz widok, aby go zobaczyć.
+- `web.home.views.label`: Widoki tego samego pliku
+- `web.home.views.keys`: Przechodź między widokami strzałkami. Naciśnij Enter, aby pokazać widok.
+- `web.home.views.line`: Wiersz pliku, który prosi o ten widok
+- `web.home.views.caption`: Widok {number} z {count}: {title}
+- `web.home.views.failed`: Nie udało się wczytać tego obrazu.
+- `web.home.views.name.flowchart`: Schemat blokowy
+- `web.home.views.name.responsibility_graph`: Graf odpowiedzialności
+- `web.home.views.name.raci`: Macierz RACI
+- `web.home.views.name.crud`: Macierz CRUD
+- `web.home.views.name.dfd_gane`: Przepływ danych (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Przepływ danych (Yourdon)
+- `web.home.views.name.structure`: Klasy i interfejsy
+- `web.home.views.name.usecases`: Przypadki użycia
+- `web.home.views.name.requirements`: Wymagania
+- `web.home.views.name.erd`: Encje i pola
+- `web.home.views.name.chen`: Diagram Chena
+- `web.home.views.name.chart_bar`: Wykres słupkowy
+- `web.home.views.name.chart_line`: Wykres liniowy
+- `web.home.views.name.chart_area`: Wykres warstwowy
+- `web.home.views.name.chart_pie`: Wykres kołowy
+- `web.home.views.name.chart_donut`: Wykres pierścieniowy
+- `web.home.views.name.scatter`: Wykres punktowy
+- `web.home.views.name.time_series`: Szereg czasowy
+- `web.home.views.name.record_table`: Tabela rekordów
+- `web.home.views.name.decision_table`: Tabela decyzyjna
+- `web.home.views.name.gantt`: Harmonogram (Gantt)
+- `web.home.views.name.schedule_table`: Tabela harmonogramu
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Ścieżka usługi
+- `web.home.views.name.matrix_general`: Macierz relacji
+- `web.home.views.name.shape_atlas`: Atlas kształtów
+
+*cs*
+- `web.home.live.try`: Zkuste to: změňte řádek, například wip 3 na wip 2. Nic se neukládá.
+- `web.home.live.line`: Řádek {line} souboru
+- `web.home.live.reset`: Obnovit
+- `web.home.live.reset.label`: Obnovit původní soubor
+- `web.home.live.loading`: Načítání prohlížeče…
+- `web.home.live.drawing`: Kreslení vaší změny…
+- `web.home.live.drawn`: Obrázek ukazuje vaši změnu.
+- `web.home.live.restored`: Původní obrázek je zpět.
+- `web.home.live.pins`: Číslované značky v obrázku jsou při úpravách skryté.
+- `web.home.live.problem`: Ověřovač našel problém na řádku {line}:
+- `web.home.live.problem.hidden`: Ověřovač našel problém na řádku {line}, který se zde nezobrazuje:
+- `web.home.live.kept`: Obrázek stále ukazuje vaši poslední dobrou verzi.
+- `web.home.live.failed`: Prohlížeč se nepodařilo načíst, takže se obrázek nemůže změnit.
+- `web.home.live.draw`: Prohlížeč tento soubor nedokázal nakreslit:
+- `web.home.views.text`: Tento jediný soubor uvádí fakta jen jednou: kdo co dělá v nákupním procesu. Pak je vykreslí v {count} různých pohledech. Vyberte pohled, abyste ho viděli.
+- `web.home.views.label`: Pohledy téhož souboru
+- `web.home.views.keys`: Mezi pohledy se pohybujte šipkami. Klávesou Enter jeden zobrazíte.
+- `web.home.views.line`: Řádek v souboru, který o tento pohled žádá
+- `web.home.views.caption`: Pohled {number} z {count}: {title}
+- `web.home.views.failed`: Tento obrázek se nepodařilo načíst.
+- `web.home.views.name.flowchart`: Vývojový diagram
+- `web.home.views.name.responsibility_graph`: Graf odpovědností
+- `web.home.views.name.raci`: Matice RACI
+- `web.home.views.name.crud`: Matice CRUD
+- `web.home.views.name.dfd_gane`: Tok dat (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Tok dat (Yourdon)
+- `web.home.views.name.structure`: Třídy a rozhraní
+- `web.home.views.name.usecases`: Případy užití
+- `web.home.views.name.requirements`: Požadavky
+- `web.home.views.name.erd`: Entity a pole
+- `web.home.views.name.chen`: Chenův diagram
+- `web.home.views.name.chart_bar`: Sloupcový graf
+- `web.home.views.name.chart_line`: Spojnicový graf
+- `web.home.views.name.chart_area`: Plošný graf
+- `web.home.views.name.chart_pie`: Výsečový graf
+- `web.home.views.name.chart_donut`: Prstencový graf
+- `web.home.views.name.scatter`: Bodový graf
+- `web.home.views.name.time_series`: Časová řada
+- `web.home.views.name.record_table`: Tabulka záznamů
+- `web.home.views.name.decision_table`: Rozhodovací tabulka
+- `web.home.views.name.gantt`: Harmonogram (Gantt)
+- `web.home.views.name.schedule_table`: Tabulka harmonogramu
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Cesta službou
+- `web.home.views.name.matrix_general`: Matice vztahů
+- `web.home.views.name.shape_atlas`: Atlas tvarů
+
+*id*
+- `web.home.live.try`: Coba sendiri: ubah satu baris, misalnya wip 3 menjadi wip 2. Tidak ada yang disimpan.
+- `web.home.live.line`: Baris {line} dari berkas
+- `web.home.live.reset`: Atur ulang
+- `web.home.live.reset.label`: Atur ulang ke berkas asli
+- `web.home.live.loading`: Memuat penampil…
+- `web.home.live.drawing`: Menggambar perubahan Anda…
+- `web.home.live.drawn`: Gambar menampilkan perubahan Anda.
+- `web.home.live.restored`: Gambar asli sudah kembali.
+- `web.home.live.pins`: Tanda bernomor pada gambar disembunyikan selama Anda mengedit.
+- `web.home.live.problem`: Pemverifikasi menemukan masalah di baris {line}:
+- `web.home.live.problem.hidden`: Pemverifikasi menemukan masalah di baris {line}, yang tidak ditampilkan di sini:
+- `web.home.live.kept`: Gambar masih menampilkan versi terakhir Anda yang baik.
+- `web.home.live.failed`: Penampil tidak dapat dimuat, jadi gambar tidak bisa berubah.
+- `web.home.live.draw`: Penampil tidak dapat menggambar berkas ini:
+- `web.home.views.text`: Satu berkas ini menyatakan fakta sekali saja: siapa melakukan apa dalam proses pembelian. Lalu berkas itu menggambarnya dalam {count} tampilan berbeda. Pilih satu tampilan untuk melihatnya.
+- `web.home.views.label`: Tampilan dari berkas yang sama
+- `web.home.views.keys`: Pindah antartampilan dengan tombol panah. Tekan Enter untuk menampilkannya.
+- `web.home.views.line`: Baris dalam berkas yang meminta tampilan ini
+- `web.home.views.caption`: Tampilan {number} dari {count}: {title}
+- `web.home.views.failed`: Gambar itu tidak dapat dimuat.
+- `web.home.views.name.flowchart`: Diagram alir
+- `web.home.views.name.responsibility_graph`: Grafik tanggung jawab
+- `web.home.views.name.raci`: Matriks RACI
+- `web.home.views.name.crud`: Matriks CRUD
+- `web.home.views.name.dfd_gane`: Aliran data (Gane–Sarson)
+- `web.home.views.name.dfd_yourdon`: Aliran data (Yourdon)
+- `web.home.views.name.structure`: Kelas dan antarmuka
+- `web.home.views.name.usecases`: Kasus penggunaan
+- `web.home.views.name.requirements`: Kebutuhan
+- `web.home.views.name.erd`: Entitas dan kolom
+- `web.home.views.name.chen`: Diagram Chen
+- `web.home.views.name.chart_bar`: Diagram batang
+- `web.home.views.name.chart_line`: Diagram garis
+- `web.home.views.name.chart_area`: Diagram area
+- `web.home.views.name.chart_pie`: Diagram lingkaran
+- `web.home.views.name.chart_donut`: Diagram donat
+- `web.home.views.name.scatter`: Diagram sebar
+- `web.home.views.name.time_series`: Deret waktu
+- `web.home.views.name.record_table`: Tabel catatan
+- `web.home.views.name.decision_table`: Tabel keputusan
+- `web.home.views.name.gantt`: Jadwal (Gantt)
+- `web.home.views.name.schedule_table`: Tabel jadwal
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: Perjalanan layanan
+- `web.home.views.name.matrix_general`: Matriks hubungan
+- `web.home.views.name.shape_atlas`: Atlas bentuk
+
+*ko*
+- `web.home.live.try`: 직접 해 보세요. 한 줄을 바꿔 보세요. 예를 들어 wip 3을 wip 2로 바꿉니다. 아무것도 저장되지 않습니다.
+- `web.home.live.line`: 파일의 {line}번째 줄
+- `web.home.live.reset`: 초기화
+- `web.home.live.reset.label`: 초기화: 원래 파일로 되돌리기
+- `web.home.live.loading`: 뷰어를 불러오는 중…
+- `web.home.live.drawing`: 변경한 내용을 그리는 중…
+- `web.home.live.drawn`: 그림에 변경한 내용이 나타납니다.
+- `web.home.live.restored`: 원래 그림으로 돌아왔습니다.
+- `web.home.live.pins`: 편집하는 동안 그림의 번호 표시는 숨겨집니다.
+- `web.home.live.problem`: 검증기가 {line}번째 줄에서 문제를 찾았습니다.
+- `web.home.live.problem.hidden`: 검증기가 {line}번째 줄에서 문제를 찾았습니다. 이 줄은 여기에 표시되지 않습니다.
+- `web.home.live.kept`: 그림에는 마지막으로 문제없던 버전이 그대로 보입니다.
+- `web.home.live.failed`: 뷰어를 불러오지 못해서 그림을 바꿀 수 없습니다.
+- `web.home.live.draw`: 뷰어가 이 파일을 그리지 못했습니다.
+- `web.home.views.text`: 이 파일 하나에 구매 과정에서 누가 무엇을 하는지를 한 번만 적습니다. 그런 다음 {count}가지 서로 다른 뷰로 그립니다. 뷰를 고르면 볼 수 있습니다.
+- `web.home.views.label`: 같은 파일의 뷰
+- `web.home.views.keys`: 화살표 키로 뷰 사이를 이동합니다. Enter 키를 누르면 표시됩니다.
+- `web.home.views.line`: 이 뷰를 요청하는 파일 속 줄
+- `web.home.views.caption`: 뷰 {number}/{count}: {title}
+- `web.home.views.failed`: 그 그림을 불러오지 못했습니다.
+- `web.home.views.name.flowchart`: 순서도
+- `web.home.views.name.responsibility_graph`: 책임 그래프
+- `web.home.views.name.raci`: RACI 매트릭스
+- `web.home.views.name.crud`: CRUD 매트릭스
+- `web.home.views.name.dfd_gane`: 데이터 흐름(게인–사슨)
+- `web.home.views.name.dfd_yourdon`: 데이터 흐름(요던)
+- `web.home.views.name.structure`: 클래스와 인터페이스
+- `web.home.views.name.usecases`: 유스케이스
+- `web.home.views.name.requirements`: 요구 사항
+- `web.home.views.name.erd`: 엔터티와 필드
+- `web.home.views.name.chen`: 첸 다이어그램
+- `web.home.views.name.chart_bar`: 막대 차트
+- `web.home.views.name.chart_line`: 선 차트
+- `web.home.views.name.chart_area`: 영역 차트
+- `web.home.views.name.chart_pie`: 원형 차트
+- `web.home.views.name.chart_donut`: 도넛 차트
+- `web.home.views.name.scatter`: 산점도
+- `web.home.views.name.time_series`: 시계열
+- `web.home.views.name.record_table`: 레코드 표
+- `web.home.views.name.decision_table`: 의사결정 표
+- `web.home.views.name.gantt`: 일정(간트)
+- `web.home.views.name.schedule_table`: 일정 표
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: 서비스 여정
+- `web.home.views.name.matrix_general`: 관계 매트릭스
+- `web.home.views.name.shape_atlas`: 도형 아틀라스
+
+*zh-Hans*
+- `web.home.live.try`: 试一试：改一行，比如把 wip 3 改成 wip 2。什么都不会被保存。
+- `web.home.live.line`: 文件第 {line} 行
+- `web.home.live.reset`: 重置
+- `web.home.live.reset.label`: 重置为原来的文件
+- `web.home.live.loading`: 正在加载查看器…
+- `web.home.live.drawing`: 正在画出你的改动…
+- `web.home.live.drawn`: 图片显示了你的改动。
+- `web.home.live.restored`: 原来的图片回来了。
+- `web.home.live.pins`: 编辑时，图片上的编号标记会隐藏。
+- `web.home.live.problem`: 验证器在第 {line} 行发现了问题：
+- `web.home.live.problem.hidden`: 验证器在第 {line} 行发现了问题，该行没有显示在这里：
+- `web.home.live.kept`: 图片仍显示你最近一次没问题的版本。
+- `web.home.live.failed`: 查看器无法加载，所以图片不能改变。
+- `web.home.live.draw`: 查看器无法画出这个文件：
+- `web.home.views.text`: 这一个文件只写一次事实：采购流程中谁做什么。然后它用 {count} 种不同的视图画出来。选一个视图就能看到它。
+- `web.home.views.label`: 同一个文件的视图
+- `web.home.views.keys`: 用方向键在视图之间移动。按回车键显示一个。
+- `web.home.views.line`: 文件中要求这个视图的那一行
+- `web.home.views.caption`: 第 {number} 个视图，共 {count} 个：{title}
+- `web.home.views.failed`: 无法加载那张图片。
+- `web.home.views.name.flowchart`: 流程图
+- `web.home.views.name.responsibility_graph`: 职责图
+- `web.home.views.name.raci`: RACI 矩阵
+- `web.home.views.name.crud`: CRUD 矩阵
+- `web.home.views.name.dfd_gane`: 数据流（Gane–Sarson）
+- `web.home.views.name.dfd_yourdon`: 数据流（Yourdon）
+- `web.home.views.name.structure`: 类与接口
+- `web.home.views.name.usecases`: 用例
+- `web.home.views.name.requirements`: 需求
+- `web.home.views.name.erd`: 实体与字段
+- `web.home.views.name.chen`: 陈氏图
+- `web.home.views.name.chart_bar`: 条形图
+- `web.home.views.name.chart_line`: 折线图
+- `web.home.views.name.chart_area`: 面积图
+- `web.home.views.name.chart_pie`: 饼图
+- `web.home.views.name.chart_donut`: 环形图
+- `web.home.views.name.scatter`: 散点图
+- `web.home.views.name.time_series`: 时间序列
+- `web.home.views.name.record_table`: 记录表
+- `web.home.views.name.decision_table`: 决策表
+- `web.home.views.name.gantt`: 进度（甘特图）
+- `web.home.views.name.schedule_table`: 进度表
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: 服务旅程
+- `web.home.views.name.matrix_general`: 关系矩阵
+- `web.home.views.name.shape_atlas`: 形状图集
+
+*zh-Hant*
+- `web.home.live.try`: 試一試：改一行，例如把 wip 3 改成 wip 2。什麼都不會被儲存。
+- `web.home.live.line`: 檔案第 {line} 行
+- `web.home.live.reset`: 重設
+- `web.home.live.reset.label`: 重設為原來的檔案
+- `web.home.live.loading`: 正在載入檢視器…
+- `web.home.live.drawing`: 正在畫出你的修改…
+- `web.home.live.drawn`: 圖片顯示了你的修改。
+- `web.home.live.restored`: 原來的圖片回來了。
+- `web.home.live.pins`: 編輯時，圖片上的編號標記會隱藏。
+- `web.home.live.problem`: 驗證器在第 {line} 行發現了問題：
+- `web.home.live.problem.hidden`: 驗證器在第 {line} 行發現了問題，該行沒有顯示在這裡：
+- `web.home.live.kept`: 圖片仍顯示你最近一次沒問題的版本。
+- `web.home.live.failed`: 檢視器無法載入，所以圖片不能改變。
+- `web.home.live.draw`: 檢視器無法畫出這個檔案：
+- `web.home.views.text`: 這一個檔案只寫一次事實：採購流程中誰做什麼。然後它用 {count} 種不同的檢視畫出來。選一個檢視就能看到它。
+- `web.home.views.label`: 同一個檔案的檢視
+- `web.home.views.keys`: 用方向鍵在檢視之間移動。按 Enter 鍵顯示一個。
+- `web.home.views.line`: 檔案中要求這個檢視的那一行
+- `web.home.views.caption`: 第 {number} 個檢視，共 {count} 個：{title}
+- `web.home.views.failed`: 無法載入那張圖片。
+- `web.home.views.name.flowchart`: 流程圖
+- `web.home.views.name.responsibility_graph`: 職責圖
+- `web.home.views.name.raci`: RACI 矩陣
+- `web.home.views.name.crud`: CRUD 矩陣
+- `web.home.views.name.dfd_gane`: 資料流（Gane–Sarson）
+- `web.home.views.name.dfd_yourdon`: 資料流（Yourdon）
+- `web.home.views.name.structure`: 類別與介面
+- `web.home.views.name.usecases`: 使用案例
+- `web.home.views.name.requirements`: 需求
+- `web.home.views.name.erd`: 實體與欄位
+- `web.home.views.name.chen`: 陳氏圖
+- `web.home.views.name.chart_bar`: 長條圖
+- `web.home.views.name.chart_line`: 折線圖
+- `web.home.views.name.chart_area`: 面積圖
+- `web.home.views.name.chart_pie`: 圓餅圖
+- `web.home.views.name.chart_donut`: 環圈圖
+- `web.home.views.name.scatter`: 散佈圖
+- `web.home.views.name.time_series`: 時間序列
+- `web.home.views.name.record_table`: 記錄表
+- `web.home.views.name.decision_table`: 決策表
+- `web.home.views.name.gantt`: 進度（甘特圖）
+- `web.home.views.name.schedule_table`: 進度表
+- `web.home.views.name.swot`: SWOT
+- `web.home.views.name.sipoc`: SIPOC
+- `web.home.views.name.journey`: 服務旅程
+- `web.home.views.name.matrix_general`: 關係矩陣
+- `web.home.views.name.shape_atlas`: 形狀圖集
