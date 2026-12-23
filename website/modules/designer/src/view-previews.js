@@ -123,6 +123,7 @@ const profiles = {
     'rbac.record@1': ['rbac'],
     'runlin.record@1': ['runlin'],
     'prov.record@1': ['prov'],
+    'term.glossary@1': ['term'],
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
@@ -869,6 +870,11 @@ function preview(document, example) {
             [4, 30, 56].forEach((x, k) => rect(x, 28, 18, 9, colours[(k + 1) % 4], 3));
             [4, 22, 40, 58].forEach((x, k) => rect(x, 48, 16, 10, muted, k % 2 ? 3 : 1));
             [14, 39, 31].forEach((x, k) => rect(x, [22, 32, 52][k], 2, 2, colours[2], 1));
+            break;
+        }
+        case 'term': {
+            rect(2, 2, 78, 8, colours[1], 2);
+            [14, 26, 38, 50].forEach((y, k) => { rect(2, y, 10, 8, colours[3], 1); rect(14, y, 16, 8, muted, 1); rect(34, y, 22, 8, muted, 1); rect(60, y, 8, 8, colours[(k + 1) % 4], 3); rect(70, y + 2, 10, 4, k === 2 ? colours[2] : muted, 1); });
             break;
         }
         case 'val': {
