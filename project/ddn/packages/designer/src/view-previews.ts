@@ -514,7 +514,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             break;
         }
         case 'prov': {
-            rect(2,2,78,8,colours[1]!,2);[8,38,60].forEach(x=>rect(x,14,14,8,muted,1));[4,30,56].forEach((x,k)=>rect(x,28,18,9,colours[(k+1)%4]!,3));[4,22,40,58].forEach((x,k)=>rect(x,48,16,10,muted,k%2?3:1));[[14,22],[39,32],[13,52],[31,52],[49,52]].forEach(([x,y],k)=>rect(x,y,2,2,colours[2]!,1));
+            rect(2,2,78,8,colours[1]!,2);[8,38,60].forEach(x=>rect(x,14,14,8,muted,1));[4,30,56].forEach((x,k)=>rect(x,28,18,9,colours[(k+1)%4]!,3));[4,22,40,58].forEach((x,k)=>rect(x,48,16,10,muted,k%2?3:1));[14,39,31].forEach((x,k)=>rect(x,[22,32,52][k]!,2,2,colours[2]!,1));
             break;
         }
         case 'val': {
