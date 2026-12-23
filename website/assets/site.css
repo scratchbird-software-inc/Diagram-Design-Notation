@@ -92,9 +92,13 @@ main,.site-main{max-width:1440px;margin:auto;padding:2.2rem 2rem 4rem;overflow-w
 .page-title{margin:0 0 .6rem;font-weight:300;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
 .lede{color:var(--muted);margin:0 0 1.8rem;max-width:62ch;font-size:1.15rem;line-height:1.6}
 .eyebrow{margin:0 0 .5rem;font-size:.9rem;color:var(--muted)}
-h1,h2,h3{font-weight:300}
-h2{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;letter-spacing:-.01em;margin:2.6rem 0 .8rem}
-h3{font-size:1.15rem;font-weight:600;line-height:1.3;margin:1.5rem 0 .5rem}
+h1{font-weight:300}
+/* Section headings: a clear step in size and weight over body text, more space above than below, and a short brand rule above (a title-block mark). */
+h2{font-weight:650;font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.01em;margin:3.6rem 0 .8rem;position:relative;padding-top:1rem}
+h2::before{content:"";position:absolute;top:0;left:0;width:3.2rem;height:4px;background:var(--brand);border-radius:1px}
+h3{font-size:1.3rem;font-weight:650;line-height:1.3;margin:2.2rem 0 .5rem}
+.facts h2::before,.faq summary h2::before,.gallery-tree h2::before,.live-panel h2::before,.utility-card h2::before,.card h2::before,.audience-section h2::before{display:none}
+.facts h2,.faq summary h2,.gallery-tree h2,.live-panel h2,.utility-card h2,.card h2{padding-top:0}
 p{margin:.6rem 0 1rem}
 section{margin:0 0 2.6rem}
 .measure,main>section>p,main>section>ul,main>section>ol,main>section>dl,main>p,main>ul,main>ol,main>details,.callout{max-width:var(--measure)}
@@ -350,3 +354,4 @@ dl{grid-template-columns:1fr}dd{margin-bottom:.7rem}
 .open-summary ul{padding-left:1.2rem}
 @media(max-width:900px){.model-cols,.tool-cols,.open-cols,.model-pictures{grid-template-columns:minmax(0,1fr)}}
 @media print{.site-header,.site-footer,.search-controls,.tab-strip,.gallery-actions,.pagination,.cta-row,.live-embed,.gallery-tree{display:none}body{background:#fff;color:#000}main{max-width:none;padding:0}.card,.gallery-card{break-inside:avoid}.gallery-layout{display:block}}
+.open-summary h2{margin-top:0}
