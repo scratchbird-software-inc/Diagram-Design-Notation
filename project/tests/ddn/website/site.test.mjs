@@ -65,6 +65,8 @@ test('every gallery card has three looks of the same data, and no two of them ar
   assert.ok(['sketch','forest'].includes(p.third),p.id+' names a third look');
   const files=[p.svg,p.svg.replace(/\.svg$/,'--night.svg'),p.svg.replace(/\.svg$/,'--'+p.third+'.svg')].map(f=>readFileSync(join(site,f),'utf8'));
   assert.equal(new Set(files).size,3,p.id+' has three different pictures');
+  // A card may show Sketch only if its picture really is sketched (the build also measures this; see tooling/website/sketch-effect.mjs).
+  if(p.third==='sketch'){const shapes=svg=>(svg.match(/<(?:path|polygon|polyline|line|rect|circle|ellipse)\b[^>]*>/g)??[]).join('');assert.notEqual(shapes(files[2]),shapes(files[0]),p.id+' declares Sketch but draws the standard shapes');}
   for(const svg of files)assert.ok(svg.startsWith('<svg')||svg.includes('<svg'),p.id+' looks are SVG');
  }
  const page=readFileSync(join(site,'gallery/index.html'),'utf8');
