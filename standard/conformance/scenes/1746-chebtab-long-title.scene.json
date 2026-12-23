@@ -12,7 +12,7 @@
     "x": 0,
     "y": 0,
     "width": 1318.788,
-    "height": 316
+    "height": 301
    },
    "transform": [
     1,
@@ -29,7 +29,7 @@
       "x": 0,
       "y": 0,
       "width": 1318.788,
-      "height": 316
+      "height": 301
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,286H1298.788",
+     "d": "M20,271H1298.788",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "chebotko.logical@1",
        "x": 20,
-       "y": 304,
+       "y": 289,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -102,8 +102,8 @@
    "bounds": {
     "x": 32,
     "y": 64,
-    "width": 280,
-    "height": 190
+    "width": 620,
+    "height": 175
    },
    "transform": [
     1,
@@ -116,7 +116,7 @@
    "primitives": [
     {
      "kind": "path",
-     "d": "M37,64H307Q312,64 312,69V249Q312,254 307,254H37Q32,254 32,249V69Q32,64 37,64Z",
+     "d": "M37,64H647Q652,64 652,69V234Q652,239 647,239H37Q32,239 32,234V69Q32,64 37,64Z",
      "paint": {
       "fill": "#EDF3FC",
       "stroke": "#285EA8",
@@ -177,8 +177,8 @@
      "runs": [
       {
        "text": "",
-       "x": 188,
-       "y": 164,
+       "x": 358,
+       "y": 156.5,
        "fontKey": "sans",
        "style": {
         "font-size": 15,
@@ -194,7 +194,7 @@
      "runs": [
       {
        "text": "a_long_table_name_for_all_the_videos_a_user_has_added_by_day",
-       "x": 188,
+       "x": 358,
        "y": 84,
        "fontKey": "sans",
        "style": {
@@ -208,7 +208,7 @@
     },
     {
      "kind": "path",
-     "d": "M32,123L312,123",
+     "d": "M32,123L652,123",
      "paint": {
       "fill": "none",
       "stroke": "#285EA8",
@@ -220,7 +220,7 @@
      "bounds": {
       "x": 32,
       "y": 128,
-      "width": 280,
+      "width": 620,
       "height": 22
      },
      "paint": {
@@ -231,7 +231,7 @@
     },
     {
      "kind": "path",
-     "d": "M268,128L268,150",
+     "d": "M608,128L608,150",
      "paint": {
       "fill": "none",
       "stroke": "#285EA8",
@@ -258,7 +258,7 @@
      "runs": [
       {
        "text": "K",
-       "x": 276,
+       "x": 616,
        "y": 145,
        "fontKey": "sans",
        "style": {
@@ -273,7 +273,7 @@
      "bounds": {
       "x": 32,
       "y": 150,
-      "width": 280,
+      "width": 620,
       "height": 22
      },
      "paint": {
@@ -284,7 +284,7 @@
     },
     {
      "kind": "path",
-     "d": "M268,150L268,172",
+     "d": "M608,150L608,172",
      "paint": {
       "fill": "none",
       "stroke": "#285EA8",
@@ -311,7 +311,7 @@
      "runs": [
       {
        "text": "C↓",
-       "x": 276,
+       "x": 616,
        "y": 167,
        "fontKey": "sans",
        "style": {
@@ -326,7 +326,7 @@
      "bounds": {
       "x": 32,
       "y": 172,
-      "width": 280,
+      "width": 620,
       "height": 22
      },
      "paint": {
@@ -337,7 +337,7 @@
     },
     {
      "kind": "path",
-     "d": "M268,172L268,194",
+     "d": "M608,172L608,194",
      "paint": {
       "fill": "none",
       "stroke": "#285EA8",
@@ -364,7 +364,7 @@
      "runs": [
       {
        "text": "C↑",
-       "x": 276,
+       "x": 616,
        "y": 189,
        "fontKey": "sans",
        "style": {
@@ -376,7 +376,7 @@
     },
     {
      "kind": "path",
-     "d": "M32,202L312,202",
+     "d": "M32,202L652,202",
      "paint": {
       "fill": "none",
       "stroke": "#285EA8",
@@ -417,7 +417,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "Q1: find the videos a user added,",
+       "text": "Q1: find the videos a user added, newest day first",
        "x": 56,
        "y": 231,
        "fontKey": "sans",
@@ -429,24 +429,9 @@
      ]
     },
     {
-     "kind": "text",
-     "runs": [
-      {
-       "text": "newest day first",
-       "x": 56,
-       "y": 246,
-       "fontKey": "sans",
-       "style": {
-        "font-size": 12,
-        "fill": "#1f2933"
-       }
-      }
-     ]
-    },
-    {
      "kind": "ellipse",
      "bounds": {
-      "x": 302,
+      "x": 642,
       "y": 60,
       "width": 8,
       "height": 8

@@ -511,6 +511,8 @@ RENDERING = [
         ('rendering-multivote.md', 'multivote', 'Multivoting record: a table of items and ballots for each round, plain totals and votes used, no winner and no ordering by total.'),
         ('rendering-a3.md', 'a3', 'A3 problem-solving sheet: a bordered sheet with seven numbered sections in two columns, a header strip, and an owner count on the actions.'),
         ('rendering-chen.md', 'chen', 'Chen entity-relationship diagrams.'),
+        ('rendering-chebotko-conceptual.md', 'chebotko-conceptual', 'Chebotko conceptual model: the entities in one row on a common centre line, ordered so that related entities are neighbours, a diamond between neighbours and a diamond above the row for every other relationship, attribute ovals as wide as their names, and the cardinality of each end.'),
+        ('rendering-chebotko-logical.md', 'chebotko-logical', 'Chebotko logical model: table cards with one row for each column (name and type, then K, C up, C down or S in a marker cell as wide as its text) and the queries the table serves under the rows, every size following the text.'),
         ('rendering-fishbone.md', 'fishbone', 'Fishbone (cause and effect) diagrams.'),
         ('rendering-trees.md', 'trees', 'Organisation, work breakdown, family, fault and event trees, and event modeling.'),
         ('rendering-mindmap.md', 'mindmap', 'Mind maps: topics, branches and context.'),
