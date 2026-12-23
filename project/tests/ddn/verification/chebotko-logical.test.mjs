@@ -59,3 +59,29 @@ test('Chebotko logical requires clustering for static columns and limits sort to
  const badSort=logical([col('user',{key:'partition',sort:'asc'})]);
  assert.ok(codes(badSort.check()).includes('DDN-CHEBOTKO-SORT'));
 });
+const withQueries=cols=>{
+ const f=logical(cols),t=f.normalized.files[0].document.definitions.find(d=>d.id==='by_user');
+ return {f,t};
+};
+test('Chebotko logical: a table with no query is incomplete in a review only',()=>{
+ const f=logical([col('user',{key:'partition'})]);
+ const message=d=>d.code==='DDN-PROFILE-INCOMPLETE'&&/queries/.test(d.message);
+ assert.ok(f.check(true).some(message),JSON.stringify(f.check(true)));
+ assert.ok(!f.check(false).some(message),'drafting does not report it');
+ assert.equal(f.check(true).find(message).severity,'warning');
+});
+test('Chebotko logical: a table that names its queries in x_chebotko.queries is complete',()=>{
+ const {f,t}=withQueries([col('user',{key:'partition'})]);
+ t.metadata={x_chebotko:{queries:['Q1: find the videos of a user']}};
+ const records=indexRecords(f.normalized),view=records.find(r=>r.owner==='view_definition');
+ const report=[...nativeProfileDiagnostics(f.normalized,view,records,true),...completeProfileDiagnostics(view,records,true)];
+ assert.ok(!report.some(d=>/queries/.test(d.message||'')),JSON.stringify(report));
+ assert.deepEqual(errors(report),[]);
+});
+test('Chebotko logical: x_chebotko.queries is a list of non-empty texts, as the verifier reads a file',async()=>{
+ const {createRuntime,createCompleteRuntimeOptions}=await mod('runtime');
+ const text=items=>`version ddn-next-1\n\nelement "t" as "table"\n    with\n        id "t"\n        title "t"\n        metadata\n            x_chebotko\n                queries\n${items}\nview "v" as "chebotko.logical@1"\n    with\n        id "v"\n        title "v"\n        selection\n            include\n                item\n                    id "t"\n`;
+ const run=async items=>{const r=createRuntime(createCompleteRuntimeOptions());const rep=await r.verifier.verifySources({entry:'main.ddn',files:[{id:'main.ddn',text:text(items),revision:'1',encoding:'utf-8',writable:true}]},{scope:{kind:'workarea'},purpose:'design',level:'review'});r.destroy();return rep.diagnostics.filter(d=>d.severity==='error').map(d=>d.code);};
+ assert.deepEqual(await run('                    item "Q1: find the videos of a user"'),[]);
+ assert.ok((await run('                    item ""')).length>0);
+});

@@ -4,6 +4,11 @@ element "shop.videolog::by_user" as "table"
     with
         id "shop.videolog::by_user"
         title "videos_by_user"
+        metadata
+            x_chebotko
+                queries
+                    item "Q1: find the videos a user added, newest day first"
+                    item "Q2: find the videos a user added on one day"
         members
             item
                 id "shop.videolog::by_user.user_id"
@@ -97,6 +102,10 @@ element "shop.videolog::by_video" as "table"
     with
         id "shop.videolog::by_video"
         title "comments_by_video"
+        metadata
+            x_chebotko
+                queries
+                    item "Q3: find the comments on a video, newest first"
         members
             item
                 id "shop.videolog::by_video.video_id"

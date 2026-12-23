@@ -1,0 +1,326 @@
+version ddn-next-1
+
+element "conf::a" as "entity"
+    with
+        id "conf::a"
+        title "Entity 1"
+        metadata
+        members
+            item
+                id "conf::aa0"
+
+element "conf::aa0" as "field"
+    with
+        id "conf::aa0"
+        title "a id"
+        content
+            parent
+                id "conf::a"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::b" as "entity"
+    with
+        id "conf::b"
+        title "Entity 2"
+        metadata
+        members
+            item
+                id "conf::ba0"
+
+element "conf::ba0" as "field"
+    with
+        id "conf::ba0"
+        title "b id"
+        content
+            parent
+                id "conf::b"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::c" as "entity"
+    with
+        id "conf::c"
+        title "Entity 3"
+        metadata
+        members
+            item
+                id "conf::ca0"
+
+element "conf::ca0" as "field"
+    with
+        id "conf::ca0"
+        title "c id"
+        content
+            parent
+                id "conf::c"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::d" as "entity"
+    with
+        id "conf::d"
+        title "Entity 4"
+        metadata
+        members
+            item
+                id "conf::da0"
+
+element "conf::da0" as "field"
+    with
+        id "conf::da0"
+        title "d id"
+        content
+            parent
+                id "conf::d"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::e" as "entity"
+    with
+        id "conf::e"
+        title "Entity 5"
+        metadata
+        members
+            item
+                id "conf::ea0"
+
+element "conf::ea0" as "field"
+    with
+        id "conf::ea0"
+        title "e id"
+        content
+            parent
+                id "conf::e"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::f" as "entity"
+    with
+        id "conf::f"
+        title "Entity 6"
+        metadata
+        members
+            item
+                id "conf::fa0"
+
+element "conf::fa0" as "field"
+    with
+        id "conf::fa0"
+        title "f id"
+        content
+            parent
+                id "conf::f"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::g" as "entity"
+    with
+        id "conf::g"
+        title "Entity 7"
+        metadata
+        members
+            item
+                id "conf::ga0"
+
+element "conf::ga0" as "field"
+    with
+        id "conf::ga0"
+        title "g id"
+        content
+            parent
+                id "conf::g"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::h" as "entity"
+    with
+        id "conf::h"
+        title "Entity 8"
+        metadata
+        members
+            item
+                id "conf::ha0"
+
+element "conf::ha0" as "field"
+    with
+        id "conf::ha0"
+        title "h id"
+        content
+            parent
+                id "conf::h"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        title "one"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        title "two"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::e"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r3" as "assoc"
+    with
+        id "conf::r3"
+        title "three"
+        endpoints
+            item
+                definition
+                    id "conf::e"
+            item
+                definition
+                    id "conf::g"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r4" as "assoc"
+    with
+        id "conf::r4"
+        title "four"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r5" as "assoc"
+    with
+        id "conf::r5"
+        title "five"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::f"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r6" as "assoc"
+    with
+        id "conf::r6"
+        title "six"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::h"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 0
+                    max "many"
+
+view "view" as "chebotko.conceptual@1"
+    with
+        id "view"
+        title "Eight entities: more than seven are ordered by a walk along the relationships from the first one written, in one row"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::f"
+                item
+                    id "conf::g"
+                item
+                    id "conf::h"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+        background
+            color "#ffffff"

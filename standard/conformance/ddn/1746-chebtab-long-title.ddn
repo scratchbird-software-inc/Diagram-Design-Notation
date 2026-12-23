@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::t1" as "table"
+    with
+        id "conf::t1"
+        title "a_long_table_name_for_all_the_videos_a_user_has_added_by_day"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+        metadata
+            x_chebotko
+                queries
+                    item "Q1: find the videos a user added, newest day first"
+
+element "conf::t1c0" as "field"
+    with
+        id "conf::t1c0"
+        title "user_id"
+        content
+            parent
+                id "conf::t1"
+            ordinal 0
+        properties
+            datatype "uuid"
+            key "partition"
+
+element "conf::t1c1" as "field"
+    with
+        id "conf::t1c1"
+        title "day"
+        content
+            parent
+                id "conf::t1"
+            ordinal 1
+        properties
+            datatype "date"
+            key "clustering"
+            sort "desc"
+
+element "conf::t1c2" as "field"
+    with
+        id "conf::t1c2"
+        title "video_id"
+        content
+            parent
+                id "conf::t1"
+            ordinal 2
+        properties
+            datatype "uuid"
+            key "clustering"
+            sort "asc"
+
+view "view" as "chebotko.logical@1"
+    with
+        id "view"
+        title "A long view title and a long table title: the view is at least as wide as its title, and the table title wraps in the card header"
+        selection
+            include
+                item
+                    id "conf::t1"
+        chrome
+        background
+            color "#ffffff"

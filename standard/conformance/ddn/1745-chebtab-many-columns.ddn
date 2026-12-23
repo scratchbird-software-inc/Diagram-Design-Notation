@@ -1,0 +1,233 @@
+version ddn-next-1
+
+element "conf::t1" as "table"
+    with
+        id "conf::t1"
+        title "wide_table"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+            item
+                id "conf::t1c3"
+            item
+                id "conf::t1c4"
+            item
+                id "conf::t1c5"
+            item
+                id "conf::t1c6"
+            item
+                id "conf::t1c7"
+            item
+                id "conf::t1c8"
+            item
+                id "conf::t1c9"
+            item
+                id "conf::t1c10"
+            item
+                id "conf::t1c11"
+            item
+                id "conf::t1c12"
+            item
+                id "conf::t1c13"
+            item
+                id "conf::t1c14"
+            item
+                id "conf::t1c15"
+        metadata
+            x_chebotko
+                queries
+                    item "Q1: read a whole row"
+
+element "conf::t1c0" as "field"
+    with
+        id "conf::t1c0"
+        title "id"
+        content
+            parent
+                id "conf::t1"
+            ordinal 0
+        properties
+            datatype "uuid"
+            key "partition"
+
+element "conf::t1c1" as "field"
+    with
+        id "conf::t1c1"
+        title "at"
+        content
+            parent
+                id "conf::t1"
+            ordinal 1
+        properties
+            datatype "timestamp"
+            key "clustering"
+            sort "desc"
+
+element "conf::t1c2" as "field"
+    with
+        id "conf::t1c2"
+        title "column_2"
+        content
+            parent
+                id "conf::t1"
+            ordinal 2
+        properties
+            datatype "text"
+
+element "conf::t1c3" as "field"
+    with
+        id "conf::t1c3"
+        title "column_3"
+        content
+            parent
+                id "conf::t1"
+            ordinal 3
+        properties
+            datatype "int"
+
+element "conf::t1c4" as "field"
+    with
+        id "conf::t1c4"
+        title "column_4"
+        content
+            parent
+                id "conf::t1"
+            ordinal 4
+        properties
+            datatype "text"
+
+element "conf::t1c5" as "field"
+    with
+        id "conf::t1c5"
+        title "column_5"
+        content
+            parent
+                id "conf::t1"
+            ordinal 5
+        properties
+            datatype "text"
+
+element "conf::t1c6" as "field"
+    with
+        id "conf::t1c6"
+        title "column_6"
+        content
+            parent
+                id "conf::t1"
+            ordinal 6
+        properties
+            datatype "int"
+
+element "conf::t1c7" as "field"
+    with
+        id "conf::t1c7"
+        title "column_7"
+        content
+            parent
+                id "conf::t1"
+            ordinal 7
+        properties
+            datatype "text"
+
+element "conf::t1c8" as "field"
+    with
+        id "conf::t1c8"
+        title "column_8"
+        content
+            parent
+                id "conf::t1"
+            ordinal 8
+        properties
+            datatype "text"
+
+element "conf::t1c9" as "field"
+    with
+        id "conf::t1c9"
+        title "column_9"
+        content
+            parent
+                id "conf::t1"
+            ordinal 9
+        properties
+            datatype "int"
+
+element "conf::t1c10" as "field"
+    with
+        id "conf::t1c10"
+        title "column_10"
+        content
+            parent
+                id "conf::t1"
+            ordinal 10
+        properties
+            datatype "text"
+
+element "conf::t1c11" as "field"
+    with
+        id "conf::t1c11"
+        title "column_11"
+        content
+            parent
+                id "conf::t1"
+            ordinal 11
+        properties
+            datatype "text"
+
+element "conf::t1c12" as "field"
+    with
+        id "conf::t1c12"
+        title "column_12"
+        content
+            parent
+                id "conf::t1"
+            ordinal 12
+        properties
+            datatype "int"
+
+element "conf::t1c13" as "field"
+    with
+        id "conf::t1c13"
+        title "column_13"
+        content
+            parent
+                id "conf::t1"
+            ordinal 13
+        properties
+            datatype "text"
+
+element "conf::t1c14" as "field"
+    with
+        id "conf::t1c14"
+        title "column_14"
+        content
+            parent
+                id "conf::t1"
+            ordinal 14
+        properties
+            datatype "text"
+
+element "conf::t1c15" as "field"
+    with
+        id "conf::t1c15"
+        title "column_15"
+        content
+            parent
+                id "conf::t1"
+            ordinal 15
+        properties
+            datatype "int"
+
+view "view" as "chebotko.logical@1"
+    with
+        id "view"
+        title "Sixteen columns: the card is as high as its rows, with no empty band under them"
+        selection
+            include
+                item
+                    id "conf::t1"
+        background
+            color "#ffffff"

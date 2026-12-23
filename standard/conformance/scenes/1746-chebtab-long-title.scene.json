@@ -1,0 +1,464 @@
+{
+ "case": "1746-chebtab-long-title",
+ "title": "A long view title and a long table title: the view is at least as wide as its title, and the table title wraps in the card header",
+ "rules": [
+  "rendering-chebotko-logical"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1318.788,
+    "height": 316
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1318.788,
+      "height": 316
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chebotko.logical@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A long view title and a long table title: the view is at least as wide as its title, and the table title wraps in the card header",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,286H1298.788",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chebotko.logical@1",
+       "x": 20,
+       "y": 304,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::t1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 280,
+    "height": 190
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M37,64H307Q312,64 312,69V249Q312,254 307,254H37Q32,254 32,249V69Q32,64 37,64Z",
+     "paint": {
+      "fill": "#EDF3FC",
+      "stroke": "#285EA8",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M44.375 77.958a1.583 1.583 0 0 1 1.583 -1.583h11.083a1.583 1.583 0 0 1 1.583 1.583v11.083a1.583 1.583 0 0 1 -1.583 1.583h-11.083a1.583 1.583 0 0 1 -1.583 -1.583v-11.083",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M44.375 81.917h14.25",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M49.917 76.375v14.25",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "TBL",
+       "x": 42,
+       "y": 111,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 9,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "",
+       "x": 188,
+       "y": 164,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "a_long_table_name_for_all_the_videos_a_user_has_added_by_day",
+       "x": 188,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,123L312,123",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.8
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 128,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,128L268,150",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "user_id: uuid",
+       "x": 40,
+       "y": 145,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "K",
+       "x": 276,
+       "y": 145,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 150,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,150L268,172",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "day: date",
+       "x": 40,
+       "y": 167,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "C↓",
+       "x": 276,
+       "y": 167,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 172,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,172L268,194",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "video_id: uuid",
+       "x": 40,
+       "y": 189,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "C↑",
+       "x": 276,
+       "y": 189,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,202L312,202",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.8
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "QUERIES",
+       "x": 40,
+       "y": 216,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "•",
+       "x": 42,
+       "y": 231,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Q1: find the videos a user added,",
+       "x": 56,
+       "y": 231,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "newest day first",
+       "x": 56,
+       "y": 246,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 302,
+      "y": 60,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#fff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  }
+ ]
+}

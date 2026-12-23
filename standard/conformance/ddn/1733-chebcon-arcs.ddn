@@ -1,0 +1,334 @@
+version ddn-next-1
+
+element "conf::a" as "entity"
+    with
+        id "conf::a"
+        title "Entity A"
+        metadata
+        members
+            item
+                id "conf::aa0"
+            item
+                id "conf::aa1"
+
+element "conf::aa0" as "field"
+    with
+        id "conf::aa0"
+        title "a id"
+        content
+            parent
+                id "conf::a"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::aa1" as "field"
+    with
+        id "conf::aa1"
+        title "a name"
+        content
+            parent
+                id "conf::a"
+            ordinal 1
+
+element "conf::b" as "entity"
+    with
+        id "conf::b"
+        title "Entity B"
+        metadata
+        members
+            item
+                id "conf::ba0"
+            item
+                id "conf::ba1"
+
+element "conf::ba0" as "field"
+    with
+        id "conf::ba0"
+        title "b id"
+        content
+            parent
+                id "conf::b"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::ba1" as "field"
+    with
+        id "conf::ba1"
+        title "b name"
+        content
+            parent
+                id "conf::b"
+            ordinal 1
+
+element "conf::c" as "entity"
+    with
+        id "conf::c"
+        title "Entity C"
+        metadata
+        members
+            item
+                id "conf::ca0"
+            item
+                id "conf::ca1"
+
+element "conf::ca0" as "field"
+    with
+        id "conf::ca0"
+        title "c id"
+        content
+            parent
+                id "conf::c"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::ca1" as "field"
+    with
+        id "conf::ca1"
+        title "c name"
+        content
+            parent
+                id "conf::c"
+            ordinal 1
+
+element "conf::d" as "entity"
+    with
+        id "conf::d"
+        title "Entity D"
+        metadata
+        members
+            item
+                id "conf::da0"
+            item
+                id "conf::da1"
+
+element "conf::da0" as "field"
+    with
+        id "conf::da0"
+        title "d id"
+        content
+            parent
+                id "conf::d"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::da1" as "field"
+    with
+        id "conf::da1"
+        title "d name"
+        content
+            parent
+                id "conf::d"
+            ordinal 1
+
+element "conf::e" as "entity"
+    with
+        id "conf::e"
+        title "Entity E"
+        metadata
+        members
+            item
+                id "conf::ea0"
+            item
+                id "conf::ea1"
+
+element "conf::ea0" as "field"
+    with
+        id "conf::ea0"
+        title "e id"
+        content
+            parent
+                id "conf::e"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::ea1" as "field"
+    with
+        id "conf::ea1"
+        title "e name"
+        content
+            parent
+                id "conf::e"
+            ordinal 1
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        title "ab"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        title "bc"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r3" as "assoc"
+    with
+        id "conf::r3"
+        title "cd"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r4" as "assoc"
+    with
+        id "conf::r4"
+        title "de"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::e"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r5" as "assoc"
+    with
+        id "conf::r5"
+        title "ac"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r6" as "assoc"
+    with
+        id "conf::r6"
+        title "bd"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r7" as "assoc"
+    with
+        id "conf::r7"
+        title "ae"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::e"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 1
+                    max 1
+
+view "view" as "chebotko.conceptual@1"
+    with
+        id "view"
+        title "Five entities in a chain with three longer relationships (A to C, B to D, A to E): each longer one is a diamond above the row on the lowest level where its range is free, and the lines meet the entity tops side by side"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+        background
+            color "#ffffff"

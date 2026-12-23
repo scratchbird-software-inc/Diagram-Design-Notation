@@ -1,0 +1,160 @@
+version ddn-next-1
+
+element "conf::a" as "entity"
+    with
+        id "conf::a"
+        title "Alpha"
+        metadata
+        members
+            item
+                id "conf::aa0"
+
+element "conf::aa0" as "field"
+    with
+        id "conf::aa0"
+        title "a id"
+        content
+            parent
+                id "conf::a"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::b" as "entity"
+    with
+        id "conf::b"
+        title "Beta"
+        metadata
+        members
+            item
+                id "conf::ba0"
+
+element "conf::ba0" as "field"
+    with
+        id "conf::ba0"
+        title "b id"
+        content
+            parent
+                id "conf::b"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::c" as "entity"
+    with
+        id "conf::c"
+        title "Gamma"
+        metadata
+        members
+            item
+                id "conf::ca0"
+
+element "conf::ca0" as "field"
+    with
+        id "conf::ca0"
+        title "c id"
+        content
+            parent
+                id "conf::c"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::d" as "entity"
+    with
+        id "conf::d"
+        title "Delta"
+        metadata
+        members
+            item
+                id "conf::da0"
+
+element "conf::da0" as "field"
+    with
+        id "conf::da0"
+        title "d id"
+        content
+            parent
+                id "conf::d"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        title "one"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max 1
+                to
+                    min 1
+                    max 1
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        title "two"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max "many"
+                to
+                    min 2
+                    max 5
+
+relation "conf::r3" as "assoc"
+    with
+        id "conf::r3"
+        title "three"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::d"
+
+view "view" as "chebotko.conceptual@1"
+    with
+        id "view"
+        title "Cardinality as written: (0,1), (1,1), (1,many), a count such as (2,5) and none written (a relationship with no cardinality has no text beside its lines)"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        background
+            color "#ffffff"

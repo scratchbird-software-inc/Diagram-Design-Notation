@@ -1,0 +1,111 @@
+version ddn-next-1
+
+element "conf::v" as "entity"
+    with
+        id "conf::v"
+        title "Video"
+        metadata
+        members
+            item
+                id "conf::va0"
+            item
+                id "conf::va1"
+            item
+                id "conf::va2"
+
+element "conf::va0" as "field"
+    with
+        id "conf::va0"
+        title "video id"
+        content
+            parent
+                id "conf::v"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::va1" as "field"
+    with
+        id "conf::va1"
+        title "title"
+        content
+            parent
+                id "conf::v"
+            ordinal 1
+
+element "conf::va2" as "field"
+    with
+        id "conf::va2"
+        title "added on"
+        content
+            parent
+                id "conf::v"
+            ordinal 2
+
+element "conf::t" as "entity"
+    with
+        id "conf::t"
+        title "Tag"
+        metadata
+        members
+            item
+                id "conf::ta0"
+            item
+                id "conf::ta1"
+
+element "conf::ta0" as "field"
+    with
+        id "conf::ta0"
+        title "tag id"
+        content
+            parent
+                id "conf::t"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::ta1" as "field"
+    with
+        id "conf::ta1"
+        title "label"
+        content
+            parent
+                id "conf::t"
+            ordinal 1
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        title "tagged with"
+        endpoints
+            item
+                definition
+                    id "conf::v"
+            item
+                definition
+                    id "conf::t"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 0
+                    max "many"
+
+view "view" as "chebotko.conceptual@1"
+    with
+        id "view"
+        title "A many-to-many relationship between neighbours"
+        selection
+            include
+                item
+                    id "conf::v"
+                item
+                    id "conf::t"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1726,
+ "count": 1747,
  "cases": [
   {
    "name": "001-card-short",
@@ -13820,6 +13820,174 @@
     "rendering-run-lineage"
    ],
    "items": 23
+  },
+  {
+   "name": "1727-chebcon-entity-keys",
+   "title": "One entity: key attributes (two of them) are underlined, the others are not; the attributes hang below the entity in a row",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 6
+  },
+  {
+   "name": "1728-chebcon-one-to-many",
+   "title": "A one-to-many relationship between neighbours: the diamond stands between the two entities with the cardinality at each end",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1729-chebcon-many-to-many",
+   "title": "A many-to-many relationship between neighbours",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1730-chebcon-cardinality-forms",
+   "title": "Cardinality as written: (0,1), (1,1), (1,many), a count such as (2,5) and none written (a relationship with no cardinality has no text beside its lines)",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1731-chebcon-triangle",
+   "title": "Three entities and three relationships: the user-tag relationship is a diamond above the row, joined to the tops of its two entities, so no link passes through Video",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1732-chebcon-order-by-relations",
+   "title": "The entities are written in the order Tag, User, Video but the row is User, Video, Tag: the order with the smallest sum of distances between the ends of the relationships",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1733-chebcon-arcs",
+   "title": "Five entities in a chain with three longer relationships (A to C, B to D, A to E): each longer one is a diamond above the row on the lowest level where its range is free, and the lines meet the entity tops side by side",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1734-chebcon-parallel-and-self",
+   "title": "Two relationships between the same two entities (the second stands above the row) and a relationship of an entity with itself (a diamond above it with two lines to its top)",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1735-chebcon-eight-entities",
+   "title": "Eight entities: more than seven are ordered by a walk along the relationships from the first one written, in one row",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 23
+  },
+  {
+   "name": "1736-chebcon-long-names",
+   "title": "Long names: an entity title wraps in its box, a relationship caption widens its diamond, long attribute names stay in their ovals row and the entities keep their gaps",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1737-chebcon-bare",
+   "title": "Two entities with no attributes and no relationship: two boxes in a row with only their titles",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 3
+  },
+  {
+   "name": "1738-chebcon-dark",
+   "title": "The triangle under the night theme: the entities, attributes, diamonds, lines and cardinality texts",
+   "rules": [
+    "rendering-chebotko-conceptual"
+   ],
+   "items": 15
+  },
+  {
+   "name": "1739-chebtab-keys",
+   "title": "One table with queries: a partition key (K), clustering columns with their direction (C down, C up), regular columns, and the one query under the heading QUERIES",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 2
+  },
+  {
+   "name": "1740-chebtab-static-collections",
+   "title": "A static column (S) and collection columns (set, list, map) are shown by their declared type; the name cell is as wide as the widest name: type",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 2
+  },
+  {
+   "name": "1741-chebtab-two-tables",
+   "title": "Two tables, each with the queries it serves (one query, two queries); the second card is as high as its own rows and queries",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 3
+  },
+  {
+   "name": "1742-chebtab-no-queries",
+   "title": "A table with no query is incomplete (a warning in a review): its card has no QUERIES part and the rows end the card; the table beside it has its query",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 3
+  },
+  {
+   "name": "1743-chebtab-composite-partition",
+   "title": "A composite partition key (two K columns) and three clustering columns",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 2
+  },
+  {
+   "name": "1744-chebtab-long-columns",
+   "title": "Long column names and types: the name cell grows with its text so that added: timestamp never meets the marker cell, and a long type is not cut",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 2
+  },
+  {
+   "name": "1745-chebtab-many-columns",
+   "title": "Sixteen columns: the card is as high as its rows, with no empty band under them",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 2
+  },
+  {
+   "name": "1746-chebtab-long-title",
+   "title": "A long view title and a long table title: the view is at least as wide as its title, and the table title wraps in the card header",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 2
+  },
+  {
+   "name": "1747-chebtab-dark",
+   "title": "The two tables under the night theme: the cells, the markers, the QUERIES heading and the bullets",
+   "rules": [
+    "rendering-chebotko-logical"
+   ],
+   "items": 3
   }
  ]
 }

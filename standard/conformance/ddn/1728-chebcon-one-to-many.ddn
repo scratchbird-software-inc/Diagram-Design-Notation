@@ -1,0 +1,122 @@
+version ddn-next-1
+
+element "conf::u" as "entity"
+    with
+        id "conf::u"
+        title "User"
+        metadata
+        members
+            item
+                id "conf::ua0"
+            item
+                id "conf::ua1"
+            item
+                id "conf::ua2"
+
+element "conf::ua0" as "field"
+    with
+        id "conf::ua0"
+        title "user id"
+        content
+            parent
+                id "conf::u"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::ua1" as "field"
+    with
+        id "conf::ua1"
+        title "name"
+        content
+            parent
+                id "conf::u"
+            ordinal 1
+
+element "conf::ua2" as "field"
+    with
+        id "conf::ua2"
+        title "email"
+        content
+            parent
+                id "conf::u"
+            ordinal 2
+
+element "conf::v" as "entity"
+    with
+        id "conf::v"
+        title "Video"
+        metadata
+        members
+            item
+                id "conf::va0"
+            item
+                id "conf::va1"
+            item
+                id "conf::va2"
+
+element "conf::va0" as "field"
+    with
+        id "conf::va0"
+        title "video id"
+        content
+            parent
+                id "conf::v"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::va1" as "field"
+    with
+        id "conf::va1"
+        title "title"
+        content
+            parent
+                id "conf::v"
+            ordinal 1
+
+element "conf::va2" as "field"
+    with
+        id "conf::va2"
+        title "added on"
+        content
+            parent
+                id "conf::v"
+            ordinal 2
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        title "uploads"
+        endpoints
+            item
+                definition
+                    id "conf::u"
+            item
+                definition
+                    id "conf::v"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+view "view" as "chebotko.conceptual@1"
+    with
+        id "view"
+        title "A one-to-many relationship between neighbours: the diamond stands between the two entities with the cardinality at each end"
+        selection
+            include
+                item
+                    id "conf::u"
+                item
+                    id "conf::v"
+                item
+                    id "conf::r1"
+        background
+            color "#ffffff"

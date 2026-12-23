@@ -1,0 +1,668 @@
+{
+ "case": "1744-chebtab-long-columns",
+ "title": "Long column names and types: the name cell grows with its text so that added: timestamp never meets the marker cell, and a long type is not cut",
+ "rules": [
+  "rendering-chebotko-logical"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1605.674,
+    "height": 416
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1605.674,
+      "height": 416
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chebotko.logical@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Long column names and types: the name cell grows with its text so that added: timestamp never meets the marker cell, and a long type is not cut",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,386H1585.674",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chebotko.logical@1",
+       "x": 20,
+       "y": 404,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::t1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 564.4,
+    "height": 290
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M37,64H591.4Q596.4,64 596.4,69V349Q596.4,354 591.4,354H37Q32,354 32,349V69Q32,64 37,64Z",
+     "paint": {
+      "fill": "#EDF3FC",
+      "stroke": "#285EA8",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M44.375 77.958a1.583 1.583 0 0 1 1.583 -1.583h11.083a1.583 1.583 0 0 1 1.583 1.583v11.083a1.583 1.583 0 0 1 -1.583 1.583h-11.083a1.583 1.583 0 0 1 -1.583 -1.583v-11.083",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M44.375 81.917h14.25",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M49.917 76.375v14.25",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "TBL",
+       "x": 42,
+       "y": 111,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 9,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "",
+       "x": 330.2,
+       "y": 214,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "a_table_with_long_columns",
+       "x": 330.2,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,123L596.4,123",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.8
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 128,
+      "width": 564.4,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M552.4,128L552.4,150",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "partition_key_with_a_long_name: uuid",
+       "x": 40,
+       "y": 145,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "K",
+       "x": 560.4,
+       "y": 145,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 150,
+      "width": 564.4,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M552.4,150L552.4,172",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "added: timestamp",
+       "x": 40,
+       "y": 167,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "C↓",
+       "x": 560.4,
+       "y": 167,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 172,
+      "width": 564.4,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M552.4,172L552.4,194",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "a_clustering_column_name_that_goes_on: frozen<map<text, list<uuid>>>",
+       "x": 40,
+       "y": 189,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "C↑",
+       "x": 560.4,
+       "y": 189,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 194,
+      "width": 564.4,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M552.4,194L552.4,216",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "s: text",
+       "x": 40,
+       "y": 211,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "S",
+       "x": 560.4,
+       "y": 211,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 216,
+      "width": 564.4,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M552.4,216L552.4,238",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "notes: set<text>",
+       "x": 40,
+       "y": 233,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "",
+       "x": 560.4,
+       "y": 233,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 238,
+      "width": 564.4,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M552.4,238L552.4,260",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "x: varchar",
+       "x": 40,
+       "y": 255,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "",
+       "x": 560.4,
+       "y": 255,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,268L596.4,268",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.8
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "QUERIES",
+       "x": 40,
+       "y": 282,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "•",
+       "x": 42,
+       "y": 297,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Q1: a long query text that wraps over several lines in the card because it",
+       "x": 56,
+       "y": 297,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "is longer than the card is wide, with a",
+       "x": 56,
+       "y": 312,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "very-long-unbroken-word-Antidisestablishmentarianism-0042 in it",
+       "x": 56,
+       "y": 327,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "•",
+       "x": 42,
+       "y": 346,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Q2: short",
+       "x": 56,
+       "y": 346,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 586.4,
+      "y": 60,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#fff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  }
+ ]
+}

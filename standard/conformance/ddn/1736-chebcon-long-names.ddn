@@ -1,0 +1,178 @@
+version ddn-next-1
+
+element "conf::p" as "entity"
+    with
+        id "conf::p"
+        title "Distribution centre pallet wrapping and label printing station"
+        metadata
+        members
+            item
+                id "conf::pa0"
+            item
+                id "conf::pa1"
+            item
+                id "conf::pa2"
+
+element "conf::pa0" as "field"
+    with
+        id "conf::pa0"
+        title "The pallet identification number printed on the label"
+        content
+            parent
+                id "conf::p"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::pa1" as "field"
+    with
+        id "conf::pa1"
+        title "station"
+        content
+            parent
+                id "conf::p"
+            ordinal 1
+
+element "conf::pa2" as "field"
+    with
+        id "conf::pa2"
+        title "a very long attribute name of a second attribute"
+        content
+            parent
+                id "conf::p"
+            ordinal 2
+
+element "conf::q" as "entity"
+    with
+        id "conf::q"
+        title "Carrier"
+        metadata
+        members
+            item
+                id "conf::qa0"
+            item
+                id "conf::qa1"
+
+element "conf::qa0" as "field"
+    with
+        id "conf::qa0"
+        title "carrier id"
+        content
+            parent
+                id "conf::q"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+element "conf::qa1" as "field"
+    with
+        id "conf::qa1"
+        title "name"
+        content
+            parent
+                id "conf::q"
+            ordinal 1
+
+element "conf::s" as "entity"
+    with
+        id "conf::s"
+        title "Shipment"
+        metadata
+        members
+            item
+                id "conf::sa0"
+
+element "conf::sa0" as "field"
+    with
+        id "conf::sa0"
+        title "shipment id"
+        content
+            parent
+                id "conf::s"
+            ordinal 0
+        metadata
+            x_chen
+                key true
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        title "is wrapped and labelled before it leaves with"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::q"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 1
+                    max 1
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        title "carries"
+        endpoints
+            item
+                definition
+                    id "conf::q"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_chen
+                from
+                    min 1
+                    max 1
+                to
+                    min 0
+                    max "many"
+
+relation "conf::r3" as "assoc"
+    with
+        id "conf::r3"
+        title "is the long way round to"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_chen
+                from
+                    min 0
+                    max "many"
+                to
+                    min 0
+                    max "many"
+
+view "view" as "chebotko.conceptual@1"
+    with
+        id "view"
+        title "Long names: an entity title wraps in its box, a relationship caption widens its diamond, long attribute names stay in their ovals row and the entities keep their gaps"
+        selection
+            include
+                item
+                    id "conf::p"
+                item
+                    id "conf::q"
+                item
+                    id "conf::s"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        background
+            color "#ffffff"
