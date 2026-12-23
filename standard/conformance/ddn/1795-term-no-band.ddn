@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Food safety"
+        metadata
+            x_term
+                kind "term"
+                id "FS"
+                aliases "Hygiene"
+                definition "Keeping food safe to eat from delivery to the plate."
+                scope "All kitchens"
+                status "approved"
+                narrower "Cross contamination; Cold chain"
+                related "Allergen"
+                source "Kitchen handbook, section 1"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Cross contamination"
+        metadata
+            x_term
+                kind "term"
+                id "CC"
+                aliases "Cross-contact; Carry-over"
+                definition "Germs or allergens moving from one food, hand or tool to another."
+                scope "All kitchens"
+                status "approved"
+                broader "Food safety"
+                related "Allergen"
+                source "Kitchen handbook, section 2"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "No glossary name, scope or note: there is no band, and the table starts under the heading Terms"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+        background
+            color "#ffffff"

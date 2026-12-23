@@ -1,0 +1,84 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Animal"
+        metadata
+            x_term
+                kind "term"
+                definition "A living thing that moves."
+                narrower "Dog; Cat"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Dog"
+        metadata
+            x_term
+                kind "term"
+                definition "A pet that barks."
+                narrower "Puppy"
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Puppy"
+        metadata
+            x_term
+                kind "term"
+                definition "A young dog."
+                broader "Dog"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Cat"
+        metadata
+            x_term
+                kind "term"
+                definition "A pet that purrs."
+                broader "Animal"
+
+element "conf::E5" as "object"
+    with
+        id "conf::E5"
+        title "Plant"
+        metadata
+            x_term
+                kind "term"
+                definition "A living thing that grows."
+
+element "conf::E6" as "object"
+    with
+        id "conf::E6"
+        title "Tree"
+        metadata
+            x_term
+                kind "term"
+                definition "A tall plant."
+                broader "Plant"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "The outline Broader and narrower with three levels and two roots: the children of a term stand under it one level further in, in the order written; a parent named only by a narrower link counts too"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+                item
+                    id "conf::E5"
+                item
+                    id "conf::E6"
+        projection
+            options
+                term_record "Living things"
+        background
+            color "#ffffff"

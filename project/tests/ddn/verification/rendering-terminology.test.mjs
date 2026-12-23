@@ -182,7 +182,7 @@ test('the chips are white with a coloured outline and dot, the unmatched links a
         assert.equal(s.rects.filter(r => r.dash === '4 3').length, m.rows.flat(2).filter(p => p.t === 'link' && !p.matched).length, slug);
         assert.equal(s.texts.filter(t => t.t === 'not in this glossary').length, m.rows.flat(2).filter(p => p.t === 'link' && !p.matched).length, slug);
     }
-    assert.ok(flat('term-dark').rects.some(r => r.fill === '#ffffff'));
+    assert.deepEqual(flat('term-dark').dots.map(d => d.fill).sort(), ['#16a34a', '#16a34a', '#16a34a', '#16a34a', '#d97706', '#dc2626']);
 });
 test('every conformance case of the profile is recomputed from the chapter and found in its scene', () => {
     assert.equal(slugs.length, 27);

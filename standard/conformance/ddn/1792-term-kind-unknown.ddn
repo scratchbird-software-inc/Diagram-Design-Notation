@@ -1,0 +1,34 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Real term"
+        metadata
+            x_term
+                kind "term"
+                definition "It counts."
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "A scheme somebody drew"
+        metadata
+            x_term
+                kind "scheme"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "A kind that is not term is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::x1"
+        projection
+            options
+                term_record "Kinds"
+        background
+            color "#ffffff"

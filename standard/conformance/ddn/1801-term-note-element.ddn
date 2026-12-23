@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Food safety"
+        metadata
+            x_term
+                kind "term"
+                id "FS"
+                aliases "Hygiene"
+                definition "Keeping food safe to eat from delivery to the plate."
+                scope "All kitchens"
+                status "approved"
+                narrower "Cross contamination; Cold chain"
+                related "Allergen"
+                source "Kitchen handbook, section 1"
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Cross contamination"
+        metadata
+            x_term
+                kind "term"
+                id "CC"
+                aliases "Cross-contact; Carry-over"
+                definition "Germs or allergens moving from one food, hand or tool to another."
+                scope "All kitchens"
+                status "approved"
+                broader "Food safety"
+                related "Allergen"
+                source "Kitchen handbook, section 2"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Reviewed with the head chef"
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the table (the widest block sets the position)"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::n1"
+        projection
+            options
+                term_record "Terms of the kitchen handbook"
+                term_scope "Food safety in a restaurant kitchen"
+                term_note "What the handbook calls things. The status words are only the editor's own record."
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Defined"
+        metadata
+            x_term
+                kind "term"
+                definition "Has a definition."
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Undefined"
+        metadata
+            x_term
+                kind "term"
+                source "To be written"
+                note "Ask the team."
+
+view "view" as "term.glossary@1"
+    with
+        id "view"
+        title "A term with no definition is a warning: the Definition cell is empty (the source and the note, when written, still stand there)"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+        projection
+            options
+                term_record "Definitions"
+        background
+            color "#ffffff"
