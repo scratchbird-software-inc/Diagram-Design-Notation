@@ -113,7 +113,7 @@ def mark_translatable(body):
         if end is None:
             continue
         inner = body[start.end():end]
-        if _BLOCK.search(inner) or 'data-ddn-i18n' in start.group(2) or not re.search(r'[A-Za-z]{2}', re.sub(r'<[^>]*>', '', inner)):
+        if _BLOCK.search(inner) or 'data-ddn-i18n' in start.group(2) or re.search(r'<[^>]*\bdata-ddn-i18n(?:-[a-z-]+)?=', inner) or not re.search(r'[A-Za-z]{2}', re.sub(r'<[^>]*>', '', inner)):
             continue
         key = content_key(inner)
         PAGE_TEXT[key] = inner
