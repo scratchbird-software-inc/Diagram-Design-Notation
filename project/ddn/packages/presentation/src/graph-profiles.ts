@@ -37,6 +37,7 @@ import { computeVal, valCaption } from '../../profiles/src/val.js';
 import { computeRbac, rbacCaption } from '../../profiles/src/rbac.js';
 import { computeRunlin, runlinCaption } from '../../profiles/src/runlin.js';
 import { computeProv, provCaption } from '../../profiles/src/prov.js';
+import { computeTerm, termCaption } from '../../profiles/src/term.js';
 import { computeReq, reqCaption } from '../../profiles/src/req.js';
 import { computeChg, chgCaption } from '../../profiles/src/chg.js';
 import { computeMon, monCaption, monFraction, monNumber } from '../../profiles/src/mon.js';
@@ -5649,6 +5650,148 @@ function provRecord(entries: readonly ProjectedRecord[], frame: Bounds, viewProp
     return out;
 }
 /**
+ * term.glossary@1 (catalogue C094): one linked glossary. A header band holds the name of the glossary, its scope and the note. One table lists the terms in the order written with the columns No. (T1, T2), Term (the preferred label in bold, then the id), Aliases (one on each
+ * line), Definition (then, in smaller type, the source and the note), Scope, Status (a chip) and Links. The Links cell draws the links in the groups broader, narrower, related and replaced by as lines of the form "broader: T3 Water" (the number and the preferred label of the
+ * matched term); a link that matches no term is drawn as written in a dashed box with the words not in this glossary. Under the table an indented outline, Broader and narrower, lists the terms by their broader and narrower links (the roots first, cycles broken at the first
+ * repeat). A caption gives the counts. The matches, the numbers, the outline, the caption and the checks come from computeTerm (the rules are in TERM-RULES.md); the glossary only writes down what the author wrote: nothing here decides what a word means, judges a definition, merges
+ * or equates terms or translates. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-terminology.md. Columns and rows grow to hold every word. Notes stand to the right.
+ */
+function termGlossary(entries: readonly ProjectedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const result = computeTerm(objects.map(n => { const x = object(metadata(n.definition.record, 'x_term')); return { ...x, key: key(n), title: titleOf(n.definition.record) }; }), { record: options.term_record });
+    const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', scope = trimmed(options.term_scope), note = trimmed(options.term_note), { record, terms } = result;
+    const PAD = 12, CARD_PAD = 8, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, RCHIP_H = 20, HEAD = 15, BOX_PAD = 4, INDENT = 20, OUT_PAD = 2;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8', slate = '#64748b';
+    const dot: Record<string, string> = { draft: '#d97706', approved: '#16a34a', deprecated: '#dc2626' };
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner) return out;
+    const left = frame.x + 32, top = frame.y + 64, chipW = (word: string) => whole(word, SMALL) + 26, step = (s: number) => s === 16 ? 20 : s === TITLE ? TITLE_LINE : s === TEXT ? LINE : SMALL_LINE;
+    const NOT = 'not in this glossary';
+    type T = (typeof terms)[number];
+    type Part = { t: 'text'; text: string; size: number; bold?: boolean; dim?: boolean } | { t: 'chip'; word: string; known: boolean } | { t: 'link'; text: string; matched: boolean };
+    const text = (s: string, size: number = TEXT, bold = false, dim = false): Part[] => s ? [{ t: 'text', text: s, size, bold, dim }] : [];
+    const linkText = (l: T['links'][number]) => l.at >= 0 ? [l.group + ':', 'T' + terms[l.at]!.number, terms[l.at]!.title].filter(Boolean).join(' ') : l.group + ': ' + l.text;
+    const cols: { head: string; base: number; cell: (e: T) => Part[] }[] = [
+        { head: 'No.', base: 44, cell: e => text('T' + e.number, TITLE, true) },
+        { head: 'Term', base: 150, cell: e => [...text(e.title, TITLE, true), ...text(e.id, SMALL, false, true)] },
+        { head: 'Aliases', base: 110, cell: e => e.aliases.flatMap(a => text(a)) },
+        { head: 'Definition', base: 260, cell: e => [...text(e.definition), ...text(e.source ? 'Source: ' + e.source : '', SMALL, false, true), ...text(e.note ? 'Note: ' + e.note : '', SMALL, false, true)] },
+        { head: 'Scope', base: 110, cell: e => text(e.scope) },
+        { head: 'Status', base: 104, cell: e => e.status ? [{ t: 'chip', word: e.status, known: e.known }] : [] },
+        { head: 'Links', base: 230, cell: e => e.links.map(l => ({ t: 'link', text: linkText(l), matched: l.at >= 0 })) },
+    ];
+    const need = (w: number) => w + 2 * CELL_PAD;
+    const partW = (p: Part) => p.t === 'text' ? widest(p.text, p.size) : p.t === 'chip' ? chipW(p.word) : widest(p.text, TEXT) + (p.matched ? 0 : 2 * BOX_PAD);
+    // The columns: a base width, or more when one word of the column (or of its heading) is wider than the room for text.
+    const colW = cols.map((c, i) => Math.max(c.base, need(widest(c.head, SMALL)), ...terms.flatMap(e => c.cell(e).map(p => need(partW(p)))), i === 0 ? need(whole('T' + terms.length, TITLE)) : 0));
+    const tableW = colW.reduce((a, b) => a + b, 0), outlineW = Math.max(0, ...result.outline.map(r => INDENT * r.depth + whole('T' + terms.length, TITLE) + 6 + widest(terms[r.at]!.title + (r.repeat ? ' (repeats)' : ''), TEXT)));
+    const wide = Math.max(tableW, 360, widest(record, 16) + 2 * PAD, widest('Scope: ' + scope, TITLE) + 2 * PAD, widest(note, TITLE) + 2 * PAD, outlineW + 2 * PAD), bandText = wide - 2 * PAD;
+    let y = top;
+    // The header band: the glossary name, the scope line, then the note as written.
+    const recordLines = record ? wrap(record, bandText, 16) : [], scopeLines = scope ? wrap('Scope: ' + scope, bandText, TITLE) : [], noteLines = note ? wrap(note, bandText, TITLE) : [];
+    {
+        const parts = [recordLines.length * 20, scopeLines.length * TITLE_LINE, noteLines.length * TITLE_LINE].filter(h => h > 0);
+        if (parts.length) {
+            const height = CARD_PAD + parts.reduce((a, b) => a + b, 0) + 4 * (parts.length - 1) + CARD_PAD, b = { x: left, y: top, width: wide, height };
+            const prims: Primitive[] = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+            let by = top + CARD_PAD;
+            recordLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 }))); by += recordLines.length ? 20 * recordLines.length + 4 : 0;
+            scopeLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink))); by += scopeLines.length ? TITLE_LINE * scopeLines.length + 4 : 0;
+            noteLines.forEach((l, j) => prims.push(label(l, left + PAD, by + TITLE + TITLE_LINE * j, TITLE, ink)));
+            out.push(mark(owner, view, 'term-band', b, prims, [record ? 'Glossary: ' + record : '', scope ? 'Scope: ' + scope : '', note].filter(Boolean).join('. ')));
+            y = top + height;
+        }
+    }
+    // A section heading, and the words none written under it when the section has no entries.
+    const heading = (title: string, id: string, empty: boolean) => {
+        y += BLOCK_GAP;
+        const hb = { x: left, y, width: wide, height: HEAD + 9 + (empty ? 22 : 0) };
+        out.push(mark(owner, view, id, hb, [label(title, left, y + HEAD, HEAD, ink, { 'font-weight': 700 }), ...(empty ? [label('none written', left + PAD, y + HEAD + 9 + 14, TEXT, ink, { opacity: .75 })] : [])], empty ? `${title}: none written` : title));
+        y += hb.height;
+    };
+    heading('Terms', 'term-terms', !terms.length);
+    if (terms.length) {
+        const W = tableW, colX = colW.map((_, c) => left + colW.slice(0, c).reduce((a, b) => a + b, 0));
+        const headLines = cols.map((c, i) => wrap(c.head, colW[i]! - 2 * CELL_PAD, SMALL)), headH = Math.max(28, 2 * CELL_PAD + SMALL_LINE * Math.max(...headLines.map(h => h.length)));
+        const headPrims: Primitive[] = [];
+        cols.forEach((_, c) => {
+            headPrims.push(rounded({ x: colX[c]!, y, width: colW[c]!, height: headH }, '#f1f5f9', pale, 4, 1));
+            headLines[c]!.forEach((l, j) => headPrims.push(label(l, colX[c]! + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * j, SMALL, ink, { 'font-weight': 700 })));
+        });
+        out.push(mark(owner, view, 'term-head', { x: left, y, width: W, height: headH }, headPrims, 'Columns: ' + cols.map(c => c.head).join(', ')));
+        y += headH;
+        terms.forEach((e, i) => {
+            // The cells of a row: the parts of each cell stand one under the other; a text part is wrapped at the width of the column less 12, a dashed link box at that width less 8.
+            const cells = cols.map((c, ci) => c.cell(e).map(p => {
+                const inner = colW[ci]! - 2 * CELL_PAD, lines = p.t === 'text' ? wrap(p.text, inner, p.size) : p.t === 'link' ? wrap(p.text, inner - (p.matched ? 0 : 2 * BOX_PAD), TEXT) : [];
+                return { p, lines, height: p.t === 'text' ? step(p.size) * lines.length : p.t === 'chip' ? RCHIP_H : p.matched ? LINE * lines.length : 2 * BOX_PAD + LINE * lines.length + SMALL_LINE + 2 };
+            }));
+            const height = Math.max(MIN_ROW, ...cells.map(c => 2 * CELL_PAD + c.reduce((a, x) => a + x.height, 0))), rb = { x: left, y, width: W, height }, prims: Primitive[] = [];
+            cols.forEach((_, c) => prims.push(rounded({ x: colX[c]!, y, width: colW[c]!, height }, c < 2 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+            cells.forEach((cell, ci) => {
+                let ty = y + CELL_PAD; const cx = colX[ci]! + CELL_PAD;
+                for (const { p, lines, height: h } of cell) {
+                    if (p.t === 'text') lines.forEach((l, j) => prims.push(label(l, cx, ty + p.size + step(p.size) * j, p.size, ink, { ...(p.bold ? { 'font-weight': 700 } : {}), ...(p.dim ? { opacity: .75 } : {}) })));
+                    else if (p.t === 'chip') { const colour = p.known ? dot[p.word]! : line_; prims.push(rounded({ x: cx, y: ty, width: chipW(p.word), height: RCHIP_H }, '#ffffff', colour, 10, 1.5), oval({ x: cx + 6, y: ty + 6, width: 8, height: 8 }, colour, colour, 1), label(p.word, cx + 18, ty + 14, SMALL, ink, { 'font-weight': 700 })); }
+                    else if (p.matched) lines.forEach((l, j) => prims.push(label(l, cx, ty + TEXT + LINE * j, TEXT, ink)));
+                    else {
+                        prims.push(rounded({ x: cx, y: ty, width: colW[ci]! - 2 * CELL_PAD, height: h - 2 }, '#ffffff', slate, 4, 1.5, '4 3'));
+                        lines.forEach((l, j) => prims.push(label(l, cx + BOX_PAD, ty + BOX_PAD + TEXT + LINE * j, TEXT, ink)));
+                        prims.push(label(NOT, cx + BOX_PAD, ty + BOX_PAD + LINE * lines.length + SMALL, SMALL, ink, { opacity: .75 }));
+                    }
+                    ty += h;
+                }
+            });
+            const el = byKey.get(e.key), d = `T${e.number}: ${e.title}` + (e.status ? `; ${e.status}` : '');
+            out.push(el ? changed(el, rb, prims, d) : mark(owner, view, `term-row-${i}`, rb, prims, d));
+            y += height;
+        });
+    }
+    // The outline Broader and narrower: one line for each term, indented by its depth, the number in bold and the preferred label; a repeat (a cycle) carries the words (repeats).
+    heading('Broader and narrower', 'term-outline', !terms.length);
+    const numW = whole('T' + terms.length, TITLE) + 6;
+    result.outline.forEach((r, i) => {
+        const t = terms[r.at]!, x = left + INDENT * r.depth, lines = wrap(t.title + (r.repeat ? ' (repeats)' : ''), wide - INDENT * r.depth - numW, TEXT), height = 2 * OUT_PAD + LINE * Math.max(1, lines.length), b = { x: left, y, width: wide, height };
+        const p: Primitive[] = [label('T' + t.number, x, y + OUT_PAD + TITLE, TITLE, ink, { 'font-weight': 700 }), ...lines.map((l, j) => label(l, x + numW, y + OUT_PAD + TEXT + LINE * j, TEXT, ink))];
+        out.push(mark(owner, view, 'term-out-' + i, b, p, `${'  '.repeat(r.depth)}T${t.number} ${t.title}${r.repeat ? ' (repeats)' : ''}`)); y += height;
+    });
+    // Elements whose kind is missing or unknown.
+    if (result.others.length) {
+        heading('Kind missing or unknown', 'term-others', false);
+        result.others.forEach(o => {
+            const lines = wrap(o.title + (o.kind ? ` (kind written: ${o.kind})` : ' (no kind written)'), wide - 2 * PAD, TEXT), height = 2 * 2 + LINE * lines.length, b = { x: left, y, width: wide, height };
+            const p = lines.map((l, j) => label(l, left + PAD, y + 2 + TEXT + LINE * j, TEXT, ink)), el = byKey.get(o.key);
+            out.push(el ? changed(el, b, p, o.title) : mark(owner, view, 'term-other-' + o.key, b, p, o.title)); y += height;
+        });
+    }
+    // The caption under the last section, and the notes to the right.
+    const caption = termCaption(result), strip = { x: left, y: y + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'term-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + wide + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
  * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
@@ -8712,6 +8855,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(runlinRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'prov.record@1')
         return { entries: resolvedText(provRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'term.glossary@1')
+        return { entries: resolvedText(termGlossary(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pm.record@1')
         return { entries: resolvedText(pmRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')
