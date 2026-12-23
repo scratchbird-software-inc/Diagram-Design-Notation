@@ -93,7 +93,9 @@ export function dimensionLevels(entry: ProjectedRecord, all: readonly LocatedRec
 function chebotkoCard(entry: ProjectedRecord, role: string, title: string, rows: readonly { readonly cells?: readonly string[] }[], width: number, textScale: number) {
     const m = (value: string) => estimateText(value, 12), queries = array(object(metadata(entry.definition.record, 'x_chebotko')).queries).map(String).filter(Boolean);
     const marker = Math.max(44, ...rows.map(r => m(r.cells?.[1] ?? '') + 20)), name = Math.max(0, ...rows.map(r => m(r.cells?.[0] ?? '') + 20));
-    const w = Math.max(width, name + marker, ...queries.flatMap(q => q.split(/\s+/).map(word => m(word) + 42)));
+    let w = Math.max(width, name + marker, ...queries.flatMap(q => q.split(/\s+/).map(word => m(word) + 42)));
+    // The title wraps at spaces only: widen the card until every line of it fits its part of the header.
+    for (let h = coreCardText(role, title, w, textScale); h.titleLines.some(l => estimateText(l, 15) > h.titleWidth); h = coreCardText(role, title, w, textScale)) w += 20;
     const lines = queries.map(q => wrapCell(q, w - 42, m, Infinity).lines), head = coreCardText(role, title, w, textScale).height;
     const rowsEnd = head + rows.length * 22 + 5, count = lines.reduce((n, l) => n + l.length, 0);
     return { width: w, marker, queries: lines, head, rowsEnd, height: queries.length ? rowsEnd + 8 + 14 + count * 15 + (queries.length - 1) * 4 + 8 : rowsEnd + 10 };
@@ -431,6 +433,11 @@ function chebotkoPlace(nodes: readonly ProjectedRecord[], edges: readonly Projec
     }
     return { nodes: moved, arcs: result };
 }
+/** The line of one end of an arc: from the diamond's own edge to the entity top. */
+function chebotkoArcLine(arc: ChebArc, i: number): [Point, Point] {
+    const hh = arc.hw * 32 / 58, p = arc.ends[i]!, dx = p[0] - arc.x, dy = p[1] - arc.y, k = 1 / (Math.abs(dx) / arc.hw + Math.abs(dy) / hh);
+    return [[arc.x + dx * k, arc.y + dy * k], p];
+}
 /** Half the width of a Chebotko relationship diamond: 58, or wider when the caption would not fit in it. */
 function chebotkoHalf(edge: ProjectedRecord, all: readonly LocatedRecord[], effective?: DataRecord): number {
     return Math.max(58, Math.ceil(estimateText(relationCaption(edge, edgeLabel(edge, all), effective), 11) / 2 + 24));
@@ -438,7 +445,7 @@ function chebotkoHalf(edge: ProjectedRecord, all: readonly LocatedRecord[], effe
 function chen(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], profile: string, diagnostics: Diagnostic[], unavailable: string[],view:LocatedRecord,frame:Bounds,effective?:DataRecord): ProjectedRecord[] {
     const direct=(owner:ProjectedRecord)=>memberRecords(owner,all).filter(member=>{const parent=resolveRecord(all,member.record.parent??pathValue(member.record,'content.parent'),member.file);return !parent||refKey(parent.ref)===refKey(owner.definition.ref);});
     const ovalW=(member:LocatedRecord)=>profile==='chebotko.conceptual@1'?Math.max(135,Math.ceil(estimateText(titleOf(member.record),13))+30):135;
-    const span=(owner:ProjectedRecord,level=0,trail=new Set<string>()):number=>{const key=refKey(owner.definition.ref);if(level>8||trail.has(key))return 155;const next=new Set(trail);next.add(key);const children=direct(owner);return Math.max(owner.definition.record.category==='element'&&owner.definition.record.role==='field'?ovalW(owner.definition)+20:155,children.reduce((sum,member)=>sum+span({...owner,definition:member},level+1,next),0));};
+    const span=(owner:ProjectedRecord,level=0,trail=new Set<string>()):number=>{const key=refKey(owner.definition.ref);if(level>8||trail.has(key))return 155;const next=new Set(trail);next.add(key);const children=direct(owner);return Math.max(owner.definition.record.role==='field'?ovalW(owner.definition)+20:155,children.reduce((sum,member)=>sum+span({...owner,definition:member},level+1,next),0));};
     const originals=entries.filter(e=>e.definition.record.category!=='relation'),attributeWidth=Math.max(240,...originals.map(node=>span(node))),edges=entries.filter(e=>e.definition.record.category==='relation'),laid=layoutGraph(originals,edges,all,profile,frame,view,{...effective,layout:{...object(effective?.layout??view.record.layout),gap:attributeWidth+80,row_gap:360}}),placed=profile==='chebotko.conceptual@1'?chebotkoPlace(laid,edges,all,node=>span(node),frame,effective):undefined,nodes=placed?.nodes??laid;
     const result = nodes.map(node => decorateNode(node, all, profile,true));
     for (const node of [...result]) {
@@ -470,6 +477,7 @@ function chen(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[]
         };
         visit(node.definition, b, direct(node), 0, new Set([refKey(node.definition.ref)]));
     }
+    const arcLabels: Bounds[] = [], arcSegments: [ProjectedRecord, number, Point, Point][] = [...(placed?.arcs ?? [])].flatMap(([e, a]) => a.ends.map((_, i) => [e, i, ...chebotkoArcLine(a, i)] as [ProjectedRecord, number, Point, Point]));
     for (const edge of edges) {
         const participants = [endEntry(edge, 0, nodes, all), endEntry(edge, 1, nodes, all)].filter((v): v is ProjectedRecord => !!v);
         for (const end of array(object(metadata(edge.definition.record, 'x_nary')).ends)) {
@@ -487,12 +495,16 @@ function chen(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[]
         if (arc) {
             // From the diamond's own edge to the top of the entity; the cardinality beside the line near the entity (above a shallow line, outside a steep one).
             arc.ends.forEach((p, i) => {
-                const dx = p[0] - x, dy = p[1] - y, scale = 1 / (Math.abs(dx) / hw + Math.abs(dy) / hh), from: Point = [x + dx * scale, y + dy * scale], card = object(meta[i === 0 ? 'from' : 'to']);
+                const from = chebotkoArcLine(arc, i)[0], dx = p[0] - x, dy = p[1] - y, card = object(meta[i === 0 ? 'from' : 'to']);
                 ps.push(line(from, p));
                 if (card.min === undefined && card.max === undefined) return;
-                const text = `(${card.min ?? '?'},${card.max ?? '?'})`, w = estimateText(text, 11), at: Point = [from[0] + (p[0] - from[0]) * .3, from[1] + (p[1] - from[1]) * .3];
-                const flat = Math.abs(dx) >= Math.abs(dy), side = dx >= 0 ? 1 : -1;
-                ps.push(flat ? label(text, at[0], at[1] - 6 - Math.abs(dy / dx) * w / 2, 11, '#1e293b', { 'text-anchor': 'middle' }) : label(text, at[0] + side * (w / 2 + 8), at[1] + 4, 11, '#1e293b', { 'text-anchor': 'middle' }));
+                const text = `(${card.min ?? '?'},${card.max ?? '?'})`, w = estimateText(text, 11) + 4, flat = Math.abs(dx) >= Math.abs(dy), side = dx >= 0 ? 1 : -1;
+                // The first place along the line (from the diamond) where the text touches no other line and no other cardinality.
+                const box = (t: number): Bounds => { const ax = from[0] + (p[0] - from[0]) * t, ay = from[1] + (p[1] - from[1]) * t, cx = flat ? ax : ax + side * (w / 2 + 8), cy = flat ? ay - 6 - Math.abs(dy / dx) * w / 2 : ay + 4; return { x: cx - w / 2, y: cy - 11, width: w, height: 14 }; };
+                const clear = (b: Bounds) => !arcLabels.some(o => b.x < o.x + o.width && o.x < b.x + b.width && b.y < o.y + o.height && o.y < b.y + b.height) && !arcSegments.some(([e, k, a, c]) => (e !== edge || k !== i) && Array.from({ length: 41 }, (_, n) => [a[0]! + (c[0]! - a[0]!) * n / 40, a[1]! + (c[1]! - a[1]!) * n / 40]).some(q => q[0]! >= b.x - 2 && q[0]! <= b.x + b.width + 2 && q[1]! >= b.y - 2 && q[1]! <= b.y + b.height + 2));
+                const t = [.3, .4, .5, .6, .7, .2, .8].find(n => clear(box(n))) ?? .3, spot = box(t);
+                arcLabels.push(spot);
+                ps.push(label(text, spot.x + w / 2, spot.y + 11, 11, '#1e293b', { 'text-anchor': 'middle' }));
             });
             ps.push(polygon([[x, b.y], [b.x + b.width, y], [x, b.y + b.height], [b.x, y]]));
             if (meta.identifying) ps.push(polygon([[x, b.y + 5], [b.x + b.width - 8, y], [x, b.y + b.height - 5], [b.x + 8, y]], 'none'));

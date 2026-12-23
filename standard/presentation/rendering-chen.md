@@ -5,6 +5,8 @@ checked against, the reference code (`chen` in `graph-profiles.ts`) and the conf
 to the profiles `chen.basic@1`, `chen.binary@2` and `chen.nary@3`. Entities are placed by the layout; their attributes hang below
 them in a fixed fan; each relationship is a diamond at the middle of the entities it joins.
 
+**Chebotko conceptual models** (`chebotko.conceptual@1`) draw with this renderer but place the entities, the diamonds and the cardinality texts, and size the attribute ovals and the diamonds, by `rendering-chebotko-conceptual.md` (the open points 1 and 2 below do not apply to them). The other Chen profiles are as written here.
+
 ## 1. The entities and their place
 
 An element of the view that is not a relation is an **entity** (for example the role `entity`). It is drawn by the role's glyph and
