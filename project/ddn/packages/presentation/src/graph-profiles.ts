@@ -437,7 +437,8 @@ function chebotkoHalf(edge: ProjectedRecord, all: readonly LocatedRecord[], effe
 }
 function chen(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], profile: string, diagnostics: Diagnostic[], unavailable: string[],view:LocatedRecord,frame:Bounds,effective?:DataRecord): ProjectedRecord[] {
     const direct=(owner:ProjectedRecord)=>memberRecords(owner,all).filter(member=>{const parent=resolveRecord(all,member.record.parent??pathValue(member.record,'content.parent'),member.file);return !parent||refKey(parent.ref)===refKey(owner.definition.ref);});
-    const span=(owner:ProjectedRecord,level=0,trail=new Set<string>()):number=>{const key=refKey(owner.definition.ref);if(level>8||trail.has(key))return 155;const next=new Set(trail);next.add(key);const children=direct(owner);return Math.max(155,children.reduce((sum,member)=>sum+span({...owner,definition:member},level+1,next),0));};
+    const ovalW=(member:LocatedRecord)=>profile==='chebotko.conceptual@1'?Math.max(135,Math.ceil(estimateText(titleOf(member.record),13))+30):135;
+    const span=(owner:ProjectedRecord,level=0,trail=new Set<string>()):number=>{const key=refKey(owner.definition.ref);if(level>8||trail.has(key))return 155;const next=new Set(trail);next.add(key);const children=direct(owner);return Math.max(owner.definition.record.category==='element'&&owner.definition.record.role==='field'?ovalW(owner.definition)+20:155,children.reduce((sum,member)=>sum+span({...owner,definition:member},level+1,next),0));};
     const originals=entries.filter(e=>e.definition.record.category!=='relation'),attributeWidth=Math.max(240,...originals.map(node=>span(node))),edges=entries.filter(e=>e.definition.record.category==='relation'),laid=layoutGraph(originals,edges,all,profile,frame,view,{...effective,layout:{...object(effective?.layout??view.record.layout),gap:attributeWidth+80,row_gap:360}}),placed=profile==='chebotko.conceptual@1'?chebotkoPlace(laid,edges,all,node=>span(node),frame,effective):undefined,nodes=placed?.nodes??laid;
     const result = nodes.map(node => decorateNode(node, all, profile,true));
     for (const node of [...result]) {
@@ -455,7 +456,7 @@ function chen(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[]
                 }
                 const next = new Set(trail);
                 next.add(key);
-                const meta = object(metadata(member.record, 'x_chen')), bounds = { x:cursor+(spans[i]!-135)/2, y:parentBounds.y+parentBounds.height+70, width:135,height:48 };cursor+=spans[i]!;
+                const meta = object(metadata(member.record, 'x_chen')), bounds = { x:cursor+(spans[i]!-ovalW(member))/2, y:parentBounds.y+parentBounds.height+70, width:ovalW(member),height:48 };cursor+=spans[i]!;
                 const ps = [line(boundaryPoint(parentBounds,center(bounds)),boundaryPoint(bounds,center(parentBounds))), oval(bounds, '#fff', '#64748b', 1.3, meta.derived ? '5 3' : undefined)];
                 if (meta.multivalued)
                     ps.push(oval({ x: bounds.x + 4, y: bounds.y + 4, width: bounds.width - 8, height: bounds.height - 8 }, 'none', '#64748b'));
@@ -489,7 +490,7 @@ function chen(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[]
                 const dx = p[0] - x, dy = p[1] - y, scale = 1 / (Math.abs(dx) / hw + Math.abs(dy) / hh), from: Point = [x + dx * scale, y + dy * scale], card = object(meta[i === 0 ? 'from' : 'to']);
                 ps.push(line(from, p));
                 if (card.min === undefined && card.max === undefined) return;
-                const text = `(${card.min ?? '?'},${card.max ?? '?'})`, w = estimateText(text, 11), at: Point = [p[0] + (from[0] - p[0]) * .3, p[1] + (from[1] - p[1]) * .3];
+                const text = `(${card.min ?? '?'},${card.max ?? '?'})`, w = estimateText(text, 11), at: Point = [from[0] + (p[0] - from[0]) * .3, from[1] + (p[1] - from[1]) * .3];
                 const flat = Math.abs(dx) >= Math.abs(dy), side = dx >= 0 ? 1 : -1;
                 ps.push(flat ? label(text, at[0], at[1] - 6 - Math.abs(dy / dx) * w / 2, 11, '#1e293b', { 'text-anchor': 'middle' }) : label(text, at[0] + side * (w / 2 + 8), at[1] + 4, 11, '#1e293b', { 'text-anchor': 'middle' }));
             });

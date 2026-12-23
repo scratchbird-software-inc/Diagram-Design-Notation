@@ -1,0 +1,110 @@
+version ddn-next-1
+
+element "conf::t1" as "table"
+    with
+        id "conf::t1"
+        title "a_table_with_long_columns"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+            item
+                id "conf::t1c3"
+            item
+                id "conf::t1c4"
+            item
+                id "conf::t1c5"
+        metadata
+            x_chebotko
+                queries
+                    item "Q1: a long query text that wraps over several lines in the card because it is longer than the card is wide, with a very-long-unbroken-word-Antidisestablishmentarianism-0042 in it"
+                    item "Q2: short"
+
+element "conf::t1c0" as "field"
+    with
+        id "conf::t1c0"
+        title "partition_key_with_a_long_name"
+        content
+            parent
+                id "conf::t1"
+            ordinal 0
+        properties
+            datatype "uuid"
+            key "partition"
+
+element "conf::t1c1" as "field"
+    with
+        id "conf::t1c1"
+        title "added"
+        content
+            parent
+                id "conf::t1"
+            ordinal 1
+        properties
+            datatype "timestamp"
+            key "clustering"
+            sort "desc"
+
+element "conf::t1c2" as "field"
+    with
+        id "conf::t1c2"
+        title "a_clustering_column_name_that_goes_on"
+        content
+            parent
+                id "conf::t1"
+            ordinal 2
+        properties
+            datatype "frozen<map<text, list<uuid>>>"
+            key "clustering"
+            sort "asc"
+
+element "conf::t1c3" as "field"
+    with
+        id "conf::t1c3"
+        title "s"
+        content
+            parent
+                id "conf::t1"
+            ordinal 3
+        properties
+            datatype "text"
+        metadata
+            x_member
+                static true
+
+element "conf::t1c4" as "field"
+    with
+        id "conf::t1c4"
+        title "notes"
+        content
+            parent
+                id "conf::t1"
+            ordinal 4
+        properties
+            datatype "text"
+            shape "set"
+
+element "conf::t1c5" as "field"
+    with
+        id "conf::t1c5"
+        title "x"
+        content
+            parent
+                id "conf::t1"
+            ordinal 5
+        properties
+            datatype "varchar"
+
+view "view" as "chebotko.logical@1"
+    with
+        id "view"
+        title "Long column names and types: the name cell grows with its text so that added: timestamp never meets the marker cell, and a long type is not cut"
+        selection
+            include
+                item
+                    id "conf::t1"
+        background
+            color "#ffffff"

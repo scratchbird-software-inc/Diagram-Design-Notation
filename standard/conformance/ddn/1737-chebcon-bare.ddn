@@ -1,0 +1,28 @@
+version ddn-next-1
+
+element "conf::a" as "entity"
+    with
+        id "conf::a"
+        title "Alpha"
+        metadata
+        members
+
+element "conf::b" as "entity"
+    with
+        id "conf::b"
+        title "Beta"
+        metadata
+        members
+
+view "view" as "chebotko.conceptual@1"
+    with
+        id "view"
+        title "Two entities with no attributes and no relationship: two boxes in a row with only their titles"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        background
+            color "#ffffff"

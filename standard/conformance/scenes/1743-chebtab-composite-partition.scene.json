@@ -1,0 +1,623 @@
+{
+ "case": "1743-chebtab-composite-partition",
+ "title": "A composite partition key (two K columns) and three clustering columns",
+ "rules": [
+  "rendering-chebotko-logical"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 817.534,
+    "height": 382
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 817.534,
+      "height": 382
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / chebotko.logical@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A composite partition key (two K columns) and three clustering columns",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,352H797.534",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "chebotko.logical@1",
+       "x": 20,
+       "y": 370,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::t1",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 280,
+    "height": 256
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M37,64H307Q312,64 312,69V315Q312,320 307,320H37Q32,320 32,315V69Q32,64 37,64Z",
+     "paint": {
+      "fill": "#EDF3FC",
+      "stroke": "#285EA8",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M44.375 77.958a1.583 1.583 0 0 1 1.583 -1.583h11.083a1.583 1.583 0 0 1 1.583 1.583v11.083a1.583 1.583 0 0 1 -1.583 1.583h-11.083a1.583 1.583 0 0 1 -1.583 -1.583v-11.083",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M44.375 81.917h14.25",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M49.917 76.375v14.25",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 1.52,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "TBL",
+       "x": 42,
+       "y": 111,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 9,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "",
+       "x": 188,
+       "y": 197,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "readings_by_sensor_day",
+       "x": 188,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,123L312,123",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.8
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 128,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,128L268,150",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "sensor_id: uuid",
+       "x": 40,
+       "y": 145,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "K",
+       "x": 276,
+       "y": 145,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 150,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,150L268,172",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "day: date",
+       "x": 40,
+       "y": 167,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "K",
+       "x": 276,
+       "y": 167,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 172,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,172L268,194",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "hour: int",
+       "x": 40,
+       "y": 189,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "C↑",
+       "x": 276,
+       "y": 189,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 194,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,194L268,216",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "minute: int",
+       "x": 40,
+       "y": 211,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "C↑",
+       "x": 276,
+       "y": 211,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 216,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,216L268,238",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "second: int",
+       "x": 40,
+       "y": 233,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "C↓",
+       "x": 276,
+       "y": 233,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 238,
+      "width": 280,
+      "height": 22
+     },
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M268,238L268,260",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.7
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "value: double",
+       "x": 40,
+       "y": 255,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "",
+       "x": 276,
+       "y": 255,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M32,268L312,268",
+     "paint": {
+      "fill": "none",
+      "stroke": "#285EA8",
+      "stroke-width": 0.8
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "QUERIES",
+       "x": 40,
+       "y": 282,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "•",
+       "x": 42,
+       "y": 297,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Q1: all readings of a sensor on",
+       "x": 56,
+       "y": 297,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "one day, hour by hour",
+       "x": 56,
+       "y": 312,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 302,
+      "y": 60,
+      "width": 8,
+      "height": 8
+     },
+     "paint": {
+      "fill": "#d97706",
+      "stroke": "#fff",
+      "stroke-width": 1,
+      "ddn-design-status": "draft"
+     }
+    }
+   ]
+  }
+ ]
+}

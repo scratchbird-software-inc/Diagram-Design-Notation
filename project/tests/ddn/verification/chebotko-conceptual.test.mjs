@@ -43,3 +43,9 @@ test('Chebotko conceptual rejects roles outside its palette',()=>{
  const f=fixture(ID,[node('t','table')]);
  assert.ok(codes(nativeProfileDiagnostics(f.normalized,f.view,f.records)).includes('DDN-PROFILE-ROLE'));
 });
+test('Chebotko conceptual: the max of a cardinality is a count or many, written bare or in quotes (the same text)',async()=>{
+ const {decodeSources}=await mod('language');
+ const text=max=>`version ddn-next-1\n\nrelation "r" as "assoc"\n    with\n        id "r"\n        title "r"\n        endpoints\n            item\n                definition\n                    id "a"\n            item\n                definition\n                    id "b"\n        metadata\n            x_chen\n                from\n                    min 0\n                    max ${max}\n                to\n                    min 1\n                    max 1\n`;
+ const max=m=>decodeSources({entry:'main.ddn',files:[{id:'main.ddn',text:text(m),revision:'1',encoding:'utf-8',writable:true}]}).normalized.files[0].document.definitions[0].metadata.x_chen.from.max;
+ assert.equal(max('many'),'many');assert.equal(max('"many"'),'many');assert.equal(max('3'),3);
+});

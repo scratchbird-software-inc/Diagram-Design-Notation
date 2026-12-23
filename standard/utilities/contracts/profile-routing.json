@@ -10770,7 +10770,8 @@
         "Entity types, attribute ovals and relationship diamonds are generated from the selected native entity definitions and their binary relations; no duplicate stored business objects.",
         "Every relationship declares cardinality at both ends (one or many); this is the Chebotko 1:1, 1:N or M:N annotation and carries no physical key or ordering meaning.",
         "Key attributes are underlined. A conceptual key never implies a partition or clustering key; those belong to the logical profile.",
-        "No table, query or workflow content appears here; queries belong to the workflow profile and tables to the logical profile."
+        "No table, query or workflow content appears here; queries belong to the workflow profile and tables to the logical profile.",
+        "Placement (rendering-chebotko-conceptual.md): the entities stand in one row on a common centre line, ordered so that related entities are neighbours; a relationship between two neighbours is a diamond between them, every other relationship is a diamond above the row on its own level, joined to the top of each of its entities, so that no link passes through an entity. The max of a cardinality is a count or the text many; the language reads many written bare and many written in quotes as the same text, and any other text is an error."
       ],
       "inherited_profile": "chen.binary@2",
       "bounded_scope": "Chebotko conceptual data model for query-driven Cassandra and YCQL design: entity types, key attributes (underlined), attribute ovals and relationship diamonds with explicit cardinality; drawn in Chen-style ER as Chebotko publishes it.",
@@ -10826,7 +10827,8 @@
         "Clustering columns (key clustering) follow the partition key and may carry a sort direction (asc or desc); an absent direction is shown as ascending.",
         "A static column (member static) must not be a partition or clustering key and requires the table to have at least one clustering column.",
         "Collection columns are shown by their declared type (list, set or map) and are never key columns.",
-        "Each table names the queries it serves; a table with no query is reported as incomplete in review."
+        "Each table names the queries it serves in its metadata x_chebotko.queries, a list of texts exactly as the author wrote them (no query language is read or checked); every query is drawn on the table card under the heading QUERIES; a table with no query is reported as incomplete in review (DDN-PROFILE-INCOMPLETE, a warning, only in a review).",
+        "The table card is as wide as its widest name: type text plus the marker cell (the cell is as wide as its text, at least 44), the card is as high as its rows and queries, and the view is at least as wide as its title (rendering-chebotko-logical.md)."
       ],
       "inherited_profile": null,
       "bounded_scope": "Chebotko logical data model for Cassandra and YCQL: query-driven tables whose columns are marked K (partition key), C with up or down (clustering key and sort direction), S (static) or collection, each table serving one or more named queries.",
@@ -10836,7 +10838,7 @@
         "cross-table foreign keys"
       ],
       "editor_requirements": [
-        "Create a table; add columns and mark partition, clustering, static or collection roles; set clustering sort direction; name the queries the table serves."
+        "Create a table; add columns and mark partition, clustering, static or collection roles; set clustering sort direction; name the queries the table serves (x_chebotko.queries)."
       ],
       "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
       "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
