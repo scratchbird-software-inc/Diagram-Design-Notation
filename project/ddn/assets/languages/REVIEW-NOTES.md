@@ -179,6 +179,618 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 **Chebotko fixes (2026-12-22)**
 - No new translatable string. The two strings that carry the number of conformance cases ("1747 test cases to check against" and "Plain-language rules with 1747 test cases...") changed from 1726 to 1747 in en, fr, de, es and ja (only the digits); the stamps were refreshed with `language-source.mjs --stamp`. The new drawn words `QUERIES` and `TBL` are fixed English (the open point of the drawn labels).
 
+**Site look: "Drafting table" (new home page, header, gallery Browse tree)**
+- New strings for native review in fr, de, es and ja. Home page: `c.be34b36a` "Diagrams from plain text." (a plain line; the drafter kept it short), `c.bb8c0e67` (the lede), `c.b4c57047` "What do you want to draw?", the three fact boxes (`c.fde3707b` the count of diagram types, `c.c0eaee96`, `c.193b881f`, `c.b37e9c0c`, `c.8ed9a671`, `c.acbf84d0`), and the card details `c.78cacfb3`, `c.04477f83`, `c.d3551a4c` and the heading `c.80202316`. Gallery: `gallery.tree.title` ("Browse") and `gallery.tree.all`. Chrome (`website.json`, all fifteen folders): `web.header.designer` (the header button; in some languages "designer" may need the word the tools use), `web.home.browse`, `web.home.download`, `web.home.sheet.label` and `web.home.sheet.alt` (the picture's description, which names the kanban example's own English card words).
+- Middle dots were removed from `web.project.bar` and `web.suite.weaver` in every language by a mechanical change of the separators (for example "Weaver (commercial)"); only fr, de, es and ja were re-worded by hand. A native reviewer should read the strip sentence in the other ten languages.
+- The old home page's text (the "model-first language" paragraphs, the three-line example, the family banner, the section eyebrows) was removed from the page, so its translations were removed from `content.json` with it.
+
+**Site look, round 2: themes, openness, home page (all machine drafts; native review pending)**
+- Every string below was written by the drafting assistant in one pass with the per-language `_glossary.json` and earlier site terms. None has had a native review or a back-translation. The licence wording especially needs a reader who knows the local meaning of "free software", "open source" and "licence" (fr licence/permis, de Lizenz, es licencia). The proof-of-concept term is translated by meaning in each language (fr "preuve de concept", de "Proof-of-Concept", ja 概念実証, zh 概念验证/概念驗證, ko 개념 증명, ru "проверка концепции", and similar); cs, pl and sv keep "proof of concept" as an accepted loan phrase.
+- English source for each key is in `en/website.json`. Keys: `web.project.bar`, `web.project.notation`, `web.footer.licence`, `web.home.model.title`, `web.home.model.text`, `web.home.model.label`, `web.home.range.title`, `web.home.range.text`, `web.home.range.all`, `web.home.tools.title`, `web.home.tools.text`, `web.home.designer.title`, `web.home.designer.text`, `web.home.viewer.title`, `web.home.viewer.text`, `web.home.verifier.title`, `web.home.verifier.text`, `web.home.verifier.label`, `web.home.verifier.explain`, `web.home.open.viewer`, `web.home.open.verifier`, `web.home.open.title`, `web.home.open.notation.title`, `web.home.open.notation.text`, `web.home.open.tools.title`, `web.home.open.tools.text`, `web.home.open.own.title`, `web.home.open.own.text`, `web.home.open.more`, `web.licence.summary.title`, `web.licence.summary.notation`, `web.licence.summary.tools`, `web.licence.summary.own`, `web.licence.summary.note`, `web.open.note.download`, `web.open.note.standard`. In addition `shell.about.licence` (first sentence changed in every language, the ScratchWeaver sentence kept), `web.theme.forest`, `web.theme.graphite`, `shell.display.forest`, `shell.display.graphite`, and in fr, de, es and ja the page strings `c.1330a797`, `c.5cbcc9bc`, `c.e3929c03` (projects and download pages).
+- Not claimed: that the licence summaries are legal advice. The English page says plainly that the summary is not legal advice and the full licence texts apply; the translations carry that sentence.
+
+*fr*
+- `web.project.bar`: La notation est ouverte sous la {notation}. Les outils de preuve de concept sont des logiciels libres sous {licence}. Parrainé par {sponsor}
+- `web.project.notation`: Licence PostgreSQL
+- `web.footer.licence`: Notation : licence PostgreSQL. Outils de preuve de concept : GPL-2.0 ou ultérieure
+- `web.home.model.title`: Un seul modèle, plusieurs images
+- `web.home.model.text`: Ce seul fichier énonce les faits une fois : qui fait quoi dans un processus d’achat. Il les dessine ensuite dans {count} vues différentes. Trois d’entre elles sont montrées ici.
+- `web.home.model.label`: Extrait du fichier commun
+- `web.home.range.title`: Des images pour de nombreux types de travail
+- `web.home.range.text`: Chaque image ci-dessous est dessinée à partir d’un fichier en texte simple. On y trouve un canevas d’activité, un organigramme, du logiciel, des données, un graphique, un plan et un modèle d’ingénierie.
+- `web.home.range.all`: Voir tous les types de diagrammes
+- `web.home.tools.title`: Trois outils de preuve de concept
+- `web.home.tools.text`: Ces outils montrent la notation en action. Ce n’est pas la seule façon de l’utiliser : chacun peut créer les siens.
+- `web.home.designer.title`: Concepteur visuel
+- `web.home.designer.text`: Modifiez l’image ou le texte. Chaque changement apparaît de l’autre côté.
+- `web.home.viewer.title`: Visualiseur
+- `web.home.viewer.text`: Ouvrez un fichier et parcourez-le. Lisez la source de n’importe quelle partie de l’image.
+- `web.home.verifier.title`: Vérificateur
+- `web.home.verifier.text`: Vérifiez un fichier par rapport aux règles. Un message indique la ligne à corriger.
+- `web.home.verifier.label`: Un petit fichier avec une erreur
+- `web.home.verifier.explain`: Le vérificateur désigne la ligne {line} et indique ce qu’il attendait à cet endroit.
+- `web.home.open.viewer`: Ouvrir le visualiseur
+- `web.home.open.verifier`: Ouvrir le vérificateur
+- `web.home.open.title`: Ce qui est ouvert
+- `web.home.open.notation.title`: La notation et ses exigences
+- `web.home.open.notation.text`: Tout ce qui se trouve dans le dossier standard relève de la licence PostgreSQL : le langage, les règles de chaque type de diagramme et les cas de test. Utilisez-le, copiez-le, modifiez-le et partagez-le, sans frais ni accord. Conservez l’avis de droits d’auteur et le texte de la licence avec lui.
+- `web.home.open.tools.title`: Les outils de preuve de concept
+- `web.home.open.tools.text`: Le visualiseur, le concepteur visuel et le vérificateur, ainsi que la documentation, les exemples et le code du site de DDN, sont des logiciels libres sous GPL-2.0 ou ultérieure. Ils montrent la notation en action.
+- `web.home.open.own.title`: Créez vos propres outils
+- `web.home.open.own.text`: La notation n’impose aucune limite à vos outils, qui peuvent utiliser n’importe quelle licence. Le code que vous copiez des outils DDN reste sous GPL.
+- `web.home.open.more`: Lire la page complète sur la licence
+- `web.licence.summary.title`: En bref
+- `web.licence.summary.notation`: La notation et ses exigences, dans le dossier standard, relèvent de la licence PostgreSQL. Chacun peut les utiliser, les copier, les modifier et les partager sans frais ni accord, à condition de conserver l’avis de droits d’auteur et le texte de la licence.
+- `web.licence.summary.tools`: Les outils de preuve de concept (visualiseur, concepteur visuel et vérificateur), ainsi que la documentation, les exemples et le code du site de DDN, relèvent de la GPL-2.0 ou ultérieure.
+- `web.licence.summary.own`: Chacun peut créer ses propres outils pour DDN, sous n’importe quelle licence. Le code copié des outils DDN reste sous GPL.
+- `web.licence.summary.note`: Ce résumé ne constitue pas un avis juridique. Ce sont les textes complets des licences ci-dessous qui s’appliquent.
+- `web.open.note.download`: Les outils de preuve de concept ci-dessous sont sous GPL-2.0 ou ultérieure. La notation qu’ils dessinent relève de la licence PostgreSQL. Ces outils ne sont pas nécessaires pour utiliser DDN.
+- `web.open.note.standard`: Tout ce qui figure dans le standard relève de la licence PostgreSQL. Utilisez-le, copiez-le, modifiez-le et partagez-le, sans frais ni accord. Conservez l’avis de droits d’auteur et le texte de la licence avec lui.
+- `web.theme.forest`: Forêt
+- `web.theme.graphite`: Graphite
+- `shell.display.forest`: Forêt
+- `shell.display.graphite`: Graphite
+- `shell.about.licence`: Les outils de preuve de concept DDN sont des logiciels libres sous GPL-2.0-or-later. La notation DDN est ouverte sous la licence PostgreSQL. DDN est parrainé par ScratchBird Software Inc. ScratchWeaver, l’édition commerciale, ajoute la collaboration, le partage de disposition en direct, des connecteurs gérés, des modèles et d’autres formats de sortie, avec les mêmes menus.
+
+*de*
+- `web.project.bar`: Die Notation ist offen unter der {notation}. Die Proof-of-Concept-Werkzeuge sind freie Software unter {licence}. Gefördert von {sponsor}
+- `web.project.notation`: PostgreSQL-Lizenz
+- `web.footer.licence`: Notation: PostgreSQL-Lizenz. Proof-of-Concept-Werkzeuge: GPL-2.0 oder neuer
+- `web.home.model.title`: Ein Modell, viele Bilder
+- `web.home.model.text`: Diese eine Datei hält die Fakten nur einmal fest: wer in einem Einkaufsprozess was tut. Dann zeichnet sie diese in {count} verschiedenen Ansichten. Drei davon sehen Sie hier.
+- `web.home.model.label`: Ausschnitt aus der gemeinsamen Datei
+- `web.home.range.title`: Bilder für viele Arten von Arbeit
+- `web.home.range.text`: Jedes Bild unten ist aus einer einfachen Textdatei gezeichnet. Dazu gehören ein Geschäftsmodell-Canvas, ein Organigramm, Software, Daten, ein Diagramm, ein Plan und ein Ingenieurmodell.
+- `web.home.range.all`: Alle Diagrammtypen ansehen
+- `web.home.tools.title`: Drei Proof-of-Concept-Werkzeuge
+- `web.home.tools.text`: Diese Werkzeuge zeigen die Notation in Aktion. Sie sind nicht der einzige Weg, sie zu nutzen: Jeder darf eigene Werkzeuge bauen.
+- `web.home.designer.title`: Visueller Designer
+- `web.home.designer.text`: Ändern Sie das Bild oder den Text. Jede Änderung erscheint auf der anderen Seite.
+- `web.home.viewer.title`: Viewer
+- `web.home.viewer.text`: Öffnen Sie eine Datei und sehen Sie sich um. Lesen Sie den Quelltext hinter jedem Teil des Bildes.
+- `web.home.verifier.title`: Prüfer
+- `web.home.verifier.text`: Prüfen Sie eine Datei anhand der Regeln. Eine Meldung zeigt die Zeile, die korrigiert werden muss.
+- `web.home.verifier.label`: Eine kleine Datei mit einem Fehler
+- `web.home.verifier.explain`: Der Prüfer zeigt auf Zeile {line} und sagt, was er dort erwartet hat.
+- `web.home.open.viewer`: Viewer öffnen
+- `web.home.open.verifier`: Prüfer öffnen
+- `web.home.open.title`: Was offen ist
+- `web.home.open.notation.title`: Die Notation und ihre Anforderungen
+- `web.home.open.notation.text`: Alles im Ordner standard steht unter der PostgreSQL-Lizenz: die Sprache, die Regeln für jeden Diagrammtyp und die Testfälle. Sie dürfen es nutzen, kopieren, ändern und weitergeben, ohne Gebühr und ohne Vereinbarung. Der Urheberrechtsvermerk und der Lizenztext müssen dabei erhalten bleiben.
+- `web.home.open.tools.title`: Die Proof-of-Concept-Werkzeuge
+- `web.home.open.tools.text`: Viewer, visueller Designer und Prüfer sowie die eigene Dokumentation, die Beispiele und der Website-Code von DDN sind freie Software unter GPL-2.0 oder neuer. Sie zeigen die Notation in Aktion.
+- `web.home.open.own.title`: Eigene Werkzeuge bauen
+- `web.home.open.own.text`: Die Notation setzt Ihren Werkzeugen keine Grenzen, und sie dürfen jede Lizenz verwenden. Code, den Sie aus den DDN-Werkzeugen kopieren, bleibt unter der GPL.
+- `web.home.open.more`: Die vollständige Lizenzseite lesen
+- `web.licence.summary.title`: Kurz gesagt
+- `web.licence.summary.notation`: Die Notation und ihre Anforderungen im Ordner standard stehen unter der PostgreSQL-Lizenz. Jeder darf sie ohne Gebühr und ohne Vereinbarung nutzen, kopieren, ändern und weitergeben, solange der Urheberrechtsvermerk und der Lizenztext erhalten bleiben.
+- `web.licence.summary.tools`: Die Proof-of-Concept-Werkzeuge (Viewer, visueller Designer und Prüfer) sowie die eigene Dokumentation, die Beispiele und der Website-Code von DDN stehen unter GPL-2.0 oder neuer.
+- `web.licence.summary.own`: Jeder darf eigene Werkzeuge für DDN bauen, unter jeder Lizenz. Code, der aus den DDN-Werkzeugen kopiert wird, bleibt unter der GPL.
+- `web.licence.summary.note`: Diese Zusammenfassung ist keine Rechtsberatung. Maßgeblich sind die vollständigen Lizenztexte unten.
+- `web.open.note.download`: Die Proof-of-Concept-Werkzeuge unten stehen unter GPL-2.0 oder neuer. Die Notation, die sie zeichnen, steht unter der PostgreSQL-Lizenz. Sie brauchen diese Werkzeuge nicht, um DDN zu nutzen.
+- `web.open.note.standard`: Alles im Standard steht unter der PostgreSQL-Lizenz. Sie dürfen ihn nutzen, kopieren, ändern und weitergeben, ohne Gebühr und ohne Vereinbarung. Der Urheberrechtsvermerk und der Lizenztext müssen dabei erhalten bleiben.
+- `web.theme.forest`: Wald
+- `web.theme.graphite`: Graphit
+- `shell.display.forest`: Wald
+- `shell.display.graphite`: Graphit
+- `shell.about.licence`: Die Proof-of-Concept-Werkzeuge von DDN sind freie Software unter der GPL-2.0-or-later. Die DDN-Notation ist unter der PostgreSQL-Lizenz offen. DDN wird von ScratchBird Software Inc. gesponsert. ScratchWeaver, die kommerzielle Ausgabe, bietet zusätzlich Zusammenarbeit, Live-Freigabe von Layouts, verwaltete Konnektoren, Vorlagen und weitere Ausgabeformate – mit denselben Menüs.
+
+*es*
+- `web.project.bar`: La notación es abierta bajo la {notation}. Las herramientas de prueba de concepto son software libre bajo {licence}. Patrocinado por {sponsor}
+- `web.project.notation`: Licencia PostgreSQL
+- `web.footer.licence`: Notación: licencia PostgreSQL. Herramientas de prueba de concepto: GPL-2.0 o posterior
+- `web.home.model.title`: Un modelo, muchas imágenes
+- `web.home.model.text`: Este único archivo expone los hechos una sola vez: quién hace qué en un proceso de compras. Después los dibuja en {count} vistas distintas. Aquí se muestran tres.
+- `web.home.model.label`: Parte del archivo compartido
+- `web.home.range.title`: Imágenes para muchos tipos de trabajo
+- `web.home.range.text`: Cada imagen de abajo se dibuja a partir de un archivo de texto sencillo. Hay un lienzo de modelo de negocio, un organigrama, software, datos, un gráfico, un plan y un modelo de ingeniería.
+- `web.home.range.all`: Ver todos los tipos de diagrama
+- `web.home.tools.title`: Tres herramientas de prueba de concepto
+- `web.home.tools.text`: Estas herramientas muestran la notación en funcionamiento. No son la única forma de usarla: cualquiera puede crear las suyas.
+- `web.home.designer.title`: Diseñador visual
+- `web.home.designer.text`: Cambie la imagen o el texto. Cada cambio se ve en el otro lado.
+- `web.home.viewer.title`: Visor
+- `web.home.viewer.text`: Abra un archivo y explórelo. Lea el código fuente de cualquier parte de la imagen.
+- `web.home.verifier.title`: Verificador
+- `web.home.verifier.text`: Compruebe un archivo con las reglas. Un mensaje señala la línea que hay que corregir.
+- `web.home.verifier.label`: Un archivo pequeño con un error
+- `web.home.verifier.explain`: El verificador señala la línea {line} y dice qué esperaba allí.
+- `web.home.open.viewer`: Abrir el visor
+- `web.home.open.verifier`: Abrir el verificador
+- `web.home.open.title`: Qué es abierto
+- `web.home.open.notation.title`: La notación y sus requisitos
+- `web.home.open.notation.text`: Todo lo que hay en la carpeta standard está bajo la licencia PostgreSQL: el lenguaje, las reglas de cada tipo de diagrama y los casos de prueba. Puede usarlo, copiarlo, modificarlo y compartirlo, sin coste ni acuerdo. Conserve con él el aviso de derechos de autor y el texto de la licencia.
+- `web.home.open.tools.title`: Las herramientas de prueba de concepto
+- `web.home.open.tools.text`: El visor, el diseñador visual y el verificador, junto con la documentación, los ejemplos y el código del sitio web de DDN, son software libre bajo GPL-2.0 o posterior. Muestran la notación en funcionamiento.
+- `web.home.open.own.title`: Cree sus propias herramientas
+- `web.home.open.own.text`: La notación no pone ningún límite a sus herramientas, que pueden usar cualquier licencia. El código que copie de las herramientas de DDN sigue bajo la GPL.
+- `web.home.open.more`: Leer la página completa de licencia
+- `web.licence.summary.title`: En resumen
+- `web.licence.summary.notation`: La notación y sus requisitos, en la carpeta standard, están bajo la licencia PostgreSQL. Cualquiera puede usarlos, copiarlos, modificarlos y compartirlos sin coste ni acuerdo, si se conservan el aviso de derechos de autor y el texto de la licencia.
+- `web.licence.summary.tools`: Las herramientas de prueba de concepto (visor, diseñador visual y verificador), junto con la documentación, los ejemplos y el código del sitio web de DDN, están bajo GPL-2.0 o posterior.
+- `web.licence.summary.own`: Cualquiera puede crear sus propias herramientas para DDN, bajo cualquier licencia. El código copiado de las herramientas de DDN sigue bajo la GPL.
+- `web.licence.summary.note`: Este resumen no es asesoramiento jurídico. Lo que se aplica son los textos completos de las licencias que figuran abajo.
+- `web.open.note.download`: Las herramientas de prueba de concepto de abajo están bajo GPL-2.0 o posterior. La notación que dibujan está bajo la licencia PostgreSQL. No necesita estas herramientas para usar DDN.
+- `web.open.note.standard`: Todo lo que contiene el estándar está bajo la licencia PostgreSQL. Puede usarlo, copiarlo, modificarlo y compartirlo, sin coste ni acuerdo. Conserve con él el aviso de derechos de autor y el texto de la licencia.
+- `web.theme.forest`: Bosque
+- `web.theme.graphite`: Grafito
+- `shell.display.forest`: Bosque
+- `shell.display.graphite`: Grafito
+- `shell.about.licence`: Las herramientas de prueba de concepto de DDN son software libre bajo GPL-2.0-or-later. La notación DDN es abierta bajo la licencia PostgreSQL. DDN está patrocinado por ScratchBird Software Inc. ScratchWeaver, la edición comercial, añade colaboración, uso compartido de diseños en vivo, conectores administrados, plantillas y más formatos de salida, con los mismos menús.
+
+*ja*
+- `web.project.bar`: 表記法は {notation} のもとで公開されています。概念実証ツールは {licence} の自由ソフトウェアです。支援: {sponsor}
+- `web.project.notation`: PostgreSQL ライセンス
+- `web.footer.licence`: 表記法: PostgreSQL ライセンス。概念実証ツール: GPL-2.0 以降
+- `web.home.model.title`: 1 つのモデルから、たくさんの図
+- `web.home.model.text`: このファイル 1 つに、購買プロセスで誰が何をするかという事実を 1 回だけ書きます。そこから {count} 種類のビューを描きます。ここではそのうち 3 つを示します。
+- `web.home.model.label`: 共有ファイルの一部
+- `web.home.range.title`: さまざまな仕事のための図
+- `web.home.range.text`: 下の図はどれも、シンプルなテキストファイルから描かれています。ビジネスモデルキャンバス、組織図、ソフトウェア、データ、グラフ、計画、エンジニアリングモデルなどがあります。
+- `web.home.range.all`: すべての図の種類を見る
+- `web.home.tools.title`: 3 つの概念実証ツール
+- `web.home.tools.text`: これらのツールは、表記法が実際に動く様子を示します。使い方はこれだけではありません。誰でも自分のツールを作れます。
+- `web.home.designer.title`: ビジュアルデザイナー
+- `web.home.designer.text`: 図またはテキストを変更します。変更はもう一方にすぐ反映されます。
+- `web.home.viewer.title`: ビューア
+- `web.home.viewer.text`: ファイルを開いて見て回れます。図のどの部分でも、その元のソースを読めます。
+- `web.home.verifier.title`: 検証ツール
+- `web.home.verifier.text`: ファイルをルールに照らして確認します。直す必要のある行がメッセージで示されます。
+- `web.home.verifier.label`: 間違いが 1 つある小さなファイル
+- `web.home.verifier.explain`: 検証ツールは {line} 行目を示し、そこで何を期待していたかを伝えます。
+- `web.home.open.viewer`: ビューアを開く
+- `web.home.open.verifier`: 検証ツールを開く
+- `web.home.open.title`: オープンなもの
+- `web.home.open.notation.title`: 表記法とその要件
+- `web.home.open.notation.text`: standard フォルダーの内容はすべて PostgreSQL ライセンスのもとにあります。言語、図の種類ごとのルール、テストケースが含まれます。料金も契約も不要で、使用、複製、変更、共有ができます。著作権表示とライセンス文は一緒に残してください。
+- `web.home.open.tools.title`: 概念実証ツール
+- `web.home.open.tools.text`: ビューア、ビジュアルデザイナー、検証ツール、そして DDN 自身のドキュメント、例、Web サイトのコードは、GPL-2.0 以降の自由ソフトウェアです。表記法が動く様子を示すものです。
+- `web.home.open.own.title`: 自分のツールを作る
+- `web.home.open.own.text`: 表記法はあなたのツールに制限を設けず、ライセンスも自由に選べます。DDN のツールからコピーしたコードは GPL のままです。
+- `web.home.open.more`: ライセンスのページ全体を読む
+- `web.licence.summary.title`: 要点
+- `web.licence.summary.notation`: standard フォルダーにある表記法とその要件は、PostgreSQL ライセンスのもとにあります。著作権表示とライセンス文を残せば、誰でも料金や契約なしで使用、複製、変更、共有できます。
+- `web.licence.summary.tools`: 概念実証ツール（ビューア、ビジュアルデザイナー、検証ツール）と、DDN 自身のドキュメント、例、Web サイトのコードは、GPL-2.0 以降のもとにあります。
+- `web.licence.summary.own`: 誰でも、どのようなライセンスでも、DDN 用の自分のツールを作れます。DDN のツールからコピーしたコードは GPL のままです。
+- `web.licence.summary.note`: この要約は法的助言ではありません。適用されるのは、以下のライセンス全文です。
+- `web.open.note.download`: 以下の概念実証ツールは GPL-2.0 以降のもとにあります。これらが描く表記法は PostgreSQL ライセンスのもとにあります。DDN を使うのに、これらのツールは必須ではありません。
+- `web.open.note.standard`: 標準に含まれるものはすべて PostgreSQL ライセンスのもとにあります。料金も契約も不要で、使用、複製、変更、共有ができます。著作権表示とライセンス文は一緒に残してください。
+- `web.theme.forest`: フォレスト
+- `web.theme.graphite`: グラファイト
+- `shell.display.forest`: フォレスト
+- `shell.display.graphite`: グラファイト
+- `shell.about.licence`: DDN の概念実証ツールは、GPL-2.0-or-later のもとで公開されている自由ソフトウェアです。DDN の表記法は PostgreSQL ライセンスのもとで公開されています。DDN は ScratchBird Software Inc. が支援しています。ScratchWeaver では、同じメニューのまま、共同作業、レイアウトのライブ共有、管理されたコネクタ、テンプレート、より多くの出力形式を利用できます。
+
+*zh-Hans*
+- `web.project.bar`: 该记法按 {notation} 开放。概念验证工具是依据 {licence} 的自由软件。赞助方：{sponsor}
+- `web.project.notation`: PostgreSQL 许可证
+- `web.footer.licence`: 记法：PostgreSQL 许可证。概念验证工具：GPL-2.0 或更高版本
+- `web.home.model.title`: 一个模型，多种图
+- `web.home.model.text`: 这一个文件只写一次事实：采购流程中谁做什么。然后它用 {count} 种不同的视图画出来。这里展示其中三种。
+- `web.home.model.label`: 共享文件的一部分
+- `web.home.range.title`: 适用于多种工作的图
+- `web.home.range.text`: 下面每幅图都由一个纯文本文件画出。其中有商业模式画布、组织结构图、软件、数据、图表、计划和工程模型。
+- `web.home.range.all`: 查看所有图表类型
+- `web.home.tools.title`: 三个概念验证工具
+- `web.home.tools.text`: 这些工具展示该记法的实际运行。它们不是使用该记法的唯一方式：任何人都可以制作自己的工具。
+- `web.home.designer.title`: 可视化设计器
+- `web.home.designer.text`: 修改图或文本。每一处改动都会显示在另一侧。
+- `web.home.viewer.title`: 查看器
+- `web.home.viewer.text`: 打开文件，四处看看。可以读到图中任何部分背后的源文本。
+- `web.home.verifier.title`: 验证器
+- `web.home.verifier.text`: 按规则检查文件。消息会指出需要修改的那一行。
+- `web.home.verifier.label`: 有一处错误的小文件
+- `web.home.verifier.explain`: 验证器指出第 {line} 行，并说明那里应该是什么。
+- `web.home.open.viewer`: 打开查看器
+- `web.home.open.verifier`: 打开验证器
+- `web.home.open.title`: 哪些是开放的
+- `web.home.open.notation.title`: 记法及其要求
+- `web.home.open.notation.text`: standard 文件夹中的全部内容都按 PostgreSQL 许可证提供：语言、每种图表类型的规则和测试用例。无需付费，也无需签订协议，即可使用、复制、修改和分享。请随附保留版权声明和许可证文本。
+- `web.home.open.tools.title`: 概念验证工具
+- `web.home.open.tools.text`: 查看器、可视化设计器和验证器，以及 DDN 自己的文档、示例和网站代码，都是依据 GPL-2.0 或更高版本的自由软件。它们展示该记法的实际运行。
+- `web.home.open.own.title`: 制作自己的工具
+- `web.home.open.own.text`: 该记法不限制你的工具，它们可以使用任何许可证。从 DDN 工具中复制的代码仍然遵循 GPL。
+- `web.home.open.more`: 阅读完整的许可证页面
+- `web.licence.summary.title`: 简而言之
+- `web.licence.summary.notation`: standard 文件夹中的记法及其要求按 PostgreSQL 许可证提供。只要保留版权声明和许可证文本，任何人都可以免费、无需协议地使用、复制、修改和分享。
+- `web.licence.summary.tools`: 概念验证工具（查看器、可视化设计器和验证器）以及 DDN 自己的文档、示例和网站代码，按 GPL-2.0 或更高版本提供。
+- `web.licence.summary.own`: 任何人都可以为 DDN 制作自己的工具，并使用任何许可证。从 DDN 工具中复制的代码仍然遵循 GPL。
+- `web.licence.summary.note`: 本摘要不构成法律意见。适用的是下面的完整许可证文本。
+- `web.open.note.download`: 下面的概念验证工具按 GPL-2.0 或更高版本提供。它们所画的记法按 PostgreSQL 许可证提供。使用 DDN 并不一定需要这些工具。
+- `web.open.note.standard`: 标准中的全部内容都按 PostgreSQL 许可证提供。无需付费，也无需签订协议，即可使用、复制、修改和分享。请随附保留版权声明和许可证文本。
+- `web.theme.forest`: 森林
+- `web.theme.graphite`: 石墨
+- `shell.display.forest`: 森林
+- `shell.display.graphite`: 石墨
+- `shell.about.licence`: DDN 的概念验证工具是依据 GPL-2.0-or-later 的自由软件。DDN 记法按 PostgreSQL 许可证开放。DDN 由 ScratchBird Software Inc. 赞助。ScratchWeaver在相同菜单的基础上增加了协作、实时布局共享、托管连接器、模板和更多输出格式。
+
+*zh-Hant*
+- `web.project.bar`: 此記法依 {notation} 開放。概念驗證工具是依 {licence} 授權的自由軟體。贊助者：{sponsor}
+- `web.project.notation`: PostgreSQL 授權條款
+- `web.footer.licence`: 記法：PostgreSQL 授權條款。概念驗證工具：GPL-2.0 或更新版本
+- `web.home.model.title`: 一個模型，多種圖
+- `web.home.model.text`: 這一個檔案只寫一次事實：採購流程中誰做什麼。然後它用 {count} 種不同的檢視畫出來。這裡展示其中三種。
+- `web.home.model.label`: 共用檔案的一部分
+- `web.home.range.title`: 適用於多種工作的圖
+- `web.home.range.text`: 下面每幅圖都由一個純文字檔畫出。其中有商業模式圖、組織圖、軟體、資料、圖表、計畫和工程模型。
+- `web.home.range.all`: 查看所有圖表類型
+- `web.home.tools.title`: 三個概念驗證工具
+- `web.home.tools.text`: 這些工具展示此記法的實際運作。它們不是使用此記法的唯一方式：任何人都可以製作自己的工具。
+- `web.home.designer.title`: 視覺化設計工具
+- `web.home.designer.text`: 修改圖或文字。每一處變更都會顯示在另一側。
+- `web.home.viewer.title`: 檢視器
+- `web.home.viewer.text`: 開啟檔案，四處看看。可以讀到圖中任何部分背後的原始碼。
+- `web.home.verifier.title`: 驗證器
+- `web.home.verifier.text`: 依規則檢查檔案。訊息會指出需要修改的那一行。
+- `web.home.verifier.label`: 有一處錯誤的小檔案
+- `web.home.verifier.explain`: 驗證器指出第 {line} 行，並說明那裡應該是什麼。
+- `web.home.open.viewer`: 開啟檢視器
+- `web.home.open.verifier`: 開啟驗證器
+- `web.home.open.title`: 哪些是開放的
+- `web.home.open.notation.title`: 記法及其要求
+- `web.home.open.notation.text`: standard 資料夾中的全部內容都依 PostgreSQL 授權條款提供：語言、每種圖表類型的規則和測試案例。無需付費，也無需簽訂協議，即可使用、複製、修改和分享。請隨附保留著作權聲明和授權條款文字。
+- `web.home.open.tools.title`: 概念驗證工具
+- `web.home.open.tools.text`: 檢視器、視覺化設計工具和驗證器，以及 DDN 自己的文件、範例和網站程式碼，都是依 GPL-2.0 或更新版本授權的自由軟體。它們展示此記法的實際運作。
+- `web.home.open.own.title`: 製作自己的工具
+- `web.home.open.own.text`: 此記法不限制你的工具，它們可以使用任何授權條款。從 DDN 工具複製的程式碼仍然遵循 GPL。
+- `web.home.open.more`: 閱讀完整的授權條款頁面
+- `web.licence.summary.title`: 簡而言之
+- `web.licence.summary.notation`: standard 資料夾中的記法及其要求依 PostgreSQL 授權條款提供。只要保留著作權聲明和授權條款文字，任何人都可以免費、無需協議地使用、複製、修改和分享。
+- `web.licence.summary.tools`: 概念驗證工具（檢視器、視覺化設計工具和驗證器）以及 DDN 自己的文件、範例和網站程式碼，依 GPL-2.0 或更新版本提供。
+- `web.licence.summary.own`: 任何人都可以為 DDN 製作自己的工具，並使用任何授權條款。從 DDN 工具複製的程式碼仍然遵循 GPL。
+- `web.licence.summary.note`: 本摘要不構成法律意見。適用的是下面的完整授權條款文字。
+- `web.open.note.download`: 下面的概念驗證工具依 GPL-2.0 或更新版本提供。它們所畫的記法依 PostgreSQL 授權條款提供。使用 DDN 並不一定需要這些工具。
+- `web.open.note.standard`: 標準中的全部內容都依 PostgreSQL 授權條款提供。無需付費，也無需簽訂協議，即可使用、複製、修改和分享。請隨附保留著作權聲明和授權條款文字。
+- `web.theme.forest`: 森林
+- `web.theme.graphite`: 石墨
+- `shell.display.forest`: 森林
+- `shell.display.graphite`: 石墨
+- `shell.about.licence`: DDN 的概念驗證工具是依 GPL-2.0-or-later 授權的自由軟體。DDN 記法依 PostgreSQL 授權條款開放。DDN 由 ScratchBird Software Inc. 贊助。ScratchWeaver以相同的功能表提供共同作業、即時版面配置共用、受管理的連接器、範本和更多輸出格式。
+
+*ko*
+- `web.project.bar`: 표기법은 {notation}에 따라 공개되어 있습니다. 개념 증명 도구는 {licence}에 따른 자유 소프트웨어입니다. 후원: {sponsor}
+- `web.project.notation`: PostgreSQL 라이선스
+- `web.footer.licence`: 표기법: PostgreSQL 라이선스. 개념 증명 도구: GPL-2.0 이상
+- `web.home.model.title`: 하나의 모델, 여러 그림
+- `web.home.model.text`: 이 파일 하나에 구매 과정에서 누가 무엇을 하는지를 한 번만 적습니다. 그런 다음 {count}가지 서로 다른 뷰로 그립니다. 여기에는 그중 세 가지를 보여 줍니다.
+- `web.home.model.label`: 공유 파일의 일부
+- `web.home.range.title`: 다양한 일을 위한 그림
+- `web.home.range.text`: 아래 그림은 모두 간단한 텍스트 파일로 그린 것입니다. 비즈니스 모델 캔버스, 조직도, 소프트웨어, 데이터, 차트, 계획, 엔지니어링 모델이 있습니다.
+- `web.home.range.all`: 모든 다이어그램 유형 보기
+- `web.home.tools.title`: 개념 증명 도구 세 가지
+- `web.home.tools.text`: 이 도구들은 표기법이 실제로 동작하는 모습을 보여 줍니다. 이것이 유일한 사용법은 아닙니다. 누구나 자신의 도구를 만들 수 있습니다.
+- `web.home.designer.title`: 비주얼 디자이너
+- `web.home.designer.text`: 그림이나 텍스트를 바꾸세요. 바꾼 내용은 다른 쪽에 바로 나타납니다.
+- `web.home.viewer.title`: 뷰어
+- `web.home.viewer.text`: 파일을 열고 둘러보세요. 그림의 어느 부분이든 그 뒤에 있는 소스를 읽을 수 있습니다.
+- `web.home.verifier.title`: 검증기
+- `web.home.verifier.text`: 파일이 규칙에 맞는지 확인합니다. 고쳐야 할 줄을 메시지가 알려 줍니다.
+- `web.home.verifier.label`: 실수가 하나 있는 작은 파일
+- `web.home.verifier.explain`: 검증기는 {line}번째 줄을 가리키며 그곳에서 무엇을 기대했는지 알려 줍니다.
+- `web.home.open.viewer`: 뷰어 열기
+- `web.home.open.verifier`: 검증기 열기
+- `web.home.open.title`: 무엇이 공개되어 있나요
+- `web.home.open.notation.title`: 표기법과 그 요구 사항
+- `web.home.open.notation.text`: standard 폴더의 모든 내용은 PostgreSQL 라이선스에 따릅니다. 언어, 다이어그램 유형별 규칙, 테스트 사례가 포함됩니다. 비용이나 계약 없이 사용, 복사, 수정, 공유할 수 있습니다. 저작권 고지와 라이선스 문구는 함께 유지해 주세요.
+- `web.home.open.tools.title`: 개념 증명 도구
+- `web.home.open.tools.text`: 뷰어, 비주얼 디자이너, 검증기와 DDN 자체의 문서, 예제, 웹사이트 코드는 GPL-2.0 이상에 따른 자유 소프트웨어입니다. 표기법이 동작하는 모습을 보여 줍니다.
+- `web.home.open.own.title`: 나만의 도구 만들기
+- `web.home.open.own.text`: 표기법은 여러분의 도구에 어떤 제한도 두지 않으며, 어떤 라이선스든 쓸 수 있습니다. DDN 도구에서 복사한 코드는 계속 GPL을 따릅니다.
+- `web.home.open.more`: 라이선스 전체 페이지 읽기
+- `web.licence.summary.title`: 요약
+- `web.licence.summary.notation`: standard 폴더에 있는 표기법과 그 요구 사항은 PostgreSQL 라이선스에 따릅니다. 저작권 고지와 라이선스 문구를 함께 두면 누구나 비용이나 계약 없이 사용, 복사, 수정, 공유할 수 있습니다.
+- `web.licence.summary.tools`: 개념 증명 도구(뷰어, 비주얼 디자이너, 검증기)와 DDN 자체의 문서, 예제, 웹사이트 코드는 GPL-2.0 이상에 따릅니다.
+- `web.licence.summary.own`: 누구나 DDN용 도구를 직접 만들 수 있으며 어떤 라이선스든 쓸 수 있습니다. DDN 도구에서 복사한 코드는 계속 GPL을 따릅니다.
+- `web.licence.summary.note`: 이 요약은 법률 자문이 아닙니다. 적용되는 것은 아래의 라이선스 전문입니다.
+- `web.open.note.download`: 아래의 개념 증명 도구는 GPL-2.0 이상에 따릅니다. 이 도구가 그리는 표기법은 PostgreSQL 라이선스에 따릅니다. DDN을 쓰는 데 이 도구가 꼭 필요하지는 않습니다.
+- `web.open.note.standard`: 표준에 포함된 모든 내용은 PostgreSQL 라이선스에 따릅니다. 비용이나 계약 없이 사용, 복사, 수정, 공유할 수 있습니다. 저작권 고지와 라이선스 문구는 함께 유지해 주세요.
+- `web.theme.forest`: 숲
+- `web.theme.graphite`: 흑연
+- `shell.display.forest`: 숲
+- `shell.display.graphite`: 흑연
+- `shell.about.licence`: DDN의 개념 증명 도구는 GPL-2.0-or-later에 따른 자유 소프트웨어입니다. DDN 표기법은 PostgreSQL 라이선스에 따라 공개되어 있습니다. DDN은 ScratchBird Software Inc.가 후원합니다. ScratchWeaver는 동일한 메뉴에 공동 작업, 실시간 레이아웃 공유, 관리형 커넥터, 템플릿 및 더 많은 출력 형식을 추가합니다.
+
+*cs*
+- `web.project.bar`: Notace je otevřená pod licencí {notation}. Nástroje typu proof of concept jsou svobodný software pod licencí {licence}. Sponzoruje {sponsor}
+- `web.project.notation`: licencí PostgreSQL
+- `web.footer.licence`: Notace: licence PostgreSQL. Nástroje proof of concept: GPL-2.0 nebo novější
+- `web.home.model.title`: Jeden model, mnoho obrázků
+- `web.home.model.text`: Tento jediný soubor uvádí fakta jen jednou: kdo co dělá v nákupním procesu. Pak je vykreslí v {count} různých pohledech. Tři z nich vidíte zde.
+- `web.home.model.label`: Část společného souboru
+- `web.home.range.title`: Obrázky pro mnoho druhů práce
+- `web.home.range.text`: Každý obrázek níže je nakreslen z prostého textového souboru. Najdete mezi nimi plátno obchodního modelu, organizační schéma, software, data, graf, plán a inženýrský model.
+- `web.home.range.all`: Zobrazit všechny typy diagramů
+- `web.home.tools.title`: Tři nástroje typu proof of concept
+- `web.home.tools.text`: Tyto nástroje ukazují, že notace funguje. Nejsou jediným způsobem, jak ji používat: každý si může vytvořit vlastní.
+- `web.home.designer.title`: Vizuální návrhář
+- `web.home.designer.text`: Změňte obrázek nebo text. Každá změna se objeví i na druhé straně.
+- `web.home.viewer.title`: Prohlížeč
+- `web.home.viewer.text`: Otevřete soubor a rozhlédněte se. Přečtěte si zdroj kterékoli části obrázku.
+- `web.home.verifier.title`: Ověřovač
+- `web.home.verifier.text`: Zkontrolujte soubor podle pravidel. Zpráva ukáže řádek, který je třeba opravit.
+- `web.home.verifier.label`: Malý soubor s jednou chybou
+- `web.home.verifier.explain`: Ověřovač ukáže na řádek {line} a řekne, co tam očekával.
+- `web.home.open.viewer`: Otevřít prohlížeč
+- `web.home.open.verifier`: Otevřít ověřovač
+- `web.home.open.title`: Co je otevřené
+- `web.home.open.notation.title`: Notace a její požadavky
+- `web.home.open.notation.text`: Vše ve složce standard je pod licencí PostgreSQL: jazyk, pravidla pro každý typ diagramu a testovací případy. Můžete to používat, kopírovat, měnit a sdílet bez poplatku a bez smlouvy. Oznámení o autorských právech a text licence ponechte s ním.
+- `web.home.open.tools.title`: Nástroje typu proof of concept
+- `web.home.open.tools.text`: Prohlížeč, vizuální návrhář a ověřovač spolu s vlastní dokumentací, příklady a kódem webu DDN jsou svobodný software pod licencí GPL-2.0 nebo novější. Ukazují, že notace funguje.
+- `web.home.open.own.title`: Vytvořte si vlastní nástroje
+- `web.home.open.own.text`: Notace nijak neomezuje vaše nástroje a mohou mít libovolnou licenci. Kód zkopírovaný z nástrojů DDN zůstává pod licencí GPL.
+- `web.home.open.more`: Přečíst si celou stránku o licenci
+- `web.licence.summary.title`: Stručně
+- `web.licence.summary.notation`: Notace a její požadavky ve složce standard jsou pod licencí PostgreSQL. Kdokoli je smí bez poplatku a bez smlouvy používat, kopírovat, měnit a sdílet, pokud s nimi zůstane oznámení o autorských právech a text licence.
+- `web.licence.summary.tools`: Nástroje typu proof of concept (prohlížeč, vizuální návrhář a ověřovač) a vlastní dokumentace, příklady a kód webu DDN jsou pod licencí GPL-2.0 nebo novější.
+- `web.licence.summary.own`: Kdokoli může vytvořit vlastní nástroje pro DDN pod libovolnou licencí. Kód zkopírovaný z nástrojů DDN zůstává pod licencí GPL.
+- `web.licence.summary.note`: Toto shrnutí není právní poradenství. Platí úplná znění licencí uvedená níže.
+- `web.open.note.download`: Nástroje typu proof of concept níže jsou pod licencí GPL-2.0 nebo novější. Notace, kterou kreslí, je pod licencí PostgreSQL. K používání DDN tyto nástroje nepotřebujete.
+- `web.open.note.standard`: Vše ve standardu je pod licencí PostgreSQL. Můžete to používat, kopírovat, měnit a sdílet bez poplatku a bez smlouvy. Oznámení o autorských právech a text licence ponechte s ním.
+- `web.theme.forest`: Les
+- `web.theme.graphite`: Grafit
+- `shell.display.forest`: Les
+- `shell.display.graphite`: Grafit
+- `shell.about.licence`: Nástroje DDN typu proof of concept jsou svobodný software pod licencí GPL-2.0-or-later. Notace DDN je otevřená pod licencí PostgreSQL. DDN sponzoruje ScratchBird Software Inc. ScratchWeaver, komerční edice, přidává spolupráci, sdílení rozvržení naživo, spravované konektory, šablony a další výstupní formáty se stejnými nabídkami.
+
+*id*
+- `web.project.bar`: Notasi ini terbuka di bawah {notation}. Alat pembuktian konsep adalah perangkat lunak bebas di bawah {licence}. Disponsori oleh {sponsor}
+- `web.project.notation`: Lisensi PostgreSQL
+- `web.footer.licence`: Notasi: Lisensi PostgreSQL. Alat pembuktian konsep: GPL-2.0 atau yang lebih baru
+- `web.home.model.title`: Satu model, banyak gambar
+- `web.home.model.text`: Satu berkas ini menyatakan fakta sekali saja: siapa melakukan apa dalam proses pembelian. Lalu berkas itu menggambarnya dalam {count} tampilan berbeda. Tiga di antaranya ditampilkan di sini.
+- `web.home.model.label`: Bagian dari berkas bersama
+- `web.home.range.title`: Gambar untuk berbagai jenis pekerjaan
+- `web.home.range.text`: Setiap gambar di bawah dibuat dari berkas teks biasa. Ada kanvas model bisnis, bagan organisasi, perangkat lunak, data, grafik, rencana, dan model rekayasa.
+- `web.home.range.all`: Lihat semua jenis diagram
+- `web.home.tools.title`: Tiga alat pembuktian konsep
+- `web.home.tools.text`: Alat-alat ini memperlihatkan notasi bekerja. Ini bukan satu-satunya cara memakainya: siapa pun boleh membuat alatnya sendiri.
+- `web.home.designer.title`: Perancang visual
+- `web.home.designer.text`: Ubah gambar atau teksnya. Setiap perubahan muncul di sisi lainnya.
+- `web.home.viewer.title`: Penampil
+- `web.home.viewer.text`: Buka berkas dan lihat-lihat. Baca sumber di balik bagian mana pun dari gambar.
+- `web.home.verifier.title`: Pemverifikasi
+- `web.home.verifier.text`: Periksa berkas menurut aturan. Sebuah pesan menunjuk baris yang perlu diperbaiki.
+- `web.home.verifier.label`: Berkas kecil dengan satu kesalahan
+- `web.home.verifier.explain`: Pemverifikasi menunjuk baris {line} dan menyebut apa yang diharapkan di sana.
+- `web.home.open.viewer`: Buka penampil
+- `web.home.open.verifier`: Buka pemverifikasi
+- `web.home.open.title`: Apa yang terbuka
+- `web.home.open.notation.title`: Notasi dan persyaratannya
+- `web.home.open.notation.text`: Semua yang ada di folder standard berada di bawah Lisensi PostgreSQL: bahasanya, aturan untuk setiap jenis diagram, dan kasus ujinya. Gunakan, salin, ubah, dan bagikan tanpa biaya dan tanpa perjanjian. Sertakan pemberitahuan hak cipta dan teks lisensi bersamanya.
+- `web.home.open.tools.title`: Alat pembuktian konsep
+- `web.home.open.tools.text`: Penampil, perancang visual, dan pemverifikasi, bersama dokumentasi, contoh, dan kode situs web DDN sendiri, adalah perangkat lunak bebas di bawah GPL-2.0 atau yang lebih baru. Semuanya memperlihatkan notasi bekerja.
+- `web.home.open.own.title`: Buat alat Anda sendiri
+- `web.home.open.own.text`: Notasi tidak membatasi alat Anda, dan alat itu boleh memakai lisensi apa pun. Kode yang Anda salin dari alat DDN tetap berada di bawah GPL.
+- `web.home.open.more`: Baca halaman lisensi selengkapnya
+- `web.licence.summary.title`: Singkatnya
+- `web.licence.summary.notation`: Notasi dan persyaratannya, di folder standard, berada di bawah Lisensi PostgreSQL. Siapa pun boleh menggunakan, menyalin, mengubah, dan membagikannya tanpa biaya atau perjanjian, asalkan pemberitahuan hak cipta dan teks lisensi tetap menyertainya.
+- `web.licence.summary.tools`: Alat pembuktian konsep (penampil, perancang visual, dan pemverifikasi), serta dokumentasi, contoh, dan kode situs web DDN sendiri, berada di bawah GPL-2.0 atau yang lebih baru.
+- `web.licence.summary.own`: Siapa pun boleh membuat alat sendiri untuk DDN, dengan lisensi apa pun. Kode yang disalin dari alat DDN tetap berada di bawah GPL.
+- `web.licence.summary.note`: Ringkasan ini bukan nasihat hukum. Yang berlaku adalah teks lengkap lisensi di bawah ini.
+- `web.open.note.download`: Alat pembuktian konsep di bawah ini berada di bawah GPL-2.0 atau yang lebih baru. Notasi yang digambarnya berada di bawah Lisensi PostgreSQL. Anda tidak perlu alat ini untuk memakai DDN.
+- `web.open.note.standard`: Semua yang ada dalam standar berada di bawah Lisensi PostgreSQL. Gunakan, salin, ubah, dan bagikan tanpa biaya dan tanpa perjanjian. Sertakan pemberitahuan hak cipta dan teks lisensi bersamanya.
+- `web.theme.forest`: Hutan
+- `web.theme.graphite`: Grafit
+- `shell.display.forest`: Hutan
+- `shell.display.graphite`: Grafit
+- `shell.about.licence`: Alat pembuktian konsep DDN adalah perangkat lunak bebas di bawah GPL-2.0-or-later. Notasi DDN terbuka di bawah Lisensi PostgreSQL. DDN disponsori oleh ScratchBird Software Inc. ScratchWeaver, edisi komersial, menambahkan kolaborasi, berbagi tata letak langsung, konektor terkelola, templat, dan lebih banyak format keluaran dengan menu yang sama.
+
+*it*
+- `web.project.bar`: La notazione è aperta con la {notation}. Gli strumenti di prova di fattibilità sono software libero con {licence}. Sponsorizzato da {sponsor}
+- `web.project.notation`: Licenza PostgreSQL
+- `web.footer.licence`: Notazione: licenza PostgreSQL. Strumenti di prova di fattibilità: GPL-2.0 o successiva
+- `web.home.model.title`: Un modello, tante immagini
+- `web.home.model.text`: Questo unico file dichiara i fatti una volta sola: chi fa che cosa in un processo di acquisto. Poi li disegna in {count} viste diverse. Qui ne vedi tre.
+- `web.home.model.label`: Parte del file condiviso
+- `web.home.range.title`: Immagini per molti tipi di lavoro
+- `web.home.range.text`: Ogni immagine qui sotto è disegnata da un semplice file di testo. Ci sono una tela del modello di business, un organigramma, software, dati, un grafico, un piano e un modello di ingegneria.
+- `web.home.range.all`: Vedi tutti i tipi di diagramma
+- `web.home.tools.title`: Tre strumenti di prova di fattibilità
+- `web.home.tools.text`: Questi strumenti mostrano la notazione al lavoro. Non sono l’unico modo di usarla: chiunque può creare i propri.
+- `web.home.designer.title`: Progettista visuale
+- `web.home.designer.text`: Modifica l’immagine o il testo. Ogni modifica compare anche dall’altra parte.
+- `web.home.viewer.title`: Visualizzatore
+- `web.home.viewer.text`: Apri un file e dai un’occhiata. Leggi il sorgente dietro ogni parte dell’immagine.
+- `web.home.verifier.title`: Verificatore
+- `web.home.verifier.text`: Controlla un file in base alle regole. Un messaggio indica la riga da correggere.
+- `web.home.verifier.label`: Un piccolo file con un errore
+- `web.home.verifier.explain`: Il verificatore indica la riga {line} e dice che cosa si aspettava lì.
+- `web.home.open.viewer`: Apri il visualizzatore
+- `web.home.open.verifier`: Apri il verificatore
+- `web.home.open.title`: Che cosa è aperto
+- `web.home.open.notation.title`: La notazione e i suoi requisiti
+- `web.home.open.notation.text`: Tutto ciò che si trova nella cartella standard è con licenza PostgreSQL: il linguaggio, le regole di ogni tipo di diagramma e i casi di prova. Puoi usarlo, copiarlo, modificarlo e condividerlo, senza costi e senza accordi. Conserva con esso l’avviso di copyright e il testo della licenza.
+- `web.home.open.tools.title`: Gli strumenti di prova di fattibilità
+- `web.home.open.tools.text`: Il visualizzatore, il progettista visuale e il verificatore, con la documentazione, gli esempi e il codice del sito di DDN, sono software libero con GPL-2.0 o successiva. Mostrano la notazione al lavoro.
+- `web.home.open.own.title`: Crea i tuoi strumenti
+- `web.home.open.own.text`: La notazione non pone limiti ai tuoi strumenti, che possono usare qualsiasi licenza. Il codice copiato dagli strumenti DDN resta sotto GPL.
+- `web.home.open.more`: Leggi la pagina completa sulla licenza
+- `web.licence.summary.title`: In breve
+- `web.licence.summary.notation`: La notazione e i suoi requisiti, nella cartella standard, sono con licenza PostgreSQL. Chiunque può usarli, copiarli, modificarli e condividerli senza costi o accordi, se restano con essi l’avviso di copyright e il testo della licenza.
+- `web.licence.summary.tools`: Gli strumenti di prova di fattibilità (visualizzatore, progettista visuale e verificatore), e la documentazione, gli esempi e il codice del sito di DDN, sono con GPL-2.0 o successiva.
+- `web.licence.summary.own`: Chiunque può creare i propri strumenti per DDN, con qualsiasi licenza. Il codice copiato dagli strumenti DDN resta sotto GPL.
+- `web.licence.summary.note`: Questo riassunto non è una consulenza legale. Valgono i testi completi delle licenze riportati sotto.
+- `web.open.note.download`: Gli strumenti di prova di fattibilità qui sotto sono con GPL-2.0 o successiva. La notazione che disegnano è con licenza PostgreSQL. Non servono questi strumenti per usare DDN.
+- `web.open.note.standard`: Tutto ciò che è nello standard è con licenza PostgreSQL. Puoi usarlo, copiarlo, modificarlo e condividerlo, senza costi e senza accordi. Conserva con esso l’avviso di copyright e il testo della licenza.
+- `web.theme.forest`: Foresta
+- `web.theme.graphite`: Grafite
+- `shell.display.forest`: Foresta
+- `shell.display.graphite`: Grafite
+- `shell.about.licence`: Gli strumenti di prova di fattibilità di DDN sono software libero con GPL-2.0-or-later. La notazione DDN è aperta con la licenza PostgreSQL. DDN è sponsorizzato da ScratchBird Software Inc. ScratchWeaver, l'edizione commerciale, aggiunge collaborazione, condivisione del layout in tempo reale, connettori gestiti, modelli e altri formati di output con gli stessi menu.
+
+*pl*
+- `web.project.bar`: Notacja jest otwarta na licencji {notation}. Narzędzia typu proof of concept to wolne oprogramowanie na licencji {licence}. Sponsor: {sponsor}
+- `web.project.notation`: licencji PostgreSQL
+- `web.footer.licence`: Notacja: licencja PostgreSQL. Narzędzia proof of concept: GPL-2.0 lub nowsza
+- `web.home.model.title`: Jeden model, wiele obrazów
+- `web.home.model.text`: Ten jeden plik podaje fakty tylko raz: kto co robi w procesie zakupów. Potem rysuje je w {count} różnych widokach. Trzy z nich widać tutaj.
+- `web.home.model.label`: Fragment wspólnego pliku
+- `web.home.range.title`: Obrazy do wielu rodzajów pracy
+- `web.home.range.text`: Każdy obraz poniżej jest narysowany z prostego pliku tekstowego. Są wśród nich kanwa modelu biznesowego, schemat organizacyjny, oprogramowanie, dane, wykres, plan i model inżynierski.
+- `web.home.range.all`: Zobacz wszystkie typy diagramów
+- `web.home.tools.title`: Trzy narzędzia typu proof of concept
+- `web.home.tools.text`: Te narzędzia pokazują, że notacja działa. Nie są jedynym sposobem jej używania: każdy może zrobić własne.
+- `web.home.designer.title`: Projektant wizualny
+- `web.home.designer.text`: Zmień obraz lub tekst. Każda zmiana pojawia się po drugiej stronie.
+- `web.home.viewer.title`: Przeglądarka
+- `web.home.viewer.text`: Otwórz plik i rozejrzyj się. Przeczytaj źródło dowolnej części obrazu.
+- `web.home.verifier.title`: Weryfikator
+- `web.home.verifier.text`: Sprawdź plik pod kątem reguł. Komunikat wskazuje wiersz do poprawienia.
+- `web.home.verifier.label`: Mały plik z jednym błędem
+- `web.home.verifier.explain`: Weryfikator wskazuje wiersz {line} i podaje, czego tam oczekiwał.
+- `web.home.open.viewer`: Otwórz przeglądarkę
+- `web.home.open.verifier`: Otwórz weryfikator
+- `web.home.open.title`: Co jest otwarte
+- `web.home.open.notation.title`: Notacja i jej wymagania
+- `web.home.open.notation.text`: Wszystko w folderze standard jest na licencji PostgreSQL: język, reguły dla każdego typu diagramu i przypadki testowe. Możesz tego używać, kopiować, zmieniać i udostępniać, bez opłat i bez umowy. Zachowaj przy tym informację o prawach autorskich i tekst licencji.
+- `web.home.open.tools.title`: Narzędzia typu proof of concept
+- `web.home.open.tools.text`: Przeglądarka, projektant wizualny i weryfikator oraz własna dokumentacja, przykłady i kod strony DDN to wolne oprogramowanie na licencji GPL-2.0 lub nowszej. Pokazują, że notacja działa.
+- `web.home.open.own.title`: Zrób własne narzędzia
+- `web.home.open.own.text`: Notacja nie ogranicza twoich narzędzi, a mogą one mieć dowolną licencję. Kod skopiowany z narzędzi DDN pozostaje na licencji GPL.
+- `web.home.open.more`: Przeczytaj całą stronę o licencji
+- `web.licence.summary.title`: W skrócie
+- `web.licence.summary.notation`: Notacja i jej wymagania, w folderze standard, są na licencji PostgreSQL. Każdy może ich używać, kopiować, zmieniać i udostępniać bez opłat i bez umowy, jeśli zachowa informację o prawach autorskich i tekst licencji.
+- `web.licence.summary.tools`: Narzędzia proof of concept (przeglądarka, projektant wizualny i weryfikator) oraz własna dokumentacja, przykłady i kod strony DDN są na licencji GPL-2.0 lub nowszej.
+- `web.licence.summary.own`: Każdy może zrobić własne narzędzia dla DDN, na dowolnej licencji. Kod skopiowany z narzędzi DDN pozostaje na licencji GPL.
+- `web.licence.summary.note`: To podsumowanie nie jest poradą prawną. Obowiązują pełne teksty licencji podane poniżej.
+- `web.open.note.download`: Narzędzia proof of concept poniżej są na licencji GPL-2.0 lub nowszej. Notacja, którą rysują, jest na licencji PostgreSQL. Do używania DDN nie potrzebujesz tych narzędzi.
+- `web.open.note.standard`: Wszystko w standardzie jest na licencji PostgreSQL. Możesz tego używać, kopiować, zmieniać i udostępniać, bez opłat i bez umowy. Zachowaj przy tym informację o prawach autorskich i tekst licencji.
+- `web.theme.forest`: Las
+- `web.theme.graphite`: Grafit
+- `shell.display.forest`: Las
+- `shell.display.graphite`: Grafit
+- `shell.about.licence`: Narzędzia DDN typu proof of concept to wolne oprogramowanie na licencji GPL-2.0-or-later. Notacja DDN jest otwarta na licencji PostgreSQL. DDN jest sponsorowany przez ScratchBird Software Inc. ScratchWeaver, wydanie komercyjne, dodaje współpracę, udostępnianie układu na żywo, zarządzane łączniki, szablony i więcej formatów wyjściowych, z tymi samymi menu.
+
+*pt-BR*
+- `web.project.bar`: A notação é aberta sob a {notation}. As ferramentas de prova de conceito são software livre sob {licence}. Patrocinado por {sponsor}
+- `web.project.notation`: Licença PostgreSQL
+- `web.footer.licence`: Notação: licença PostgreSQL. Ferramentas de prova de conceito: GPL-2.0 ou posterior
+- `web.home.model.title`: Um modelo, várias imagens
+- `web.home.model.text`: Este único arquivo declara os fatos uma só vez: quem faz o quê em um processo de compras. Depois ele os desenha em {count} visualizações diferentes. Três delas aparecem aqui.
+- `web.home.model.label`: Parte do arquivo compartilhado
+- `web.home.range.title`: Imagens para muitos tipos de trabalho
+- `web.home.range.text`: Cada imagem abaixo é desenhada a partir de um arquivo de texto simples. Há uma tela de modelo de negócio, um organograma, software, dados, um gráfico, um plano e um modelo de engenharia.
+- `web.home.range.all`: Ver todos os tipos de diagrama
+- `web.home.tools.title`: Três ferramentas de prova de conceito
+- `web.home.tools.text`: Estas ferramentas mostram a notação funcionando. Não são a única forma de usá-la: qualquer pessoa pode criar as suas.
+- `web.home.designer.title`: Designer visual
+- `web.home.designer.text`: Altere a imagem ou o texto. Cada mudança aparece do outro lado.
+- `web.home.viewer.title`: Visualizador
+- `web.home.viewer.text`: Abra um arquivo e explore. Leia o código-fonte por trás de qualquer parte da imagem.
+- `web.home.verifier.title`: Verificador
+- `web.home.verifier.text`: Verifique um arquivo com as regras. Uma mensagem aponta a linha que precisa de correção.
+- `web.home.verifier.label`: Um arquivo pequeno com um erro
+- `web.home.verifier.explain`: O verificador aponta a linha {line} e diz o que esperava ali.
+- `web.home.open.viewer`: Abrir o visualizador
+- `web.home.open.verifier`: Abrir o verificador
+- `web.home.open.title`: O que é aberto
+- `web.home.open.notation.title`: A notação e seus requisitos
+- `web.home.open.notation.text`: Tudo na pasta standard está sob a licença PostgreSQL: a linguagem, as regras de cada tipo de diagrama e os casos de teste. Você pode usar, copiar, modificar e compartilhar, sem custo e sem acordo. Mantenha junto o aviso de direitos autorais e o texto da licença.
+- `web.home.open.tools.title`: As ferramentas de prova de conceito
+- `web.home.open.tools.text`: O visualizador, o designer visual e o verificador, junto com a documentação, os exemplos e o código do site do DDN, são software livre sob GPL-2.0 ou posterior. Eles mostram a notação funcionando.
+- `web.home.open.own.title`: Crie suas próprias ferramentas
+- `web.home.open.own.text`: A notação não impõe limite às suas ferramentas, e elas podem usar qualquer licença. O código copiado das ferramentas do DDN continua sob a GPL.
+- `web.home.open.more`: Ler a página completa da licença
+- `web.licence.summary.title`: Em resumo
+- `web.licence.summary.notation`: A notação e seus requisitos, na pasta standard, estão sob a licença PostgreSQL. Qualquer pessoa pode usá-los, copiá-los, modificá-los e compartilhá-los sem custo ou acordo, se o aviso de direitos autorais e o texto da licença permanecerem com eles.
+- `web.licence.summary.tools`: As ferramentas de prova de conceito (visualizador, designer visual e verificador), e a documentação, os exemplos e o código do site do DDN, estão sob GPL-2.0 ou posterior.
+- `web.licence.summary.own`: Qualquer pessoa pode criar suas próprias ferramentas para o DDN, sob qualquer licença. O código copiado das ferramentas do DDN continua sob a GPL.
+- `web.licence.summary.note`: Este resumo não é aconselhamento jurídico. O que vale são os textos completos das licenças abaixo.
+- `web.open.note.download`: As ferramentas de prova de conceito abaixo estão sob GPL-2.0 ou posterior. A notação que elas desenham está sob a licença PostgreSQL. Você não precisa dessas ferramentas para usar o DDN.
+- `web.open.note.standard`: Tudo no padrão está sob a licença PostgreSQL. Você pode usar, copiar, modificar e compartilhar, sem custo e sem acordo. Mantenha junto o aviso de direitos autorais e o texto da licença.
+- `web.theme.forest`: Floresta
+- `web.theme.graphite`: Grafite
+- `shell.display.forest`: Floresta
+- `shell.display.graphite`: Grafite
+- `shell.about.licence`: As ferramentas de prova de conceito do DDN são software livre sob GPL-2.0-or-later. A notação DDN é aberta sob a licença PostgreSQL. O DDN é patrocinado pela ScratchBird Software Inc. ScratchWeaver, a edição comercial, acrescenta colaboração, compartilhamento de layout em tempo real, conectores gerenciados, modelos e mais formatos de saída, com os mesmos menus.
+
+*ru*
+- `web.project.bar`: Нотация открыта по лицензии {notation}. Инструменты для проверки концепции — свободное программное обеспечение по лицензии {licence}. Спонсор: {sponsor}
+- `web.project.notation`: лицензии PostgreSQL
+- `web.footer.licence`: Нотация: лицензия PostgreSQL. Инструменты для проверки концепции: GPL-2.0 или новее
+- `web.home.model.title`: Одна модель — много картинок
+- `web.home.model.text`: В этом одном файле факты записаны один раз: кто что делает в процессе закупок. Затем он рисует их в {count} разных видах. Здесь показаны три из них.
+- `web.home.model.label`: Часть общего файла
+- `web.home.range.title`: Картинки для самых разных задач
+- `web.home.range.text`: Каждая картинка ниже нарисована по простому текстовому файлу. Среди них канва бизнес-модели, схема организации, программное обеспечение, данные, график, план и инженерная модель.
+- `web.home.range.all`: Посмотреть все типы диаграмм
+- `web.home.tools.title`: Три инструмента для проверки концепции
+- `web.home.tools.text`: Эти инструменты показывают нотацию в работе. Это не единственный способ её использовать: каждый может сделать свои.
+- `web.home.designer.title`: Визуальный конструктор
+- `web.home.designer.text`: Меняйте картинку или текст. Каждое изменение появляется с другой стороны.
+- `web.home.viewer.title`: Средство просмотра
+- `web.home.viewer.text`: Откройте файл и осмотритесь. Читайте исходный текст любой части картинки.
+- `web.home.verifier.title`: Средство проверки
+- `web.home.verifier.text`: Проверьте файл по правилам. Сообщение указывает строку, которую нужно исправить.
+- `web.home.verifier.label`: Небольшой файл с одной ошибкой
+- `web.home.verifier.explain`: Средство проверки указывает на строку {line} и сообщает, что ожидалось в этом месте.
+- `web.home.open.viewer`: Открыть средство просмотра
+- `web.home.open.verifier`: Открыть средство проверки
+- `web.home.open.title`: Что открыто
+- `web.home.open.notation.title`: Нотация и её требования
+- `web.home.open.notation.text`: Всё в папке standard распространяется по лицензии PostgreSQL: язык, правила для каждого типа диаграмм и тестовые случаи. Можно использовать, копировать, изменять и распространять без платы и без соглашения. Уведомление об авторских правах и текст лицензии нужно сохранять вместе с ним.
+- `web.home.open.tools.title`: Инструменты для проверки концепции
+- `web.home.open.tools.text`: Средство просмотра, визуальный конструктор и средство проверки, а также собственные документация, примеры и код сайта DDN — свободное программное обеспечение по лицензии GPL-2.0 или новее. Они показывают нотацию в работе.
+- `web.home.open.own.title`: Сделайте свои инструменты
+- `web.home.open.own.text`: Нотация не ограничивает ваши инструменты, и они могут иметь любую лицензию. Код, скопированный из инструментов DDN, остаётся под GPL.
+- `web.home.open.more`: Читать страницу о лицензии целиком
+- `web.licence.summary.title`: Коротко
+- `web.licence.summary.notation`: Нотация и её требования в папке standard распространяются по лицензии PostgreSQL. Любой может использовать, копировать, изменять и распространять их без платы и соглашения, если вместе с ними сохраняются уведомление об авторских правах и текст лицензии.
+- `web.licence.summary.tools`: Инструменты для проверки концепции (средство просмотра, визуальный конструктор и средство проверки), а также документация, примеры и код сайта DDN распространяются по лицензии GPL-2.0 или новее.
+- `web.licence.summary.own`: Любой может сделать собственные инструменты для DDN под любой лицензией. Код, скопированный из инструментов DDN, остаётся под GPL.
+- `web.licence.summary.note`: Это краткое изложение не является юридической консультацией. Действуют полные тексты лицензий, приведённые ниже.
+- `web.open.note.download`: Инструменты для проверки концепции ниже распространяются по лицензии GPL-2.0 или новее. Нотация, которую они рисуют, — по лицензии PostgreSQL. Чтобы пользоваться DDN, эти инструменты не обязательны.
+- `web.open.note.standard`: Всё в стандарте распространяется по лицензии PostgreSQL. Можно использовать, копировать, изменять и распространять без платы и без соглашения. Уведомление об авторских правах и текст лицензии нужно сохранять вместе с ним.
+- `web.theme.forest`: Лес
+- `web.theme.graphite`: Графит
+- `shell.display.forest`: Лес
+- `shell.display.graphite`: Графит
+- `shell.about.licence`: Инструменты DDN для проверки концепции — свободное программное обеспечение по лицензии GPL-2.0-or-later. Нотация DDN открыта по лицензии PostgreSQL. DDN спонсируется ScratchBird Software Inc. ScratchWeaver, коммерческая редакция, добавляет совместную работу, общий доступ к компоновке в реальном времени, управляемые коннекторы, шаблоны и дополнительные форматы вывода при тех же меню.
+
+*sv*
+- `web.project.bar`: Notationen är öppen under {notation}. Verktygen för proof of concept är fri programvara under {licence}. Sponsrad av {sponsor}
+- `web.project.notation`: PostgreSQL-licensen
+- `web.footer.licence`: Notation: PostgreSQL-licensen. Verktyg för proof of concept: GPL-2.0 eller senare
+- `web.home.model.title`: En modell, många bilder
+- `web.home.model.text`: Den här enda filen anger fakta en gång: vem som gör vad i en inköpsprocess. Sedan ritar den upp dem i {count} olika vyer. Tre av dem visas här.
+- `web.home.model.label`: Del av den gemensamma filen
+- `web.home.range.title`: Bilder för många slags arbete
+- `web.home.range.text`: Varje bild nedan är ritad från en vanlig textfil. Bland dem finns en affärsmodellsduk, ett organisationsschema, programvara, data, ett diagram, en plan och en teknisk modell.
+- `web.home.range.all`: Se alla diagramtyper
+- `web.home.tools.title`: Tre verktyg för proof of concept
+- `web.home.tools.text`: De här verktygen visar notationen i funktion. De är inte det enda sättet att använda den: vem som helst får göra egna.
+- `web.home.designer.title`: Visuell designer
+- `web.home.designer.text`: Ändra bilden eller texten. Varje ändring syns på andra sidan.
+- `web.home.viewer.title`: Visare
+- `web.home.viewer.text`: Öppna en fil och titta runt. Läs källtexten bakom varje del av bilden.
+- `web.home.verifier.title`: Verifierare
+- `web.home.verifier.text`: Kontrollera en fil mot reglerna. Ett meddelande pekar ut raden som behöver rättas.
+- `web.home.verifier.label`: En liten fil med ett fel
+- `web.home.verifier.explain`: Verifieraren pekar på rad {line} och säger vad den väntade sig där.
+- `web.home.open.viewer`: Öppna visaren
+- `web.home.open.verifier`: Öppna verifieraren
+- `web.home.open.title`: Vad som är öppet
+- `web.home.open.notation.title`: Notationen och dess krav
+- `web.home.open.notation.text`: Allt i mappen standard står under PostgreSQL-licensen: språket, reglerna för varje diagramtyp och testfallen. Du får använda, kopiera, ändra och dela det, utan avgift och utan avtal. Behåll upphovsrättsmeddelandet och licenstexten tillsammans med det.
+- `web.home.open.tools.title`: Verktygen för proof of concept
+- `web.home.open.tools.text`: Visaren, den visuella designern och verifieraren, med DDN:s egen dokumentation, exempel och webbplatskod, är fri programvara under GPL-2.0 eller senare. De visar notationen i funktion.
+- `web.home.open.own.title`: Gör egna verktyg
+- `web.home.open.own.text`: Notationen sätter inga gränser för dina verktyg, och de får ha vilken licens som helst. Kod som du kopierar från DDN:s verktyg förblir under GPL.
+- `web.home.open.more`: Läs hela licenssidan
+- `web.licence.summary.title`: Kort sagt
+- `web.licence.summary.notation`: Notationen och dess krav, i mappen standard, står under PostgreSQL-licensen. Vem som helst får använda, kopiera, ändra och dela dem utan avgift eller avtal, om upphovsrättsmeddelandet och licenstexten följer med.
+- `web.licence.summary.tools`: Verktygen för proof of concept (visare, visuell designer och verifierare) samt DDN:s egen dokumentation, exempel och webbplatskod står under GPL-2.0 eller senare.
+- `web.licence.summary.own`: Vem som helst får göra egna verktyg för DDN, under vilken licens som helst. Kod som kopieras från DDN:s verktyg förblir under GPL.
+- `web.licence.summary.note`: Den här sammanfattningen är inte juridisk rådgivning. Det som gäller är de fullständiga licenstexterna nedan.
+- `web.open.note.download`: Verktygen för proof of concept nedan står under GPL-2.0 eller senare. Notationen de ritar står under PostgreSQL-licensen. Du behöver inte dessa verktyg för att använda DDN.
+- `web.open.note.standard`: Allt i standarden står under PostgreSQL-licensen. Du får använda, kopiera, ändra och dela det, utan avgift och utan avtal. Behåll upphovsrättsmeddelandet och licenstexten tillsammans med det.
+- `web.theme.forest`: Skog
+- `web.theme.graphite`: Grafit
+- `shell.display.forest`: Skog
+- `shell.display.graphite`: Grafit
+- `shell.about.licence`: DDN:s verktyg för proof of concept är fri programvara under GPL-2.0-or-later. DDN-notationen är öppen under PostgreSQL-licensen. DDN sponsras av ScratchBird Software Inc. ScratchWeaver, den kommersiella utgåvan, lägger till samarbete, delning av layout i realtid, hanterade anslutningar, mallar och fler utdataformat med samma menyer.
+
 **Provenance record (added with `prov.record@1`)**
 - New strings for native review in fr, de, es and ja: `gallery.prov.record@1.name` and `.summary` ("Registre de provenance", "Herkunftsaufzeichnung", "Registro de procedencia", "来歴の記録" are the drafter's choices; the English name is "Provenance record"; "entity", "activity" and "agent" are not used in the card, which speaks of what was made, what happened and who was responsible). The strings that carry the number of profiles ("219 bounded profiles", "all 219 adopted profiles") and of conformance cases ("1775 test cases to check against" and the sentence with 1775) changed in all five languages (only the digits); the stamps were refreshed with `language-source.mjs --stamp`. The drawn words (the band names, the kind words, `Relations`, `none written`, `no element`, `line not drawn` and the caption words) are fixed English, the open point of the drawn labels.
 

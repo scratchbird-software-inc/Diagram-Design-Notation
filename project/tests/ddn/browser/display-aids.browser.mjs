@@ -79,7 +79,7 @@ test('the website follows the computer, offers high contrast, and passes the cho
     await s.page.waitForFunction(() => document.documentElement.dataset.theme === 'contrast-light');
     await s.page.locator('[data-site-theme]').selectOption('contrast-dark');
     assert.equal(await s.page.locator('html').getAttribute('data-theme'), 'contrast-dark');
-    const ink = await s.page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim());
-    assert.equal(ink, '#fff');
+    const ink = await s.page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--text').trim());
+    assert.equal(ink, '#ffffff');
     await s.close();
 });

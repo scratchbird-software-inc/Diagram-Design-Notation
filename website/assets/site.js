@@ -33,14 +33,16 @@
     function applyLanguage() {
         for (const element of document.querySelectorAll('[data-ddn-i18n]')) {
             if (element.dataset.ddnDefault === undefined) element.dataset.ddnDefault = element.textContent;
-            element.textContent = messages[element.dataset.ddnI18n] ?? element.dataset.ddnDefault;
+            const text = messages[element.dataset.ddnI18n];
+            // data-ddn-params holds the page's own numbers; the template's {name} slots take them.
+            element.textContent = text === undefined ? element.dataset.ddnDefault : element.dataset.ddnParams ? text.replace(/\{(\w+)\}/g, (whole, name) => name in JSON.parse(element.dataset.ddnParams) ? String(JSON.parse(element.dataset.ddnParams)[name]) : whole) : text;
         }
         // A block of page text that may hold inline markup (strong, em, code, a): the catalogue text is checked to carry the same markup.
         for (const element of document.querySelectorAll('[data-ddn-i18n-html]')) {
             if (element.dataset.ddnDefaultHtml === undefined) element.dataset.ddnDefaultHtml = element.innerHTML;
             element.innerHTML = messages[element.dataset.ddnI18nHtml] ?? element.dataset.ddnDefaultHtml;
         }
-        for (const attribute of ['aria-label', 'title']) for (const element of document.querySelectorAll(`[data-ddn-i18n-${attribute}]`)) {
+        for (const attribute of ['aria-label', 'title', 'alt']) for (const element of document.querySelectorAll(`[data-ddn-i18n-${attribute}]`)) {
             const store = 'ddnDefault' + attribute.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
             if (element.dataset[store] === undefined) element.dataset[store] = element.getAttribute(attribute) || '';
             element.setAttribute(attribute, messages[element.getAttribute(`data-ddn-i18n-${attribute}`)] ?? element.dataset[store]);
@@ -73,8 +75,8 @@
         languageSelect.addEventListener('change', () => { try { localStorage.setItem(languageKey, languageSelect.value); } catch { /* optional */ } void useLanguage(languageSelect.value); });
     }
     void useLanguage(wanted());
-    const themes = ['system', 'light', 'dark', 'midnight', 'warm', 'contrast-light', 'contrast-dark'];
-    const darkThemes = ['dark', 'midnight', 'contrast-dark'];
+    const themes = ['system', 'light', 'dark', 'midnight', 'warm', 'forest', 'graphite', 'contrast-light', 'contrast-dark'];
+    const darkThemes = ['dark', 'midnight', 'graphite', 'contrast-dark'];
     const preferenceKey = 'ddn.interface.v1';
     const select = document.querySelector('[data-site-theme]');
     // "system" follows the computer: light or dark, and high contrast when more contrast or forced colours are on.

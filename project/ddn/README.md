@@ -1,8 +1,11 @@
 # DDN viewer, designer and verifier
 
-DDN is free, open-source software for general public use under the
-[GNU General Public License version 2 or later](LICENSE) (`GPL-2.0-or-later`),
-sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). The viewer,
+The DDN viewer, visual designer and verifier are proof-of-concept tools. They show the
+notation working and are not the only way to use it. They are free, open-source software
+for general public use under the
+[GNU General Public License version 2 or later](LICENSE) (`GPL-2.0-or-later`).
+The DDN notation itself (everything in `standard/`) is under the PostgreSQL License.
+DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). The viewer,
 visual designer and verifier run without a Weaver account or subscription.
 [Weaver](https://scratchbird.ca/weaver) is the separate commercial platform.
 See [notices and sponsorship](NOTICE.md).
@@ -130,6 +133,6 @@ node tooling/browser/bootstrap.mjs       # install pinned browser tools once
 bash tooling/run.sh test:ddn:browser
 ```
 
-Generated output, dependencies, browser profiles and reports stay under `.work`. No Weaver package enters the standalone build. Package `private` flags prevent accidental package-registry publication from this checkout; they do not restrict the DDN GPL licence. The surrounding Weaver repository remains private, with commercial implementation kept outside the DDN tree.
+Generated output, dependencies, browser profiles and reports stay under `.work`. No Weaver package enters the standalone build. Package `private` flags prevent accidental package-registry publication from this checkout; they do not restrict the GPL licence of these tools. The surrounding Weaver repository remains private, with commercial implementation kept outside the DDN tree.
 
 See [implementation status and qualification limits](../../docs/DDN/IMPLEMENTATION.md). The bounded contracts do not imply full UML/BPMN/SysML execution or external certification. Browser/OS, accessibility and performance release qualification remain separately tracked.

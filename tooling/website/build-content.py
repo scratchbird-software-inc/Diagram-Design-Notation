@@ -113,7 +113,7 @@ def mark_translatable(body):
         if end is None:
             continue
         inner = body[start.end():end]
-        if _BLOCK.search(inner) or 'data-ddn-i18n' in start.group(2) or not re.search(r'[A-Za-z]{2}', re.sub(r'<[^>]*>', '', inner)):
+        if _BLOCK.search(inner) or 'data-ddn-i18n' in start.group(2) or re.search(r'<[^>]*\bdata-ddn-i18n(?:-[a-z-]+)?=', inner) or not re.search(r'[A-Za-z]{2}', re.sub(r'<[^>]*>', '', inner)):
             continue
         key = content_key(inner)
         PAGE_TEXT[key] = inner
@@ -121,6 +121,26 @@ def mark_translatable(body):
         position = start.end()
     out.append(body[position:])
     return ''.join(out)
+
+
+def _inline_logo():
+    """The DDN mark drawn inline, so its two tones follow the theme (--logo-a for the upper feathers, --logo-b for the rest)."""
+    svg = (SITE / 'assets/brand/ddn-dark.svg').read_text(encoding='utf-8')
+    svg = re.sub(r'<\?xml[^>]*>\s*', '', svg)
+    svg = re.sub(r'<defs.*?</defs>\s*', '', svg, flags=re.S)
+    svg = re.sub(r' id="[^"]*"', '', svg)
+    svg = re.sub(r' style="[^"]*"', '', svg)
+    count = [0]
+
+    def tone(match):
+        count[0] += 1
+        return '<path class="' + ('la' if count[0] <= 3 else 'lb') + '"'
+    svg = re.sub(r'<path\b', tone, svg)
+    assert count[0] == 6, 'the logo is expected to have six shapes'
+    return svg.replace('<svg ', '<svg class="logo" aria-hidden="true" focusable="false" ', 1)
+
+
+LOGO = _inline_logo()
 
 
 def page(path, title, body, active='', scripts=(), hero=False):
@@ -132,18 +152,18 @@ def page(path, title, body, active='', scripts=(), hero=False):
     target = SITE / path
     target.parent.mkdir(parents=True, exist_ok=True)
     prefix = '../' * (len(Path(path).parts) - 1)
-    project_bar = esc(WEB['web.project.bar']).replace('{licence}', f'<a href="{prefix}license/index.html" rel="license" data-slot="licence" {K("web.project.licence")}>{T("web.project.licence")}</a>').replace('{sponsor}', f'<a href="{SPONSOR}" data-slot="sponsor">ScratchBird Software Inc.</a>')
-    theme_options = ''.join(f'<option value="{value}" {K("web.theme." + value)}>{T("web.theme." + value)}</option>' for value in ['system', 'dark', 'light', 'midnight', 'warm', 'contrast-light', 'contrast-dark'])
+    project_bar = esc(WEB['web.project.bar']).replace('{notation}', f'<a href="{prefix}license/index.html#notation" data-slot="notation" {K("web.project.notation")}>{T("web.project.notation")}</a>').replace('{licence}', f'<a href="{prefix}license/index.html#tools" rel="license" data-slot="licence" {K("web.project.licence")}>{T("web.project.licence")}</a>').replace('{sponsor}', f'<a href="{SPONSOR}" data-slot="sponsor">ScratchBird Software Inc.</a>')
+    theme_options = ''.join(f'<option value="{value}" {K("web.theme." + value)}>{T("web.theme." + value)}</option>' for value in ['system', 'dark', 'light', 'midnight', 'warm', 'forest', 'graphite', 'contrast-light', 'contrast-dark'])
     nav_keys = {'Home': 'home', 'Features': 'features', 'Gallery': 'gallery', 'Icons': 'icons', 'Guide': 'guide', 'Reference': 'reference', 'Docs': 'docs', 'Standard': 'standard', 'Tools': 'tools', 'Download': 'download'}
     nav = ''.join(f'<a href="{prefix}{href}"' + (' class="active" aria-current="page"' if label == active else '') + f' {K("web.nav." + nav_keys[label])}>{T("web.nav." + nav_keys[label])}</a>' for href, label in NAV)
     body = body.replace('{{PROFILE_COUNT}}', PROFILE_COUNT).replace('{{GALLERY_PROFILE_COVERAGE}}', GALLERY_PROFILE_COVERAGE)
     if path in TRANSLATED:
         body = mark_translatable(body)
     text = f'''<!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming with an open notation and GPLv2-or-later tools, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>{esc(title)} · DDN</title><link rel="icon" href="{prefix}assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/site.css"><script>try{{let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(['light','dark','midnight','warm'].includes(q))n=q;if(['light','dark','midnight','warm'].includes(n))document.documentElement.dataset.theme=n;}}catch{{}}</script></head>
-<body data-site-root="{prefix}"><a class="skip-link" href="#main" {K("web.skip")}>{T("web.skip")}</a><header class="site-header"><div class="bar"><a class="wordmark" href="{prefix}index.html"><img class="logo" data-brand="ddn" src="{prefix}assets/brand/ddn-dark.svg" alt="DDN"><span class="name">Diagram Design Notation<small {K("web.tagline")}>{T("web.tagline")}</small></span></a><nav class="site-nav" id="site-nav" aria-label="{T("web.nav.label")}" {K("web.nav.label", "aria-label")}>{nav}</nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" {K("web.language.label")}>{T("web.language.label")}</span><select data-site-language aria-label="{T("web.language.label")}" {K("web.language.label", "aria-label")}></select></label><label class="site-theme"><span class="sr-only" {K("web.theme.label")}>{T("web.theme.label")}</span><select data-site-theme aria-label="{T("web.theme.label")}" {K("web.theme.label", "aria-label")}>{theme_options}</select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" {K("web.menu")}>{T("web.menu")}</button></div></div><div class="project-bar" {K("web.project.bar", "slots")}>{project_bar}</div></header>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming with an open notation and GPLv2-or-later tools, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>{esc(title)} · DDN</title><link rel="icon" href="{prefix}assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/site.css"><script>try{{const ok=['light','dark','midnight','warm','forest','graphite','contrast-light','contrast-dark'],m=s=>!!matchMedia(s).matches;let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(ok.includes(q))n=q;if(!ok.includes(n))n=m('(prefers-contrast: more)')||m('(forced-colors: active)')?(m('(prefers-color-scheme: dark)')?'contrast-dark':'contrast-light'):m('(prefers-color-scheme: dark)')?'dark':'light';document.documentElement.dataset.theme=n;}}catch{{}}</script></head>
+<body data-site-root="{prefix}"><a class="skip-link" href="#main" {K("web.skip")}>{T("web.skip")}</a><header class="site-header"><div class="bar"><a class="wordmark" href="{prefix}index.html">{LOGO}<span class="name">Diagram Design Notation<small {K("web.tagline")}>{T("web.tagline")}</small></span></a><nav class="site-nav" id="site-nav" aria-label="{T("web.nav.label")}" {K("web.nav.label", "aria-label")}>{nav}</nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" {K("web.language.label")}>{T("web.language.label")}</span><select data-site-language aria-label="{T("web.language.label")}" {K("web.language.label", "aria-label")}></select></label><label class="site-theme"><span class="sr-only" {K("web.theme.label")}>{T("web.theme.label")}</span><select data-site-theme aria-label="{T("web.theme.label")}" {K("web.theme.label", "aria-label")}>{theme_options}</select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" {K("web.menu")}>{T("web.menu")}</button></div></div><div class="project-bar"><p {K("web.project.bar", "slots")}>{project_bar}</p><a class="cta primary header-cta" href="{prefix}tools/index.html?mode=design" {K("web.header.designer")}>{T("web.header.designer")}</a></div></header>
 {body if hero else '<main id="main">' + body + '</main>'}
-<footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="{SPONSOR}" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="{prefix}assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p><span {K("web.footer.copyright")}>{T("web.footer.copyright")}</span><br><a href="{prefix}license/index.html" rel="license" {K("web.footer.licence")}>{T("web.footer.licence")}</a></p></div><span class="spacer"></span><p><a href="{prefix}guide/quick-start.html" {K("web.footer.start")}>{T("web.footer.start")}</a> · <a href="{PUBLIC_PROJECT}" {K("web.footer.project")}>{T("web.footer.project")}</a> · <a href="{prefix}projects/index.html" {K("web.footer.projects")}>{T("web.footer.projects")}</a> · <a href="{prefix}faq/index.html" {K("web.footer.faq")}>{T("web.footer.faq")}</a> · <a href="{prefix}contact/index.html" {K("web.footer.contact")}>{T("web.footer.contact")}</a> · <a href="{prefix}license/index.html" {K("web.footer.sponsorship")}>{T("web.footer.sponsorship")}</a></p><nav class="suite-links" aria-label="{T("web.suite.label")}" {K("web.suite.label", "aria-label")}><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver" {K("web.suite.weaver")}>{T("web.suite.weaver")}</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note" {K("web.footer.note")}>{T("web.footer.note")}</p></div></footer>
+<footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="{SPONSOR}" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="{prefix}assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p><span {K("web.footer.copyright")}>{T("web.footer.copyright")}</span><br><a href="{prefix}license/index.html" rel="license" {K("web.footer.licence")}>{T("web.footer.licence")}</a></p></div><span class="spacer"></span><ul class="footer-links"><li><a href="{prefix}guide/quick-start.html" {K("web.footer.start")}>{T("web.footer.start")}</a></li><li><a href="{PUBLIC_PROJECT}" {K("web.footer.project")}>{T("web.footer.project")}</a></li><li><a href="{prefix}projects/index.html" {K("web.footer.projects")}>{T("web.footer.projects")}</a></li><li><a href="{prefix}faq/index.html" {K("web.footer.faq")}>{T("web.footer.faq")}</a></li><li><a href="{prefix}contact/index.html" {K("web.footer.contact")}>{T("web.footer.contact")}</a></li><li><a href="{prefix}license/index.html" {K("web.footer.sponsorship")}>{T("web.footer.sponsorship")}</a></li></ul><nav class="suite-links" aria-label="{T("web.suite.label")}" {K("web.suite.label", "aria-label")}><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver" {K("web.suite.weaver")}>{T("web.suite.weaver")}</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note" {K("web.footer.note")}>{T("web.footer.note")}</p></div></footer>
 <script src="{prefix}assets/ddn-languages.js"></script><script src="{prefix}assets/site.js"></script>{''.join('<script src="' + prefix + script + '"></script>' for script in scripts)}
 </body></html>
 '''
@@ -191,27 +211,157 @@ for profile, spec in profiles.items():
 # Numbers the home and features pages quote, read from the files they describe so they cannot go stale.
 CONFORMANCE_CASES = json.loads((ROOT / 'standard/conformance/cases.json').read_text())['count']
 INTERFACE_LANGUAGES = len([d for d in (ROOT / 'project/ddn/assets/languages').iterdir() if (d / 'website.json').exists()])
-page('index.html', 'One semantic model. Every diagram you need', '''
-<div class="hero"><div class="inner"><div class="hero-copy"><p class="eyebrow">Open notation · GPLv2-or-later tools</p><h1>A shared model.<br><span>Many ways to see it.</span></h1><p class="pitch">Free, open-source diagramming for everyone. Connect diagrams, data and documents with a few words — sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a></p><div class="cta-row"><a class="cta primary" href="tools/index.html?mode=design">Open visual designer <span aria-hidden="true">↗</span></a><a class="cta secondary" href="features/appearance.html">Explore appearance tools</a><a class="cta secondary" href="gallery/index.html">Browse gallery</a></div><div class="hero-meta"><span><strong>{{PROFILE_COUNT}}</strong> diagram profiles</span><span><strong>3</strong> standalone utilities</span><span><strong>Local</strong> browser operation</span></div></div><div class="hero-orbit" aria-hidden="true"><img data-brand="ddn" src="assets/brand/ddn-dark.svg" alt=""></div></div></div>
-<main id="main"><section class="measure"><p class="eyebrow">Diagram Design Notation</p><h2>A model-first language. Free tools.</h2><p>DDN is an open-source diagram dialect and open standard proposal. Declare data, format and views separately in plain-text <code>.ddn</code> files, then project one model into ERDs, DFDs, flowcharts, C4 views, matrices, charts, timelines, fishbones, decision tables, wireframes and more.</p><p>The free <strong>DDN viewer</strong>, <strong>visual designer</strong> and <strong>verifier</strong> run locally in your browser without a server or account. The DDN notation is open for everyone to use. The tools are free software under <a href="license/index.html">GPLv2 or later</a>, and you are free to make your own.</p></section><section><div class="section-heading"><div><p class="eyebrow">The DDN foundation</p><h2>Three tools. One connected workflow.</h2><p>Open a real example, make a change, and check its rules.</p></div><a href="download/index.html">Download the utilities →</a></div><div class="grid utility-grid">
-<article class="utility-card"><span class="utility-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Viewer</h3><p>Display connected diagrams, explore views and capture snapshots. Read-only, with support for supplied live updates.</p><a class="cta" href="tools/index.html?mode=view">Open viewer <span aria-hidden="true">→</span></a></article>
-<article class="utility-card"><span class="utility-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 15v5ZM4 20h16"/></svg></span><h3>Visual designer</h3><p>Work from an idea to a structured model with editing, legal palettes, source changes and undoable settings.</p><a class="cta" href="tools/index.html?mode=design">Open designer <span aria-hidden="true">→</span></a></article>
-<article class="utility-card"><span class="utility-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-8 11-8 11S4 16 4 11V5l8-3Z"/><path d="m8 11 3 3 5-6"/></svg></span><h3>Verifier</h3><p>Check the source, references, properties and profile rules for the scope and review stage you choose.</p><a class="cta" href="tools/index.html?mode=verify">Run verifier <span aria-hidden="true">→</span></a></article>
-</div></section><section class="two-column"><div><p class="eyebrow">A few lines are enough</p><h2>Start with the idea.<br>Add the detail as it develops.</h2><p>Name-only entities, free-form notes and provisional data are useful design material. You can add structure, check the rules and review a finished design when it is ready.</p><p><a href="guide/quick-start.html">Learn the indentation-based dialect →</a></p></div><div>''' + code('erd Sales\n    Customer\n    Order\n    connect Customer to Order') + '''<p class="muted">Omitted settings use versioned defaults. File settings override CSS, and CSS overrides standard presentation.</p></div></section>
-<div class="family-banner"><img data-brand="opensource" src="assets/brand/opensource-dark.svg" alt="DDN foundation"><div><strong>One workarea. Connected views.</strong><p>DDN, DDNA and DDNN connect design across disciplines. Other diagramming methods keep their own symbols, connectors and verification rules.</p></div></div>
-<section class="live-panel"><h2>Live render — generated in your browser</h2><p class="sub">This embedded view runs the new viewer. Open the tools to select another view, inspect the source, edit a copy or check diagnostics.</p><iframe class="live-embed" src="tools/index.html?embed=1&amp;mode=view" title="Live DDN viewer" loading="lazy"></iframe><p><a href="tools/index.html?mode=view">Open the full viewer</a></p></section>
-<section><p class="eyebrow">Explore DDN</p><h2>From the first sketch to the reference contract</h2><div class="grid">''' +
-card('gallery/index.html', 'The complete gallery', 'Diagram types grouped by who they are for, each with a real example you can open.', 'Preview · source · edit · verify') +
+
+
+def _kanban_sheet():
+    """The home page's picture: real lines of the kanban example, the real night drawing, and four numbered pins tied to them.
+    A pin sits at a point of the drawing (x, y in its 980 by 497 viewBox) as a percentage, so no script is needed."""
+    source = (SITE / 'examples/basics/150-kanban-board.ddn').read_text().split('\n')
+    want = [(None, 'view "board" as "kanban.board@1"'), (1, 'element "To do" as container'), (2, 'element "Update the returns policy page"'),
+            ('gap', None), (0, 'element "In progress" as container'), (0, 'with'), (0, 'metadata'), (0, 'x_kanban'), (3, 'wip 3'),
+            ('gap', None), (0, 'element "Refund backlog"'), (0, 'with'), (0, 'metadata'), (0, 'x_kanban'), ('gap', None), (4, 'blocked true')]
+    out, cursor = [], 0
+    for mark, text in want:
+        if mark == 'gap':
+            out.append('<span class="ln">' + esc(' ' * (len(source[cursor - 1]) - len(source[cursor - 1].lstrip())) + '…') + '</span>')
+            continue
+        index = next(i for i in range(cursor, len(source)) if source[i].strip() == text)
+        cursor = index + 1
+        line = esc(source[index])
+        out.append(f'<span class="ln hot"><b class="pin" aria-hidden="true">{mark}</b>{line}</span>' if mark else f'<span class="ln">{line}</span>')
+    # the kanban.board@1 picture: where each numbered line is drawn (column header, first card, limit chip, blocked card)
+    pins = [(1, 130, 64), (2, 22, 152), (3, 476, 89), (4, 258, 228)]
+    marks = ''.join(f'<b class="pin" aria-hidden="true" style="left:{x / 980 * 100:.2f}%;top:{y / 497 * 100:.2f}%">{n}</b>' for n, x, y in pins)
+    return ('<div class="sheet"><div class="sheet-cols"><pre class="sheet-source" ' + K('web.home.sheet.label', 'aria-label') + ' aria-label="' + T('web.home.sheet.label') + '"><code>' + ''.join(out) + '</code></pre>'
+            '<figure class="pinned" style="margin:0"><img src="gallery/profiles/kanban-board-1--night.svg" width="980" height="497" ' + K('web.home.sheet.alt', 'alt') + ' alt="' + T('web.home.sheet.alt') + '">' + marks + '</figure></div>'
+            '<span class="sheet-label">kanban.board@1 / support team board</span></div>')
+
+
+_home_audiences = json.loads((SITE / 'gallery/catalogue.json').read_text()).get('audiences', [])
+_home_catalogue = json.loads((SITE / 'gallery/catalogue.json').read_text())
+_chips = ''.join(f'<a href="gallery/index.html#audience-{g["id"]}" data-ddn-i18n-html="gallery.audience.{g["id"]}.title">{esc(g["title"])}</a>' for g in _home_audiences)
+_RATIOS = {}
+
+
+def W(key, tag='span', cls='', params=None, attributes=''):
+    """Text from the website catalogue, tagged so the language pack can replace it. params fill {name} slots (the page's own numbers)."""
+    text = WEB[key]
+    for name, value in (params or {}).items():
+        text = text.replace('{' + name + '}', str(value))
+    holder = f' data-ddn-params="{esc(json.dumps(params))}"' if params else ''
+    return f'<{tag}{" class=" + chr(34) + cls + chr(34) if cls else ""} {K(key)}{holder}{attributes}>{esc(text)}</{tag}>'
+
+
+def _view_ratio(svg):
+    if not _RATIOS:
+        for item in _home_catalogue['profiles']:
+            box = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', (SITE / item['svg']).read_text(encoding='utf-8')[:600])
+            _RATIOS[item['svg']] = round(float(box.group(1)) / float(box.group(2)), 3)
+    return _RATIOS[svg]
+
+
+def _real_lines(source, want):
+    """Quote lines of a real file in order, with their true indentation. A want is a line's text (the next line with that text
+    after the previous one) or None for a gap. Building fails if a quoted line is not in the file, so the page cannot go stale."""
+    out, cursor = [], 0
+    for text in want:
+        if text is None:
+            out.append((None, ' ' * (len(source[cursor - 1]) - len(source[cursor - 1].lstrip())) + '…'))
+            continue
+        index = next((k for k in range(cursor, len(source)) if source[k].strip() == text), None)
+        if index is None:
+            raise SystemExit('Home page quotes a line that is not in the file: ' + text)
+        cursor = index + 1
+        out.append((index + 1, source[index]))
+    return out
+
+
+def _tile(profile_id, prefix=''):
+    item = next(x for x in _home_catalogue['profiles'] if x['id'] == profile_id)
+    return (f'<figure class="gallery-card" data-ratio="{_view_ratio(item["svg"])}"><a class="gallery-image" href="{prefix}gallery/index.html#profile-{slug(item["id"])}"><img src="{prefix}{item["svg"]}" alt="{esc(item["name"])}: {esc(item["summary"])}" loading="lazy" style="aspect-ratio:{_view_ratio(item["svg"])}"></a>'
+            f'<figcaption><h3 data-ddn-i18n-html="gallery.{item["id"]}.name">{esc(item["name"])}</h3></figcaption></figure>')
+
+
+def _one_model():
+    """One file, one model, many pictures: the purchasing example declares its facts once and draws them in many views."""
+    path = SITE / 'examples/projections/views.ddn'
+    source = path.read_text().split('\n')
+    views = sum(1 for line in source if line.startswith('view "'))
+    lines = _real_lines(source, ['title "Issue purchase order"', None, 'view "raci" as "matrix.raci@1"', None, 'view "dfd_gane" as "dfd.gane_sarson@1"', None, 'view "structure" as "uml.structure@1"'])
+    code_lines = ''.join(f'<span class="ln">{esc(text)}</span>' for _, text in lines)
+    shown = ['matrix.raci@1', 'dfd.gane_sarson@1', 'uml.structure@1']
+    for entry, view in (('uml.structure@1', 'structure'), ('matrix.raci@1', 'raci'), ('dfd.gane_sarson@1', 'dfd_gane')):
+        item = next(x for x in _home_catalogue['profiles'] if x['id'] == entry)
+        assert item['entry'] == 'examples/projections/views.ddn' and item['view'] == view, entry + ' is not drawn from the shared file'
+    tiles = ''.join(_tile(x) for x in shown)
+    return (f'<section class="model">{W("web.home.model.title", "h2")}<p class="measure">{W("web.home.model.text", "span", params={"count": views})}</p>'
+            f'<div class="model-cols"><pre class="model-source" {K("web.home.model.label", "aria-label")} aria-label="{T("web.home.model.label")}"><code>{code_lines}</code></pre>'
+            f'<div class="model-pictures">{tiles}</div></div></section>')
+
+
+_RANGE = ['canvas.bmc@1', 'org.tree@1', 'c4.context@1', 'fishbone.basic@1', 'chen.basic@1', 'chart.basic@1', 'timeline.basic@1', 'sysml.bdd@2']
+
+
+def _range_strip():
+    tiles = ''.join(_tile(x) for x in _RANGE)
+    return f'<section class="range">{W("web.home.range.title", "h2")}<p class="measure">{W("web.home.range.text")}</p><div class="gallery-grid" data-fit>{tiles}</div><p>{W("web.home.range.all", "a", attributes=" href=" + chr(34) + "gallery/index.html" + chr(34))}</p></section>'
+
+
+def _verifier_box():
+    found = json.loads((CONTENT / 'home-diagnostic.json').read_text())
+    broken = (CONTENT / 'home-broken.ddn').read_text().split('\n')
+    for entry in found['lines']:
+        assert broken[entry['number'] - 1] == entry['content'], 'home-diagnostic.json is out of date: run build-home-diagnostic.mjs'
+    code_lines = ''.join(f'<span class="ln{" hit" if entry["number"] == found["line"] else ""}"><i>{entry["number"]}</i>{esc(entry["content"])}</span>' for entry in found['lines'])
+    say = found['cli']
+    return (f'<pre class="verify-source" {K("web.home.verifier.label", "aria-label")} aria-label="{T("web.home.verifier.label")}"><code>{code_lines}</code></pre>'
+            f'<pre class="verify-output"><code>{esc(say)}</code></pre><p>{W("web.home.verifier.explain", "span", params={"line": found["line"]})}</p>')
+
+
+def _tools_strip():
+    icons = {'viewer': '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', 'designer': '<path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 15v5ZM4 20h16"/>', 'verifier': '<path d="m12 2 8 3v6c0 5-8 11-8 11S4 16 4 11V5l8-3Z"/><path d="m8 11 3 3 5-6"/>'}
+
+    def head(name):
+        return f'<span class="utility-icon" aria-hidden="true"><svg viewBox="0 0 24 24">{icons[name]}</svg></span>{W("web.home." + name + ".title", "h3")}<p>{W("web.home." + name + ".text")}</p>'
+    designer = _tile('kanban.board@1')
+    viewer = _tile('org.tree@1')
+    return (f'<section class="tools">{W("web.home.tools.title", "h2")}<p class="measure">{W("web.home.tools.text")}</p><div class="tool-cols">'
+            f'<article class="utility-card">{head("designer")}<div class="gallery-grid">{designer}</div><a class="cta" href="tools/index.html?mode=design" {K("web.header.designer")}>{T("web.header.designer")}</a></article>'
+            f'<article class="utility-card">{head("viewer")}<div class="gallery-grid">{viewer}</div><a class="cta" href="tools/index.html?mode=view" {K("web.home.open.viewer")}>{T("web.home.open.viewer")}</a></article>'
+            f'<article class="utility-card">{head("verifier")}{_verifier_box()}<a class="cta" href="tools/index.html?mode=verify" {K("web.home.open.verifier")}>{T("web.home.open.verifier")}</a></article></div>'
+            f'<p><a href="download/index.html" {K("web.home.download")}>{T("web.home.download")}</a></p></section>')
+
+
+def _open_block():
+    """What is open and under which licence, in three parts. The facts are those of NOTICE.md and standard/LICENSE."""
+    def part(name, anchor):
+        return f'<div>{W("web.home.open." + name + ".title", "h3")}<p>{W("web.home.open." + name + ".text")}</p></div>'
+    return (f'<section class="open-block" id="open">{W("web.home.open.title", "h2")}<div class="open-cols">{part("notation", "notation")}{part("tools", "tools")}{part("own", "own")}</div>'
+            f'<p><a href="license/index.html" {K("web.home.open.more")}>{T("web.home.open.more")}</a></p></section>')
+
+
+page('index.html', 'Diagrams from plain text', f"""
+<main id="main"><div class="home-intro"><h1>Diagrams from plain text.</h1><p class="lede">Describe what is in your diagram in a few lines. DDN draws it, checks it and keeps it readable. It is free and open source.</p><div class="cta-row"><a class="cta primary" href="tools/index.html?mode=design" {K("web.header.designer")}>{T("web.header.designer")}</a><a class="cta" href="gallery/index.html" {K("web.home.browse")}>{T("web.home.browse")}</a></div></div>
+{_kanban_sheet()}
+<div class="facts"><div><h2>{{{{PROFILE_COUNT}}}} kinds of diagram</h2><p>Boards, org charts, data models, charts, process maps and more.</p></div><div><h2>Runs in your browser</h2><p>Nothing to install. Your file stays on your computer.</p></div><div><h2>An open format</h2><p>The format is documented, so other programs can read and draw it too.</p></div></div>
+<div class="pick"><h2>What do you want to draw?</h2><div class="chips">{_chips}</div></div>
+{_one_model()}
+{_range_strip()}
+{_tools_strip()}
+{_open_block()}
+<section class="live-panel"><h2>Live render, generated in your browser</h2><p class="sub">This embedded view runs the new viewer. Open the tools to select another view, inspect the source, edit a copy or check diagnostics.</p><iframe class="live-embed" src="tools/index.html?embed=1&amp;mode=view" title="Live DDN viewer" loading="lazy"></iframe><p><a href="tools/index.html?mode=view">Open the full viewer</a></p></section>
+<section><h2>From the first sketch to the reference contract</h2><div class="grid">""" +
+card('gallery/index.html', 'The complete gallery', 'Diagram types grouped by who they are for, each with a real example you can open.', 'Preview, source, edit and verify') +
 card('features/paper.html', 'Paper, shadows and stationery', 'Compare paper silhouettes, coloured notes and pads, push-pins, paper clips, binder clips and tape.', 'Configurable vector appearances') +
-card('features/appearance.html', 'Appearance standards and presets', 'Movable forms for textures, local fonts and colour; reusable user and company presets.', 'Light · dark · midnight · warm') +
+card('features/appearance.html', 'Appearance standards and presets', 'Movable forms for textures, local fonts and colour; reusable user and company presets.', 'Light, dark, midnight and warm') +
 card('guide/index.html', 'Field guide', 'Understand what each diagram communicates, when to use it and how to review its actual source.', '160 diagram and process lessons') +
 card('reference/index.html', 'Element and relation reference', 'Look up permitted roles, connection endpoints, properties and profile-specific defaults.', 'Generated from the adopted codex') +
-card('tools/index.html?mode=design', 'Visual designer', 'Build on the viewer with editing, data and field controls, profile selection and source changes.', 'Single user · browser only') +
+card('tools/index.html?mode=design', 'Visual designer', 'Build on the viewer with editing, data and field controls, profile selection and source changes.', 'One person, in the browser') +
 card('docs/index.html', 'Embed the utilities', 'Use the shared runtime with a read-only viewer, a designer or an independent verifier.', 'Modular JavaScript APIs') +
 card('standard/rendering/index.html', 'Draw the same everywhere', 'The rendering specification says, step by step, how each diagram is drawn, so any program can draw the same picture.', f'{CONFORMANCE_CASES} test cases to check against') +
 card('guide/free-fonts-and-icons.html', 'Free icons and fonts', 'Where to find them, and how to use them in your diagrams.', 'Downloaded once, kept with your file') +
-card('standard/index.html', 'Language and standard', 'Read the new source rules, lifecycle model, defaults hierarchy and profile boundaries.', 'ddn-next-1') + '''</div></section>
-<section><h2>The ScratchBird suite of systems software</h2><p>DDN is the free, open-source diagramming project sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The suite also includes Weaver, ScratchBird CDE and ScratchRobin, each with its own product and licensing terms.</p><div class="family-grid">''' + ''.join(f'<article class="family-card"><img class="family-mark" data-brand="{logo}" src="assets/brand/{logo}-dark.svg" alt="{name}"><h3><a href="{href}">{name}</a></h3><p>{desc}</p></article>' for logo, name, href, desc in [('ddn','DDN',PUBLIC_PROJECT,'The open notation, plus a free viewer, designer and verifier (GPLv2 or later).'), *SUITE]) + '''</div></section></main>''', active='Home', hero=True)
+card('standard/index.html', 'Language and standard', 'Read the new source rules, lifecycle model, defaults hierarchy and profile boundaries.', 'ddn-next-1') + """</div></section>
+<section><h2>The ScratchBird suite of systems software</h2><p>DDN is the free, open-source diagramming project sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The suite also includes Weaver, ScratchBird CDE and ScratchRobin, each with its own product and licensing terms.</p><div class="family-grid">""" + ''.join(f'<article class="family-card"><img class="family-mark" data-brand="{logo}" src="assets/brand/{logo}-dark.svg" alt="{name}"><h3><a href="{href}">{name}</a></h3><p>{desc}</p></article>' for logo, name, href, desc in [('ddn','DDN',PUBLIC_PROJECT,'The open notation (PostgreSQL License), plus proof-of-concept viewer, designer and verifier tools (GPLv2 or later).'), *SUITE]) + '</div></section></main>', active='Home', hero=True)
 
 page('features/index.html', 'Features', heading('A shared model, many ways to see it.', 'Create connected diagrams with short notation, reusable definitions and method-specific rules.', 'Features') + '''
 <div class="grid">''' +
@@ -273,6 +423,29 @@ for _item in _cat['profiles']:
     GALLERY_TEXT[f'gallery.{_item["id"]}.summary'] = _item['summary']
 
 
+GALLERY_TEXT['gallery.tree.title'] = 'Browse'
+GALLERY_TEXT['gallery.tree.all'] = 'All diagram types'
+
+
+def _gallery_tree_static():
+    """The Browse tree without script: the groups as links to their sections."""
+    return ''.join(f'<li><div class="row"><a href="#audience-{g["id"]}" data-ddn-i18n="gallery.audience.{g["id"]}.title">{esc(g["title"])}</a></div></li>' for g in _cat['audiences'])
+
+
+def _write_gallery_ratios():
+    """Width over height of every gallery picture (its viewBox), so the page can size each tile before the picture arrives and
+    give wide diagrams wider tiles. Written next to the catalogue; the page works without it."""
+    ratios = {}
+    for item in _cat['profiles']:
+        head = (SITE / item['svg']).read_text(encoding='utf-8')[:600]
+        box = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', head)
+        ratios[item['svg']] = round(float(box.group(1)) / float(box.group(2)), 3)
+    (SITE / 'assets/gallery-ratios.js').write_text('/* Generated by tooling/website/build-content.py: width over height of each gallery picture. */\nwindow.DDN_GALLERY_RATIOS=' + json.dumps(ratios, separators=(',', ':'), sort_keys=True) + ';\n', encoding='utf-8')
+
+
+_write_gallery_ratios()
+
+
 def _gallery_static():
     """The same groups the script draws, as plain links and small pictures, for readers without JavaScript."""
     out = []
@@ -286,7 +459,7 @@ def _gallery_static():
     return ''.join(out)
 page('gallery/index.html', 'Gallery', heading('Every diagram DDN can draw.', 'Find the diagrams made for people like you. Open any picture to look at it, change it or check it.', 'Gallery') + f"""
 <div class="fact-row"><span class="pill"><strong id="profile-total">{gallery_counts['profiles']}</strong> diagram types</span><span class="pill"><strong id="audience-total">{gallery_counts['audiences']}</strong> groups</span><span class="pill"><strong id="sheet-total">{gallery_counts['sheets']}</strong> variation sheets</span><span class="pill"><strong id="corpus-total">{gallery_counts['entries']}</strong> example entries</span></div><p id="gallery-status" class="muted" role="status"></p>
-<div class="tab-strip" aria-label="Gallery collection"><button type="button" data-gallery-tab="audience" aria-pressed="true">By audience</button><button type="button" data-gallery-tab="profiles" aria-pressed="false">All, A to Z</button><button type="button" data-gallery-tab="sheets" aria-pressed="false">Variation sheets</button><button type="button" data-gallery-tab="corpus" aria-pressed="false">Example library</button></div><div class="search-controls"><label class="grow" for="gallery-search">Search<input type="search" id="gallery-search" placeholder="A diagram, a word or a file name"></label><label for="gallery-family">Family<select id="gallery-family"><option value="">All families</option></select></label></div><p id="gallery-count" class="count" aria-live="polite"></p><div id="gallery-results">{_gallery_static()}</div>""", active='Gallery', scripts=('assets/catalogue.js', 'assets/gallery.js'))
+<div class="gallery-layout"><aside class="gallery-tree" id="gallery-tree" aria-label="Browse by group"><h2 data-ddn-i18n="gallery.tree.title">Browse</h2><ul>{_gallery_tree_static()}</ul></aside><div class="gallery-main"><div class="tab-strip" aria-label="Gallery collection"><button type="button" data-gallery-tab="audience" aria-pressed="true">By audience</button><button type="button" data-gallery-tab="profiles" aria-pressed="false">All, A to Z</button><button type="button" data-gallery-tab="sheets" aria-pressed="false">Variation sheets</button><button type="button" data-gallery-tab="corpus" aria-pressed="false">Example library</button></div><div class="search-controls"><label class="grow" for="gallery-search">Search<input type="search" id="gallery-search" placeholder="A diagram, a word or a file name"></label><label for="gallery-family">Family<select id="gallery-family"><option value="">All families</option></select></label></div><p id="gallery-count" class="count" aria-live="polite"></p><div id="gallery-results">{_gallery_static()}</div></div></div>""", active='Gallery', scripts=('assets/catalogue.js', 'assets/gallery-ratios.js', 'assets/fit-grid.js', 'assets/gallery.js'))
 
 page('guide/quick-start.html', 'Quick start', heading('Create a diagram in a few lines.', 'Use spaces to indent, one declaration per line, and leave ordinary settings at their defaults.', 'Quick start') + '''
 <section><h2>Start visually</h2><p>On the empty designer, choose <strong>New document…</strong> and name the workarea. Choose <strong>Create Standalone View</strong> for one view whose workarea follows its size, or <strong>Create WorkArea</strong> for a surface holding multiple views and documents. Workarea setup lists its views and dashboards: name each view and choose its diagram type, add dashboards that show chosen views in a grid, optionally add data sources in a grid whose first row holds the column names, pick the view to open first, and choose <strong>Create</strong>. For a standalone view, select a diagram-method preview and one of its diagram-type previews, enter a view name and choose <strong>Create view</strong>. Views follow their contents; a fixed TV-dashboard size is a view property (<code>surface.preset</code>). Use <strong>All diagram methods</strong> to go back, or search the types within a method. The view inherits the selected type’s defaults and opens the matching element palette, or data and projection controls for charts and tables. To replace an existing document, choose <strong>File → New diagram…</strong>. New confirms unsaved work, then clears the current source, workarea and undo history; download any work you want to keep first. Use <strong>Add element</strong> to open the palette, choose a type and click on the canvas. Double-click an element to rename it; <strong>Properties</strong> opens its inspector. <strong>File → Open a sample…</strong> provides starter diagrams. Cancelling creation leaves an empty document. Standalone mode is saved in the DDN source; it hides workarea navigation and the commands for adding another view. Adding a view also starts with layout selection. Changing the diagram type of an existing empty view preserves its layout. Dashboard sizes remain fixed as content changes; content scales to fit, and fonts, colours and backgrounds remain customisable.</p></section>
@@ -326,7 +499,9 @@ for category, items in groups.items():
 guide_body += '</div>'
 page('guide/index.html', 'Field guide', guide_body, active='Guide')
 for index, lesson in enumerate(lessons):
-    body = '<p class="breadcrumbs"><a href="../index.html">Field guide</a> / ' + esc(lesson['category']) + '</p>' + heading(esc(lesson['title']), esc(lesson.get('what', '')), lesson['category'])
+    _shown = next((x for x in _cat['profiles'] if x['id'] == lesson.get('profile')), None)
+    _fig = f'<figure class="lesson-figure"><img src="../../{_shown["svg"]}" alt="{esc(_shown["name"])}: {esc(_shown["summary"])}" loading="lazy"></figure>' if _shown else ''
+    body = _fig + '<p class="breadcrumbs"><a href="../index.html">Field guide</a> / ' + esc(lesson['category']) + '</p>' + heading(esc(lesson['title']), esc(lesson.get('what', '')))
     if lesson.get('profile'):
         body += f'<div class="fact-row"><a class="pill" href="../../reference/profiles/{slug(lesson["profile"])}.html">{esc(lesson["profile"])}</a><span class="pill">New DDN source</span></div>'
     body += actions(lesson['entry'], lesson['view'], '../../')
@@ -426,7 +601,7 @@ page('docs/embedding.html','Embedding',heading('Embed the complete viewer.','Use
 
 page('docs/architecture.html','Architecture',heading('One model and shared rules.','Small modules separate semantic work from rendering, editing, IO and optional services.','Architecture') + '''<div class="table-scroll"><table><thead><tr><th>Modules</th><th>Responsibility</th></tr></thead><tbody><tr><td>types</td><td>Core, scene and browser API contracts.</td></tr><tr><td>model, language</td><td>Qualified identities, indentation parsing, typed records and source patches.</td></tr><tr><td>profiles, defaults</td><td>Codex, profile rules and file &gt; CSS &gt; standard resolution.</td></tr><tr><td>execution</td><td>Fingerprints, budgets, cancellation and optional worker execution.</td></tr><tr><td>runtime</td><td>Immutable revisions, data providers, commands, lifecycle protection and history.</td></tr><tr><td>presentation, viewer</td><td>Profile scenes, tables, safe Markdown, navigation, inspection and capture.</td></tr><tr><td>designer</td><td>Editing controls using the shared viewer and command service.</td></tr><tr><td>verifier, standalone</td><td>Staged verification and local browser application shells.</td></tr></tbody></table></div><section><h2>Versioned identity and updates</h2><p>Definitions carry stable identity separate from the displayed label. Files retain their identity when included in a main workarea. Commands and data revisions check their base state so a stale operation cannot quietly overwrite newer work.</p></section><section><h2>Boundary with Weaver</h2><p>The DDN foundation is a standalone single-user client system. Commercial coordination, multi-user collaboration, meetings, media and server paging are Weaver responsibilities. None is required to open or edit a local DDN diagram.</p></section><section><h2>Scope and qualification</h2><p>The complete edition implements the adopted bounded profiles. Full standards execution and external certification are not implied. Browser, accessibility, performance and release qualification remain separate from the presence of a profile in the registry.</p></section>''',active='Docs')
 
-page('standard/index.html','The DDN standard',heading('A small language. Explicit contracts.','The adopted ddn-next-1 language and codex define source spelling, data, defaults and rules independently of any one application.','Standard') + '<div class="grid">' + card('../guide/language.html','Language reference','Declarations, indentation, table cells, quotes, notes, files and status.') + card('../reference/properties.html','Property and default codex','Every property’s ownership, meaning, omission rule and CSS eligibility.') + card('../reference/profiles.html','Profile contracts','All {{PROFILE_COUNT}} method-specific palettes, connections, projections and bounded rules.') + card('../reference/roles.html','Elements and relations','Roles and semantic meanings connected to their permitted profiles.') + card('rendering/index.html','Rendering specification','How every element, connector, layout and diagram family is drawn, exactly, with a conformance set to test a program against.','Draft for review') + card('../docs/architecture.html','Utility architecture','Viewer, designer, verifier and shared runtime responsibilities.') + card('../guide/quick-start.html','Readable authoring','Minimal examples with progressive detail.') + '</div><section><h2>How the contracts fit together</h2><ol><li>A file declares one workarea and contains views, documents, definitions and data.</li><li>The selected profile supplies method-specific rules and defaults.</li><li>Elements and relations retain identity independently of appearances.</li><li>Explicit file settings override eligible type-scoped CSS, then versioned standards.</li><li>Verification reports logical consistency and completeness for the requested scope.</li></ol></section><section><h2>Version and release status</h2><p><code>ddn-next-1</code> is the current implementation contract identifier. It is distinct from the deprecated prototype dialect. A change to standard defaults requires a new version; software upgrades do not silently alter an existing file’s defaults.</p><p>DDN is an open-source project and open standard proposal, sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The notation itself is open and free under the <a href="../license/index.html">PostgreSQL License</a>: use it, copy it and build on it for any purpose. The tools and examples are under GPLv2 or later.</p></section>',active='Standard')
+page('standard/index.html','The DDN standard',heading('A small language. Explicit contracts.','The adopted ddn-next-1 language and codex define source spelling, data, defaults and rules independently of any one application.','Standard') + f'<p class="open-note">{W("web.open.note.standard")}</p>' + '<div class="grid">' + card('../guide/language.html','Language reference','Declarations, indentation, table cells, quotes, notes, files and status.') + card('../reference/properties.html','Property and default codex','Every property’s ownership, meaning, omission rule and CSS eligibility.') + card('../reference/profiles.html','Profile contracts','All {{PROFILE_COUNT}} method-specific palettes, connections, projections and bounded rules.') + card('../reference/roles.html','Elements and relations','Roles and semantic meanings connected to their permitted profiles.') + card('rendering/index.html','Rendering specification','How every element, connector, layout and diagram family is drawn, exactly, with a conformance set to test a program against.','Draft for review') + card('../docs/architecture.html','Utility architecture','Viewer, designer, verifier and shared runtime responsibilities.') + card('../guide/quick-start.html','Readable authoring','Minimal examples with progressive detail.') + '</div><section><h2>How the contracts fit together</h2><ol><li>A file declares one workarea and contains views, documents, definitions and data.</li><li>The selected profile supplies method-specific rules and defaults.</li><li>Elements and relations retain identity independently of appearances.</li><li>Explicit file settings override eligible type-scoped CSS, then versioned standards.</li><li>Verification reports logical consistency and completeness for the requested scope.</li></ol></section><section><h2>Version and release status</h2><p><code>ddn-next-1</code> is the current implementation contract identifier. It is distinct from the deprecated prototype dialect. A change to standard defaults requires a new version; software upgrades do not silently alter an existing file’s defaults.</p><p>DDN is an open-source project and open standard proposal, sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The notation itself is open and free under the <a href="../license/index.html">PostgreSQL License</a>: use it, copy it and build on it for any purpose. The tools and examples are under GPLv2 or later.</p></section>',active='Standard')
 
 
 # ---- The rendering specification: pages built from standard/presentation/*.md and standard/conformance ----
@@ -620,15 +795,15 @@ page('tools/choose.html','Tools',heading('Choose a tool.','Four tools share one 
     + card('index.html?mode=verify','Verifier','Independent source, property, reference and semantic diagnostics for a DDN file.','Open the verifier')
     + card('../download/ddn-converter.html','Converter','Turn a diagram from another tool (Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML or draw.io) into DDN text, with a report of what was approximated.','Open the converter')
     + '</div><p>To keep a tool on your computer, or to run it offline, see <a href="../download/index.html">Download</a>. <a href="../guide/bring-your-diagrams.html">All the formats the converter reads</a>.</p>',active='Tools')
-page('download/index.html','Download',heading('Choose how to run DDN.','Free viewer, designer and verifier under GPLv2 or later. Choose modular tools or complete single-file utilities, with all {{PROFILE_COUNT}} adopted profiles supported.','Download') + '<section><h2>Modular tools</h2><p>Open <a href="modular/viewer.html">Viewer</a>, <a href="modular/designer.html">Designer</a> or <a href="modular/verifier.html">Verifier</a>. For offline use, <a href="ddn-modular.zip" download>download the complete folder as a ZIP</a>, extract it and open the appropriate HTML file. Keep its chunks and resource files together.</p><p><a href="../docs/modular.html">Modular embedding and deployment</a></p></section><section><h2>Complete single-file utilities</h2></section><div class="grid">' + card('ddn-viewer.html','DDN viewer','Read-only viewing, navigation, source inspection and supported snapshot capture.') + card('ddn-visual-designer.html','DDN visual designer','The viewer plus authorized visual and source editing, history and lifecycle actions.') + card('ddn-verifier.html','DDN verifier','Independent source, property, reference and semantic diagnostics.') + card('ddn-converter.html','DDN converter','Turn a file from another tool (Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML or draw.io) into DDN text, with a report of what was approximated. Separate from the viewer and designer.') + '</div><p><a href="../guide/bring-your-diagrams.html">All the formats the converter reads</a>.</p><section><h2>Command-line converter</h2><p>The same converters run in Node with no dependencies: <a href="ddn-convert.mjs" download>ddn-convert.mjs</a>. Try <code>node ddn-convert.mjs mermaid diagram.mmd &gt; diagram.ddn</code> (the formats are <code>mermaid</code>, <code>dot</code>, <code>plantuml</code>, <code>structurizr</code>, <code>bpmn</code>, <code>graphml</code> and <code>drawio</code>); the report goes to standard error, and <code>--list</code> shows what each format reads. <a href="../guide/bring-your-diagrams.html">A guide for each format</a>.</p></section><section><h2>JavaScript modules</h2><p>For embedding, use these facades together with the shared <code>modules/</code> directory. Downloading only a facade does not include its dependencies.</p><ul><li><a href="ddn-viewer.js" download>ddn-viewer.js</a></li><li><a href="ddn-visual-designer.js" download>ddn-visual-designer.js</a></li><li><a href="ddn-verifier.js" download>ddn-verifier.js</a></li></ul><p>The converters are an optional pack: keep <a href="ddn-convert.js" download>ddn-convert.js</a> and its <code>convert/pack.js</code> beside a designer page and its <em>Import from Mermaid…</em> command works. Without them the designer simply says the pack was not found.</p><p><a href="../docs/embedding.html">Embedding instructions</a> · <a href="../gallery/index.html">Converted example sources</a></p></section><section><h2>Saving your work</h2><p>The designer returns edited source for download. The browser’s download action controls where it is stored. Opening the viewer or verifier does not alter your original file.</p><p>DDN is free for general public use under <a href="../license/index.html">GPLv2 or later</a>. No Weaver subscription is required. Keep the <a href="LICENSE">licence text</a>, <a href="NOTICE.md">notices</a> and third-party resource licences with redistributed copies. Visit the <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation">public DDN project</a> for source and contributions.</p></section>',active='Download')
+page('download/index.html','Download',heading('Choose how to run DDN.','The free proof-of-concept viewer, designer and verifier. Choose modular tools or complete single-file utilities, with all {{PROFILE_COUNT}} adopted profiles supported.','Download') + f'<p class="open-note">{W("web.open.note.download")}</p>' + '<section><h2>Modular tools</h2><p>Open <a href="modular/viewer.html">Viewer</a>, <a href="modular/designer.html">Designer</a> or <a href="modular/verifier.html">Verifier</a>. For offline use, <a href="ddn-modular.zip" download>download the complete folder as a ZIP</a>, extract it and open the appropriate HTML file. Keep its chunks and resource files together.</p><p><a href="../docs/modular.html">Modular embedding and deployment</a></p></section><section><h2>Complete single-file utilities</h2></section><div class="grid">' + card('ddn-viewer.html','DDN viewer','Read-only viewing, navigation, source inspection and supported snapshot capture.') + card('ddn-visual-designer.html','DDN visual designer','The viewer plus authorized visual and source editing, history and lifecycle actions.') + card('ddn-verifier.html','DDN verifier','Independent source, property, reference and semantic diagnostics.') + card('ddn-converter.html','DDN converter','Turn a file from another tool (Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML or draw.io) into DDN text, with a report of what was approximated. Separate from the viewer and designer.') + '</div><p><a href="../guide/bring-your-diagrams.html">All the formats the converter reads</a>.</p><section><h2>Command-line converter</h2><p>The same converters run in Node with no dependencies: <a href="ddn-convert.mjs" download>ddn-convert.mjs</a>. Try <code>node ddn-convert.mjs mermaid diagram.mmd &gt; diagram.ddn</code> (the formats are <code>mermaid</code>, <code>dot</code>, <code>plantuml</code>, <code>structurizr</code>, <code>bpmn</code>, <code>graphml</code> and <code>drawio</code>); the report goes to standard error, and <code>--list</code> shows what each format reads. <a href="../guide/bring-your-diagrams.html">A guide for each format</a>.</p></section><section><h2>JavaScript modules</h2><p>For embedding, use these facades together with the shared <code>modules/</code> directory. Downloading only a facade does not include its dependencies.</p><ul><li><a href="ddn-viewer.js" download>ddn-viewer.js</a></li><li><a href="ddn-visual-designer.js" download>ddn-visual-designer.js</a></li><li><a href="ddn-verifier.js" download>ddn-verifier.js</a></li></ul><p>The converters are an optional pack: keep <a href="ddn-convert.js" download>ddn-convert.js</a> and its <code>convert/pack.js</code> beside a designer page and its <em>Import from Mermaid…</em> command works. Without them the designer simply says the pack was not found.</p><p><a href="../docs/embedding.html">Embedding instructions</a> · <a href="../gallery/index.html">Converted example sources</a></p></section><section><h2>Saving your work</h2><p>The designer returns edited source for download. The browser’s download action controls where it is stored. Opening the viewer or verifier does not alter your original file.</p><p>The DDN proof-of-concept tools are free for general public use under <a href="../license/index.html#tools">GPLv2 or later</a>, and the notation is under the PostgreSQL License. No Weaver subscription is required. Keep the <a href="LICENSE">licence text</a>, <a href="NOTICE.md">notices</a> and third-party resource licences with redistributed copies. Visit the <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation">public DDN project</a> for source and contributions.</p></section>',active='Download')
 
 (SITE / 'license').mkdir(parents=True, exist_ok=True)
 for name in ['LICENSE', 'NOTICE.md']:
     copyfile(ROOT / 'project/ddn' / name, SITE / 'license' / name)
 copyfile(ROOT / 'standard/LICENSE', SITE / 'license' / 'STANDARD-LICENSE.txt')
-page('license/index.html','Licence and sponsorship',heading('Free and open.','The DDN notation is open for everyone. The DDN tools are free software under GPL version 2 or later.','Licence & sponsorship') + '''
-<section><h2>The DDN notation</h2><p>The notation is free and open. Anyone may use it, copy it, change it and build on it, for any purpose, with no fee and no agreement. Keep the copyright notice with it. It is under the <strong>PostgreSQL License</strong>.</p><p>This covers everything in the <code>standard</code> folder: the language, the rules for each diagram type, the contracts and the test cases.</p><p><a class="cta" href="STANDARD-LICENSE.txt" download>Read the PostgreSQL License</a></p></section>
-<section><h2>The DDN tools</h2><p>The viewer, visual designer and verifier, and the website’s own code, documentation and examples, are free software under the <strong>GNU General Public License, version 2 or later</strong> (GPL-2.0-or-later). You may use, study, change and share them under that licence.</p><p><a class="cta" href="LICENSE" download>Read or download the GPLv2 licence</a> <a class="cta light" href="NOTICE.md">Copyright and notices</a> <a class="cta light" href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation">Public DDN project</a></p></section>
+page('license/index.html','Licence and sponsorship',heading('Free and open.','The DDN notation is open for everyone. The DDN tools are free software under GPL version 2 or later.','Licence & sponsorship') + f'<section class="open-summary">{W("web.licence.summary.title", "h2")}<ul><li>{W("web.licence.summary.notation")}</li><li>{W("web.licence.summary.tools")}</li><li>{W("web.licence.summary.own")}</li></ul><p class="muted">{W("web.licence.summary.note")}</p></section>' + '''
+<section id="notation"><h2>The DDN notation</h2><p>The notation is free and open. Anyone may use it, copy it, change it and build on it, for any purpose, with no fee and no agreement. Keep the copyright notice with it. It is under the <strong>PostgreSQL License</strong>.</p><p>This covers everything in the <code>standard</code> folder: the language, the rules for each diagram type, the contracts and the test cases.</p><p><a class="cta" href="STANDARD-LICENSE.txt" download>Read the PostgreSQL License</a></p></section>
+<section id="tools"><h2>The DDN tools</h2><p>The viewer, visual designer and verifier, and the website’s own code, documentation and examples, are free software under the <strong>GNU General Public License, version 2 or later</strong> (GPL-2.0-or-later). You may use, study, change and share them under that licence.</p><p><a class="cta" href="LICENSE" download>Read or download the GPLv2 licence</a> <a class="cta light" href="NOTICE.md">Copyright and notices</a> <a class="cta light" href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation">Public DDN project</a></p></section>
 <section><h2>Make your own tools</h2><p>You are free to make your own tools that read, write or draw DDN, made for your own needs. The notation puts no limit on them, and they can use any licence you choose. If you copy code from the DDN tools, that code stays under the GPL.</p><p>DDN is sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a>, through the Weaver project. DDN does not require a paid subscription, commercial account or server.</p><p>Copyright © ScratchBird Software Inc. and DDN contributors. DDN is supplied without warranty; each licence states its full terms.</p></section>
 <section><h2>Part of the ScratchBird suite</h2><p><a href="https://scratchbird.ca">ScratchBird Software Inc.</a> sponsors DDN as part of its suite of systems software.</p><ul><li><a href="https://scratchbird.ca/weaver">Weaver</a> — the separate commercial platform for collaboration and connected design.</li><li><a href="https://scratchbird.ca/bird">ScratchBird CDE</a> — the suite’s Convergent Data Engine.</li><li><a href="https://scratchbird.ca/robin">ScratchRobin</a> — the suite’s open-source workbench for many database engines.</li></ul><p>DDN’s licences are separate from Weaver’s commercial terms. Weaver’s commercial services are optional and are not required to use DDN. Each other product retains its own licence.</p></section>
 <section><h2>Fonts, icons and other third-party resources</h2><p>Bundled resources retain their own licences and attribution. The <a href="../icons/art.html">artwork catalogue</a> records the GPL, MIT and CC0/public-domain notices for its individual packs. The optional <a href="../download/ddn-fonts-LICENSES.txt">font licence collection</a> preserves the SIL Open Font License notices. These notices accompany the resources when redistributed.</p><p>Product names and standards references identify their respective projects and notation conventions; they do not imply endorsement or certification.</p></section>''',active='')
@@ -729,7 +904,7 @@ page('projects/index.html', 'Associated projects and websites', heading('Friends
     + card('https://scratchbird.ca/bird', 'ScratchBird CDE', 'A Convergent Data Engine: one engine that can present many kinds of data and database behaviour. It is open source, in an early release.', 'Open source · early release')
     + card('https://scratchbird.ca/robin', 'ScratchRobin', 'An open-source workbench for administering and developing on many database engines. It uses DDN for its diagrams.', 'Open source')
     + card('https://scratchbird.ca/weaver', 'Weaver', 'The separate commercial platform for collaboration and connected design, built on DDN as its file format.', 'Commercial')
-    + '</div><p>Source code: <a href="https://github.com/scratchbird-software-inc/ScratchBird">ScratchBird on GitHub</a> · <a href="https://github.com/scratchbird-software-inc/CDEadmin">ScratchRobin on GitHub</a> (<a href="https://scratchbird-software-inc.github.io/CDEadmin/">its website</a>).</p><p>Each project has its own licence and terms. The DDN notation stays open, and the DDN tools stay free software under GPLv2 or later, whatever else you use with them.</p></section>')
+    + '</div><p>Source code: <a href="https://github.com/scratchbird-software-inc/ScratchBird">ScratchBird on GitHub</a> · <a href="https://github.com/scratchbird-software-inc/CDEadmin">ScratchRobin on GitHub</a> (<a href="https://scratchbird-software-inc.github.io/CDEadmin/">its website</a>).</p><p>Each project has its own licence and terms. The DDN notation stays open under the PostgreSQL License, and the DDN proof-of-concept tools stay free software under GPLv2 or later, whatever else you use with them.</p></section>')
 faq = [
     ('What is DDN?', 'A small text language for diagrams and charts. You say what kind of picture you want and give it your data; DDN does the layout and drawing. Change only what you want to be different.'),
     ('Is DDN related to Mermaid?', 'Mermaid was our inspiration, and we owe it a lot: it showed how pleasant it is to write a diagram as a few lines of text. It just did not do enough for our needs in system, data and business analysis, so DDN goes further: a defined meaning for every diagram type, one model shown in many views, and data and charts alongside the diagrams. DDN is a separate project with its own syntax, and the designer can import your Mermaid diagrams: see <a href="../guide/from-mermaid.html">Coming from Mermaid?</a>'),

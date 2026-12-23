@@ -13,15 +13,15 @@ const url=path=>pathToFileURL(join(site,path)).href;
 
 test('modern website uses local brand variants and four persistent interface themes',async()=>{
  await page.goto(url('index.html'));await page.evaluate(()=>localStorage.removeItem('ddn.interface.v1'));await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
- await page.locator('.logo').evaluate(image=>image.decode());assert.match(await page.locator('.logo').getAttribute('src'),/brand\/ddn-dark.svg$/);
- for(const theme of ['dark','light','midnight','warm']){
+ assert.equal(await page.locator('svg.logo').count(),1,'the header mark is drawn inline so its tones can follow the theme');
+ for(const theme of ['dark','light','midnight','warm','forest','graphite','contrast-light','contrast-dark']){
   await page.getByLabel('Website theme',{exact:true}).selectOption(theme);assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ddn.interface.v1')).name),theme);
-  const variant=theme==='dark'||theme==='midnight'?'-dark':'';assert.ok((await page.locator('.logo').getAttribute('src')).endsWith('ddn'+variant+'.svg'));
+  const tones=await page.evaluate(()=>{const probe=document.createElement('i');document.body.append(probe);const paint=name=>{probe.style.color='var(--'+name+')';return getComputedStyle(probe).color};const out={a:paint('logo-a'),b:paint('logo-b'),upper:getComputedStyle(document.querySelector('.logo .la')).fill,lower:getComputedStyle(document.querySelector('.logo .lb')).fill};probe.remove();return out});assert.equal(tones.upper,tones.a,theme+' upper feathers follow --logo-a');assert.equal(tones.lower,tones.b,theme+' lower body follows --logo-b');assert.notEqual(tones.a,tones.b);
   const iframe=new URL(await page.locator('iframe.live-embed').getAttribute('src'));assert.equal(iframe.searchParams.get('theme'),theme);
   await page.screenshot({path:join(reports,'home-'+theme+'.png')});
  }
- await page.goto(url('features/index.html'));assert.equal(await page.locator('html').getAttribute('data-theme'),'warm');
+ await page.goto(url('features/index.html'));assert.equal(await page.locator('html').getAttribute('data-theme'),'contrast-dark');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
 });
@@ -32,7 +32,7 @@ test('mobile navigation, theme handoff and explicit tool themes remain usable of
  assert.equal(await page.getByRole('button',{name:'Menu',exact:true}).getAttribute('aria-expanded'),'true');assert.equal(await page.getByRole('navigation',{name:'Main',exact:true}).isVisible(),true);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:join(reports,'mobile-navigation.png')});
  await page.keyboard.press('Escape');assert.equal(await page.getByRole('button',{name:'Menu',exact:true}).getAttribute('aria-expanded'),'false');
- await page.getByRole('link',{name:'Open designer',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.ready==='true');assert.equal(new URL(page.url()).searchParams.get('theme'),'midnight');assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'),'midnight');
+ await page.getByRole('link',{name:'Open the designer',exact:true}).first().click();await page.waitForFunction(()=>document.documentElement.dataset.ready==='true');assert.equal(new URL(page.url()).searchParams.get('theme'),'midnight');assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'),'midnight');
  await page.goto(url('features/appearance.html')+'?theme=warm');await page.getByRole('link',{name:'Dark designer',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.ready==='true');assert.equal(await page.locator('body').getAttribute('data-ddn-ui-theme'),'dark');
  assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
 });
