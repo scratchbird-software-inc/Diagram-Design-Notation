@@ -40,7 +40,7 @@
             if (element.dataset.ddnDefaultHtml === undefined) element.dataset.ddnDefaultHtml = element.innerHTML;
             element.innerHTML = messages[element.dataset.ddnI18nHtml] ?? element.dataset.ddnDefaultHtml;
         }
-        for (const attribute of ['aria-label', 'title']) for (const element of document.querySelectorAll(`[data-ddn-i18n-${attribute}]`)) {
+        for (const attribute of ['aria-label', 'title', 'alt']) for (const element of document.querySelectorAll(`[data-ddn-i18n-${attribute}]`)) {
             const store = 'ddnDefault' + attribute.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
             if (element.dataset[store] === undefined) element.dataset[store] = element.getAttribute(attribute) || '';
             element.setAttribute(attribute, messages[element.getAttribute(`data-ddn-i18n-${attribute}`)] ?? element.dataset[store]);
