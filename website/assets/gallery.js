@@ -31,6 +31,44 @@
     const audiences = Array.isArray(catalogue.audiences) ? catalogue.audiences : [];
     let tab = audiences.length ? 'audience' : 'profiles';
     let page = 0;
+    // Wide pictures get wide tiles: a picture at least WIDE_RATIO times wider than it is tall spans two columns, and at least
+    // BANNER_RATIO spans three (never more columns than fit: two on a tablet, one on a phone). Change the numbers here.
+    const WIDE_RATIO = 2.4, BANNER_RATIO = 3.4, MAX_COLUMNS = 3, MIN_TILE = 280, COLUMN_GAP = 16, ROW_UNIT = 8, TILE_MARGIN = 16;
+    const ratios = window.DDN_GALLERY_RATIOS || {};
+    const columnsFor = width => Math.max(1, Math.min(MAX_COLUMNS, Math.floor((width + COLUMN_GAP) / (MIN_TILE + COLUMN_GAP))));
+    const spanFor = (ratio, columns) => Math.min(columns, ratio >= BANNER_RATIO ? 3 : ratio >= WIDE_RATIO ? 2 : 1);
+    const fitted = new Set();
+    let fitQueued = false;
+    function fitGrid(grid) {
+        const columns = columnsFor(grid.clientWidth);
+        grid.style.setProperty('--cols', String(columns));
+        grid.classList.add('fitted');
+        const cards = [...grid.children];
+        for (const card of cards) card.style.gridColumn = 'span ' + spanFor(card.dataset.ratio ? Number(card.dataset.ratio) : 0, columns);
+        const heights = cards.map(card => card.getBoundingClientRect().height);
+        cards.forEach((card, index) => { card.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((heights[index] + TILE_MARGIN) / ROW_UNIT)); });
+    }
+    function fitAll() {
+        fitQueued = false;
+        for (const grid of fitted) { if (!grid.isConnected) { fitted.delete(grid); continue; } fitGrid(grid); }
+    }
+    function queueFit() { if (!fitQueued) { fitQueued = true; requestAnimationFrame(fitAll); } }
+    const watcher = typeof ResizeObserver === 'function' ? new ResizeObserver(queueFit) : undefined;
+    /** Take a grid of cards under the fitting rules and keep it fitted as widths, pictures and texts change. */
+    function fit(grid) {
+        fitted.add(grid);
+        watcher?.observe(grid);
+        grid.addEventListener('load', event => {
+            const img = event.target;
+            const card = img.closest('.gallery-card');
+            if (card && !card.dataset.ratio && img.naturalWidth) { card.dataset.ratio = String(img.naturalWidth / img.naturalHeight); }
+            queueFit();
+        }, true);
+        for (const card of grid.children) watcher?.observe(card);
+        fitGrid(grid);
+    }
+    window.addEventListener('resize', queueFit);
+    document.fonts?.ready.then(queueFit);
     const pageSize = 36;
     const families = [...new Set(profiles.map(item => item.id.split(/[.@]/)[0]))].sort();
     for (const id of families) {
@@ -60,6 +98,7 @@
             img.src = root + item.svg;
             img.alt = item.title || item.id;
             img.loading = 'lazy';
+            if (ratios[item.svg]) { figure.dataset.ratio = String(ratios[item.svg]); img.style.aspectRatio = String(ratios[item.svg]); }
             picture.append(img);
         } else picture.append(element('span', 'Open live preview', 'muted'));
         let switcher = null;
@@ -196,6 +235,7 @@
             grid.append(...members.map(card));
             section.append(grid);
             host.append(section);
+            fit(grid);
         }
     }
     function render(scroll) {
@@ -220,6 +260,7 @@
         const grid = element('div', undefined, 'gallery-grid');
         grid.append(...items.slice(page * pageSize, (page + 1) * pageSize).map(card));
         host.append(grid);
+        fit(grid);
         count.textContent = `${items.length} matching ${source === 'profiles' ? 'diagram types' : source === 'sheets' ? 'variations' : 'examples'}${items.length > pageSize ? ` · showing ${page * pageSize + 1}–${Math.min(items.length, (page + 1) * pageSize)}` : ''}`;
         if (items.length > pageSize) {
             const paging = element('nav', undefined, 'pagination');
