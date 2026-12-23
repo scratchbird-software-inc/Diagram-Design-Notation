@@ -1,0 +1,41 @@
+DDN RECIPE prov.record@1: Provenance record
+USE FOR: What was made, what happened, who was responsible, and how these link?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Provenance as prov.record@1
+    with
+        projection
+            options
+                prov_record "Quarterly report"
+    element E1 as object : Draft report
+        with
+            metadata.x_prov.kind "entity"
+    element T1 as object : Write the draft
+        with
+            metadata.x_prov.kind "activity"
+            metadata.x_prov.started "2026-04-02"
+    element A1 as object : Ana Silva
+        with
+            metadata.x_prov.kind "agent"
+    element R1 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "generated"
+            metadata.x_prov.from "Draft report"
+            metadata.x_prov.to "Write the draft"
+    element R2 as object : 
+        with
+            metadata.x_prov.kind "relation"
+            metadata.x_prov.type "associated"
+            metadata.x_prov.from "Write the draft"
+            metadata.x_prov.to "Ana Silva"
+
+NOTES:
+- One `object` per entity, activity, agent or relation; `kind` is `entity`, `activity`, `agent` or `relation`. `prov_record` is required.
+- A relation's `from` and `to` must equal a title or `id` (capitals and end spaces ignored). `type`: `used` (activity to entity), `generated` (entity to activity), `derived` (entity to entity), `attributed` (entity to agent), `associated` (activity to agent), `delegated` (agent to agent).
+- Wrong end kinds are drawn as written with a warning. Optional: `id`, `note`, `started`, `ended`, `role`, `time`.
+- It records only what was written: nothing is checked, inferred or shown to be true.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

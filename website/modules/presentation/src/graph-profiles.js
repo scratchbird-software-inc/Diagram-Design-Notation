@@ -34,6 +34,7 @@ import { computeSup, supCaption } from '../../profiles/src/sup.js';
 import { computeVal, valCaption } from '../../profiles/src/val.js';
 import { computeRbac, rbacCaption } from '../../profiles/src/rbac.js';
 import { computeRunlin, runlinCaption } from '../../profiles/src/runlin.js';
+import { computeProv, provCaption } from '../../profiles/src/prov.js';
 import { computeReq, reqCaption } from '../../profiles/src/req.js';
 import { computeChg, chgCaption } from '../../profiles/src/chg.js';
 import { computeMon, monCaption, monFraction, monNumber } from '../../profiles/src/mon.js';
@@ -6535,6 +6536,250 @@ function runlinRecord(entries, frame, viewProperties, view) {
     return out;
 }
 /**
+ * prov.record@1 (catalogue C092): one provenance record. A header band holds the name of the record and the note. Three horizontal bands stand from top to bottom, the agents, the activities and the entities, each a row of boxes of one width and one height in the
+ * order written, centred in the width of the record; a word in the rail on the left names the band. An entity is a box with rounded corners, an activity a box with square corners and an agent a box with square corners and a filled triangle in its top right corner; every
+ * box carries its number (E, T or A) and the written kind word, its title, its id, an activity its started and ended texts, and the note. A relation whose two ends match two different elements is a straight line from the edge of its from box to the edge of its to box with a
+ * filled arrowhead at the to end and a badge with its number (R1, R2) on the line. The ends of a line are placed by a fixed rule (five places along each edge, the first pair that keeps clear of the boxes in a band between and of the other ends on the same edge), a line
+ * that cannot avoid a box passes behind it, and a badge stands where it is clear of every box, every other line and every earlier badge. The Relations table under a key of the three box shapes lists every relation (No., Type, From, To, Role, Time, Note), so no authored text is
+ * ever left out for lack of room; an end that matches no element is shown as written with the words no element, and then the line is not drawn. A caption gives the counts. The matches, the numbers, the caption and the checks come from computeProv (the rules are in PROV-RULES.md);
+ * the record only writes down what the author wrote: nothing here checks that anything happened or that the provenance is true. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in
+ * rendering-provenance.md. Boxes and rows grow to hold every word. Notes stand to the right.
+ */
+function provRecord(entries, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n]));
+    const result = computeProv(objects.map(n => { const x = object(metadata(n.definition.record, 'x_prov')); return { ...x, key: key(n), title: titleOf(n.definition.record) }; }), { record: options.prov_record });
+    const trimmed = (v) => typeof v === 'string' ? v.trim() : '', note = trimmed(options.prov_note), record = result.record;
+    const PAD = 12, BOX_PAD = 8, CARD_PAD = 8, TITLE = 13, SMALL = 11, TEXT = 12, LINE = 15, SMALL_LINE = 14, CELL_PAD = 6, MIN_ROW = 28, BLOCK_GAP = 16, BOX_MIN = 150, GAP = 48, RAIL = 96, LINE_GAP = 80, HEAD_LEN = 10, HEAD_HALF = 5, BADGE_R = 12, ANCHOR_GAP = 14, MARGIN = 4, CLEAR = BADGE_R + 2;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', blue = '#1d4ed8', slate = '#64748b', brown = '#a16207', grey = '#475569';
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines;
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text, size) => Math.ceil(graphLabelBounds(text, 0, 0, size).width), need = (w) => w + 2 * CELL_PAD, r2 = (v) => Math.round(v * 100) / 100;
+    const out = [];
+    const owner = objects[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const left = frame.x + 32, top = frame.y + 64, { things, relations } = result;
+    const KINDS = ['agent', 'activity', 'entity'], PREFIX = { agent: 'A', activity: 'T', entity: 'E' }, NAMES = { agent: 'Agents', activity: 'Activities', entity: 'Entities' };
+    // The width of every box and its text lines: the number and kind word, the title, the id, started and ended (an activity) and the note.
+    const head = (t) => (PREFIX[t.kind] ?? '') + t.number + ' ' + t.kind, startText = (t) => t.started ? 'started: ' + t.started : '', endText = (t) => t.ended ? 'ended: ' + t.ended : '';
+    const boxW = Math.max(BOX_MIN, 2 * BOX_PAD + Math.max(0, ...things.flatMap(t => [widest(t.title, TEXT), widest(t.id, SMALL), widest(t.note, SMALL), widest(startText(t), SMALL), widest(endText(t), SMALL), whole(head(t), SMALL)])));
+    const parts = (t) => { const w = boxW - 2 * BOX_PAD; return { title: wrap(t.title, w, TEXT), id: wrap(t.id, w, SMALL), started: wrap(startText(t), w, SMALL), ended: wrap(endText(t), w, SMALL), note: wrap(t.note, w, SMALL) }; };
+    const boxH = (t) => { const p = parts(t); return 2 * BOX_PAD + SMALL_LINE + LINE * p.title.length + SMALL_LINE * (p.id.length + p.started.length + p.ended.length + p.note.length); };
+    const bands = KINDS.map(k => things.map((t, at) => ({ t, at })).filter(x => x.t.kind === k));
+    const rowH = bands.map(b => b.length ? Math.max(...b.map(x => boxH(x.t))) : MIN_ROW), rowW = bands.map(b => b.length * boxW + Math.max(0, b.length - 1) * GAP);
+    // The Relations table: the columns No., Type, From, To, Role, Time, Note; the last takes what the record has left.
+    const eHeads = ['No.', 'Type', 'From', 'To', 'Role', 'Time', 'Note'], drawn = (r) => r.fromAt >= 0 && r.toAt >= 0 && r.fromAt !== r.toAt;
+    const relEnd = (at, text) => at >= 0 ? (PREFIX[things[at].kind] ?? '') + things[at].number + ' ' + things[at].title : text ? 'no element: ' + text : 'no element written', typeText = (r) => r.type || 'no type written';
+    const noteLines = (r, w) => ({ title: wrap(r.title, w, TEXT), note: wrap(r.note, w, SMALL), skipped: drawn(r) ? [] : ['line not drawn'] });
+    const tW = [Math.max(44, need(whole('R' + relations.length, TEXT))), Math.max(100, need(Math.max(0, ...relations.map(r => widest(typeText(r), TEXT))))), Math.max(150, need(Math.max(0, ...relations.map(r => widest(relEnd(r.fromAt, r.from), TEXT))))), Math.max(150, need(Math.max(0, ...relations.map(r => widest(relEnd(r.toAt, r.to), TEXT))))), Math.max(100, need(Math.max(0, ...relations.map(r => widest(r.role, TEXT))))), Math.max(100, need(Math.max(0, ...relations.map(r => widest(r.time, TEXT)))))];
+    const tMin = !relations.length ? 0 : tW.reduce((a, b) => a + b, 0) + Math.max(200, need(Math.max(0, ...relations.map(r => Math.max(widest(r.title, TEXT), widest(r.note, SMALL))))));
+    const keyItems = [['entity', 'entity: rounded corners'], ['activity', 'activity: square corners'], ['agent', 'agent: marked corner']], keyW = keyItems.reduce((s, k) => s + 24 + 6 + whole(k[1], SMALL) + 24, -24);
+    const bandW = Math.max(RAIL + Math.max(0, ...rowW), tMin, keyW, 360, widest(record, 16) + 2 * PAD, widest(note, SMALL) + 2 * PAD), bandText = bandW - 2 * PAD, contentW = bandW - RAIL;
+    tW.push(bandW - tW.reduce((a, b) => a + b, 0));
+    const tX = tW.map((_, c) => left + tW.slice(0, c).reduce((a, b) => a + b, 0));
+    const recLines = record ? wrap(record, bandText, 16) : [], noteL = note ? wrap(note, bandText, SMALL) : [];
+    let y = top, end = top;
+    // The header band: the record name, then the note.
+    if (recLines.length || noteL.length) {
+        const blocks = [recLines.length ? 20 * recLines.length : 0, SMALL_LINE * noteL.length].filter(h => h > 0);
+        const height = CARD_PAD + blocks.reduce((a, b) => a + b, 0) + 4 * Math.max(0, blocks.length - 1) + CARD_PAD, b = { x: left, y: top, width: bandW, height };
+        const prims = [rounded(b, '#eff6ff', blue, 8, 1.5)];
+        let by = top + CARD_PAD;
+        recLines.forEach((l, j) => prims.push(label(l, left + PAD, by + 16 + 20 * j, 16, ink, { 'font-weight': 700 })));
+        by += recLines.length ? 20 * recLines.length + 4 : 0;
+        noteL.forEach((l, j) => prims.push(label(l, left + PAD, by + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+        out.push(mark(owner, view, 'prov-band', b, prims, [record ? 'Record: ' + record : '', note].filter(Boolean).join('. ')));
+        end = top + height;
+        y = end + BLOCK_GAP;
+    }
+    // The boxes: row k starts at rowTop[k]; the row is centred in the width of the record.
+    const rowTop = rowH.map((_, k) => y + rowH.slice(0, k).reduce((a, b) => a + b, 0) + LINE_GAP * k), boxes = new Map(), bandOf = new Map(), place = new Map();
+    bands.forEach((b, k) => { const x0 = left + RAIL + r2((contentW - rowW[k]) / 2); b.forEach((x, i) => { boxes.set(x.at, { x: r2(x0 + i * (boxW + GAP)), y: rowTop[k], width: boxW, height: rowH[k] }); bandOf.set(x.at, k); place.set(x.at, i); }); });
+    // The lines. Cross-band: from the bottom edge of the upper box to the top edge of the lower box; same band: from the right edge of the left box to the left edge of the right box. Each end is one of five places (1/2, 1/4, 3/4, 1/8, 7/8 of the edge);
+    // the pairs are tried in the order of the sum of their places, then of the first; the first pair that keeps clear (MARGIN) of the boxes of a band between the two ends and 14 from every earlier end on the same edge (and, for a line inside one band, 14 from the height of every earlier line of that band) is taken, else the first that keeps 14 from the earlier ends, else the middles.
+    const FR = [1 / 2, 1 / 4, 3 / 4, 1 / 8, 7 / 8], PAIRS = [0, 1, 2, 3, 4].flatMap(a => [0, 1, 2, 3, 4].map(b => [a, b])).sort((p, q) => p[0] + p[1] - q[0] - q[1] || p[0] - q[0]);
+    const crosses = (a, z, rects) => rects.some(q => {
+        const x0 = q.x - MARGIN, x1 = q.x + q.width + MARGIN, y0 = q.y - MARGIN, y1 = q.y + q.height + MARGIN, dx = z[0] - a[0], dy = z[1] - a[1];
+        let t0 = 0, t1 = 1;
+        for (const [p, d] of [[-dx, a[0] - x0], [dx, x1 - a[0]], [-dy, a[1] - y0], [dy, y1 - a[1]]]) {
+            if (Math.abs(p) < 1e-9) {
+                if (d < 0)
+                    return false;
+            }
+            else if (p < 0)
+                t0 = Math.max(t0, d / p);
+            else
+                t1 = Math.min(t1, d / p);
+        }
+        return t0 < t1 - 1e-6;
+    });
+    const edges = new Map(), lines = [];
+    for (const r of relations) {
+        if (!drawn(r))
+            continue;
+        const ba = bandOf.get(r.fromAt), bz = bandOf.get(r.toAt), A = boxes.get(r.fromAt), Z = boxes.get(r.toAt);
+        let pa, pz, ka, kz, between = [];
+        if (ba !== bz) {
+            const upper = ba < bz ? A : Z, lower = ba < bz ? Z : A, uk = ba < bz ? r.fromAt : r.toAt, lk = ba < bz ? r.toAt : r.fromAt, um = (f) => [r2(upper.x + f * upper.width), upper.y + upper.height], lm = (f) => [r2(lower.x + f * lower.width), lower.y];
+            [pa, pz] = ba < bz ? [um, lm] : [lm, um];
+            ka = (ba < bz ? uk + 'b' : lk + 't');
+            kz = (ba < bz ? lk + 't' : uk + 'b');
+            if (Math.abs(ba - bz) === 2)
+                between = bands[1].map(x => boxes.get(x.at));
+        }
+        else {
+            const rightward = place.get(r.fromAt) < place.get(r.toAt), from = (f) => [rightward ? A.x + A.width : A.x, r2(A.y + f * A.height)], to = (f) => [rightward ? Z.x : Z.x + Z.width, r2(Z.y + f * Z.height)];
+            pa = from;
+            pz = to;
+            ka = r.fromAt + (rightward ? 'r' : 'l');
+            kz = r.toAt + (rightward ? 'l' : 'r');
+        }
+        const sameBand = ba === bz, free = (k, v) => (edges.get(k) ?? []).every(o => Math.abs(o - v) >= ANCHOR_GAP), coord = (k, p) => k.endsWith('b') || k.endsWith('t') ? p[0] : p[1];
+        const ends = (i, j) => ({ a: pa(FR[i]), z: pz(FR[sameBand ? i : j]) });
+        const fits = (i, j, avoid) => { if (sameBand && i !== j)
+            return false; const e = ends(i, j); return free(ka, coord(ka, e.a)) && free(kz, coord(kz, e.z)) && (!sameBand || free('row' + ba, e.a[1])) && (!avoid || !crosses(e.a, e.z, between)); };
+        const pick = PAIRS.find(([i, j]) => fits(i, j, true)) ?? PAIRS.find(([i, j]) => fits(i, j, false)) ?? [0, 0], e = ends(pick[0], pick[1]);
+        (edges.get(ka) ?? edges.set(ka, []).get(ka)).push(coord(ka, e.a));
+        (edges.get(kz) ?? edges.set(kz, []).get(kz)).push(coord(kz, e.z));
+        if (sameBand)
+            (edges.get('row' + ba) ?? edges.set('row' + ba, []).get('row' + ba)).push(e.a[1]);
+        lines.push({ r, a: e.a, z: e.z });
+    }
+    // The line, then its filled arrowhead (10 long, 5 to each side) with the tip at the to end.
+    const lineOut = [], badgeOut = [];
+    for (const d of lines) {
+        const len = Math.hypot(d.z[0] - d.a[0], d.z[1] - d.a[1]) || 1, ux = (d.z[0] - d.a[0]) / len, uy = (d.z[1] - d.a[1]) / len, base = [r2(d.z[0] - HEAD_LEN * ux), r2(d.z[1] - HEAD_LEN * uy)];
+        const prims = [line(d.a, base, slate, 1.5), polygon([d.z, [r2(base[0] - HEAD_HALF * uy), r2(base[1] + HEAD_HALF * ux)], [r2(base[0] + HEAD_HALF * uy), r2(base[1] - HEAD_HALF * ux)]], slate, slate, 1)];
+        const q = (n) => (PREFIX[things[n].kind] ?? '') + things[n].number;
+        lineOut.push(mark(owner, view, 'prov-line-' + d.r.number, { x: Math.min(d.a[0], d.z[0]), y: Math.min(d.a[1], d.z[1]), width: Math.abs(d.z[0] - d.a[0]), height: Math.abs(d.z[1] - d.a[1]) }, prims, `Relation R${d.r.number}: ${d.r.type || 'no type'} from ${q(d.r.fromAt)} to ${q(d.r.toAt)}`));
+    }
+    // The badges, in the order of the relations: on the line, from its middle outwards in steps of 4 (first on, then back), the first place whose centre is 13 from every box, 13 from every other line and 24 from every earlier badge; none clear: the middle.
+    const rects = [...boxes.values()], dist = (c, a, z) => { const dx = z[0] - a[0], dy = z[1] - a[1], t = Math.max(0, Math.min(1, ((c[0] - a[0]) * dx + (c[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(c[0] - a[0] - t * dx, c[1] - a[1] - t * dy); };
+    const toRect = (c, q) => Math.hypot(c[0] - Math.min(Math.max(c[0], q.x), q.x + q.width), c[1] - Math.min(Math.max(c[1], q.y), q.y + q.height)), spots = [];
+    for (const d of lines) {
+        const len = Math.hypot(d.z[0] - d.a[0], d.z[1] - d.a[1]), at = (s) => [r2(d.a[0] + (d.z[0] - d.a[0]) * s / len), r2(d.a[1] + (d.z[1] - d.a[1]) * s / len)];
+        const clear = (c) => rects.every(q => toRect(c, q) >= CLEAR) && lines.every(o => o === d || dist(c, o.a, o.z) >= CLEAR) && spots.every(o => Math.hypot(o[0] - c[0], o[1] - c[1]) >= 2 * BADGE_R + 2);
+        const cands = [...Array(Math.ceil(len / 4) + 1).keys()].map(k => len / 2 + (k % 2 ? 4 * (k + 1) / 2 : -4 * k / 2)).filter(s => s > 0 && s < len).map(at);
+        const c = cands.find(clear) ?? at(len / 2);
+        spots.push(c);
+        const bb = { x: r2(c[0] - BADGE_R), y: r2(c[1] - BADGE_R), width: 2 * BADGE_R, height: 2 * BADGE_R };
+        badgeOut.push(mark(owner, view, 'prov-badge-' + d.r.number, bb, [oval(bb, '#ffffff', ink, 1.5), label('R' + d.r.number, c[0], r2(c[1] + 3), 9, ink, { 'font-weight': 700, 'text-anchor': 'middle' })], `Relation R${d.r.number}`));
+    }
+    // The boxes themselves, drawn over the lines; the rail with the band names.
+    const boxOut = [], railOut = [];
+    bands.forEach((b, k) => {
+        railOut.push(mark(owner, view, 'prov-rail-' + k, { x: left, y: rowTop[k], width: RAIL - 12, height: 16 }, [label(NAMES[KINDS[k]], left, rowTop[k] + 13, 13, ink, { 'font-weight': 700 })], NAMES[KINDS[k]]));
+        if (!b.length)
+            railOut.push(mark(owner, view, 'prov-none-' + k, { x: left + RAIL, y: rowTop[k], width: contentW, height: MIN_ROW }, [label('none written', left + RAIL, rowTop[k] + 17, TEXT, ink, { opacity: .75 })], `No ${KINDS[k]} written`));
+        for (const x of b) {
+            const t = x.t, bx = boxes.get(x.at), p = parts(t), prims = [t.kind === 'entity' ? rounded(bx, '#eff6ff', blue, 14, 1.5) : t.kind === 'activity' ? box(bx, '#f1f5f9', grey, 1.5) : box(bx, '#fefce8', brown, 1.5)];
+            if (t.kind === 'agent')
+                prims.push(polygon([[bx.x + bx.width - 14, bx.y], [bx.x + bx.width, bx.y], [bx.x + bx.width, bx.y + 14]], brown, brown, 1));
+            let ty = bx.y + BOX_PAD;
+            prims.push(label(head(t), bx.x + BOX_PAD, ty + SMALL, SMALL, ink, { 'font-weight': 700 }));
+            ty += SMALL_LINE;
+            p.title.forEach((l, j) => prims.push(label(l, bx.x + BOX_PAD, ty + TEXT + LINE * j, TEXT, ink, { 'font-weight': 600 })));
+            ty += LINE * p.title.length;
+            for (const [lines2, faint] of [[p.id, true], [p.started, false], [p.ended, false], [p.note, true]]) {
+                lines2.forEach((l, j) => prims.push(label(l, bx.x + BOX_PAD, ty + SMALL + SMALL_LINE * j, SMALL, ink, faint ? { opacity: .75 } : {})));
+                ty += SMALL_LINE * lines2.length;
+            }
+            const e = byKey.get(t.key), description = `${t.kind[0].toUpperCase()}${t.kind.slice(1)} ${head(t).split(' ')[0]}: ${t.title}` + (t.id ? ` (${t.id})` : '');
+            boxOut.push(e ? changed(e, bx, prims, description) : mark(owner, view, 'prov-box-' + x.at, bx, prims, description));
+        }
+    });
+    out.push(...railOut, ...lineOut, ...boxOut, ...badgeOut);
+    y = rowTop[2] + rowH[2];
+    end = y;
+    y += 24;
+    // The key of the three box shapes.
+    if (things.length) {
+        let kx = left;
+        const kp = [];
+        for (const [k, text] of keyItems) {
+            const s = { x: kx, y, width: 24, height: 14 };
+            kp.push(k === 'entity' ? rounded(s, '#eff6ff', blue, 6, 1.5) : k === 'activity' ? box(s, '#f1f5f9', grey, 1.5) : box(s, '#fefce8', brown, 1.5));
+            if (k === 'agent')
+                kp.push(polygon([[kx + 16, y], [kx + 24, y], [kx + 24, y + 8]], brown, brown, 1));
+            kp.push(label(text, kx + 30, y + 11, SMALL, ink));
+            kx += 24 + 6 + whole(text, SMALL) + 24;
+        }
+        out.push(mark(owner, view, 'prov-key', { x: left, y, width: keyW, height: 14 }, kp, 'Key: ' + keyItems.map(k => k[1]).join('; ')));
+        end = y + 14;
+        y = end + BLOCK_GAP;
+    }
+    const heading = (text, id) => { out.push(mark(owner, view, id, { x: left, y, width: bandW, height: SMALL_LINE }, [label(text, left, y + SMALL, SMALL, ink, { 'font-weight': 700 })], text)); y += SMALL_LINE + 4; };
+    // The Relations table: the head row, then one row for each relation in the order written.
+    if (relations.length) {
+        heading('Relations', 'prov-relations');
+        const hp = [];
+        eHeads.forEach((h, c) => { hp.push(rounded({ x: tX[c], y, width: tW[c], height: MIN_ROW }, '#f1f5f9', pale, 4, 1)); hp.push(label(h, tX[c] + CELL_PAD, y + CELL_PAD + SMALL + 2, SMALL, ink, { 'font-weight': 700 })); });
+        out.push(mark(owner, view, 'prov-relations-head', { x: left, y, width: bandW, height: MIN_ROW }, hp, 'Columns: ' + eHeads.join(', ')));
+        let ey = y + MIN_ROW;
+        for (const r of relations) {
+            const inner = (c) => tW[c] - 2 * CELL_PAD, tp = wrap(typeText(r), inner(1), TEXT), fr = wrap(relEnd(r.fromAt, r.from), inner(2), TEXT), to = wrap(relEnd(r.toAt, r.to), inner(3), TEXT), ro = wrap(r.role, inner(4), TEXT), ti = wrap(r.time, inner(5), TEXT), nl = noteLines(r, inner(6));
+            const height = Math.max(MIN_ROW, ...[tp, fr, to, ro, ti].map(l => 2 * CELL_PAD + LINE * l.length), 2 * CELL_PAD + LINE * nl.title.length + SMALL_LINE * (nl.note.length + nl.skipped.length)), p = [];
+            eHeads.forEach((_, c) => p.push(rounded({ x: tX[c], y: ey, width: tW[c], height }, c === 0 ? '#f1f5f9' : '#ffffff', pale, 4, 1)));
+            p.push(label('R' + r.number, tX[0] + CELL_PAD, ey + CELL_PAD + TEXT, TEXT, ink, { 'font-weight': 700 }));
+            tp.forEach((l, j) => p.push(label(l, tX[1] + CELL_PAD, ey + CELL_PAD + TEXT + LINE * j, TEXT, ink, { 'font-weight': 600, ...(r.type ? {} : { opacity: .75 }) })));
+            fr.forEach((l, j) => p.push(label(l, tX[2] + CELL_PAD, ey + CELL_PAD + TEXT + LINE * j, TEXT, ink, r.fromAt < 0 ? { opacity: .75 } : {})));
+            to.forEach((l, j) => p.push(label(l, tX[3] + CELL_PAD, ey + CELL_PAD + TEXT + LINE * j, TEXT, ink, r.toAt < 0 ? { opacity: .75 } : {})));
+            ro.forEach((l, j) => p.push(label(l, tX[4] + CELL_PAD, ey + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            ti.forEach((l, j) => p.push(label(l, tX[5] + CELL_PAD, ey + CELL_PAD + TEXT + LINE * j, TEXT, ink)));
+            let ny = ey + CELL_PAD;
+            nl.title.forEach((l, j) => p.push(label(l, tX[6] + CELL_PAD, ny + TEXT + LINE * j, TEXT, ink)));
+            ny += LINE * nl.title.length;
+            [...nl.note, ...nl.skipped].forEach((l, j) => p.push(label(l, tX[6] + CELL_PAD, ny + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .75 })));
+            const el = byKey.get(r.key), b = { x: left, y: ey, width: bandW, height }, description = `Relation R${r.number}: ${typeText(r)}; ${relEnd(r.fromAt, r.from)} to ${relEnd(r.toAt, r.to)}`;
+            out.push(el ? changed(el, b, p, description) : mark(owner, view, 'prov-relation-' + r.number, b, p, description));
+            ey += height;
+        }
+        end = ey;
+        y = end + BLOCK_GAP;
+    }
+    // Elements whose kind is missing or unknown: a heading and one entry of written text for each.
+    if (result.others.length) {
+        heading('Kind missing or unknown', 'prov-others');
+        for (const o of result.others) {
+            const text = o.title + (o.kind ? ` (kind written: ${o.kind})` : ' (no kind written)'), lines2 = wrap(text, bandW - 2 * PAD, TEXT), height = 2 * 2 + LINE * lines2.length, b = { x: left, y, width: bandW, height };
+            const p = lines2.map((l, j) => label(l, left + PAD, y + 2 + TEXT + LINE * j, TEXT, ink)), el = byKey.get(o.key);
+            out.push(el ? changed(el, b, p, text) : mark(owner, view, 'prov-others-' + o.key, b, p, text));
+            y += height;
+        }
+        end = y;
+        y += BLOCK_GAP;
+    }
+    // The caption under the last block, and the notes to the right.
+    const caption = provCaption(result), strip = { x: left, y: end + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    out.push(mark(owner, view, 'prov-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + bandW + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * csf.profile@1 (catalogue C105): one cybersecurity current and target profile. A header band holds the profile name, the ladder of state names (the author's csf_levels, lowest first, left to right) and the
  * note as written; under it stands one table with the columns Outcome, Current, Target, Gap, Evidence and Action. The outcomes stand in the order written under full-width function headings (consecutive outcomes with
  * the same function text share one). The Current and Target cells show the state name and a ladder of small boxes, one for each level, filled up to the state (with a dark ink, or the accent of the theme under a dark theme) and empty after it, so that the
@@ -10274,6 +10519,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(rbacRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'runlin.record@1')
         return { entries: resolvedText(runlinRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'prov.record@1')
+        return { entries: resolvedText(provRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'pm.record@1')
         return { entries: resolvedText(pmRecord(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'csf.profile@1')
