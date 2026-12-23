@@ -3388,3 +3388,92 @@ cblView('chebtab-long-columns', 'Long column names and types: the name cell grow
 cblView('chebtab-many-columns', 'Sixteen columns: the card is as high as its rows, with no empty band under them', cblTable('t1', 'wide_table', Array.from({ length: 16 }, (_, i) => i === 0 ? ['id', 'uuid', 'partition'] : i === 1 ? ['at', 'timestamp', 'clustering', 'desc'] : ['column_' + i, i % 3 ? 'text' : 'int']), ['Q1: read a whole row']));
 cblView('chebtab-long-title', 'A long view title and a long table title: the view is at least as wide as its title, and the table title wraps in the card header', cblTable('t1', 'a_long_table_name_for_all_the_videos_a_user_has_added_by_day', CBL_VIDEOS.slice(0, 3), [CBL_Q1]), { chrome: {} });
 cblView('chebtab-dark', 'The two tables under the night theme: the cells, the markers, the QUERIES heading and the bullets', [...cblTable('t1', 'videos_by_user', CBL_VIDEOS, [CBL_Q1]), ...cblTable('t2', 'comments_by_video', CBL_COMMENTS, [CBL_Q2])]); theme('night');
+
+// 30. Provenance record (rendering-provenance): a header band with the record name and the note; three bands from top to bottom, Agents, Activities and Entities (a word in the rail names each), each a row of boxes of one width and one height in the order written (an entity has rounded corners, an activity square corners, an agent square corners and a filled corner marker; each box carries its number E, T or A and the kind word, the title, the id, an activity its started and ended texts, and the note); every relation whose two ends match two elements is a straight line with a filled arrowhead from its from box to its to box with a numbered badge (R1, R2); a key of the three shapes; a Relations table (No., Type, From, To, Role, Time, Note); the caption.
+const pvE = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'entity', ...x } } } });
+const pvT = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'activity', ...x } } } });
+const pvA = (id, title, x = {}) => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'agent', ...x } } } });
+const pvR = (id, type, from, to, x = {}, title = '') => el(id, 'object', title, { def: { metadata: { x_prov: { kind: 'relation', ...(type ? { type } : {}), from, to, ...x } } } });
+const PV_OPT = { prov_record: 'How the quarterly report was made', prov_note: 'What the team wrote down about the April report. Nothing here checks that it happened this way.' };
+const pvView = (slug, title, elements, options = PV_OPT) => add(slug, title, ['rendering-provenance'], { profile: 'prov.record@1', elements, relations: [], view: { projection: { options } } });
+const PV_E = [
+  pvE('E1', 'Final report', { id: 'final', note: 'The version the shops received.' }),
+  pvE('E2', 'Draft report', { id: 'draft', note: 'Version 1, sent to the editor.' }),
+  pvE('E3', 'Cleaned data', { id: 'clean-data' }),
+  pvE('E4', 'Sales data', { id: 'sales-data', note: 'The monthly export from the till system.' }),
+];
+const PV_T = [
+  pvT('T1', 'Review and publish', { id: 'publish', started: '2026-04-05', ended: '2026-04-05', note: 'The editor changed two paragraphs.' }),
+  pvT('T2', 'Write the draft', { id: 'write', started: '2026-04-02', ended: '2026-04-03' }),
+  pvT('T3', 'Clean the data', { id: 'clean', started: '2026-04-01 09:00', ended: '2026-04-01 09:40' }),
+];
+const PV_A = [
+  pvA('A1', 'Ben Okoye', { id: 'ben', note: 'Editor.' }),
+  pvA('A2', 'Ana Silva', { id: 'ana', note: 'Data analyst.' }),
+  pvA('A3', 'Report builder', { id: 'builder', note: 'The software that runs the cleaning script.' }),
+];
+const PV_R = [
+  pvR('R1', 'used', 'Clean the data', 'Sales data', { role: 'input file', time: '2026-04-01 09:00', note: 'The cleaning read the monthly export.' }),
+  pvR('R2', 'generated', 'Cleaned data', 'Clean the data'),
+  pvR('R3', 'used', 'Write the draft', 'Cleaned data'),
+  pvR('R4', 'generated', 'Draft report', 'Write the draft', { time: '2026-04-03' }),
+  pvR('R5', 'used', 'Review and publish', 'Draft report', { role: 'text to check' }),
+  pvR('R6', 'generated', 'Final report', 'Review and publish', { time: '2026-04-05' }),
+  pvR('R7', 'derived', 'Final report', 'Draft report', { note: 'With two changes by the editor.' }),
+  pvR('R8', 'attributed', 'Final report', 'Ben Okoye', { role: 'editor' }),
+  pvR('R9', 'associated', 'Write the draft', 'Ana Silva', { role: 'author' }),
+  pvR('R10', 'delegated', 'Report builder', 'Ana Silva', { role: 'runs the cleaning for her' }),
+];
+const PV_ALL = [...PV_E, ...PV_T, ...PV_A, ...PV_R];
+pvView('prov-full', 'A full record: the band with the record name and the note, four entities, three activities, three agents, ten relations across all six types (each a straight line with a filled head and a badge), the key, the Relations table and the caption', PV_ALL);
+pvView('prov-worked', 'The worked example of the chapter: one entity, one activity, one agent and two relations; the band, the three rows, the boxes with their markers, the two lines with their heads and badges, the key, the table and the caption', [
+  pvE('E1', 'Report', { id: 'rep' }), pvT('T1', 'Write', { started: 'Mon', ended: 'Tue' }), pvA('A1', 'Ana'),
+  pvR('R1', 'generated', 'Report', 'Write', { time: 'Tue' }), pvR('R2', 'associated', 'write', 'Ana', { role: 'author' }, 'Ana wrote it'),
+], { prov_record: 'Demo', prov_note: 'A short note' });
+pvView('prov-used', 'A relation of type used goes from an activity to an entity: a line from the bottom edge of the activity box to the top edge of the entity box, the head at the entity', [PV_T[1], PV_E[2], pvR('R1', 'used', 'Write the draft', 'Cleaned data')]);
+pvView('prov-generated', 'A relation of type generated goes from an entity to an activity: the head is at the activity', [PV_T[1], PV_E[1], pvR('R1', 'generated', 'Draft report', 'Write the draft')]);
+pvView('prov-derived', 'A relation of type derived goes from an entity to an entity in the same row: a straight line from the right edge of the left box to the left edge of the right box, the head at the box it was derived from', [PV_E[1], PV_E[2], pvR('R1', 'derived', 'Draft report', 'Cleaned data')]);
+pvView('prov-attributed', 'A relation of type attributed goes from an entity to an agent (two bands apart: the line stays clear of the activity row where it can)', [PV_E[0], PV_A[0], pvR('R1', 'attributed', 'Final report', 'Ben Okoye', { role: 'editor' })]);
+pvView('prov-associated', 'A relation of type associated goes from an activity to an agent: the head is at the agent', [PV_T[1], PV_A[1], pvR('R1', 'associated', 'Write the draft', 'Ana Silva', { role: 'author' })]);
+pvView('prov-delegated', 'A relation of type delegated goes from an agent to an agent in the same row: the head is at the agent that was acted for', [PV_A[2], PV_A[1], pvR('R1', 'delegated', 'Report builder', 'Ana Silva')]);
+pvView('prov-end-unmatched', 'A relation end that matches no element (and an end that is not written) is a warning: the line is not drawn, there is no badge, and the row of the table shows the text as written with the words no element and the words line not drawn', [...PV_E.slice(2), PV_T[1], PV_T[2], pvR('R1', 'used', 'Write the draft', 'Cleaned data'), pvR('R2', 'used', 'Write the draft', 'The old tape archive', { role: 'extra source' }), pvR('R3', 'generated', '', 'Write the draft')]);
+pvView('prov-wrong-kinds', 'A relation whose ends are of the wrong kinds for its type is a warning and is kept: it is drawn as written, a used from an entity to an activity, a derived from an activity to an entity, an attributed from an entity to an activity', [PV_E[1], PV_E[2], PV_T[1], PV_T[2], PV_A[1], pvR('R1', 'used', 'Draft report', 'Write the draft'), pvR('R2', 'derived', 'Clean the data', 'Cleaned data'), pvR('R3', 'attributed', 'Draft report', 'Write the draft'), pvR('R4', 'associated', 'Write the draft', 'Ana Silva')]);
+pvView('prov-self', 'A relation from an element to itself is a warning: no line can be drawn, so the row of the table says line not drawn', [PV_E[1], PV_E[2], pvR('R1', 'derived', 'Draft report', 'draft'), pvR('R2', 'derived', 'Draft report', 'Cleaned data')]);
+pvView('prov-cycle', 'Derived relations that form a cycle (the draft from the cleaned data, the cleaned data from the sales data, the sales data from the draft) are one warning, reported once; all three lines are drawn', [PV_E[1], PV_E[2], PV_E[3], pvR('R1', 'derived', 'Draft report', 'Cleaned data'), pvR('R2', 'derived', 'Cleaned data', 'Sales data'), pvR('R3', 'derived', 'Sales data', 'Draft report')]);
+pvView('prov-case-match', 'Ends that differ from the written titles only in capital letters or in spaces at both ends, and ends that name an id, match (no diagnostic); the table shows the title of the element that matched', [PV_E[1], PV_E[2], PV_T[1], PV_A[1], pvR('R1', 'generated', '  DRAFT report ', ' write THE draft'), pvR('R2', 'used', 'write', ' CLEAN-data '), pvR('R3', 'associated', 'WRITE', 'ana')]);
+pvView('prov-duplicates', 'Two elements with the same title (ignoring capital letters and spaces at both ends) and two identical relations are warnings: all are drawn, a text is matched to the first element', [PV_E[1], pvE('E2b', ' DRAFT report', { id: 'draft-2' }), PV_T[1], pvR('R1', 'generated', 'Draft report', 'Write the draft'), pvR('R2', 'generated', 'draft REPORT ', 'write the draft')]);
+pvView('prov-unused', 'An element named by no relation is a warning for each: the box is drawn like any other', [...PV_E.slice(0, 3), PV_T[1], PV_A[1], pvR('R1', 'generated', 'Draft report', 'Write the draft')]);
+pvView('prov-type-unknown', 'A relation type that is not used, generated, derived, attributed, associated or delegated (also Used with a capital) is an error: the word is drawn as written, the line is drawn and the relation is counted under no type', [PV_E[2], PV_T[1], PV_A[1], pvR('R1', 'Used', 'Write the draft', 'Cleaned data'), pvR('R2', 'wasInfluencedBy', 'Write the draft', 'Ana Silva')]);
+pvView('prov-type-missing', 'A relation with no type is a warning: the row of the table says no type written, the line is drawn and the relation is counted under no type', [PV_E[2], PV_T[1], pvR('R1', '', 'Write the draft', 'Cleaned data')]);
+pvView('prov-kind-unknown', 'A kind that is not entity, activity, agent or relation is an error: the element is listed under the last heading Kind missing or unknown with the kind written, and is not counted', [PV_E[2], PV_T[1], pvR('R1', 'used', 'Write the draft', 'Cleaned data'), el('x1', 'object', 'A bundle somebody drew', { def: { metadata: { x_prov: { kind: 'bundle' } } } })]);
+pvView('prov-kind-missing', 'An element with no kind is a warning while drafting and an error in a review: it is listed under the last heading and is not counted', [PV_E[2], PV_T[1], pvR('R1', 'used', 'Write the draft', 'Cleaned data'), el('x1', 'object', 'Something nobody classified')]);
+pvView('prov-no-record', 'No record name is a warning while drafting and an error in a review: the band holds the note only', PV_ALL.slice(0, 11), { prov_note: 'Draft, not yet named.' });
+pvView('prov-no-agents', 'A band with nothing written shows its name and the words none written; relations to agents that do not exist are drawn as written in the table', [...PV_E.slice(0, 2), PV_T[1], PV_T[0], pvR('R1', 'generated', 'Draft report', 'Write the draft'), pvR('R2', 'associated', 'Write the draft', 'Ana Silva')]);
+pvView('prov-no-relations', 'Elements and no relation: every element is a warning for being named by no relation, there is no Relations table and the caption counts 0 relations', [...PV_E.slice(0, 2), PV_T[1], PV_A[1]]);
+pvView('prov-empty', 'A record with no entity, activity, agent or relation is a warning: the band, the three empty bands with the words none written and the caption 0 entities (the only element is a note, which stands to the right)', [el('n1', 'note', 'Nothing is written yet', { app: at(0, 0, 150, 60) })], { prov_record: 'Nothing written yet' });
+const PV_LONG = 'The whole of the regional distribution centre needs a second pallet wrapper before the winter sale starts and every carton line has to be tested again afterwards';
+pvView('prov-long-text', 'Long text wraps at spaces in every part (record, note, title, id, started, ended and note of the boxes, type, ends, role, time, title and note of a relation) and a word wider than a box widens every box; rows grow and nothing is cut', [
+  pvE('E1', PV_LONG, { id: 'ent-Antidisestablishmentarianism-0042', note: PV_LONG }), pvE('E2', 'Short'),
+  pvT('T1', PV_LONG, { id: 'act-Antidisestablishmentarianism-0007', started: PV_LONG, ended: 'Antidisestablishmentarianism-ended-late', note: PV_LONG }),
+  pvA('A1', PV_LONG, { id: 'agt-Antidisestablishmentarianism-0001', note: PV_LONG }),
+  pvR('R1', 'used', PV_LONG, PV_LONG, { role: PV_LONG, time: PV_LONG + ' on the second shift', note: PV_LONG }, PV_LONG),
+  pvR('R2', 'attributed', 'Short', 'An agent with a very long unmatched name that has to wrap in the table', { role: 'Antidisestablishmentarianism' }),
+], { prov_record: 'The pallet, label and till record for the distribution centre, including the card terminals in the shops', prov_note: 'Written by the purchasing team for the fourth quarter review. This note is long on purpose, so that it wraps in the band.' });
+pvView('prov-many', 'Six elements in each band and eighteen relations (used 4, generated 4, derived 3, attributed 3, associated 2, delegated 2): the rows are centred, each end is one of five places, and the badges stand clear of the boxes, the other lines and each other', [
+  ...Array.from({ length: 6 }, (_, i) => pvE('E' + (i + 1), 'Entity number ' + (i + 1), { id: 'e' + (i + 1) })),
+  ...Array.from({ length: 6 }, (_, i) => pvT('T' + (i + 1), 'Activity number ' + (i + 1), { id: 't' + (i + 1), started: 'Day ' + (i + 1) })),
+  ...Array.from({ length: 6 }, (_, i) => pvA('A' + (i + 1), 'Agent number ' + (i + 1), { id: 'a' + (i + 1) })),
+  ...[0, 1, 2, 3].map(i => pvR('Ru' + i, 'used', 'Activity number ' + (i + 1), 'Entity number ' + (i + 2))),
+  ...[0, 1, 2, 3].map(i => pvR('Rg' + i, 'generated', 'Entity number ' + (i * 2 % 6 + 1), 'Activity number ' + (i + 3))),
+  ...[0, 1, 2].map(i => pvR('Rd' + i, 'derived', 'Entity number ' + (i + 4), 'Entity number ' + (i + 1))),
+  ...[0, 1, 2].map(i => pvR('Rt' + i, 'attributed', 'Entity number ' + (i + 1), 'Agent number ' + (6 - i))),
+  ...[0, 1].map(i => pvR('Ra' + i, 'associated', 'Activity number ' + (i * 4 + 1), 'Agent number ' + (i * 2 + 2))),
+  ...[0, 1].map(i => pvR('Rl' + i, 'delegated', 'Agent number ' + (i * 3 + 1), 'Agent number ' + (i * 3 + 3))),
+]);
+pvView('prov-crossing', 'Relations between boxes that are not next to each other: attributed lines from the entity row to the agent row cross the activity row (the line keeps to a gap between the activity boxes where one exists, else it passes behind a box), a derived line and a delegated line join boxes with another box between them and pass behind it', [
+  ...PV_E, ...PV_T, ...PV_A,
+  pvR('R1', 'attributed', 'Final report', 'Report builder'), pvR('R2', 'attributed', 'Sales data', 'Ben Okoye'), pvR('R3', 'attributed', 'Cleaned data', 'Ana Silva'),
+  pvR('R4', 'derived', 'Final report', 'Sales data'), pvR('R5', 'delegated', 'Ben Okoye', 'Report builder'), pvR('R6', 'used', 'Review and publish', 'Sales data'), pvR('R7', 'generated', 'Final report', 'Clean the data'),
+]);
+pvView('prov-note-element', 'A note element of the drawing stands to the right of the bands and the table (the widest block sets the position)', [PV_E[1], PV_T[1], PV_A[1], PV_R[3], PV_R[8], el('n1', 'note', 'Reviewed with the shop manager', { app: at(0, 0, 150, 60) })]);
+pvView('prov-dark', 'The record under the night theme: the band, the three box shapes and the corner marker, the lines with their filled heads, the badges, the key and the table keep their contrast', PV_ALL); theme('night');
