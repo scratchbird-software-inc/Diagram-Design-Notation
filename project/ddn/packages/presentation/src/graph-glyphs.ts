@@ -39,17 +39,6 @@ export function coreCardText(role: string, title: string, width: number, scale =
     const layout = cardTextLayout(coreCardCode(role), title, width, (text, size) => text.length * size * .6, 9 * scale, 15 * scale, 10);
     return {...layout, height: Math.max(40 + layout.typeLines.length * 11 * scale + 8, layout.titleLines.length * 18 * scale + 20)};
 }
-/** Small deterministic contour variation preserves the same semantic symbol. */
-export function sketchPrimitive(primitive:Primitive,seed=42,roughness=1):Primitive {
-    let state=seed>>>0;const jitter=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return(state/4294967296-.5)*Math.max(0,Math.min(4,roughness))*2;};
-    let source=primitive;
-    if(source.kind==='rect'){const b=source.bounds;source={kind:'path',d:`M${b.x},${b.y}H${b.x+b.width}V${b.y+b.height}H${b.x}Z`,paint:source.paint};}
-    if(source.kind==='ellipse'){const b=source.bounds,cx=b.x+b.width/2,cy=b.y+b.height/2,rx=b.width/2,ry=b.height/2,k=.5522847498;source={kind:'path',d:`M${cx+rx},${cy}C${cx+rx},${cy+ry*k} ${cx+rx*k},${cy+ry} ${cx},${cy+ry}C${cx-rx*k},${cy+ry} ${cx-rx},${cy+ry*k} ${cx-rx},${cy}C${cx-rx},${cy-ry*k} ${cx-rx*k},${cy-ry} ${cx},${cy-ry}C${cx+rx*k},${cy-ry} ${cx+rx},${cy-ry*k} ${cx+rx},${cy}Z`,paint:source.paint};}
-    if(source.kind!=='path')return source;
-    let command='',index=0;
-    const d=source.d.replace(/[a-z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:e[-+]?\d+)?/gi,token=>{if(/^[a-df-z]$/i.test(token)){command=token.toUpperCase();index=0;return token;}const i=index++,value=Number(token);return String(Number((value+(command==='A'&&i%7<5?0:jitter())).toFixed(3)));});
-    return {...source,d,paint:{...source.paint,'stroke-linecap':'round','stroke-linejoin':'round'}};
-}
 export function shadowPrimitive(primitive:Primitive,dx=5,dy=5):Primitive|undefined {
     if(primitive.kind==='rect'||primitive.kind==='ellipse')return {...primitive,bounds:{...primitive.bounds,x:primitive.bounds.x+dx,y:primitive.bounds.y+dy},paint:{fill:'#cbd5e1',stroke:'none'}};
     if(primitive.kind!=='path'||primitive.paint.fill==='none')return;
@@ -473,7 +462,6 @@ export function nodeGlyph(role: string, record: DataRecord, b: Bounds, options: 
         ps.push(box({ x: cx - 18, y: y - 12, width: 36, height: 20 }, '#fff', stroke), line([cx - 18, y - 2], [cx + 18, y - 2], stroke), line([cx, y - 12], [cx, y + 8], stroke));
         ps.push(label('Planning: '+planning.map(String).join(', '), x + 8, y + h + 16, 10, stroke));
     }
-    if(options.look==='handdrawn'&&ps[0])ps[0]=sketchPrimitive(ps[0],options.seed,options.roughness);
     return ps;
 }
 export function arrowMarker(point: Point, toward: Point, kind = 'open', stroke = '#475569'): Primitive[] {

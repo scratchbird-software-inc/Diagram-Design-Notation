@@ -3571,3 +3571,48 @@ glView('term-many', 'Sixteen terms with many links (broader, narrower, related, 
 ], { term_record: 'Sixteen terms', term_scope: 'A test of many links' });
 glView('term-note-element', 'A note element of the drawing stands to the right of the table (the widest block sets the position)', [GL[0], GL[1], el('n1', 'note', 'Reviewed with the head chef', { app: at(0, 0, 150, 60) })]);
 glView('term-dark', 'The glossary under the night theme: the band, the table, the chips, the dashed boxes of the unmatched links, the outline and the caption keep their contrast', [...GL.slice(0, 5), glT('E6', 'Odd one', { definition: 'Has a link that matches nothing.', status: 'deprecated', broader: 'Nowhere', replaced_by: 'Nothing' })]); theme('night');
+
+// 98. The hand-drawn look (rendering-handdrawn): every drawn shape is redrawn with a small repeatable wobble and a second pass; the text and the layout stay as they are.
+// Each case is drawn twice from the same content: `handplain-X` without the look and `hand-X` with `style.look handdrawn`, so that the two scenes can be laid side by side.
+const HD_RULES = ['rendering-handdrawn'];
+const handPair = (slug, from, title, style = {}) => {
+    const source = cases.find(c => c.slug === from);
+    if (!source) throw new Error('no case ' + from);
+    const copy = (name, extra) => cases.push({ ...structuredClone(source), slug: name, title, rules: HD_RULES, ...extra });
+    copy('handplain-' + slug, {});
+    copy('hand-' + slug, { view: { ...structuredClone(source.view ?? {}), style: { ...(source.view?.style ?? {}), look: 'handdrawn', ...style } } });
+};
+const HD_SHAPES = ['rectangle', 'rounded', 'ellipse', 'circle', 'diamond', 'hexagon', 'parallelogram', 'trapezoid', 'cylinder', 'document', 'triangle', 'cloud', 'actor'];
+add('handsource-shapes', 'Thirteen named shapes in three rows', HD_RULES, { elements: HD_SHAPES.map((shape, i) => el('s' + i, 'dataset', shape, { app: { ...at((i % 5) * 190, Math.floor(i / 5) * 130, 150, 90), symbol: { shape } } })) });
+add('handsource-usecase', 'Use cases (ellipses), an actor, a decision and two processes joined by connectors', HD_RULES, {
+    elements: [el('a', 'uml.actor', 'Customer', { app: at(0, 40, 90, 110) }), el('u1', 'uml.usecase', 'Place order', { app: at(220, 0, 160, 80) }), el('u2', 'uml.usecase', 'Pay', { app: at(220, 140, 160, 80) }), el('d', 'flow.decision', 'Paid?', { app: at(480, 60, 100, 90) }), el('p', 'dfd.process', 'Ship', { app: at(680, 60, 120, 90) })],
+    relations: [rel('r1', 'flow', 'a', 'u1', ''), rel('r2', 'flow', 'a', 'u2', ''), rel('r3', 'flow', 'u1', 'd', ''), rel('r4', 'flow', 'd', 'p', 'yes')],
+});
+handPair('shapes', 'handsource-shapes', 'Thirteen named shapes with the hand-drawn look: rectangle, rounded box, ellipses, polygons, curves and a figure');
+handPair('usecase', 'handsource-usecase', 'A graph with ellipse nodes and connectors: the connectors end where they end in the plain drawing');
+for (const [slug, from, title] of [
+    ['table', 'table-small', 'A table: its outline and its row and column lines'],
+    ['dense-table', 'gridtable-basic', 'A grid table with many cell borders: each border is its own wobbling line'],
+    ['chart', 'chart-bar', 'A bar chart: bars, axes and gridlines'],
+    ['matrix', 'matrix-raci', 'A matrix of chips'],
+    ['canvas', 'canvas-bmc', 'A canvas of panels'],
+    ['record', 'prov-full', 'A record type (provenance): bands, boxes, arrows, chips and a table'],
+    ['kanban', 'kanban-board', 'A Kanban board'],
+    ['gantt', 'gantt-release', 'A Gantt chart: bars, dependency arrows and a time scale'],
+    ['tree', 'tree-org', 'An organisation chart'],
+    ['mindmap', 'mm-two-branches', 'A mind map: curved branches'],
+    ['fishbone', 'fish-two-categories', 'A fishbone diagram: slanted lines'],
+    ['sequence', 'seq-call-reply', 'A sequence diagram: lifelines and messages'],
+    ['route-curved', 'route-curved', 'A curved connector'],
+    ['route-crossing', 'route-crossing', 'Two connectors that cross'],
+    ['chen', 'chen-attribute-kinds', 'A Chen entity diagram: rectangles, ellipses and diamonds'],
+    ['map', 'geo-outline', 'Map outlines: paths with very short segments keep their shape'],
+    ['pyramid', 'pyramid-three', 'A pyramid of stacked polygons'],
+    ['venn', 'venn-two', 'A Venn diagram: overlapping circles'],
+    ['night', 'dark-table', 'A table under the night theme: the colours the theme chose stay, the lines wobble'],
+    ['high-contrast', 'dark-matrix-high-contrast', 'A matrix under the high-contrast dark theme: the thick lines and the hatching stay, the lines wobble'],
+]) handPair(slug, from, title);
+handPair('seed-7', 'table-small', 'The same table with style.seed 7: the wobble is different, nothing else is', { seed: 7 });
+handPair('rough-2', 'table-small', 'The same table with style.roughness 2: the wobble is twice as large', { roughness: 2 });
+handPair('rough-0', 'table-small', 'The same table with style.roughness 0: the drawing is the plain drawing', { roughness: 0 });
+handPair('panels', 'panels-composed', 'A panel that holds another view: the chart inside the panel is drawn by hand too');

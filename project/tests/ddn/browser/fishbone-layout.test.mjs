@@ -7,6 +7,8 @@ const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
 const load=file=>import(pathToFileURL(resolve(output,'ddn/packages',file)));
 const {records}=await load('presentation/src/model.js');
 const {projectGraphProfile}=await load('presentation/src/graph-profiles.js');
+const {sketchEntries,loadHanddrawn}=await load('presentation/src/sketch-scene.js');
+await loadHanddrawn();
 function fixture(count=6) {
  const f=createGraphFixture('fishbone.basic@1'); f.definitions.splice(0);
  f.add=(id,role,title=id)=>{const node={id,name:id,title,category:'element',role};f.definitions.push(node);return node;};
@@ -79,7 +81,7 @@ test('one to twelve categories, long headings and dense branches expand before t
 test('fishbone strokes, headings and sketch rendering retain effective styling',()=>{
  const f=fixture(2);f.add('cause','quality.cause','A supplied cause');f.link('bone','cause','category0');
  const style={stroke:{color:'#d946ef',weight:3,dash:'dashed'},text:{color:'#123456'},style:{font_size:24}};
- const classic=render(f,style),sketch=render(f,{...style,style:{...style.style,look:'handdrawn'}});
+ const classic=render(f,style),drawn=render(f,{...style,style:{...style.style,look:'handdrawn'}}),sketch={...drawn,entries:sketchEntries(drawn.entries,()=>undefined,()=>'view').entries};
  for(const entry of classic.entries.filter(e=>e.item.occurrence.includes(':cause-edge:'))){const p=entry.item.primitives[0];assert.equal(p.paint.stroke,'#d946ef');assert.equal(p.paint['stroke-width'],3);assert.equal(p.paint['stroke-dasharray'],'6 4');}
  const heading=classic.entries.find(e=>e.definition.record.role==='quality.category').item.primitives[0].runs[0];assert.equal(heading.style['font-weight'],700);assert.equal(heading.style['font-size'],25.5);assert.equal(heading.style.fill,'#123456');
  assert.notDeepEqual(bone(classic,'bone').item.primitives,bone(sketch,'bone').item.primitives);

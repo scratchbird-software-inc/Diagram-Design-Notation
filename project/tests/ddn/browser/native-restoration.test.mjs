@@ -7,9 +7,9 @@ const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
 const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {resolveProperties}=await load('defaults');
-const {projectSnapshot,publicationScene}=await load('presentation');
+const {projectSnapshot,publicationScene,loadHanddrawn}=await load('presentation');
 const labels=item=>item.primitives.flatMap(p=>p.kind==='text'?p.runs.map(r=>r.text):[]);
-async function scene(source){const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));return projectSnapshot(opened.snapshot,{resolve:(target,context)=>resolveProperties(opened.snapshot,target,context)});}finally{runtime.destroy();}}
+async function scene(source){const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));const project=()=>projectSnapshot(opened.snapshot,{resolve:(target,context)=>resolveProperties(opened.snapshot,target,context)});let projection=project();if(projection.needsSketch){await loadHanddrawn();projection=project();}return projection;}finally{runtime.destroy();}}
 
 test('native descriptions are visible by default and explicit title-only occurrences remain compact',async()=>{
  const s=await scene(`element Topic as object
@@ -67,9 +67,9 @@ view Main as ddn@1
     use Process
 `);
  const actor=s.entries.find(e=>e.definition.record.name==='Person').item,topic=s.entries.find(e=>e.definition.record.name==='Topic').item;
- assert.ok(actor.primitives.some(p=>p.kind==='ellipse'&&p.bounds.width===24));assert.ok(topic.primitives.some(p=>p.kind==='path'&&p.paint.fill==='#123456'));assert.ok(topic.primitives.filter(p=>'paint'in p&&p.paint.opacity===.1).length>5);
+ assert.ok(actor.primitives.some(p=>p.kind==='path'&&p.paint.fill!=='none'),'the head of the actor is redrawn by the hand-drawn look');assert.ok(topic.primitives.some(p=>p.kind==='path'&&p.paint.fill==='#123456'));assert.ok(topic.primitives.filter(p=>p.kind==='path'&&p.paint.fill==='none'&&p.paint.stroke!=='none').length>=1,'the second pass of the outline');
  const process=s.entries.find(e=>e.definition.record.name==='Process').item;
- assert.ok(process.primitives.filter(p=>'paint'in p&&p.paint.opacity===.1).length>5);
+ assert.ok(process.primitives.filter(p=>p.kind==='path').length>=2,'the process is redrawn by the hand-drawn look');assert.ok(!process.primitives.some(p=>'paint'in p&&p.paint.opacity===.1),'no hatching');
 });
 
 test('manual native positions retain relative geometry below visible view chrome',async()=>{

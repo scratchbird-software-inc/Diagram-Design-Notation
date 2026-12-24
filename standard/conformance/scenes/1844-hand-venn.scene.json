@@ -1,0 +1,333 @@
+{
+ "case": "1844-hand-venn",
+ "title": "A Venn diagram: overlapping circles",
+ "rules": [
+  "rendering-handdrawn"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 960,
+    "height": 720
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 720
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / panels.venn@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A Venn diagram: overlapping circles",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,690H940",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "panels.venn@1",
+       "x": 20,
+       "y": 708,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p1",
+   "layer": "content",
+   "bounds": {
+    "x": 125.274,
+    "y": 188,
+    "width": 444.726,
+    "height": 360
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M569.04,368.29C567.72,468.38 489.91,549 389.94,548.96C289.91,549.14 211.75,466.84 211.19,367.13C211.66,267.39 289.69,190.34 390.24,189.35C488.22,190.28 570.48,268.77 569.04,368.29Z",
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#337DB7",
+      "stroke-width": 1.8,
+      "fill-opacity": 0.16,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M569.33,368.17C568.02,466.1 491.35,549.8 390.99,548.98C292.15,550.03 209.64,465.46 210.42,367.14C209.91,266.55 289.87,188.56 390.27,188.96C488.55,189.94 570.3,268.1 569.33,368.17Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#337DB7",
+      "stroke-width": 1.8,
+      "fill-opacity": 0.16,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Designers",
+       "x": 192,
+       "y": 372,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "end",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p2",
+   "layer": "content",
+   "bounds": {
+    "x": 390,
+    "y": 188,
+    "width": 443.919,
+    "height": 360
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M748.7,367.42C747.63,467.61 667.06,548.23 568.96,549.39C470.81,549.59 390.15,468.43 390.49,367.96C390.73,269.18 469.2,189.59 569.22,189.25C669.5,188.7 748.54,268.82 748.7,367.42Z",
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "#34976E",
+      "stroke-width": 1.8,
+      "fill-opacity": 0.16,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M750.45,367.56C751.32,467.9 669.94,545.47 570.56,546.67C471.64,546.79 389.59,467.53 390.34,368.29C391.44,268.07 470.29,189.3 569.81,189.09C669.76,188.05 750.48,266.93 750.45,367.56Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#34976E",
+      "stroke-width": 1.8,
+      "fill-opacity": 0.16,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Engineers",
+       "x": 768,
+       "y": 372,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "start",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::s_ada",
+   "layer": "content",
+   "bounds": {
+    "x": 308,
+    "y": 358,
+    "width": 20,
+    "height": 20
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 318,
+       "y": 372,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::s_edsger",
+   "layer": "content",
+   "bounds": {
+    "x": 632,
+    "y": 358,
+    "width": 20,
+    "height": 20
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 642,
+       "y": 372,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::s_grace",
+   "layer": "content",
+   "bounds": {
+    "x": 470,
+    "y": 358,
+    "width": 20,
+    "height": 20
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 480,
+       "y": 372,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

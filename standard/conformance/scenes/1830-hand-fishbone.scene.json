@@ -1,0 +1,587 @@
+{
+ "case": "1830-hand-fishbone",
+ "title": "A fishbone diagram: slanted lines",
+ "rules": [
+  "rendering-handdrawn"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 754,
+    "height": 803
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 754,
+      "height": 803
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / fishbone.basic@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A fishbone diagram: slanted lines",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,773H734",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "fishbone.basic@1",
+       "x": 20,
+       "y": 791,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::ef",
+   "layer": "content",
+   "bounds": {
+    "x": 482,
+    "y": 322,
+    "width": 240,
+    "height": 100
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M481.04,310.29C561.34,308.76 641.64,311.64 721.94,310.96C720.56,343.99 723.52,377.01 722.56,410.03C642.17,409.33 561.77,409.73 481.38,410.18C481.59,376.88 482.96,343.58 481.04,310.29Z",
+     "paint": {
+      "fill": "#EEF3F9",
+      "stroke": "#365C8D",
+      "stroke-width": 1.5,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M481.33,310.17C561.88,308.7 642.44,308.75 722.99,310.98C722.41,344.26 724.11,377.54 722.95,410.81C642.83,411.93 562.7,412.42 482.57,411.04C482.51,377.42 483.02,343.79 481.33,310.17Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#365C8D",
+      "stroke-width": 1.5,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Late delivery",
+       "x": 602,
+       "y": 365,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::ef",
+   "layer": "relations",
+   "bounds": {
+    "x": 32,
+    "y": 364,
+    "width": 458,
+    "height": 17
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38.7,359.42C186.12,358.66 333.54,361.78 480.96,361.39",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 2.4,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M40.45,359.56C187.82,360.42 335.19,360.2 482.56,358.67",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 2.4,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M481.9,359.86C477.53,362.14 473.24,364.57 469.02,367.13C469.28,362.42 469.09,357.72 469.15,353.01C473.31,355.44 477.74,357.4 481.9,359.86Z",
+     "paint": {
+      "fill": "#334155",
+      "stroke": "#334155",
+      "stroke-width": 1.5,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M481.84,360.11C477.55,362.41 473.19,364.6 468.95,367.01C468.81,362.38 469.13,357.76 469.07,353.13C473.43,355.27 477.58,357.78 481.84,360.11Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.5,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c1",
+   "layer": "content",
+   "bounds": {
+    "x": 220.975,
+    "y": 64,
+    "width": 70.05,
+    "height": 25
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "People",
+       "x": 260,
+       "y": 72,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 17,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::b0",
+   "layer": "relations",
+   "bounds": {
+    "x": 256,
+    "y": 108,
+    "width": 138,
+    "height": 268
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M259.92,99.79C301.12,187.27 344.71,273.56 388.52,359.73",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.8,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M260,100.62C304.18,187.02 345.55,274.83 390.34,360.93",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.8,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::k1",
+   "layer": "content",
+   "bounds": {
+    "x": 36,
+    "y": 217,
+    "width": 73.8,
+    "height": 22
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Training",
+       "x": 40,
+       "y": 222,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "start"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::b1",
+   "layer": "relations",
+   "bounds": {
+    "x": 36,
+    "y": 238,
+    "width": 293,
+    "height": 8
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40.67,229.55C135.15,227.56 229.64,230.11 324.13,229.54",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.2,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M38.56,230.44C133.57,231.22 228.59,229.61 323.61,229.45",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.2,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::c2",
+   "layer": "content",
+   "bounds": {
+    "x": 213.325,
+    "y": 646,
+    "width": 85.35,
+    "height": 25
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Process",
+       "x": 260,
+       "y": 654,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 17,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::b9",
+   "layer": "relations",
+   "bounds": {
+    "x": 256,
+    "y": 368,
+    "width": 138,
+    "height": 268
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M258.98,618.72C303.04,533.19 347.63,447.93 389.69,361.41",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.8,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M260.6,620.47C302.71,532.93 345.64,445.81 390.79,359.79",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.8,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    }
+   ]
+  },
+  {
+   "target": "conf::k2",
+   "layer": "content",
+   "bounds": {
+    "x": 36,
+    "y": 477,
+    "width": 80.8,
+    "height": 22
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Handover",
+       "x": 40,
+       "y": 482,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "start"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::b2",
+   "layer": "relations",
+   "bounds": {
+    "x": 36,
+    "y": 498,
+    "width": 293,
+    "height": 8
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40.35,491.22C135.09,491.18 229.84,489.65 324.59,490.07",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.2,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M38.5,489.99C133.64,490.32 228.78,490.45 323.92,488.68",
+     "paint": {
+      "fill": "none",
+      "stroke": "#334155",
+      "stroke-width": 1.2,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "annotations",
+   "bounds": {
+    "x": 32,
+    "y": 699,
+    "width": 690,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    12
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Possible causes, not proven causality · branches are source relationships · repeated appearances retain one",
+       "x": 32,
+       "y": 700,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "identity.",
+       "x": 32,
+       "y": 717,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

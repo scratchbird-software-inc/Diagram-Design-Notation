@@ -9,6 +9,9 @@ const {records}=await load('presentation/src/model.js');
 const {projectGraphProfile}=await load('presentation/src/graph-profiles.js');
 const {graphLayout}=await load('presentation/src/graph-layouts.js');
 const {nodeGlyph}=await load('presentation/src/graph-glyphs.js');
+const {sketchEntries,loadHanddrawn}=await load('presentation/src/sketch-scene.js');
+await loadHanddrawn();
+const sketched=result=>({...result,entries:sketchEntries(result.entries,()=>undefined,()=>'view').entries});
 await (await load('presentation/src/role-icon-draw.js')).loadRoleIcons();
 const {isometricGraph}=await load('presentation/src/graph-isometric.js');
 const {roleDescriptor}=await load('profiles/src/index.js');
@@ -89,9 +92,9 @@ test('isometric region frames stay on the ground plane',()=>{
  const f=custom('uml.structure@2',[node('one')]);f.view.regions=[{id:'frame',members:[{id:'one'}]}];const scene=render(f),iso=isometricGraph(scene.entries,{x:0,y:0,width:900,height:600},30);const frame=iso.find(e=>e.item.layer==='frames');assert.match(frame.item.accessible.description,/ground route/);assert.equal(frame.item.primitives.length,scene.entries.find(e=>e.item.layer==='frames').item.primitives.length);
 });
 
-test('foreign looks preserve symbol silhouettes and deterministic sketch geometry',()=>{
+test('foreign looks preserve symbol silhouettes; the hand-drawn look is a later pass over the finished scene, not part of a glyph',()=>{
  const bounds={x:0,y:0,width:150,height:90},options={title:'Decision',profile:'flow.basic@1',look:'handdrawn',seed:77,roughness:1.5};
- const a=nodeGlyph('flow.decision',{},bounds,options),b=nodeGlyph('flow.decision',{},bounds,options);assert.deepEqual(a,b);assert.match(a[0].d,/^M/);assert.ok(!a[0].d.includes('NaN'));assert.notDeepEqual(a[0],nodeGlyph('flow.decision',{},bounds,{...options,look:'classic'})[0]);
+ const a=nodeGlyph('flow.decision',{},bounds,options),b=nodeGlyph('flow.decision',{},bounds,options);assert.deepEqual(a,b);assert.deepEqual(a,nodeGlyph('flow.decision',{},bounds,{...options,look:'classic'}));
  const f=custom('uml.usecase@1',[node('buyer','uml.actor',{style:{look:'neo'}})]),actor=render(f).entries[0];assert.ok(!actor.item.primitives.some(p=>p.kind==='rect'&&p.paint.fill==='#cbd5e1'));
 });
 test('nested automatic frames enclose child frames without moving their content',()=>{
@@ -160,7 +163,7 @@ test('UML template parameters display as readable declarations and found/lost me
  for(const entry of r.entries.filter(e=>e.definition.record.category==='relation')){assert.ok(!entry.item.primitives.find(p=>p.kind==='path').d.includes('V'));assert.ok(entry.item.primitives.some(p=>p.kind==='ellipse'));}
 });
 test('fishbone branches stay inside the frame margin and sketch style reaches branch paths',()=>{
- const f=createGraphFixture('fishbone.basic@1'),r=render(f,{effective:{style:{look:'handdrawn'}}});assert.ok(r.entries.every(entry=>entry.item.bounds.x>=32));const classic=render(f);assert.notDeepEqual(r.entries.find(entry=>entry.item.occurrence.includes('cause-edge')).item.primitives,classic.entries.find(entry=>entry.item.occurrence.includes('cause-edge')).item.primitives);
+ const f=createGraphFixture('fishbone.basic@1'),r=render(f,{effective:{style:{look:'handdrawn'}}});assert.ok(r.entries.every(entry=>entry.item.bounds.x>=32));const classic=render(f),sketch=sketched(r);assert.deepEqual(r.entries.map(e=>e.item.bounds),sketch.entries.map(e=>e.item.bounds));assert.notDeepEqual(sketch.entries.find(entry=>entry.item.occurrence.includes('cause-edge')).item.primitives,classic.entries.find(entry=>entry.item.occurrence.includes('cause-edge')).item.primitives);
 });
 
 test('concept layouts place the narrow feeder before the branching concept and keep store codes clear',()=>{

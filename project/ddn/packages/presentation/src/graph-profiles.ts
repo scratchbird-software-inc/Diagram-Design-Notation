@@ -69,7 +69,7 @@ import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
 import { estimateText } from './text-estimate.js';
 import { graphCatalogue } from './graph-catalogue.js';
-import { nodeGlyph, coreCardText, metadata, arrowMarker, sketchPrimitive, shadowPrimitive, line, label, box, oval, path, polygon, rounded, type Point } from './graph-glyphs.js';
+import { nodeGlyph, coreCardText, metadata, arrowMarker, shadowPrimitive, line, label, box, oval, path, polygon, rounded, type Point } from './graph-glyphs.js';
 // Chen-style projection profiles (chen.*, chebotko.conceptual@1) share one renderer.
 const isChenFamily = (id: string): boolean => graphCatalogue[id]?.projection === 'chen';
 export const graphProfileIds: readonly string[] = Object.freeze(Object.keys(graphCatalogue));
@@ -8559,7 +8559,7 @@ function fishbone(entries: readonly ProjectedRecord[], all: readonly LocatedReco
             draw(branch, columnLeft, [tip[0] + (joint[0] - tip[0]) * fraction, branch.y]);
         }
     });
-    return result.map(entry => ({ ...entry, item: { ...entry.item, primitives: entry.item.primitives.map((primitive, i) => primitive.kind === 'path' && str(pathValue(entry.effective, 'style.look')) === 'handdrawn' ? sketchPrimitive(primitive, num(pathValue(entry.effective, 'style.seed'), 42) + i, num(pathValue(entry.effective, 'style.roughness'), 1)) : primitive) } }));
+    return result;
 }
 /** Method layouts may place an item in a smaller slot after the common graph
  * pass. Built-in glyphs are redrawn there; standalone artwork already exists,

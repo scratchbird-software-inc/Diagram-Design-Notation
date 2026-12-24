@@ -1,0 +1,272 @@
+version ddn-next-1
+
+element "conf::s0" as "dataset"
+    with
+        id "conf::s0"
+        title "rectangle"
+
+element "conf::s1" as "dataset"
+    with
+        id "conf::s1"
+        title "rounded"
+
+element "conf::s2" as "dataset"
+    with
+        id "conf::s2"
+        title "ellipse"
+
+element "conf::s3" as "dataset"
+    with
+        id "conf::s3"
+        title "circle"
+
+element "conf::s4" as "dataset"
+    with
+        id "conf::s4"
+        title "diamond"
+
+element "conf::s5" as "dataset"
+    with
+        id "conf::s5"
+        title "hexagon"
+
+element "conf::s6" as "dataset"
+    with
+        id "conf::s6"
+        title "parallelogram"
+
+element "conf::s7" as "dataset"
+    with
+        id "conf::s7"
+        title "trapezoid"
+
+element "conf::s8" as "dataset"
+    with
+        id "conf::s8"
+        title "cylinder"
+
+element "conf::s9" as "dataset"
+    with
+        id "conf::s9"
+        title "document"
+
+element "conf::s10" as "dataset"
+    with
+        id "conf::s10"
+        title "triangle"
+
+element "conf::s11" as "dataset"
+    with
+        id "conf::s11"
+        title "cloud"
+
+element "conf::s12" as "dataset"
+    with
+        id "conf::s12"
+        title "actor"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "Thirteen named shapes with the hand-drawn look: rectangle, rounded box, ellipses, polygons, curves and a figure"
+        selection
+            include
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::s11"
+                item
+                    id "conf::s12"
+        style
+            look "handdrawn"
+        background
+            color "#ffffff"
+
+    use "conf::s0" named "appearance:s0"
+        with
+            id "appearance:s0"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "rectangle"
+
+    use "conf::s1" named "appearance:s1"
+        with
+            id "appearance:s1"
+            position
+                x 190
+                y 0
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "rounded"
+
+    use "conf::s2" named "appearance:s2"
+        with
+            id "appearance:s2"
+            position
+                x 380
+                y 0
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "ellipse"
+
+    use "conf::s3" named "appearance:s3"
+        with
+            id "appearance:s3"
+            position
+                x 570
+                y 0
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "circle"
+
+    use "conf::s4" named "appearance:s4"
+        with
+            id "appearance:s4"
+            position
+                x 760
+                y 0
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "diamond"
+
+    use "conf::s5" named "appearance:s5"
+        with
+            id "appearance:s5"
+            position
+                x 0
+                y 130
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "hexagon"
+
+    use "conf::s6" named "appearance:s6"
+        with
+            id "appearance:s6"
+            position
+                x 190
+                y 130
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "parallelogram"
+
+    use "conf::s7" named "appearance:s7"
+        with
+            id "appearance:s7"
+            position
+                x 380
+                y 130
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "trapezoid"
+
+    use "conf::s8" named "appearance:s8"
+        with
+            id "appearance:s8"
+            position
+                x 570
+                y 130
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "cylinder"
+
+    use "conf::s9" named "appearance:s9"
+        with
+            id "appearance:s9"
+            position
+                x 760
+                y 130
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "document"
+
+    use "conf::s10" named "appearance:s10"
+        with
+            id "appearance:s10"
+            position
+                x 0
+                y 260
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "triangle"
+
+    use "conf::s11" named "appearance:s11"
+        with
+            id "appearance:s11"
+            position
+                x 190
+                y 260
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "cloud"
+
+    use "conf::s12" named "appearance:s12"
+        with
+            id "appearance:s12"
+            position
+                x 380
+                y 260
+            pinned true
+            size
+                width 150
+                height 90
+            symbol
+                shape "actor"

@@ -1,0 +1,34 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "Customers"
+        data
+            columns
+                item
+                    id "id"
+                    label "Id"
+                item
+                    id "name"
+                    label "Name"
+            rows
+                item
+                    item "1"
+                    item "Ada"
+                item
+                    item "2"
+                    item "Grace"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A table: its outline and its row and column lines"
+        selection
+            include
+                item
+                    id "conf::n1"
+        style
+            look "handdrawn"
+        background
+            color "#ffffff"

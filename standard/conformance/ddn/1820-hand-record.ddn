@@ -1,0 +1,279 @@
+version ddn-next-1
+
+element "conf::E1" as "object"
+    with
+        id "conf::E1"
+        title "Final report"
+        metadata
+            x_prov
+                kind "entity"
+                id "final"
+                note "The version the shops received."
+
+element "conf::E2" as "object"
+    with
+        id "conf::E2"
+        title "Draft report"
+        metadata
+            x_prov
+                kind "entity"
+                id "draft"
+                note "Version 1, sent to the editor."
+
+element "conf::E3" as "object"
+    with
+        id "conf::E3"
+        title "Cleaned data"
+        metadata
+            x_prov
+                kind "entity"
+                id "clean-data"
+
+element "conf::E4" as "object"
+    with
+        id "conf::E4"
+        title "Sales data"
+        metadata
+            x_prov
+                kind "entity"
+                id "sales-data"
+                note "The monthly export from the till system."
+
+element "conf::T1" as "object"
+    with
+        id "conf::T1"
+        title "Review and publish"
+        metadata
+            x_prov
+                kind "activity"
+                id "publish"
+                started "2026-04-05"
+                ended "2026-04-05"
+                note "The editor changed two paragraphs."
+
+element "conf::T2" as "object"
+    with
+        id "conf::T2"
+        title "Write the draft"
+        metadata
+            x_prov
+                kind "activity"
+                id "write"
+                started "2026-04-02"
+                ended "2026-04-03"
+
+element "conf::T3" as "object"
+    with
+        id "conf::T3"
+        title "Clean the data"
+        metadata
+            x_prov
+                kind "activity"
+                id "clean"
+                started "2026-04-01 09:00"
+                ended "2026-04-01 09:40"
+
+element "conf::A1" as "object"
+    with
+        id "conf::A1"
+        title "Ben Okoye"
+        metadata
+            x_prov
+                kind "agent"
+                id "ben"
+                note "Editor."
+
+element "conf::A2" as "object"
+    with
+        id "conf::A2"
+        title "Ana Silva"
+        metadata
+            x_prov
+                kind "agent"
+                id "ana"
+                note "Data analyst."
+
+element "conf::A3" as "object"
+    with
+        id "conf::A3"
+        title "Report builder"
+        metadata
+            x_prov
+                kind "agent"
+                id "builder"
+                note "The software that runs the cleaning script."
+
+element "conf::R1" as "object"
+    with
+        id "conf::R1"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Clean the data"
+                to "Sales data"
+                role "input file"
+                time "2026-04-01 09:00"
+                note "The cleaning read the monthly export."
+
+element "conf::R2" as "object"
+    with
+        id "conf::R2"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Cleaned data"
+                to "Clean the data"
+
+element "conf::R3" as "object"
+    with
+        id "conf::R3"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Write the draft"
+                to "Cleaned data"
+
+element "conf::R4" as "object"
+    with
+        id "conf::R4"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Draft report"
+                to "Write the draft"
+                time "2026-04-03"
+
+element "conf::R5" as "object"
+    with
+        id "conf::R5"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "used"
+                from "Review and publish"
+                to "Draft report"
+                role "text to check"
+
+element "conf::R6" as "object"
+    with
+        id "conf::R6"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "generated"
+                from "Final report"
+                to "Review and publish"
+                time "2026-04-05"
+
+element "conf::R7" as "object"
+    with
+        id "conf::R7"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "derived"
+                from "Final report"
+                to "Draft report"
+                note "With two changes by the editor."
+
+element "conf::R8" as "object"
+    with
+        id "conf::R8"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "attributed"
+                from "Final report"
+                to "Ben Okoye"
+                role "editor"
+
+element "conf::R9" as "object"
+    with
+        id "conf::R9"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "associated"
+                from "Write the draft"
+                to "Ana Silva"
+                role "author"
+
+element "conf::R10" as "object"
+    with
+        id "conf::R10"
+        title ""
+        metadata
+            x_prov
+                kind "relation"
+                type "delegated"
+                from "Report builder"
+                to "Ana Silva"
+                role "runs the cleaning for her"
+
+view "view" as "prov.record@1"
+    with
+        id "view"
+        title "A record type (provenance): bands, boxes, arrows, chips and a table"
+        selection
+            include
+                item
+                    id "conf::E1"
+                item
+                    id "conf::E2"
+                item
+                    id "conf::E3"
+                item
+                    id "conf::E4"
+                item
+                    id "conf::T1"
+                item
+                    id "conf::T2"
+                item
+                    id "conf::T3"
+                item
+                    id "conf::A1"
+                item
+                    id "conf::A2"
+                item
+                    id "conf::A3"
+                item
+                    id "conf::R1"
+                item
+                    id "conf::R2"
+                item
+                    id "conf::R3"
+                item
+                    id "conf::R4"
+                item
+                    id "conf::R5"
+                item
+                    id "conf::R6"
+                item
+                    id "conf::R7"
+                item
+                    id "conf::R8"
+                item
+                    id "conf::R9"
+                item
+                    id "conf::R10"
+        projection
+            options
+                prov_record "How the quarterly report was made"
+                prov_note "What the team wrote down about the April report. Nothing here checks that it happened this way."
+        style
+            look "handdrawn"
+        background
+            color "#ffffff"

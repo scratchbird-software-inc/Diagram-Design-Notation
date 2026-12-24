@@ -1539,3 +1539,6 @@ French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the websi
 - `web.home.views.name.journey`: 服務旅程
 - `web.home.views.name.matrix_general`: 關係矩陣
 - `web.home.views.name.shape_atlas`: 形狀圖集
+
+**Hand-drawn look for every diagram (counts only)**
+- Changed strings for native review in fr, de, es and ja: the two conformance counts on the home page and the standard page now say 1856 (was 1802): `c.4809f976` ("1856 test cases to check against") and `c.3a8172cc` ("Plain-language rules with 1856 test cases, so independent programs draw the same picture."). Only the number changed; the wording is the earlier reviewed wording.

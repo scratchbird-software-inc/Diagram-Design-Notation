@@ -4,7 +4,7 @@
 frame, icon, type label, name, body, badges and status dot that most elements share. It covers the native cards of the
 profiles `ddn@1`, `mindmap.basic@1` and `concept.map@1`. Elements drawn as shapes (actors, flowchart and state symbols,
 and so on) are the next part, the role-by-role table (fill and stroke per role) is generated in a later part, and the
-hand-drawn and neo looks are the look chapter. Part 1 (`rendering-foundations.md`) defines coordinates, primitives and text
+hand-drawn look is `rendering-handdrawn.md` (the neo look has no chapter yet). Part 1 (`rendering-foundations.md`) defines coordinates, primitives and text
 measurement; `m(text, size, font)` below is that measurement. Every length is in logical pixels.
 
 ## 1. Inputs and their standard values

@@ -670,7 +670,8 @@ BLOB = PUBLIC_PROJECT + '/blob/main/'
 TREE = PUBLIC_PROJECT + '/tree/main/'
 RENDERING = [
     ('Foundations', [
-        ('rendering-foundations.md', 'foundations', 'Coordinates, the scene, the four drawing primitives, text and the standard font.')]),
+        ('rendering-foundations.md', 'foundations', 'Coordinates, the scene, the four drawing primitives, text and the standard font.'),
+        ('rendering-handdrawn.md', 'handdrawn', 'The hand-drawn look: every shape drawn a little crooked and twice, worked out so that every program draws the same.')]),
     ('Elements', [
         ('rendering-card.md', 'card', 'The card: its width, its text and its title, with no word split.'),
         ('rendering-shapes.md', 'shapes', 'The thirteen named shapes and how an element takes one.'),
