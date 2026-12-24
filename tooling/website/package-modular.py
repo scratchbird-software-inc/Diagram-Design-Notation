@@ -14,7 +14,7 @@ if convert_index.exists():
     files += ['ddn-convert.js', 'ddn-convert-index.json', json.loads(convert_index.read_text())['file']]
 language_index=source/'ddn-languages-index.json'
 if language_index.exists():
-    files += ['ddn-languages.js', 'ddn-languages-index.json', *[language['file'] for language in json.loads(language_index.read_text())['languages']]]
+    files += ['ddn-languages.js', 'ddn-languages-index.json', *[name for language in json.loads(language_index.read_text())['languages'] for name in (language['file'], *([language['fontFile']] if language.get('fontFile') else []))]]
 font_index=source/'ddn-fonts-index.json'
 if font_index.exists():
     files += ['ddn-fonts-index.json', *[face['file'] for face in json.loads(font_index.read_text())['faces']]]

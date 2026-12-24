@@ -23,6 +23,7 @@ function languageLoader(catalogue) {
   if(!language)return undefined;
   if(loaded.has(locale))return loaded.get(locale);
   if(pending.has(locale))return pending.get(locale);
+  if(language.fontFile&&!document.querySelector('script[data-ddn-font="'+locale+'"]')){const f=document.createElement('script');f.async=true;f.dataset.ddnFont=locale;if(script.nonce)f.nonce=script.nonce;f.src=new URL(language.fontFile,base).href;document.head.append(f);}
   const task=new Promise(resolve=>{
    const element=document.createElement('script');element.async=true;
    if(script.nonce)element.nonce=script.nonce;
@@ -61,6 +62,7 @@ export function buildLanguagePack(outputDirectory, sourceDirectory = assets) {
  for (const file of readdirSync(join(source, 'en')).filter(name => name.endsWith('.json')).sort()) Object.assign(english, JSON.parse(readFileSync(join(source, 'en', file), 'utf8')));
  mkdirSync(join(directory, 'languages'), { recursive: true });
  const languages = [];
+ const fontManifestPath = join(source, 'fonts/manifest.json'), fontFamilies = existsSync(fontManifestPath) ? JSON.parse(readFileSync(fontManifestPath, 'utf8')).families : [];
  for (const entry of [...manifest.languages].sort((a, b) => a.locale < b.locale ? -1 : 1)) {
   if (!existsSync(join(source, entry.locale))) continue;
   const messages = readLanguage(source, entry.locale, english);
@@ -68,14 +70,26 @@ export function buildLanguagePack(outputDirectory, sourceDirectory = assets) {
   const code = `/* DDN interface language ${entry.locale} (${entry.name}). ${note} */\nglobalThis.DDN_REGISTER_LANGUAGE(${JSON.stringify(entry.locale)},${JSON.stringify(messages)});\n`;
   const file = 'languages/' + entry.locale + '.js';
   writeFileSync(join(directory, file), code);
-  languages.push({ locale: entry.locale, name: entry.name, ...(entry.direction ? { direction: entry.direction } : {}), ...(entry.draft ? { draft: true } : {}), file, keys: Object.keys(messages).length, rawBytes: Buffer.byteLength(code), sha256: digest(code) });
+  // A language whose script the interface font does not cover brings its own open-licence font, as a second small script loaded with it.
+  let fontFile, fontBytes;
+  const family = fontFamilies.find(candidate => candidate.languages.includes(entry.locale));
+  if (family) {
+   const font = readFileSync(join(source, 'fonts', family.path));
+   if (digest(font) !== family.sha256) throw Error(`Language font integrity mismatch: ${family.path}`);
+   const stack = ['Inter', family.family, ...family.fallbacks, 'system-ui', 'sans-serif'].map(name => /^[A-Za-z]+$/.test(name) || name === 'system-ui' ? name : JSON.stringify(name)).join(',');
+   const css = `@font-face{font-family:${JSON.stringify(family.family)};src:url(data:font/woff2;base64,${font.toString('base64')}) format("woff2");font-weight:${family.weight};font-style:${family.style};font-display:swap}:root:lang(${entry.locale}){font-family:${stack}}`;
+   const fontCode = `/* DDN interface font for ${entry.locale}: ${family.family} ${family.fontVersion}, ${family.license}. */\n(()=>{const s=document.createElement('style');s.dataset.ddnFont=${JSON.stringify(entry.locale)};s.textContent=${JSON.stringify(css)};document.head.append(s);})();\n`;
+   fontFile = 'languages/' + entry.locale + '-font.js'; fontBytes = Buffer.byteLength(fontCode);
+   writeFileSync(join(directory, fontFile), fontCode);
+  }
+  languages.push({ locale: entry.locale, name: entry.name, ...(entry.direction ? { direction: entry.direction } : {}), ...(entry.draft ? { draft: true } : {}), file, ...(fontFile ? { fontFile, fontBytes } : {}), keys: Object.keys(messages).length, rawBytes: Buffer.byteLength(code), sha256: digest(code) });
  }
- const code = '/* DDN optional interface languages. Each language loads only when chosen. */\n(' + languageLoader.toString() + ')(' + JSON.stringify(languages.map(({ locale, name, direction, draft, file }) => ({ locale, name, ...(direction ? { direction } : {}), ...(draft ? { draft } : {}), file }))) + ');\n';
+ const code = '/* DDN optional interface languages. Each language loads only when chosen. */\n(' + languageLoader.toString() + ')(' + JSON.stringify(languages.map(({ locale, name, direction, draft, file, fontFile }) => ({ locale, name, ...(direction ? { direction } : {}), ...(draft ? { draft } : {}), file, ...(fontFile ? { fontFile } : {}) }))) + ');\n';
  const script = join(directory, 'ddn-languages.js'), indexPath = join(directory, 'ddn-languages-index.json');
  writeFileSync(script, code);
  writeFileSync(indexPath, JSON.stringify({ format: 'ddn-language-chunks-1', english: { keys: Object.keys(english).length }, languages }, null, 2) + '\n');
- const selected = new Set(languages.map(language => language.file.slice(10)));
+ const selected = new Set(languages.flatMap(language => [language.file.slice(10), ...(language.fontFile ? [language.fontFile.slice(10)] : [])]));
  for (const file of readdirSync(join(directory, 'languages'))) if (/\.js$/.test(file) && !selected.has(file)) unlinkSync(join(directory, 'languages', file));
- return { script, index: indexPath, bytes: Buffer.byteLength(code), files: ['ddn-languages.js', 'ddn-languages-index.json', ...languages.map(language => language.file)], languages };
+ return { script, index: indexPath, bytes: Buffer.byteLength(code), files: ['ddn-languages.js', 'ddn-languages-index.json', ...languages.flatMap(language => [language.file, ...(language.fontFile ? [language.fontFile] : [])])], languages };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(JSON.stringify(buildLanguagePack(process.argv[2] ?? join(root, '.work/builds/ddn-languages')).files));

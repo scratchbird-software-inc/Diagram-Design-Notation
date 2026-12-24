@@ -33,3 +33,25 @@ test('the pack is one tiny loader, an index and one script per language, and is 
         assert.deepEqual(readdirSync(join(a, 'languages')), ['fr.js']);
     } finally { for (const d of [copy, a, b]) rmSync(d, {recursive: true, force: true}); }
 });
+
+test('a language that needs a script font gets a second small script, with the licence and a font stack, and the index lists it', () => {
+    const copy = scratch(), out = scratch();
+    try {
+        cpSync(fixtures, copy, {recursive: true}); rmSync(join(copy, 'bad'), {recursive: true});
+        const realFonts = join(root, 'project/ddn/assets/languages/fonts');
+        cpSync(realFonts, join(copy, 'fonts'), {recursive: true});
+        cpSync(join(copy, 'fr'), join(copy, 'hi'), {recursive: true});
+        writeFileSync(join(copy, 'manifest.json'), JSON.stringify({format: 'ddn-language-resources-1', languages: [{locale: 'fr', name: 'Français', draft: true}, {locale: 'hi', name: 'हिन्दी', draft: true}]}));
+        const result = buildLanguagePack(out, copy);
+        assert.deepEqual(result.files, ['ddn-languages.js', 'ddn-languages-index.json', 'languages/fr.js', 'languages/hi.js', 'languages/hi-font.js']);
+        const font = readFileSync(join(out, 'languages/hi-font.js'), 'utf8');
+        assert.match(font, /Noto Sans Devanagari Version 2\.007, SIL Open Font License 1\.1/);
+        assert.match(font, /:root:lang\(hi\)\{font-family:Inter,\\"Noto Sans Devanagari\\"/);
+        assert.match(font, /data:font\/woff2;base64,/);
+        const index = JSON.parse(readFileSync(join(out, 'ddn-languages-index.json'), 'utf8'));
+        assert.equal(index.languages.find(l => l.locale === 'hi').fontFile, 'languages/hi-font.js');
+        assert.equal(index.languages.find(l => l.locale === 'fr').fontFile, undefined, 'a language that Inter covers loads no font');
+        assert.ok(readFileSync(join(out, 'ddn-languages.js'), 'utf8').length < 4500, 'the loader stays small');
+        assert.ok(JSON.parse(readFileSync(join(out, 'ddn-languages-index.json'), 'utf8')).languages.find(l => l.locale === 'hi').fontBytes < 140000);
+    } finally { for (const d of [copy, out]) rmSync(d, {recursive: true, force: true}); }
+});

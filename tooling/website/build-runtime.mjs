@@ -15,8 +15,8 @@ for(const name of ddnLicenseFiles)copyFileSync(join(env.DDN_BUILD_WORKAREA,'buil
 const fontIndex=JSON.parse(readFileSync(join(env.DDN_BUILD_WORKAREA,'builds/ddn-distribution/complete/ddn-fonts-index.json'),'utf8'));
 const fontFiles=['ddn-fonts.js','ddn-fonts-manifest.json','ddn-fonts-LICENSES.txt','ddn-fonts-index.json',...fontIndex.faces.map(face=>face.file)];
 const languageIndex=JSON.parse(readFileSync(join(env.DDN_BUILD_WORKAREA,'builds/ddn-distribution/complete/ddn-languages-index.json'),'utf8'));
-const languageFiles=['ddn-languages.js','ddn-languages-index.json',...languageIndex.languages.map(language=>language.file)];
-for(const directory of ['assets','download','download/modular']){const index=join(site,directory,'ddn-languages-index.json');if(existsSync(index)){for(const language of JSON.parse(readFileSync(index,'utf8')).languages)if(/^languages\/[A-Za-z-]+\.js$/.test(language.file)&&!languageFiles.includes(language.file)&&existsSync(join(site,directory,language.file)))unlinkSync(join(site,directory,language.file));}}
+const languageFiles=['ddn-languages.js','ddn-languages-index.json',...languageIndex.languages.flatMap(language=>[language.file,...(language.fontFile?[language.fontFile]:[])])];
+for(const directory of ['assets','download','download/modular']){const index=join(site,directory,'ddn-languages-index.json');if(existsSync(index)){for(const language of JSON.parse(readFileSync(index,'utf8')).languages)for(const file of [language.file,language.fontFile])if(file&&/^languages\/[A-Za-z-]+\.js$/.test(file)&&!languageFiles.includes(file)&&existsSync(join(site,directory,file)))unlinkSync(join(site,directory,file));}}
 for(const name of languageFiles)for(const dir of ['assets','download']){mkdirSync(dirname(join(site,dir,name)),{recursive:true});copyFileSync(join(env.DDN_BUILD_WORKAREA,'builds/ddn-distribution/complete',name),join(site,dir,name));}
 // Converters live outside the viewer and designer: an optional pack beside the tool pages, a standalone page and a command-line tool.
 const convertFiles=['ddn-convert.js','ddn-convert-index.json','convert/pack.js'];
@@ -25,6 +25,8 @@ for(const name of ['ddn-converter.html','ddn-convert.mjs'])copyFileSync(join(env
 for(const directory of ['assets','download','download/modular']){const index=join(site,directory,'ddn-fonts-index.json');if(existsSync(index)){for(const face of JSON.parse(readFileSync(index,'utf8')).faces)if(/^fonts\/[a-f0-9]{64}\.js$/.test(face.file)&&!fontFiles.includes(face.file)&&existsSync(join(site,directory,face.file)))unlinkSync(join(site,directory,face.file));}}
 for(const name of fontFiles)for(const dir of ['assets','download']){mkdirSync(dirname(join(site,dir,name)),{recursive:true});copyFileSync(join(env.DDN_BUILD_WORKAREA,'builds/ddn-distribution/complete',name),join(site,dir,name));}
 for(const [source,target] of [['Inter-Variable.woff2','Inter-Variable.woff2'],['OFL.txt','Inter-OFL.txt']])copyFileSync(join(root,'project/ddn/assets/fonts/inter',source),join(site,'assets/fonts',target));
+// The licence texts of the Hindi and Punjabi interface fonts (the fonts themselves travel inside the language pack, loaded only with their language).
+for(const [folder,target] of [['noto-sans-devanagari','NotoSansDevanagari-OFL.txt'],['noto-sans-gurmukhi','NotoSansGurmukhi-OFL.txt']])copyFileSync(join(root,'project/ddn/assets/languages/fonts',folder,'OFL.txt'),join(site,'assets/fonts',target));
 const modularSource=join(env.DDN_BUILD_WORKAREA,'builds/ddn-distribution/modular'),modularTarget=join(site,'download/modular');
 const manifest=JSON.parse(readFileSync(join(modularSource,'manifest.json'),'utf8'));
 const files=['manifest.json','ddn-loader.js','viewer.html','designer.html','verifier.html',...ddnLicenseFiles,...fontFiles,...languageFiles,...convertFiles,...manifest.chunks.map(chunk=>chunk.file)];

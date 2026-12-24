@@ -113,3 +113,35 @@ test('an indexed language that cannot be loaded leaves English, and the choice i
         assert.equal(t('test.hello', {name: 'Ada'}), 'Hej Ada');
     } finally { setLocale('en'); delete globalThis.DDN_LANGUAGES; delete globalThis.DDN_LOAD_LANGUAGE; }
 });
+
+test('Hindi matches by language; Punjabi only in the Gurmukhi script (pa-PK is Shahmukhi and gets English); both are drafts named in their own script', () => {
+    globalThis.DDN_LANGUAGES = [{locale: 'hi', name: 'हिन्दी', draft: true}, {locale: 'pa', name: 'ਪੰਜਾਬੀ', draft: true}, {locale: 'fr', name: 'Français', draft: true}];
+    try {
+        assert.equal(chooseLocale({preferred: ['hi-IN']}), 'hi');
+        assert.equal(chooseLocale({preferred: ['hi']}), 'hi');
+        assert.equal(chooseLocale({preferred: ['pa']}), 'pa');
+        assert.equal(chooseLocale({preferred: ['pa-IN']}), 'pa');
+        assert.equal(chooseLocale({preferred: ['pa-Guru-IN']}), 'pa');
+        assert.equal(chooseLocale({preferred: ['pa-PK']}), 'en', 'Shahmukhi is not shipped');
+        assert.equal(chooseLocale({preferred: ['pa-Arab']}), 'en');
+        assert.equal(chooseLocale({preferred: ['pa-PK', 'hi-IN']}), 'hi', 'the next preferred language is tried');
+        assert.equal(directionOf('hi'), 'ltr');
+        assert.equal(directionOf('pa'), 'ltr');
+        assert.equal(i18n.languageInfo('hi').draft, true);
+        assert.equal(i18n.languageInfo('pa').name, 'ਪੰਜਾਬੀ');
+    } finally { delete globalThis.DDN_LANGUAGES; }
+});
+
+test('Hindi and Punjabi count with the digits 0 to 9 and have the two plural forms of English', () => {
+    registerCatalogue('hi', {'test.items#one': '{count} तत्व', 'test.items#other': '{count} तत्व'});
+    registerCatalogue('pa', {'test.items#one': '{count} ਤੱਤ', 'test.items#other': '{count} ਤੱਤ'});
+    try {
+        for (const locale of ['hi', 'pa']) assert.deepEqual(new Intl.PluralRules(locale).resolvedOptions().pluralCategories, ['one', 'other']);
+        setLocale('hi');
+        assert.equal(t('test.items', {count: 0}), '0 तत्व');
+        assert.equal(t('test.items', {count: 1200}), '1,200 तत्व', 'Western digits');
+        assert.equal(t('test.items', {count: 1234567}), '12,34,567 तत्व', 'Indian digit grouping, still 0-9');
+        setLocale('pa');
+        assert.equal(t('test.items', {count: 2}), '2 ਤੱਤ');
+    } finally { setLocale('en'); }
+});

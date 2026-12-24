@@ -66,14 +66,14 @@ test('the view tabs are exactly the views of views.ddn, in file order, each with
     assert.equal((home.match(/<figure class="gallery-card"/g) ?? []).length >= 3, true);
 });
 
-test('every string the live parts use is in the English source and in all 14 other languages', () => {
+test('every string the live parts use is in the English source and in all 16 other languages', () => {
     const languages = join(root, 'project/ddn/assets/languages'), english = JSON.parse(readFileSync(join(languages, 'en/website.json'), 'utf8'));
     const used = new Set([...home.matchAll(/data-home-say="([^"]+)"/g)].map(match => match[1]));
     for (const attribute of ['data-ddn-i18n', 'data-ddn-i18n-aria-label']) for (const match of home.matchAll(new RegExp(attribute + '="(web\\.home\\.(?:live|views)[^"]*)"', 'g'))) used.add(match[1]);
     for (const script of ['home-live.js', 'home-live-edit.js']) for (const match of readFileSync(join(site, 'assets', script), 'utf8').matchAll(/say\('([^']+)'/g)) used.add(match[1]);
     assert.ok(used.size >= 20 + 27, 'the page and its scripts use the new strings');
     const locales = readdirSync(languages).filter(name => name !== 'en' && existsSync(join(languages, name, 'website.json')));
-    assert.equal(locales.length, 14);
+    assert.equal(locales.length, 16);
     for (const key of used) {
         assert.ok(key in english, key + ' is in the English source');
         for (const locale of locales) assert.ok(key in JSON.parse(readFileSync(join(languages, locale, 'website.json'), 'utf8')), key + ' is missing in ' + locale);
