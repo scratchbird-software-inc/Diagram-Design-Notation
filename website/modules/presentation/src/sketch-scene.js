@@ -6,12 +6,12 @@ export const viewLook = (values) => ({ look: str(pathValue(values, 'style.look')
 let draw;
 /** Load the drawing of the hand-drawn look. A host calls this when a projection reports `needsSketch`, then projects again. */
 export async function loadHanddrawn() { draw ??= (await import('./handdrawn.js')).sketchPrimitive; }
-/** Items of one view are counted in the order of the scene. `pending` is true when an entry asks for the look and the drawing is not loaded yet (the entries are then unchanged). */
+/** The view of an item is the view it is drawn in: an item of a view drawn inside a panel belongs to the view that holds the panel. Items of one view are counted in the order of the scene. `pending` is true when an entry asks for the look and the drawing is not loaded yet (the entries are then unchanged). */
 export function sketchEntries(entries, viewLookOf, key) {
     const counter = new Map();
     let pending = false;
     const result = entries.map(entry => {
-        const id = key(entry.view), index = counter.get(id) ?? 0, inherited = viewLookOf(entry.view);
+        const id = key(entry.item.view), index = counter.get(id) ?? 0, inherited = viewLookOf(entry.item.view);
         counter.set(id, index + 1);
         if (styled(entry, 'style.look', inherited?.look) !== 'handdrawn')
             return entry;

@@ -691,10 +691,11 @@ export function projectSnapshot(snapshot, options) {
     // Vision aids: high-contrast themes thicken lines, recolour chart series and add dash styles and hatching.
     const aided = painted.map(entry => highContrast(darkSurfaces(entry)));
     // The hand-drawn look redraws the finished scene once, in the outermost projection (a nested one is redrawn with its parent).
-    // A view drawn inside a panel of the projected view (not itself one of the views of this scene) takes that view's look when it sets none of its own, and its items are numbered with that view's.
+    // An item belongs to the view it is drawn in: the view that holds a panel owns the items of the view drawn inside the panel (item.view), so they take its look and are numbered with its items.
+    // A view drawn inline (not itself one of the views of this scene) takes the look of the one view of the scene when it sets none of its own.
     const outerLook = views.length === 1 ? looks.get(refKey(views[0].ref)) : undefined;
     const inheritedLook = (own) => (own.look && own.look !== 'classic') || !outerLook ? own : outerLook;
-    const sketch = options.deferOpacity ? { entries: aided, pending: false } : sketchEntries(aided, view => looks.get(refKey(view.ref)) ?? inheritedLook(viewLook(options.resolve(view.ref).values)), view => outerLook && !looks.has(refKey(view.ref)) ? refKey(views[0].ref) : refKey(view.ref));
+    const sketch = options.deferOpacity ? { entries: aided, pending: false } : sketchEntries(aided, ref => looks.get(refKey(ref)) ?? inheritedLook(viewLook(options.resolve(ref).values)), ref => outerLook && !looks.has(refKey(ref)) ? refKey(views[0].ref) : refKey(ref));
     const sketched = sketch.entries;
     // Item 1.18: connector motion (flow/pulse) rides on the finished route.
     const moving = sketched.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined

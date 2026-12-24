@@ -10,8 +10,8 @@ export interface Look {
 export declare const viewLook: (values: DataRecord) => Look;
 /** Load the drawing of the hand-drawn look. A host calls this when a projection reports `needsSketch`, then projects again. */
 export declare function loadHanddrawn(): Promise<void>;
-/** Items of one view are counted in the order of the scene. `pending` is true when an entry asks for the look and the drawing is not loaded yet (the entries are then unchanged). */
-export declare function sketchEntries(entries: readonly ProjectedRecord[], viewLookOf: (view: ProjectedRecord['view']) => Look | undefined, key: (view: ProjectedRecord['view']) => string): {
+/** The view of an item is the view it is drawn in: an item of a view drawn inside a panel belongs to the view that holds the panel. Items of one view are counted in the order of the scene. `pending` is true when an entry asks for the look and the drawing is not loaded yet (the entries are then unchanged). */
+export declare function sketchEntries(entries: readonly ProjectedRecord[], viewLookOf: (view: ProjectedRecord['item']['view']) => Look | undefined, key: (view: ProjectedRecord['item']['view']) => string): {
     entries: readonly ProjectedRecord[];
     pending: boolean;
 };
