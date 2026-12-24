@@ -2155,7 +2155,7 @@ opts_sup.record@1=opts_ddn@1+{sup_record:text;sup_buyer:text;sup_supplier:text;s
 opts_table.records@1=opts_chen.nary@3+{records:(reference|refs);columns:(positive_integer|columns|refs);filter:filters;order:ordering;missing:"error"|"skip"|"gap";grid:grid_settings}
 opts_term.glossary@1=opts_ddn@1+{term_record:text;term_scope:text;term_note:text}
 opts_timeline.basic@1=opts_chen.nary@3+{records:(reference|refs);start:text;end:text;label:text;dependencies:refs;filter:filters;order:ordering;fiscal_year_start:int>=1<=12;calendar:text;timezone:text;grid:grid_settings}
-opts_timeline.gantt@1=opts_timeline.basic@1+{progress:text;bar:bar_settings;scale:"auto"|"week";week_start:"monday"|"tuesday"|"wednesday"|"thursday"|"friday"|"saturday"|"sunday";language:"en"|"cs"|"de"|"es"|"fr"|"id"|"it"|"ja"|"ko"|"pl"|"pt-BR"|"ru"|"sv"|"zh-Hans"|"zh-Hant";today:text}
+opts_timeline.gantt@1=opts_timeline.basic@1+{progress:text;bar:bar_settings;scale:"auto"|"week";week_start:"monday"|"tuesday"|"wednesday"|"thursday"|"friday"|"saturday"|"sunday";language:"en"|"cs"|"de"|"es"|"fr"|"hi"|"id"|"it"|"ja"|"ko"|"pa"|"pl"|"pt-BR"|"ru"|"sv"|"zh-Hans"|"zh-Hant";today:text}
 opts_tm.model@1=opts_ddn@1+{tm_checklist:text;tm_scope:text;tm_review:text}
 opts_val.plan@1=opts_ddn@1+{val_plan:text;val_use:text;val_note:text}
 order_direction="asc"|"desc"
