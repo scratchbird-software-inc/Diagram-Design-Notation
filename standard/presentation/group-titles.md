@@ -67,6 +67,13 @@ on every side and 40 at the top (the existing rule), which always leaves room fo
 group never runs under the title of the group inside it. A parent that has a title on the left, and children whose frames start
 30 or more to the right of its left edge, draws as a classic swimlane.
 
+**Room for the band (owner decision 2026-12-24).** A top-level group without bounds whose title is on the left (or right) is drawn with
+its band *outside* the margin: the group's edge on that side is 28 (the band) plus 30 beyond the outermost element **or event label**
+of every such group in the view, so the elements never touch the band and all lanes share one edge. The label of a start, intermediate
+or end event sits under the event, centred; it is broken into lines at word boundaries so that no line is wider than 96 at size 13
+(by the text estimate; one word longer than that stays whole), lines 16 apart. Only what still reaches past the element after that
+wrapping moves the group's edge outwards. Margins at the top and bottom are unchanged.
+
 ## Worked example
 
 A pool, 600 x 360 at (-100, -40), named "Order process", `title.side left`, `title.align center`:
