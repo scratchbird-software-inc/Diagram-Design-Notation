@@ -4,7 +4,8 @@
  *   night:    the view gets `style.theme "night"`, and its fixed background colour is dropped so the theme paints it.
  *   sketch:   the view gets `style.look "handdrawn"` and the black-on-white `neutral` theme, like a pen drawing. A card may use it as its
  *             third look only if the sketch picture is visibly hand drawn: the build measures it (sketch-effect.mjs) and fails otherwise.
- *             As of 2026-12-23 the hand-drawn look wobbles outlines by about a pixel and only for graph-style drawing, so no card passes yet.
+ *             The hand-drawn look (rendering-handdrawn.md) redraws every shape of every diagram type with a wobble of up to about 2.5 pixels, so most cards can pass;
+ *             which cards use it is set in the catalogue (`third`), and the guard still fails the build for a card that declares it without a visible effect.
  *   forest:   the view gets `style.theme "forest"`; the third look of every card the hand-drawn look does not visibly change.
  * The sources are the converted examples, where a view is `view "ID" as "PROFILE"` followed by an indented `with` block.
  */

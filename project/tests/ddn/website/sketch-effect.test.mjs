@@ -19,3 +19,8 @@ test('a mostly wobbled sketch picture passes',()=>{
  assert.ok(2/3>=SKETCH_MINIMUM_SHARE);
  assert.equal(assertSketchVisible('x@1',plain,wobbled,plain).wobbled,2);
 });
+test('clip rectangles and definitions are not counted as drawn shapes',()=>{
+ const clip='<svg><clipPath id="a"><rect x="0" y="0" width="9" height="9"/><rect x="0" y="0" width="9" height="9"/></clipPath><defs><path d="M0,0H1"/></defs>';
+ const plainClip=clip+'<path d="M0,0H10"/></svg>',wobbledClip=clip+'<path d="M0.1,0L10,0.2" stroke-linecap="round"/></svg>';
+ assert.deepEqual(sketchEffect(plainClip,wobbledClip),{shapes:1,wobbled:1,share:1});
+});
