@@ -8,7 +8,7 @@ import { groupTitlePrimitives, isAlign, isSide } from './group-title.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, nameOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { symbolTerminal, symbolTerminals, electricalWireWithoutLabel } from './symbol-presentation.js';
-import { metadata, arrowMarker, sketchPrimitive, line, label, box, oval, path, polygon } from './graph-glyphs.js';
+import { metadata, arrowMarker, line, label, box, oval, path, polygon } from './graph-glyphs.js';
 import { relationCaption, relationPresentation } from './relation-presentation.js';
 export const center = (b) => [b.x + b.width / 2, b.y + b.height / 2];
 export const identity = [1, 0, 0, 1, 0, 0];
@@ -797,8 +797,7 @@ export function decorateEdge(edge, nodes, all, profile, frame, labelObstacles, r
     }
     priorRoutes.push(labelPoints);
     const confidence = profile === 'lineage.dataset@1' && role === 'derives' ? lineageConfidence(object(metadata(record, 'x_lineage')).confidence) : undefined, dash = styled(edge, 'stroke.dash', marks.includes('forbidden') || marks.includes('tentative') ? '6 4' : confidence ? LINEAGE_DASH[confidence] : render.pattern ?? (dashed ? '6 4' : '')), dashPattern = Array.isArray(dash) ? dash.join(' ') : dash === 'dotted' ? '2 3' : dash === 'dashed' ? '6 4' : typeof dash === 'string' && dash !== 'solid' ? dash : undefined;
-    const routePrimitive = path(d, 'none', stroke, num(styled(edge, 'stroke.weight', styled(edge, 'stroke.width', render.width)), 1.5), dashPattern), handdrawn = str(styled(edge, 'style.look', pathValue(viewProperties ?? edge.view.record, 'style.look'))) === 'handdrawn';
-    const ps = [handdrawn ? sketchPrimitive(routePrimitive, num(pathValue(edge.effective, 'style.seed'), 42), num(pathValue(edge.effective, 'style.roughness'), 1)) : routePrimitive];
+    const ps = [path(d, 'none', stroke, num(styled(edge, 'stroke.weight', styled(edge, 'stroke.width', render.width)), 1.5), dashPattern)];
     if (marks.includes('forbidden')) {
         const middle = Math.floor((labelPoints.length - 1) / 2), start = labelPoints[middle], finish = labelPoints[middle + 1] ?? start, mx = (start[0] + finish[0]) / 2, my = (start[1] + finish[1]) / 2, angle = Math.atan2(finish[1] - start[1], finish[0] - start[0]), nx = -Math.sin(angle), ny = Math.cos(angle), tx = Math.cos(angle), ty = Math.sin(angle);
         for (const offset of [-5, 0, 5])

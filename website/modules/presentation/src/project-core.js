@@ -9,6 +9,7 @@ import { recordTableData } from './records.js';
 import { projectNativeGraph } from './graph-native.js';
 import { availableProjectionProfiles, graphProjector, dataProjector, isGraphProfile, isDataProfile } from './adapters.js';
 export { availableProjectionProfiles } from './adapters.js';
+export { loadHanddrawn } from './sketch-scene.js';
 import { roleDescriptor, getProfile, knownSelectionKey, supportsContinuations } from '../../profiles/src/core.js';
 import { ruleItems, connectorsBetween, showsNoConnectors, continuationConnectors } from '../../profiles/src/selection.js';
 import { decorateEdge } from './graph-common.js';
@@ -22,6 +23,7 @@ import { publicationPageSize } from './publication.js';
 import { prepareRelationPresentation, relationPresentation, relationLegendVisible } from './relation-presentation.js';
 import { edgeLabel } from './graph-common.js';
 import { highContrast, darkSurfaces } from './vision-aids.js';
+import { sketchEntries, viewLook } from './sketch-scene.js';
 import { themeInfo } from '../../defaults/src/index.js';
 const identity = [1, 0, 0, 1, 0, 0];
 export function unionBounds(items) {
@@ -115,6 +117,7 @@ function recordTablePrimitives(columns, rows, x, y, available, effective, measur
 export function projectSnapshot(snapshot, options) {
     const all = records(snapshot), views = all.filter(r => r.owner === 'view' && (!options.onlyView || refKey(r.ref) === refKey(options.onlyView)) && (!options.profiles || options.profiles.includes(str(r.record.profile))));
     const entries = [];
+    const looks = new Map();
     const diagnostics = [];
     const unavailable = [];
     const measure = options.measure ?? ((s, size) => s.length * size * .58);
@@ -132,6 +135,7 @@ export function projectSnapshot(snapshot, options) {
             (p.origin.startsWith('file:') || p.origin === 'css' || p.origin === 'standard:paper' && !vr.properties.some(v => v.path === 'background.color' && !v.origin.startsWith('standard:')))).map(p => [p.path, p.value]));
         const effectiveView = withPreview(withPreview(withPreview(vr.values, placedPaper), options.preview), options.viewState?.[refKey(view.ref)]);
         const surface = fixedViewSurface(effectiveView);
+        looks.set(refKey(view.ref), viewLook(effectiveView));
         const vp = object(pv.position);
         const vs = object(pv.size);
         const fixedWidth = typeof pathValue(placement?.record, 'size.width') === 'number' || pr?.properties.some(p => p.path === 'size.width' && !p.origin.startsWith('standard:'));
@@ -686,10 +690,16 @@ export function projectSnapshot(snapshot, options) {
     });
     // Vision aids: high-contrast themes thicken lines, recolour chart series and add dash styles and hatching.
     const aided = painted.map(entry => highContrast(darkSurfaces(entry)));
+    // The hand-drawn look redraws the finished scene once, in the outermost projection (a nested one is redrawn with its parent).
+    // A view drawn inside a panel of the projected view (not itself one of the views of this scene) takes that view's look when it sets none of its own, and its items are numbered with that view's.
+    const outerLook = views.length === 1 ? looks.get(refKey(views[0].ref)) : undefined;
+    const inheritedLook = (own) => (own.look && own.look !== 'classic') || !outerLook ? own : outerLook;
+    const sketch = options.deferOpacity ? { entries: aided, pending: false } : sketchEntries(aided, view => looks.get(refKey(view.ref)) ?? inheritedLook(viewLook(options.resolve(view.ref).values)), view => outerLook && !looks.has(refKey(view.ref)) ? refKey(views[0].ref) : refKey(view.ref));
+    const sketched = sketch.entries;
     // Item 1.18: connector motion (flow/pulse) rides on the finished route.
-    const moving = aided.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined
+    const moving = sketched.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined
         ? { ...entry, item: { ...entry.item, primitives: withMotion(entry.item.primitives, entry.definition.record.properties) } } : entry);
-    return { items: moving.map(e => e.item), entries: moving, views, bounds: unionBounds(moving.map(e => e.item.bounds)), coverage: { ...snapshot.coverage, complete: snapshot.coverage.complete && !unavailable.length, unavailable: [...snapshot.coverage.unavailable, ...unavailable] }, diagnostics };
+    return { items: moving.map(e => e.item), entries: moving, views, bounds: unionBounds(moving.map(e => e.item.bounds)), coverage: { ...snapshot.coverage, complete: snapshot.coverage.complete && !unavailable.length, unavailable: [...snapshot.coverage.unavailable, ...unavailable] }, diagnostics, ...(sketch.pending ? { needsSketch: true } : {}) };
 }
 /**
  * selection.continuations show (item 1.14): a connector with exactly one end in

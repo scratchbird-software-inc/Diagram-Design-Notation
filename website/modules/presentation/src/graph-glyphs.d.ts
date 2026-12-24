@@ -32,8 +32,6 @@ export declare function coreCardText(role: string, title: string, width: number,
     titleWidth: number;
     titleLines: readonly string[];
 };
-/** Small deterministic contour variation preserves the same semantic symbol. */
-export declare function sketchPrimitive(primitive: Primitive, seed?: number, roughness?: number): Primitive;
 export declare function shadowPrimitive(primitive: Primitive, dx?: number, dy?: number): Primitive | undefined;
 /** Profile shapes are ordinary retained SVG primitives, never embedded markup. */
 export declare function nodeGlyph(role: string, record: DataRecord, b: Bounds, options: GlyphOptions): Primitive[];

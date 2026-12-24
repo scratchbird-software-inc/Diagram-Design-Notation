@@ -153,7 +153,7 @@ status draft (default) is free form; in-progress may be incomplete; in-review mu
 LOOKS, THEMES AND LANGUAGE
 A view is drawn from its data; its look is separate and never changes the data. Set these in the view's with block as style.theme and style.look (nested: style, then theme/look lines).
 style.theme: base, neutral (black on white), dark, night, forest (soft green), high-contrast-light, high-contrast-dark. The dark themes (dark, night, high-contrast-dark) also recolour matrices, tables, canvases and panels so their text stays readable; a cell colour the file sets that is not pale is kept.
-style.look handdrawn draws sketch lines. It changes graph-style diagrams (boxes and connectors: flow, UML, BPMN, ERD, mind maps and similar) and does nothing to charts, matrices, maps, gantt charts or tables. Use style.theme for those.
+style.look handdrawn draws every shape of every diagram as sketch lines: boxes, connectors, table and cell borders, chart bars and axes, gantt bars, matrix cells and map outlines. Each shape is drawn a little crooked and twice. Text, positions and sizes do not change. style.seed (a whole number, default 42) gives a different wobble and style.roughness (0 to 3, default 1) sets how large it is. The same file always gives the same strokes.
 A view's own background colour (background, then color) overrides the theme's page colour; leave it out when you want a theme to paint the page.
 Good defaults: no style at all. Add a theme or look only when the request names one.
 
