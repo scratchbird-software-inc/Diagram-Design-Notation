@@ -2,8 +2,8 @@ import {galleryFontEnvironment} from './gallery-fonts.mjs';
 import {matchesGalleryVerification} from './verification-expectations.mjs';
 import {exampleFiles} from './example-sources.mjs';
 import {lookText} from './gallery-looks.mjs';
-import {sketchEffect,assertSketchVisible,SKETCH_MINIMUM_SHARE} from './sketch-effect.mjs';
-import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync,existsSync}from'node:fs';
+import {sketchEffect,assertSketchVisible,SKETCH_MINIMUM_SHARE,SKETCH_MAX_WIDTH,svgWidth} from './sketch-effect.mjs';
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync,existsSync,unlinkSync}from'node:fs';
 import{join,dirname}from'node:path';
 import{pathToFileURL}from'node:url';
 import{createHash}from'node:crypto';
@@ -55,10 +55,10 @@ for(const item of catalogue.profiles){
  const rendered=evidence.find(e=>e.entry===item.entry)?.views.find(v=>v.id===item.view);
  const standard=readFileSync(join(destination,rendered.svg),'utf8');
  lookSvgs.set(item.id+':night',await renderLook(item,'night'));
- // The Sketch look is shown only where the hand-drawn look really redraws the picture (see sketch-effect.mjs); a card that declares it otherwise fails the build.
+ // The Sketch look is shown only where the hand-drawn look really redraws the picture and the picture is narrow enough for the wobble to show at gallery size (see sketch-effect.mjs); a card that declares it otherwise fails the build.
  let third=item.third;const plain=await renderLook(item,'plain');
  if(third==='sketch')assertSketchVisible(item.id,plain,await renderLook(item,'sketch'),standard);
- if(!third){const guess=await renderLook(item,'sketch');third=sketchEffect(plain,guess).share>=SKETCH_MINIMUM_SHARE&&guess!==standard?'sketch':'forest';if(third==='sketch')lookSvgs.set(item.id+':sketch',guess);}
+ if(!third){const guess=await renderLook(item,'sketch');third=sketchEffect(plain,guess).share>=SKETCH_MINIMUM_SHARE&&svgWidth(guess)<=SKETCH_MAX_WIDTH&&guess!==standard?'sketch':'forest';if(third==='sketch')lookSvgs.set(item.id+':sketch',guess);}
  if(!lookSvgs.has(item.id+':'+third))lookSvgs.set(item.id+':'+third,await renderLook(item,third));
  thirdLooks[item.id]=third;
  if(lookSvgs.size%40<2)console.log('Rendered looks for '+Object.keys(thirdLooks).length+'/'+catalogue.profiles.length+' diagram types');
@@ -69,6 +69,11 @@ writeFileSync(join(reportRoot,'gallery-render.json'),JSON.stringify({entries:evi
 if(failures.length||errors.length||network.length){console.error('Gallery checks failed',JSON.stringify({entries:failures.length,errors,network}));process.exitCode=1;}else{
  const copy=(entry,view,target)=>{const rendered=evidence.find(e=>e.entry===entry)?.views.find(v=>v.id===view);if(!rendered?.ok)throw Error('Missing rendered view '+entry+' '+view);mkdirSync(dirname(join(site,target)),{recursive:true});copyFileSync(join(destination,rendered.svg),join(site,target));};
  for(const item of catalogue.profiles)copy(item.entry,item.view,item.svg);
+ // A card has exactly the looks it shows: remove the look pictures an earlier build wrote for a third look the card no longer uses
+ // (a card moved from Forest to Sketch must not keep its old Forest file).
+ {const wanted=new Set(),folders=new Set(catalogue.profiles.map(item=>dirname(item.svg)));
+  for(const item of catalogue.profiles)for(const look of ['night',thirdLooks[item.id]])wanted.add(item.svg.replace(/\.svg$/,'--'+look+'.svg'));
+  for(const folder of folders)for(const name of readdirSync(join(site,folder)))if(/--(?:night|sketch|forest|plain)\.svg$/.test(name)&&!wanted.has(folder+'/'+name))unlinkSync(join(site,folder,name));}
  for(const item of catalogue.profiles){
   const standard=readFileSync(join(site,item.svg),'utf8'),night=lookSvgs.get(item.id+':night'),third=lookSvgs.get(item.id+':'+thirdLooks[item.id]);
   if(night===standard||third===standard||night===third)throw Error('The three looks of '+item.id+' are not all different');
