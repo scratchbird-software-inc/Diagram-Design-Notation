@@ -83,12 +83,15 @@ chose and the tools stay small. English is the only catalogue built into the cod
 - **If the index arrives late,** after the tool has started, the language is chosen once more, unless the reader has
   already picked one.
 - **Choosing by script.** A region matches its language (`fr-CA` gets `fr`; `pt-PT` gets `pt-BR`). Chinese is matched
-  by script: `zh-TW`, `zh-HK` and `zh-MO` get Traditional, `zh-CN`, `zh-SG` and a bare `zh` get Simplified.
+  by script: `zh-TW`, `zh-HK` and `zh-MO` get Traditional, `zh-CN`, `zh-SG` and a bare `zh` get Simplified. Punjabi is matched by script
+  the same way: `pa` and `pa-IN` (Gurmukhi, India) get `pa`; `pa-PK` (Shahmukhi, written right to left) matches nothing and gets English.
 
 ### Languages shipped
 
 English, Chinese (Simplified `zh-Hans`, Traditional `zh-Hant`), Japanese, Korean, Czech, French, German, Italian,
-Polish, Russian, Spanish, Swedish, Indonesian and Portuguese (Brazil): English plus 14 translations.
+Polish, Russian, Spanish, Swedish, Indonesian, Portuguese (Brazil), Hindi (`hi`, Devanagari) and Punjabi (`pa`, Gurmukhi script as written in
+India; Shahmukhi is not shipped): English plus 16 translations. All are left to right. Hindi and Punjabi write counts with the digits 0 to 9 and
+bring their own open-licence fonts (Noto Sans Devanagari and Noto Sans Gurmukhi, SIL OFL 1.1), which are loaded only while one of these two languages is on screen.
 
 ### Drafts
 
