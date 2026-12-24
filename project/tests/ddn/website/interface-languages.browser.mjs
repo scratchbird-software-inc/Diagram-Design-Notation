@@ -105,9 +105,9 @@ test('a right-to-left interface mirrors the chrome but not the diagram or the so
     assert.deepEqual(directions, {stage: 'ltr', source: 'ltr', chrome: 'rtl'});
 });
 
-// The website's own page text (keys c.* and gallery.*), in the four languages that carry it. English stays the fallback.
+// The website's own page text (keys c.* and gallery.*), in every language the manifest says carries it. English stays the fallback.
 const pageText = locale => JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages', locale, 'content.json'), 'utf8'));
-for (const locale of ['fr', 'de', 'es', 'ja']) {
+for (const locale of JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages/manifest.json'), 'utf8')).languages.filter(entry => entry.content).map(entry => entry.locale)) {
     test(`the home page and the gallery show their text in ${locale}, and English again when switched back`, async () => {
         await fresh({saved: locale});
         await page.goto(pathToFileURL(join(site, 'index.html')).href);

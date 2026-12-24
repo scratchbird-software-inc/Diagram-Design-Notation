@@ -3,6 +3,7 @@
 // the logo and selectors instead of leaving the selectors alone on a second row.
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url)), site = join(root, 'website');
@@ -22,10 +23,14 @@ async function layout(lang, width) {
         });
     } finally { await page.close(); }
 }
-for (const lang of ['en', 'fr', 'de', 'es', 'ja']) {
+const twoRows = ['ru'];
+// English and every language in the manifest (the long German, Russian and Polish menu words are the hard cases).
+for (const lang of ['en', ...JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages/manifest.json'), 'utf8')).languages.map(entry => entry.locale)]) {
     test(`header is one row at 1440px and tidy at 1280px in ${lang}`, async () => {
         const wide = await layout(lang, 1440);
-        assert.ok(Math.abs(wide.nav - wide.controls) < 12 && Math.abs(wide.nav - wide.word) < 24, `one row at 1440: ${JSON.stringify(wide)}`);
+        // Russian's menu words and selector labels do not fit one row at 1440px: it uses the two-row layout (menu on its own row) from the start.
+        if (twoRows.includes(lang)) assert.ok(Math.abs(wide.controls - wide.word) < 24 && wide.nav > wide.controls + 20, `menu on its own row at 1440 in ${lang}: ${JSON.stringify(wide)}`);
+        else assert.ok(Math.abs(wide.nav - wide.controls) < 12 && Math.abs(wide.nav - wide.word) < 24, `one row at 1440: ${JSON.stringify(wide)}`);
         assert.equal(wide.overflow, false, 'no sideways scroll at 1440');
         const narrow = await layout(lang, 1280);
         assert.ok(Math.abs(narrow.controls - narrow.word) < 24 && narrow.nav > narrow.controls + 20, `menu on its own row at 1280: ${JSON.stringify(narrow)}`);
