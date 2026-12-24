@@ -432,7 +432,7 @@ card('paper.html', 'Paper and stationery', 'Add editable notes, layered pads, sh
 card('appearance.html', 'Standard appearance dialogs', 'Use compact controls, local font resources, repeatable textures and user/company presets.') +
 card('../guide/language.html#data', 'Separate data', 'Bind views to named datasets and receive coherent host-supplied data updates.') +
 card('../reference/profiles.html', '{{PROFILE_COUNT}} bounded profiles', 'Native DDN plus UML, Chen, flowcharts, charts, matrices, timelines, maps and more.') +
-card('../gallery/index.html', 'Three looks, same data', 'Every diagram type in the gallery can be shown standard, in night colours, and in forest green.') +
+card('../gallery/index.html', 'Three looks, same data', 'Every diagram type in the gallery can be shown standard, in night colours, and sketched or in forest green.') +
 card('../guide/free-fonts-and-icons.html', 'Your own icons and fonts', 'Use free icons and fonts from other sites. DDN never goes online for them.') +
 card('../standard/rendering/index.html', 'A drawing specification', f'Plain-language rules with {CONFORMANCE_CASES} test cases, so independent programs draw the same picture.') +
 card('../tools/index.html', 'Tools in your language', f'The pages and the tools speak {INTERFACE_LANGUAGES} languages and share your theme.') + '''</div>

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {SKETCH_MAX_WIDTH,svgWidth} from '../../../../tooling/website/sketch-effect.mjs';
 import {exampleFiles} from '../../../../tooling/website/example-sources.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url)),site=join(root,'website');
 const catalogue=JSON.parse(readFileSync(join(site,'gallery/catalogue.json'))),manifest=JSON.parse(readFileSync(join(site,'gallery/conversion-manifest.json')));
@@ -67,8 +68,12 @@ test('every gallery card has three looks of the same data, and no two of them ar
   assert.equal(new Set(files).size,3,p.id+' has three different pictures');
   // A card may show Sketch only if its picture really is sketched (the build also measures this; see tooling/website/sketch-effect.mjs).
   if(p.third==='sketch'){const shapes=svg=>(svg.match(/<(?:path|polygon|polyline|line|rect|circle|ellipse)\b[^>]*>/g)??[]).join('');assert.notEqual(shapes(files[2]),shapes(files[0]),p.id+' declares Sketch but draws the standard shapes');}
+  if(p.third==='sketch')assert.ok(svgWidth(files[2])<=SKETCH_MAX_WIDTH,p.id+' declares Sketch but its picture is too wide for the wobble to show at gallery size');
   for(const svg of files)assert.ok(svg.startsWith('<svg')||svg.includes('<svg'),p.id+' looks are SVG');
  }
+ // The home card says the third look is "sketched or in forest green", so both must really occur, and a card keeps only the look files it shows.
+ assert.deepEqual([...new Set(catalogue.profiles.map(p=>p.third))].sort(),['forest','sketch']);
+ for(const p of catalogue.profiles){const other=p.third==='sketch'?'forest':'sketch';assert.ok(!existsSync(join(site,p.svg.replace(/\.svg$/,'--'+other+'.svg'))),p.id+' has no stale '+other+' picture');}
  const page=readFileSync(join(site,'gallery/index.html'),'utf8');
  for(const p of catalogue.profiles)assert.ok(page.includes(p.svg.replace(/\.svg$/,'--night.svg')),p.id+' links its night look without JavaScript');
 });
