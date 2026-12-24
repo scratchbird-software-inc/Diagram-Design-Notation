@@ -1,0 +1,35 @@
+version ddn-next-1
+
+element "conf::n1" as "dataset"
+    with
+        id "conf::n1"
+        title "Customers"
+        data
+            columns
+                item
+                    id "id"
+                    label "Id"
+                item
+                    id "name"
+                    label "Name"
+            rows
+                item
+                    item "1"
+                    item "Ada"
+                item
+                    item "2"
+                    item "Grace"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "The same table with style.roughness 2: the wobble is twice as large"
+        selection
+            include
+                item
+                    id "conf::n1"
+        style
+            look "handdrawn"
+            roughness 2
+        background
+            color "#ffffff"

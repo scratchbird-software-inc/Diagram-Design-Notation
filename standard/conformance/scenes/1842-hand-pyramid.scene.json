@@ -1,0 +1,388 @@
+{
+ "case": "1842-hand-pyramid",
+ "title": "A pyramid of stacked polygons",
+ "rules": [
+  "rendering-handdrawn"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1236,
+    "height": 624
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1236,
+      "height": 624
+     },
+     "paint": {
+      "fill": "#ffffff",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / panels.pyramid@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A pyramid of stacked polygons",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#1f2933",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,594H1216",
+     "paint": {
+      "fill": "none",
+      "stroke": "#1f2933",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "panels.pyramid@1",
+       "x": 20,
+       "y": 612,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p1",
+   "layer": "content",
+   "bounds": {
+    "x": 256,
+    "y": 58,
+    "width": 448,
+    "height": 150
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M367.04,58.29C442.01,56.76 516.97,59.64 591.94,58.96C628.21,109.6 667.95,157.65 704.56,208.03C554.83,207.33 405.11,207.73 255.38,208.18C292.86,158.41 331.26,109.33 367.04,58.29Z",
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "#337DB7",
+      "stroke-width": 1.6,
+      "fill-opacity": 0.18,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M367.33,58.17C442.55,56.7 517.77,56.75 592.99,58.98C629.86,109.27 668.55,158.19 704.95,208.81C555.49,209.93 406.03,210.42 256.57,209.04C293.77,158.96 331.44,109.23 367.33,58.17Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#337DB7",
+      "stroke-width": 1.6,
+      "fill-opacity": 0.18,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Vision",
+       "x": 480,
+       "y": 138,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c1_1",
+   "layer": "content",
+   "bounds": {
+    "x": 722,
+    "y": 72,
+    "width": 240,
+    "height": 17
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Note 1: Text for the vision.",
+       "x": 722,
+       "y": 84,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p2",
+   "layer": "content",
+   "bounds": {
+    "x": 144,
+    "y": 218,
+    "width": 672,
+    "height": 150
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M257.03,217.2C405.64,218.14 554.25,217.4 702.86,217.3C740.2,268.25 778.43,318.52 817.46,368.2C592.5,368.62 367.55,367.43 142.6,367.92C181.06,317.92 217.47,266.38 257.03,217.2Z",
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "#34976E",
+      "stroke-width": 1.6,
+      "fill-opacity": 0.18,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M255.98,217.21C405.8,218.15 555.63,218.03 705.46,217.3C742.84,267.49 778.27,319.14 816.63,368.6C592.66,370 368.7,366.96 144.73,367.96C181.59,317.54 217.77,266.62 255.98,217.21Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#34976E",
+      "stroke-width": 1.6,
+      "fill-opacity": 0.18,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Strategy",
+       "x": 480,
+       "y": 298,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c2_1",
+   "layer": "content",
+   "bounds": {
+    "x": 834,
+    "y": 232,
+    "width": 240,
+    "height": 17
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Note 2: Text for the strategy.",
+       "x": 834,
+       "y": 244,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::p3",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 378,
+    "width": 896,
+    "height": 150
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M145.29,376.74C368.89,377.02 592.48,375.68 816.07,377.07C852.2,427.98 890.49,477.29 928.2,527.03C629.69,526.88 331.19,526.46 32.69,527.46C68.63,476.03 108.33,427.41 145.29,376.74Z",
+     "paint": {
+      "fill": "#AC6538",
+      "stroke": "#AC6538",
+      "stroke-width": 1.6,
+      "fill-opacity": 0.18,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M142.86,378.19C367.41,376.91 591.97,379 816.52,376.83C854.45,427.07 891.27,478.15 928.95,528.58C630.41,528.73 331.86,526.99 33.31,528.35C69.95,478.38 105.78,427.82 142.86,378.19Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#AC6538",
+      "stroke-width": 1.6,
+      "fill-opacity": 0.18,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Tactics",
+       "x": 480,
+       "y": 458,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 14,
+        "fill": "#1f2933",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "conf::c3_1",
+   "layer": "content",
+   "bounds": {
+    "x": 946,
+    "y": 392,
+    "width": 240,
+    "height": 17
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Note 3: Text for the tactics.",
+       "x": 946,
+       "y": 404,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

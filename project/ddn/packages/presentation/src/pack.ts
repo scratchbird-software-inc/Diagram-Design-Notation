@@ -2,7 +2,7 @@ import type { Json, Pack, ProjectionDefinition, ProjectionInput, Ref } from '@dd
 import { completeProfileIds, getProfile } from '../../profiles/src/index.js';
 import { resolveProperties } from '../../defaults/src/index.js';
 import { fingerprint } from '../../execution/src/index.js';
-import { projectSnapshot } from './project.js';
+import { projectSnapshot, loadHanddrawn } from './project.js';
 import { records, object, refKey } from './model.js';
 /** Portable projection registrations; the browser remains responsible for measurement. */
 export function createCompletePresentationPack(): Pack {
@@ -41,7 +41,7 @@ export function createCompletePresentationPack(): Pack {
                 throw Error('Projection measurement evidence is stale or belongs to another model');
             await context.checkpoint(records(input.snapshot).length);
             const measurements = object(metrics.measurements);
-            const projection = projectSnapshot(input.snapshot, {
+            const project = () => projectSnapshot(input.snapshot, {
                 profiles: completeProfileIds.filter(profile => getProfile(profile)!.projection === id),
                 resolve: (target, options) => resolveInput(input, target, options),
                 measure(text, size, fontKey, weight = 400) {
@@ -54,6 +54,8 @@ export function createCompletePresentationPack(): Pack {
                 },
                 ...(input.scope.kind === 'view' ? { onlyView: input.scope.target } : {}),
             });
+            let projection = project();
+            if (projection.needsSketch) { await loadHanddrawn(); projection = project(); }
             const targets = new Set<string>();
             if (input.scope.kind === 'item')
                 targets.add(refKey(input.scope.target));

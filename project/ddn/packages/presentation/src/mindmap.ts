@@ -4,7 +4,7 @@ import { isMindmapTopic, mindmapKey, mindmapRelationKind } from '../../profiles/
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { array, object, pathValue, str, num, refKey, type LocatedRecord, type DataRecord } from './model.js';
 import { endEntry, endpoint, center, changed, finiteBounds, cubicPoints, routeIntersects, decorateEdge, styled } from './graph-common.js';
-import { path, sketchPrimitive, type Point } from './graph-glyphs.js';
+import { path, type Point } from './graph-glyphs.js';
 
 const topicBounds = (entry: ProjectedRecord): Bounds => entry.item.hitTargets.find(hit => refKey(hit.target) === refKey(entry.definition.ref))?.bounds ?? entry.item.bounds;
 type Connection = { edge: ProjectedRecord; from: ProjectedRecord | undefined; to: ProjectedRecord | undefined; internal: boolean; a?: Point; b?: Point };
@@ -125,7 +125,7 @@ export function mindmapEdges(edges: readonly ProjectedRecord[], nodes: readonly 
         const defaults = roleDescriptor('assoc', 'relation')?.render ?? {}, stroke = str(styled(edge, 'stroke.color', defaults.colour), '#475569'), weight = num(styled(edge, 'stroke.weight', styled(edge, 'stroke.width', defaults.width)), 1.5);
         const dash = styled(edge, 'stroke.dash', defaults.pattern ?? ''), pattern = Array.isArray(dash) ? dash.join(' ') : dash === 'dotted' ? '2 3' : dash === 'dashed' ? '6 4' : typeof dash === 'string' && dash !== 'solid' ? dash : undefined;
         const line = path(`M${a[0]},${a[1]}C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${b[0]},${b[1]}`, 'none', stroke, weight, pattern);
-        const primitives: Primitive[] = [str(styled(edge, 'style.look', pathValue(viewProperties, 'style.look'))) === 'handdrawn' ? sketchPrimitive(line, num(pathValue(edge.effective, 'style.seed'), 42), num(pathValue(edge.effective, 'style.roughness'), 1)) : line];
+        const primitives: Primitive[] = [line];
         output.set(edge, changed(edge, finiteBounds([Math.min(...points.map(p => p[0])), Math.min(...points.map(p => p[1]))], [Math.max(...points.map(p => p[0])), Math.max(...points.map(p => p[1]))], 8), primitives, 'Mind-map branch'));
     }
     return connections.map(connection => output.get(connection.edge)!);

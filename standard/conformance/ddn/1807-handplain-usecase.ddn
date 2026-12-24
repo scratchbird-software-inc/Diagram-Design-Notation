@@ -1,0 +1,153 @@
+version ddn-next-1
+
+element "conf::a" as "uml.actor"
+    with
+        id "conf::a"
+        title "Customer"
+
+element "conf::u1" as "uml.usecase"
+    with
+        id "conf::u1"
+        title "Place order"
+
+element "conf::u2" as "uml.usecase"
+    with
+        id "conf::u2"
+        title "Pay"
+
+element "conf::d" as "flow.decision"
+    with
+        id "conf::d"
+        title "Paid?"
+
+element "conf::p" as "dfd.process"
+    with
+        id "conf::p"
+        title "Ship"
+
+relation "conf::r1" as "flow"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::u1"
+
+relation "conf::r2" as "flow"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::u2"
+
+relation "conf::r3" as "flow"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::u1"
+            item
+                definition
+                    id "conf::d"
+
+relation "conf::r4" as "flow"
+    with
+        id "conf::r4"
+        title "yes"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::p"
+
+view "view" as "ddn@1"
+    with
+        id "view"
+        title "A graph with ellipse nodes and connectors: the connectors end where they end in the plain drawing"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::u1"
+                item
+                    id "conf::u2"
+                item
+                    id "conf::d"
+                item
+                    id "conf::p"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+        background
+            color "#ffffff"
+
+    use "conf::a" named "appearance:a"
+        with
+            id "appearance:a"
+            position
+                x 0
+                y 40
+            pinned true
+            size
+                width 90
+                height 110
+
+    use "conf::u1" named "appearance:u1"
+        with
+            id "appearance:u1"
+            position
+                x 220
+                y 0
+            pinned true
+            size
+                width 160
+                height 80
+
+    use "conf::u2" named "appearance:u2"
+        with
+            id "appearance:u2"
+            position
+                x 220
+                y 140
+            pinned true
+            size
+                width 160
+                height 80
+
+    use "conf::d" named "appearance:d"
+        with
+            id "appearance:d"
+            position
+                x 480
+                y 60
+            pinned true
+            size
+                width 100
+                height 90
+
+    use "conf::p" named "appearance:p"
+        with
+            id "appearance:p"
+            position
+                x 680
+                y 60
+            pinned true
+            size
+                width 120
+                height 90

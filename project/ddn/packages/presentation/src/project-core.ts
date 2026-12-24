@@ -10,6 +10,7 @@ import { recordTableData } from './records.js';
 import { projectNativeGraph } from './graph-native.js';
 import { availableProjectionProfiles, graphProjector, dataProjector, isGraphProfile, isDataProfile } from './adapters.js';
 export { availableProjectionProfiles } from './adapters.js';
+export { loadHanddrawn } from './sketch-scene.js';
 import { roleDescriptor, getProfile, knownSelectionKey, supportsContinuations } from '../../profiles/src/core.js';
 import { ruleItems, connectorsBetween, showsNoConnectors, continuationConnectors } from '../../profiles/src/selection.js';
 import { decorateEdge } from './graph-common.js';
@@ -23,6 +24,7 @@ import { publicationPageSize } from './publication.js';
 import { prepareRelationPresentation, relationPresentation, relationLegendVisible } from './relation-presentation.js';
 import { edgeLabel } from './graph-common.js';
 import { highContrast, darkSurfaces } from './vision-aids.js';
+import { sketchEntries, viewLook, type Look } from './sketch-scene.js';
 import { themeInfo } from '../../defaults/src/index.js';
 export interface Resolved {
     readonly values: Record<string, Json>;
@@ -64,6 +66,8 @@ export interface Projection {
     readonly bounds: Bounds;
     readonly coverage: Coverage;
     readonly diagnostics: readonly Diagnostic[];
+    /** True when a view asks for the hand-drawn look and its drawing is not loaded yet: call `loadHanddrawn()`, then project again. */
+    readonly needsSketch?: true;
 }
 export interface ProjectionOptions {
     readonly resolve: Resolve;
@@ -183,6 +187,7 @@ function recordTablePrimitives(columns: readonly TableColumn[], rows: readonly u
 export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOptions): Projection {
     const all = records(snapshot), views = all.filter(r => r.owner === 'view' && (!options.onlyView || refKey(r.ref) === refKey(options.onlyView)) && (!options.profiles || options.profiles.includes(str(r.record.profile))));
     const entries: ProjectedRecord[] = [];
+    const looks = new Map<string, Look>();
     const diagnostics: Diagnostic[] = [];
     const unavailable: string[] = [];
     const measure = options.measure ?? ((s, size) => s.length * size * .58);
@@ -202,6 +207,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
         ).map(p => [p.path, p.value]));
         const effectiveView = withPreview(withPreview(withPreview(vr.values as DataRecord, placedPaper), options.preview), options.viewState?.[refKey(view.ref)]);
         const surface = fixedViewSurface(effectiveView);
+        looks.set(refKey(view.ref), viewLook(effectiveView));
         const vp = object(pv.position);
         const vs = object(pv.size);
         const fixedWidth = typeof pathValue(placement?.record,'size.width')==='number' || pr?.properties.some(p=>p.path==='size.width'&&!p.origin.startsWith('standard:'));
@@ -680,10 +686,16 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
     });
     // Vision aids: high-contrast themes thicken lines, recolour chart series and add dash styles and hatching.
     const aided = painted.map(entry => highContrast(darkSurfaces(entry)));
+    // The hand-drawn look redraws the finished scene once, in the outermost projection (a nested one is redrawn with its parent).
+    // A view drawn inside a panel of the projected view (not itself one of the views of this scene) takes that view's look when it sets none of its own, and its items are numbered with that view's.
+    const outerLook = views.length === 1 ? looks.get(refKey(views[0]!.ref)) : undefined;
+    const inheritedLook = (own: Look): Look => (own.look && own.look !== 'classic') || !outerLook ? own : outerLook;
+    const sketch = options.deferOpacity ? { entries: aided, pending: false } : sketchEntries(aided, view => looks.get(refKey(view.ref)) ?? inheritedLook(viewLook(options.resolve(view.ref).values)), view => outerLook && !looks.has(refKey(view.ref)) ? refKey(views[0]!.ref) : refKey(view.ref));
+    const sketched = sketch.entries;
     // Item 1.18: connector motion (flow/pulse) rides on the finished route.
-    const moving = aided.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined
+    const moving = sketched.map(entry => entry.item.layer === 'relations' && entry.definition && object(entry.definition.record.properties).motion !== undefined
         ? { ...entry, item: { ...entry.item, primitives: withMotion(entry.item.primitives, entry.definition.record.properties as Json | undefined) } } : entry);
-    return { items: moving.map(e => e.item), entries: moving, views, bounds: unionBounds(moving.map(e => e.item.bounds)), coverage: { ...snapshot.coverage, complete: snapshot.coverage.complete && !unavailable.length, unavailable: [...snapshot.coverage.unavailable, ...unavailable] }, diagnostics };
+    return { items: moving.map(e => e.item), entries: moving, views, bounds: unionBounds(moving.map(e => e.item.bounds)), coverage: { ...snapshot.coverage, complete: snapshot.coverage.complete && !unavailable.length, unavailable: [...snapshot.coverage.unavailable, ...unavailable] }, diagnostics, ...(sketch.pending ? { needsSketch: true } : {}) };
 }
 
 /**

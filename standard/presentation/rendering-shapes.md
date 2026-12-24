@@ -14,7 +14,7 @@ width (standard 1.5), and the profile. It returns primitives, in the order they 
 
 - a graph profile draws an element with it (the profile then adds compartments, labels and marks: later parts);
 - the native card (`ddn@1` and its kin) calls it for the roles whose name starts with `flow.`, `state.`, `uml.` or `dfd.`
-  (except a hand-drawn `flow.process`), and draws every other role as a card, `activity` or `note` (part 2);
+  (a hand-drawn `flow.process` too: the hand-drawn look redraws the finished shape, see `rendering-handdrawn.md`), and draws every other role as a card, `activity` or `note` (part 2);
 - the role catalogue draws every role with it, in a box of 150 by 90 (80 by 80 for the round roles).
 
 The role contracts give each role its colour (`fill`, `stroke`); the shape function never chooses a colour.

@@ -197,7 +197,7 @@ function check(slug) {
     
     return m;
 }
-const slugs = cases.filter(c => c.profile === 'prov.record@1').map(c => c.slug);
+const slugs = cases.filter(c => c.profile === 'prov.record@1' && !c.slug.startsWith('hand')).map(c => c.slug);
 
 test('the worked example (prov-worked): band, rows, boxes, markers, lines with filled heads, badges, key, table and caption follow the chapter', () => {
     const m = check('prov-worked'), s = flat('prov-worked');
