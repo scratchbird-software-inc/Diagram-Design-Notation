@@ -187,6 +187,8 @@ interface example without weakening arbitrary port ownership rules.
 
 ### Private website integration evidence
 
+*Dated record (October 2026). The counts here are not current: the gallery catalogue now covers all 220 profiles (see `website/gallery/catalogue.json`).*
+
 The maintained review website is `website/`. Its 163 converted example
 entries preserve 466 original views across all 151 profiles and seven variation
 sheets. Current-runtime captures, local source payloads and complete standalone

@@ -4,7 +4,7 @@ The DDN viewer, visual designer and verifier are proof-of-concept tools. They sh
 notation working and are not the only way to use it. They are free, open-source software
 for general public use under the
 [GNU General Public License version 2 or later](LICENSE) (`GPL-2.0-or-later`).
-The DDN notation itself (everything in `standard/`) is under the PostgreSQL License.
+Only the DDN notation and its documentation (everything in `standard/`) are under the PostgreSQL License.
 DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). The viewer,
 visual designer and verifier run without a Weaver account or subscription.
 [Weaver](https://scratchbird.ca/weaver) is the separate commercial platform.
@@ -16,7 +16,7 @@ The complete edition implements all **220 adopted bounded profiles**, with metho
 
 ## Run locally
 
-From the repository root, after the pinned toolchain bootstrap:
+From the repository root, after the pinned toolchain bootstrap (full notes: [BUILDING.md](../../docs/DDN/BUILDING.md)):
 
 ```sh
 bash tooling/run.sh build:ddn
@@ -35,6 +35,8 @@ The `modular/` directory contains `viewer.html`, `designer.html` and `verifier.h
 The shells include examples and a local file picker for DDN, included files, stylesheets and image assets. They do not fetch missing files or send data to a service. The viewer source pane is read-only. The designer provides method/profile selection, filtered palettes, eligible-item reuse, connection editing, schema-driven profile/projection controls, typed datasets, workarea settings, draft/column editing, lifecycle actions, undo/redo and source downloads. Saving returns artifacts; it does not claim successful browser persistence.
 
 Choose **File → New diagram…** in the designer to clear the source, workarea, supplied files/assets and undo history, then pick a diagram method/type and name. **Create diagram** starts a fresh editable view; cancelling leaves an empty document. Download work you want to keep before starting over. Native offers its four profiles; complete and modular editions offer all 220, with modular families loaded on demand.
+
+The interface is English plus 16 translations (17 entries in all). Translations are optional packs in `assets/languages/`, loaded only when chosen, and every one is still a draft until a person reviews it.
 
 The designer starts without an assumed diagram type. Choose **Choose diagram type…**, select a method preview, then a diagram-type preview, and name the view. Use **All diagram methods** to go back, or search the type previews within a method. Creating it applies that profile’s inherited defaults and opens its matching element palette; charts and tables offer their data and projection controls. **File → Open a sample…** offers small starters and the website gallery. Source diagnostics appear below the editor. The source text is live both ways: valid text applies to the diagram after a short pause (Ctrl+Enter applies at once), invalid text shows its diagnostics and leaves the diagram unchanged, and diagram edits rewrite the text. **Copy source** copies it. Ctrl+S downloads the current source, including unapplied text. Edits and supplied local assets are also kept in browser storage when available; the next visit offers Restore or Discard. New, sample loading and file drops confirm before replacing unsaved work. Download copies you want to retain outside browser storage.
 
@@ -73,6 +75,8 @@ offline; system defaults remain unchanged when the pack is omitted.
 *Superseded 2026-12-04 (owner, designer plan D2):* the tools no longer offer an interface theme choice, UI colours, pop-out windows, command search or What's new. A host page may still choose the tools' look with the `theme` URL parameter.
 
 ## Embed the modules
+
+The short route is the guide [Put a diagram on your page](../../website/guide/embed.html) and the runnable [examples/embed](../../examples/embed/README.md). The converter is a single file for Node 18 or newer and reads seven formats (Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML, draw.io). What follows is the detail.
 
 The build also produces `ddn-viewer.js`, `ddn-visual-designer.js`, `ddn-verifier.js` and their shared `modules/` tree. Keep that directory structure. ESM loading follows the host's ordinary policy; the HTML files provide direct-from-disk use.
 
@@ -125,14 +129,8 @@ const sources = DDN.createSourceSet(text); // { entry: 'main.ddn', files: [...] 
 | `designer` | Editing controls using the shared viewer and command service |
 | `verifier`, `standalone` | Staged verification and offline application shells |
 
-Maintained tests live in `project/tests/ddn`:
+Maintained tests live in `project/tests/ddn`. The commands to run them are in [BUILDING.md](../../docs/DDN/BUILDING.md).
 
-```sh
-bash tooling/run.sh test:ddn
-node tooling/browser/bootstrap.mjs       # install pinned browser tools once
-bash tooling/run.sh test:ddn:browser
-```
-
-Generated output, dependencies, browser profiles and reports stay under `.work`. No Weaver package enters the standalone build. Package `private` flags prevent accidental package-registry publication from this checkout; they do not restrict the GPL licence of these tools. The surrounding Weaver repository remains private, with commercial implementation kept outside the DDN tree.
+Generated output, dependencies, browser profiles and reports stay under `.work`. No Weaver package enters the standalone build. Package `private` flags prevent accidental package-registry publication from this checkout; they do not restrict the GPL licence of these tools.
 
 See [implementation status and qualification limits](../../docs/DDN/IMPLEMENTATION.md). The bounded contracts do not imply full UML/BPMN/SysML execution or external certification. Browser/OS, accessibility and performance release qualification remain separately tracked.
