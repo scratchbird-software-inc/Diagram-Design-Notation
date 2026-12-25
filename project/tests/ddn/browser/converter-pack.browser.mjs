@@ -1,17 +1,20 @@
 // Converters live outside the viewer and designer: an optional pack, a command-line tool and a standalone page.
 // (Runs with the browser suites, after the distribution is built: it reads the built pack and tool.)
-import test from 'node:test';
+import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {deflateRawSync} from 'node:zlib';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const distribution = process.env.DDN_DDN_DISTRIBUTION ?? join(root, '.work/builds/ddn-distribution');
 const cli = join(distribution, 'ddn-convert.mjs');
 const run = (args, input) => spawnSync(process.execPath, [cli, ...args], {input, encoding: 'utf8'});
 const build = process.env.DDN_BUILD_ROOT || join(root, '.work/builds/ddn');
 const {fromMermaid} = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+const work = process.env.DDN_BUILD_WORKAREA ?? join(root, '.work');
+const {chromium} = await import(pathToFileURL(join(process.env.DDN_PLAYWRIGHT_ROOT ?? join(work, 'tools/browser/node_modules/playwright'), 'index.mjs')).href);
 const PIE = 'pie title Pets\n    "Dogs" : 5\n    "Cats" : 3\n';
 
 test('the loader is tiny and carries no converter; the converters are in the pack beside it', () => {
@@ -135,4 +138,60 @@ test('the command-line tool exits 1 when nothing converts, 2 when misused, and l
     assert.equal(run([]).status, 2); assert.equal(run(['nonsense', 'x']).status, 2);
     const list = run(['--list']);
     assert.equal(list.status, 0); for (const word of ['flowchart', 'gantt', 'C4Deployment', 'architecture-beta']) assert.ok(list.stdout.includes(word), word);
+});
+
+// ---- The DDN global: all seven converters, loaded from the pack on first use, in every edition's designer page.
+const NOTATIONS = {
+    fromMermaid: {text: PIE},
+    fromDot: {text: 'digraph g { rankdir=LR; a -> b [label="x"]; b -> c; }'},
+    fromPlantUml: {text: '@startuml\nAlice -> Bob : hi\n@enduml\n@startuml\nclass X\n@enduml\n', options: {diagram: 2}},
+    fromStructurizr: {text: 'workspace {\n model { u = person "User"\n s = softwareSystem "Shop" { w = container "Web" }\n u -> w "browses" }\n views { systemContext s "ctx" { include * }\n container s "cont" { include * } }\n}\n', options: {view: 'cont'}},
+    fromBpmn: {text: '<?xml version="1.0"?>\n<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="d">\n <process id="p1"><startEvent id="s"/><endEvent id="e"/><sequenceFlow id="f" sourceRef="s" targetRef="e"/></process>\n <process id="p2"><startEvent id="s2"/><task id="t" name="Do it"/><endEvent id="e2"/><sequenceFlow id="g" sourceRef="s2" targetRef="t"/><sequenceFlow id="h" sourceRef="t" targetRef="e2"/></process>\n</definitions>\n', options: {diagram: 'p2'}},
+    fromGraphMl: {text: '<?xml version="1.0"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n <graph id="G" edgedefault="directed"><node id="a"/><node id="b"/><edge source="a" target="b"/></graph>\n <graph id="H" edgedefault="undirected"><node id="x"/><node id="y"/><edge source="x" target="y"/></graph>\n</graphml>\n', options: {graph: 'H'}},
+    fromDrawio: {text: (() => {
+        const model = '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="a" value="Browser" vertex="1" parent="1"><mxGeometry x="40" y="40" width="120" height="60" as="geometry"/></mxCell><mxCell id="b" value="Server" vertex="1" parent="1"><mxGeometry x="240" y="40" width="120" height="60" as="geometry"/></mxCell><mxCell id="e" value="HTTP" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel>';
+        return `<mxfile><diagram id="p1" name="Overview">${model}</diagram><diagram id="p2" name="Packed">${deflateRawSync(Buffer.from(encodeURIComponent(model))).toString('base64')}</diagram></mxfile>`;
+    })(), options: {diagram: 'Packed'}},
+};
+let browser;
+before(async () => {browser = await chromium.launch({headless: true});});
+after(async () => {await browser?.close();});
+const pages = [['modular designer', 'modular/designer.html'], ['native designer', 'ddn-visual-designer.html'], ['complete designer', 'complete/ddn-visual-designer.html']];
+
+for (const [label, file] of pages) {
+    test('the ' + label + ' page puts all seven converters on the DDN global, and each gives what the package gives', async () => {
+        const context = await browser.newContext(), page = await context.newPage(), errors = [], network = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await context.route(/^https?:\/\//, route => {network.push(route.request().url()); return route.abort();});
+        try {
+            await page.goto(pathToFileURL(join(distribution, file)).href);
+            await page.waitForFunction(() => typeof DDN === 'object' && typeof DDN.verifyText === 'function');
+            assert.deepEqual(await page.evaluate(names => names.map(name => typeof DDN[name]), Object.keys(NOTATIONS)), Object.keys(NOTATIONS).map(() => 'function'));
+            const library = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+            for (const [name, {text, options}] of Object.entries(NOTATIONS)) {
+                const got = await page.evaluate(([name, text, options]) => { const promise = DDN[name](text, options); return promise instanceof Promise ? promise : 'not a promise'; }, [name, text, options]);
+                const expected = options ? library[name](text, options) : library[name](text);
+                assert.ok(expected.ddn.length > 0, name + ' fixture converts');
+                assert.deepEqual(got, JSON.parse(JSON.stringify(expected)), name);
+            }
+            // The pack is optional: without it every converter resolves with the same explanation and nothing is thrown.
+            await page.evaluate(() => { delete globalThis.DDN_LOAD_CONVERTER; });
+            for (const [name, {text, options}] of Object.entries(NOTATIONS)) {
+                const got = await page.evaluate(([name, text, options]) => DDN[name](text, options), [name, text, options]);
+                assert.deepEqual(got, {ddn: '', diagram: '', report: [{line: 0, kind: 'unsupported', message: 'The converter pack (ddn-convert.js) was not found beside this page, so nothing was converted.'}]}, name);
+            }
+        } finally { await context.close(); }
+        assert.deepEqual(errors, []); assert.deepEqual(network, []);
+    });
+}
+
+test('the viewer and verifier pages keep the converters out of the DDN global', async () => {
+    for (const file of ['ddn-viewer.html', 'ddn-verifier.html', 'modular/viewer.html', 'modular/verifier.html', 'complete/ddn-viewer.html']) {
+        const context = await browser.newContext(), page = await context.newPage();
+        try {
+            await page.goto(pathToFileURL(join(distribution, file)).href);
+            await page.waitForFunction(() => typeof DDN === 'object' && typeof DDN.verifyText === 'function');
+            assert.deepEqual(await page.evaluate(() => Object.keys(DDN).filter(name => name.startsWith('from'))), [], file);
+        } finally { await context.close(); }
+    }
 });

@@ -1,4 +1,4 @@
-// Item 1.10: the short way to check DDN text. createSourceSet builds a source set from one text or from file
+// The short way to check DDN text. createSourceSet builds a source set from one text or from file
 // names mapped to texts; verifyText verifies it in one call with the usual defaults.
 import type { FileId, SourceSet, VerificationReport, Verifier, VerifyOptions } from '../../types/src/core.js';
 

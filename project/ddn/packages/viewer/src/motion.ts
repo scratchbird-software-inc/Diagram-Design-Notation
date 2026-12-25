@@ -1,4 +1,4 @@
-// Item 1.18 step 3: SMIL for connector motion. Deterministic: the markers of a stream are spread along
+// SMIL for connector motion. Deterministic: the markers of a stream are spread along
 // the route at time 0 by negative begin offsets, so a paused or exported first frame is always the same.
 import type { Json } from '@ddn/types';
 

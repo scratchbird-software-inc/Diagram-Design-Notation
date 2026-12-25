@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, copyFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join, relative } from 'node:path';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
@@ -89,6 +89,10 @@ const modularManifest = buildModularDistribution({ built, ts, destination: modul
 buildFontPack(modular);
 buildLanguagePack(modular);
 buildConverterPack(modular, { built, ts });
+// Types for the browser globals: the hand-written ddn.d.ts and the three standard declaration files it imports, so the folder stands alone.
+copyFileSync(join(root, 'project/ddn/packages/standalone/ddn.d.ts'), outputPath(join(modular, 'ddn.d.ts')));
+mkdirSync(outputPath(join(modular, 'ddn-types')), { recursive: true });
+for (const name of ['core.d.ts', 'scene.d.ts', 'browser.d.ts']) copyFileSync(join(root, 'standard/utilities/contracts', name), outputPath(join(modular, 'ddn-types', name)));
 for (const mode of ['viewer', 'designer', 'verifier']) {
     const file = join(modular, mode + '.html');
     writeFileSync(file, readFileSync(file, 'utf8').replace('</head>', (mode === 'verifier' ? '' : '<script src="ddn-fonts.js"></script>') + '<script src="ddn-languages.js"></script>' + (mode === 'designer' ? '<script src="ddn-convert.js"></script>' : '') + '</head>'));

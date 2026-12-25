@@ -46,9 +46,21 @@ Load `ddn-loader.js` without a `data-entry` attribute, select an API entry:
 
 You do not need to call `DDN_LOADER.prepareEntry('worker')` first: opening a document prepares the worker itself (call it only to load the worker early).
 
-`api:designer` additionally exports `createDesigner` and `createCommandService`; supply the established authority provider when adding editing. `api:verifier` exports `createVerifier` and options factories without viewer/designer dependencies. All three `api:*` modules also export `createSourceSet` and `verifyText`; in the modular editions `verifyText` uses the profiles loaded so far, loading the ones the text needs. `viewer`, `designer` and `verifier` entry names mount the application shell. Source/model preflight identifies required profiles; the loader chooses only filenames from its trusted distribution manifest. DDN source cannot name executable modules or URLs.
+`api:designer` additionally exports `createDesigner`, `createCommandService` and the seven converters (`fromMermaid`, `fromDot`, `fromPlantUml`, `fromStructurizr`, `fromBpmn`, `fromGraphMl`, `fromDrawio`; each loads the converter pack the first time it is used and, if the pack is missing, answers with an explanation instead of an error); supply the established authority provider when adding editing. `api:verifier` exports `createVerifier` and options factories without viewer/designer dependencies. All three `api:*` modules also export `createSourceSet` and `verifyText`; in the modular editions `verifyText` uses the profiles loaded so far, loading the ones the text needs. `viewer`, `designer` and `verifier` entry names mount the application shell. Source/model preflight identifies required profiles; the loader chooses only filenames from its trusted distribution manifest. DDN source cannot name executable modules or URLs.
 
 For manually composed ESM applications, use `@ddn/runtime/native`, `@ddn/profiles/native`, `@ddn/viewer/native` and `@ddn/presentation/native`. Load a trusted `@ddn/profiles/families/<family>` entry for catalogue/rules, install its pack from `@ddn/profiles/families` into the runtime, then invoke the matching `@ddn/presentation/families/<family>` installer if rendering is required. These low-level imports do not perform IO. Complete convenience entry points retain eager complete capability.
+
+## API stability
+
+Every name in the browser API carries one of three words in its comment (`@stable`, `@experimental` or `@internal`). The declarations are in `browser.d.ts` and `core.d.ts` under `standard/utilities/contracts`. The ZIP also holds `ddn.d.ts`, with the types for the `DDN_LOADER` and `DDN` globals. It imports three declaration files from the `ddn-types` folder beside it. Keep that folder with it.
+
+| Word | What it means |
+| --- | --- |
+| `@stable` | Kept working across 1.x. A change that could break a page is announced in `CHANGELOG.md` first. |
+| `@experimental` | May change in any release, with or without notice. Use it, but check each release. |
+| `@internal` | Not for use. It can change or go away at any time. |
+
+Today these are `@stable`: `createViewer`, `createRuntime`, `createBrowserRuntimeOptions`, `createSourceSet`, `verifyText`, `DDN_LOADER.loadEntry` and the viewer's `open`. The designer, the authority provider it needs, the command service and the converters are `@experimental`. The viewer handle, the font and dialog helpers and the loader's `worker` are `@internal`. The old interface-theme functions are `@deprecated`: the tools no longer offer a theme choice, so do not build on them. A word on a single name wins over the word on the file.
 
 ## Workers, failures and deployment
 
