@@ -5,8 +5,8 @@ Converters from other diagram notations into DDN.
 **Converters are standalone.** They are not part of the viewer or the designer. They are used in three ways:
 - **The converter page,** `ddn-converter.html`: a tool of its own. Paste or open a diagram, press Convert, copy or
   download the DDN, and read the report.
-- **The command line,** `ddn-convert.mjs`, which needs only Node (Mermaid, Graphviz DOT and PlantUML; `--diagram N` picks a PlantUML diagram): `node ddn-convert.mjs mermaid diagram.mmd > diagram.ddn`, or `node ddn-convert.mjs dot graph.gv > graph.ddn`.
-  The report goes to standard error. Exit status: 0 converted, 1 nothing converted, 2 bad use. `--list` shows the notations and Mermaid types.
+- **The command line,** `ddn-convert.mjs`, which needs only Node 18 or newer (Mermaid, Graphviz DOT, PlantUML, Structurizr DSL, BPMN 2.0 XML, GraphML and draw.io: `mermaid`, `dot`, `plantuml`, `structurizr`, `bpmn`, `graphml`, `drawio`; `--diagram N`, `--view` and `--graph` pick one part of a file): `node ddn-convert.mjs mermaid diagram.mmd > diagram.ddn`, or `node ddn-convert.mjs dot graph.gv > graph.ddn`.
+  The report goes to standard error. The format can be left out when the file ends in `.mmd`, `.mermaid`, `.gv`, `.dot`, `.puml`, `.plantuml`, `.dsl`, `.bpmn`, `.graphml` or `.drawio`. Exit status: 0 converted, 1 nothing converted, 2 bad use (including an unknown option), 3 a file could not be read or written. `--help` and `--version` print and exit 0. `--list` shows the notations and Mermaid types.
 - **As an optional pack** (`ddn-convert.js` and `convert/pack.js`) that a page can load. The designer's *File › Import
   from Mermaid…* and `DDN.fromMermaid(text)` use it when it sits beside the designer page, and say so when it does not.
   `DDN.fromMermaid` is asynchronous because it loads the pack on first use.

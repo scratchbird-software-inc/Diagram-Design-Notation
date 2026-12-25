@@ -36,6 +36,12 @@ jobs:
         run: bash tooling/run.sh build:ddn:website
       - name: Real-browser utility suites
         run: bash tooling/run.sh test:ddn:browser
+      - name: Keep the built converter command line for the Node version check
+        uses: actions/upload-artifact@v4
+        with:
+          name: ddn-convert-cli
+          path: .work/builds/ddn-distribution/ddn-convert.mjs
+          retention-days: 7
       - name: Website suites
         if: ${{ !cancelled() && steps.website_build.outcome == 'success' }}
         run: bash tooling/run.sh test:ddn:website
@@ -56,3 +62,38 @@ jobs:
           name: ddn-wiki
           path: .work/builds/wiki
           retention-days: 7
+  converter-node:
+    # The converter command line promises Node 18 or newer. The build runs once, above, on the pinned Node;
+    # here the built file is only run, on the oldest and a middle supported Node.
+    needs: standalone
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20']
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ddn-convert-cli
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Convert a small file
+        run: |
+          node --version
+          printf 'pie title Pets\n    "Dogs" : 5\n    "Cats" : 3\n' > pets.mmd
+          node ddn-convert.mjs pets.mmd --quiet > pets.ddn
+          test -s pets.ddn
+          node ddn-convert.mjs mermaid pets.mmd --quiet | cmp - pets.ddn
+          printf 'digraph g { a -> b; }\n' > g.gv
+          node ddn-convert.mjs g.gv --quiet | grep -q .
+      - name: Help, version and error codes
+        run: |
+          node ddn-convert.mjs --help | grep -q 'Node 18 or newer'
+          node ddn-convert.mjs --version | grep -q '^ddn-convert '
+          node ddn-convert.mjs --list | grep -q 'Notations:'
+          code=0; node ddn-convert.mjs mermaid missing.mmd 2> err.txt || code=$?
+          test "$code" = 3
+          grep -q 'cannot read missing.mmd' err.txt
+          code=0; node ddn-convert.mjs mermaid pets.mmd --nonsense 2> /dev/null || code=$?
+          test "$code" = 2

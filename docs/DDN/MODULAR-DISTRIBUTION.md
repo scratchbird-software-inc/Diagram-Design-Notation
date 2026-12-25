@@ -14,7 +14,7 @@ The [download page](../../website/download/index.html) includes the modular ZIP.
 
 The shared foundation contains the language, model, structural schema, default resolution and native verification. Native presentation adds cards, tables, native graph layout, navigation and capture. Designer commands and controls are a separate dependency. The verifier loads no diagram renderers.
 
-The 183 optional profiles are divided into 19 packs: graphs (process, UML, ERD, architecture, systems, specialist), charts (standard, statistics, hierarchy, relationships, density/calendar), surfaces (matrices, panels, canvases, timeline, decisions), and geography (choropleth, symbols, outline). Four native profiles bring the total to 164. Each pack has independent catalogue and verification entries and an optional rendering registration. Related packs can share rendering algorithms. The four broad family aliases remain convenience entries that load all their smaller packs.
+The 216 optional profiles are divided into 19 packs: graphs (process, UML, ERD, architecture, systems, specialist), charts (standard, statistics, hierarchy, relationships, density/calendar), surfaces (matrices, panels, canvases, timeline, decisions), and geography (choropleth, symbols, outline). Four native profiles bring the total to 220. Each pack has independent catalogue and verification entries and an optional rendering registration. Related packs can share rendering algorithms. The four broad family aliases remain convenience entries that load all their smaller packs.
 
 The lightweight profile index is available at bootstrap. The full structural schema and native catalogue are loaded before the first source/model operation, then reused across utilities. Recognition of a profile does **not** install its semantic rules. Missing capabilities remain unsupported/incomplete, and failed pack loads are reported explicitly. The schema generator verifies exact equivalence with the canonical codex; normal ESM and single-file builds retain eager data.
 
@@ -43,6 +43,8 @@ Load `ddn-loader.js` without a `data-entry` attribute, select an API entry:
 })().catch(error => console.error(error));
 </script>
 ```
+
+You do not need to call `DDN_LOADER.prepareEntry('worker')` first: opening a document prepares the worker itself (call it only to load the worker early).
 
 `api:designer` additionally exports `createDesigner` and `createCommandService`; supply the established authority provider when adding editing. `api:verifier` exports `createVerifier` and options factories without viewer/designer dependencies. All three `api:*` modules also export `createSourceSet` and `verifyText`; in the modular editions `verifyText` uses the profiles loaded so far, loading the ones the text needs. `viewer`, `designer` and `verifier` entry names mount the application shell. Source/model preflight identifies required profiles; the loader chooses only filenames from its trusted distribution manifest. DDN source cannot name executable modules or URLs.
 

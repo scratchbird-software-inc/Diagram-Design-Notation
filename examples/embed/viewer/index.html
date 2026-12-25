@@ -1,0 +1,13 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!doctype html>
+<meta charset="utf-8">
+<title>A DDN diagram on my page</title>
+<div id="d" style="height:480px"></div>
+<script src="ddn-modular/ddn-loader.js"></script>
+<script>
+DDN_LOADER.loadEntry('api:viewer').then(async DDN => {
+  const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());
+  const viewer = DDN.createViewer(document.getElementById('d'), { runtime });
+  await viewer.open(DDN.createSourceSet('erd Sales\n    Customer\n    Order\n    connect Customer to Order\n'));
+}).catch(error => console.error(error));
+</script>
