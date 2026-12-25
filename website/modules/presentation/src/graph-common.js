@@ -4,7 +4,8 @@ import { ruleItems } from '../../profiles/src/selection.js';
 import { isMindmapTopic } from '../../profiles/src/mindmap.js';
 import { lineageConfidence, LINEAGE_DASH } from '../../profiles/src/lineage.js';
 import { estimateText } from './text-estimate.js';
-import { groupTitlePrimitives, isAlign, isSide } from './group-title.js';
+import { eventLabelLines } from './graph-glyphs.js';
+import { BAND, groupTitlePrimitives, isAlign, isSide } from './group-title.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, nameOf } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { symbolTerminal, symbolTerminals, electricalWireWithoutLabel } from './symbol-presentation.js';
@@ -913,12 +914,28 @@ export function layoutNative(nodes, edges, all, view, frame, effective) {
 }
 /** View regions and their drawn boxes. Shared by frame drawing and by
  * profiles whose arrows end on a scoped frame (wireframe.flow@1). */
-export function regionFrames(view, nodes, all) {
+export function regionFrames(view, nodes, all, viewProperties) {
     const regionBounds = new Map(), regions = array(view.record.regions).map(object);
     const selection = (region) => {
         const members = array(region.members).map(ref => resolveRecord(all, ref, view.file)).filter((r) => !!r), scope = resolveRecord(all, region.scope, view.file);
         return nodes.filter(n => members.some(m => refKey(m.ref) === refKey(n.definition.ref)) || object(metadata(n.definition.record, 'x_partition')).lane === region.id || scope && refKey(scope.ref) === refKey(n.definition.ref));
     };
+    // A group's title side (its own, else the view's region.title.side, else top). A title on the left or right takes a band of 28 along that side.
+    const titleSide = (region) => { const own = object(region.title).side, fromView = pathValue(viewProperties ?? view.record, 'region.title.side'); return isSide(own) ? own : isSide(fromView) ? fromView : 'top'; };
+    // How far a drawn event label reaches to each side of its element (the label sits under the element, centred, wrapped to 96 wide); the element's own width when it has none.
+    const reach = (n) => {
+        const b = n.item.bounds, role = str(n.definition.record.role);
+        if (!/^flow\.(start|intermediate|end)$/.test(role))
+            return [b.x, b.x + b.width];
+        const half = Math.max(...eventLabelLines(titleOf(n.definition.record)).map(line => estimateText(line, 13))) / 2, c = b.x + b.width / 2;
+        return [Math.min(b.x, c - half), Math.max(b.x + b.width, c + half)];
+    };
+    // Groups with a title band on the left (or right) keep one shared outer edge, so lanes stack flush: the room is the band plus the usual 30 beyond the left-most (right-most) element or label of any of them.
+    const bandEdge = (side) => {
+        const group = regions.filter(r => !r.parent && !isExplicit(r) && titleSide(r) === side), ns = group.flatMap(r => selection(r));
+        return ns.length ? (side === 'left' ? Math.min(...ns.map(n => reach(n)[0])) - BAND - 30 : Math.max(...ns.map(n => reach(n)[1])) + BAND + 30) : undefined;
+    };
+    const isExplicit = (r) => Object.keys(object(r.bounds)).length > 0;
     const regionBox = (region, trail = new Set()) => {
         const id = str(region.id), cached = regionBounds.get(id);
         if (cached)
@@ -928,6 +945,9 @@ export function regionFrames(view, nodes, all) {
         const selected = selection(region).map(n => n.item.bounds), childBoxes = trail.size < 32 ? regions.filter(child => child.parent === id && !next.has(str(child.id))).map(child => regionBox(child, next)) : [];
         const content = [...selected, ...childBoxes], explicit = object(region.bounds), minX = content.length ? Math.min(...content.map(b => b.x)) : 50, minY = content.length ? Math.min(...content.map(b => b.y)) : 90;
         const fallback = content.length ? { x: minX - 30, y: minY - 40, width: Math.max(...content.map(b => b.x + b.width)) - minX + 60, height: Math.max(...content.map(b => b.y + b.height)) - minY + 70 } : { x: 20, y: 50, width: 350, height: 220 };
+        const side = titleSide(region), edge = !region.parent && content.length && (side === 'left' || side === 'right') ? bandEdge(side) : undefined, right = fallback.x + fallback.width;
+        if (edge !== undefined)
+            Object.assign(fallback, side === 'left' ? { x: edge, width: right - edge } : { width: edge - fallback.x });
         const b = { x: num(explicit.x, fallback.x), y: num(explicit.y, fallback.y), width: num(explicit.width, fallback.width), height: num(explicit.height, fallback.height) };
         regionBounds.set(id, b);
         return b;
@@ -943,7 +963,7 @@ export function graphAdornments(entries, view, all, profile, viewProperties) {
         const content = [owner, ...members].map(node => node.item.bounds), x = Math.min(...content.map(b => b.x)) - 22, y = Math.min(...content.map(b => b.y)) - 35, bounds = { x, y, width: Math.max(...content.map(b => b.x + b.width)) - x + 22, height: Math.max(...content.map(b => b.y + b.height)) - y + 22 };
         output.unshift(mark(owner, owner.definition, 'package-members', bounds, [box(bounds, 'none', '#94a3b8'), label('package ' + titleOf(owner.definition.record), x + 8, y + 19, 12)], 'Package frame for explicit x_pack.package ownership'));
     }
-    const { regions, selection, regionBox } = regionFrames(view, nodes, all);
+    const { regions, selection, regionBox } = regionFrames(view, nodes, all, viewProperties);
     for (const region of regions) {
         const role = str(region.role), id = str(region.id), selected = selection(region), b = regionBox(region), scope = resolveRecord(all, region.scope, view.file);
         // The subject itself already owns its boundary and title.
