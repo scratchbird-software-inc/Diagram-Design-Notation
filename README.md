@@ -1,46 +1,50 @@
 # DDN — Diagram Design Notation
 
-DDN is free, open-source design notation with a standalone **viewer, visual designer and verifier**. The current language is **`ddn-next-1`**, with utility API **1.0** and **220 bounded diagram profiles**. It replaces the incompatible 0.8 proof of concept; there is no legacy parser or compatibility mode.
+DDN is a plain-text file format for diagrams. This repository holds the standard for the format, which anyone may implement, and free proof-of-concept tools that read, check, edit and convert it.
 
-[Website](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/) · [Try the designer](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/tools/index.html?mode=design) · [Downloads](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/download/) · [Wiki](https://github.com/scratchbird-software-inc/Diagram-Design-Notation/wiki) · [Documentation](docs/README.md)
+[Website](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/) · [Try the designer](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/tools/index.html?mode=design) · [Downloads](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/download/) · [Wiki](https://github.com/scratchbird-software-inc/Diagram-Design-Notation/wiki)
 
-## Use DDN
+## What is here
 
-Open [website/index.html](website/index.html) in your browser, or use the hosted website. Keep the directory intact: the site, examples, fonts and utilities work offline without an account or server. The download page offers single-file HTML utilities and a modular offline ZIP. The viewer is read-only; the designer adds local editing; both use the verifier.
+| Path | Contents |
+| --- | --- |
+| [`standard/`](standard/README.md) | The notation: language, codex, rendering rules, conformance set, tool contracts |
+| [`project/ddn/`](project/ddn/README.md) | The proof-of-concept tools: viewer, visual designer, verifier, converter |
+| [`website/`](website/README.md) | The generated site: guides, gallery, reference, downloads |
+| [`docs/`](docs/README.md) | Documentation, [build notes](docs/DDN/BUILDING.md) and [design criteria](docs/DDN/DESIGN-CRITERIA.md) |
+| [`examples/embed/`](examples/embed/README.md) | Small examples that show a diagram, check a file and convert a file |
+
+## See it working
+
+Use the hosted website, or open [website/index.html](website/index.html) in a desktop browser. Keep the `website` folder whole. It works offline from files, with no server, account or network.
+
+## An example
 
 ```text
-version ddn-next-1
-view Orders : ddn@1
+erd Sales
+    Customer
+    Order
+    connect Customer to Order
 ```
 
-Start with the [quick start](website/guide/quick-start.html), [language guide](website/guide/language.html), [gallery](website/gallery/index.html) and [complete reference](website/reference/index.html). For AI-generated diagrams, supply the single [AI authoring reference](website/guide/ddn-ai-reference.txt) with your request. It contains the syntax, defaults, constraints, examples and all 220 profiles.
+The verifier reports this text as valid.
 
-Native DDN supports progressive design, shared definitions, linked views, structured fields, notes, datasets, file/CSS/standard defaults and explicit lifecycle commands. Additional profiles retain their own method rules. Profile support is bounded authoring, checking and presentation, not full external-standard certification or execution engines.
+## Use it in your own project
+
+The tools are browser modules. They have no server code, and they do not fetch anything or send your data anywhere. Read the guide [Put a diagram on your page](website/guide/embed.html) and try [examples/embed/](examples/embed/README.md). The converter is one file for Node 18 or newer. It reads seven formats: Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML and draw.io.
+
+## Status
+
+DDN is stabilising. `ddn-next-1` is the baseline for the notation. The tools are pre-release (version 0.0.0) and are not published to any package registry. Stability tags for the tool APIs are being added. Not everything is final; [implementation and its limits](docs/DDN/IMPLEMENTATION.md) says what is open. The 0.8 proof of concept is retired and has no compatibility mode.
 
 ## Build and test
 
-Development needs Node.js, Python 3 and tar. The integrity-pinned bootstrap installs Node **24.22.1**, TypeScript **5.9.3** pnpm **10.34.7** and npm **12.2.1** under `.work`; its bundled Node archive currently targets **Linux x64**. Production bundles use pinned esbuild **0.28.2** for tree shaking and code splitting, with Terser **5.51.2** for the final single-file compression pass. Browser tests use pinned Playwright **1.64.1** and Chromium. The distributed browser utilities have no Node/Python dependency.
+You only need this to change the project. See [docs/DDN/BUILDING.md](docs/DDN/BUILDING.md). Build in a disposable clone. [AGENTS.md](AGENTS.md) holds the rules for AI agents.
 
-```sh
-node tooling/bootstrap/bootstrap.mjs
-bash tooling/run.sh check
-bash tooling/run.sh build:ddn
-bash tooling/run.sh test:ddn
-node tooling/browser/bootstrap.mjs
-bash tooling/run.sh build:ddn:website
-bash tooling/run.sh test:ddn:browser
-bash tooling/run.sh test:ddn:website
-python3 tooling/wiki/build-wiki.py
-```
+## Licences
 
-Outputs live under `.work`. The website build refreshes the maintained static site, downloads and all 543 gallery views. Run it in a disposable copy when reviewing changes; repository agents must follow [AGENTS.md](AGENTS.md). npm scripts provide the same commands. [Contributing](CONTRIBUTING.md) explains validation and publishing.
+Only the notation and its documentation, in [`standard/`](standard/LICENSE), are under the PostgreSQL License. Everything else is [GPL-2.0-or-later](LICENSE). This is not legal advice. Fonts and icons keep their own licences; see [NOTICE.md](NOTICE.md).
 
-## Embed the modules
+## Help and contributing
 
-See the [package and embedding guide](project/ddn/README.md), [modular delivery guide](docs/DDN/MODULAR-DISTRIBUTION.md), [browser API declarations](project/ddn/packages/types/src/browser.d.ts) and [adopted contracts](standard/README.md). Shared language/model/verifier packages are independent of the DOM and Node. Browser adapters and optional profile/worker/font packs are explicit. Modular delivery defers the full schema, 19 optional profile packs, designer panels and individual font faces until needed. Single-file editions remain available.
-
-This repository contains only the standalone DDN foundation. Multi-user collaboration, accounts, coordinated servers and media belong to the separate commercial Weaver product; they are not required to use DDN.
-
-## Licence and sponsorship
-
-The DDN notation (everything in [`standard/`](standard/LICENSE)) is free and open under the **PostgreSQL License**. The viewer, designer, verifier, documentation, examples and website are **[GPL-2.0-or-later](LICENSE)**. You are free to make your own tools for your own needs. Third-party resources retain their own licences; preserve [notices](NOTICE.md) and bundled font/icon attribution. Sponsored by [ScratchBird Software Inc.](https://scratchbird.ca), alongside [Weaver](https://scratchbird.ca/weaver), [ScratchBird CDE](https://scratchbird.ca/bird) and [ScratchRobin](https://scratchbird.ca/robin).
+Ask questions and report problems in the repository's issues. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you send a change, and see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca)
