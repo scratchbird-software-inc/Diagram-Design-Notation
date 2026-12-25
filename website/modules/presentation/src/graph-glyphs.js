@@ -2,6 +2,7 @@ import { cardTextLayout } from './card-text.js';
 import { roleIcon } from './role-icon-draw.js';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { array, object, str, num, pathValue } from './model.js';
+import { estimateText } from './text-estimate.js';
 export const line = (a, b, stroke = '#475569', width = 1.5, dash) => ({ kind: 'path', d: `M${a[0]},${a[1]}L${b[0]},${b[1]}`, paint: { fill: 'none', stroke, 'stroke-width': width, ...(dash ? { 'stroke-dasharray': dash } : {}) } });
 export const label = (value, x, y, size = 14, color = '#1e293b', extra = {}) => ({ kind: 'text', runs: [{ text: value, x, y, fontKey: 'sans', style: { 'font-size': size, fill: color, ...extra } }] });
 export const box = (bounds, fill = '#fff', stroke = '#475569', width = 1.5, dash) => ({ kind: 'rect', bounds, paint: { fill, stroke, 'stroke-width': width, ...(dash ? { 'stroke-dasharray': dash } : {}) } });
@@ -11,6 +12,19 @@ export const polygon = (points, fill = '#fff', stroke = '#475569', width = 1.5) 
 export function rounded(b, fill, stroke, radius = 12, width = 1.5, dash) {
     const { x, y, width: w, height: h } = b, r = Math.min(radius, w / 2, h / 2);
     return path(`M${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x + r}Q${x},${y + h} ${x},${y + h - r}V${y + r}Q${x},${y} ${x + r},${y}Z`, fill, stroke, width, dash);
+}
+/** The title under an event circle, in lines: words are kept together and a line is broken before it passes 96 wide at size 13 (a single longer word stays whole). */
+export const EVENT_LABEL_WIDTH = 96;
+export function eventLabelLines(title) {
+    const words = title.split(/\s+/).filter(Boolean), lines = [];
+    for (const word of words) {
+        const last = lines[lines.length - 1];
+        if (last !== undefined && estimateText(last + ' ' + word, 13) <= EVENT_LABEL_WIDTH)
+            lines[lines.length - 1] = last + ' ' + word;
+        else
+            lines.push(word);
+    }
+    return lines.length ? lines : [title];
 }
 export const metadata = (record, key) => object(record.metadata)[key];
 const centered = (value, b, size = 15, extra = {}) => {
@@ -141,7 +155,7 @@ export function nodeGlyph(role, record, b, options) {
             ps.push(line([ib.x, cy], [ib.x + ib.width, cy], stroke, 3), line([cx, ib.y], [cx, ib.y + ib.height], stroke, 3));
         else if (type === 'user')
             ps.push(oval({ x: cx - 5, y: cy - 9, width: 10, height: 10 }, 'none', stroke), path(`M${cx - 9},${cy + 10}Q${cx},${cy - 3} ${cx + 9},${cy + 10}`, 'none', stroke));
-        ps.push(label(options.title, cx, y + h + 17, 13, stroke, { 'text-anchor': 'middle' }));
+        eventLabelLines(options.title).forEach((text, i) => ps.push(label(text, cx, y + h + 17 + i * 16, 13, stroke, { 'text-anchor': 'middle' })));
         title = false;
     }
     else if (['flow.decision', 'flow.merge', 'flow.gateway', 'state.choice', 'cmmn.sentry', 'chen.association'].includes(role)) {

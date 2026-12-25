@@ -11,6 +11,9 @@ export declare const oval: (bounds: Bounds, fill?: string, stroke?: string, widt
 export declare const path: (d: string, fill?: string, stroke?: string, width?: number, dash?: string) => Primitive;
 export declare const polygon: (points: readonly Point[], fill?: string, stroke?: string, width?: number) => Primitive;
 export declare function rounded(b: Bounds, fill: string, stroke: string, radius?: number, width?: number, dash?: string): Primitive;
+/** The title under an event circle, in lines: words are kept together and a line is broken before it passes 96 wide at size 13 (a single longer word stays whole). */
+export declare const EVENT_LABEL_WIDTH = 96;
+export declare function eventLabelLines(title: string): string[];
 export declare const metadata: (record: DataRecord, key: string) => unknown;
 export interface GlyphOptions {
     readonly fill?: string;
