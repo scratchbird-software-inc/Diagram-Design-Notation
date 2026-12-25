@@ -29,7 +29,7 @@ for(const [source,target] of [['Inter-Variable.woff2','Inter-Variable.woff2'],['
 for(const [folder,target] of [['noto-sans-devanagari','NotoSansDevanagari-OFL.txt'],['noto-sans-gurmukhi','NotoSansGurmukhi-OFL.txt']])copyFileSync(join(root,'project/ddn/assets/languages/fonts',folder,'OFL.txt'),join(site,'assets/fonts',target));
 const modularSource=join(env.DDN_BUILD_WORKAREA,'builds/ddn-distribution/modular'),modularTarget=join(site,'download/modular');
 const manifest=JSON.parse(readFileSync(join(modularSource,'manifest.json'),'utf8'));
-const files=['manifest.json','ddn-loader.js','viewer.html','designer.html','verifier.html',...ddnLicenseFiles,...fontFiles,...languageFiles,...convertFiles,...manifest.chunks.map(chunk=>chunk.file)];
+const files=['manifest.json','ddn-loader.js','viewer.html','designer.html','verifier.html',...ddnLicenseFiles,...fontFiles,...languageFiles,...convertFiles,'ddn.d.ts','ddn-types/core.d.ts','ddn-types/scene.d.ts','ddn-types/browser.d.ts',...manifest.chunks.map(chunk=>chunk.file)];
 if(existsSync(join(modularTarget,'manifest.json'))){const previous=JSON.parse(readFileSync(join(modularTarget,'manifest.json'),'utf8'));for(const chunk of previous.chunks)if(/^chunks\/[a-z0-9-]+\.js$/.test(chunk.file)&&!files.includes(chunk.file)&&existsSync(join(modularTarget,chunk.file)))unlinkSync(join(modularTarget,chunk.file));}
 for(const file of files){mkdirSync(dirname(join(modularTarget,file)),{recursive:true});copyFileSync(join(modularSource,file),join(modularTarget,file));}
 execFileSync('python3',[join(root,'tooling/website/package-modular.py'),modularTarget,join(site,'download/ddn-modular.zip')],{env:process.env});

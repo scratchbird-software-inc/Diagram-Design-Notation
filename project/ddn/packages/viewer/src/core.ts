@@ -126,7 +126,7 @@ function realize(document: Document, primitive: Primitive, assets: ReadonlyMap<s
             if (['fill', 'fill-rule', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity', 'rx', 'ry'].includes(key))
                 result.setAttribute(key, cssPaint(value));
     if (primitive.kind === 'path' && primitive.paint['ddn-motion'] !== undefined) {
-        // Item 1.18: connector motion; the route keeps its own attributes and hit testing.
+        // Connector motion; the route keeps its own attributes and hit testing.
         const group = svgElement(document, 'g');
         group.append(result);
         appendMotion(document, group, result as SVGPathElement, primitive.d, primitive.paint['ddn-motion']);
@@ -245,7 +245,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
     const ownsRuntime = !options.runtime;
     const runtime: Runtime = options.runtime ?? createRuntime(options.runtimeOptions!);
     let disposed = false, projection: Projection | undefined, currentSnapshot: ModelSnapshot | undefined, selection: Ref | undefined, selectedOccurrence: string | undefined;
-    // Item 1.18: the DDNA animation being played, if any (the module is loaded on demand).
+    // The DDNA animation being played, if any (the module is loaded on demand).
     let playback: { module: typeof import('./animation.js'); plans: import('./animation.js').Plan[]; index: number; step: number; timer: ReturnType<typeof setTimeout> | undefined } | undefined;
     const drawnItems = (items: readonly SceneItem[]): readonly SceneItem[] => { const plan = playback?.plans[playback.index]; return playback && plan && playback.step > 0 ? playback.module.applyStep(items, plan, playback.step) : items; };
     let viewport: Viewport = { bounds: { x: 0, y: 0, width: 1280, height: 800 }, zoom: 1 };
@@ -474,7 +474,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         for (const child of existing.values())
             child.remove();
         drawMiniCards(mini, scale);
-        // Item 1.18: connector motion stops at its first frame when the reader asks for reduced motion.
+        // Connector motion stops at its first frame when the reader asks for reduced motion.
         const reduced = !!document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !!svg.closest('[data-ddn-motion=reduced]');
         if (reduced) { svg.pauseAnimations?.(); svg.setCurrentTime?.(0); } else svg.unpauseAnimations?.();
     }
@@ -1070,7 +1070,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         (group ?? toolbar).append(item);
         return item;
     };
-    // ----- Item 1.18: DDNA playback (play, pause, step, restart). The player module loads only when
+    // ----- DDNA playback (play, pause, step, restart). The player module loads only when
     // the workarea has an animation; a step changes the drawn scene, never the model.
     const playGroup = toolbarGroup('viewer.group.animation');
     playGroup.hidden = true;
@@ -1559,7 +1559,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
             const captured = () => projectSnapshot(snapshot, { ...(standalone && projection!.views[0] ? { onlyView: projection!.views[0].ref } : {}), resolve: (target, context) => styledResolve(snapshot, target, context, false), measure, geography, assetSizes: assetSizes(), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
             let scene = request.includePreview ? projection : captured();
             if (scene.needsSketch) { await loadHanddrawn(); scene = captured(); }
-            // Item 1.18: an export shows the current DDNA step, as the canvas does.
+            // An export shows the current DDNA step, as the canvas does.
             let items = [...drawnItems(scene.items)];
             if (request.scope.kind !== 'workarea') {
                 const scope = request.scope;

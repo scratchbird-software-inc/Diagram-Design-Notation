@@ -8,6 +8,7 @@ source, destination = map(Path, sys.argv[1:3])
 manifest = json.loads((source / 'manifest.json').read_text())
 files = ['manifest.json', 'ddn-loader.js', 'viewer.html', 'designer.html', 'verifier.html',
          'LICENSE', 'NOTICE.md', 'ddn-fonts.js', 'ddn-fonts-manifest.json', 'ddn-fonts-LICENSES.txt']
+files += [name for name in ('ddn.d.ts', 'ddn-types/core.d.ts', 'ddn-types/scene.d.ts', 'ddn-types/browser.d.ts') if (source / name).exists()]
 files += [chunk['file'] for chunk in manifest['chunks']]
 convert_index=source/'ddn-convert-index.json'
 if convert_index.exists():

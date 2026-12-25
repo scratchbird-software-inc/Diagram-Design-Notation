@@ -67,7 +67,7 @@ export function newDiagramDialog(viewer: Viewer, create: (source: string) => Pro
         }
         dialog.body.append(choices);
     }
-    // Designer plan D4: a workarea is set up with its views, dashboards and data sources, then one view opens.
+    // A workarea is set up with its views, dashboards and data sources, then one view opens.
     // There is no separate layout step: a view's surface is an ordinary view property (dynamic by default).
     interface PlannedView { name: string; profile?: string; dashboard?: Set<number> }
     const planned: PlannedView[] = [{name: 'View 1'}];

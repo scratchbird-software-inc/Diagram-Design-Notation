@@ -1,4 +1,4 @@
-// Item 1.18 step 3: DDN's own minimal animation. A connector with `motion flow` or `motion pulse` keeps
+// DDN's own minimal animation. A connector with `motion flow` or `motion pulse` keeps
 // its drawn route; the route path carries a bounded `ddn-motion` paint record that the SVG writer turns
 // into SMIL (markers travelling along the route, or a pulsing stroke). The defaults are the codex's
 // recorded absence values: marker circle, size 8 px, rate 1, speed 60 px/s, the relation colour for

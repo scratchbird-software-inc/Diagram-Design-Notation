@@ -9,7 +9,7 @@ Converters from other diagram notations into DDN.
   The report goes to standard error. The format can be left out when the file ends in `.mmd`, `.mermaid`, `.gv`, `.dot`, `.puml`, `.plantuml`, `.dsl`, `.bpmn`, `.graphml` or `.drawio`. Exit status: 0 converted, 1 nothing converted, 2 bad use (including an unknown option), 3 a file could not be read or written. `--help` and `--version` print and exit 0. `--list` shows the notations and Mermaid types.
 - **As an optional pack** (`ddn-convert.js` and `convert/pack.js`) that a page can load. The designer's *File › Import
   from Mermaid…* and `DDN.fromMermaid(text)` use it when it sits beside the designer page, and say so when it does not.
-  `DDN.fromMermaid` is asynchronous because it loads the pack on first use.
+  `DDN.fromMermaid` is asynchronous because it loads the pack on first use. The other six converters are on the same global with the same behaviour: `DDN.fromDot`, `DDN.fromPlantUml`, `DDN.fromStructurizr`, `DDN.fromBpmn`, `DDN.fromGraphMl` and `DDN.fromDrawio`.
 
 This package is the code behind all three: `fromMermaid(text)` is a plain synchronous function.
 
@@ -65,7 +65,7 @@ This package is the code behind all three: `fromMermaid(text)` is a plain synchr
 - The parsers are DDN's own; Mermaid's code is not used.
 - **Where it is available:**
   - in the designer, as *File › Import › From Mermaid…*;
-  - as `DDN.fromMermaid` in the designer editions and on the website's designer page;
+  - as `DDN.fromMermaid` (and the six other converters) in the designer editions and on the website's designer page;
   - from the package entry.
 
 ## PlantUML

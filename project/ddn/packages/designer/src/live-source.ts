@@ -1,4 +1,4 @@
-// Designer plan D3b: the one implementation of the live DDN text area, used by the designer's own
+// The one implementation of the live DDN text area, used by the designer's own
 // "DDN source" drawer and by the standalone shell. Valid text applies after a pause as one undoable
 // edit-source command; invalid text only reports diagnostics; diagram edits rewrite the text while
 // keeping the caret; typing during an apply queues the next apply.

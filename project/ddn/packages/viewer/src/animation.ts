@@ -1,4 +1,4 @@
-// Item 1.18 step 3: DDNA playback. A step is a pure function of the drawn scene: it never changes the
+// DDNA playback. A step is a pure function of the drawn scene: it never changes the
 // model, and the canvas and exports both draw its result, so an export shows the current step.
 //
 // Semantics (standard/language/14-ddna-animation.md):
