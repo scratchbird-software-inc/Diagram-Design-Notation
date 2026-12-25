@@ -61,9 +61,11 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     writeFileSync(outputPath(join(destination, name + '.html')), html);
     const native = edition === 'native';
     const utilityEntry = moduleEntry === 'viewer' && native ? 'viewer/src/native.js' : moduleEntry + '/src/index.js';
+    // The verifier facade also exports verifyText, the one-call check of DDN text (examples/embed/verify).
+    const verifierText = moduleEntry === 'verifier' ? ', verifyText' : '';
     const moduleSource = ddnScriptNotice + `export * from '${modulePrefix}/${utilityEntry}';\n` +
-        (native ? `export { createNativePack } from '${modulePrefix}/profiles/src/native.js';\nexport { createRuntime, createNativeRuntimeOptions } from '${modulePrefix}/runtime/src/native.js';\n` :
-        `export { analyzeProfile, createNativePack, createCompletePack } from '${modulePrefix}/profiles/src/index.js';\nexport { createRuntime, createNativeRuntimeOptions, createCompleteRuntimeOptions } from '${modulePrefix}/runtime/src/index.js';\n` +
+        (native ? `export { createNativePack } from '${modulePrefix}/profiles/src/native.js';\nexport { createRuntime, createNativeRuntimeOptions${verifierText} } from '${modulePrefix}/runtime/src/native.js';\n` :
+        `export { analyzeProfile, createNativePack, createCompletePack } from '${modulePrefix}/profiles/src/index.js';\nexport { createRuntime, createNativeRuntimeOptions, createCompleteRuntimeOptions${verifierText} } from '${modulePrefix}/runtime/src/index.js';\n` +
         (moduleEntry === 'verifier' ? '' : `export { createCompletePresentationPack } from '${modulePrefix}/presentation/src/pack.js';\n`)) +
         (moduleEntry === 'designer' ? `export { createCommandService, createNativeCommandPack } from '${modulePrefix}/runtime/src/commands.js';\nexport { createViewer } from '${modulePrefix}/viewer/src/${native ? 'native' : 'index'}.js';\n` : '');
     writeFileSync(outputPath(join(destination, name + '.js')), moduleSource);
