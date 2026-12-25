@@ -18,7 +18,6 @@
 <main id="main"><p class="eyebrow">Developer guide</p><h1 class="page-title">Load the tools your document needs.</h1><p class="lede">Shared code, independent utilities and optional diagram families preserve the existing grammar and defaults.</p><section><h2>Use without a server</h2><p>Extract <a href="../download/ddn-modular.zip">the offline ZIP</a> and open viewer.html, designer.html or verifier.html. Keep the folder intact. A lightweight index starts first; the full schema loads before the first document. Nineteen smaller graph, chart, geography and management-surface packs load when needed. Designer panels load when opened. Fonts remain separate optional resources.</p></section><pre><code>&lt;script src=&quot;./download/modular/ddn-loader.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;
 (async () =&gt; {
-  await DDN_LOADER.prepareEntry(&#x27;worker&#x27;);
   const DDN = await DDN_LOADER.loadEntry(&#x27;api:viewer&#x27;);
   const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());
   const viewer = DDN.createViewer(document.querySelector(&#x27;#diagram&#x27;), { runtime });
