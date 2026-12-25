@@ -1,6 +1,6 @@
 # DDN documentation
 
-The current contract is `ddn-next-1`, utility API 1.0. These documents describe the standalone foundation (only the notation and its documentation in `standard/` are under the PostgreSQL License; everything else is GPL-2.0-or-later) and the 220 bounded profiles.
+The current contract is `ddn-next-1`, utility API 1.0. These documents describe the standalone foundation (the notation, in `standard/`, and the how-to-build and how-to-use documentation, including these documents, are under the PostgreSQL License, see [LICENSE](../LICENSE); the source code is GPL-2.0-or-later) and the 220 bounded profiles.
 
 - [Start using DDN](../../website/guide/quick-start.html), [language guide](../../website/guide/language.html), [field guide](../../website/guide/index.html).
 - [Complete reference](../../website/reference/index.html), [AI authoring reference](../../website/guide/ddn-ai-reference.txt), [examples](../../website/gallery/index.html).

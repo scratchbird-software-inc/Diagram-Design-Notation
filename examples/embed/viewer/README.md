@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- SPDX-License-Identifier: PostgreSQL -->
 # Show a diagram on a page
 1. Download `ddn-modular.zip` from the DDN download page and unzip it here, so `ddn-modular/` sits beside `index.html`.
 2. Open `index.html` in a browser. A diagram of two boxes appears.

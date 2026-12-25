@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- SPDX-License-Identifier: PostgreSQL -->
 # Check a DDN file from Node
 1. You need Node 18 or newer and a copy of this repository (the verifier needs the `website/modules` folder).
 2. Run `node examples/embed/verify/verify.mjs`. It prints `valid` and exits with 0.

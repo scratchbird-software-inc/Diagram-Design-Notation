@@ -83,10 +83,10 @@ The standard and the guides are not part of the tool packages.
 
 ## 12. Licences are split
 
-Only the notation and its documentation (`standard/`) are under the PostgreSQL License. Everything else is GPL-2.0-or-later.
+The notation (`standard/`) and the how-to-build and how-to-use documentation are under the PostgreSQL License. The source code and everything else is GPL-2.0-or-later. [NOTICE.md](../../NOTICE.md) has the licence map.
 
-- **Why:** anyone may implement the notation under any terms. The proof-of-concept tools stay free software.
-- **Where:** `standard/LICENSE`, `LICENSE`, [CONTRIBUTING.md](../../CONTRIBUTING.md) ("Files in `standard/` are under the PostgreSQL License; everything else is GPL-2.0-or-later"). Third-party fonts and icons keep their own licences ([NOTICE.md](../../NOTICE.md)).
+- **Why:** anyone may implement the notation and reuse the how-to documentation under any terms. The proof-of-concept tools stay free software.
+- **Where:** `standard/LICENSE`, `docs/LICENSE`, `LICENSE`, [CONTRIBUTING.md](../../CONTRIBUTING.md) ("documentation under the PostgreSQL License, code under GPL-2.0-or-later"). Third-party fonts and icons keep their own licences ([NOTICE.md](../../NOTICE.md)).
 
 ## 13. Stability
 

@@ -154,7 +154,7 @@ The current language is **ddn-next-1**, utility API **1.0**, with **220 bounded 
 
 For AI generation, attach the [single authoring reference](''' + PUBLIC + '''guide/ddn-ai-reference.txt) to your request. All examples and APIs in this wiki use the new implementation. Old wiki addresses redirect to current pages; the retired grammar is not supported.
 
-The DDN notation (`standard/`) is under the PostgreSQL License; the tools are GPL-2.0-or-later. DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). Fonts and artwork retain their own notices. Multi-user collaboration and coordinated services belong to the separate commercial Weaver platform.
+The DDN notation (`standard/`) and the documentation are under the PostgreSQL License; the tools are GPL-2.0-or-later. DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). Fonts and artwork retain their own notices. Multi-user collaboration and coordinated services belong to the separate commercial Weaver platform.
 
 [Website]('''+PUBLIC+''') · [Designer]('''+PUBLIC+'''tools/index.html?mode=design) · [Source](https://github.com/scratchbird-software-inc/Diagram-Design-Notation)
 ''')
@@ -172,7 +172,7 @@ The DDN notation (`standard/`) is under the PostgreSQL License; the tools are GP
 - [Downloads](DDN-download)
 - [Licence](DDN-license)
 ''')
-    (destination/'_Footer.md').write_text('DDN `ddn-next-1` · Notation: PostgreSQL License · Tools: GPL-2.0-or-later · Sponsored by [ScratchBird Software Inc.](https://scratchbird.ca).\n')
+    (destination/'_Footer.md').write_text('DDN `ddn-next-1` · Notation and documentation: PostgreSQL License · Tools: GPL-2.0-or-later · Sponsored by [ScratchBird Software Inc.](https://scratchbird.ca).\n')
     (destination/'README.md').write_text('# Generated DDN wiki\n\nRebuild with `python3 tooling/wiki/build-wiki.py` from the public DDN repository. Maintained content is derived from the same contracts and pages as the website.\n')
     # Every local wiki link must resolve to a generated page.
     for file in destination.glob('*.md'):

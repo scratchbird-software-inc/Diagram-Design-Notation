@@ -1,6 +1,6 @@
 # Headless staged verifier
 
-SPDX-License-Identifier: GPL-2.0-or-later
+SPDX-License-Identifier: PostgreSQL
 
 `createVerifier` implements the adopted utility ABI: `verifySources`, `verifyModel`,
 `checkTransition`, and `destroy`. The requested level and purpose remain explicit.

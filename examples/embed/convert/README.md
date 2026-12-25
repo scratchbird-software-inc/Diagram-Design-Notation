@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- SPDX-License-Identifier: PostgreSQL -->
 # Convert a Mermaid file to DDN
 1. Get `ddn-convert.mjs` from the DDN download page. You need Node 18 or newer; nothing else.
 2. Run `node ddn-convert.mjs pets.mmd > pets.ddn`. The format comes from the `.mmd` ending.
