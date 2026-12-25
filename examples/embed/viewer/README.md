@@ -4,3 +4,4 @@
 2. Open `index.html` in a browser. A diagram of two boxes appears.
 3. Change the text in `createSourceSet(...)` to draw something else.
 4. Keep the whole `ddn-modular/` folder together; it loads its own parts as needed.
+5. `no-branding.html` is the same page with the DDN banner and footer switched off inside the picture.
