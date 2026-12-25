@@ -4,7 +4,7 @@ The DDN viewer, visual designer and verifier are proof-of-concept tools. They sh
 notation working and are not the only way to use it. They are free, open-source software
 for general public use under the
 [GNU General Public License version 2 or later](LICENSE) (`GPL-2.0-or-later`).
-Only the DDN notation and its documentation (everything in `standard/`) are under the PostgreSQL License.
+The DDN notation (everything in `standard/`) and the how-to-build and how-to-use documentation, including this README and the package READMEs, are under the PostgreSQL License (`PostgreSQL`).
 DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). The viewer,
 visual designer and verifier run without a Weaver account or subscription.
 [Weaver](https://scratchbird.ca/weaver) is the separate commercial platform.

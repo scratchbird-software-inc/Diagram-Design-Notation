@@ -43,7 +43,7 @@ You only need this to change the project. See [docs/DDN/BUILDING.md](docs/DDN/BU
 
 ## Licences
 
-Only the notation and its documentation, in [`standard/`](standard/LICENSE), are under the PostgreSQL License. Everything else is [GPL-2.0-or-later](LICENSE). This is not legal advice. Fonts and icons keep their own licences; see [NOTICE.md](NOTICE.md).
+Two licences apply. The notation ([`standard/`](standard/LICENSE)) and the how-to-build and how-to-use documentation (this README, [CONTRIBUTING.md](CONTRIBUTING.md), [`docs/`](docs/LICENSE), the package and example READMEs and the guide pages of the website) are under the PostgreSQL License (`PostgreSQL`). The source code, the converters, the website code, the gallery pictures and the `.ddn` sample files are [GPL-2.0-or-later](LICENSE). Fonts and icons keep their own licences. [NOTICE.md](NOTICE.md) has the full licence map. This is not legal advice.
 
 ## Help and contributing
 

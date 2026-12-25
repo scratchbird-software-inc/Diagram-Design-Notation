@@ -11,4 +11,4 @@ Current language: **ddn-next-1**. Utility API: **1.0**. The reconciled codex and
 
 The shipped browser-facing [reference](../website/reference/index.html) is generated from these contracts. See [documentation](../docs/README.md) for implemented behavior and explicit release limits. These are open DDN specifications.
 
-**Licence.** Everything in this directory, the notation and its documentation, is under the PostgreSQL License: free to use, copy, modify and distribute for any purpose, with the copyright notice kept. See [LICENSE](LICENSE). Everything outside this directory, including the viewer, designer and verifier, is GPL-2.0-or-later. This is not legal advice.
+**Licence.** Everything in this directory, the notation, is under the PostgreSQL License: free to use, copy, modify and distribute for any purpose, with the copyright notice kept. See [LICENSE](LICENSE). The how-to-build and how-to-use documentation elsewhere in the repository is under the same licence (see [NOTICE.md](../NOTICE.md)). The source code, including the viewer, designer and verifier, is GPL-2.0-or-later. This is not legal advice.

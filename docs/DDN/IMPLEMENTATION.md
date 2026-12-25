@@ -85,7 +85,7 @@ Native single-file gzip sizes are ddn-viewer.html: 254,811, ddn-visual-designer.
 
 ### Public DDN licensing and sponsorship — 24 October 2026
 
-*Superseded 2026-12-25 for the licence: only the notation and its documentation in `standard/` are under the PostgreSQL License; everything else is GPL-2.0-or-later (see the [README](../../README.md)). The paragraph below is the dated record.*
+*Superseded 2026-12-25 for the licence: the notation (`standard/`) and the how-to-build and how-to-use documentation are under the PostgreSQL License; the source code is GPL-2.0-or-later (see the [README](../../README.md) and [NOTICE.md](../../NOTICE.md)). The paragraph below is the dated record.*
 
 The replacement DDN website, source package metadata and downloads identify
 DDN as GPL-2.0-or-later, preserving the public project's existing licence.
