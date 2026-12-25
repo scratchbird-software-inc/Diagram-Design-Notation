@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!doctype html>
+<meta charset="utf-8">
+<title>A DDN diagram without the DDN labels</title>
+<div id="d" style="height:480px"></div>
+<script src="ddn-modular/ddn-loader.js"></script>
+<script>
+// chrome.banner and chrome.footer switch off the DDN banner and the diagram-type footer inside the picture.
+const text = 'erd Sales\n    Customer\n    Order\n    connect Customer to Order\n    with\n        chrome.banner false\n        chrome.footer false\n';
+DDN_LOADER.loadEntry('api:viewer').then(async DDN => {
+  const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());
+  const viewer = DDN.createViewer(document.getElementById('d'), { runtime, controls: 'host' });
+  await viewer.open(DDN.createSourceSet(text));
+}).catch(error => console.error(error));
+</script>
