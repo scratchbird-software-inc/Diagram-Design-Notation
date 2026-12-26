@@ -37,4 +37,4 @@ NOTES:
 - Each cell shows count and percent of the size. A period you leave out stays blank, not zero.
 - The bottom row, all cohorts, adds the counts and the sizes of only the cohorts that have that period.
 - Options: `period_label` (default Period) and `period_unit` (for example month). Optional `note` on cohorts and periods is listed under the matrix.
-- Errors: no size, a negative or fractional number, the same period twice in a cohort, a period outside a cohort. Left out: forecasts, curves, good or bad labels.
+- Errors (a missing size or period number or count is only a warning while drafting): no size, a negative or fractional number, the same period twice in a cohort, a period outside a cohort. Left out: forecasts, curves, good or bad labels.

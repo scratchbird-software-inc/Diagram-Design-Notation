@@ -39,9 +39,9 @@ A number may be written as a number. A value that is not a number is a schema er
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-COHORT-SIZE` | error | a cohort with no size, or a size that is not a whole number or is negative |
+| `DDN-COHORT-SIZE` | error | a size that is not a whole number or is negative; a cohort with no size is a warning while the file is a draft and an error in a review |
 | `DDN-COHORT-SIZE` | warning | a size of 0 (the percent is `n/a`) |
-| `DDN-COHORT-PERIOD` | error | a period with a missing, non-integer or negative `period` or `count`; it is written under the matrix |
+| `DDN-COHORT-PERIOD` | error | a period with a non-integer or negative `period` or `count`; a period with no `period` or no `count` written is a warning while the file is a draft and an error in a review; it is written under the matrix |
 | `DDN-COHORT-OVER` | warning | a count greater than the size (cohorts may count returners) |
 | `DDN-COHORT-DUPLICATE-PERIOD` | error | two periods with the same number in one cohort; the first is drawn, the second is written under the matrix |
 | `DDN-COHORT-DUPLICATE` | warning | two cohorts with the same title ignoring capital letters |

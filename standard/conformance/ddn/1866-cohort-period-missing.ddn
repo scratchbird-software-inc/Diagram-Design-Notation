@@ -44,7 +44,7 @@ element "conf::c1p2" as "object"
 view "view" as "cohort.retention@1"
     with
         id "view"
-        title "A period with no period number and a period with no count are errors: both are written under the matrix as not read"
+        title "A period with no period number and a period with no count are a warning in a draft and errors in a review: both are written under the matrix as not read"
         selection
             include
                 item

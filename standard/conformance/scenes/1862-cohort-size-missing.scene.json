@@ -1,6 +1,6 @@
 {
  "case": "1862-cohort-size-missing",
- "title": "A cohort with no size is an error: its size cell reads size not written, its cells show the count and n/a, and it is left out of the row all cohorts",
+ "title": "A cohort with no size is a warning in a draft and an error in a review: its size cell reads size not written, its cells show the count and n/a, and it is left out of the row all cohorts",
  "rules": [
   "rendering-cohort"
  ],
@@ -11,7 +11,7 @@
    "bounds": {
     "x": 0,
     "y": 0,
-    "width": 1512.643,
+    "width": 1893.991,
     "height": 505
    },
    "transform": [
@@ -28,7 +28,7 @@
      "bounds": {
       "x": 0,
       "y": 0,
-      "width": 1512.643,
+      "width": 1893.991,
       "height": 505
      },
      "paint": {
@@ -57,7 +57,7 @@
      "kind": "text",
      "runs": [
       {
-       "text": "A cohort with no size is an error: its size cell reads size not written, its cells show the count and n/a, and it is left out of the row all cohorts",
+       "text": "A cohort with no size is a warning in a draft and an error in a review: its size cell reads size not written, its cells show the count and n/a, and it is left out of the row all cohorts",
        "x": 20,
        "y": 40,
        "fontKey": "sans",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,475H1492.643",
+     "d": "M20,475H1873.991",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
