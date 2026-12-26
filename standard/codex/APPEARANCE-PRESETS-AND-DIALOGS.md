@@ -9,10 +9,10 @@ grant changes.
 
 ## Separate interface preferences from document presentation
 
-The tools use shared Light, Dark, Midnight and Warm interface themes. Interface tokens
+The tools use shared interface themes: Light, Dark, Midnight, Warm, Forest, Graphite, High contrast light and High contrast dark (the names `light`, `dark`, `midnight`, `warm`, `forest`, `graphite`, `contrast-light` and `contrast-dark` of `UI_THEME_NAMES` in the browser contract). Interface tokens
 control surfaces, input backgrounds, text, borders, accents, focus indication,
 radius and density. Host overrides are validated values, never executable CSS.
-*Note 2026-12-04 (designer plan D2):* the theme is chosen by the host page (`theme` URL parameter); the tools no longer offer a user setting or UI colours.
+*Note 2026-12-04:* the theme is chosen by the host page (`theme` URL parameter); the tools no longer offer a user setting or UI colours.
 An interface preference does not alter DDN source or diagram capture. The
 standalone pages and review website start in Dark only when there is no saved
 preference; an explicit theme query overrides that initial choice. Generic
