@@ -1,0 +1,442 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Jan 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 120
+                note "Signed up during the new-year campaign"
+        members
+            item
+                id "conf::c1p0"
+            item
+                id "conf::c1p1"
+            item
+                id "conf::c1p2"
+            item
+                id "conf::c1p3"
+            item
+                id "conf::c1p4"
+            item
+                id "conf::c1p5"
+            item
+                id "conf::c1p6"
+
+element "conf::c1p0" as "object"
+    with
+        id "conf::c1p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 120
+
+element "conf::c1p1" as "object"
+    with
+        id "conf::c1p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 78
+
+element "conf::c1p2" as "object"
+    with
+        id "conf::c1p2"
+        metadata
+            x_cohort
+                kind "period"
+                period 2
+                count 61
+
+element "conf::c1p3" as "object"
+    with
+        id "conf::c1p3"
+        metadata
+            x_cohort
+                kind "period"
+                period 3
+                count 52
+                note "Includes people who returned after a reminder email"
+
+element "conf::c1p4" as "object"
+    with
+        id "conf::c1p4"
+        metadata
+            x_cohort
+                kind "period"
+                period 4
+                count 47
+
+element "conf::c1p5" as "object"
+    with
+        id "conf::c1p5"
+        metadata
+            x_cohort
+                kind "period"
+                period 5
+                count 43
+
+element "conf::c1p6" as "object"
+    with
+        id "conf::c1p6"
+        metadata
+            x_cohort
+                kind "period"
+                period 6
+                count 40
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Feb 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 140
+        members
+            item
+                id "conf::c2p0"
+            item
+                id "conf::c2p1"
+            item
+                id "conf::c2p2"
+            item
+                id "conf::c2p3"
+            item
+                id "conf::c2p4"
+            item
+                id "conf::c2p5"
+
+element "conf::c2p0" as "object"
+    with
+        id "conf::c2p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 140
+
+element "conf::c2p1" as "object"
+    with
+        id "conf::c2p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 92
+
+element "conf::c2p2" as "object"
+    with
+        id "conf::c2p2"
+        metadata
+            x_cohort
+                kind "period"
+                period 2
+                count 70
+
+element "conf::c2p3" as "object"
+    with
+        id "conf::c2p3"
+        metadata
+            x_cohort
+                kind "period"
+                period 3
+                count 58
+
+element "conf::c2p4" as "object"
+    with
+        id "conf::c2p4"
+        metadata
+            x_cohort
+                kind "period"
+                period 4
+                count 50
+
+element "conf::c2p5" as "object"
+    with
+        id "conf::c2p5"
+        metadata
+            x_cohort
+                kind "period"
+                period 5
+                count 46
+
+element "conf::c3" as "container"
+    with
+        id "conf::c3"
+        title "Mar 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 95
+        members
+            item
+                id "conf::c3p0"
+            item
+                id "conf::c3p1"
+            item
+                id "conf::c3p2"
+            item
+                id "conf::c3p3"
+            item
+                id "conf::c3p4"
+
+element "conf::c3p0" as "object"
+    with
+        id "conf::c3p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 95
+
+element "conf::c3p1" as "object"
+    with
+        id "conf::c3p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 66
+
+element "conf::c3p2" as "object"
+    with
+        id "conf::c3p2"
+        metadata
+            x_cohort
+                kind "period"
+                period 2
+                count 49
+
+element "conf::c3p3" as "object"
+    with
+        id "conf::c3p3"
+        metadata
+            x_cohort
+                kind "period"
+                period 3
+                count 41
+
+element "conf::c3p4" as "object"
+    with
+        id "conf::c3p4"
+        metadata
+            x_cohort
+                kind "period"
+                period 4
+                count 37
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        title "Apr 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 160
+                note "The app had a new start screen from this month"
+        members
+            item
+                id "conf::c4p0"
+            item
+                id "conf::c4p1"
+            item
+                id "conf::c4p2"
+            item
+                id "conf::c4p3"
+
+element "conf::c4p0" as "object"
+    with
+        id "conf::c4p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 160
+
+element "conf::c4p1" as "object"
+    with
+        id "conf::c4p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 101
+
+element "conf::c4p2" as "object"
+    with
+        id "conf::c4p2"
+        metadata
+            x_cohort
+                kind "period"
+                period 2
+                count 79
+
+element "conf::c4p3" as "object"
+    with
+        id "conf::c4p3"
+        metadata
+            x_cohort
+                kind "period"
+                period 3
+                count 66
+
+element "conf::c5" as "container"
+    with
+        id "conf::c5"
+        title "May 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 110
+        members
+            item
+                id "conf::c5p0"
+            item
+                id "conf::c5p1"
+            item
+                id "conf::c5p2"
+
+element "conf::c5p0" as "object"
+    with
+        id "conf::c5p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 110
+
+element "conf::c5p1" as "object"
+    with
+        id "conf::c5p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 75
+
+element "conf::c5p2" as "object"
+    with
+        id "conf::c5p2"
+        metadata
+            x_cohort
+                kind "period"
+                period 2
+                count 58
+
+element "conf::c6" as "container"
+    with
+        id "conf::c6"
+        title "Jun 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 130
+        members
+            item
+                id "conf::c6p0"
+            item
+                id "conf::c6p1"
+
+element "conf::c6p0" as "object"
+    with
+        id "conf::c6p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 130
+
+element "conf::c6p1" as "object"
+    with
+        id "conf::c6p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 88
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "The cohort retention matrix under the night theme: the cells keep their shade and the text of each cell is repaired against that cell's own fill"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1p0"
+                item
+                    id "conf::c1p1"
+                item
+                    id "conf::c1p2"
+                item
+                    id "conf::c1p3"
+                item
+                    id "conf::c1p4"
+                item
+                    id "conf::c1p5"
+                item
+                    id "conf::c1p6"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2p0"
+                item
+                    id "conf::c2p1"
+                item
+                    id "conf::c2p2"
+                item
+                    id "conf::c2p3"
+                item
+                    id "conf::c2p4"
+                item
+                    id "conf::c2p5"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c3p0"
+                item
+                    id "conf::c3p1"
+                item
+                    id "conf::c3p2"
+                item
+                    id "conf::c3p3"
+                item
+                    id "conf::c3p4"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4p0"
+                item
+                    id "conf::c4p1"
+                item
+                    id "conf::c4p2"
+                item
+                    id "conf::c4p3"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c5p0"
+                item
+                    id "conf::c5p1"
+                item
+                    id "conf::c5p2"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c6p0"
+                item
+                    id "conf::c6p1"
+        projection
+            options
+                period_label "Month"
+                period_unit "since sign-up"
+        style
+            theme "night"
+        background
+            color "#ffffff"

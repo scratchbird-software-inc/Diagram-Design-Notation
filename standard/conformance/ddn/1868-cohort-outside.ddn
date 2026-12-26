@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Jan 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 100
+        members
+            item
+                id "conf::c1p0"
+            item
+                id "conf::c1p1"
+
+element "conf::c1p0" as "object"
+    with
+        id "conf::c1p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 100
+
+element "conf::c1p1" as "object"
+    with
+        id "conf::c1p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 60
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        metadata
+            x_cohort
+                kind "period"
+                period 3
+                count 20
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "A period outside every cohort is an error: it is not counted and is written under the matrix as outside every cohort"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1p0"
+                item
+                    id "conf::c1p1"
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

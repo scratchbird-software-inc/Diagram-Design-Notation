@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "The group of customers who first opened an account through the autumn spring-and-summer promotion"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 100
+                note "Everyone who opened an account between the first of March and the thirtieth of June through the promotional page of the partner shops, counted once"
+        members
+            item
+                id "conf::c1p0"
+            item
+                id "conf::c1p1"
+
+element "conf::c1p0" as "object"
+    with
+        id "conf::c1p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 100
+
+element "conf::c1p1" as "object"
+    with
+        id "conf::c1p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 55
+                note "The count after the first full month of use, including accounts that were reopened after a pause"
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Extraordinarilylongwordinacohortlabel"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 80
+        members
+            item
+                id "conf::c2p0"
+            item
+                id "conf::c2p1"
+
+element "conf::c2p0" as "object"
+    with
+        id "conf::c2p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 80
+
+element "conf::c2p1" as "object"
+    with
+        id "conf::c2p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 40
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "Long cohort labels and notes wrap at spaces inside the label column and a long word widens it; the long notes wrap in the list; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1p0"
+                item
+                    id "conf::c1p1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2p0"
+                item
+                    id "conf::c2p1"
+        projection
+            options
+        background
+            color "#ffffff"

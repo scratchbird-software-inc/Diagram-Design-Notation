@@ -6582,12 +6582,11 @@ function cohortRetention(entries: readonly ProjectedRecord[], all: readonly Loca
     const trimmed = (v: unknown) => typeof v === 'string' ? v.trim() : '', periodLabel = trimmed(options.period_label) || 'Period', periodUnit = trimmed(options.period_unit);
     const PAD = 12, CELL_PAD = 6, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, BLOCK_GAP = 16, HEAD = 15, MIN_NAME = 120, MIN_SIZE = 72, MIN_COL = 76, ROW_MIN = 32, HEAD_ROW = 24, STEPS = 11, STEP_W = 22, STEP_H = 16, LEGEND_GAP = 8;
     const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', white = '#ffffff';
-    // The ramp: one hue, from the pale colour at 0 percent to the deep colour at 100 percent (a channel is the rounded straight line between the two); the text of a cell is the dark ink or white, whichever has the larger contrast ratio with the fill.
-    const RAMP0 = [239, 246, 255], RAMP1 = [3, 54, 96];
+    // The ramp: one hue, a straight line in each colour channel (rounded) from the 0 percent colour to the 100 percent colour. The text of a cell takes the ink of the theme (resolvedText), so the ramp is chosen to keep that ink readable (4.5 to 1 or more): from a light blue to a mid blue
+    // under a light theme (dark ink), and from a deep blue to a mid-dark blue under a dark theme (light ink). Every filled cell is an item of its own.
+    const dark = themeInfo(pathValue(viewProperties, 'style.theme'))?.dark === true, RAMP0 = dark ? [10, 36, 60] : [200, 224, 242], RAMP1 = dark ? [42, 110, 163] : [102, 163, 210];
     const hex = (c: readonly number[]) => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
     const shade = (percent: number) => { const t = Math.max(0, Math.min(100, percent)) / 100; return RAMP0.map((a, i) => Math.round(a + (RAMP1[i]! - a) * t)); };
-    const luminance = (c: readonly number[]) => { const f = c.map(v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0]! + 0.7152 * f[1]! + 0.0722 * f[2]!; };
-    const inkOn = (c: readonly number[]) => { const l = luminance(c), dark = luminance([30, 41, 59]), against = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); return against(l, dark) >= against(l, 1) ? ink : white; };
     const wrap = (text: string, limit: number, size: number): string[] => {
         const lines: string[] = []; let current = '';
         for (const word of text.split(/\s+/).filter(Boolean)) {
@@ -6598,7 +6597,7 @@ function cohortRetention(entries: readonly ProjectedRecord[], all: readonly Loca
     };
     const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
     const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
-    const out: ProjectedRecord[] = [];
+    const out: ProjectedRecord[] = [], cellsOut: ProjectedRecord[] = [];
     const owner = objects[0] ?? cohortsIn[0] ?? nodes[0];
     if (!owner) return out;
     const left = frame.x + 32, top = frame.y + 64, rows = result.cohorts, columns = result.columns;
@@ -6644,8 +6643,8 @@ function cohortRetention(entries: readonly ProjectedRecord[], all: readonly Loca
             columns.forEach((p, c) => {
                 const cellB = { x: colX(c), y, width: colW, height }, v = r.cells.get(p);
                 if (!v) { prims.push(rounded(cellB, white, pale, 4, 1)); return; }
-                const fill = v.exact === undefined ? [255, 255, 255] : shade(v.exact);
-                prims.push(rounded(cellB, hex(fill), pale, 4, 1), label(cellText(v.count, v.percent), colX(c) + colW / 2, y + height / 2 + 4, TEXT, inkOn(fill), { 'text-anchor': 'middle' }));
+                const fill = v.exact === undefined ? [255, 255, 255] : shade(v.exact), text = cellText(v.count, v.percent);
+                cellsOut.push(mark(owner, view, `cohort-cell-${i}-${c}`, cellB, [rounded(cellB, hex(fill), pale, 4, 1), label(text, colX(c) + colW / 2, y + height / 2 + 4, TEXT, ink, { 'text-anchor': 'middle' })], `${r.title}, ${periodLabel} ${p}: ${text}`));
             });
             const el = byKey.get(r.key), d = `${r.title}, ${sizeText(r)}: ` + (columns.map(p => { const v = r.cells.get(p); return v ? `${p} ${cellText(v.count, v.percent)}` : ''; }).filter(Boolean).join(', ') || 'no period');
             out.push(el ? changed(el, rb, prims, d) : mark(owner, view, `cohort-row-${i}`, rb, prims, d));
@@ -6655,12 +6654,12 @@ function cohortRetention(entries: readonly ProjectedRecord[], all: readonly Loca
         if (columns.length) {
             const nameLines = wrap(ALL, nameW - 2 * CELL_PAD, TITLE), capLines = wrap(CAP, nameW - 2 * CELL_PAD, SMALL);
             const height = Math.max(ROW_MIN + SMALL_LINE, 2 * CELL_PAD + TITLE_LINE * nameLines.length + SMALL_LINE * capLines.length), rb = { x: left, y, width: tableW, height }, prims: Primitive[] = [];
-            prims.push(rounded({ x: left, y, width: nameW, height }, '#e2e8f0', pale, 4, 1), rounded({ x: left + nameW, y, width: sizeW, height }, '#e2e8f0', pale, 4, 1));
+            prims.push(rounded({ x: left, y, width: nameW, height }, '#f1f5f9', pale, 4, 1), rounded({ x: left + nameW, y, width: sizeW, height }, '#f1f5f9', pale, 4, 1));
             nameLines.forEach((l, j) => prims.push(label(l, left + CELL_PAD, y + CELL_PAD + TITLE + TITLE_LINE * j, TITLE, ink, { 'font-weight': 700 })));
             capLines.forEach((l, j) => prims.push(label(l, left + CELL_PAD, y + CELL_PAD + TITLE_LINE * nameLines.length + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .8 })));
             result.totals.forEach((t, c) => {
-                const cellB = { x: colX(c), y, width: colW, height }, fill = t.exact === undefined ? [255, 255, 255] : shade(t.exact), tc = inkOn(fill);
-                prims.push(rounded(cellB, hex(fill), pale, 4, 1), label(cellText(t.count, t.percent), colX(c) + colW / 2, y + height / 2 - 2, TEXT, tc, { 'text-anchor': 'middle' }), label('of ' + t.size, colX(c) + colW / 2, y + height / 2 + SMALL_LINE - 1, SMALL, tc, { 'text-anchor': 'middle' }));
+                const cellB = { x: colX(c), y, width: colW, height }, fill = t.exact === undefined ? [255, 255, 255] : shade(t.exact), text = cellText(t.count, t.percent);
+                cellsOut.push(mark(owner, view, `cohort-all-${c}`, cellB, [rounded(cellB, hex(fill), pale, 4, 1), label(text, colX(c) + colW / 2, y + height / 2 - 2, TEXT, ink, { 'text-anchor': 'middle' }), label('of ' + t.size, colX(c) + colW / 2, y + height / 2 + SMALL_LINE - 1, SMALL, ink, { 'text-anchor': 'middle' })], `${ALL}, ${periodLabel} ${t.period}: ${text} of ${t.size}`));
             });
             out.push(mark(owner, view, 'cohort-all', rb, prims, ALL + ' (' + CAP + '): ' + result.totals.map(t => `${t.period} ${cellText(t.count, t.percent)} of ${t.size}`).join(', ')));
             y += height;
@@ -6697,7 +6696,7 @@ function cohortRetention(entries: readonly ProjectedRecord[], all: readonly Loca
         const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
         out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
     }
-    return out;
+    return [...out, ...cellsOut];
 }
 /**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,

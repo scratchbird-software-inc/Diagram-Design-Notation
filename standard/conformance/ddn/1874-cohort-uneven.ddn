@@ -1,0 +1,126 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Alpha"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 100
+        members
+            item
+                id "conf::c1p0"
+            item
+                id "conf::c1p1"
+            item
+                id "conf::c1p2"
+
+element "conf::c1p0" as "object"
+    with
+        id "conf::c1p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 100
+
+element "conf::c1p1" as "object"
+    with
+        id "conf::c1p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 60
+
+element "conf::c1p2" as "object"
+    with
+        id "conf::c1p2"
+        metadata
+            x_cohort
+                kind "period"
+                period 2
+                count 40
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Beta"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 50
+        members
+            item
+                id "conf::c2p0"
+            item
+                id "conf::c2p1"
+
+element "conf::c2p0" as "object"
+    with
+        id "conf::c2p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 50
+
+element "conf::c2p1" as "object"
+    with
+        id "conf::c2p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 30
+
+element "conf::c3" as "container"
+    with
+        id "conf::c3"
+        title "Gamma"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 200
+        members
+            item
+                id "conf::c3p0"
+
+element "conf::c3p0" as "object"
+    with
+        id "conf::c3p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 200
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "The row all cohorts with uneven coverage: three cohorts of 100, 50 and 200 members. Period 0 has all three: (100 + 50 + 200) / (100 + 50 + 200) = 350 of 350 = 100%. Period 1 has the first two: (60 + 30) / (100 + 50) = 90 of 150 = 60%. Period 2 has the first only: 40 of 100 = 40%"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1p0"
+                item
+                    id "conf::c1p1"
+                item
+                    id "conf::c1p2"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2p0"
+                item
+                    id "conf::c2p1"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c3p0"
+        projection
+            options
+        background
+            color "#ffffff"

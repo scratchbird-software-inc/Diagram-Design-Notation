@@ -1,0 +1,88 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Jan 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 120
+        members
+            item
+                id "conf::c1p0"
+            item
+                id "conf::c1p1"
+
+element "conf::c1p0" as "object"
+    with
+        id "conf::c1p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 120
+
+element "conf::c1p1" as "object"
+    with
+        id "conf::c1p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 130
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Feb 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 100
+        members
+            item
+                id "conf::c2p0"
+            item
+                id "conf::c2p1"
+
+element "conf::c2p0" as "object"
+    with
+        id "conf::c2p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 100
+
+element "conf::c2p1" as "object"
+    with
+        id "conf::c2p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 40
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "A count above the size is a warning and is drawn as written: 130 of 120 is 108%, shaded as 100"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1p0"
+                item
+                    id "conf::c1p1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2p0"
+                item
+                    id "conf::c2p1"
+        projection
+            options
+        background
+            color "#ffffff"

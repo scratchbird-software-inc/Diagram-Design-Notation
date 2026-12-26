@@ -2618,6 +2618,18 @@
       "third": "sketch"
     },
     {
+      "id": "cohort.retention@1",
+      "title": "Shopping list app: how many people come back",
+      "entry": "examples/basics/207-cohort-retention.ddn",
+      "view": "signups",
+      "svg": "gallery/profiles/cohort-retention-1.svg",
+      "description": "cohort.retention@1: groups that started together with their sizes and the count in each later period, as a table shaded by the percent of the size, with an all-cohorts row weighted over only the cohorts that have the period.",
+      "audience": "proc",
+      "name": "Cohort retention matrix",
+      "summary": "Shows how many people from each starting group were still active in each later period.",
+      "third": "sketch"
+    },
+    {
       "id": "chebotko.conceptual@1",
       "title": "Video sharing: conceptual data model",
       "entry": "examples/basics/202-chebotko-conceptual.ddn",
@@ -9475,13 +9487,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-206-linked-glossary.ddn.svg"
+    },
+    {
+      "id": "examples-basics-207-cohort-retention.ddn",
+      "entry": "examples/basics/207-cohort-retention.ddn",
+      "title": "Shopping list app: how many people come back",
+      "views": [
+        {
+          "id": "signups",
+          "title": "Shopping list app: how many people come back",
+          "profile": "cohort.retention@1",
+          "elements": 33,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-207-cohort-retention.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 220,
+    "profiles": 221,
     "sheets": 9,
-    "entries": 260,
-    "views": 572,
+    "entries": 261,
+    "views": 573,
     "audiences": 7
   },
   "audiences": [
