@@ -7,7 +7,7 @@
     "table.records@1"
   ],
   "gzip_bytes": {
-    "verifier": 204800,
+    "verifier": 205824,
     "viewer": 344064,
     "designer_increment": 153600,
     "designer_total": 450560
@@ -39,6 +39,13 @@
     "W8"
   ],
   "changes": [
+    {
+      "date": "2026-12-26",
+      "target": "gzip_bytes.verifier",
+      "from": 204800,
+      "to": 205824,
+      "reason": "Owner decision (2026-12-26): ceilings are raised as needed while the missing diagram types are built, and optimised after they are all done. cohort.retention@1 added profile data to the native index and took the native verifier to 204,835 gzip (35 over). Raised to 201 KiB."
+    },
     {
       "date": "2026-12-03",
       "target": "gzip_bytes.viewer",

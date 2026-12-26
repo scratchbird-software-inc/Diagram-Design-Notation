@@ -54,7 +54,8 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 336 * 1024],
     ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 440 * 1024],
     // Verifier gzip ceiling raised from 100 KiB to 192 KiB on 2026-12-03 (owner decision, item V2); now enforced.
-    ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 200 * 1024],
+    // Verifier raised from 200 KiB to 201 KiB on 2026-12-26 (owner decision: size ceilings rise as needed while the missing diagram types are built, to be optimised afterwards; cohort.retention@1 took it to 204,835 of 204,800).
+    ['ddn-verifier', 'verifier-entry', 'verifier', 1024 * 1024, 201 * 1024],
 ]) {
     const script = ddnScriptNotice + bundle(join(built, 'standalone/src', (edition === 'complete' ? 'complete-' : '') + entry + '.js'), edition, { built, ts }).replace(/<\/script/gi, '<\\/script');
     const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+pageTitle[moduleEntry]+'</title><meta name="description" content="'+pageSummary[moduleEntry]+'">'+ddnHtmlNotice()+(moduleEntry==='verifier'?'':'<script src="ddn-fonts.js"></script>')+'<script src="ddn-languages.js"></script>'+(moduleEntry==='designer'?'<script src="ddn-convert.js"></script>':'')+'</head><body><noscript><h1>'+pageTitle[moduleEntry]+'</h1><p>This local DDN utility needs JavaScript enabled.</p></noscript><script>\n' + script + '\n</script></body></html>\n';
