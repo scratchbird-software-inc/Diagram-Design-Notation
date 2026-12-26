@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1856,
+ "count": 1883,
  "cases": [
   {
    "name": "001-card-short",
@@ -14860,6 +14860,222 @@
     "rendering-handdrawn"
    ],
    "items": 9
+  },
+  {
+   "name": "1857-cohort-full",
+   "title": "A full record: six cohorts and seven periods in the triangle shape, the label Month and the unit since sign-up, notes on cohorts and a period, the row all cohorts (period 0 adds the six counts and the six sizes, period 6 only Jan 2026), the legend and the caption 6 cohorts, 7 periods",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 46
+  },
+  {
+   "name": "1858-cohort-one",
+   "title": "The smallest record: one cohort with one period gives the caption 1 cohort, 1 period",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1859-cohort-no-periods",
+   "title": "A cohort with a size and no period is a warning: its row has the label and the size and no cell; the caption counts 0 periods when no cohort has one",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1860-cohort-over",
+   "title": "A count above the size is a warning and is drawn as written: 130 of 120 is 108%, shaded as 100",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1861-cohort-size-zero",
+   "title": "A size of 0 is a warning and its percent is n/a: the cell reads 5 (n/a) and has no shade; the cohort adds 0 to the row all cohorts",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1862-cohort-size-missing",
+   "title": "A cohort with no size is an error: its size cell reads size not written, its cells show the count and n/a, and it is left out of the row all cohorts",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1863-cohort-size-fraction",
+   "title": "A size that is not a whole number (12.5) and a negative size (-4) are errors: the sizes are drawn as written and no percent is worked out",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1864-cohort-count-negative",
+   "title": "A negative count is an error: the period is not drawn as a cell, it is written under the matrix as not read, and its column still exists because the other cohort has the period",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1865-cohort-period-fraction",
+   "title": "A period number that is not a whole number (1.5) is an error: it is written under the matrix as not read",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1866-cohort-period-missing",
+   "title": "A period with no period number and a period with no count are errors: both are written under the matrix as not read",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1867-cohort-period-twice",
+   "title": "Two periods with the same number in one cohort are an error: the first (60) is drawn and the second (65) is written under the matrix as written twice",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1868-cohort-outside",
+   "title": "A period outside every cohort is an error: it is not counted and is written under the matrix as outside every cohort",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1869-cohort-in-cohort",
+   "title": "A cohort inside a cohort is an error: the inner cohort is drawn as a row of its own after the outer one and each keeps its own periods",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1870-cohort-in-period",
+   "title": "An object inside a period is an error: the inner object is not counted and is written under the matrix as outside every cohort",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1871-cohort-kind",
+   "title": "An unknown kind is an error: an object of another kind is not counted and is written under the matrix with its kind; a container of another kind is still a row with Kind not read under its label",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1872-cohort-duplicate",
+   "title": "Two cohorts with one title ignoring capital letters are a warning; both are drawn as rows",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1873-cohort-none",
+   "title": "No cohort is a warning: only the caption 0 cohorts, 0 periods stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 3
+  },
+  {
+   "name": "1874-cohort-uneven",
+   "title": "The row all cohorts with uneven coverage: three cohorts of 100, 50 and 200 members. Period 0 has all three: (100 + 50 + 200) / (100 + 50 + 200) = 350 of 350 = 100%. Period 1 has the first two: (60 + 30) / (100 + 50) = 90 of 150 = 60%. Period 2 has the first only: 40 of 100 = 40%",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1875-cohort-rounding",
+   "title": "Rounding to the nearest whole percent, a half rounding up: 1 of 8 is 12.5 and is drawn 13%, 1 of 3 is 33%, 2 of 3 is 67%, 0 of 5 is 0%",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 20
+  },
+  {
+   "name": "1876-cohort-gap",
+   "title": "A period number that no cohort wrote between the smallest and the largest still has a column, blank in every row: periods 0, 2 and 5 are written, so the columns are 0 to 5",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 17
+  },
+  {
+   "name": "1877-cohort-start-at-one",
+   "title": "No period 0 written: the columns start at the smallest period written (1) and the percent is always the count over the size",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1878-cohort-label-unit",
+   "title": "The period label Week and the period unit of 7 days give the heading Week (of 7 days); with only a unit the label stays Period",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1879-cohort-unit-only",
+   "title": "Only a unit written: the heading is Period (month)",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1880-cohort-long",
+   "title": "Long cohort labels and notes wrap at spaces inside the label column and a long word widens it; the long notes wrap in the list; nothing is cut",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1881-cohort-notes-element",
+   "title": "A note element of the drawing stands to the right of the matrix",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 11
+  },
+  {
+   "name": "1882-cohort-grid-24",
+   "title": "Twenty-four cohorts and twenty-four periods (0 to 23) in the triangle shape: every cell has the same width, nothing overlaps and the caption is 24 cohorts, 24 periods",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 353
+  },
+  {
+   "name": "1883-cohort-dark",
+   "title": "The cohort retention matrix under the night theme: the cells keep their shade and the text of each cell is repaired against that cell's own fill",
+   "rules": [
+    "rendering-cohort"
+   ],
+   "items": 46
   }
  ]
 }

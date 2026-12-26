@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Jan 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 100
+        members
+            item
+                id "conf::c1p0"
+            item
+                id "conf::c1p1"
+
+element "conf::c1p0" as "object"
+    with
+        id "conf::c1p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 70
+
+element "conf::c1p1" as "object"
+    with
+        id "conf::c1p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 2
+                count 50
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Feb 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 100
+        members
+            item
+                id "conf::c2p0"
+
+element "conf::c2p0" as "object"
+    with
+        id "conf::c2p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 65
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "No period 0 written: the columns start at the smallest period written (1) and the percent is always the count over the size"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1p0"
+                item
+                    id "conf::c1p1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2p0"
+        projection
+            options
+        background
+            color "#ffffff"

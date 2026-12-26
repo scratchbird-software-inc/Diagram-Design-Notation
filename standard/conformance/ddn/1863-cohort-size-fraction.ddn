@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Jan 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 12.5
+        members
+            item
+                id "conf::c1p0"
+            item
+                id "conf::c1p1"
+
+element "conf::c1p0" as "object"
+    with
+        id "conf::c1p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 10
+
+element "conf::c1p1" as "object"
+    with
+        id "conf::c1p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 5
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Feb 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size -4
+        members
+            item
+                id "conf::c2p0"
+
+element "conf::c2p0" as "object"
+    with
+        id "conf::c2p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 3
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "A size that is not a whole number (12.5) and a negative size (-4) are errors: the sizes are drawn as written and no percent is worked out"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1p0"
+                item
+                    id "conf::c1p1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2p0"
+        projection
+            options
+        background
+            color "#ffffff"

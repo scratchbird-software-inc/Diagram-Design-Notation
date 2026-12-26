@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Jan 2026"
+        metadata
+            x_cohort
+                kind "cohort"
+                size 100
+        members
+            item
+                id "conf::c1p0"
+            item
+                id "conf::c1p1"
+            item
+                id "conf::c1p2"
+
+element "conf::c1p0" as "object"
+    with
+        id "conf::c1p0"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 100
+
+element "conf::c1p1" as "object"
+    with
+        id "conf::c1p1"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 60
+
+element "conf::c1p2" as "object"
+    with
+        id "conf::c1p2"
+        metadata
+            x_cohort
+                kind "period"
+                period 1
+                count 65
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "Two periods with the same number in one cohort are an error: the first (60) is drawn and the second (65) is written under the matrix as written twice"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1p0"
+                item
+                    id "conf::c1p1"
+                item
+                    id "conf::c1p2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Jan 2026"
+        metadata
+            x_cohort
+                kind "group"
+                size 100
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        metadata
+            x_cohort
+                kind "period"
+                period 0
+                count 100
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "A wish"
+        metadata
+            x_cohort
+                kind "wish"
+                period 1
+                count 5
+
+view "view" as "cohort.retention@1"
+    with
+        id "view"
+        title "An unknown kind is an error: an object of another kind is not counted and is written under the matrix with its kind; a container of another kind is still a row with Kind not read under its label"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"
