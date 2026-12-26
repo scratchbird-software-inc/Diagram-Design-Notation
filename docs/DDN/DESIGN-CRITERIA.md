@@ -65,7 +65,7 @@ Diagrams and tools stay usable for people with low vision or colour-vision diffe
 A tool should start with only what it needs. Diagram families, panels, fonts and languages load when used.
 
 - **Why:** small files load fast and are easier to embed. A growing format must not make every page heavier.
-- **Where:** the ceilings are in `standard/utilities/contracts/budgets.json` and the build code (see [BUILDING.md](BUILDING.md)). The 216 optional profiles are split into 19 packs that load on demand ([MODULAR-DISTRIBUTION.md](MODULAR-DISTRIBUTION.md)). Ceilings have been raised only by recorded owner decisions (the `changes` list in `budgets.json`), and loading a part later is preferred to raising a ceiling. The verifier size target is recorded as still open ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
+- **Where:** the ceilings are in `standard/utilities/contracts/budgets.json` and the build code (see [BUILDING.md](BUILDING.md)). The 217 optional profiles are split into 19 packs that load on demand ([MODULAR-DISTRIBUTION.md](MODULAR-DISTRIBUTION.md)). Ceilings have been raised only by recorded owner decisions (the `changes` list in `budgets.json`), and loading a part later is preferred to raising a ceiling. The verifier size target is recorded as still open ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
 
 ## 10. Languages are optional packs
 

@@ -225,7 +225,7 @@ def build():
     for key, entry in relations.items():
         parts.append(entry['name'] + ' = ' + ','.join(entry['source_ids']) + '>' + ','.join(entry['target_ids']) + ';' + typeref(entry['qualifier_schema']) + ';' + entry['qualifiers_and_rules'])
 
-    # Deduplicate exact palettes and constraints across all 220 profiles.
+    # Deduplicate exact palettes and constraints across all 221 profiles.
     sets, rules = {}, {}
     def group(values, prefix):
         signature = tuple(sorted(values))
@@ -308,4 +308,4 @@ if __name__ == '__main__':
             raise SystemExit('DDN AI reference is stale; run tooling/website/build-ai-reference.py')
     else:
         OUTPUT.write_text(text)
-    print(f'DDN AI reference: {len(text.encode()):,} bytes, {len(text.splitlines()):,} lines; 220 profiles.')
+    print(f'DDN AI reference: {len(text.encode()):,} bytes, {len(text.splitlines()):,} lines; 221 profiles.')
