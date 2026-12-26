@@ -1,7 +1,7 @@
 # Appearance controls and presets
 
 Open the [review page](../../website/features/appearance.html) to compare the
-Light, Dark, Midnight and Warm interfaces and four texture families. Select a note and
+interface themes (Light, Dark, Midnight, Warm, Forest, Graphite and two high-contrast themes) and four texture families. Select a note and
 choose **Appearance & presets**. Background, Font and Presets use a shared
 movable floating form; **Properties** and **Paper & attachments** use the same
 shell. Drag the title to move a form, or focus its Move control and use the arrow
