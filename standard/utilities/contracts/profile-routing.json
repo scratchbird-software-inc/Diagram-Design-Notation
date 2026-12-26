@@ -16061,6 +16061,66 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "cohort.retention@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/cohort.retention@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/cohort.retention@1",
+      "schema_definition": "profile_cohort.retention@1",
+      "catalogue": [
+        "C159"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view options are period_label (text: the word for the columns, default Period) and period_unit (text, for example month: drawn after the label in brackets, so Period (month)); both are optional and drawn as written. Each cohort is an element with the role container and x_cohort.kind cohort (optional); its title is the cohort label as written, x_cohort.size is the number of members at the start (a whole number that is not negative; required) and an optional x_cohort.note is drawn in the list under the matrix. Each period count is an element with the role object written inside a cohort, with x_cohort.kind period (optional), x_cohort.period (the periods since the start, a whole number that is not negative; 0 is allowed and is only another period: it is not assumed to equal the size) and x_cohort.count (a whole number that is not negative) and an optional x_cohort.note. Elements with the role note stand to the right.",
+        "The derived values are only these. The percent of a written cell is count divided by size, rounded to the nearest whole percent (a half is rounded up) and written with the count as n (p%); a count above the size is written as it is (over 100 percent); a cohort of size 0 gives n/a. The columns are every whole period number from the smallest to the largest written in any cohort; a cell the author did not write is blank, never zero. The row all cohorts gives for each column the sum of the counts divided by the sum of the sizes, over only the cohorts that have that period written (cohorts without a valid size are left out), with the caption weighted, cohorts with this period only. The caption reads c cohorts, p periods (p is the number of columns). The shade of a cell is one ramp from 0 to 100 percent (above 100 is drawn as 100); the count and the percent are always written, so the colour is never the only carrier; there is no threshold and no good or bad colour. Cohorts stay in the order written.",
+        "DDN-COHORT-SIZE: a cohort with no size, or a size that is not a whole number or is negative is an error; a size of 0 is a warning (the percent is n/a). DDN-COHORT-PERIOD (error): a period with a missing, non-integer or negative period or count. DDN-COHORT-OVER (warning): a count greater than the size (the percent is drawn as written; a cohort may count returners). DDN-COHORT-DUPLICATE-PERIOD (error): two periods with the same number in one cohort (the first is drawn, the second is written under the matrix). DDN-COHORT-DUPLICATE (warning): two cohorts with the same title ignoring capital letters. DDN-COHORT-KIND (error): a kind other than cohort on a container or other than period on an object. DDN-COHORT-OUTSIDE (error): a period outside every cohort, a cohort inside a cohort, or an object inside an object. DDN-COHORT-EMPTY (warning): no cohort at all, or a cohort with no period. There is no diagnostic about a sample size, a trend or a drop. Not in version 1: retention curves or line charts, rolling or unbounded retention, revenue cohorts, segment comparison, forecasting, calendar-aligned cohort generation from event data, statistical significance."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Cohort retention matrix (initial pack): a record of groups of people or accounts that started together (cohorts), how many there were at the start (the size) and how many were still active, or returned, in each later period. One table draws a row for each cohort in the order written (the cohort label, its size as n = size, then one cell for each period); a cell shows the count and the percent (count / size, rounded to the nearest whole percent) and is shaded on one single-hue ramp from 0 to 100 percent; a period the author did not write is a blank cell. The bottom row, all cohorts, shows for each period the sum of the counts divided by the sum of the sizes over only the cohorts that have that period written. A legend draws the ramp. The notes of cohorts and periods are drawn as a small list under the matrix. A caption gives the number of cohorts and periods. It records what the author wrote and derives only percentages: it never forecasts, never labels a figure good or bad and defines no retention method.",
+      "exclusions": [
+        "retention curves or line charts",
+        "rolling or unbounded retention",
+        "revenue cohorts",
+        "segment comparison",
+        "forecasting or churn prediction",
+        "customer lifetime value",
+        "calendar-aligned cohort generation from event data",
+        "statistical significance",
+        "judging a retention figure good or bad"
+      ],
+      "editor_requirements": [
+        "Write the word for the columns in the view as period_label and the unit as period_unit if they apply; create one container for each cohort (kind cohort, with its size and an optional note) and, inside it, one object for each period you know (kind period, with period, count and an optional note)."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "cohort"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/cohort-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "term.glossary@1",
       "method": "MT01",
       "workarea": "WA01",

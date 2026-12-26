@@ -1,0 +1,172 @@
+version ddn-next-1
+
+view Signups as cohort.retention@1
+    with
+        id "signups"
+        title "Shopping list app: how many people come back"
+        projection
+            options
+                period_label "Month"
+                period_unit "since sign-up"
+    element C1 as container : Jan 2026
+        with
+            metadata.x_cohort.kind cohort
+            metadata.x_cohort.size 120
+            metadata.x_cohort.note "Signed up during the new-year campaign."
+        element C1P0 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 0
+                metadata.x_cohort.count 120
+        element C1P1 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 1
+                metadata.x_cohort.count 78
+        element C1P2 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 2
+                metadata.x_cohort.count 61
+        element C1P3 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 3
+                metadata.x_cohort.count 52
+                metadata.x_cohort.note "Includes people who returned after a reminder email."
+        element C1P4 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 4
+                metadata.x_cohort.count 47
+        element C1P5 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 5
+                metadata.x_cohort.count 43
+        element C1P6 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 6
+                metadata.x_cohort.count 40
+    element C2 as container : Feb 2026
+        with
+            metadata.x_cohort.kind cohort
+            metadata.x_cohort.size 140
+        element C2P0 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 0
+                metadata.x_cohort.count 140
+        element C2P1 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 1
+                metadata.x_cohort.count 92
+        element C2P2 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 2
+                metadata.x_cohort.count 70
+        element C2P3 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 3
+                metadata.x_cohort.count 58
+        element C2P4 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 4
+                metadata.x_cohort.count 50
+        element C2P5 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 5
+                metadata.x_cohort.count 46
+    element C3 as container : Mar 2026
+        with
+            metadata.x_cohort.kind cohort
+            metadata.x_cohort.size 95
+        element C3P0 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 0
+                metadata.x_cohort.count 95
+        element C3P1 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 1
+                metadata.x_cohort.count 66
+        element C3P2 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 2
+                metadata.x_cohort.count 49
+        element C3P3 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 3
+                metadata.x_cohort.count 41
+        element C3P4 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 4
+                metadata.x_cohort.count 37
+    element C4 as container : Apr 2026
+        with
+            metadata.x_cohort.kind cohort
+            metadata.x_cohort.size 160
+            metadata.x_cohort.note "The app had a new start screen from this month."
+        element C4P0 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 0
+                metadata.x_cohort.count 160
+        element C4P1 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 1
+                metadata.x_cohort.count 101
+        element C4P2 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 2
+                metadata.x_cohort.count 79
+        element C4P3 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 3
+                metadata.x_cohort.count 66
+    element C5 as container : May 2026
+        with
+            metadata.x_cohort.kind cohort
+            metadata.x_cohort.size 110
+        element C5P0 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 0
+                metadata.x_cohort.count 110
+        element C5P1 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 1
+                metadata.x_cohort.count 75
+        element C5P2 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 2
+                metadata.x_cohort.count 58
+    element C6 as container : Jun 2026
+        with
+            metadata.x_cohort.kind cohort
+            metadata.x_cohort.size 130
+        element C6P0 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 0
+                metadata.x_cohort.count 130
+        element C6P1 as object
+            with
+                metadata.x_cohort.kind period
+                metadata.x_cohort.period 1
+                metadata.x_cohort.count 88

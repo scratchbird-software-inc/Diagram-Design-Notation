@@ -105,6 +105,7 @@
 | spc.chart@1 | graph | MT01 | {} |
 | qfd.house@1 | graph | MT01 | {} |
 | kano.model@1 | graph | MT01 | {} |
+| cohort.retention@1 | graph | MT01 | {} |
 | spag.diagram@1 | graph | MT01 | {} |
 | qplan.sheet@1 | graph | MT01 | {} |
 | adr.log@1 | graph | MT01 | {} |
@@ -429,6 +430,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | spc.chart@1 | Control chart | DDN (MT01) | Board and structured canvas (VW05) | — |
 | qfd.house@1 | House of quality | DDN (MT01) | Board and structured canvas (VW05) | — |
 | kano.model@1 | Kano model | DDN (MT01) | Board and structured canvas (VW05) | — |
+| cohort.retention@1 | Cohort retention matrix | DDN (MT01) | Board and structured canvas (VW05) | — |
 | spag.diagram@1 | Spaghetti diagram | DDN (MT01) | Board and structured canvas (VW05) | — |
 | qplan.sheet@1 | Quality plan | DDN (MT01) | Board and structured canvas (VW05) | — |
 | adr.log@1 | Architecture decision log | DDN (MT01) | Board and structured canvas (VW05) | — |
