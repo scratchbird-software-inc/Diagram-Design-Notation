@@ -10,7 +10,7 @@ export interface CohortInput { readonly key: string; readonly title: string; rea
 export interface CohortPeriodInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly period?: unknown; readonly count?: unknown; readonly note?: unknown; readonly members?: readonly string[] }
 export type CohortCode = 'DDN-COHORT-SIZE' | 'DDN-COHORT-PERIOD' | 'DDN-COHORT-OVER' | 'DDN-COHORT-DUPLICATE-PERIOD' | 'DDN-COHORT-DUPLICATE' | 'DDN-COHORT-KIND' | 'DDN-COHORT-OUTSIDE' | 'DDN-COHORT-EMPTY';
 /** `error` marks a wrong value; an issue without it is a warning. An issue with no key belongs to the whole view. */
-export interface CohortIssue { readonly code: CohortCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined }
+export interface CohortIssue { readonly code: CohortCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface CohortCell { readonly count: number; readonly percent: number | undefined; readonly exact: number | undefined }
 export interface CohortRow {
     readonly key: string; readonly title: string; readonly note: string;
@@ -49,7 +49,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 export const cohortCaption = (cohorts: number, periods: number): string => `${plural(cohorts, 'cohort', 'cohorts')}, ${plural(periods, 'period', 'periods')}`;
 
 export function computeCohort(cohortsIn: readonly CohortInput[], objectsIn: readonly CohortPeriodInput[]): CohortResult {
-    const issues: CohortIssue[] = [], add = (code: CohortCode, message: string, key?: string, error?: boolean) => issues.push({ code, message, key, error });
+    const issues: CohortIssue[] = [], add = (code: CohortCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const cohortKeys = new Set(cohortsIn.map(c => c.key)), objectKeys = new Set(objectsIn.map(o => o.key)), byKey = new Map(objectsIn.map(o => [o.key, o] as const));
     for (const c of cohortsIn) { const kind = clean(c.kind); if (kind && kind !== COHORT_KIND) add('DDN-COHORT-KIND', 'A cohort kind must be cohort', c.key, true); }
     const other: { title: string; kind: string }[] = [], notPeriod = new Set<string>();
@@ -66,7 +66,7 @@ export function computeCohort(cohortsIn: readonly CohortInput[], objectsIn: read
         const title = clean(c.title), id = same(title);
         if (id) { if (titles.has(id)) add('DDN-COHORT-DUPLICATE', `Two cohorts have the same title: ${title}`, c.key); else titles.add(id); }
         const raw = c.size, size = whole(raw);
-        if (raw === undefined || raw === null || raw === '') add('DDN-COHORT-SIZE', 'This cohort has no size', c.key, true);
+        if (raw === undefined || raw === null || raw === '') add('DDN-COHORT-SIZE', 'This cohort has no size', c.key, false, true);
         else if (size === undefined) add('DDN-COHORT-SIZE', `The size must be a whole number, not ${written(raw)}`, c.key, true);
         else if (size === 0) add('DDN-COHORT-SIZE', 'The size is 0', c.key);
         const cells = new Map<number, CohortCell>(), periodNotes: { period: number; note: string }[] = [], notDrawn: string[] = [];
@@ -76,7 +76,7 @@ export function computeCohort(cohortsIn: readonly CohortInput[], objectsIn: read
             if (!o || notPeriod.has(m) || holder.get(m) !== c.key) continue;
             any = true;
             const p = whole(o.period), n = whole(o.count);
-            if (p === undefined || n === undefined) { add('DDN-COHORT-PERIOD', 'A period needs a whole period number and count', o.key, true); notDrawn.push(text(o) + ' (not read)'); continue; }
+            if (p === undefined || n === undefined) { const missing = (v: unknown) => v === undefined || v === null || v === ''; add('DDN-COHORT-PERIOD', 'A period needs a whole period number and count', o.key, !(missing(o.period) || missing(o.count)), missing(o.period) || missing(o.count)); notDrawn.push(text(o) + ' (not read)'); continue; }
             if (cells.has(p)) { add('DDN-COHORT-DUPLICATE-PERIOD', `Period ${p} is written twice`, o.key, true); notDrawn.push(text(o) + ' (written twice)'); continue; }
             if (size !== undefined && n > size) add('DDN-COHORT-OVER', `The count ${n} is above the size`, o.key);
             const percent = size === undefined ? undefined : cohortPercent(n, size);
