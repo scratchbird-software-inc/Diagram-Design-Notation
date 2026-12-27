@@ -128,6 +128,7 @@ const profiles = {
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
     'cohort.retention@1': ['cohort'],
+    'attribution.record@1': ['attribution'],
     'spag.diagram@1': ['spag'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
@@ -788,6 +789,12 @@ function preview(document, example) {
             [0, 1, 2, 3, 4].forEach(r => [0, 1, 2, 3, 4].forEach(c => { if (c < 5 - r)
                 rect(4 + c * 15, 4 + r * 11, 13, 9, colours[(c + r) % 2 === 0 ? 1 : 2], 1); }));
             rect(4, 60, 73, 3, muted, 1);
+            break;
+        }
+        case 'attribution': {
+            [0, 1].forEach(r => [0, 1, 2].forEach(c => { rect(4 + c * 26, 4 + r * 14, 18, 10, colours[(c + r) % 2 === 0 ? 1 : 2], 1); if (c < 2)
+                line(22 + c * 26, 9 + r * 14, 30 + c * 26, 9 + r * 14, muted, 1); }));
+            [0, 1, 2].forEach(r => [0, 1, 2].forEach(c => rect(4 + c * 26, 36 + r * 10, 24, 8, colours[3], 1)));
             break;
         }
         case 'qplan': {

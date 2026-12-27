@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "Order"
+        metadata
+            x_attribution
+                kind "journey"
+                value 120
+        members
+            item
+                id "conf::j1t0"
+            item
+                id "conf::j1t1"
+            item
+                id "conf::j1t2"
+
+element "conf::j1t0" as "object"
+    with
+        id "conf::j1t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Social"
+                day 9
+
+element "conf::j1t1" as "object"
+    with
+        id "conf::j1t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 4
+
+element "conf::j1t2" as "object"
+    with
+        id "conf::j1t2"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Social"
+                day 1
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "A channel touched twice in one journey adds both credits: Social stands once in the table with 40 + 40 = 80 of 120 under linear"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j1t0"
+                item
+                    id "conf::j1t1"
+                item
+                    id "conf::j1t2"
+        projection
+            options
+                attribution_models "first, linear"
+        background
+            color "#ffffff"

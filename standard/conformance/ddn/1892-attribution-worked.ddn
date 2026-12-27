@@ -1,0 +1,68 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "Order"
+        metadata
+            x_attribution
+                kind "journey"
+                value 70
+        members
+            item
+                id "conf::j1t0"
+            item
+                id "conf::j1t1"
+            item
+                id "conf::j1t2"
+
+element "conf::j1t0" as "object"
+    with
+        id "conf::j1t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Display ad"
+                day 14
+
+element "conf::j1t1" as "object"
+    with
+        id "conf::j1t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 7
+
+element "conf::j1t2" as "object"
+    with
+        id "conf::j1t2"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Paid search"
+                day 0
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "The worked example: one journey of 70 with touches 14, 7 and 0 days before the conversion. Linear 23.33 each; position 40/20 gives 28, 28 and 14; decay with a half-life of 7 days has the weights 1/4, 1/2 and 1 so the shares are 1/7, 2/7 and 4/7 and the credit 10, 20 and 40"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j1t0"
+                item
+                    id "conf::j1t1"
+                item
+                    id "conf::j1t2"
+        projection
+            options
+                attribution_models "linear, position, decay"
+                position_first 40
+                position_last 20
+                decay_half_life 7
+                value_unit "USD"
+        background
+            color "#ffffff"

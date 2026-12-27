@@ -16061,6 +16061,64 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "attribution.record@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/attribution.record@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/attribution.record@1",
+      "schema_definition": "profile_attribution.record@1",
+      "catalogue": [
+        "C160"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view options are attribution_models (text, required to draw anything: a comma-separated list chosen from the fixed words first, last, linear, position and decay; there is no default model), position_first and position_last (numbers of percent for the first and the last touch under position; the middle touches share the rest equally; required when position is listed; each from 0 to 100 and together at most 100), decay_half_life (a number of days above 0; required when decay is listed) and value_unit (text drawn after the values, for example USD). Each journey is an element with the role container and x_attribution.kind journey (optional); its title is the journey label, x_attribution.value is the value of the conversion (a number that is not negative; 1 when not written, then drawn as value 1 (default)) and an optional x_attribution.note is drawn in the list under the journeys. Each touchpoint is an element with the role object written inside a journey, with x_attribution.kind touch (optional), x_attribution.channel (text, exactly as written: capital letters count, so Email and email are two channels), x_attribution.day (a number of days before the conversion that is not negative; needed under decay) and an optional x_attribution.note. The touches of a journey are in the order written. Elements with the role note stand to the right.",
+        "The derived values are only these. Per journey and per listed model, the share of each touch: first gives all to the first touch; last all to the last touch; linear gives each touch 1 over the number of touches; position gives the first touch position_first percent, the last touch position_last percent and each middle touch the rest divided equally (one touch receives 100 percent; with two touches the two weights are scaled to sum to 100); decay gives each touch the weight 2 to the power of minus day over decay_half_life and the shares are the weights divided by their sum. The credit of a touch is its share times the value of the journey. Per channel and model the credit is the sum over all journeys of the credits of its touches (a channel touched twice in one journey adds both), written with its percent of the total credit of the column (rounded to the nearest whole percent, a half rounded up), and a total row follows. Channels are in the order of first appearance and models in the order listed. The caption reads j journeys, t touches, m models. Nothing infers which model is right.",
+        "DDN-ATTRIBUTION-MODELS: no attribution_models is a warning while drafting and an error in a review; an unknown model word or a model listed twice is an error. DDN-ATTRIBUTION-WEIGHTS: position without both weights is a warning while drafting and an error in a review; a weight that is not a number from 0 to 100, or two weights above 100 together, is an error. DDN-ATTRIBUTION-HALFLIFE: decay without a half-life is a warning while drafting and an error in a review; a half-life that is not a number above 0 is an error. DDN-ATTRIBUTION-DAY: a touch with no day under decay is a warning while drafting and an error in a review (the journey is left out of the decay column and a note says so); a day that is negative or not a number is an error. DDN-ATTRIBUTION-VALUE (error): a value that is negative or not a number. DDN-ATTRIBUTION-CHANNEL: channel names that differ only by capital letters are a warning; a touch with no channel is a warning while drafting and an error in a review. DDN-ATTRIBUTION-KIND (error): a kind other than journey on a container or touch on an object. DDN-ATTRIBUTION-OUTSIDE (error): a touch outside every journey, a journey inside a journey, or an object inside an object. DDN-ATTRIBUTION-DUPLICATE (warning): two journeys with the same title ignoring capital letters. DDN-ATTRIBUTION-EMPTY (warning): no journey at all, or a journey with no touch. There is no diagnostic about a sample size, a model choice or a dominant channel. Not in version 1: data-driven models (Shapley, Markov, logistic), incrementality tests, cross-device identity, view-through windows, spend and return on spend, and forecasting."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Multi-touch attribution record (initial pack): a record of customer journeys and how the credit for each conversion is shared among the channels that touched it, under attribution models the author names. Each journey is drawn as a row: its title, its conversion value and its touchpoints as a left-to-right chain of labelled chips (the channel, and the day when written) joined by arrows, in the order written (the first written is the first touch, the last written the last touch). Below, one table gives the credit of each channel under each model the author listed (the credit and its percent of the total, with a total row), and under each model's heading its rule in plain words. The models are first (all credit to the first touch), last (to the last touch), linear (equal shares), position (set percents for the first and the last touch, the rest shared equally) and decay (a weight of 2 to the power of minus the days before the conversion over a half-life, shares proportional to the weights). It records what the author wrote and does only the allocation arithmetic: it never says which model is right, never claims a channel caused a conversion and defines no tracking method.",
+      "exclusions": [
+        "choosing or recommending an attribution model",
+        "data-driven models (Shapley, Markov, logistic)",
+        "incrementality or causal claims",
+        "cross-device identity resolution",
+        "view-through windows",
+        "spend and return on spend",
+        "forecasting and marketing-mix modelling"
+      ],
+      "editor_requirements": [
+        "Write attribution_models in the view (for example first, last, linear) and, when you list position or decay, position_first and position_last or decay_half_life; create one container for each journey (kind journey, with its value and an optional note) and, inside it, one object for each touchpoint in the order they happened (kind touch, with channel, an optional day and an optional note)."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "attribution"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/attribution-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "cohort.retention@1",
       "method": "MT01",
       "workarea": "WA01",

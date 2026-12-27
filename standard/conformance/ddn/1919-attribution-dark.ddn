@@ -1,0 +1,276 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "Order 1001"
+        metadata
+            x_attribution
+                kind "journey"
+                value 120
+                note "A first order from the spring sale"
+        members
+            item
+                id "conf::j1t0"
+            item
+                id "conf::j1t1"
+            item
+                id "conf::j1t2"
+
+element "conf::j1t0" as "object"
+    with
+        id "conf::j1t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Display ad"
+                day 10
+
+element "conf::j1t1" as "object"
+    with
+        id "conf::j1t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 6
+
+element "conf::j1t2" as "object"
+    with
+        id "conf::j1t2"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Paid search"
+                day 1
+
+element "conf::j2" as "container"
+    with
+        id "conf::j2"
+        title "Order 1002"
+        metadata
+            x_attribution
+                kind "journey"
+                value 80
+        members
+            item
+                id "conf::j2t0"
+            item
+                id "conf::j2t1"
+            item
+                id "conf::j2t2"
+            item
+                id "conf::j2t3"
+
+element "conf::j2t0" as "object"
+    with
+        id "conf::j2t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Social"
+                day 12
+
+element "conf::j2t1" as "object"
+    with
+        id "conf::j2t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Social"
+                day 5
+
+element "conf::j2t2" as "object"
+    with
+        id "conf::j2t2"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 2
+                note "Opened the reminder email"
+
+element "conf::j2t3" as "object"
+    with
+        id "conf::j2t3"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 0
+
+element "conf::j3" as "container"
+    with
+        id "conf::j3"
+        title "Order 1003"
+        metadata
+            x_attribution
+                kind "journey"
+                value 200
+        members
+            item
+                id "conf::j3t0"
+
+element "conf::j3t0" as "object"
+    with
+        id "conf::j3t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Paid search"
+                day 3
+
+element "conf::j4" as "container"
+    with
+        id "conf::j4"
+        title "Order 1004"
+        metadata
+            x_attribution
+                kind "journey"
+                value 150
+        members
+            item
+                id "conf::j4t0"
+            item
+                id "conf::j4t1"
+            item
+                id "conf::j4t2"
+            item
+                id "conf::j4t3"
+            item
+                id "conf::j4t4"
+
+element "conf::j4t0" as "object"
+    with
+        id "conf::j4t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Referral"
+                day 20
+
+element "conf::j4t1" as "object"
+    with
+        id "conf::j4t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Display ad"
+                day 14
+
+element "conf::j4t2" as "object"
+    with
+        id "conf::j4t2"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Paid search"
+                day 8
+
+element "conf::j4t3" as "object"
+    with
+        id "conf::j4t3"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 4
+
+element "conf::j4t4" as "object"
+    with
+        id "conf::j4t4"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 0
+
+element "conf::j5" as "container"
+    with
+        id "conf::j5"
+        title "Order 1005"
+        metadata
+            x_attribution
+                kind "journey"
+                value 60
+        members
+            item
+                id "conf::j5t0"
+            item
+                id "conf::j5t1"
+
+element "conf::j5t0" as "object"
+    with
+        id "conf::j5t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 2
+
+element "conf::j5t1" as "object"
+    with
+        id "conf::j5t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 0
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "The attribution record under the night theme: the chips and cells keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j1t0"
+                item
+                    id "conf::j1t1"
+                item
+                    id "conf::j1t2"
+                item
+                    id "conf::j2"
+                item
+                    id "conf::j2t0"
+                item
+                    id "conf::j2t1"
+                item
+                    id "conf::j2t2"
+                item
+                    id "conf::j2t3"
+                item
+                    id "conf::j3"
+                item
+                    id "conf::j3t0"
+                item
+                    id "conf::j4"
+                item
+                    id "conf::j4t0"
+                item
+                    id "conf::j4t1"
+                item
+                    id "conf::j4t2"
+                item
+                    id "conf::j4t3"
+                item
+                    id "conf::j4t4"
+                item
+                    id "conf::j5"
+                item
+                    id "conf::j5t0"
+                item
+                    id "conf::j5t1"
+        projection
+            options
+                attribution_models "first, last, linear, position, decay"
+                position_first 40
+                position_last 30
+                decay_half_life 7
+                value_unit "USD"
+        style
+            theme "night"
+        background
+            color "#ffffff"

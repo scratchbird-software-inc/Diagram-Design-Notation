@@ -1,0 +1,37 @@
+TITLE: Multi-touch attribution record
+USE FOR: Which channels get the credit for each order, under the attribution models you name?
+EXAMPLE:
+version ddn-next-1
+
+view Orders as attribution.record@1
+    with
+        projection
+            options
+                attribution_models "first, last, linear"
+                value_unit "USD"
+    element J1 as container : Order 1001
+        with
+            metadata.x_attribution.kind journey
+            metadata.x_attribution.value 120
+        element T1 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Email"
+        element T2 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Paid search"
+    element J2 as container : Order 1002
+        with
+            metadata.x_attribution.kind journey
+            metadata.x_attribution.value 80
+        element T3 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Social"
+NOTES:
+- A journey is a `container` (`kind journey`, `value` of the order, 1 if left out); each touch is an `object` inside it (`kind touch`, `channel`), in the order it happened.
+- `attribution_models` is required: a comma list of first, last, linear, position, decay. position needs `position_first` and `position_last` (percent); decay needs `decay_half_life` (days) and a `day` on every touch.
+- Channel names are exact text: Email and email are two channels. A `note` on a journey or touch is listed under the picture.
+- A missing option is only a draft warning. Errors: unknown model word, negative value or day, weights above 100, a touch outside a journey.
+- Left out: choosing a model, cause claims.

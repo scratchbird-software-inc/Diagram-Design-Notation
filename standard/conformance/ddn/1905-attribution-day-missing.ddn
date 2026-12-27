@@ -1,0 +1,89 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "Complete"
+        metadata
+            x_attribution
+                kind "journey"
+                value 80
+        members
+            item
+                id "conf::j1t0"
+            item
+                id "conf::j1t1"
+
+element "conf::j1t0" as "object"
+    with
+        id "conf::j1t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 3
+
+element "conf::j1t1" as "object"
+    with
+        id "conf::j1t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 0
+
+element "conf::j2" as "container"
+    with
+        id "conf::j2"
+        title "Incomplete"
+        metadata
+            x_attribution
+                kind "journey"
+                value 60
+        members
+            item
+                id "conf::j2t0"
+            item
+                id "conf::j2t1"
+
+element "conf::j2t0" as "object"
+    with
+        id "conf::j2t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 3
+
+element "conf::j2t1" as "object"
+    with
+        id "conf::j2t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "Under decay a touch with no day is a warning while drafting and an error in a review: that journey is left out of the decay column and a line says so; the other journey is counted (1 journey in the total)"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j1t0"
+                item
+                    id "conf::j1t1"
+                item
+                    id "conf::j2"
+                item
+                    id "conf::j2t0"
+                item
+                    id "conf::j2t1"
+        projection
+            options
+                attribution_models "linear, decay"
+                decay_half_life 2
+        background
+            color "#ffffff"

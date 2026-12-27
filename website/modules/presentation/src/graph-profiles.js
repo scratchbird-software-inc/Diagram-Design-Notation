@@ -43,6 +43,7 @@ import { computeSlr, slrCaption, slrMargin } from '../../profiles/src/slr.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
+import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
 import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
 import { computeMvote, mvoteCaption, mvoteItemCount, mvoteVoterCount, mvoteNumber } from '../../profiles/src/mvote.js';
@@ -8006,6 +8007,143 @@ function cohortRetention(entries, all, frame, viewProperties, view) {
     return [...out, ...cellsOut];
 }
 /**
+ * attribution.record@1 (catalogue C160): one multi-touch attribution record. A caption strip (j journeys, t touches, m models) stands on top; under it one row for each journey in the order written (a label cell with the
+ * title and the value of the conversion, and the touches as a left-to-right chain of chips, each with the channel and, when written, the day, joined by arrows; the first written is the first touch); under the journeys the
+ * channel credit table: a heading row (the channel cell and, for each model listed in the order listed, the model word with its rule in plain words under it), one row for each channel in the order of first appearance (each cell
+ * "credit (percent%)") and a total row. Then a list of the notes and a list of what is written but not drawn. The shares, the credit and the checks come from computeAttribution (the rules are in ATTRIBUTION-RULES.md); the picture does
+ * only the allocation arithmetic the author asked for and never says which model is right. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-attribution.md. Notes stand to the right.
+ */
+function attributionRecord(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), journeysIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), byKey = new Map(journeysIn.map(c => [key(c), c]));
+    const members = (e) => memberRecords(e, all).map(m => refKey(m.ref));
+    const result = computeAttribution(journeysIn.map(c => { const x = object(metadata(c.definition.record, 'x_attribution')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, value: x.value, note: x.note, members: members(c) }; }), objects.map(n => { const x = object(metadata(n.definition.record, 'x_attribution')); return { key: key(n), title: typeof n.definition.record.title === 'string' ? n.definition.record.title : '', kind: x.kind, channel: x.channel, day: x.day, note: x.note, members: members(n) }; }), { models: options.attribution_models, first: options.position_first, last: options.position_last, halfLife: options.decay_half_life });
+    const unit = typeof options.value_unit === 'string' ? options.value_unit.trim() : '';
+    const percentText = (p) => p === undefined ? 'n/a' : p + '%', plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    const PAD = 12, CELL_PAD = 6, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, BLOCK_GAP = 16, HEAD = 15, MIN_NAME = 120, MIN_CHIP = 84, CHIP_GAP = 28, PER_LINE = 10, ROW_MIN = 32, ROW_GAP = 6, LINE_GAP = 8, MIN_COL = 96;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', white = '#ffffff', slate = '#475569', NONE = '(no channel written)';
+    // The chips take one fill of the theme (resolvedText keeps the ink of the theme readable on it): a light blue under a light theme, a deep blue under a dark one; the arrows are slate, or a light grey under a dark theme.
+    const dark = themeInfo(pathValue(viewProperties, 'style.theme'))?.dark === true, chipFill = dark ? '#0a243c' : '#c8e0f2', arrowInk = dark ? '#cbd5e1' : slate;
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines;
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text, size) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out = [], chipsOut = [];
+    const owner = objects[0] ?? journeysIn[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const left = frame.x + 32, top = frame.y + 64, rows = result.journeys, columns = result.columns, channelName = (c) => c || NONE;
+    const caption = attributionCaption(rows.length, result.touches, result.models.length), captionW = whole(caption, 13) + 16;
+    const valueText = (j) => j.value === undefined ? 'value not read: ' + j.valueWritten : 'value ' + attributionNumber(j.value) + (unit ? ' ' + unit : '') + (j.isDefault ? ' (default)' : '');
+    const dayText = (t) => t.dayWritten ? (t.day === undefined ? 'day not read: ' + t.dayWritten : 'day ' + t.dayWritten) : '';
+    const allTouches = rows.flatMap(j => j.touches);
+    // The journeys: the label cell, then the chain of chips of one width; at most ten chips stand in a line.
+    const jW = Math.max(MIN_NAME, 2 * CELL_PAD + Math.max(...rows.map(j => Math.max(widest(j.title, TITLE), widest(valueText(j), SMALL), widest(j.badKind ? 'Kind not read: ' + j.badKind : '', SMALL)))));
+    const chipW = Math.max(MIN_CHIP, 2 * CELL_PAD + Math.max(0, ...allTouches.map(t => Math.max(widest(channelName(t.channel), TEXT), widest(dayText(t), SMALL)))));
+    const chain = Math.min(PER_LINE, Math.max(1, ...rows.map(j => j.touches.length))), chainW = 2 * CELL_PAD + chain * chipW + (chain - 1) * CHIP_GAP, rowW = jW + chainW;
+    // The credit table: the channel column and one column of one width for every model that is drawn.
+    const nameW = Math.max(MIN_NAME, 2 * CELL_PAD + Math.max(widest('Channel', SMALL), widest('Total', TITLE), ...result.channels.map(c => widest(channelName(c), TITLE))));
+    const cellTexts = columns.flatMap(c => [...c.credit.map(v => `${attributionNumber(v)} (${percentText(attributionPercent(v, c.total))})`), `${attributionNumber(c.total)} (${c.total > 0 ? '100%' : 'n/a'})`, plural(c.counted, 'journey', 'journeys')]);
+    const colW = columns.length ? Math.max(MIN_COL, 2 * CELL_PAD + Math.max(...cellTexts.map(t => whole(t, TEXT)), ...columns.map(c => Math.max(widest(c.model, TEXT), widest(c.rule, SMALL))))) : 0;
+    const tableW = nameW + colW * columns.length, wide = Math.max(rowW, tableW, captionW, 360), bandText = wide - 2 * PAD;
+    let y = top;
+    const strip = { x: left, y, width: captionW, height: 28 };
+    out.push(mark(owner, view, 'attribution-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    y += 28 + BLOCK_GAP;
+    rows.forEach((j, i) => {
+        const titleLines = wrap(j.title, jW - 2 * CELL_PAD, TITLE), valueLines = wrap(valueText(j), jW - 2 * CELL_PAD, SMALL), kindLines = j.badKind ? wrap('Kind not read: ' + j.badKind, jW - 2 * CELL_PAD, SMALL) : [];
+        const titleH = Math.max(ROW_MIN, 2 * CELL_PAD + TITLE_LINE * titleLines.length + SMALL_LINE * (valueLines.length + kindLines.length));
+        // The chips of the journey: ten to a line; each chip is as high as its own lines, and a line of chips is as high as its highest chip.
+        const chips = j.touches.map(t => { const n = wrap(channelName(t.channel), chipW - 2 * CELL_PAD, TEXT), d = wrap(dayText(t), chipW - 2 * CELL_PAD, SMALL); return { t, n, d, h: Math.max(ROW_MIN, 2 * CELL_PAD + LINE * n.length + SMALL_LINE * d.length) }; });
+        const groups = [];
+        for (let k = 0; k < chips.length; k += PER_LINE)
+            groups.push(chips.slice(k, k + PER_LINE));
+        const lineHs = groups.map(g => Math.max(...g.map(c => c.h))), areaH = 2 * CELL_PAD + (lineHs.length ? lineHs.reduce((a, b) => a + b, 0) + LINE_GAP * (lineHs.length - 1) : SMALL_LINE), height = Math.max(titleH, areaH);
+        const rb = { x: left, y, width: rowW, height }, prims = [];
+        prims.push(rounded({ x: left, y, width: jW, height }, '#f1f5f9', pale, 4, 1), rounded({ x: left + jW, y, width: chainW, height }, white, pale, 4, 1));
+        titleLines.forEach((l, k) => prims.push(label(l, left + CELL_PAD, y + CELL_PAD + TITLE + TITLE_LINE * k, TITLE, ink, { 'font-weight': 700 })));
+        [...valueLines, ...kindLines].forEach((l, k) => prims.push(label(l, left + CELL_PAD, y + CELL_PAD + TITLE_LINE * titleLines.length + SMALL + SMALL_LINE * k, SMALL, ink, { opacity: .8 })));
+        if (!chips.length)
+            prims.push(label('no touches', left + jW + CELL_PAD, y + CELL_PAD + SMALL, SMALL, ink, { opacity: .8 }));
+        let gy = y + CELL_PAD;
+        groups.forEach((g, gi) => {
+            g.forEach((c, k) => {
+                const cx = left + jW + CELL_PAD + k * (chipW + CHIP_GAP), cy = gy + (lineHs[gi] - c.h) / 2, cb = { x: cx, y: cy, width: chipW, height: c.h };
+                chipsOut.push(mark(owner, view, `attribution-chip-${i}-${gi * PER_LINE + k}`, cb, [rounded(cb, chipFill, pale, 6, 1), ...c.n.map((l, m) => label(l, cx + chipW / 2, cy + CELL_PAD + TEXT + LINE * m, TEXT, ink, { 'text-anchor': 'middle', 'font-weight': 600 })), ...c.d.map((l, m) => label(l, cx + chipW / 2, cy + CELL_PAD + LINE * c.n.length + SMALL + SMALL_LINE * m, SMALL, ink, { 'text-anchor': 'middle' }))], `${j.title}, touch ${gi * PER_LINE + k + 1}: ${channelName(c.t.channel)}${dayText(c.t) ? ', ' + dayText(c.t) : ''}`));
+                if (k) {
+                    const my = gy + lineHs[gi] / 2, a = [cx - CHIP_GAP, my], z = [cx, my], base = [cx - 10, my];
+                    prims.push(line(a, base, arrowInk, 1.5), polygon([z, [base[0], my - 5], [base[0], my + 5]], arrowInk, arrowInk, 1));
+                }
+            });
+            gy += lineHs[gi] + LINE_GAP;
+        });
+        const el = byKey.get(j.key), d = `${j.title}, ${valueText(j)}: ` + (j.touches.map(t => channelName(t.channel)).join(', then ') || 'no touches');
+        out.push(el ? changed(el, rb, prims, d) : mark(owner, view, `attribution-row-${i}`, rb, prims, d));
+        y += height + ROW_GAP;
+    });
+    if (rows.length)
+        y -= ROW_GAP;
+    if (columns.length && result.channels.length) {
+        // The credit table: a heading, the sentence about exact names, the heading row (the model word and under it its rule), one row for each channel and the total row.
+        y += BLOCK_GAP;
+        const head = 'Credit by channel' + (unit ? ` (${unit})` : ''), exact = 'A channel is its name exactly as written: capital letters count, so Email and email are two channels.';
+        const exactLines = wrap(exact, bandText, SMALL), headH = HEAD + 6 + SMALL_LINE * exactLines.length;
+        out.push(mark(owner, view, 'attribution-heading', { x: left, y, width: wide, height: headH }, [label(head, left, y + HEAD, HEAD, ink, { 'font-weight': 700 }), ...exactLines.map((l, k) => label(l, left, y + HEAD + 6 + SMALL + SMALL_LINE * k, SMALL, ink, { opacity: .8 }))], head + '. ' + exact));
+        y += headH + 6;
+        const colX = (c) => left + nameW + colW * c, ruleLines = columns.map(c => wrap(c.rule, colW - 2 * CELL_PAD, SMALL)), hH = Math.max(ROW_MIN, 2 * CELL_PAD + LINE + SMALL_LINE * Math.max(...ruleLines.map(r => r.length)));
+        const hp = [rounded({ x: left, y, width: nameW, height: hH }, '#f1f5f9', pale, 4, 1), label('Channel', left + CELL_PAD, y + CELL_PAD + SMALL, SMALL, ink, { 'font-weight': 700 })];
+        columns.forEach((c, k) => { hp.push(rounded({ x: colX(k), y, width: colW, height: hH }, '#f1f5f9', pale, 4, 1), label(c.model, colX(k) + colW / 2, y + CELL_PAD + TEXT, TEXT, ink, { 'text-anchor': 'middle', 'font-weight': 700 }), ...ruleLines[k].map((l, m) => label(l, colX(k) + colW / 2, y + CELL_PAD + LINE + SMALL + SMALL_LINE * m, SMALL, ink, { 'text-anchor': 'middle', opacity: .8 }))); });
+        out.push(mark(owner, view, 'attribution-table-head', { x: left, y, width: tableW, height: hH }, hp, 'Columns: Channel, ' + columns.map(c => c.rule).join('; ')));
+        y += hH;
+        const tableRow = (id, name, bold, cells, second, fill, desc) => {
+            const nameLines = wrap(name, nameW - 2 * CELL_PAD, TITLE), height = Math.max(second ? ROW_MIN + SMALL_LINE : ROW_MIN, 2 * CELL_PAD + TITLE_LINE * nameLines.length), rb = { x: left, y, width: tableW, height }, p = [rounded({ x: left, y, width: nameW, height }, '#f1f5f9', pale, 4, 1)];
+            nameLines.forEach((l, k) => p.push(label(l, left + CELL_PAD, y + CELL_PAD + TITLE + TITLE_LINE * k, TITLE, ink, { 'font-weight': bold ? 700 : 600 })));
+            cells.forEach((t, k) => p.push(rounded({ x: colX(k), y, width: colW, height }, fill, pale, 4, 1), label(t, colX(k) + colW / 2, second ? y + height / 2 - 2 : y + height / 2 + 4, TEXT, ink, { 'text-anchor': 'middle' }), ...(second ? [label(second[k], colX(k) + colW / 2, y + height / 2 + SMALL_LINE - 1, SMALL, ink, { 'text-anchor': 'middle' })] : [])));
+            out.push(mark(owner, view, id, rb, p, desc));
+            y += height;
+        };
+        result.channels.forEach((c, i) => tableRow(`attribution-channel-${i}`, channelName(c), false, columns.map(m => `${attributionNumber(m.credit[i])} (${percentText(attributionPercent(m.credit[i], m.total))})`), undefined, white, `${channelName(c)}: ` + columns.map(m => `${m.model} ${attributionNumber(m.credit[i])} (${percentText(attributionPercent(m.credit[i], m.total))})`).join(', ')));
+        tableRow('attribution-total', 'Total', true, columns.map(m => `${attributionNumber(m.total)} (${m.total > 0 ? '100%' : 'n/a'})`), columns.map(m => plural(m.counted, 'journey', 'journeys')), '#f1f5f9', 'Total: ' + columns.map(m => `${m.model} ${attributionNumber(m.total)} from ${plural(m.counted, 'journey', 'journeys')}`).join(', '));
+    }
+    // A section heading with its lines (notes, and what is written but not drawn).
+    const section = (title, id, lines) => {
+        if (!lines.length)
+            return;
+        y += BLOCK_GAP;
+        const wrapped = lines.map(l => wrap(l, bandText, SMALL)), h = HEAD + 6 + wrapped.reduce((a, w) => a + SMALL_LINE * w.length + 2, 0), p = [label(title, left, y + HEAD, HEAD, ink, { 'font-weight': 700 })];
+        let ly = y + HEAD + 6;
+        wrapped.forEach(w => { w.forEach((l, k) => p.push(label(l, left + PAD, ly + SMALL + SMALL_LINE * k, SMALL, ink))); ly += SMALL_LINE * w.length + 2; });
+        out.push(mark(owner, view, id, { x: left, y, width: wide, height: h }, p, title + ': ' + lines.join(' ')));
+        y += h;
+    };
+    section('Notes', 'attribution-notes', rows.flatMap(j => [...(j.note ? [`${j.title}: ${j.note}`] : []), ...j.touches.flatMap((t, k) => t.note ? [`${j.title}, touch ${k + 1} (${channelName(t.channel)}): ${t.note}`] : [])]));
+    section('Not drawn', 'attribution-undrawn', [...result.notDrawn]);
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + wide + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return [...out, ...chipsOut];
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -10847,6 +10985,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(kanoModel(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'cohort.retention@1')
         return { entries: resolvedText(cohortRetention(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'attribution.record@1')
+        return { entries: resolvedText(attributionRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')
         return { entries: resolvedText(mvoteRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')
