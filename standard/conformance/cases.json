@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1919,
+ "count": 1971,
  "cases": [
   {
    "name": "001-card-short",
@@ -15364,6 +15364,422 @@
     "rendering-attribution"
    ],
    "items": 32
+  },
+  {
+   "name": "1920-olap-full",
+   "title": "A full cube: three dimensions (Region with a three-level hierarchy), three measures (Revenue summed, Orders counted, Margin which is none) and twenty facts; rows Region, columns Year, sliced to Hardware (a parent: Laptop and Phone). Every cell is the aggregation of the facts in its row member and its descendants; Margin is n/a wherever more than one fact matches",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 13
+  },
+  {
+   "name": "1921-olap-worked",
+   "title": "The worked example: six facts. France in 2025 has two facts (Laptop 100, Phone 50): Revenue 150, Orders 2, Margin n/a. Europe in 2025 adds Germany 80: Revenue 230, Orders 3. Canada in 2026 has no fact: blank, not zero. The total row of 2025 is 230 + 40 = 270; of the Total column 450; Margin is n/a wherever more than one fact matches",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1922-olap-slice-product",
+   "title": "The worked cube sliced to Product = Laptop: three facts of Laptop in 2025 and one in 2026 remain, Margin shows the one fact that matches in each cell and is blank where none does",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1923-olap-swapped",
+   "title": "Rows Year and columns Region on the worked cube: the hierarchy runs across the top, a parent column is a heavier subtotal column with its children after it, and the grand-total column ends the row",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1924-olap-no-totals",
+   "title": "show_totals false: the grand-total row and the grand-total column are left out, the subtotal row of the parent Europe stays",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1925-olap-measures-option",
+   "title": "The measures option lists Margin and then Revenue: only those two are drawn, in that order",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1926-olap-single-measure",
+   "title": "One measure only (Revenue): one sub-column under every column member, with the unit in its heading",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1927-olap-aggregations",
+   "title": "Each aggregation word on one cell: France in 2025 has three facts (4, 9 and 6): sum 19, count 3, min 4, max 9 and none n/a; France in 2026 has one fact (7): sum 7, count 1, min 7, max 7 and none 7",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 7
+  },
+  {
+   "name": "1928-olap-none-one",
+   "title": "A none measure with exactly one matching fact shows the authored value, and the subtotal and total over a single fact show it too",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1929-olap-none-many",
+   "title": "A none measure with several matching facts is n/a in the leaf, in the subtotal and in the total: it is never added, averaged or counted",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1930-olap-blanks",
+   "title": "Blanks and zeros: a fact that writes 0 is a zero and is drawn 0 (sum 0, min 0); a combination with no fact is blank; a subtotal over only blanks is blank, so the whole Asia row is blank",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1931-olap-negative",
+   "title": "A negative value is a number: France -5 and Germany 20 give Europe a sum of 15, a minimum of -5 and a maximum of 20",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1932-olap-fact-nonleaf",
+   "title": "A fact naming a member that has children is a warning: it counts in that member and its ancestors and in none of its children (Europe 2025 shows 170 of which the child rows add up to 130; the fact at Europe adds 40)",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1933-olap-fact-lacking",
+   "title": "A fact that does not name every dimension of the rows, the columns and the slice is a warning: it is left out of the pivot and a line says so (the fact with no Year)",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 12
+  },
+  {
+   "name": "1934-olap-summed",
+   "title": "A dimension that is in neither the rows, the columns nor the slice is summed over: Product is not mentioned, so every fact counts and a line says Product is not in the rows, the columns or the slice",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1935-olap-no-slice",
+   "title": "A cube of two dimensions has no slice: the line reads Slice: none",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1936-olap-notes",
+   "title": "Notes: of a dimension, a member, a measure and a fact, and the title of a fact, are listed under the pivot",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1937-olap-columns-hierarchy",
+   "title": "A hierarchy on the columns: the parent column Europe is a heavier subtotal column and its children France and Germany follow it indented; Canada is a top column of its own",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1938-olap-dimension-kind",
+   "title": "A dimension with another kind (cube) is an error; it is still drawn as a dimension",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1939-olap-dimension-duplicate",
+   "title": "Two dimensions with one title ignoring capital letters are a warning: the second is left out and listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1940-olap-dimension-empty",
+   "title": "A dimension with no member is a warning (Product): it stands in the structure panel with no members",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1941-olap-member-parent",
+   "title": "A parent that is not a member of the same dimension is an error: the member is drawn as a top member and the parent text is listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1942-olap-member-cycle",
+   "title": "A parent cycle (A is under B and B is under A, and C is under itself) is an error: every member on a cycle is drawn as a top member",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1943-olap-member-duplicate",
+   "title": "Two members of one dimension with the same title ignoring capital letters are an error: the second is left out and listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1944-olap-member-outside",
+   "title": "A member outside every dimension is an error: it is not read and is listed as outside every dimension",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1945-olap-member-kind",
+   "title": "An element inside a dimension with another kind (cell) is an error: it is not read and is listed with its kind",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1946-olap-measure-aggregation",
+   "title": "An unknown aggregation word (average) is an error: the measure is listed in the panel as not read and is not drawn in the pivot; the other measure is drawn",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1947-olap-measure-missing",
+   "title": "A measure with no aggregation is a warning while drafting and an error in a review: it is not drawn in the pivot and the panel says aggregation not read",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1948-olap-measure-duplicate",
+   "title": "Two measures with one title are a warning: the second is left out and listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1949-olap-measure-none",
+   "title": "No measure is a warning: the pivot has no sub-column to draw and a line says so",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1950-olap-kind-missing",
+   "title": "An object outside every dimension with no kind is a warning while drafting and an error in a review: it is not read and is listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1951-olap-fact-at-bad",
+   "title": "An at that does not read (no equals sign) is an error: the fact is left out and listed; so is a values that does not read",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1952-olap-fact-unknown",
+   "title": "An unknown dimension, member or measure in a fact is an error: each fact is left out and listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1953-olap-fact-number",
+   "title": "A value that is not a number is an error: the fact is left out and listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1954-olap-fact-twice",
+   "title": "A dimension named twice in at, and a measure named twice in values, are errors: the facts are left out",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1955-olap-fact-same",
+   "title": "Two facts at the same coordinates writing the same measure are an error: the second is left out and listed (the cell shows the first only)",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1956-olap-fact-missing",
+   "title": "A fact with no at or no values is a warning while drafting and an error in a review: it is left out and listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1957-olap-view-rows-missing",
+   "title": "rows missing is a warning while drafting and an error in a review: the structure panel is drawn and a line says the pivot is not drawn",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1958-olap-view-not-dimension",
+   "title": "rows that is not a dimension (Country) is an error: the pivot is not drawn",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1959-olap-view-same",
+   "title": "The same dimension in rows and columns is an error: the pivot is not drawn",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1960-olap-view-slice",
+   "title": "A slice that names an unknown dimension (Shop), an unknown member (Product = Tablet), a dimension already used (Region) and a part with no equals sign is an error each: none is read and each is listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1961-olap-view-measures",
+   "title": "A measures list with an unknown measure (Profit) and a measure listed twice is an error each: the readable one is drawn once",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1962-olap-view-totals",
+   "title": "A show_totals that is neither true nor false is an error: the totals are drawn as by default",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 8
+  },
+  {
+   "name": "1963-olap-outside-dimension",
+   "title": "A dimension inside a dimension is an error: the inner dimension is drawn as a dimension of its own",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1964-olap-outside-object",
+   "title": "An object inside an object is an error: the inner object is not read and is listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1965-olap-outside-fact",
+   "title": "A fact or a measure inside a dimension is an error: neither is read as a fact or a measure and each is listed",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 5
+  },
+  {
+   "name": "1966-olap-empty",
+   "title": "No dimension and no fact are warnings: only the caption 0 dimensions, 0 measures, 0 facts stands, with lines for the missing rows and columns (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 4
+  },
+  {
+   "name": "1967-olap-no-facts",
+   "title": "Dimensions and a measure but no fact is a warning: the pivot is drawn with every cell blank",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 10
+  },
+  {
+   "name": "1968-olap-long",
+   "title": "Long names wrap at spaces and a long word widens the row header or the column: dimension, member and measure names, the unit and the notes; nothing is cut",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1969-olap-notes-element",
+   "title": "A note element of the drawing stands to the right of the cube",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 9
+  },
+  {
+   "name": "1970-olap-grid",
+   "title": "The large case: eight members in the rows dimension and eight in the columns dimension, each a three-level hierarchy (two top members, the first with two levels under it), three measures and twenty-five facts: every cell has the same width, every row is as high as its text needs and nothing overlaps",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 14
+  },
+  {
+   "name": "1971-olap-dark",
+   "title": "The OLAP cube under the night theme: the cells keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-olap"
+   ],
+   "items": 13
   }
  ]
 }

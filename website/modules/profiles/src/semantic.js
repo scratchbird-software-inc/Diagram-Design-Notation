@@ -29,6 +29,7 @@ import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
+import { computeOlap } from './olap.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
@@ -876,6 +877,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const objects = nodes.filter(n => role(n) === 'object'), journeys = nodes.filter(n => role(n) === 'container'), option = (name) => getPath(view.record, 'projection.options.' + name);
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeAttribution(journeys.map(c => { const x = object(meta(c, 'x_attribution')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, value: x.value, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_attribution')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, channel: x.channel, day: x.day, note: x.note, members: membersOf(n) }; }), { models: option('attribution_models'), first: option('position_first'), last: option('position_last'), halfLife: option('decay_half_life') });
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'olap.cube@1') {
+        // The kinds, the parents, the aggregation words, the facts (at, values, names, numbers, repeated coordinates), rows, columns, slice, measures and show_totals, and the nesting are the checks of olap.ts: a wrong value is an error; a missing one (rows, columns, an aggregation, a kind, an at or values, a title) is a warning while drafting and an error in a review; a fact naming a parent, a fact missing a pivot dimension, repeated dimension or measure titles, no member, no measure, no dimension and no fact are warnings. Nothing here judges the size or the design of a cube.
+        const objects = nodes.filter(n => role(n) === 'object'), dims = nodes.filter(n => role(n) === 'container'), option = (name) => getPath(view.record, 'projection.options.' + name);
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeOlap(dims.map(c => { const x = object(meta(c, 'x_olap')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_olap')); return { key: key(n), title: text(n.record.title), kind: x.kind, parent: x.parent, aggregation: x.aggregation, unit: x.unit, note: x.note, at: x.at, values: x.values, members: membersOf(n) }; }), { rows: option('rows'), columns: option('columns'), measures: option('measures'), slice: option('slice'), totals: option('show_totals') });
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');

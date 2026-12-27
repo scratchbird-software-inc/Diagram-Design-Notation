@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::a"
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Europe"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Odd"
+        metadata
+            x_olap
+                kind "cell"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Year"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+            item
+                id "conf::d2m1"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "2025"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2m1" as "object"
+    with
+        id "conf::d2m1"
+        title "2026"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Revenue"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+                unit "USD"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "An element inside a dimension with another kind (cell) is an error: it is not read and is listed with its kind"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::d2m1"
+                item
+                    id "conf::m1"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+        background
+            color "#ffffff"

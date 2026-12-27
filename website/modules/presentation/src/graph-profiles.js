@@ -44,6 +44,7 @@ import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/q
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
+import { computeOlap, olapCaption } from '../../profiles/src/olap.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
 import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
 import { computeMvote, mvoteCaption, mvoteItemCount, mvoteVoterCount, mvoteNumber } from '../../profiles/src/mvote.js';
@@ -8144,6 +8145,142 @@ function attributionRecord(entries, all, frame, viewProperties, view) {
     return [...out, ...chipsOut];
 }
 /**
+ * olap.cube@1 (catalogue C161): one OLAP cube. A caption strip (d dimensions, m measures, f facts) stands on top. Under it, on the left, the structure panel: each dimension with its member tree (children indented under their parent)
+ * and each measure with its aggregation word and unit; to its right the pivot: a line that states the slice, two heading rows (the column members and, under them, one sub-column for each measure shown), then one row for each member of
+ * the rows dimension in hierarchy order (a parent is a heavier subtotal row, its children indented under it) and the grand-total row; the columns follow the same rule. Under both, the list of notes and the list of what is written but not drawn.
+ * The members, the cells and the checks come from computeOlap (the rules are in OLAP-RULES.md); the picture only rolls up what the author wrote and never infers a measure. Every number is a fixed constant or the label estimate (graphLabelBounds),
+ * so each program can compute the same picture: the arithmetic is in rendering-olap.md. Notes stand to the right.
+ */
+function olapCube(entries, all, frame, viewProperties, view) {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), dimsIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e) => refKey(e.definition.ref), members = (e) => memberRecords(e, all).map(m => refKey(m.ref));
+    const result = computeOlap(dimsIn.map(c => { const x = object(metadata(c.definition.record, 'x_olap')); return { key: key(c), title: titleOf(c.definition.record), kind: x.kind, note: x.note, members: members(c) }; }), objects.map(n => { const x = object(metadata(n.definition.record, 'x_olap')); return { key: key(n), title: typeof n.definition.record.title === 'string' ? n.definition.record.title : '', kind: x.kind, parent: x.parent, aggregation: x.aggregation, unit: x.unit, note: x.note, at: x.at, values: x.values, members: members(n) }; }), { rows: options.rows, columns: options.columns, measures: options.measures, slice: options.slice, totals: options.show_totals });
+    const PAD = 12, CELL_PAD = 6, TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, BLOCK_GAP = 16, HEAD = 15, MIN_ROW = 120, MIN_CELL = 64, ROW_MIN = 28, INDENT = 12, GAP = 24;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', white = '#ffffff', soft = '#f1f5f9';
+    // The heavy cells (a subtotal or a total in the row or the column) take one fill of the theme, so the ink of the theme stays readable on them: a light grey under a light theme, a deep blue under a dark one.
+    const dark = themeInfo(pathValue(viewProperties, 'style.theme'))?.dark === true, mid = dark ? '#16233a' : '#e2e8f0', both = dark ? '#0a1628' : pale;
+    const wrap = (text, limit, size) => {
+        const lines = [];
+        let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) {
+                lines.push(current);
+                current = word;
+            }
+            else
+                current = current ? current + ' ' + word : word;
+        }
+        if (current)
+            lines.push(current);
+        return lines;
+    };
+    const widest = (text, size) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text, size) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const out = [];
+    const owner = objects[0] ?? dimsIn[0] ?? nodes[0];
+    if (!owner)
+        return out;
+    const left = frame.x + 32, top = frame.y + 64, dims = result.dimensions, measures = result.measures, shown = result.shown, rows = result.rows, cols = result.columns;
+    const caption = olapCaption(dims.length, measures.length, result.facts), captionW = whole(caption, 13) + 16, heading = (m) => m.name + (m.unit ? ` (${m.unit})` : '');
+    // The structure panel: one block of lines, a dimension title (13 bold) with its members (12, indented 12 for each level), then Measures with a line for each (the name 12 bold, under it the word and the unit 11).
+    const panel = [];
+    dims.forEach((d, i) => { panel.push({ t: d.title, size: TITLE, bold: true, indent: 0, gap: i ? 8 : 0 }); d.members.forEach(m => panel.push({ t: m.name, size: TEXT, bold: false, indent: INDENT * (m.depth + 1) - 4, gap: 0 })); });
+    if (measures.length) {
+        panel.push({ t: 'Measures', size: TITLE, bold: true, indent: 0, gap: dims.length ? 8 : 0 });
+        measures.forEach(m => { panel.push({ t: heading(m), size: TEXT, bold: true, indent: INDENT - 4, gap: 0 }); panel.push({ t: m.aggregation ? m.aggregation : 'aggregation not read', size: SMALL, bold: false, indent: INDENT - 4, gap: 0 }); });
+    }
+    const lineH = (s) => s === TITLE ? TITLE_LINE : s === TEXT ? LINE : SMALL_LINE;
+    const panelW = panel.length ? Math.max(140, 2 * CELL_PAD + Math.max(...panel.map(p => p.indent + widest(p.t, p.size)))) : 0;
+    let y0 = top + 28 + BLOCK_GAP;
+    const strip = { x: left, y: top, width: captionW, height: 28 };
+    out.push(mark(owner, view, 'olap-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    let panelH = 0;
+    if (panel.length) {
+        const prims = [];
+        let py = y0 + CELL_PAD;
+        for (const p of panel) {
+            py += p.gap;
+            for (const l of wrap(p.t, panelW - 2 * CELL_PAD - p.indent, p.size)) {
+                prims.push(label(l, left + CELL_PAD + p.indent, py + p.size, p.size, ink, { 'font-weight': p.bold ? 700 : 400, ...(p.size === SMALL ? { opacity: .8 } : {}) }));
+                py += lineH(p.size);
+            }
+        }
+        panelH = py - y0 + CELL_PAD;
+        const pb = { x: left, y: y0, width: panelW, height: panelH };
+        out.push(mark(owner, view, 'olap-structure', pb, [rounded(pb, soft, pale, 4, 1), ...prims], 'Structure: ' + dims.map(d => d.title + ' (' + d.members.map(m => m.name).join(', ') + ')').join('; ') + (measures.length ? '; measures: ' + measures.map(m => `${heading(m)}, ${m.aggregation || 'aggregation not read'}`).join('; ') : '')));
+    }
+    // The pivot.
+    const px = left + panelW + (panelW ? GAP : 0), nm = shown.length;
+    let gridW = 0, gridH = 0;
+    const sliceText = 'Slice: ' + (result.slice.length ? result.slice.join(', ') : 'none') + (result.summed.length ? '. Not in the rows, the columns or the slice, so all members count: ' + result.summed.join(', ') : '');
+    if (rows.length && cols.length) {
+        const rowW = Math.max(MIN_ROW, 2 * CELL_PAD + Math.max(...rows.map(r => INDENT * r.depth + widest(r.name, TITLE)), widest('Rows', SMALL)));
+        const cellTexts = result.cells.flatMap(r => r.flatMap(c => c));
+        const cw = Math.max(MIN_CELL, 2 * CELL_PAD + Math.max(0, ...cellTexts.map(t => whole(t, TEXT)), ...shown.map(i => widest(heading(measures[i]), SMALL))), ...cols.map(c => Math.ceil((2 * CELL_PAD + INDENT * c.depth + widest(c.name, TEXT)) / nm)));
+        const span = cw * nm;
+        gridW = rowW + span * cols.length;
+        const sliceLines = wrap(sliceText, Math.max(gridW, 360) - 2 * CELL_PAD, TEXT), sliceH = sliceLines.length * LINE + CELL_PAD;
+        out.push(mark(owner, view, 'olap-slice', { x: px, y: y0, width: Math.max(gridW, 360), height: sliceH }, sliceLines.map((l, k) => label(l, px, y0 + TEXT + LINE * k, TEXT, ink)), sliceText));
+        let y = y0 + sliceH + 4;
+        const fillOf = (r, c) => r && c ? both : r || c ? mid : white;
+        const heavy = (r) => r.subtotal || r.total;
+        const colHead = cols.map(c => wrap(c.name, span - 2 * CELL_PAD - INDENT * c.depth, TEXT)), measHead = shown.map(i => wrap(heading(measures[i]), cw - 2 * CELL_PAD, SMALL));
+        const h1 = Math.max(ROW_MIN, 2 * CELL_PAD + LINE * Math.max(...colHead.map(l => l.length), 1)), h2 = Math.max(24, 2 * CELL_PAD + SMALL_LINE * Math.max(...measHead.map(l => l.length), 1));
+        const colX = (c) => px + rowW + span * c, hp = [rounded({ x: px, y, width: rowW, height: h1 + h2 }, soft, pale, 4, 1)];
+        const cornerLines = wrap(`${result.rowsTitle} (rows) by ${result.columnsTitle} (columns)`, rowW - 2 * CELL_PAD, SMALL);
+        cornerLines.forEach((l, k) => hp.push(label(l, px + CELL_PAD, y + CELL_PAD + SMALL + SMALL_LINE * k, SMALL, ink, { 'font-weight': 700 })));
+        cols.forEach((c, k) => {
+            hp.push(rounded({ x: colX(k), y, width: span, height: h1 }, fillOf(false, heavy(c)), heavy(c) ? line_ : pale, 4, heavy(c) ? 1.5 : 1));
+            colHead[k].forEach((l, m) => hp.push(label(l, colX(k) + CELL_PAD + INDENT * c.depth, y + CELL_PAD + TEXT + LINE * m, TEXT, ink, { 'font-weight': heavy(c) ? 700 : 600 })));
+            shown.forEach((_, s) => { const sb = { x: colX(k) + cw * s, y: y + h1, width: cw, height: h2 }; hp.push(rounded(sb, soft, pale, 4, 1)); measHead[s].forEach((l, m) => hp.push(label(l, sb.x + cw / 2, sb.y + CELL_PAD + SMALL + SMALL_LINE * m, SMALL, ink, { 'text-anchor': 'middle' }))); });
+        });
+        out.push(mark(owner, view, 'olap-head', { x: px, y, width: gridW, height: h1 + h2 }, hp, 'Columns: ' + cols.map(c => c.name).join(', ') + '; measures: ' + shown.map(i => heading(measures[i])).join(', ')));
+        y += h1 + h2;
+        rows.forEach((r, ri) => {
+            const nameLines = wrap(r.name, rowW - 2 * CELL_PAD - INDENT * r.depth, TITLE), height = Math.max(ROW_MIN, 2 * CELL_PAD + TITLE_LINE * nameLines.length), bold = heavy(r);
+            const p = [rounded({ x: px, y, width: rowW, height }, fillOf(false, bold), bold ? line_ : pale, 4, bold ? 1.5 : 1)];
+            nameLines.forEach((l, k) => p.push(label(l, px + CELL_PAD + INDENT * r.depth, y + CELL_PAD + TITLE + TITLE_LINE * k, TITLE, ink, { 'font-weight': bold ? 700 : 600 })));
+            cols.forEach((c, ci) => shown.forEach((_, s) => { const b = { x: colX(ci) + cw * s, y, width: cw, height }, t = result.cells[ri][ci][s], h = bold || heavy(c); p.push(rounded(b, fillOf(bold, heavy(c)), h ? line_ : pale, 4, h ? 1.5 : 1)); if (t)
+                p.push(label(t, b.x + cw / 2, y + height / 2 + 4, TEXT, ink, { 'text-anchor': 'middle', 'font-weight': h ? 700 : 400 })); }));
+            out.push(mark(owner, view, `olap-row-${ri}`, { x: px, y, width: gridW, height }, p, `${r.name}: ` + cols.map((c, ci) => `${c.name} ` + shown.map((i, s) => `${measures[i].name} ${result.cells[ri][ci][s] || 'blank'}`).join(', ')).join('; ')));
+            y += height;
+        });
+        gridH = y - y0;
+    }
+    else {
+        const missingText = 'The pivot is not drawn: ' + (!rows.length && !cols.length ? 'rows and columns are not both readable' : 'no measure to show');
+        out.push(mark(owner, view, 'olap-slice', { x: px, y: y0, width: 360, height: LINE + CELL_PAD }, [label(missingText, px, y0 + TEXT, TEXT, ink)], missingText));
+        gridH = LINE + CELL_PAD;
+        gridW = 360;
+    }
+    const wide = Math.max(px - left + gridW, captionW, 360), bandText = wide - 2 * PAD;
+    let y = y0 + Math.max(panelH, gridH);
+    // A section heading with its lines (notes, and what is written but not drawn).
+    const section = (title, id, lines) => {
+        if (!lines.length)
+            return;
+        y += BLOCK_GAP;
+        const wrapped = lines.map(l => wrap(l, bandText, SMALL)), h = HEAD + 6 + wrapped.reduce((a, w) => a + SMALL_LINE * w.length + 2, 0), p = [label(title, left, y + HEAD, HEAD, ink, { 'font-weight': 700 })];
+        let ly = y + HEAD + 6;
+        wrapped.forEach(w => { w.forEach((l, k) => p.push(label(l, left + PAD, ly + SMALL + SMALL_LINE * k, SMALL, ink))); ly += SMALL_LINE * w.length + 2; });
+        out.push(mark(owner, view, id, { x: left, y, width: wide, height: h }, p, title + ': ' + lines.join(' ')));
+        y += h;
+    };
+    section('Notes', 'olap-notes', [...result.notes]);
+    section('Not drawn', 'olap-undrawn', [...result.notDrawn]);
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + wide + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q) => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -10987,6 +11124,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(cohortRetention(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'attribution.record@1')
         return { entries: resolvedText(attributionRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'olap.cube@1')
+        return { entries: resolvedText(olapCube(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')
         return { entries: resolvedText(mvoteRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')

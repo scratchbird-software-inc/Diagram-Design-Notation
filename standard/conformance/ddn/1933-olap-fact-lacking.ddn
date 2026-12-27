@@ -1,0 +1,145 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d1m0"
+            item
+                id "conf::d1m1"
+            item
+                id "conf::d1m2"
+            item
+                id "conf::d1m3"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "Europe"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m1" as "object"
+    with
+        id "conf::d1m1"
+        title "France"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d1m2" as "object"
+    with
+        id "conf::d1m2"
+        title "Germany"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d1m3" as "object"
+    with
+        id "conf::d1m3"
+        title "Canada"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Year"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+            item
+                id "conf::d2m1"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "2025"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2m1" as "object"
+    with
+        id "conf::d2m1"
+        title "2026"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Revenue"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+                unit "USD"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025"
+                values "Revenue=100"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Germany without a year"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany"
+                values "Revenue=30"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "A fact that does not name every dimension of the rows, the columns and the slice is a warning: it is left out of the pivot and a line says so (the fact with no Year)"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d1m1"
+                item
+                    id "conf::d1m2"
+                item
+                    id "conf::d1m3"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::d2m1"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+        background
+            color "#ffffff"

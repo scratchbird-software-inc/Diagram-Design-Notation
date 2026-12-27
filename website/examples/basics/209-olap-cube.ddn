@@ -1,0 +1,143 @@
+version ddn-next-1
+
+view Sales as olap.cube@1
+    with
+        id "sales"
+        title "Shop sales: hardware by region and year"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+                slice "Product=Hardware"
+    element D1 as container : Region
+        with
+            metadata.x_olap.kind dimension
+            metadata.x_olap.note "Where the order was shipped to."
+        element D1M1 as object : All regions
+            with
+                metadata.x_olap.kind member
+        element D1M2 as object : Europe
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "All regions"
+        element D1M3 as object : France
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "Europe"
+        element D1M4 as object : Germany
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "Europe"
+        element D1M5 as object : Americas
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "All regions"
+        element D1M6 as object : Canada
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "Americas"
+        element D1M7 as object : Brazil
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "Americas"
+    element D2 as container : Year
+        with
+            metadata.x_olap.kind dimension
+        element D2M1 as object : 2025
+            with
+                metadata.x_olap.kind member
+        element D2M2 as object : 2026
+            with
+                metadata.x_olap.kind member
+    element D3 as container : Product
+        with
+            metadata.x_olap.kind dimension
+        element D3M1 as object : Hardware
+            with
+                metadata.x_olap.kind member
+        element D3M2 as object : Laptop
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "Hardware"
+        element D3M3 as object : Phone
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "Hardware"
+        element D3M4 as object : Software
+            with
+                metadata.x_olap.kind member
+        element D3M5 as object : Office suite
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "Software"
+    element M1 as object : Revenue
+        with
+            metadata.x_olap.kind measure
+            metadata.x_olap.aggregation sum
+            metadata.x_olap.unit "USD"
+            metadata.x_olap.note "Before tax."
+    element M2 as object : Orders
+        with
+            metadata.x_olap.kind measure
+            metadata.x_olap.aggregation count
+    element M3 as object : Margin
+        with
+            metadata.x_olap.kind measure
+            metadata.x_olap.aggregation none
+            metadata.x_olap.unit "%"
+            metadata.x_olap.note "A ratio, so it is never added up."
+    element F1 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=France, Year=2025, Product=Laptop"
+            metadata.x_olap.values "Revenue=120, Orders=1, Margin=18"
+    element F2 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=France, Year=2025, Product=Phone"
+            metadata.x_olap.values "Revenue=80, Orders=1, Margin=22"
+    element F3 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=France, Year=2026, Product=Laptop"
+            metadata.x_olap.values "Revenue=140, Orders=1, Margin=19"
+    element F4 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=Germany, Year=2025, Product=Laptop"
+            metadata.x_olap.values "Revenue=150, Orders=1, Margin=17"
+    element F5 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=Germany, Year=2026, Product=Phone"
+            metadata.x_olap.values "Revenue=90, Orders=1, Margin=24"
+    element F6 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=Canada, Year=2025, Product=Laptop"
+            metadata.x_olap.values "Revenue=70, Orders=1, Margin=20"
+    element F7 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=Canada, Year=2026, Product=Laptop"
+            metadata.x_olap.values "Revenue=95, Orders=1, Margin=21"
+    element F8 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=Brazil, Year=2025, Product=Phone"
+            metadata.x_olap.values "Revenue=60, Orders=1, Margin=25"
+    element F9 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=Brazil, Year=2026, Product=Phone"
+            metadata.x_olap.values "Revenue=75, Orders=1, Margin=23"
+    element F10 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=France, Year=2025, Product=Office suite"
+            metadata.x_olap.values "Revenue=40, Orders=1, Margin=55"
+    element F11 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=Germany, Year=2026, Product=Office suite"
+            metadata.x_olap.values "Revenue=55, Orders=1, Margin=52"

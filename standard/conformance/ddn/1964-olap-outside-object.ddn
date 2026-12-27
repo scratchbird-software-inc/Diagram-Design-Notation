@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::a"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Europe"
+        metadata
+            x_olap
+                kind "member"
+        members
+            item
+                id "conf::b"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "France"
+        metadata
+            x_olap
+                kind "member"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "An object inside an object is an error: the inner object is not read and is listed"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                rows "Region"
+        background
+            color "#ffffff"

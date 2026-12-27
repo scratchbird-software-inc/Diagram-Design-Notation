@@ -2642,6 +2642,18 @@
       "third": "sketch"
     },
     {
+      "id": "olap.cube@1",
+      "title": "Shop sales: hardware by region and year",
+      "entry": "examples/basics/209-olap-cube.ddn",
+      "view": "sales",
+      "svg": "gallery/profiles/olap-cube-1.svg",
+      "description": "olap.cube@1: dimensions with member hierarchies, measures with a declared aggregation, authored facts, and a pivot slice with subtotals.",
+      "audience": "data",
+      "name": "OLAP cube and measures",
+      "summary": "Shows measures rolled up by region and year, with subtotals, from the facts you wrote.",
+      "third": "sketch"
+    },
+    {
       "id": "chebotko.conceptual@1",
       "title": "Video sharing: conceptual data model",
       "entry": "examples/basics/202-chebotko-conceptual.ddn",
@@ -9529,13 +9541,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-208-attribution-record.ddn.svg"
+    },
+    {
+      "id": "examples-basics-209-olap-cube.ddn",
+      "entry": "examples/basics/209-olap-cube.ddn",
+      "title": "Shop sales: hardware by region and year",
+      "views": [
+        {
+          "id": "sales",
+          "title": "Shop sales: hardware by region and year",
+          "profile": "olap.cube@1",
+          "elements": 19,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-209-olap-cube.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 222,
+    "profiles": 223,
     "sheets": 9,
-    "entries": 262,
-    "views": 574,
+    "entries": 263,
+    "views": 575,
     "audiences": 7
   },
   "audiences": [

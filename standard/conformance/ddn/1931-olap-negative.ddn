@@ -1,0 +1,141 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d1m0"
+            item
+                id "conf::d1m1"
+            item
+                id "conf::d1m2"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "Europe"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m1" as "object"
+    with
+        id "conf::d1m1"
+        title "France"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d1m2" as "object"
+    with
+        id "conf::d1m2"
+        title "Germany"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Year"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "2025"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Revenue"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Smallest"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "min"
+
+element "conf::m3" as "object"
+    with
+        id "conf::m3"
+        title "Largest"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "max"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025"
+                values "Revenue=-5, Smallest=-5, Largest=-5"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany, Year=2025"
+                values "Revenue=20, Smallest=20, Largest=20"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "A negative value is a number: France -5 and Germany 20 give Europe a sum of 15, a minimum of -5 and a maximum of 20"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d1m1"
+                item
+                    id "conf::d1m2"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+        background
+            color "#ffffff"
