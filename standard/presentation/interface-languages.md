@@ -86,6 +86,15 @@ chose and the tools stay small. English is the only catalogue built into the cod
   by script: `zh-TW`, `zh-HK` and `zh-MO` get Traditional, `zh-CN`, `zh-SG` and a bare `zh` get Simplified. Punjabi is matched by script
   the same way: `pa` and `pa-IN` (Gurmukhi, India) get `pa`; `pa-PK` (Shahmukhi, written right to left) matches nothing and gets English.
 
+### The Language menu
+
+Every language selector (the website header, the tools' Language menu and the converter page) lists each language by its
+**own name** (the manifest's `name`, in that language's spelling and script) followed, in brackets, by **its name in the
+language now shown**, so a reader can recognise every language on offer: with English shown, `Italiano (Italian)`; with
+Italian shown, `English (inglese)`. The language now shown has its own name alone (`Italiano`). The second name comes from
+the browser's `Intl.DisplayNames` (CLDR data), so no translated language names are shipped; where it is missing, or gives
+the same text, the own name stands alone.
+
 ### Languages shipped
 
 English, Chinese (Simplified `zh-Hans`, Traditional `zh-Hant`), Japanese, Korean, Czech, French, German, Italian,
@@ -95,9 +104,11 @@ bring their own open-licence fonts (Noto Sans Devanagari and Noto Sans Gurmukhi,
 
 ### Drafts
 
-Every translation was **machine-drafted and has not been reviewed by a person**. The product says so: the Language menu
-lists it as “<name> · draft” (in the reader's language), and About says it again. A language's `draft` flag is removed
-only when a person has reviewed it. A reviewer needs the language's `_glossary.json` (its chosen terms) and the English
+Every translation began as a **machine draft**. On 2026-12-27 the owner signed off French, German, Spanish and Punjabi; the
+others (Czech, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Swedish, Simplified and
+Traditional Chinese) await feedback and stay marked as drafts. The Language menu no longer says “draft”: About says it for a
+draft language on screen, and the website's download page states which languages are signed off. A language's `draft` flag is
+removed only when a person has reviewed it. A reviewer needs the language's `_glossary.json` (its chosen terms) and the English
 source files in `project/ddn/assets/languages/en/`.
 
 ### What a language must have

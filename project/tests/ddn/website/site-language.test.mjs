@@ -28,6 +28,6 @@ test('every tagged control on every page names a key in the English website cata
         }
         for (const [, key] of html.matchAll(/data-ddn-i18n-slots="([^"]+)"/g)) { assert.ok(key in english, key); used.add(key); }
     }
-    const unused = Object.keys(english).filter(key => !used.has(key) && !key.includes('#') && key !== 'web.language.draft');
+    const unused = Object.keys(english).filter(key => !used.has(key) && !key.includes('#'));
     assert.deepEqual(unused, [], 'catalogue keys that no page uses');
 });

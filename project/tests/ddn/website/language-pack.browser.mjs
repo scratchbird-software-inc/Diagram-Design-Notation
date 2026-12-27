@@ -23,7 +23,7 @@ const tool = lang => pathToFileURL(join(site, 'tools/index.html')).href + '?' + 
 async function open(url) { await page.goto(url); await page.waitForFunction(() => document.documentElement.dataset.ready === 'true'); await page.waitForTimeout(300); }
 const menuNames = () => page.locator('.app-menubar > .app-menu-host > button').allTextContents();
 
-test('a language from the pack loads when requested, and a draft says so', async () => {
+test('a language from the pack loads when requested, and the menu lists each language by its own name and its name in this one', async () => {
     await fresh();
     await open(tool('fr'));
     await page.waitForFunction(() => document.documentElement.lang === 'fr');
@@ -31,8 +31,11 @@ test('a language from the pack loads when requested, and a draft says so', async
     assert.ok(names.includes(french['shell.menu.file']) && names.includes(french['shell.menu.view']), names.join('|'));
     await page.locator('.app-menubar > .app-menu-host > button').nth(3).click();
     await page.getByRole('menuitem', {name: french['shell.menu.language'], exact: true}).click();
-    assert.ok(await page.getByRole('menuitemradio', {name: french['shell.language.draft'].replace('{name}', 'Français')}).count(), 'a draft language is listed as a draft');
-    assert.ok(await page.getByRole('menuitemradio', {name: 'English'}).count());
+    // French is shown: it is listed by its own name alone, and each other language by its own name then its French name in brackets.
+    assert.ok(await page.getByRole('menuitemradio', {name: 'Français', exact: true}).count(), 'the language shown has its own name alone');
+    assert.ok(await page.getByRole('menuitemradio', {name: 'English (anglais)', exact: true}).count(), 'English is followed by its French name');
+    assert.ok(await page.getByRole('menuitemradio', {name: 'Italiano (italien)', exact: true}).count(), 'Italiano is followed by its French name');
+    assert.equal(await page.getByRole('menuitemradio', {name: /draft|brouillon|·/}).count(), 0, 'no language is labelled as a draft');
     assert.deepEqual(errors, []);
 });
 

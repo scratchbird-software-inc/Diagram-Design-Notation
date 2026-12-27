@@ -81,7 +81,7 @@ function converterPageScript(english) {
   document.documentElement.lang = locale; document.documentElement.dir = index().find(e => e.locale === locale)?.direction || 'ltr';
   document.title = t('converter.title'); showSupported();
  };
- const use = async next => { const loaded = next === 'en' ? {} : await window.DDN_LOAD_LANGUAGE?.(next); if (next !== 'en' && !loaded) { locale = 'en'; messages = {}; } else { locale = next; messages = loaded; } apply(); const select = document.querySelector('[data-language]'); if (select) select.value = locale; render(); };
+ const use = async next => { const loaded = next === 'en' ? {} : await window.DDN_LOAD_LANGUAGE?.(next); if (next !== 'en' && !loaded) { locale = 'en'; messages = {}; } else { locale = next; messages = loaded; } apply(); relabel(); const select = document.querySelector('[data-language]'); if (select) select.value = locale; render(); };
  const converters = () => globalThis.DDN_CONVERTERS?.();
  const notation = () => $('notation').value, notationName = () => t('converter.notation.' + notation());
  const showSupported = () => { const c = converters(); $('supported').textContent = !c ? '' : notation() === 'dot' ? t('converter.supported.dot') : notation() === 'plantuml' ? t('converter.supported.plantuml') : notation() === 'structurizr' ? t('converter.supported.structurizr') : notation() === 'bpmn' ? t('converter.supported.bpmn') : notation() === 'graphml' ? t('converter.supported.graphml') : notation() === 'drawio' ? t('converter.supported.drawio') : t('converter.supported', { list: c.MERMAID_TYPES.join(', ') }); $('input').placeholder = t(notation() === 'dot' ? 'converter.input.placeholder.dot' : notation() === 'plantuml' ? 'converter.input.placeholder.plantuml' : notation() === 'structurizr' ? 'converter.input.placeholder.structurizr' : notation() === 'bpmn' ? 'converter.input.placeholder.bpmn' : notation() === 'graphml' ? 'converter.input.placeholder.graphml' : notation() === 'drawio' ? 'converter.input.placeholder.drawio' : 'converter.input.placeholder'); };
@@ -111,9 +111,13 @@ function converterPageScript(english) {
  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(lastDdn); } catch { $('output').select(); document.execCommand?.('copy'); } $('status').textContent = t('converter.copied'); });
  $('download').addEventListener('click', () => { const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([lastDdn], { type: 'text/plain;charset=utf-8' })); link.download = 'converted.ddn'; link.click(); URL.revokeObjectURL(link.href); });
  const select = document.querySelector('[data-language]');
+ // Each language is listed by its own name, then its name in the language now shown in brackets (the browser's own language names).
+ const languageLabel = (own, target) => { if (target === locale) return own; let other = ''; try { other = new Intl.DisplayNames([locale], { type: 'language' }).of(target) || ''; } catch { /* the own name alone */ } return other && other.toLowerCase() !== own.toLowerCase() ? own + ' (' + other + ')' : own; };
+ const relabel = () => { if (select) for (const option of select.options) option.textContent = languageLabel(option.value === 'en' ? 'English' : index().find(entry => entry.locale === option.value)?.name ?? option.value, option.value); };
  if (select && index().length) {
   select.append(new Option('English', 'en'));
-  for (const entry of index()) select.append(new Option(entry.draft ? (messages['web.language.draft'] ?? '{name} · draft').replace('{name}', entry.name) : entry.name, entry.locale));
+  for (const entry of index()) select.append(new Option(entry.name, entry.locale));
+  relabel();
   select.closest('label').hidden = false;
   select.addEventListener('change', () => { try { localStorage.setItem(languageKey, select.value); } catch { /* optional */ } void use(select.value); });
  }

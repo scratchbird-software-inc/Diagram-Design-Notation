@@ -22,7 +22,8 @@ for (const [locale, nameInOwnScript] of [['hi', 'हिन्दी'], ['pa', '�
     test(`${locale}: registered as a draft with a full page catalogue, named in its own script`, () => {
         assert.ok(entry, 'listed in manifest.json');
         assert.equal(entry.name, nameInOwnScript);
-        assert.equal(entry.draft, true, 'marked draft until the native reviewer signs off');
+        // Punjabi was signed off by the owner on 2026-12-27 and carries no draft mark; Hindi awaits feedback.
+        assert.equal(entry.draft, locale === 'pa' ? undefined : true, locale === 'pa' ? 'signed off, so not marked draft' : 'marked draft until the native reviewer signs off');
         assert.equal(entry.content, true, 'carries the page text like fr, de, es and ja');
         assert.equal(entry.direction, undefined, 'left to right');
         assert.ok(fill.SCRIPTS[locale].test(entry.name));

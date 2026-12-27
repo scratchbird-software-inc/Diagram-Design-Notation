@@ -5,7 +5,7 @@
     // text is translated where it carries a key (data-ddn-i18n, data-ddn-i18n-html), and shows in English otherwise. The choice is shared with the tools (localStorage ddn.language.v1, ?lang=), and the
     // languages come from the optional pack (assets/ddn-languages.js). Without it everything stays English.
     const languageKey = 'ddn.language.v1';
-    const english = {'web.filter.matching#one': '{count} matching entry', 'web.filter.matching#other': '{count} matching entries', 'web.language.draft': '{name} · draft'};
+    const english = {'web.filter.matching#one': '{count} matching entry', 'web.filter.matching#other': '{count} matching entries'};
     let locale = 'en', messages = {};
     const index = () => Array.isArray(window.DDN_LANGUAGES) ? window.DDN_LANGUAGES : [];
     const parts = tag => { try { const maximal = new Intl.Locale(tag).maximize(); return {language: maximal.language, script: maximal.script || ''}; } catch { return undefined; } };
@@ -63,14 +63,27 @@
         const loaded = next === 'en' ? {} : await window.DDN_LOAD_LANGUAGE?.(next);
         if (next !== 'en' && !loaded) { locale = 'en'; messages = {}; } else { locale = next; messages = loaded; }
         applyLanguage();
+        relabelLanguages();
         const select = document.querySelector('[data-site-language]');
         if (select) select.value = locale === next ? next : 'en';
     }
-    // The selector lists English and the pack's languages, each in its own name; it stays hidden without a pack.
+    // The selector lists English and the pack's languages, each in its own name followed, in brackets, by its name in the
+    // language now shown (from the browser's own language names), so a reader can recognise every language on offer.
+    // The language now shown appears by its own name alone. It stays hidden without a pack.
     const languageSelect = document.querySelector('[data-site-language]');
+    const languageLabel = (own, target) => {
+        if (target === locale) return own;
+        let other = ''; try { other = new Intl.DisplayNames([locale], {type: 'language'}).of(target) || ''; } catch { /* the own name alone */ }
+        return other && other.toLowerCase() !== own.toLowerCase() ? own + ' (' + other + ')' : own;
+    };
+    function relabelLanguages() {
+        if (!languageSelect) return;
+        for (const option of languageSelect.options) option.textContent = languageLabel(option.value === 'en' ? 'English' : index().find(entry => entry.locale === option.value)?.name ?? option.value, option.value);
+    }
     if (languageSelect && index().length) {
         languageSelect.append(new Option('English', 'en'));
-        for (const entry of index()) languageSelect.append(new Option(entry.draft ? translate('web.language.draft', {name: entry.name}) : entry.name, entry.locale));
+        for (const entry of index()) languageSelect.append(new Option(entry.name, entry.locale));
+        relabelLanguages();
         languageSelect.closest('label').hidden = false;
         languageSelect.addEventListener('change', () => { try { localStorage.setItem(languageKey, languageSelect.value); } catch { /* optional */ } void useLanguage(languageSelect.value); });
     }
