@@ -1,0 +1,667 @@
+version ddn-next-1
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "Variable number 1"
+
+element "conf::v2" as "object"
+    with
+        id "conf::v2"
+        title "Variable number 2"
+
+element "conf::v3" as "object"
+    with
+        id "conf::v3"
+        title "Variable number 3"
+
+element "conf::v4" as "object"
+    with
+        id "conf::v4"
+        title "Variable number 4"
+
+element "conf::v5" as "object"
+    with
+        id "conf::v5"
+        title "Variable number 5"
+
+element "conf::v6" as "object"
+    with
+        id "conf::v6"
+        title "Variable number 6"
+
+element "conf::v7" as "object"
+    with
+        id "conf::v7"
+        title "Variable number 7"
+
+element "conf::v8" as "object"
+    with
+        id "conf::v8"
+        title "Variable number 8"
+
+element "conf::v9" as "object"
+    with
+        id "conf::v9"
+        title "Variable number 9"
+
+element "conf::v10" as "object"
+    with
+        id "conf::v10"
+        title "Variable number 10"
+
+element "conf::v11" as "object"
+    with
+        id "conf::v11"
+        title "Variable number 11"
+
+element "conf::v12" as "object"
+    with
+        id "conf::v12"
+        title "Variable number 12"
+
+element "conf::v13" as "object"
+    with
+        id "conf::v13"
+        title "Variable number 13"
+
+element "conf::v14" as "object"
+    with
+        id "conf::v14"
+        title "Variable number 14"
+
+element "conf::v15" as "object"
+    with
+        id "conf::v15"
+        title "Variable number 15"
+
+element "conf::v16" as "object"
+    with
+        id "conf::v16"
+        title "Variable number 16"
+
+element "conf::v17" as "object"
+    with
+        id "conf::v17"
+        title "Variable number 17"
+
+element "conf::v18" as "object"
+    with
+        id "conf::v18"
+        title "Variable number 18"
+
+element "conf::v19" as "object"
+    with
+        id "conf::v19"
+        title "Variable number 19"
+
+element "conf::v20" as "object"
+    with
+        id "conf::v20"
+        title "Variable number 20"
+
+element "conf::v21" as "object"
+    with
+        id "conf::v21"
+        title "Variable number 21"
+
+element "conf::v22" as "object"
+    with
+        id "conf::v22"
+        title "Variable number 22"
+
+element "conf::v23" as "object"
+    with
+        id "conf::v23"
+        title "Variable number 23"
+
+element "conf::v24" as "object"
+    with
+        id "conf::v24"
+        title "Variable number 24"
+
+element "conf::v25" as "object"
+    with
+        id "conf::v25"
+        title "Variable number 25"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::v2"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::v2"
+            item
+                definition
+                    id "conf::v3"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::v3"
+            item
+                definition
+                    id "conf::v4"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::v4"
+            item
+                definition
+                    id "conf::v5"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::v5"
+            item
+                definition
+                    id "conf::v6"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::v6"
+            item
+                definition
+                    id "conf::v7"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::v7"
+            item
+                definition
+                    id "conf::v8"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l8" as "assoc"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::v8"
+            item
+                definition
+                    id "conf::v9"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l9" as "assoc"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::v9"
+            item
+                definition
+                    id "conf::v10"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l10" as "assoc"
+    with
+        id "conf::l10"
+        endpoints
+            item
+                definition
+                    id "conf::v10"
+            item
+                definition
+                    id "conf::v11"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l11" as "assoc"
+    with
+        id "conf::l11"
+        endpoints
+            item
+                definition
+                    id "conf::v11"
+            item
+                definition
+                    id "conf::v12"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l12" as "assoc"
+    with
+        id "conf::l12"
+        endpoints
+            item
+                definition
+                    id "conf::v12"
+            item
+                definition
+                    id "conf::v13"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l13" as "assoc"
+    with
+        id "conf::l13"
+        endpoints
+            item
+                definition
+                    id "conf::v13"
+            item
+                definition
+                    id "conf::v14"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l14" as "assoc"
+    with
+        id "conf::l14"
+        endpoints
+            item
+                definition
+                    id "conf::v14"
+            item
+                definition
+                    id "conf::v15"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l15" as "assoc"
+    with
+        id "conf::l15"
+        endpoints
+            item
+                definition
+                    id "conf::v15"
+            item
+                definition
+                    id "conf::v16"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l16" as "assoc"
+    with
+        id "conf::l16"
+        endpoints
+            item
+                definition
+                    id "conf::v16"
+            item
+                definition
+                    id "conf::v17"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l17" as "assoc"
+    with
+        id "conf::l17"
+        endpoints
+            item
+                definition
+                    id "conf::v17"
+            item
+                definition
+                    id "conf::v18"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l18" as "assoc"
+    with
+        id "conf::l18"
+        endpoints
+            item
+                definition
+                    id "conf::v18"
+            item
+                definition
+                    id "conf::v19"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l19" as "assoc"
+    with
+        id "conf::l19"
+        endpoints
+            item
+                definition
+                    id "conf::v19"
+            item
+                definition
+                    id "conf::v20"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l20" as "assoc"
+    with
+        id "conf::l20"
+        endpoints
+            item
+                definition
+                    id "conf::v20"
+            item
+                definition
+                    id "conf::v21"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l21" as "assoc"
+    with
+        id "conf::l21"
+        endpoints
+            item
+                definition
+                    id "conf::v21"
+            item
+                definition
+                    id "conf::v22"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l22" as "assoc"
+    with
+        id "conf::l22"
+        endpoints
+            item
+                definition
+                    id "conf::v22"
+            item
+                definition
+                    id "conf::v23"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l23" as "assoc"
+    with
+        id "conf::l23"
+        endpoints
+            item
+                definition
+                    id "conf::v23"
+            item
+                definition
+                    id "conf::v24"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l24" as "assoc"
+    with
+        id "conf::l24"
+        endpoints
+            item
+                definition
+                    id "conf::v24"
+            item
+                definition
+                    id "conf::v25"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l25" as "assoc"
+    with
+        id "conf::l25"
+        endpoints
+            item
+                definition
+                    id "conf::v25"
+            item
+                definition
+                    id "conf::v1"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::c0" as "assoc"
+    with
+        id "conf::c0"
+        endpoints
+            item
+                definition
+                    id "conf::v3"
+            item
+                definition
+                    id "conf::v13"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::c1" as "assoc"
+    with
+        id "conf::c1"
+        endpoints
+            item
+                definition
+                    id "conf::v8"
+            item
+                definition
+                    id "conf::v20"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::c2" as "assoc"
+    with
+        id "conf::c2"
+        endpoints
+            item
+                definition
+                    id "conf::v11"
+            item
+                definition
+                    id "conf::v2"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::c3" as "assoc"
+    with
+        id "conf::c3"
+        endpoints
+            item
+                definition
+                    id "conf::v16"
+            item
+                definition
+                    id "conf::v5"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::c4" as "assoc"
+    with
+        id "conf::c4"
+        endpoints
+            item
+                definition
+                    id "conf::v22"
+            item
+                definition
+                    id "conf::v10"
+        metadata
+            x_causal
+                polarity "positive"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "The large case: 25 variables on the circle and 30 links (a ring of 25 and five chords): every box has the same width, the circle is large enough that neighbouring boxes do not touch and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::v1"
+                item
+                    id "conf::v2"
+                item
+                    id "conf::v3"
+                item
+                    id "conf::v4"
+                item
+                    id "conf::v5"
+                item
+                    id "conf::v6"
+                item
+                    id "conf::v7"
+                item
+                    id "conf::v8"
+                item
+                    id "conf::v9"
+                item
+                    id "conf::v10"
+                item
+                    id "conf::v11"
+                item
+                    id "conf::v12"
+                item
+                    id "conf::v13"
+                item
+                    id "conf::v14"
+                item
+                    id "conf::v15"
+                item
+                    id "conf::v16"
+                item
+                    id "conf::v17"
+                item
+                    id "conf::v18"
+                item
+                    id "conf::v19"
+                item
+                    id "conf::v20"
+                item
+                    id "conf::v21"
+                item
+                    id "conf::v22"
+                item
+                    id "conf::v23"
+                item
+                    id "conf::v24"
+                item
+                    id "conf::v25"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+                item
+                    id "conf::l10"
+                item
+                    id "conf::l11"
+                item
+                    id "conf::l12"
+                item
+                    id "conf::l13"
+                item
+                    id "conf::l14"
+                item
+                    id "conf::l15"
+                item
+                    id "conf::l16"
+                item
+                    id "conf::l17"
+                item
+                    id "conf::l18"
+                item
+                    id "conf::l19"
+                item
+                    id "conf::l20"
+                item
+                    id "conf::l21"
+                item
+                    id "conf::l22"
+                item
+                    id "conf::l23"
+                item
+                    id "conf::l24"
+                item
+                    id "conf::l25"
+                item
+                    id "conf::c0"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+        projection
+            options
+        background
+            color "#ffffff"

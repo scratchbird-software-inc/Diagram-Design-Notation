@@ -47,6 +47,7 @@ import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../p
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
 import { computeOlap, olapCaption } from '../../profiles/src/olap.js';
+import { computeCausal, causalCaption, CAUSAL_MAX_VARIABLES } from '../../profiles/src/causal.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
 import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
 import { computeMvote, mvoteCaption, mvoteItemCount, mvoteVoterCount, mvoteNumber } from '../../profiles/src/mvote.js';
@@ -6936,6 +6937,166 @@ function olapCube(entries: readonly ProjectedRecord[], all: readonly LocatedReco
     return out;
 }
 /**
+ * causal.loop@1 (catalogue C148): the variables (objects) as boxes on a circle in the order written, the first at the top and the others clockwise (the same circle as irel.diagram@1), and the causal links
+ * (assoc connectors from the cause to the effect) as arrows that curve to the right of the way they go, with the sign of the polarity drawn near the arrowhead, two short parallel bars across a link that has a
+ * delay (and the delay text beside them), and a small loop outside a variable that causes itself. The loops come from computeCausal; the first 12 are marked at their centre by a circular arrow with their name
+ * (R1, B1...), and a table Loops lists all of them. Every number is a fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the formulas are in
+ * rendering-causal-loop.md. All authored text is drawn: notes and everything that has no place in the picture are written under the table. Notes stand to the right.
+ */
+function causalLoop(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, view: LocatedRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation'), edges = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), byKey = new Map(objects.map(n => [key(n), n] as const));
+    const linkEnds = edges.map(e => [e, endEntry(e, 0, nodes, all), endEntry(e, 1, nodes, all)] as const);
+    const x = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_causal'));
+    const result = computeCausal(objects.map(n => ({ key: key(n), title: titleOf(n.definition.record), note: x(n).note })),
+        linkEnds.flatMap(([e, a, b]) => a && b ? [{ key: key(e), from: key(a), to: key(b), polarity: x(e).polarity, delay: x(e).delay, note: x(e).note }] : []));
+    const W = 140, PAD = 8, TITLE = 13, TITLE_LINE = 17, MIN_H = 40, MIN_R = 220, MARGIN = result.links.some(l => l.from === l.to) ? 150 : 80, HEAD = 10, HEAD_HALF = 4, CURVE = .2, SELF = 64, SELF_MARK = 124, SIGN = 20, BAR = 12, GAP = 6, SMALL = 11, SMALL_LINE = 14, MARK_R = 14, RING = 20, MARKED = 12, BLOCK = 16, HEAD_H = 28, ROW_MIN = 28, CELL = 6;
+    const ink = '#1e293b', slate = '#64748b', pale = '#cbd5e1', LOOP = { reinforcing: colors[0]!, balancing: colors[2]! };
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => graphLabelBounds(w, 0, 0, size).width));
+    const whole = (text: string, size: number) => graphLabelBounds(text, 0, 0, size).width;
+    const round = (v: number) => Math.round(v * 100) / 100;
+    const out: ProjectedRecord[] = [];
+    const placed = result.variables.flatMap((v, index) => {
+        const entry = byKey.get(v.key); if (!entry) return [];
+        const name = v.title || '(no name)', w = Math.max(W, Math.ceil(widest(name, TITLE)) + 2 * PAD), lines = wrap(name, w - 2 * PAD, TITLE);
+        return [{ v, index, entry, name, w, lines, h: Math.max(MIN_H, 2 * PAD + TITLE_LINE * lines.length) }];
+    });
+    if (!placed.length) { for (const e of edges) out.push(e); return [...out, ...notesIn]; }
+    const n = placed.length, maxW = Math.max(...placed.map(p => p.w)), maxH = Math.max(...placed.map(p => p.h)), R = n < 2 ? 0 : Math.max(MIN_R, irelRadius(n, maxW, maxH)), cx = frame.x + MARGIN + R + maxW / 2, cy = frame.y + MARGIN + R + maxH / 2;
+    const spot = new Map(placed.map((p, i) => { const c = irelCentre(i, n, R, cx, cy), a = -Math.PI / 2 + 2 * Math.PI * i / n; return [p.index, { c: [c.x, c.y] as Point, u: [Math.cos(a), Math.sin(a)] as Point, b: { x: round(c.x - p.w / 2), y: round(c.y - p.h / 2), width: p.w, height: p.h } as Bounds }] as const; }));
+    const owner = placed[0]!.entry;
+    for (const p of placed) {
+        const s = spot.get(p.index)!, prims: Primitive[] = [rounded(s.b, '#ffffff', slate, 8, 1.5)], first = s.c[1] - TITLE_LINE * p.lines.length / 2 + TITLE;
+        p.lines.forEach((l, j) => { if (l) prims.push(label(l, s.c[0], first + TITLE_LINE * j - 1, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 600 })); });
+        out.push(changed(p.entry, s.b, prims, `Variable ${p.index + 1} of ${n}: ${p.name}`));
+    }
+    const edgePoint = (b: Bounds, toward: Point): Point => {
+        const mx = b.x + b.width / 2, my = b.y + b.height / 2, dx = toward[0] - mx, dy = toward[1] - my;
+        const t = Math.min(dx ? b.width / 2 / Math.abs(dx) : Infinity, dy ? b.height / 2 / Math.abs(dy) : Infinity);
+        return [round(mx + dx * t), round(my + dy * t)];
+    };
+    const unit = (a: Point, b: Point): Point => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+    const nameOf = (i: number) => placed.find(p => p.index === i)?.name ?? '(no name)';
+    const edgeByKey = new Map(linkEnds.map(([e]) => [key(e), e] as const)), occupied: Bounds[] = [...spot.values()].map(s => s.b), linkBoxes: Bounds[] = [];
+    const extent = (b: Bounds, pts: readonly Point[]): Bounds => { const l = Math.min(b.x, ...pts.map(q => q[0])), t = Math.min(b.y, ...pts.map(q => q[1])), r = Math.max(b.x + b.width, ...pts.map(q => q[0])), bt = Math.max(b.y + b.height, ...pts.map(q => q[1])); return { x: l, y: t, width: r - l, height: bt - t }; };
+    for (const link of result.links) {
+        const edge = edgeByKey.get(link.key), sa = spot.get(link.from), sz = spot.get(link.to);
+        if (!edge || !sa || !sz) continue;
+        let p0: Point, p1: Point, q: Point, mid: Point, tangent: Point, side: Point, d: Point, d0: string;
+        if (link.from === link.to) {
+            const u = sa.u, rot = (a: number): Point => [u[0] * Math.cos(a) - u[1] * Math.sin(a), u[0] * Math.sin(a) + u[1] * Math.cos(a)], r0 = rot(-.5), r1 = rot(.5);
+            p0 = edgePoint(sa.b, [sa.c[0] + r0[0] * 100, sa.c[1] + r0[1] * 100]); p1 = edgePoint(sa.b, [sa.c[0] + r1[0] * 100, sa.c[1] + r1[1] * 100]);
+            const c0: Point = [round(p0[0] + r0[0] * SELF), round(p0[1] + r0[1] * SELF)], c1: Point = [round(p1[0] + r1[0] * SELF), round(p1[1] + r1[1] * SELF)];
+            q = [round((c0[0] + c1[0]) / 2), round((c0[1] + c1[1]) / 2)]; mid = [round((p0[0] + 3 * c0[0] + 3 * c1[0] + p1[0]) / 8), round((p0[1] + 3 * c0[1] + 3 * c1[1] + p1[1]) / 8)];
+            tangent = unit(c0, c1); side = u; d = unit(c1, p1); d0 = `M${p0[0]},${p0[1]}C${c0[0]},${c0[1]} ${c1[0]},${c1[1]} ${p1[0]},${p1[1]}`;
+        } else {
+            const len = Math.hypot(sz.c[0] - sa.c[0], sz.c[1] - sa.c[1]), ux = (sz.c[0] - sa.c[0]) / len, uy = (sz.c[1] - sa.c[1]) / len;
+            side = [-uy, ux]; q = [round((sa.c[0] + sz.c[0]) / 2 + side[0] * CURVE * len), round((sa.c[1] + sz.c[1]) / 2 + side[1] * CURVE * len)];
+            side = [uy, -ux]; // the delay text stands on the left of the way the link goes, away from the bulge
+            p0 = edgePoint(sa.b, q); p1 = edgePoint(sz.b, q); mid = [round(p0[0] / 4 + q[0] / 2 + p1[0] / 4), round(p0[1] / 4 + q[1] / 2 + p1[1] / 4)];
+            tangent = unit(p0, p1); d = unit(q, p1); d0 = `M${p0[0]},${p0[1]}Q${q[0]},${q[1]} ${p1[0]},${p1[1]}`;
+        }
+        const base: Point = [p1[0] - HEAD * d[0], p1[1] - HEAD * d[1]], prims: Primitive[] = [path(d0, 'none', slate, 1.5), polygon([p1, [round(base[0] - HEAD_HALF * d[1]), round(base[1] + HEAD_HALF * d[0])], [round(base[0] + HEAD_HALF * d[1]), round(base[1] - HEAD_HALF * d[0])]], slate, slate, 1)];
+        const pts: Point[] = [p0, p1, q];
+        // The sign: on the side of the arrowhead away from the start, a little back along the arrow.
+        let nx = -d[1], ny = d[0]; if (nx * (p0[0] - p1[0]) + ny * (p0[1] - p1[1]) > 0) { nx = -nx; ny = -ny; }
+        const sx = round(p1[0] - 26 * d[0] + 13 * nx), sy = round(p1[1] - 26 * d[1] + 13 * ny), sign = link.sign > 0 ? '+' : link.sign < 0 ? '-' : '?';
+        prims.push(label(sign, sx, sy + 6, SIGN, ink, { 'text-anchor': 'middle', 'font-weight': 700 })); pts.push([sx - 6, sy - 12], [sx + 6, sy + 8]);
+        if (link.delay) {
+            const nt: Point = [-tangent[1], tangent[0]];
+            for (const g of [-GAP / 2, GAP / 2]) {
+                const a: Point = [round(mid[0] + tangent[0] * g - nt[0] * BAR / 2), round(mid[1] + tangent[1] * g - nt[1] * BAR / 2)], b: Point = [round(mid[0] + tangent[0] * g + nt[0] * BAR / 2), round(mid[1] + tangent[1] * g + nt[1] * BAR / 2)];
+                prims.push(line(a, b, ink, 2)); pts.push(a, b);
+            }
+            if (link.delay !== 'delay') {
+                const lines = wrap(link.delay, 110, SMALL), anchor = Math.abs(side[0]) < .35 ? 'middle' : side[0] > 0 ? 'start' : 'end', tx = round(mid[0] + side[0] * 14), top = side[1] > .35 ? mid[1] + 12 : side[1] < -.35 ? mid[1] - 12 - SMALL_LINE * lines.length : mid[1] - SMALL_LINE * lines.length / 2;
+                const tw = Math.max(...lines.map(l => whole(l, SMALL)));
+                lines.forEach((l, j) => prims.push(label(l, tx, round(top + SMALL + SMALL_LINE * j - 2), SMALL, ink, { 'text-anchor': anchor })));
+                const x0 = anchor === 'middle' ? tx - tw / 2 : anchor === 'start' ? tx : tx - tw; pts.push([x0, top], [x0 + tw, top + SMALL_LINE * lines.length]);
+            }
+        }
+        const b0 = extent({ x: p0[0], y: p0[1], width: 0, height: 0 }, pts); linkBoxes.push(b0);
+        out.push(changed(edge, b0, prims, `Link from ${nameOf(link.from)} to ${nameOf(link.to)}, polarity ${link.sign > 0 ? 'positive' : link.sign < 0 ? 'negative' : 'not readable'}` + (link.delay ? ', delay' + (link.delay === 'delay' ? '' : ' ' + link.delay) : '') + (link.note ? ': ' + link.note : '')));
+    }
+    // The loop markers: at the centre of the loop (the mean of its variables' centres), moved towards the centre of the circle in steps of 10 until it is clear of every box and every marker already placed (at most 30 steps).
+    const markers: Bounds[] = [];
+    result.loops.slice(0, MARKED).forEach(lp => {
+        let m: Point;
+        const pa = lp.path.map(i => spot.get(i)!);
+        if (lp.path.length === 1) { const s = pa[0]!, e = edgePoint(s.b, [s.c[0] + s.u[0] * 100, s.c[1] + s.u[1] * 100]); m = [round(e[0] + s.u[0] * SELF_MARK), round(e[1] + s.u[1] * SELF_MARK)]; }
+        else {
+            m = [round(pa.reduce((t, s) => t + s.c[0], 0) / pa.length), round(pa.reduce((t, s) => t + s.c[1], 0) / pa.length)];
+            const away = unit([cx, cy], m), toward: Point = Math.hypot(m[0] - cx, m[1] - cy) > 1e-6 ? [-away[0], -away[1]] : [0, 0], R2 = RING + 3;
+            for (let k = 0; k <= 30; k++) {
+                const t: Point = [round(m[0] + toward[0] * 10 * k), round(m[1] + toward[1] * 10 * k)], hit = occupied.some(o => t[0] + R2 > o.x && t[0] - R2 < o.x + o.width && t[1] + R2 > o.y && t[1] - R2 < o.y + o.height) || markers.some(o => Math.hypot(t[0] - (o.x + o.width / 2), t[1] - (o.y + o.height / 2)) < 2 * R2);
+                if (!hit || k === 30) { m = t; break; }
+            }
+        }
+        const area = pa.reduce((t, s, i) => { const z = pa[(i + 1) % pa.length]!; return t + s.c[0] * z.c[1] - z.c[0] * s.c[1]; }, 0), cw = area >= 0, a0 = -50 * Math.PI / 180, a1 = a0 + (cw ? 1 : -1) * 280 * Math.PI / 180;
+        const pt = (a: number): Point => [round(m[0] + RING * Math.cos(a)), round(m[1] + RING * Math.sin(a))], s0 = pt(a0), s1 = pt(a1), tg: Point = cw ? [-Math.sin(a1), Math.cos(a1)] : [Math.sin(a1), -Math.cos(a1)];
+        const hb: Point = [s1[0] - 7 * tg[0], s1[1] - 7 * tg[1]], colour = LOOP[lp.kind], bounds = { x: m[0] - RING - 4, y: m[1] - RING - 4, width: 2 * RING + 8, height: 2 * RING + 8 };
+        const prims: Primitive[] = [oval({ x: m[0] - MARK_R, y: m[1] - MARK_R, width: 2 * MARK_R, height: 2 * MARK_R }, '#ffffff', colour, 1.5), label(lp.name, m[0], m[1] + 4, SMALL, ink, { 'text-anchor': 'middle', 'font-weight': 700 }),
+            path(`M${s0[0]},${s0[1]}A${RING},${RING} 0 1 ${cw ? 1 : 0} ${s1[0]},${s1[1]}`, 'none', colour, 1.5), polygon([s1, [round(hb[0] - 3.5 * tg[1]), round(hb[1] + 3.5 * tg[0])], [round(hb[0] + 3.5 * tg[1]), round(hb[1] - 3.5 * tg[0])]], colour, colour, 1)];
+        markers.push(bounds); out.push(mark(owner, view, 'causal-loop-' + lp.name, bounds, prims, `${lp.name}, a ${lp.kind} loop`));
+    });
+    // The table of loops and the lines under it.
+    const boxes = [...occupied, ...linkBoxes, ...markers], left = frame.x + 32, planR = Math.max(...boxes.map(b => b.x + b.width)), planB = Math.max(...boxes.map(b => b.y + b.height));
+    const tableW = Math.max(520, planR - left), cols = ['Loop', 'Path', 'Kind', 'Negative links'], cw0 = 64, ckind = 112, cneg = 116, cpath = tableW - cw0 - ckind - cneg;
+    const colW = [cw0, cpath, ckind, cneg], cells: ProjectedRecord[] = [];
+    let y = planB + 40;
+    const heading = 'Loops', hb = { x: left, y, width: whole(heading, 14) + 4, height: 18 };
+    cells.push(mark(owner, view, 'causal-heading', hb, [label(heading, left, y + 14, 14, ink, { 'font-weight': 700 })], heading)); y += 26;
+    if (!result.loops.length) { cells.push(mark(owner, view, 'causal-none', { x: left, y, width: whole('no loops', 13) + 4, height: 18 }, [label('no loops', left, y + 14, 13, ink, { opacity: .75 })], 'no loops')); y += 24; }
+    else {
+        const tp: Primitive[] = [], top = y, cell = (cx0: number, y0: number, w: number, h: number, fill: string) => rounded({ x: cx0, y: y0, width: w, height: h }, fill, pale, 4, 1);
+        let xx = left;
+        cols.forEach((h, c) => { tp.push(cell(xx, y, colW[c]!, HEAD_H, '#f1f5f9'), label(h, c === 3 ? xx + colW[c]! - CELL : xx + CELL, y + HEAD_H / 2 + SMALL / 3, SMALL, ink, { 'font-weight': 700, ...(c === 3 ? { 'text-anchor': 'end' } : {}) })); xx += colW[c]!; });
+        y += HEAD_H;
+        for (const lp of result.loops) {
+            const pathText = [...lp.path, lp.path[0]!].map(nameOf).join(' to '), lines = wrap(pathText, cpath - 2 * CELL, TITLE), rowH = Math.max(ROW_MIN, TITLE_LINE * lines.length + 2 * CELL + 1);
+            let c0 = left;
+            [lp.name, '', lp.kind, String(lp.negatives)].forEach((t, c) => {
+                tp.push(cell(c0, y, colW[c]!, rowH, '#ffffff'));
+                if (c === 1) lines.forEach((l, j) => tp.push(label(l, c0 + CELL, y + CELL + TITLE + TITLE_LINE * j - 1, TITLE, ink)));
+                else tp.push(label(t, c === 3 ? c0 + colW[c]! - CELL : c0 + CELL, y + rowH / 2 + TITLE / 3, TITLE, ink, { ...(c === 3 ? { 'text-anchor': 'end' } : {}), ...(c === 0 ? { 'font-weight': 700 } : {}) }));
+                c0 += colW[c]!;
+            });
+            y += rowH;
+        }
+        cells.push(mark(owner, view, 'causal-table', { x: left, y: top, width: tableW, height: y - top }, tp, 'Loops: ' + result.loops.map(lp => `${lp.name}, ${lp.kind}, ${lp.negatives} negative`).join('; ')));
+    }
+    if (result.more) { const more = 'more loops exist than are listed (limit 64)'; cells.push(mark(owner, view, 'causal-more', { x: left, y: y + 4, width: whole(more, 13) + 4, height: 20 }, [label(more, left, y + 19, 13, ink, { 'font-weight': 600 })], more)); y += 28; }
+    const extra: string[] = [];
+    const say = (t: string) => extra.push(...wrap(t, tableW, SMALL));
+    for (const p of placed) if (p.v.note) say(`${p.name}: ${p.v.note}`);
+    for (const l of result.links) { if (l.note) say(`${nameOf(l.from)} to ${nameOf(l.to)}: ${l.note}`); if (!l.sign) say(`Link not in any loop, ${l.written ? `polarity ${l.written} is not positive, negative, + or -` : 'no polarity written'}: ${nameOf(l.from)} to ${nameOf(l.to)}`); }
+    for (const t of result.notDrawn) say(t);
+    if (placed.length > CAUSAL_MAX_VARIABLES) say(`Not searched for loops (limit ${CAUSAL_MAX_VARIABLES} variables): ${placed.slice(CAUSAL_MAX_VARIABLES).map(p => p.name).join(', ')}`);
+    if (extra.length) { const ey = y + BLOCK; cells.push(mark(owner, view, 'causal-extra', { x: left, y: ey, width: tableW, height: SMALL_LINE * extra.length + 4 }, extra.map((l, j) => label(l, left, ey + SMALL + SMALL_LINE * j, SMALL, ink, { opacity: .85 })), extra.join(' '))); y = ey + SMALL_LINE * extra.length + 4; }
+    const caption = causalCaption(result.variables.length, result.links.length, result.loops, result.more), strip = { x: left, y: y + 24, width: graphLabelBounds(caption, 0, 0, 13).width + 16, height: 28 };
+    cells.push(mark(owner, view, 'causal-summary', strip, [rounded(strip, '#f8fafc', '#94a3b8', 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    const right = Math.max(planR, left + tableW), noteOut: ProjectedRecord[] = [];
+    let noteY = frame.y + MARGIN;
+    for (const note of notesIn) {
+        const b = { x: right + 24, y: noteY, width: 220, height: note.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        // The note's own drawing is made where the note stands in the view; it is moved by the difference between that place and the place it takes beside the picture (text, rectangles and ellipses; other shapes are not moved).
+        const mx = b.x - note.item.bounds.x, my = b.y - note.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + mx, y: r.y + my })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + mx, y: q.bounds.y + my } } : q;
+        noteOut.push(changed(note, b, note.item.primitives.length ? note.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(note.definition.record)));
+    }
+    return [...out, ...cells, ...noteOut];
+}
+/**
  * okr.tree@1 (catalogue C014): one OKR tree. A band names the review period; the objectives stand in a row beneath it (placed by the tree layout of the standard,
  * rendering-layout.md section 5), and under each objective its key results and initiatives are stacked in the order written, each key result followed by its
  * initiatives. The kinds, the checks, the progress of each key result (the one linear formula) and the counts come from computeOkr (the rules are in OKR-RULES.md).
@@ -9251,6 +9412,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(attributionRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'olap.cube@1')
         return { entries: resolvedText(olapCube(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'causal.loop@1')
+        return { entries: resolvedText(causalLoop(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')
         return { entries: resolvedText(mvoteRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')

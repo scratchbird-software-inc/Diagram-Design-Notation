@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Panic"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Fatigue"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Rumours"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "positive"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "A link from a variable to itself is a loop of one link, drawn as a small loop outside the variable: Panic reinforces itself (R1) and Fatigue (negative to itself) is B1; a self-link comes before the longer loops that start at the same variable"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"

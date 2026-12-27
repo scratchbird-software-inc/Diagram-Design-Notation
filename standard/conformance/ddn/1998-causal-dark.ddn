@@ -1,0 +1,122 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Customers"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Word of mouth"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Crowding"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Satisfaction"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                polarity "+"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "+"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_causal
+                polarity "+"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_causal
+                polarity "-"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "+"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "The causal-loop diagram under the night theme: the boxes, the signs and the markers keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

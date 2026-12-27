@@ -1,0 +1,87 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "The number of customers who ordered during the autumn campaign"
+        metadata
+            x_causal
+                note "Counted from the first of September to the thirtieth of November, including the orders that were later returned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Extraordinarilylongvariablenamewithoutanyspaces"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Word of mouth"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                polarity "positive"
+                delay "roughly three to six months after the campaign ended, depending on the season"
+                note "Seen in two surveys"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "positive"
+                delay "delay"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the box; a long delay text wraps beside the bars; long notes wrap in the list under the table; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

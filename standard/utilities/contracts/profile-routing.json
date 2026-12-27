@@ -16061,6 +16061,66 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "causal.loop@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/causal.loop@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/causal.loop@1",
+      "schema_definition": "profile_causal.loop@1",
+      "catalogue": [
+        "C148"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "There are no view options. A variable is an element with the role object (x_causal.kind variable, optional); its title is the variable name and an optional x_causal.note is listed under the picture. Variables are not written inside one another. A causal link is a connect with the relation role assoc from the cause to the effect (x_causal.kind link, optional), with x_causal.polarity, an optional x_causal.delay and an optional x_causal.note. assoc is used because it is a plain line that claims nothing: the curve, the arrowhead, the sign and the delay marks are drawn by this profile. A link from a variable to itself is allowed and is a loop of one link. Elements with the role note stand to the right.",
+        "The polarity is one of the fixed words positive and negative, or the signs + and - written as text (compared ignoring capital letters and extra spaces), and is drawn as + or - at the arrowhead. The delay is the fixed word delay (two short parallel bars across the link) or a text such as about 3 months (the same two bars with the text drawn beside them as written). The two ends of a link are variables. When the same two variables are linked twice in the same direction the first link written is drawn and used and the repeat is written under the picture as it is.",
+        "The derived values are only these. The loops: every simple directed loop (no variable twice) of the links that have a polarity, over the first 40 variables in the order written; a loop is written starting at its variable written first, and the loops are ordered by the written position of that first variable and then by the written positions of the variables that follow (a loop that is the beginning of a longer one comes first, so a link from a variable to itself comes before the longer loops that start at it). A loop is reinforcing when the number of its negative links is even (zero included) and balancing when it is odd; the reinforcing loops are named R1, R2... and the balancing loops B1, B2... in that order. At most 64 loops are listed; when more exist the list stops and a line reads more loops exist than are listed (limit 64), with the warning DDN-CAUSAL-LIMIT, and the caption says loops listed. The caption reads v variables, l links, n loops (r reinforcing, b balancing). A link with no polarity or a wrong polarity is drawn with a question mark and is in no loop. Nothing is simulated, no strength or size is given to a link and no loop is called good, bad, dominant or stable.",
+        "DDN-CAUSAL-POLARITY: a link with no polarity is a warning while drafting and an error in a review; a polarity that is not positive, negative, + or - is an error. DDN-CAUSAL-VARIABLE: two variables with the same title ignoring capital letters, and a variable with no link, are warnings; a variable with no title is a warning while drafting and an error in a review. DDN-CAUSAL-LINK: a link whose end is not a variable is an error; the same link written twice in one direction is a warning. DDN-CAUSAL-LIMIT (warning): more than 64 loops, or more than 40 variables (the others are drawn and are in no loop). DDN-CAUSAL-KIND (error): a variable kind other than variable or a link kind other than link. DDN-CAUSAL-OUTSIDE (error): a variable with the kind link, a link with the kind variable, a variable written inside a variable. DDN-CAUSAL-EMPTY (warning): no variable. There is no diagnostic about whether a loop is good, dominant or stable."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Causal-loop diagram (initial pack): variables joined by causal links, each link carrying the polarity the author wrote (positive, written + : the two variables move in the same direction; negative, written - : they move in opposite directions) and optionally a delay, and the reinforcing and balancing loops those links form. The variables stand on a circle in the order written (the first at the top, the others clockwise); each link is a curved arrow from the cause to the effect with its sign drawn at the arrowhead and, when a delay is written, two short parallel bars across it with the delay text beside them; a link from a variable to itself is a small loop on the outside. Every simple directed loop of the links that have a polarity (at most 64, over at most 40 variables) is found by pure arithmetic: it is reinforcing when it has an even number of negative links and balancing when it has an odd number, and is named R1, R2... or B1, B2... in a fixed order. The first 12 loops are marked at their centre by a circular arrow with their name, and a table Loops lists every loop with its path, its kind and its number of negative links. It records what the author wrote: it never simulates, never claims that a cause is proven and never calls a loop good, bad, dominant or stable.",
+      "exclusions": [
+        "numerical simulation",
+        "link strengths or any quantification",
+        "stock-and-flow structure (a separate profile)",
+        "loop dominance",
+        "archetype detection",
+        "empirically proven causation from loop signs",
+        "judging a loop good, bad or stable"
+      ],
+      "editor_requirements": [
+        "Create one object for each variable; connect them from the cause to the effect and set each link's polarity (positive or negative) and, when there is a delay, its delay and a note."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "causal"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/causal-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "olap.cube@1",
       "method": "MT01",
       "workarea": "WA01",

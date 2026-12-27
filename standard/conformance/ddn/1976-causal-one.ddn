@@ -1,0 +1,35 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Interest"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "+"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "The smallest picture: one variable with a link to itself; the circle has one box and the loop stands above it"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

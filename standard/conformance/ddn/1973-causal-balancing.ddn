@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Room temperature"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Heater output"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "positive"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "A balancing loop: a higher Room temperature lowers Heater output (negative) and a higher Heater output raises Room temperature (positive). One negative link is odd, so the loop is B1"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

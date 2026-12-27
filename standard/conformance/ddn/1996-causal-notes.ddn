@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Customers"
+        metadata
+            x_causal
+                note "Paying accounts only"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Word of mouth"
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Drawn in March"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                polarity "+"
+                note "Mostly referrals"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "+"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "Authored notes of variables and links are listed under the table (variable name or the two names of a link, a colon and the note); a note element of the drawing stands to the right"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::n9"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

@@ -1,0 +1,232 @@
+version ddn-next-1
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "Var A"
+
+element "conf::v2" as "object"
+    with
+        id "conf::v2"
+        title "Var B"
+
+element "conf::v3" as "object"
+    with
+        id "conf::v3"
+        title "Var C"
+
+element "conf::v4" as "object"
+    with
+        id "conf::v4"
+        title "Var D"
+
+relation "conf::l1-2" as "assoc"
+    with
+        id "conf::l1-2"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::v2"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l1-3" as "assoc"
+    with
+        id "conf::l1-3"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::v3"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l1-4" as "assoc"
+    with
+        id "conf::l1-4"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::v4"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l2-1" as "assoc"
+    with
+        id "conf::l2-1"
+        endpoints
+            item
+                definition
+                    id "conf::v2"
+            item
+                definition
+                    id "conf::v1"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l2-3" as "assoc"
+    with
+        id "conf::l2-3"
+        endpoints
+            item
+                definition
+                    id "conf::v2"
+            item
+                definition
+                    id "conf::v3"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l2-4" as "assoc"
+    with
+        id "conf::l2-4"
+        endpoints
+            item
+                definition
+                    id "conf::v2"
+            item
+                definition
+                    id "conf::v4"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l3-1" as "assoc"
+    with
+        id "conf::l3-1"
+        endpoints
+            item
+                definition
+                    id "conf::v3"
+            item
+                definition
+                    id "conf::v1"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l3-2" as "assoc"
+    with
+        id "conf::l3-2"
+        endpoints
+            item
+                definition
+                    id "conf::v3"
+            item
+                definition
+                    id "conf::v2"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l3-4" as "assoc"
+    with
+        id "conf::l3-4"
+        endpoints
+            item
+                definition
+                    id "conf::v3"
+            item
+                definition
+                    id "conf::v4"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l4-1" as "assoc"
+    with
+        id "conf::l4-1"
+        endpoints
+            item
+                definition
+                    id "conf::v4"
+            item
+                definition
+                    id "conf::v1"
+        metadata
+            x_causal
+                polarity "negative"
+
+relation "conf::l4-2" as "assoc"
+    with
+        id "conf::l4-2"
+        endpoints
+            item
+                definition
+                    id "conf::v4"
+            item
+                definition
+                    id "conf::v2"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l4-3" as "assoc"
+    with
+        id "conf::l4-3"
+        endpoints
+            item
+                definition
+                    id "conf::v4"
+            item
+                definition
+                    id "conf::v3"
+        metadata
+            x_causal
+                polarity "positive"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "A dense graph under the limit: four variables, every pair linked both ways (12 links): exactly 20 loops (6 of two links, 8 of three, 6 of four). All are listed; only the first 12 are marked on the picture"
+        selection
+            include
+                item
+                    id "conf::v1"
+                item
+                    id "conf::v2"
+                item
+                    id "conf::v3"
+                item
+                    id "conf::v4"
+                item
+                    id "conf::l1-2"
+                item
+                    id "conf::l1-3"
+                item
+                    id "conf::l1-4"
+                item
+                    id "conf::l2-1"
+                item
+                    id "conf::l2-3"
+                item
+                    id "conf::l2-4"
+                item
+                    id "conf::l3-1"
+                item
+                    id "conf::l3-2"
+                item
+                    id "conf::l3-4"
+                item
+                    id "conf::l4-1"
+                item
+                    id "conf::l4-2"
+                item
+                    id "conf::l4-3"
+        projection
+            options
+        background
+            color "#ffffff"

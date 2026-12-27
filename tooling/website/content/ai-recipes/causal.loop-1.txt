@@ -1,0 +1,27 @@
+TITLE: Causal-loop diagram
+USE FOR: Which things push each other up or down, and which loops reinforce or balance themselves?
+EXAMPLE:
+version ddn-next-1
+
+view Cafe as causal.loop@1
+    element A as object : Customers
+    element B as object : Word of mouth
+    element C as object : Crowding
+    connect A to B as assoc
+        with
+            metadata.x_causal.polarity positive
+    connect B to A as assoc
+        with
+            metadata.x_causal.polarity positive
+            metadata.x_causal.delay "about 2 months"
+    connect A to C as assoc
+        with
+            metadata.x_causal.polarity positive
+    connect C to A as assoc
+        with
+            metadata.x_causal.polarity negative
+NOTES:
+- A variable is an `object`; a link is a `connect ... as assoc` from the cause to the effect. Every link needs `metadata.x_causal.polarity`: positive (same direction) or negative (opposite); `+` and `-` also work.
+- `delay` is optional: the word delay draws two bars, any other text is drawn beside them. `note` is optional.
+- The diagram finds the loops itself: an even number of negative links is reinforcing (R1...), odd is balancing (B1...). Do not write loops or loop names.
+- Left out: simulation, link strengths, stocks and flows, judging a loop good or bad.

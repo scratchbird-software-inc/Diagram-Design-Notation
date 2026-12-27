@@ -2654,6 +2654,18 @@
       "third": "sketch"
     },
     {
+      "id": "causal.loop@1",
+      "title": "Cafe: growth and crowding",
+      "entry": "examples/basics/210-causal-loop.ddn",
+      "view": "cafe",
+      "svg": "gallery/profiles/causal-loop-1.svg",
+      "description": "causal.loop@1: variables joined by causal links with authored polarity and delays, and the reinforcing and balancing loops they form.",
+      "audience": "eng",
+      "name": "Causal-loop diagram",
+      "summary": "Shows which things push each other up or down, and which loops grow or settle.",
+      "third": "sketch"
+    },
+    {
       "id": "chebotko.conceptual@1",
       "title": "Video sharing: conceptual data model",
       "entry": "examples/basics/202-chebotko-conceptual.ddn",
@@ -9556,13 +9568,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-209-olap-cube.ddn.svg"
+    },
+    {
+      "id": "examples-basics-210-causal-loop.ddn",
+      "entry": "examples/basics/210-causal-loop.ddn",
+      "title": "Cafe: growth and crowding",
+      "views": [
+        {
+          "id": "cafe",
+          "title": "Cafe: growth and crowding",
+          "profile": "causal.loop@1",
+          "elements": 5,
+          "relations": 7
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-210-causal-loop.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 223,
+    "profiles": 224,
     "sheets": 9,
-    "entries": 263,
-    "views": 575,
+    "entries": 264,
+    "views": 576,
     "audiences": 7
   },
   "audiences": [
