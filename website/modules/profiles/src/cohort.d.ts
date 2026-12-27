@@ -30,6 +30,7 @@ export interface CohortIssue {
     readonly message: string;
     readonly key?: string | undefined;
     readonly error?: boolean | undefined;
+    readonly incomplete?: boolean | undefined;
 }
 export interface CohortCell {
     readonly count: number;
