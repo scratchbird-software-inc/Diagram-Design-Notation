@@ -30,6 +30,7 @@ import { computeKano } from './kano.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computeOlap } from './olap.js';
+import { computeCausal } from './causal.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
@@ -887,6 +888,16 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeOlap(dims.map(c => { const x = object(meta(c, 'x_olap')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_olap')); return { key: key(n), title: text(n.record.title), kind: x.kind, parent: x.parent, aggregation: x.aggregation, unit: x.unit, note: x.note, at: x.at, values: x.values, members: membersOf(n) }; }), { rows: option('rows'), columns: option('columns'), measures: option('measures'), slice: option('slice'), totals: option('show_totals') });
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'causal.loop@1') {
+        // The kinds, the polarity words, the ends of a link, repeated links, the nesting and the limits are the checks of causal.ts: a wrong value is an error; a missing one (a polarity, a variable name) is a warning while drafting and an error in a review; repeated titles, a variable with no link, a repeated link, too many loops or variables and no variable are warnings. Nothing here judges a loop.
+        const objects = nodes.filter(n => role(n) === 'object'), byKey = new Map(objects.map(n => [key(n), n]));
+        const mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeCausal(objects.map(n => { const x = object(meta(n, 'x_causal')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, note: x.note, members: membersOf(n) }; }), mine.map(l => { const x = object(meta(l.item, 'x_causal')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, polarity: x.polarity, delay: x.delay, note: x.note }; }));
+        const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

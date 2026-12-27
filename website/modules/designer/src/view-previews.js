@@ -130,6 +130,7 @@ const profiles = {
     'cohort.retention@1': ['cohort'],
     'attribution.record@1': ['attribution'],
     'olap.cube@1': ['olap'],
+    'causal.loop@1': ['causal'],
     'spag.diagram@1': ['spag'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
@@ -761,6 +762,15 @@ function preview(document, example) {
             circle(52, 46, 3.5, colours[3]);
             circle(36, 56, 3.5, colours[3]);
             line(41, 16, 41, 20, colours[3], 1.5);
+            break;
+        }
+        case 'causal': {
+            rect(4, 2, 28, 14, colours[1], 3);
+            rect(84, 2, 28, 14, colours[2], 3);
+            rect(44, 60, 28, 14, colours[3], 3);
+            arrow(32, 9, 84, 9, colours[0]);
+            arrow(98, 16, 64, 60, colours[0]);
+            arrow(44, 66, 12, 16, muted);
             break;
         }
         case 'spag': {
