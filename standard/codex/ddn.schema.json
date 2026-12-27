@@ -11463,6 +11463,9 @@
             },
             {
               "$ref": "#/$defs/strings"
+            },
+            {
+              "$ref": "#/$defs/text"
             }
           ]
         },
@@ -11476,6 +11479,9 @@
             },
             {
               "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/text"
             }
           ]
         },
@@ -12398,6 +12404,22 @@
         },
         "value_unit": {
           "$ref": "#/$defs/text"
+        },
+        "measures": {
+          "$ref": "#/$defs/text"
+        },
+        "slice": {
+          "$ref": "#/$defs/text"
+        },
+        "show_totals": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bool"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
         }
       },
       "required": [],
@@ -12835,6 +12857,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "olap.cube@1",
             "attribution.record@1",
             "cohort.retention@1",
             "term.glossary@1",
@@ -43790,6 +43813,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "olap.cube@1",
             "attribution.record@1",
             "cohort.retention@1",
             "term.glossary@1",
@@ -44189,6 +44213,9 @@
                     },
                     {
                       "$ref": "#/$defs/strings"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
                     }
                   ],
                   "x-ddn-property": "P00655",
@@ -44204,6 +44231,9 @@
                     },
                     {
                       "$ref": "#/$defs/refs"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
                     }
                   ],
                   "x-ddn-property": "P00656",
@@ -45437,6 +45467,28 @@
                 "value_unit": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07062",
+                  "x-ddn-storage": "authored"
+                },
+                "measures": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07063",
+                  "x-ddn-storage": "authored"
+                },
+                "slice": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07064",
+                  "x-ddn-storage": "authored"
+                },
+                "show_totals": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/bool"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07065",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -49091,6 +49143,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "olap.cube@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_olap.cube@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -56230,6 +56321,9 @@
                     },
                     {
                       "$ref": "#/$defs/strings"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
                     }
                   ],
                   "x-ddn-property": "P00655",
@@ -56245,6 +56339,9 @@
                     },
                     {
                       "$ref": "#/$defs/refs"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
                     }
                   ],
                   "x-ddn-property": "P00656",
@@ -57478,6 +57575,28 @@
                 "value_unit": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07062",
+                  "x-ddn-storage": "authored"
+                },
+                "measures": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07063",
+                  "x-ddn-storage": "authored"
+                },
+                "slice": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07064",
+                  "x-ddn-storage": "authored"
+                },
+                "show_totals": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/bool"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07065",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -65110,6 +65229,9 @@
         },
         "x_attribution": {
           "$ref": "#/$defs/meta_x_attribution_touch"
+        },
+        "x_olap": {
+          "$ref": "#/$defs/meta_x_olap_object"
         }
       },
       "required": [],
@@ -66297,6 +66419,9 @@
         },
         "x_attribution": {
           "$ref": "#/$defs/partial_meta_x_attribution_touch"
+        },
+        "x_olap": {
+          "$ref": "#/$defs/partial_meta_x_olap_object"
         }
       },
       "required": [],
@@ -97845,6 +97970,9 @@
         },
         "x_attribution": {
           "$ref": "#/$defs/meta_x_attribution_journey"
+        },
+        "x_olap": {
+          "$ref": "#/$defs/meta_x_olap_dimension"
         }
       },
       "required": [],
@@ -97960,6 +98088,9 @@
         },
         "x_attribution": {
           "$ref": "#/$defs/partial_meta_x_attribution_journey"
+        },
+        "x_olap": {
+          "$ref": "#/$defs/partial_meta_x_olap_dimension"
         }
       },
       "required": [],
@@ -239869,6 +240000,155 @@
           ]
         },
         "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_olap.cube@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "measures": {
+          "$ref": "#/$defs/text"
+        },
+        "slice": {
+          "$ref": "#/$defs/text"
+        },
+        "show_totals": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bool"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "rows": {
+          "$ref": "#/$defs/text"
+        },
+        "columns": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_olap_dimension": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_olap_dimension": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_olap_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aggregation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_olap_object": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aggregation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
           "type": "string",
           "minLength": 1
         }

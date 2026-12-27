@@ -14946,6 +14946,9 @@
           },
           {
             "$ref": "#/$defs/strings"
+          },
+          {
+            "$ref": "#/$defs/text"
           }
         ]
       },
@@ -14977,6 +14980,9 @@
           },
           {
             "$ref": "#/$defs/refs"
+          },
+          {
+            "$ref": "#/$defs/text"
           }
         ]
       },
@@ -155544,6 +155550,55 @@
       "css": false,
       "storage": "authored",
       "meaning": "Multi-touch attribution record: the unit of the conversion values exactly as written, for example \"USD\"; drawn after the values; optional."
+    },
+    {
+      "id": "P07063",
+      "owner": "view_definition",
+      "path": "projection.options.measures",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "OLAP cube: the measures to show in the pivot, a comma-separated list of measure titles in the order to draw them; optional (default: every measure with a readable aggregation, in the order written)."
+    },
+    {
+      "id": "P07064",
+      "owner": "view_definition",
+      "path": "projection.options.slice",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "OLAP cube: the members that fix the dimensions other than the rows and the columns, written as Dimension=Member, Dimension=Member; a member that has children fixes it and all its descendants; optional."
+    },
+    {
+      "id": "P07065",
+      "owner": "view_definition",
+      "path": "projection.options.show_totals",
+      "schema": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/bool"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "OLAP cube: true (the default) draws the grand-total row and the grand-total column of the pivot; false leaves them out (the subtotal rows of parent members are always drawn)."
     }
   ],
   "structured_properties": [
@@ -157444,6 +157499,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "olap.cube@1",
           "attribution.record@1",
           "cohort.retention@1",
           "term.glossary@1",
@@ -169686,6 +169742,141 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_dimension",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_dimension",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_object",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_object",
+      "path": "parent",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_object",
+      "path": "aggregation",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_object",
+      "path": "unit",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_object",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_object",
+      "path": "at",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_olap_object",
+      "path": "values",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -169738,13 +169929,13 @@
     }
   },
   "counts": {
-    "properties": 7062,
-    "structured_properties": 846,
+    "properties": 7065,
+    "structured_properties": 855,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 222,
-    "catalogue": 311
+    "profiles": 223,
+    "catalogue": 312
   }
 }

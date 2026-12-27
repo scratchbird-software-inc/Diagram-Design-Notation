@@ -1,0 +1,42 @@
+TITLE: OLAP cube and measures
+USE FOR: What do the numbers add up to for each region and year, with subtotals, for the facts you wrote?
+EXAMPLE:
+version ddn-next-1
+
+view Sales as olap.cube@1
+    with
+        projection
+            options
+                rows "Region"
+                columns "Year"
+    element D1 as container : Region
+        with
+            metadata.x_olap.kind dimension
+        element R1 as object : Europe
+            with
+                metadata.x_olap.kind member
+        element R2 as object : France
+            with
+                metadata.x_olap.kind member
+                metadata.x_olap.parent "Europe"
+    element D2 as container : Year
+        with
+            metadata.x_olap.kind dimension
+        element Y1 as object : 2025
+            with
+                metadata.x_olap.kind member
+    element M1 as object : Revenue
+        with
+            metadata.x_olap.kind measure
+            metadata.x_olap.aggregation sum
+            metadata.x_olap.unit "USD"
+    element F1 as object
+        with
+            metadata.x_olap.kind fact
+            metadata.x_olap.at "Region=France, Year=2025"
+            metadata.x_olap.values "Revenue=120"
+NOTES:
+- Dimension = `container`; its members are `object`s inside it (`kind member`, `parent` = another member's title). Measure and fact = `object`s outside every dimension.
+- `rows` and `columns` (two different dimensions) are needed to draw; `slice "Dim=Member"` fixes the others, `measures` picks some, `show_totals false` drops grand totals.
+- aggregation: sum, count, min, max, or none (a ratio: shown only when one fact matches, else n/a). Name leaf members in `at`; no fact = blank, not zero.
+- Left out: MDX/DAX, calculated members, forecasts.

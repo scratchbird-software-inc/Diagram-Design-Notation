@@ -1,0 +1,154 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d1m0"
+            item
+                id "conf::d1m1"
+            item
+                id "conf::d1m2"
+            item
+                id "conf::d1m3"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "Europe"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m1" as "object"
+    with
+        id "conf::d1m1"
+        title "France"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d1m2" as "object"
+    with
+        id "conf::d1m2"
+        title "Asia"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m3" as "object"
+    with
+        id "conf::d1m3"
+        title "Japan"
+        metadata
+            x_olap
+                kind "member"
+                parent "Asia"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Year"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+            item
+                id "conf::d2m1"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "2025"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2m1" as "object"
+    with
+        id "conf::d2m1"
+        title "2026"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Revenue"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Lowest"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "min"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025"
+                values "Revenue=0, Lowest=0"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2026"
+                values "Revenue=30, Lowest=30"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "Blanks and zeros: a fact that writes 0 is a zero and is drawn 0 (sum 0, min 0); a combination with no fact is blank; a subtotal over only blanks is blank, so the whole Asia row is blank"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d1m1"
+                item
+                    id "conf::d1m2"
+                item
+                    id "conf::d1m3"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::d2m1"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+        background
+            color "#ffffff"

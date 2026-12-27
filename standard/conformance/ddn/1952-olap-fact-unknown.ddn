@@ -1,0 +1,128 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d1m0"
+            item
+                id "conf::d1m1"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "Europe"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m1" as "object"
+    with
+        id "conf::d1m1"
+        title "France"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Year"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "2025"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Revenue"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025"
+                values "Revenue=10"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        metadata
+            x_olap
+                kind "fact"
+                at "Country=France, Year=2025"
+                values "Revenue=5"
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Spain, Year=2025"
+                values "Revenue=5"
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025"
+                values "Profit=5"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "An unknown dimension, member or measure in a fact is an error: each fact is left out and listed"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d1m1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+        background
+            color "#ffffff"

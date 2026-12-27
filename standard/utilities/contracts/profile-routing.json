@@ -16061,6 +16061,65 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "olap.cube@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/olap.cube@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/olap.cube@1",
+      "schema_definition": "profile_olap.cube@1",
+      "catalogue": [
+        "C161"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view options are rows and columns (each the title of a dimension, two different ones; both are required to draw the pivot), measures (a comma-separated list of measure titles to show, in the order to draw them; default every measure with a readable aggregation, in the order written), slice (text written as Dimension=Member, Dimension=Member that fixes the dimensions other than the rows and the columns; a member with children fixes it and all its descendants) and show_totals (true by default: the grand-total row and column; false leaves them out). A dimension is an element with the role container (x_olap.kind dimension, optional); its title is the dimension name and an optional x_olap.note is listed in the notes. A member is an element with the role object written inside a dimension (x_olap.kind member, optional): its title is the member name, the optional x_olap.parent is the title of another member of the same dimension (the hierarchy; a member with no parent is a top member). A measure is an element with the role object written outside every dimension with x_olap.kind measure: its title is the measure name, x_olap.aggregation is one of the fixed words sum, count, min, max and none (none marks a measure that cannot be added up, such as a ratio or a distinct count), the optional x_olap.unit is drawn in its heading and an optional x_olap.note. A fact is an element with the role object written outside every dimension with x_olap.kind fact: x_olap.at is Dimension=Member, Dimension=Member and x_olap.values is Measure=number, Measure=number; a fact should name leaf members. Names are matched ignoring capital letters and extra spaces. Elements with the role note stand to the right.",
+        "The derived values are only these. A pivot cell for a measure is the aggregation, by the measure's word, of the values of that measure written by the facts whose member in the rows dimension is the row member or one of its descendants, whose member in the columns dimension is the column member or one of its descendants, and whose members in the slice dimensions are the slice members or their descendants; a dimension that is in neither the rows, the columns nor the slice matches every member (it is summed over). sum adds the values, count is the number of values, min and max take the smallest and the largest. A parent member's row or column is the aggregation over its descendants (a fact that names a parent counts in the parent and its ancestors and in none of its children), drawn as a heavier subtotal with its children indented under it; the grand totals are the same over all members. For a measure with the word none no subtotal, total or sum is ever computed: its cell shows the authored value when exactly one fact matches and n/a when more than one matches. A cell with no matching fact is blank, never zero; a subtotal over only blanks is blank. The caption reads d dimensions, m measures, f facts. Nothing is inferred, forecast or judged.",
+        "DDN-OLAP-DIMENSION: a kind other than dimension is an error; a dimension with no title is a warning while drafting and an error in a review; two dimensions with the same title ignoring capital letters, and a dimension with no member, are warnings. DDN-OLAP-MEMBER (error): a parent that is not a member of the same dimension, a parent cycle, two members of one dimension with the same title, a member outside every dimension, a kind other than member inside a dimension; a member with no title is a warning while drafting and an error in a review. DDN-OLAP-MEASURE: an unknown aggregation word is an error; a measure with no aggregation, a measure with no title and an element outside every dimension with no kind are warnings while drafting and errors in a review; an unknown kind is an error; two measures with the same title, and no measure at all, are warnings. DDN-OLAP-FACT: an at or values that does not read, an unknown dimension, member or measure in them, a dimension or measure named twice, a value that is not a number and two facts at the same coordinates writing the same measure are errors (the fact is left out and written under the picture); a fact with no at or no values is a warning while drafting and an error in a review; a fact that names a member that has children, and a fact that does not name every dimension that is in the rows, the columns or the slice (it is left out of the pivot with a written note), are warnings. DDN-OLAP-VIEW: rows or columns that is not a dimension, the same dimension in rows and columns, a slice that does not read or names an unknown or already used dimension or an unknown member, a measures that names an unknown measure or lists one twice, and a show_totals that is not true or false are errors; rows or columns missing is a warning while drafting and an error in a review. DDN-OLAP-OUTSIDE (error): a dimension inside a dimension, an object inside an object, a fact or a measure inside a dimension. DDN-OLAP-EMPTY (warning): no dimension, no fact. There is no diagnostic about the size of a cube, its sparsity or the quality of its design. Not in version 1: MDX, DAX or any query language, calculated members, many-to-many or ragged hierarchies, several hierarchies in one dimension, time intelligence (year to date and the like), storage or aggregation tables, drill-through and security."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "OLAP cube and measure model (initial pack): a small, fully authored cube. A structure panel lists each dimension with its member tree (children indented under their parent) and each measure with its aggregation word and unit. The main block is a pivot grid: the members of the rows dimension down the side and of the columns dimension across the top (parents first, their children after them, a parent being a heavier subtotal row or column), one sub-column for each measure shown, a grand-total row and column, and a line that states the slice. A cell is the aggregation of the matching authored facts: sum, count, min or max over the facts whose members fall in the member of the row (the member and its descendants), the member of the column and the slice; the word none marks a measure that cannot be rolled up (a ratio, a distinct count): its cell shows the authored value only when exactly one fact matches and n/a otherwise, and no subtotal or total of it is ever computed. A cell with no matching fact is blank, never zero. It records what the author wrote and rolls up only what is safe to roll up: it is no query engine, runs no MDX or DAX and never infers a measure.",
+      "exclusions": [
+        "MDX, DAX or any query language",
+        "storage engines and aggregation tables",
+        "sparse-cube optimisation",
+        "calculated-member scripting",
+        "many-to-many or ragged hierarchies and several hierarchies in one dimension",
+        "time intelligence",
+        "drill-through and security",
+        "forecasting and any claim about what the numbers mean"
+      ],
+      "editor_requirements": [
+        "Write rows and columns in the view (the titles of two dimensions) and, if the cube has more dimensions, slice; create one container for each dimension (with an optional note) and inside it one object for each member (kind member, with an optional parent); create one object for each measure outside every dimension (kind measure, with its aggregation and an optional unit) and one object for each fact (kind fact, with at and values)."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "olap"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/olap-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "attribution.record@1",
       "method": "MT01",
       "workarea": "WA01",

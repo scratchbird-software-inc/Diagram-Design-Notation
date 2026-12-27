@@ -1,0 +1,110 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Sales territories of the independent partner shops"
+        metadata
+            x_olap
+                kind "dimension"
+                note "Everyone who ordered between the first of September and the thirtieth of November through the promotional page of the autumn campaign"
+        members
+            item
+                id "conf::d1m0"
+            item
+                id "conf::d1m1"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "Northern European partner shops and their franchises"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m1" as "object"
+    with
+        id "conf::d1m1"
+        title "Extraordinarilylongmembernamewithoutspaces"
+        metadata
+            x_olap
+                kind "member"
+                parent "Northern European partner shops and their franchises"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Financial reporting period"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+            item
+                id "conf::d2m1"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "The first half of the financial year"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2m1" as "object"
+    with
+        id "conf::d2m1"
+        title "The second half of the financial year"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Recognised revenue after returns"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+                unit "thousands of US dollars"
+                note "Taken from the ledger at the end of each month and corrected for credit notes issued later"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Sales territories of the independent partner shops=Extraordinarilylongmembernamewithoutspaces, Financial reporting period=The first half of the financial year"
+                values "Recognised revenue after returns=1234.5"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the row header or the column: dimension, member and measure names, the unit and the notes; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d1m1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::d2m1"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::f1"
+        projection
+            options
+                rows "Sales territories of the independent partner shops"
+                columns "Financial reporting period"
+        background
+            color "#ffffff"

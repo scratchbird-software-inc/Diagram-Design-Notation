@@ -1,0 +1,493 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d1m0"
+            item
+                id "conf::d1m1"
+            item
+                id "conf::d1m2"
+            item
+                id "conf::d1m3"
+            item
+                id "conf::d1m4"
+            item
+                id "conf::d1m5"
+            item
+                id "conf::d1m6"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "All regions"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m1" as "object"
+    with
+        id "conf::d1m1"
+        title "Europe"
+        metadata
+            x_olap
+                kind "member"
+                parent "All regions"
+
+element "conf::d1m2" as "object"
+    with
+        id "conf::d1m2"
+        title "France"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d1m3" as "object"
+    with
+        id "conf::d1m3"
+        title "Germany"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d1m4" as "object"
+    with
+        id "conf::d1m4"
+        title "Americas"
+        metadata
+            x_olap
+                kind "member"
+                parent "All regions"
+
+element "conf::d1m5" as "object"
+    with
+        id "conf::d1m5"
+        title "Canada"
+        metadata
+            x_olap
+                kind "member"
+                parent "Americas"
+
+element "conf::d1m6" as "object"
+    with
+        id "conf::d1m6"
+        title "Brazil"
+        metadata
+            x_olap
+                kind "member"
+                parent "Americas"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Year"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+            item
+                id "conf::d2m1"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "2025"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2m1" as "object"
+    with
+        id "conf::d2m1"
+        title "2026"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d3" as "container"
+    with
+        id "conf::d3"
+        title "Product"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d3m0"
+            item
+                id "conf::d3m1"
+            item
+                id "conf::d3m2"
+            item
+                id "conf::d3m3"
+            item
+                id "conf::d3m4"
+            item
+                id "conf::d3m5"
+
+element "conf::d3m0" as "object"
+    with
+        id "conf::d3m0"
+        title "Hardware"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d3m1" as "object"
+    with
+        id "conf::d3m1"
+        title "Laptop"
+        metadata
+            x_olap
+                kind "member"
+                parent "Hardware"
+
+element "conf::d3m2" as "object"
+    with
+        id "conf::d3m2"
+        title "Phone"
+        metadata
+            x_olap
+                kind "member"
+                parent "Hardware"
+
+element "conf::d3m3" as "object"
+    with
+        id "conf::d3m3"
+        title "Software"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d3m4" as "object"
+    with
+        id "conf::d3m4"
+        title "Office"
+        metadata
+            x_olap
+                kind "member"
+                parent "Software"
+
+element "conf::d3m5" as "object"
+    with
+        id "conf::d3m5"
+        title "Security"
+        metadata
+            x_olap
+                kind "member"
+                parent "Software"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Revenue"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+                unit "USD"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Orders"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "count"
+
+element "conf::m3" as "object"
+    with
+        id "conf::m3"
+        title "Margin"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "none"
+                unit "%"
+
+element "conf::f0" as "object"
+    with
+        id "conf::f0"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025, Product=Laptop"
+                values "Revenue=100, Orders=1, Margin=15"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025, Product=Office"
+                values "Revenue=130, Orders=1, Margin=17"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2026, Product=Laptop"
+                values "Revenue=145, Orders=1, Margin=19"
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2026, Product=Phone"
+                values "Revenue=160, Orders=1, Margin=20"
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2026, Product=Security"
+                values "Revenue=175, Orders=1, Margin=15"
+
+element "conf::f5" as "object"
+    with
+        id "conf::f5"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany, Year=2025, Product=Laptop"
+                values "Revenue=190, Orders=1, Margin=16"
+
+element "conf::f6" as "object"
+    with
+        id "conf::f6"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany, Year=2025, Product=Office"
+                values "Revenue=205, Orders=1, Margin=18"
+
+element "conf::f7" as "object"
+    with
+        id "conf::f7"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany, Year=2026, Product=Laptop"
+                values "Revenue=220, Orders=1, Margin=20"
+
+element "conf::f8" as "object"
+    with
+        id "conf::f8"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany, Year=2026, Product=Phone"
+                values "Revenue=235, Orders=1, Margin=21"
+
+element "conf::f9" as "object"
+    with
+        id "conf::f9"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany, Year=2026, Product=Security"
+                values "Revenue=250, Orders=1, Margin=16"
+
+element "conf::f10" as "object"
+    with
+        id "conf::f10"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Canada, Year=2025, Product=Laptop"
+                values "Revenue=265, Orders=1, Margin=17"
+
+element "conf::f11" as "object"
+    with
+        id "conf::f11"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Canada, Year=2025, Product=Office"
+                values "Revenue=280, Orders=1, Margin=19"
+
+element "conf::f12" as "object"
+    with
+        id "conf::f12"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Canada, Year=2026, Product=Laptop"
+                values "Revenue=310, Orders=1, Margin=21"
+
+element "conf::f13" as "object"
+    with
+        id "conf::f13"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Canada, Year=2026, Product=Phone"
+                values "Revenue=310, Orders=1, Margin=15"
+
+element "conf::f14" as "object"
+    with
+        id "conf::f14"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Canada, Year=2026, Product=Security"
+                values "Revenue=340, Orders=1, Margin=17"
+
+element "conf::f15" as "object"
+    with
+        id "conf::f15"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Brazil, Year=2025, Product=Laptop"
+                values "Revenue=340, Orders=1, Margin=18"
+
+element "conf::f16" as "object"
+    with
+        id "conf::f16"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Brazil, Year=2025, Product=Office"
+                values "Revenue=370, Orders=1, Margin=20"
+
+element "conf::f17" as "object"
+    with
+        id "conf::f17"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Brazil, Year=2026, Product=Laptop"
+                values "Revenue=385, Orders=1, Margin=15"
+
+element "conf::f18" as "object"
+    with
+        id "conf::f18"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Brazil, Year=2026, Product=Phone"
+                values "Revenue=400, Orders=1, Margin=16"
+
+element "conf::f19" as "object"
+    with
+        id "conf::f19"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Brazil, Year=2026, Product=Security"
+                values "Revenue=415, Orders=1, Margin=18"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "A full cube: three dimensions (Region with a three-level hierarchy), three measures (Revenue summed, Orders counted, Margin which is none) and twenty facts; rows Region, columns Year, sliced to Hardware (a parent: Laptop and Phone). Every cell is the aggregation of the facts in its row member and its descendants; Margin is n/a wherever more than one fact matches"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d1m1"
+                item
+                    id "conf::d1m2"
+                item
+                    id "conf::d1m3"
+                item
+                    id "conf::d1m4"
+                item
+                    id "conf::d1m5"
+                item
+                    id "conf::d1m6"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::d2m1"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d3m0"
+                item
+                    id "conf::d3m1"
+                item
+                    id "conf::d3m2"
+                item
+                    id "conf::d3m3"
+                item
+                    id "conf::d3m4"
+                item
+                    id "conf::d3m5"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::f0"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::f7"
+                item
+                    id "conf::f8"
+                item
+                    id "conf::f9"
+                item
+                    id "conf::f10"
+                item
+                    id "conf::f11"
+                item
+                    id "conf::f12"
+                item
+                    id "conf::f13"
+                item
+                    id "conf::f14"
+                item
+                    id "conf::f15"
+                item
+                    id "conf::f16"
+                item
+                    id "conf::f17"
+                item
+                    id "conf::f18"
+                item
+                    id "conf::f19"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+                slice "Product=Hardware"
+        background
+            color "#ffffff"

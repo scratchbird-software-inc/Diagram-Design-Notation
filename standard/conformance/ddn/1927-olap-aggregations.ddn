@@ -1,0 +1,218 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d1m0"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "France"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Year"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+            item
+                id "conf::d2m1"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "2025"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2m1" as "object"
+    with
+        id "conf::d2m1"
+        title "2026"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d3" as "container"
+    with
+        id "conf::d3"
+        title "Product"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d3m0"
+            item
+                id "conf::d3m1"
+            item
+                id "conf::d3m2"
+
+element "conf::d3m0" as "object"
+    with
+        id "conf::d3m0"
+        title "Laptop"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d3m1" as "object"
+    with
+        id "conf::d3m1"
+        title "Phone"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d3m2" as "object"
+    with
+        id "conf::d3m2"
+        title "Office"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Total"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Number"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "count"
+
+element "conf::m3" as "object"
+    with
+        id "conf::m3"
+        title "Smallest"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "min"
+
+element "conf::m4" as "object"
+    with
+        id "conf::m4"
+        title "Largest"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "max"
+
+element "conf::m5" as "object"
+    with
+        id "conf::m5"
+        title "Ratio"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "none"
+
+element "conf::f0" as "object"
+    with
+        id "conf::f0"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025, Product=Laptop"
+                values "Total=4, Number=4, Smallest=4, Largest=4, Ratio=4"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025, Product=Phone"
+                values "Total=9, Number=9, Smallest=9, Largest=9, Ratio=9"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025, Product=Office"
+                values "Total=6, Number=6, Smallest=6, Largest=6, Ratio=6"
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2026, Product=Laptop"
+                values "Total=7, Number=7, Smallest=7, Largest=7, Ratio=7"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "Each aggregation word on one cell: France in 2025 has three facts (4, 9 and 6): sum 19, count 3, min 4, max 9 and none n/a; France in 2026 has one fact (7): sum 7, count 1, min 7, max 7 and none 7"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::d2m1"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d3m0"
+                item
+                    id "conf::d3m1"
+                item
+                    id "conf::d3m2"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::m4"
+                item
+                    id "conf::m5"
+                item
+                    id "conf::f0"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+        background
+            color "#ffffff"

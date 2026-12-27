@@ -1,0 +1,246 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Region"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d1m0"
+            item
+                id "conf::d1m1"
+            item
+                id "conf::d1m2"
+            item
+                id "conf::d1m3"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "Europe"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m1" as "object"
+    with
+        id "conf::d1m1"
+        title "France"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d1m2" as "object"
+    with
+        id "conf::d1m2"
+        title "Germany"
+        metadata
+            x_olap
+                kind "member"
+                parent "Europe"
+
+element "conf::d1m3" as "object"
+    with
+        id "conf::d1m3"
+        title "Canada"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Year"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+            item
+                id "conf::d2m1"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "2025"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2m1" as "object"
+    with
+        id "conf::d2m1"
+        title "2026"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d3" as "container"
+    with
+        id "conf::d3"
+        title "Product"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d3m0"
+            item
+                id "conf::d3m1"
+
+element "conf::d3m0" as "object"
+    with
+        id "conf::d3m0"
+        title "Laptop"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d3m1" as "object"
+    with
+        id "conf::d3m1"
+        title "Phone"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Revenue"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+                unit "USD"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Orders"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "count"
+
+element "conf::m3" as "object"
+    with
+        id "conf::m3"
+        title "Margin"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "none"
+                unit "%"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025, Product=Laptop"
+                values "Revenue=100, Orders=1, Margin=20"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2025, Product=Phone"
+                values "Revenue=50, Orders=1, Margin=30"
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=France, Year=2026, Product=Laptop"
+                values "Revenue=120, Orders=1, Margin=25"
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany, Year=2025, Product=Laptop"
+                values "Revenue=80, Orders=1, Margin=22"
+
+element "conf::f5" as "object"
+    with
+        id "conf::f5"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Germany, Year=2026, Product=Phone"
+                values "Revenue=60, Orders=1, Margin=28"
+
+element "conf::f6" as "object"
+    with
+        id "conf::f6"
+        metadata
+            x_olap
+                kind "fact"
+                at "Region=Canada, Year=2025, Product=Laptop"
+                values "Revenue=40, Orders=1, Margin=18"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "The worked example: six facts. France in 2025 has two facts (Laptop 100, Phone 50): Revenue 150, Orders 2, Margin n/a. Europe in 2025 adds Germany 80: Revenue 230, Orders 3. Canada in 2026 has no fact: blank, not zero. The total row of 2025 is 230 + 40 = 270; of the Total column 450; Margin is n/a wherever more than one fact matches"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d1m1"
+                item
+                    id "conf::d1m2"
+                item
+                    id "conf::d1m3"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::d2m1"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d3m0"
+                item
+                    id "conf::d3m1"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+        projection
+            options
+                rows "Region"
+                columns "Year"
+        background
+            color "#ffffff"

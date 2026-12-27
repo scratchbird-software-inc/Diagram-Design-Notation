@@ -1,0 +1,550 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Rows"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d1m0"
+            item
+                id "conf::d1m1"
+            item
+                id "conf::d1m2"
+            item
+                id "conf::d1m3"
+            item
+                id "conf::d1m4"
+            item
+                id "conf::d1m5"
+            item
+                id "conf::d1m6"
+            item
+                id "conf::d1m7"
+
+element "conf::d1m0" as "object"
+    with
+        id "conf::d1m0"
+        title "R1"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d1m1" as "object"
+    with
+        id "conf::d1m1"
+        title "R2"
+        metadata
+            x_olap
+                kind "member"
+                parent "R1"
+
+element "conf::d1m2" as "object"
+    with
+        id "conf::d1m2"
+        title "R3"
+        metadata
+            x_olap
+                kind "member"
+                parent "R2"
+
+element "conf::d1m3" as "object"
+    with
+        id "conf::d1m3"
+        title "R4"
+        metadata
+            x_olap
+                kind "member"
+                parent "R2"
+
+element "conf::d1m4" as "object"
+    with
+        id "conf::d1m4"
+        title "R5"
+        metadata
+            x_olap
+                kind "member"
+                parent "R1"
+
+element "conf::d1m5" as "object"
+    with
+        id "conf::d1m5"
+        title "R6"
+        metadata
+            x_olap
+                kind "member"
+                parent "R5"
+
+element "conf::d1m6" as "object"
+    with
+        id "conf::d1m6"
+        title "R7"
+        metadata
+            x_olap
+                kind "member"
+                parent "R5"
+
+element "conf::d1m7" as "object"
+    with
+        id "conf::d1m7"
+        title "R8"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Columns"
+        metadata
+            x_olap
+                kind "dimension"
+        members
+            item
+                id "conf::d2m0"
+            item
+                id "conf::d2m1"
+            item
+                id "conf::d2m2"
+            item
+                id "conf::d2m3"
+            item
+                id "conf::d2m4"
+            item
+                id "conf::d2m5"
+            item
+                id "conf::d2m6"
+            item
+                id "conf::d2m7"
+
+element "conf::d2m0" as "object"
+    with
+        id "conf::d2m0"
+        title "C1"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::d2m1" as "object"
+    with
+        id "conf::d2m1"
+        title "C2"
+        metadata
+            x_olap
+                kind "member"
+                parent "C1"
+
+element "conf::d2m2" as "object"
+    with
+        id "conf::d2m2"
+        title "C3"
+        metadata
+            x_olap
+                kind "member"
+                parent "C2"
+
+element "conf::d2m3" as "object"
+    with
+        id "conf::d2m3"
+        title "C4"
+        metadata
+            x_olap
+                kind "member"
+                parent "C2"
+
+element "conf::d2m4" as "object"
+    with
+        id "conf::d2m4"
+        title "C5"
+        metadata
+            x_olap
+                kind "member"
+                parent "C1"
+
+element "conf::d2m5" as "object"
+    with
+        id "conf::d2m5"
+        title "C6"
+        metadata
+            x_olap
+                kind "member"
+                parent "C5"
+
+element "conf::d2m6" as "object"
+    with
+        id "conf::d2m6"
+        title "C7"
+        metadata
+            x_olap
+                kind "member"
+                parent "C5"
+
+element "conf::d2m7" as "object"
+    with
+        id "conf::d2m7"
+        title "C8"
+        metadata
+            x_olap
+                kind "member"
+
+element "conf::m1" as "object"
+    with
+        id "conf::m1"
+        title "Revenue"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "sum"
+                unit "USD"
+
+element "conf::m2" as "object"
+    with
+        id "conf::m2"
+        title "Orders"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "count"
+
+element "conf::m3" as "object"
+    with
+        id "conf::m3"
+        title "Margin"
+        metadata
+            x_olap
+                kind "measure"
+                aggregation "none"
+                unit "%"
+
+element "conf::f0" as "object"
+    with
+        id "conf::f0"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R3, Columns=C3"
+                values "Revenue=100, Orders=1, Margin=10"
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R3, Columns=C4"
+                values "Revenue=107, Orders=1, Margin=11"
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R3, Columns=C6"
+                values "Revenue=114, Orders=1, Margin=12"
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R3, Columns=C7"
+                values "Revenue=121, Orders=1, Margin=13"
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R3, Columns=C8"
+                values "Revenue=128, Orders=1, Margin=14"
+
+element "conf::f5" as "object"
+    with
+        id "conf::f5"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R4, Columns=C3"
+                values "Revenue=135, Orders=1, Margin=15"
+
+element "conf::f6" as "object"
+    with
+        id "conf::f6"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R4, Columns=C4"
+                values "Revenue=142, Orders=1, Margin=16"
+
+element "conf::f7" as "object"
+    with
+        id "conf::f7"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R4, Columns=C6"
+                values "Revenue=149, Orders=1, Margin=17"
+
+element "conf::f8" as "object"
+    with
+        id "conf::f8"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R4, Columns=C7"
+                values "Revenue=156, Orders=1, Margin=18"
+
+element "conf::f9" as "object"
+    with
+        id "conf::f9"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R4, Columns=C8"
+                values "Revenue=163, Orders=1, Margin=19"
+
+element "conf::f10" as "object"
+    with
+        id "conf::f10"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R6, Columns=C3"
+                values "Revenue=170, Orders=1, Margin=20"
+
+element "conf::f11" as "object"
+    with
+        id "conf::f11"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R6, Columns=C4"
+                values "Revenue=177, Orders=1, Margin=21"
+
+element "conf::f12" as "object"
+    with
+        id "conf::f12"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R6, Columns=C6"
+                values "Revenue=184, Orders=1, Margin=22"
+
+element "conf::f13" as "object"
+    with
+        id "conf::f13"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R6, Columns=C7"
+                values "Revenue=191, Orders=1, Margin=23"
+
+element "conf::f14" as "object"
+    with
+        id "conf::f14"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R6, Columns=C8"
+                values "Revenue=198, Orders=1, Margin=24"
+
+element "conf::f15" as "object"
+    with
+        id "conf::f15"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R7, Columns=C3"
+                values "Revenue=205, Orders=1, Margin=25"
+
+element "conf::f16" as "object"
+    with
+        id "conf::f16"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R7, Columns=C4"
+                values "Revenue=212, Orders=1, Margin=26"
+
+element "conf::f17" as "object"
+    with
+        id "conf::f17"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R7, Columns=C6"
+                values "Revenue=219, Orders=1, Margin=27"
+
+element "conf::f18" as "object"
+    with
+        id "conf::f18"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R7, Columns=C7"
+                values "Revenue=226, Orders=1, Margin=28"
+
+element "conf::f19" as "object"
+    with
+        id "conf::f19"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R7, Columns=C8"
+                values "Revenue=233, Orders=1, Margin=29"
+
+element "conf::f20" as "object"
+    with
+        id "conf::f20"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R8, Columns=C3"
+                values "Revenue=240, Orders=1, Margin=30"
+
+element "conf::f21" as "object"
+    with
+        id "conf::f21"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R8, Columns=C4"
+                values "Revenue=247, Orders=1, Margin=31"
+
+element "conf::f22" as "object"
+    with
+        id "conf::f22"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R8, Columns=C6"
+                values "Revenue=254, Orders=1, Margin=32"
+
+element "conf::f23" as "object"
+    with
+        id "conf::f23"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R8, Columns=C7"
+                values "Revenue=261, Orders=1, Margin=33"
+
+element "conf::f24" as "object"
+    with
+        id "conf::f24"
+        metadata
+            x_olap
+                kind "fact"
+                at "Rows=R8, Columns=C8"
+                values "Revenue=268, Orders=1, Margin=34"
+
+view "view" as "olap.cube@1"
+    with
+        id "view"
+        title "The large case: eight members in the rows dimension and eight in the columns dimension, each a three-level hierarchy (two top members, the first with two levels under it), three measures and twenty-five facts: every cell has the same width, every row is as high as its text needs and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1m0"
+                item
+                    id "conf::d1m1"
+                item
+                    id "conf::d1m2"
+                item
+                    id "conf::d1m3"
+                item
+                    id "conf::d1m4"
+                item
+                    id "conf::d1m5"
+                item
+                    id "conf::d1m6"
+                item
+                    id "conf::d1m7"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2m0"
+                item
+                    id "conf::d2m1"
+                item
+                    id "conf::d2m2"
+                item
+                    id "conf::d2m3"
+                item
+                    id "conf::d2m4"
+                item
+                    id "conf::d2m5"
+                item
+                    id "conf::d2m6"
+                item
+                    id "conf::d2m7"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::f0"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::f7"
+                item
+                    id "conf::f8"
+                item
+                    id "conf::f9"
+                item
+                    id "conf::f10"
+                item
+                    id "conf::f11"
+                item
+                    id "conf::f12"
+                item
+                    id "conf::f13"
+                item
+                    id "conf::f14"
+                item
+                    id "conf::f15"
+                item
+                    id "conf::f16"
+                item
+                    id "conf::f17"
+                item
+                    id "conf::f18"
+                item
+                    id "conf::f19"
+                item
+                    id "conf::f20"
+                item
+                    id "conf::f21"
+                item
+                    id "conf::f22"
+                item
+                    id "conf::f23"
+                item
+                    id "conf::f24"
+        projection
+            options
+                rows "Rows"
+                columns "Columns"
+        background
+            color "#ffffff"
