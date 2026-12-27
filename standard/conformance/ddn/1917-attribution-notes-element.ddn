@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "Order 1"
+        metadata
+            x_attribution
+                kind "journey"
+                value 100
+        members
+            item
+                id "conf::j1t0"
+            item
+                id "conf::j1t1"
+
+element "conf::j1t0" as "object"
+    with
+        id "conf::j1t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 2
+
+element "conf::j1t1" as "object"
+    with
+        id "conf::j1t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Paid search"
+                day 0
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Days count back from the order"
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the record"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j1t0"
+                item
+                    id "conf::j1t1"
+                item
+                    id "conf::n9"
+        projection
+            options
+                attribution_models "linear"
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

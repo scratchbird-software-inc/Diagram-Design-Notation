@@ -12362,6 +12362,42 @@
         },
         "period_unit": {
           "$ref": "#/$defs/text"
+        },
+        "attribution_models": {
+          "$ref": "#/$defs/text"
+        },
+        "position_first": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "position_last": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "decay_half_life": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "value_unit": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12799,6 +12835,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "attribution.record@1",
             "cohort.retention@1",
             "term.glossary@1",
             "prov.record@1",
@@ -43753,6 +43790,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "attribution.record@1",
             "cohort.retention@1",
             "term.glossary@1",
             "prov.record@1",
@@ -45353,6 +45391,52 @@
                 "period_unit": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07057",
+                  "x-ddn-storage": "authored"
+                },
+                "attribution_models": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07058",
+                  "x-ddn-storage": "authored"
+                },
+                "position_first": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/number"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07059",
+                  "x-ddn-storage": "authored"
+                },
+                "position_last": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/number"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07060",
+                  "x-ddn-storage": "authored"
+                },
+                "decay_half_life": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/number"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07061",
+                  "x-ddn-storage": "authored"
+                },
+                "value_unit": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07062",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -49007,6 +49091,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "attribution.record@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_attribution.record@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -57310,6 +57433,52 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07057",
                   "x-ddn-storage": "authored"
+                },
+                "attribution_models": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07058",
+                  "x-ddn-storage": "authored"
+                },
+                "position_first": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/number"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07059",
+                  "x-ddn-storage": "authored"
+                },
+                "position_last": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/number"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07060",
+                  "x-ddn-storage": "authored"
+                },
+                "decay_half_life": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/number"
+                    },
+                    {
+                      "$ref": "#/$defs/text"
+                    }
+                  ],
+                  "x-ddn-property": "P07061",
+                  "x-ddn-storage": "authored"
+                },
+                "value_unit": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07062",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -64938,6 +65107,9 @@
         },
         "x_cohort": {
           "$ref": "#/$defs/meta_x_cohort_period"
+        },
+        "x_attribution": {
+          "$ref": "#/$defs/meta_x_attribution_touch"
         }
       },
       "required": [],
@@ -66122,6 +66294,9 @@
         },
         "x_cohort": {
           "$ref": "#/$defs/partial_meta_x_cohort_period"
+        },
+        "x_attribution": {
+          "$ref": "#/$defs/partial_meta_x_attribution_touch"
         }
       },
       "required": [],
@@ -97667,6 +97842,9 @@
         },
         "x_cohort": {
           "$ref": "#/$defs/meta_x_cohort_cohort"
+        },
+        "x_attribution": {
+          "$ref": "#/$defs/meta_x_attribution_journey"
         }
       },
       "required": [],
@@ -97779,6 +97957,9 @@
         },
         "x_cohort": {
           "$ref": "#/$defs/partial_meta_x_cohort_cohort"
+        },
+        "x_attribution": {
+          "$ref": "#/$defs/partial_meta_x_attribution_journey"
         }
       },
       "required": [],
@@ -239511,6 +239692,181 @@
         },
         "count": {
           "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_attribution.record@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "attribution_models": {
+          "$ref": "#/$defs/text"
+        },
+        "position_first": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "position_last": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "decay_half_life": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "value_unit": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_attribution_journey": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_attribution_journey": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_attribution_touch": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_attribution_touch": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
         },
         "note": {
           "type": "string",

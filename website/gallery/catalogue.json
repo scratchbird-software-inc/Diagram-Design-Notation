@@ -2630,6 +2630,18 @@
       "third": "sketch"
     },
     {
+      "id": "attribution.record@1",
+      "title": "Online shop: which channels touched each order",
+      "entry": "examples/basics/208-attribution-record.ddn",
+      "view": "orders",
+      "svg": "gallery/profiles/attribution-record-1.svg",
+      "description": "attribution.record@1: customer journeys as chains of channel touches, and a table of the credit each channel receives under the models the author names (first, last, linear, position, decay).",
+      "audience": "proc",
+      "name": "Multi-touch attribution record",
+      "summary": "Shows how the credit for each order is shared among the channels that touched it.",
+      "third": "sketch"
+    },
+    {
       "id": "chebotko.conceptual@1",
       "title": "Video sharing: conceptual data model",
       "entry": "examples/basics/202-chebotko-conceptual.ddn",
@@ -9502,13 +9514,28 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-207-cohort-retention.ddn.svg"
+    },
+    {
+      "id": "examples-basics-208-attribution-record.ddn",
+      "entry": "examples/basics/208-attribution-record.ddn",
+      "title": "Online shop: which channels touched each order",
+      "views": [
+        {
+          "id": "orders",
+          "title": "Online shop: which channels touched each order",
+          "profile": "attribution.record@1",
+          "elements": 20,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-208-attribution-record.ddn.svg"
     }
   ],
   "counts": {
-    "profiles": 221,
+    "profiles": 222,
     "sheets": 9,
-    "entries": 261,
-    "views": 573,
+    "entries": 262,
+    "views": 574,
     "audiences": 7
   },
   "audiences": [

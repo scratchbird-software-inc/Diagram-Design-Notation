@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "Outer"
+        metadata
+            x_attribution
+                kind "journey"
+                value 100
+        members
+            item
+                id "conf::j2"
+            item
+                id "conf::a"
+
+element "conf::j2" as "container"
+    with
+        id "conf::j2"
+        title "Inner"
+        metadata
+            x_attribution
+                kind "journey"
+                value 50
+        members
+            item
+                id "conf::b"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 1
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 0
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "A journey inside a journey is an error: the inner journey is drawn as a row of its own after the outer one and each keeps its own touches"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                attribution_models "linear"
+        background
+            color "#ffffff"

@@ -1,0 +1,110 @@
+version ddn-next-1
+
+view Orders as attribution.record@1
+    with
+        id "orders"
+        title "Online shop: which channels touched each order"
+        projection
+            options
+                attribution_models "first, last, linear, position, decay"
+                position_first 40
+                position_last 30
+                decay_half_life 7
+                value_unit "USD"
+    element J1 as container : Order 1001
+        with
+            metadata.x_attribution.kind journey
+            metadata.x_attribution.value 120
+            metadata.x_attribution.note "A first order from the spring sale."
+        element J1T1 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Display ad"
+                metadata.x_attribution.day 10
+        element J1T2 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Email"
+                metadata.x_attribution.day 6
+        element J1T3 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Paid search"
+                metadata.x_attribution.day 1
+    element J2 as container : Order 1002
+        with
+            metadata.x_attribution.kind journey
+            metadata.x_attribution.value 80
+        element J2T1 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Social"
+                metadata.x_attribution.day 12
+        element J2T2 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Social"
+                metadata.x_attribution.day 5
+        element J2T3 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Email"
+                metadata.x_attribution.day 2
+                metadata.x_attribution.note "Opened the reminder email."
+        element J2T4 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Direct"
+                metadata.x_attribution.day 0
+    element J3 as container : Order 1003
+        with
+            metadata.x_attribution.kind journey
+            metadata.x_attribution.value 200
+        element J3T1 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Paid search"
+                metadata.x_attribution.day 3
+    element J4 as container : Order 1004
+        with
+            metadata.x_attribution.kind journey
+            metadata.x_attribution.value 150
+        element J4T1 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Referral"
+                metadata.x_attribution.day 20
+        element J4T2 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Display ad"
+                metadata.x_attribution.day 14
+        element J4T3 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Paid search"
+                metadata.x_attribution.day 8
+        element J4T4 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Email"
+                metadata.x_attribution.day 4
+        element J4T5 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Direct"
+                metadata.x_attribution.day 0
+    element J5 as container : Order 1005
+        with
+            metadata.x_attribution.kind journey
+            metadata.x_attribution.value 60
+        element J5T1 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Email"
+                metadata.x_attribution.day 2
+        element J5T2 as object
+            with
+                metadata.x_attribution.kind touch
+                metadata.x_attribution.channel "Direct"
+                metadata.x_attribution.day 0

@@ -155453,6 +155453,97 @@
       "css": false,
       "storage": "authored",
       "meaning": "Cohort retention matrix: the unit of a period exactly as written, for example \"month\". Drawn in the column heading after the label, in brackets: \"Period (month)\"; optional."
+    },
+    {
+      "id": "P07058",
+      "owner": "view_definition",
+      "path": "projection.options.attribution_models",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Multi-touch attribution record: the attribution models to draw, a comma-separated list chosen from the fixed words first, last, linear, position and decay, in the order to draw them. There is no default model; the author chooses."
+    },
+    {
+      "id": "P07059",
+      "owner": "view_definition",
+      "path": "projection.options.position_first",
+      "schema": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/number"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Multi-touch attribution record: the percent of the credit of a journey that the first touch receives under the position model (0 to 100); required when position is listed."
+    },
+    {
+      "id": "P07060",
+      "owner": "view_definition",
+      "path": "projection.options.position_last",
+      "schema": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/number"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Multi-touch attribution record: the percent of the credit of a journey that the last touch receives under the position model (0 to 100, the two together at most 100); the middle touches share the rest equally; required when position is listed."
+    },
+    {
+      "id": "P07061",
+      "owner": "view_definition",
+      "path": "projection.options.decay_half_life",
+      "schema": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/number"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Multi-touch attribution record: the half-life in days of the decay model (a number above 0): a touch loses half its weight for every half-life of days before the conversion; required when decay is listed."
+    },
+    {
+      "id": "P07062",
+      "owner": "view_definition",
+      "path": "projection.options.value_unit",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Multi-touch attribution record: the unit of the conversion values exactly as written, for example \"USD\"; drawn after the values; optional."
     }
   ],
   "structured_properties": [
@@ -157353,6 +157444,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "attribution.record@1",
           "cohort.retention@1",
           "term.glossary@1",
           "prov.record@1",
@@ -169475,6 +169567,125 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_attribution_journey",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_attribution_journey",
+      "path": "value",
+      "type": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_attribution_journey",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_attribution_touch",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_attribution_touch",
+      "path": "channel",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_attribution_touch",
+      "path": "day",
+      "type": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_attribution_touch",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -169527,13 +169738,13 @@
     }
   },
   "counts": {
-    "properties": 7057,
-    "structured_properties": 839,
+    "properties": 7062,
+    "structured_properties": 846,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 221,
-    "catalogue": 310
+    "profiles": 222,
+    "catalogue": 311
   }
 }

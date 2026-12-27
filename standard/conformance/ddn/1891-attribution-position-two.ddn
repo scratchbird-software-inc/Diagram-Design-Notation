@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "Pair"
+        metadata
+            x_attribution
+                kind "journey"
+                value 60
+        members
+            item
+                id "conf::j1t0"
+            item
+                id "conf::j1t1"
+
+element "conf::j1t0" as "object"
+    with
+        id "conf::j1t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 2
+
+element "conf::j1t1" as "object"
+    with
+        id "conf::j1t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 0
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "Position with two touches: the middle share is empty and the two weights are scaled to sum to 100: 40 and 30 become 40/70 and 30/70, so 60 is shared as 34.29 and 25.71"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j1t0"
+                item
+                    id "conf::j1t1"
+        projection
+            options
+                attribution_models "position"
+                position_first 40
+                position_last 30
+        background
+            color "#ffffff"

@@ -28,6 +28,7 @@ import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
 import { computeCohort } from './cohort.js';
+import { computeAttribution } from './attribution.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
@@ -866,6 +867,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const objects = nodes.filter(n => role(n) === 'object'), cohorts = nodes.filter(n => role(n) === 'container');
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeCohort(cohorts.map(c => { const x = object(meta(c, 'x_cohort')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, size: x.size, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_cohort')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, period: x.period, count: x.count, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'attribution.record@1') {
+        // No attribution_models (a warning while drafting, an error in a review), an unknown or repeated model word, position without both weights or decay without a half-life (the same), weights, a half-life, a day or a value that is wrong, a touch with no channel or with no day under decay (the same), the kinds, a touch outside every journey, a journey in a journey and an object in an object (errors); channel names that differ only by capital letters, repeated journey titles, no journey and a journey with no touch (warnings); the checks are in attribution.ts. Nothing here chooses or judges a model.
+        const objects = nodes.filter(n => role(n) === 'object'), journeys = nodes.filter(n => role(n) === 'container'), option = (name) => getPath(view.record, 'projection.options.' + name);
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeAttribution(journeys.map(c => { const x = object(meta(c, 'x_attribution')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, value: x.value, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_attribution')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, channel: x.channel, day: x.day, note: x.note, members: membersOf(n) }; }), { models: option('attribution_models'), first: option('position_first'), last: option('position_last'), halfLife: option('decay_half_life') });
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');

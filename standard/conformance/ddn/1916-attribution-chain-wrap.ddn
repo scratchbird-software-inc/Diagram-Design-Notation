@@ -1,0 +1,181 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "Long journey"
+        metadata
+            x_attribution
+                kind "journey"
+                value 120
+        members
+            item
+                id "conf::j1t0"
+            item
+                id "conf::j1t1"
+            item
+                id "conf::j1t2"
+            item
+                id "conf::j1t3"
+            item
+                id "conf::j1t4"
+            item
+                id "conf::j1t5"
+            item
+                id "conf::j1t6"
+            item
+                id "conf::j1t7"
+            item
+                id "conf::j1t8"
+            item
+                id "conf::j1t9"
+            item
+                id "conf::j1t10"
+            item
+                id "conf::j1t11"
+
+element "conf::j1t0" as "object"
+    with
+        id "conf::j1t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 11
+
+element "conf::j1t1" as "object"
+    with
+        id "conf::j1t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Social"
+                day 10
+
+element "conf::j1t2" as "object"
+    with
+        id "conf::j1t2"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 9
+
+element "conf::j1t3" as "object"
+    with
+        id "conf::j1t3"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 8
+
+element "conf::j1t4" as "object"
+    with
+        id "conf::j1t4"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Social"
+                day 7
+
+element "conf::j1t5" as "object"
+    with
+        id "conf::j1t5"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 6
+
+element "conf::j1t6" as "object"
+    with
+        id "conf::j1t6"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 5
+
+element "conf::j1t7" as "object"
+    with
+        id "conf::j1t7"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Social"
+                day 4
+
+element "conf::j1t8" as "object"
+    with
+        id "conf::j1t8"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 3
+
+element "conf::j1t9" as "object"
+    with
+        id "conf::j1t9"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Email"
+                day 2
+
+element "conf::j1t10" as "object"
+    with
+        id "conf::j1t10"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Social"
+                day 1
+
+element "conf::j1t11" as "object"
+    with
+        id "conf::j1t11"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Direct"
+                day 0
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "Twelve touches in one journey: the chain stands in two lines of ten and two chips, in the order written, left to right and then down"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j1t0"
+                item
+                    id "conf::j1t1"
+                item
+                    id "conf::j1t2"
+                item
+                    id "conf::j1t3"
+                item
+                    id "conf::j1t4"
+                item
+                    id "conf::j1t5"
+                item
+                    id "conf::j1t6"
+                item
+                    id "conf::j1t7"
+                item
+                    id "conf::j1t8"
+                item
+                    id "conf::j1t9"
+                item
+                    id "conf::j1t10"
+                item
+                    id "conf::j1t11"
+        projection
+            options
+                attribution_models "first, linear, last"
+        background
+            color "#ffffff"

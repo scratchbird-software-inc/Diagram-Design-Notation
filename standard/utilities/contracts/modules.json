@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/attribution.record@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "attribution.record@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/cohort.retention@1",
       "dependencies": [
         "rules-common"
@@ -2741,6 +2751,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "attribution.record@1",
     "cohort.retention@1",
     "term.glossary@1",
     "prov.record@1",

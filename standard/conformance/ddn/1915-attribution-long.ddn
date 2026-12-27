@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::j1" as "container"
+    with
+        id "conf::j1"
+        title "The first order of a customer who arrived through the autumn promotion of the partner shops"
+        metadata
+            x_attribution
+                kind "journey"
+                value 100
+                note "Everyone who ordered between the first of September and the thirtieth of November through the promotional page of the partner shops"
+        members
+            item
+                id "conf::j1t0"
+            item
+                id "conf::j1t1"
+
+element "conf::j1t0" as "object"
+    with
+        id "conf::j1t0"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Paid search through the partner network of regional shops"
+                day 9
+
+element "conf::j1t1" as "object"
+    with
+        id "conf::j1t1"
+        metadata
+            x_attribution
+                kind "touch"
+                channel "Extraordinarilylongchannelnamewithoutspaces"
+                day 3
+                note "Reached from the printed leaflet that came with an earlier parcel and was scanned with a phone, counted once even though the code was used twice"
+
+view "view" as "attribution.record@1"
+    with
+        id "view"
+        title "Long journey titles, channel names and notes wrap at spaces and a long word widens the label or chip; the long notes wrap in the list; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::j1"
+                item
+                    id "conf::j1t0"
+                item
+                    id "conf::j1t1"
+        projection
+            options
+                attribution_models "linear, last"
+        background
+            color "#ffffff"
