@@ -32,6 +32,7 @@ import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computeOlap } from './olap.js';
 import { computeCausal } from './causal.js';
+import { computeScor } from './scor.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
 import { computeAir } from './air.js';
@@ -593,6 +594,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeCausal(objects.map(n => { const x = object(meta(n, 'x_causal')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, note: x.note, members: membersOf(n) }; }),
             mine.map(l => { const x = object(meta(l.item, 'x_causal')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, polarity: x.polarity, delay: x.delay, note: x.note }; }));
         const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+    if (profileId === 'scor.map@1') {
+        // The categories (a kind, a category word that is missing, unknown or written twice), the kinds inside a category, the names, the values and the targets, and the nesting are the checks of scor.ts: a wrong value is an error; a missing one (a category word, a name, a value) is a warning while drafting and an error in a review; repeated names in one category, a category with nothing in it and no category are warnings. Nothing here compares a value with its target or judges a measure.
+        const objects = nodes.filter(n => role(n) === 'object'), cats = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeScor(cats.map(c => { const x = object(meta(c, 'x_scor')); return { key: key(c), title: text(c.record.title), kind: x.kind, category: x.category, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_scor')); return { key: key(n), title: text(n.record.title), kind: x.kind, owner: x.owner, link: x.link, value: x.value, unit: x.unit, target: x.target, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'mvote.record@1') {
