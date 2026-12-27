@@ -1,5 +1,7 @@
 # Review notes for the machine-drafted website text
 
+**Sign-off status (2026-12-27).** French (`fr`), German (`de`), Spanish (`es`) and Punjabi (`pa`) were signed off by the owner on 2026-12-27; their `draft` mark is removed from `manifest.json`. Review of the others (`cs`, `hi`, `id`, `it`, `ja`, `ko`, `pl`, `pt-BR`, `ru`, `sv`, `zh-Hans`, `zh-Hant`) is pending; they stay marked as drafts. The notes below were written while all of these were drafts and are kept as the record of what the drafting pass was unsure about.
+
 French (`fr`), German (`de`), Spanish (`es`) and Japanese (`ja`) carry the website's page text (`content.json` in each folder: the home, features, FAQ, download, licence, projects, contact and gallery pages, the quick start, the free icons and fonts page, and the gallery's card names and descriptions). All four are **machine drafts, not reviewed by a native speaker**. The language menu already marks them as drafts. These are the points the drafting pass was unsure about; a native reviewer should look at them first.
 
 **In every language**

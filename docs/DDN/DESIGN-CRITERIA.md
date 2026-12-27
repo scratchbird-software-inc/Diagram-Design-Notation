@@ -72,7 +72,7 @@ A tool should start with only what it needs. Diagram families, panels, fonts and
 The interface of the tools can be shown in 16 languages besides English.
 
 - **Why:** a reader should not have to load languages they do not use, and a translation must not change what a diagram draws.
-- **Where:** `standard/presentation/interface-languages.md` (what is and is not translated; the diagram's own text never is). The packs are in `project/ddn/assets/languages/` with `manifest.json`. They are loaded only when chosen and sit outside the size ceilings. Every translation is still marked a draft until a person has reviewed it ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
+- **Where:** `standard/presentation/interface-languages.md` (what is and is not translated; the diagram's own text never is). The packs are in `project/ddn/assets/languages/` with `manifest.json`. They are loaded only when chosen and sit outside the size ceilings. French, German, Spanish and Punjabi have been signed off (2026-12-27); every other translation is still marked a draft until a person has reviewed it ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
 
 ## 11. Documentation is separate from the packages
 

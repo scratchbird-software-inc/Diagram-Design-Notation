@@ -31,7 +31,9 @@ const only = process.env.DDN_LANGUAGE_ONLY?.split(',');
 for (const entry of manifest.languages.filter(language => !only || only.includes(language.locale))) {
     test(`${entry.locale} (${entry.name}): complete, well formed, and marked as a draft when machine-drafted`, t => {
         assert.ok(existsSync(join(assets, entry.locale)), 'folder exists');
-        assert.equal(entry.draft, true, 'machine translations are marked as drafts until a person reviews them');
+        // The owner signed off French, German, Spanish and Punjabi on 2026-12-27; every other machine translation stays a draft until a person reviews it.
+        const signedOff = ['fr', 'de', 'es', 'pa'].includes(entry.locale);
+        assert.equal(entry.draft, signedOff ? undefined : true, signedOff ? 'signed off, so not marked as a draft' : 'machine translations are marked as drafts until a person reviews them');
         const messages = read(entry.locale), categories = new Intl.PluralRules(entry.locale).resolvedOptions().pluralCategories;
         // Keys: nothing English lacks; everything English has (plural keys are checked by form below).
         const unknown = Object.keys(messages).filter(key => !(key in english) && !(key.includes('#') && `${base(key)}#other` in english));

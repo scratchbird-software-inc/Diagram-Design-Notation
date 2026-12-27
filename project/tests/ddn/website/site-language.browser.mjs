@@ -29,6 +29,9 @@ test('English by default: the chrome is as it always was, and the language selec
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
     const options = await page.locator('[data-site-language] option').allTextContents();
     assert.ok(options.includes('English') && options.some(o => o.startsWith('Français')), options.join('|'));
+    // Each language is its own name followed by its name in the language shown; nothing says draft.
+    for (const label of ['Italiano (Italian)', 'Français (French)', 'Deutsch (German)', 'हिन्दी (Hindi)', '简体中文 (Simplified Chinese)']) assert.ok(options.includes(label), label + ' in ' + options.join('|'));
+    assert.ok(!options.some(o => /draft/i.test(o)), 'no draft label: ' + options.join('|'));
     assert.ok(await page.locator('.site-language').isVisible());
 });
 
@@ -77,4 +80,19 @@ test('without the pack the page is English, the selector is hidden, and nothing 
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
     assert.ok(!(await page.locator('.site-language').isVisible()));
     assert.deepEqual(errors.filter(message => !/ddn-languages|Failed to load/i.test(message)), []);
+});
+
+test('with Italian shown, the selector lists the language shown alone and the others with their Italian names', async () => {
+    await fresh();
+    await page.goto(home('?lang=it'));
+    await page.waitForFunction(() => document.documentElement.lang === 'it');
+    const options = await page.locator('[data-site-language] option').allTextContents();
+    assert.ok(options.includes('Italiano'), 'the language shown, by its own name alone: ' + options.join('|'));
+    assert.ok(options.includes('English (inglese)') && options.includes('Français (francese)'), options.join('|'));
+    assert.ok(!options.includes('Italiano (italiano)'));
+    await page.locator('[data-site-language]').selectOption('en');
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
+    const back = await page.locator('[data-site-language] option').allTextContents();
+    assert.ok(back.includes('English') && back.includes('Italiano (Italian)'), 'relabelled when the language changes: ' + back.join('|'));
+    assert.deepEqual(errors, []);
 });

@@ -21,17 +21,19 @@ const tool = (mode, lang) => pathToFileURL(join(site, 'tools/index.html')).href 
 async function open(url) { await page.goto(url); await page.waitForFunction(() => document.documentElement.dataset.ready === 'true'); await page.waitForTimeout(400); }
 
 /** Interface strings with no pseudo marker: text nodes and aria-label/title/placeholder/alt, outside diagrams, source text and the user's own names. */
-const unmarked = scope => page.evaluate(selector => {
+// The language menu lists each language by its own name (data, in that language's own spelling), so those names are not interface strings.
+const languageNames = JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages/manifest.json'), 'utf8')).languages.map(entry => entry.name);
+const unmarked = scope => page.evaluate(({selector, names}) => {
     const skip = el => el.closest('svg, style, script, textarea, input, option, select, .ddn-viewer-stage, .ddn-panel-section > button, [data-ddn-user-content]');
     const shortcut = /^(Ctrl|Alt|Shift|Esc|Escape|Tab|Enter|Delete|F\d+)\b/, seen = new Set();
-    const add = text => { text = text.replace(/\s+/g, ' ').trim(); if (/[A-Za-z]{2}/.test(text) && !text.includes('⟦') && !shortcut.test(text) && text !== 'DDN' && text !== 'English' && !/ :: /.test(text)) seen.add(text); };
+    const add = text => { text = text.replace(/\s+/g, ' ').trim(); if (/[A-Za-z]{2}/.test(text) && !text.includes('⟦') && !shortcut.test(text) && text !== 'DDN' && text !== 'English' && !names.includes(text) && !/ :: /.test(text)) seen.add(text); };
     const root = selector ? document.querySelector(selector) : document.body;
     if (!root) return ['(missing ' + selector + ')'];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = walker.nextNode());) if (n.parentElement && !skip(n.parentElement)) add(n.nodeValue);
     for (const el of root.querySelectorAll('[aria-label],[title],[placeholder],[alt]')) { if (skip(el)) continue; for (const a of ['aria-label', 'title', 'placeholder', 'alt']) { const v = el.getAttribute(a); if (v) add(v); } }
     return [...seen];
-}, scope);
+}, {selector: scope, names: languageNames});
 
 test('English is the default: the page is English, left to right, and carries no markers', async () => {
     await fresh({context: {locale: 'en-US'}});

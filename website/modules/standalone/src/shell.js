@@ -53,19 +53,24 @@ export function mountShell(factories) {
     onLanguageIndex(() => { if (languagePicked)
         return; const next = wantedLocale(); if (next !== currentLocale())
         applyLanguage(next); });
-    // Each language is listed in its own name (from the pack's index, else Intl); a draft translation says so.
+    // Each language is listed by its own name (from the pack's index, else Intl), then its name in the language now shown
+    // in brackets, so a reader of any language can recognise the others. The language now shown has its own name alone.
     const languageName = (locale) => {
         if (locale === 'en-XA')
             return t('shell.language.pseudoAccented');
         if (locale === 'ar-XB')
             return t('shell.language.pseudoRtl');
-        const info = languageInfo(locale), name = info?.name ?? (() => { try {
-            return new Intl.DisplayNames([locale], { type: 'language' }).of(locale) ?? locale;
+        const intl = (of, shown) => { try {
+            return new Intl.DisplayNames([shown], { type: 'language' }).of(of) ?? '';
         }
         catch {
-            return locale;
-        } })();
-        return info?.draft ? t('shell.language.draft', { name }) : name;
+            return '';
+        } };
+        const own = languageInfo(locale)?.name || intl(locale, locale) || locale, shown = displayedLocale();
+        if (locale === shown || PSEUDO_LOCALES.includes(shown))
+            return own;
+        const other = intl(locale, shown);
+        return other && other.toLowerCase() !== own.toLowerCase() ? `${own} (${other})` : own;
     };
     /** Empty a labelled element and forget its key, so a later language change does not bring the old text back. */
     const clearLabel = (element) => { element.textContent = ''; element.removeAttribute('data-ddn-i18n'); element.removeAttribute('data-ddn-i18n-params'); };
