@@ -1,0 +1,91 @@
+version ddn-next-1
+
+view Supply as scor.map@1
+    with
+        id "supply"
+        title "Online bakery: the supply chain on one page"
+    element C1 as container
+        with
+            metadata.x_scor.category orchestrate
+        element C1P1 as object : Policy and risk
+            with
+                metadata.x_scor.owner "Head of operations"
+                metadata.x_scor.link "wiki/orchestrate/policy"
+    element C2 as container
+        with
+            metadata.x_scor.category plan
+        element C2P1 as object : Demand plan
+            with
+                metadata.x_scor.owner "Ana Reyes"
+                metadata.x_scor.link "wiki/plan/demand"
+        element C2P2 as object : Supply plan
+            with
+                metadata.x_scor.owner "Ben Okafor"
+                metadata.x_scor.link "wiki/plan/supply"
+        element C2M1 as object : Forecast error
+            with
+                metadata.x_scor.kind measure
+                metadata.x_scor.value 8.5
+                metadata.x_scor.unit "%"
+                metadata.x_scor.target 6
+    element C3 as container
+        with
+            metadata.x_scor.category order
+        element C3P1 as object : Receive orders
+            with
+                metadata.x_scor.owner "Sales desk"
+                metadata.x_scor.link "wiki/order/receive"
+        element C3M1 as object : Orders entered without a fix
+            with
+                metadata.x_scor.kind measure
+                metadata.x_scor.value 96.25
+                metadata.x_scor.unit "%"
+    element C4 as container
+        with
+            metadata.x_scor.category source
+        element C4P1 as object : Buy stocked items
+            with
+                metadata.x_scor.owner "Purchasing"
+                metadata.x_scor.link "wiki/source/stocked"
+        element C4P2 as object : Receive goods
+            with
+                metadata.x_scor.owner "Warehouse"
+                metadata.x_scor.link "wiki/source/receive"
+        element C4M1 as object : Supplier lead time
+            with
+                metadata.x_scor.kind measure
+                metadata.x_scor.value 12
+                metadata.x_scor.unit "days"
+                metadata.x_scor.target 10
+    element C5 as container : Bakery and packing
+        with
+            metadata.x_scor.category transform
+        element C5P1 as object : Make to stock
+            with
+                metadata.x_scor.owner "Plant manager"
+                metadata.x_scor.link "wiki/transform/stock"
+        element C5P2 as object : Pack
+            with
+                metadata.x_scor.owner "Line leader"
+                metadata.x_scor.link "wiki/transform/pack"
+                metadata.x_scor.note "Two shifts"
+    element C6 as container
+        with
+            metadata.x_scor.category fulfill
+        element C6P1 as object : Pick and ship
+            with
+                metadata.x_scor.owner "Warehouse"
+                metadata.x_scor.link "wiki/fulfill/ship"
+        element C6M1 as object : Delivered on the promised day
+            with
+                metadata.x_scor.kind measure
+                metadata.x_scor.value 93
+                metadata.x_scor.unit "%"
+                metadata.x_scor.target 95
+    element C7 as container
+        with
+            metadata.x_scor.category return
+        element C7P1 as object : Accept returns from customers
+            with
+                metadata.x_scor.owner "Service desk"
+                metadata.x_scor.link "wiki/return/customer"

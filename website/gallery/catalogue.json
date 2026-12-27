@@ -446,6 +446,18 @@
       "third": "forest"
     },
     {
+      "id": "scor.map@1",
+      "title": "Online bakery: the supply chain on one page",
+      "entry": "examples/basics/213-scor-map.ddn",
+      "view": "supply",
+      "svg": "gallery/profiles/scor-map-1.svg",
+      "description": "scor.map@1: the seven SCOR categories in a fixed map with sub-processes, owners and link texts, and a table of measures with values and targets.",
+      "audience": "proc",
+      "name": "Supply chain map",
+      "summary": "Shows the supply chain from planning to returns on one page, with owners and measures.",
+      "third": "sketch"
+    },
+    {
       "id": "dfd.gane_sarson@1",
       "title": "05 / Numbered Gane–Sarson-style DFD",
       "entry": "examples/projections/views.ddn",
@@ -9583,6 +9595,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-210-causal-loop.ddn.svg"
+    },
+    {
+      "id": "examples-basics-213-scor-map.ddn",
+      "entry": "examples/basics/213-scor-map.ddn",
+      "title": "Online bakery: the supply chain on one page",
+      "views": [
+        {
+          "id": "supply",
+          "title": "Online bakery: the supply chain on one page",
+          "profile": "scor.map@1",
+          "elements": 21,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-213-scor-map.ddn.svg"
     }
   ],
   "counts": {
