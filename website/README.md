@@ -10,9 +10,9 @@ The site uses the new `ddn-next-1` language and current DDN implementations. Thi
 
 ## What to review
 
-For an AI assistant, attach [ddn-ai-reference.txt](guide/ddn-ai-reference.txt) and describe the desired result. This is one self-contained plain-text authoring reference, including all 220 profiles; it is generated from the maintained contracts and checked with executable examples.
+For an AI assistant, attach [ddn-ai-reference.txt](guide/ddn-ai-reference.txt) and describe the desired result. This is one self-contained plain-text authoring reference, including all 221 profiles; it is generated from the maintained contracts and checked with executable examples.
 
-1. Open the [gallery](gallery/index.html). It groups all 220 profiles under seven audiences, with nine variation sheets. `gallery/catalogue.json` holds the counts (now 260 entries and 572 views); they are generated, so read them there. Search by diagram, word or file name; use the library tab to explore every source entry.
+1. Open the [gallery](gallery/index.html). It groups all 221 profiles under seven audiences, with nine variation sheets. `gallery/catalogue.json` holds the counts (now 261 entries and 573 views); they are generated, so read them there. Search by diagram, word or file name; use the library tab to explore every source entry.
 2. Choose **View**, **Design** or **Verify** beside an example. The selected example and view open in the actual standalone implementation. The viewer is read-only. The designer adds visual commands, editable source, undo/redo and downloads. The verifier reports source and semantic diagnostics.
 3. In the designer, change source or use an editing command, apply it, inspect the result and export the selected view. Save source through the browser download action; changes are not written back to this repository automatically.
 4. Try ERD details and ports, diagram relationships, charts, matrices, maps, composed views, drilldown, layout/style variations and isometric depth. Compare the displayed result with its downloadable source.

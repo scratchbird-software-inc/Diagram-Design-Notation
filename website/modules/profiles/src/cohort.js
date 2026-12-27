@@ -17,7 +17,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 /** "6 cohorts, 7 periods" ("1 cohort", "1 period"): p counts the columns, every whole number from the smallest to the largest period written. */
 export const cohortCaption = (cohorts, periods) => `${plural(cohorts, 'cohort', 'cohorts')}, ${plural(periods, 'period', 'periods')}`;
 export function computeCohort(cohortsIn, objectsIn) {
-    const issues = [], add = (code, message, key, error) => issues.push({ code, message, key, error });
+    const issues = [], add = (code, message, key, error, incomplete) => issues.push({ code, message, key, error, incomplete });
     const cohortKeys = new Set(cohortsIn.map(c => c.key)), objectKeys = new Set(objectsIn.map(o => o.key)), byKey = new Map(objectsIn.map(o => [o.key, o]));
     for (const c of cohortsIn) {
         const kind = clean(c.kind);
@@ -63,7 +63,7 @@ export function computeCohort(cohortsIn, objectsIn) {
         }
         const raw = c.size, size = whole(raw);
         if (raw === undefined || raw === null || raw === '')
-            add('DDN-COHORT-SIZE', 'This cohort has no size', c.key, true);
+            add('DDN-COHORT-SIZE', 'This cohort has no size', c.key, false, true);
         else if (size === undefined)
             add('DDN-COHORT-SIZE', `The size must be a whole number, not ${written(raw)}`, c.key, true);
         else if (size === 0)
@@ -77,7 +77,8 @@ export function computeCohort(cohortsIn, objectsIn) {
             any = true;
             const p = whole(o.period), n = whole(o.count);
             if (p === undefined || n === undefined) {
-                add('DDN-COHORT-PERIOD', 'A period needs a whole period number and count', o.key, true);
+                const missing = (v) => v === undefined || v === null || v === '';
+                add('DDN-COHORT-PERIOD', 'A period needs a whole period number and count', o.key, !(missing(o.period) || missing(o.count)), missing(o.period) || missing(o.count));
                 notDrawn.push(text(o) + ' (not read)');
                 continue;
             }
