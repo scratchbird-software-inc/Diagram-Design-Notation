@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Savings"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Interest"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                polarity "positive"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "maybe"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "A polarity that is not positive, negative, + or - is an error: the link is drawn with a question mark, it is in no loop and the word is written under the picture"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -157499,6 +157499,7 @@
           "panels.journey@1",
           "matrix.storymap@1",
           "erd.crowfoot@1",
+          "causal.loop@1",
           "olap.cube@1",
           "attribution.record@1",
           "cohort.retention@1",
@@ -169877,6 +169878,96 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_causal_variable",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_causal_variable",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_causal_link",
+      "path": "kind",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_causal_link",
+      "path": "polarity",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_causal_link",
+      "path": "delay",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_causal_link",
+      "path": "note",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -169930,12 +170021,12 @@
   },
   "counts": {
     "properties": 7065,
-    "structured_properties": 855,
+    "structured_properties": 861,
     "core_elements": 55,
     "relation_patterns": 94,
     "retained_kinds": 393,
     "retained_relations": 193,
-    "profiles": 223,
+    "profiles": 224,
     "catalogue": 312
   }
 }

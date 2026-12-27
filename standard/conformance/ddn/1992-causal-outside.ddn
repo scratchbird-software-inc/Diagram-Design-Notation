@@ -1,0 +1,72 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Savings"
+        members
+            item
+                id "conf::c"
+        metadata
+            x_causal
+                kind "link"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Interest"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Inner"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                kind "variable"
+                polarity "+"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "+"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "Kinds in the wrong place are errors: a variable of kind link, a link of kind variable, and a variable written inside another variable (Inner is drawn as a variable of its own)"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

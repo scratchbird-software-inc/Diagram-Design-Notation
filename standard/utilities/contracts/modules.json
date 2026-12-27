@@ -1006,6 +1006,16 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/causal.loop@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "causal.loop@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/olap.cube@1",
       "dependencies": [
         "rules-common"
@@ -2761,6 +2771,7 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "causal.loop@1",
     "olap.cube@1",
     "attribution.record@1",
     "cohort.retention@1",

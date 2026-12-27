@@ -1,0 +1,39 @@
+version ddn-next-1
+
+view Cafe as causal.loop@1
+    with
+        id "cafe"
+        title "Cafe: growth and crowding"
+    element A as object : Customers
+    element B as object : Word of mouth
+    element C as object : Crowding
+        with
+            metadata.x_causal.note "Counted at the busiest hour."
+    element D as object : Satisfaction
+    element E as object : Hiring
+    connect A to B as assoc
+        with
+            metadata.x_causal.polarity positive
+    connect B to A as assoc
+        with
+            metadata.x_causal.polarity positive
+            metadata.x_causal.delay "delay"
+    connect A to C as assoc
+        with
+            metadata.x_causal.polarity positive
+    connect C to D as assoc
+        with
+            metadata.x_causal.polarity negative
+            metadata.x_causal.note "Long queues put people off."
+    connect D to A as assoc
+        with
+            metadata.x_causal.polarity positive
+            metadata.x_causal.delay "delay"
+    connect C to E as assoc
+        with
+            metadata.x_causal.polarity positive
+    connect E to C as assoc
+        with
+            metadata.x_causal.polarity negative
+            metadata.x_causal.delay "about 3 months"
+            metadata.x_causal.note "New staff need training first."

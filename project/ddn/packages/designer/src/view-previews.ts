@@ -132,6 +132,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'cohort.retention@1': ['cohort'],
     'attribution.record@1': ['attribution'],
     'olap.cube@1': ['olap'],
+    'causal.loop@1': ['causal'],
     'spag.diagram@1': ['spag'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
@@ -457,6 +458,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             add('polygon',{points:'41,6 21,26 61,26',stroke:muted,'stroke-width':1.2,fill:'none'});rect(2,28,78,34,colours[2]!,2);[40,52].forEach(y=>line(2,y,80,y,muted,1));[28,44,60].forEach(x=>line(x,28,x,62,muted,1));circle(36,34,3.5,colours[3]!,true);circle(52,46,3.5,colours[3]!);circle(36,56,3.5,colours[3]!);line(41,16,41,20,colours[3]!,1.5);
             break;
         }
+        case 'causal': { rect(4,2,28,14,colours[1]!,3);rect(84,2,28,14,colours[2]!,3);rect(44,60,28,14,colours[3]!,3);arrow(32,9,84,9,colours[0]!);arrow(98,16,64,60,colours[0]!);arrow(44,66,12,16,muted);break; }
         case 'spag': {
             rect(2,2,78,60,colours[1]!,3);rect(8,8,18,12,colours[2]!,2);rect(54,8,18,12,colours[2]!,2);rect(8,44,18,12,colours[2]!,2);rect(54,44,18,12,colours[2]!,2);arrow(26,14,54,14,colours[3]!);arrow(14,20,14,44,colours[3]!);arrow(26,50,54,50,colours[3]!);arrow(24,20,56,44,muted);
             break;

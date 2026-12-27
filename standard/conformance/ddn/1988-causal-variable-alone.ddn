@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Savings"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Interest"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Weather"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                polarity "+"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                polarity "+"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "A variable with no link is a warning: it is drawn on the circle and stays alone"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

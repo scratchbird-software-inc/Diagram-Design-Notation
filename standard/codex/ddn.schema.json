@@ -12857,6 +12857,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "causal.loop@1",
             "olap.cube@1",
             "attribution.record@1",
             "cohort.retention@1",
@@ -43813,6 +43814,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "causal.loop@1",
             "olap.cube@1",
             "attribution.record@1",
             "cohort.retention@1",
@@ -49143,6 +49145,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "causal.loop@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_causal.loop@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -65232,6 +65273,9 @@
         },
         "x_olap": {
           "$ref": "#/$defs/meta_x_olap_object"
+        },
+        "x_causal": {
+          "$ref": "#/$defs/meta_x_causal_variable"
         }
       },
       "required": [],
@@ -66422,6 +66466,9 @@
         },
         "x_olap": {
           "$ref": "#/$defs/partial_meta_x_olap_object"
+        },
+        "x_causal": {
+          "$ref": "#/$defs/partial_meta_x_causal_variable"
         }
       },
       "required": [],
@@ -167187,6 +167234,9 @@
         },
         "x_tm": {
           "$ref": "#/$defs/meta_x_tm_flow"
+        },
+        "x_causal": {
+          "$ref": "#/$defs/meta_x_causal_link"
         }
       },
       "required": [],
@@ -167771,6 +167821,9 @@
         },
         "x_tm": {
           "$ref": "#/$defs/partial_meta_x_tm_flow"
+        },
+        "x_causal": {
+          "$ref": "#/$defs/partial_meta_x_causal_link"
         }
       },
       "required": [],
@@ -240149,6 +240202,109 @@
           "minLength": 1
         },
         "values": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_causal.loop@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_causal_variable": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_causal_variable": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_x_causal_link": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "polarity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delay": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_causal_link": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "polarity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delay": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
           "type": "string",
           "minLength": 1
         }

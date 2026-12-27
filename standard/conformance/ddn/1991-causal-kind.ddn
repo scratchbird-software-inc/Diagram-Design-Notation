@@ -1,0 +1,66 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Savings"
+        metadata
+            x_causal
+                kind "stock"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Interest"
+        metadata
+            x_causal
+                kind "variable"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_causal
+                kind "flow"
+                polarity "+"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_causal
+                kind "link"
+                polarity "+"
+
+view "view" as "causal.loop@1"
+    with
+        id "view"
+        title "An unknown kind is an error: a variable of kind stock and a link of kind flow; both are drawn as a variable and a link"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"
