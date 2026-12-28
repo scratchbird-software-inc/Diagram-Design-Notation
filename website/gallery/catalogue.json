@@ -2687,6 +2687,15 @@
       "audience": "eng",
       "name": "Causal-loop diagram",
       "summary": "Shows which things push each other up or down, and which loops grow or settle.",
+      "id": "circular.returns@1",
+      "title": "Returns: faulty and unwanted products",
+      "entry": "examples/basics/216-circular-returns.ddn",
+      "view": "returns",
+      "svg": "gallery/profiles/circular-returns-1.svg",
+      "description": "circular.returns@1: a loop of returned product, reason, assessment, disposition and recovery, with counts, quantities and unit-by-unit shares by reason and by disposition, and the recovery evidence as written.",
+      "audience": "proc",
+      "name": "Returns and circular flows",
+      "summary": "Shows returned products by reason and disposition, with quantities and shares kept separate for each unit.",
       "third": "sketch"
     },
     {
@@ -9637,6 +9646,19 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-214-procurement-flow.ddn.svg"
+      "id": "examples-basics-216-circular-returns.ddn",
+      "entry": "examples/basics/216-circular-returns.ddn",
+      "title": "Shop returns: what came back, why and where it went",
+      "views": [
+        {
+          "id": "returns",
+          "title": "Shop returns: what came back, why and where it went",
+          "profile": "circular.returns@1",
+          "elements": 11,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-216-circular-returns.ddn.svg"
     }
   ],
   "counts": {
