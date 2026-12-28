@@ -32,6 +32,7 @@ import { computeDiscovery } from './pdiscovery.js';
 import { computeRoleResp } from './role-resp.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
+import { computePconformance } from './pconformance.js';
 import { computeCapability } from './capability.js';
 import { computeOrgChange } from './orgchange.js';
 import { computeOlap } from './olap.js';
@@ -592,6 +593,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeCohort(cohorts.map(c => { const x = object(meta(c, 'x_cohort')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, size: x.size, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_cohort')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, period: x.period, count: x.count, note: x.note, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'process.conformance@1') {
+        // The kinds, the events (case, activity, finish time, the shared reading of the log), the states (a title, the flags written as yes, one initial state, a final state), the steps (from a state to a state with an activity, none twice from one state) and the nesting are the checks of pconformance.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a view with nothing written is a warning. Nothing here judges a process.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computePconformance(objects.map(n => { const x = object(meta(n, 'x_pconformance')); return { key: key(n), title: text(n.record.title), kind: x.kind, case: x.case, activity: x.activity, at: x.at, start: x.start, initial: x.initial, final: x.final, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_pconformance')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, activity: x.activity, note: x.note }; }), text(view.record.title));
+        const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'capability.plan@1') {

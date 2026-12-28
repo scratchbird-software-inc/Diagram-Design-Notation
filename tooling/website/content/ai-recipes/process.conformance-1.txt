@@ -1,0 +1,36 @@
+TITLE: Process conformance
+USE FOR: Does each case in an event log follow a process model of states and steps that I wrote, and where does it first go wrong?
+EXAMPLE:
+version ddn-next-1
+
+view Orders as process.conformance@1
+    with
+        title "Orders replayed against the order model"
+    element Received as object : Received
+        with
+            metadata.x_pconformance.kind state
+            metadata.x_pconformance.initial yes
+    element Paid as object : Paid
+        with
+            metadata.x_pconformance.kind state
+            metadata.x_pconformance.final yes
+    element E1 as object
+        with
+            metadata.x_pconformance.kind event
+            metadata.x_pconformance.case "O-1"
+            metadata.x_pconformance.activity "Pay"
+            metadata.x_pconformance.at "2026-03-02T09:00"
+    element E2 as object
+        with
+            metadata.x_pconformance.kind event
+            metadata.x_pconformance.case "O-2"
+            metadata.x_pconformance.activity "Ship"
+            metadata.x_pconformance.at "2026-03-02T09:30"
+    connect Received to Paid as assoc
+        with
+            metadata.x_pconformance.kind step
+            metadata.x_pconformance.activity "Pay"
+NOTES:
+- States and events are `object` elements with `x_pconformance.kind` state or event. Mark exactly one state `initial yes` and each final state `final yes`. A step is an `assoc` connector from a state to a state with an `activity`; two steps from one state may not share an activity.
+- An event has a `case`, an `activity` and a finish time `at` (YYYY-MM-DD, with optional THH:MM and :SS, read as UTC). The title of an event is not used.
+- Each case is replayed from the initial state. The result is conforms, first invalid event (its position and the state it was in) or incomplete (it ended in a state that is not final). Nothing is aligned, repaired or scored.
