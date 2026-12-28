@@ -6,6 +6,8 @@ import { projectNativeGraph } from './graph-native.js';
 export type { GraphProjectionResult, GraphProjectionOptions } from './graph-common.js';
 import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive, Ref } from '@ddn/types';
 import { roleDescriptor } from '../../profiles/src/core.js';
+import { computeStockFlow, stockFlowCaption } from '../../profiles/src/stockflow.js';
+import { formatNumber } from '../../profiles/src/expression.js';
 import { parseRailroad, type RailNode } from '../../profiles/src/railroad.js';
 import { computeFlow, formatDay, type FlowItem } from '../../profiles/src/flow-metrics.js';
 import { computeLoad, formatUnits, type LoadAssignment } from '../../profiles/src/resource-load.js';
@@ -7316,6 +7318,225 @@ function ostTree(entries: readonly ProjectedRecord[], all: readonly LocatedRecor
 }
 
 /**
+ * stock.flow@1 (catalogue C149): one stock-and-flow diagram. A caption strip (simulated, RK4, step s, horizon h, n steps; or not simulated) stands on top. Under it the stocks (boxes) and the clouds
+ * (outside sources and sinks) stand in columns by layer (a flow leads from one column to a later one; the layers come from the flows in the order written), the flows are pipes with a valve and a tag
+ * F1, F2... (a pipe between neighbouring columns is one straight line; any other pipe leaves a column by the gap to its right, runs down to a lane under the picture and comes up in the gap before its
+ * target), then the auxiliaries and constants as circles, a table of the flows, the result table and one small line plot for each stock, and the lists of notes and of what is not drawn. The model, the
+ * numbers and the checks come from computeStockFlow (the rules are in STOCK-FLOW-RULES.md); the picture only states what was written and what the integrator computed. Every number is a fixed constant or
+ * the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-stock-flow.md. Notes stand to the right.
+ */
+function stockFlow(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const options = object(pathValue(viewProperties, 'projection.options'));
+    const nodesIn = entries.filter(e => e.definition.record.category !== 'relation'), edgesIn = entries.filter(e => e.definition.record.category === 'relation');
+    const objects = nodesIn.filter(n => n.definition.record.role === 'object'), notesIn = nodesIn.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), members = (e: ProjectedRecord) => memberRecords(e, all).map(m => refKey(m.ref));
+    const x = (e: ProjectedRecord) => object(metadata(e.definition.record, 'x_stock'));
+    const linkEnds = edgesIn.map(e => [e, endEntry(e, 0, nodesIn, all), endEntry(e, 1, nodesIn, all)] as const);
+    const result = computeStockFlow(objects.map(n => { const v = x(n); return { key: key(n), title: typeof n.definition.record.title === 'string' ? n.definition.record.title : '', kind: v.kind, symbol: v.symbol, initial: v.initial, value: v.value, formula: v.formula, unit: v.unit, note: v.note, members: members(n) }; }),
+        linkEnds.flatMap(([e, a, b]) => a && b ? [{ key: key(e), from: key(a), to: key(b), kind: x(e).kind, rate: x(e).rate, name: x(e).name, unit: x(e).unit, note: x(e).note }] : []),
+        { step: options.step, horizon: options.horizon, reportEvery: options.report_every });
+    const TITLE = 13, TITLE_LINE = 17, TEXT = 12, LINE = 15, SMALL = 11, SMALL_LINE = 14, PAD = 8, STOCK_W = 140, STOCK_MIN_H = 56, CLOUD_W = 56, CLOUD_H = 45, ROW_GAP = 28, GAP = 64, EDGE_GAP = 24, CHANNEL = 18, LANE = 28, PIPE = 10, PIPE_INNER = 6, HEAD = 10, HEAD_HALF = 5, VALVE = 8, VALVE_HALF = 6, TAG_R = 11, TAG_OFFSET = 20, BLOCK = 16, HEAD_H = 18, CELL = 6, ROW_H = 24, PLOT_W = 280, PLOT_AREA_W = 248, PLOT_AREA_H = 100, PLOT_COLS = 3, PLOT_GAP = 16;
+    const ink = '#1e293b', slate = '#64748b', pale = '#cbd5e1', soft = '#f1f5f9', white = '#ffffff', water = '#e0f2fe', pipeEdge = '#94a3b8';
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const round = (v: number) => Math.round(v * 100) / 100;
+    const out: ProjectedRecord[] = [];
+    const entryByKey = new Map([...objects, ...edgesIn].map(e => [key(e), e] as const));
+    const owner = objects[0] ?? nodesIn[0];
+    if (!owner) return out;
+    const left = frame.x + 32, top = frame.y + 32, nodes = result.nodes, name = (i: number) => nodes[i]!.title || (nodes[i]!.kind === 'cloud' ? 'cloud' : '(no name)');
+    const caption = result.simulation ? stockFlowCaption(result.simulation.step, result.simulation.horizon, result.simulation.n) : 'not simulated';
+    const strip = { x: left, y: top, width: whole(caption, 13) + 16, height: 28 };
+    // The shapes of the stocks and the clouds.
+    interface Shape { i: number; w: number; h: number; title: string[]; value: string[]; symbol: string[]; shape: Bounds; x: number; y: number }
+    const pipes: Shape[] = [];
+    nodes.forEach((n, i) => {
+        if (n.kind !== 'stock' && n.kind !== 'cloud') return;
+        if (n.kind === 'cloud') {
+            const w = Math.max(CLOUD_W, widest(n.title, SMALL) + PAD), tl = n.title ? wrap(n.title, w - PAD, SMALL) : [];
+            pipes.push({ i, w, h: CLOUD_H + (tl.length ? 4 + SMALL_LINE * tl.length : 0), title: tl, value: [], symbol: [], shape: { x: 0, y: 0, width: CLOUD_W, height: CLOUD_H }, x: 0, y: 0 });
+            return;
+        }
+        const titleText = n.title || '(no name)', valueText = n.initial === undefined ? '' : `initial ${formatNumber(n.initial)}${n.unit ? ' ' + n.unit : ''}`, symbolText = n.symbol && n.symbol !== n.title ? `symbol ${n.symbol}` : '';
+        const w = Math.max(STOCK_W, widest(titleText, TITLE) + 2 * PAD, widest(valueText, TEXT) + 2 * PAD, widest(symbolText, SMALL) + 2 * PAD);
+        const tl = wrap(titleText, w - 2 * PAD, TITLE), vl = valueText ? wrap(valueText, w - 2 * PAD, TEXT) : [], sl = symbolText ? wrap(symbolText, w - 2 * PAD, SMALL) : [];
+        const h = Math.max(STOCK_MIN_H, 2 * PAD + TITLE_LINE * tl.length + LINE * vl.length + SMALL_LINE * sl.length);
+        pipes.push({ i, w, h, title: tl, value: vl, symbol: sl, shape: { x: 0, y: 0, width: w, height: h }, x: 0, y: 0 });
+    });
+    const at = new Map(pipes.map((p, k) => [p.i, k] as const));
+    const flows = result.flows.filter(f => at.has(f.from) && at.has(f.to));
+    // The layers: a depth-first walk in the order written (a flow back to a node still on the walk closes a cycle and does not count), then the longest path from the start.
+    const outs = pipes.map(() => [] as number[]); flows.forEach((f, fi) => outs[at.get(f.from)!]!.push(fi));
+    const state = pipes.map(() => 0), finish: number[] = [], back = new Set<number>();
+    pipes.forEach((_, s) => {
+        if (state[s]) return;
+        const stack: [number, number][] = [[s, 0]]; state[s] = 1;
+        while (stack.length) {
+            const top2 = stack[stack.length - 1]!, [v, k] = top2;
+            if (k < outs[v]!.length) {
+                top2[1]++; const fi = outs[v]![k]!, w = at.get(flows[fi]!.to)!;
+                if (state[w] === 1) back.add(fi); else if (!state[w]) { state[w] = 1; stack.push([w, 0]); }
+            } else { state[v] = 2; finish.push(v); stack.pop(); }
+        }
+    });
+    const layer = pipes.map(() => 0);
+    [...finish].reverse().forEach(v => outs[v]!.forEach(fi => { if (!back.has(fi)) { const w = at.get(flows[fi]!.to)!; layer[w] = Math.max(layer[w]!, layer[v]! + 1); } }));
+    const columns = Math.max(0, ...layer) + 1, direct = flows.map(f => layer[at.get(f.to)!]! === layer[at.get(f.from)!]! + 1);
+    // The gaps: gap k stands before column k; the channels of the pipes that go round are counted in the gaps they use.
+    const uses = Array.from({ length: columns + 1 }, () => 0), channel = new Map<string, number>();
+    flows.forEach((f, fi) => { if (direct[fi]) return; for (const [tag, g] of [['out', layer[at.get(f.from)!]! + 1], ['in', layer[at.get(f.to)!]!]] as const) { channel.set(fi + tag, uses[g]!); uses[g]!++; } });
+    const gapW = uses.map((u, g) => (g === 0 || g === columns ? EDGE_GAP : GAP) + CHANNEL * u);
+    const colW = Array.from({ length: columns }, (_, c) => Math.max(0, ...pipes.filter((_p, k) => layer[k] === c).map(p => p.w)));
+    const gapX: number[] = [], colX: number[] = []; let cursor = left;
+    for (let g = 0; g <= columns; g++) { gapX.push(cursor); cursor += gapW[g]!; if (g < columns) { colX.push(cursor); cursor += colW[g]!; } }
+    const diagramTop = top + strip.height + 24; let colBottom = diagramTop;
+    for (let c = 0; c < columns; c++) { let yy = diagramTop; pipes.forEach((p, k) => { if (layer[k] !== c) return; p.x = round(colX[c]! + (colW[c]! - p.w) / 2); p.y = yy; yy += p.h + ROW_GAP; }); colBottom = Math.max(colBottom, yy - ROW_GAP); }
+    pipes.forEach(p => { p.shape = { x: p.x + (p.w - p.shape.width) / 2, y: p.y, width: p.shape.width, height: p.shape.height }; if (nodes[p.i]!.kind === 'stock') p.shape = { x: p.x, y: p.y, width: p.w, height: p.h }; });
+    const lanes = flows.filter((_, fi) => !direct[fi]).length, laneBase = colBottom + 24, diagramBottom = pipes.length ? (lanes ? laneBase + LANE * (lanes - 1) : colBottom) : diagramTop;
+    // The ports: where the pipes leave and enter, spread evenly along the side of the shape in the order written.
+    const leaving = pipes.map(() => [] as number[]), entering = pipes.map(() => [] as number[]);
+    flows.forEach((f, fi) => { leaving[at.get(f.from)!]!.push(fi); entering[at.get(f.to)!]!.push(fi); });
+    const port = (list: number[][], k: number, fi: number, side: 'right' | 'left'): Point => { const s = pipes[k]!.shape, j = list[k]!.indexOf(fi), m = list[k]!.length; return [round(side === 'right' ? s.x + s.width : s.x), round(s.y + s.height * (j + 1) / (m + 1))]; };
+    const unit = (a: Point, b: Point): Point => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+    let laneIndex = 0; const pipeOut: ProjectedRecord[] = [], pipeBox: Bounds[] = [];
+    flows.forEach((f, fi) => {
+        const entry = entryByKey.get(f.key); if (!entry) return;
+        const a = at.get(f.from)!, z = at.get(f.to)!, p0 = port(leaving, a, fi, 'right'), p1 = port(entering, z, fi, 'left');
+        let pts: Point[], valve: Point, dir: Point;
+        if (direct[fi]) { pts = [p0, p1]; valve = [round((p0[0] + p1[0]) / 2), round((p0[1] + p1[1]) / 2)]; dir = unit(p0, p1); }
+        else {
+            const xe = round(gapX[layer[a]! + 1]! + CHANNEL * (channel.get(fi + 'out')! + 1)), xn = round(gapX[layer[z]!]! + CHANNEL * (channel.get(fi + 'in')! + 1)), ly = laneBase + LANE * laneIndex++;
+            pts = [p0, [xe, p0[1]], [xe, ly], [xn, ly], [xn, p1[1]], p1]; valve = [round((xe + xn) / 2), ly]; dir = unit([xe, ly], [xn, ly]);
+        }
+        const d = unit(pts[pts.length - 2]!, pts[pts.length - 1]!), end = pts[pts.length - 1]!, base: Point = [round(end[0] - HEAD * d[0]), round(end[1] - HEAD * d[1])], inner = pts.slice(0, -1).concat([[round(end[0] - (HEAD - 1) * d[0]), round(end[1] - (HEAD - 1) * d[1])]]);
+        const route = 'M' + inner.map(q => `${q[0]},${q[1]}`).join('L'), nrm: Point = [dir[1], -dir[0]], up: Point = nrm[1] > 0 ? [-nrm[0], -nrm[1]] : nrm;
+        const prims: Primitive[] = [path(route, 'none', pipeEdge, PIPE), path(route, 'none', water, PIPE_INNER), polygon([end, [round(base[0] - HEAD_HALF * d[1]), round(base[1] + HEAD_HALF * d[0])], [round(base[0] + HEAD_HALF * d[1]), round(base[1] - HEAD_HALF * d[0])]], slate, slate, 1)];
+        const along = (s: number, t: number): Point => [round(valve[0] + s * dir[0] + t * nrm[0]), round(valve[1] + s * dir[1] + t * nrm[1])];
+        prims.push(polygon([valve, along(VALVE, VALVE_HALF), along(VALVE, -VALVE_HALF)], ink, ink, 1), polygon([valve, along(-VALVE, VALVE_HALF), along(-VALVE, -VALVE_HALF)], ink, ink, 1));
+        const tag: Point = [round(valve[0] + TAG_OFFSET * up[0]), round(valve[1] + TAG_OFFSET * up[1])];
+        prims.push(oval({ x: tag[0] - TAG_R, y: tag[1] - TAG_R, width: 2 * TAG_R, height: 2 * TAG_R }, white, slate, 1.2), label(`F${fi + 1}`, tag[0], tag[1] + 4, SMALL, ink, { 'text-anchor': 'middle', 'font-weight': 700 }));
+        const xs = [...pts.map(q => q[0]), tag[0] - TAG_R, tag[0] + TAG_R, valve[0] - VALVE, valve[0] + VALVE], ys = [...pts.map(q => q[1]), tag[1] - TAG_R, tag[1] + TAG_R, valve[1] - VALVE_HALF, valve[1] + VALVE_HALF];
+        const b = { x: Math.min(...xs) - PIPE / 2, y: Math.min(...ys) - PIPE / 2, width: Math.max(...xs) - Math.min(...xs) + PIPE, height: Math.max(...ys) - Math.min(...ys) + PIPE }; pipeBox.push(b);
+        pipeOut.push(changed(entry, b, prims, `Flow F${fi + 1} from ${name(f.from)} to ${name(f.to)}, rate ${f.rate}`));
+    });
+    out.push(...pipeOut);
+    // The stocks and the clouds.
+    for (const p of pipes) {
+        const n = nodes[p.i]!, entry = entryByKey.get(n.key); if (!entry) continue;
+        const prims: Primitive[] = [];
+        if (n.kind === 'stock') {
+            prims.push(rounded(p.shape, white, slate, 4, 1.5)); let ly = p.y + PAD;
+            p.title.forEach(l => { prims.push(label(l, p.x + p.w / 2, ly + TITLE - 1, TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 700 })); ly += TITLE_LINE; });
+            p.value.forEach(l => { prims.push(label(l, p.x + p.w / 2, ly + TEXT - 1, TEXT, ink, { 'text-anchor': 'middle' })); ly += LINE; });
+            p.symbol.forEach(l => { prims.push(label(l, p.x + p.w / 2, ly + SMALL - 1, SMALL, ink, { 'text-anchor': 'middle', opacity: .75 })); ly += SMALL_LINE; });
+        } else {
+            const s = p.shape, P = (px: number, py: number): string => `${round(s.x + (px - 1) * 2.5)},${round(s.y + (py - 2) * 2.5)}`;
+            prims.push(path(`M${P(18, 10)}H${round(s.x + (16.74 - 1) * 2.5)}A20,20 0 1 0 ${P(9, 20)}H${round(s.x + (18 - 1) * 2.5)}A12.5,12.5 0 0 0 ${P(18, 10)}Z`, soft, slate, 1.5, '5 3'));
+            p.title.forEach((l, j) => prims.push(label(l, p.x + p.w / 2, p.y + CLOUD_H + 4 + SMALL + SMALL_LINE * j - 1, SMALL, ink, { 'text-anchor': 'middle' })));
+        }
+        out.push(changed(entry, { x: p.x, y: p.y, width: p.w, height: p.h }, prims, n.kind === 'stock' ? `Stock ${name(p.i)}${n.initial === undefined ? '' : ', initial ' + formatNumber(n.initial)}${n.unit ? ' ' + n.unit : ''}` : `Cloud${n.title ? ' ' + n.title : ''}`));
+    }
+    let y = diagramBottom;
+    const widthOf = Math.max(strip.width, ...pipes.map(p => p.x + p.w - left), ...pipeBox.map(b => b.x + b.width - left), gapX.length ? cursor - left : 0, 520);
+    // The strip.
+    out.push(mark(owner, view, 'stock-summary', strip, [rounded(strip, '#f8fafc', '#94a3b8', 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    // A heading with its block.
+    const heading = (title: string, id: string) => { y += BLOCK + 8; const b = { x: left, y, width: whole(title, 14) + 4, height: HEAD_H }; out.push(mark(owner, view, id, b, [label(title, left, y + 14, 14, ink, { 'font-weight': 700 })], title)); y += HEAD_H + 8; };
+    // The auxiliaries and the constants, as circles in rows.
+    const others = nodes.map((n, i) => ({ n, i })).filter(o => o.n.kind === 'auxiliary' || o.n.kind === 'constant');
+    if (others.length) {
+        heading('Auxiliaries and constants', 'stock-others');
+        let cx = left, rowTop = y, rowH = 0;
+        for (const { n, i } of others) {
+            const entry = entryByKey.get(n.key); if (!entry) continue;
+            const lines = wrap(n.title || '(no name)', 120, TITLE), textW = Math.max(...lines.map(l => whole(l, TITLE))), D = Math.max(72, textW + 28, TITLE_LINE * lines.length + 28);
+            const detail = [n.kind === 'auxiliary' ? '= ' + n.formula : n.value === undefined ? '' : '= ' + formatNumber(n.value) + (n.unit ? ' ' + n.unit : ''), ...(n.kind === 'auxiliary' && n.unit ? [n.unit] : []), n.symbol && n.symbol !== n.title ? `symbol ${n.symbol}` : ''].filter(Boolean);
+            const dl = detail.flatMap(t => wrap(t, Math.max(D, 140), SMALL)), itemW = Math.max(D, ...dl.map(l => whole(l, SMALL))), itemH = D + (dl.length ? 4 + SMALL_LINE * dl.length : 0);
+            if (cx > left && cx + itemW > left + widthOf) { cx = left; rowTop += rowH + 16; rowH = 0; }
+            const cxm = cx + itemW / 2, circle = { x: round(cxm - D / 2), y: rowTop, width: D, height: D }, prims: Primitive[] = [oval(circle, n.kind === 'auxiliary' ? soft : white, slate, 1.5, n.kind === 'constant' ? '4 3' : undefined)];
+            const first = rowTop + D / 2 - TITLE_LINE * lines.length / 2 + TITLE;
+            lines.forEach((l, j) => prims.push(label(l, cxm, round(first + TITLE_LINE * j - 1), TITLE, ink, { 'text-anchor': 'middle', 'font-weight': 600 })));
+            dl.forEach((l, j) => prims.push(label(l, cxm, rowTop + D + 4 + SMALL + SMALL_LINE * j - 1, SMALL, ink, { 'text-anchor': 'middle', opacity: .85 })));
+            out.push(changed(entry, { x: cx, y: rowTop, width: itemW, height: itemH }, prims, `${n.kind === 'auxiliary' ? 'Auxiliary' : 'Constant'} ${name(i)}${detail.length ? ', ' + detail.join(', ') : ''}`));
+            cx += itemW + 24; rowH = Math.max(rowH, itemH);
+        }
+        y = rowTop + rowH;
+    }
+    // The table of the flows.
+    if (flows.length) {
+        heading('Flows', 'stock-flows-heading');
+        const cols = ['Flow', 'From', 'To', 'Rate', 'Unit'], texts = flows.map((f, fi) => [`F${fi + 1}${f.name ? ' ' + f.name : ''}`, name(f.from), name(f.to), f.rate, f.unit]), base = [140, 130, 130, 220, 100];
+        const cw = base.map((b, c) => Math.max(b, 2 * CELL + widest(cols[c]!, SMALL), ...texts.map(t => 2 * CELL + widest(t[c]!, TEXT)))), tw = cw.reduce((a, b) => a + b, 0), cells: Primitive[] = [], top0 = y;
+        let xx = left; cols.forEach((h, c) => { cells.push(rounded({ x: xx, y, width: cw[c]!, height: ROW_H }, soft, pale, 4, 1), label(h, xx + CELL, y + 16, SMALL, ink, { 'font-weight': 700 })); xx += cw[c]!; }); y += ROW_H;
+        texts.forEach(t => {
+            const wrapped = t.map((x, c) => wrap(x, cw[c]! - 2 * CELL, TEXT)), h = Math.max(ROW_H, 2 * CELL + LINE * Math.max(...wrapped.map(w => w.length)));
+            let c0 = left; wrapped.forEach((lines, c) => { cells.push(rounded({ x: c0, y, width: cw[c]!, height: h }, white, pale, 4, 1)); lines.forEach((l, j) => cells.push(label(l, c0 + CELL, y + CELL + TEXT + LINE * j - 1, TEXT, ink, c === 0 ? { 'font-weight': 600 } : {}))); c0 += cw[c]!; }); y += h;
+        });
+        out.push(mark(owner, view, 'stock-flows', { x: left, y: top0, width: tw, height: y - top0 }, cells, 'Flows: ' + flows.map((f, fi) => `F${fi + 1} ${name(f.from)} to ${name(f.to)}, rate ${f.rate}`).join('; ')));
+    }
+    // The results.
+    const sim = result.simulation;
+    if (sim) {
+        heading('Results', 'stock-results-heading');
+        const stocks = result.stocks;
+        const stepW = Math.max(48, ...sim.rows.map(r => whole(String(r.step), TEXT) + 2 * CELL), whole('step', SMALL) + 2 * CELL), timeW = Math.max(64, ...sim.rows.map(r => whole(r.time, TEXT) + 2 * CELL), whole('time', SMALL) + 2 * CELL);
+        const valW = stocks.map((s, j) => Math.max(88, widest(name(s) + (nodes[s]!.unit ? ` (${nodes[s]!.unit})` : ''), SMALL) + 2 * CELL, ...sim.rows.map(r => whole(r.values[j]!, TEXT) + 2 * CELL)));
+        const widths = [stepW, timeW, ...valW], headLines = [['step'], ['time'], ...stocks.map(s => wrap(name(s) + (nodes[s]!.unit ? ` (${nodes[s]!.unit})` : ''), valW[stocks.indexOf(s)]! - 2 * CELL, SMALL))];
+        const hh = Math.max(ROW_H, 2 * CELL + SMALL_LINE * Math.max(...headLines.map(l => l.length))), cells: Primitive[] = [], top0 = y;
+        let xx = left; widths.forEach((w, c) => { cells.push(rounded({ x: xx, y, width: w, height: hh }, soft, pale, 4, 1)); headLines[c]!.forEach((l, j) => cells.push(label(l, c < 2 ? xx + CELL : xx + w - CELL, y + CELL + SMALL + SMALL_LINE * j - 1, SMALL, ink, { 'font-weight': 700, ...(c < 2 ? {} : { 'text-anchor': 'end' }) }))); xx += w; }); y += hh;
+        for (const r of sim.rows) {
+            let c0 = left; [String(r.step), r.time, ...r.values].forEach((t, c) => { cells.push(rounded({ x: c0, y, width: widths[c]!, height: ROW_H }, white, pale, 4, 1), label(t, c < 2 ? c0 + CELL : c0 + widths[c]! - CELL, y + 16, TEXT, ink, c < 2 ? {} : { 'text-anchor': 'end' })); c0 += widths[c]!; }); y += ROW_H;
+        }
+        out.push(mark(owner, view, 'stock-results', { x: left, y: top0, width: widths.reduce((a, b) => a + b, 0), height: y - top0 }, cells, 'Results: ' + sim.rows.map(r => `step ${r.step}, time ${r.time}: ` + stocks.map((s, j) => `${name(s)} ${r.values[j]}`).join(', ')).join('; ')));
+        // One small line plot for each stock, three in a row.
+        y += BLOCK;
+        let plotRow = y, rowMax = 0, px = left;
+        sim.series.forEach((s, k) => {
+            if (k && k % PLOT_COLS === 0) { plotRow += rowMax + PLOT_GAP; rowMax = 0; px = left; }
+            const heading2 = name(s.node) + (nodes[s.node]!.unit ? ` (${nodes[s.node]!.unit})` : ''), rangeText = `value ${formatNumber(s.min)} to ${formatNumber(s.max)}`, timeText = `time 0 to ${formatNumber(sim.horizon)}`;
+            const pw = Math.max(PLOT_W, widest(heading2, TEXT) + 2 * PAD, whole(rangeText, SMALL) + 2 * PAD, whole(timeText, SMALL) + 2 * PAD), tl = wrap(heading2, pw - 2 * PAD, TEXT);
+            const areaY = plotRow + PAD + LINE * tl.length + 4 + SMALL_LINE + 6, panelH = areaY + PLOT_AREA_H + 6 + SMALL_LINE + PAD - plotRow, area = { x: px + (pw - PLOT_AREA_W) / 2, y: areaY, width: PLOT_AREA_W, height: PLOT_AREA_H };
+            const prims: Primitive[] = [rounded({ x: px, y: plotRow, width: pw, height: panelH }, white, pale, 4, 1)];
+            tl.forEach((l, j) => prims.push(label(l, px + PAD, plotRow + PAD + TEXT + LINE * j - 1, TEXT, ink, { 'font-weight': 700 })));
+            prims.push(label(rangeText, px + PAD, plotRow + PAD + LINE * tl.length + 4 + SMALL - 1, SMALL, ink), box(area, '#f8fafc', pale, 1));
+            const pts = s.points.map(([t, v]) => `${round(area.x + t / sim.horizon * area.width)},${round(s.max === s.min ? area.y + area.height / 2 : area.y + area.height - (v - s.min) / (s.max - s.min) * area.height)}`);
+            prims.push(path('M' + pts.join('L'), 'none', colors[0]!, 1.5), label(timeText, px + PAD, area.y + area.height + 6 + SMALL - 1, SMALL, ink));
+            out.push(mark(owner, view, 'stock-plot-' + k, { x: px, y: plotRow, width: pw, height: panelH }, prims, `Plot of ${name(s.node)}: ${s.points.length} points, ${rangeText}, ${timeText}`));
+            rowMax = Math.max(rowMax, panelH); px += pw + PLOT_GAP;
+        });
+        y = plotRow + rowMax;
+    }
+    // The lines under the picture: why nothing was simulated, notes, and everything written but not drawn.
+    const reach = () => Math.max(left + widthOf, ...out.map(e => e.item.bounds.x + e.item.bounds.width)), textW = reach() - left;
+    const section = (title: string, id: string, lines: readonly string[]) => {
+        if (!lines.length) return;
+        y += BLOCK;
+        const wrapped = lines.map(l => wrap(l, textW - 2 * PAD, SMALL)), h = HEAD_H + 6 + wrapped.reduce((a, w) => a + SMALL_LINE * w.length + 2, 0), p: Primitive[] = [label(title, left, y + 14, 14, ink, { 'font-weight': 700 })];
+        let ly = y + HEAD_H + 6;
+        wrapped.forEach(w => { w.forEach((l, k) => p.push(label(l, left + PAD, ly + SMALL + SMALL_LINE * k - 1, SMALL, ink))); ly += SMALL_LINE * w.length + 2; });
+        out.push(mark(owner, view, id, { x: left, y, width: textW, height: h }, p, title + ': ' + lines.join(' ')));
+        y += h;
+    };
+    section('Not simulated', 'stock-not-simulated', result.notSimulated);
+    section('Notes', 'stock-notes', result.notes);
+    section('Not drawn', 'stock-undrawn', result.notDrawn);
+    let noteY = top; const noteX = reach() + 24;
+    for (const nt of notesIn) {
+        const b = { x: noteX, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(q => q) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+/**
  * impact.map@1 (catalogue C025): one impact map, from the goal at the top to the actors beneath it, then under each actor its impacts (the changes in behaviour the author intends) and
  * under each impact its deliverables, one row for each step down, with the words Goal, Who, How and What in the margin. The kinds, the checks, the tree (each node under its first allowed parent) and the
  * counts come from computeImpact (the rules are in IMPACT-RULES.md). The nodes are objects with x_impact; the links are assoc connectors from the parent to the child. The places across
@@ -9430,6 +9651,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(brainRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'exp.record@1')
         return { entries: resolvedText(expRecord(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'stock.flow@1')
+        return { entries: resolvedText(stockFlow(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'impact.map@1')
         return { entries: resolvedText(impactMap(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'okr.tree@1')
