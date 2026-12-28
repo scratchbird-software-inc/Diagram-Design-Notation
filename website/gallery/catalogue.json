@@ -2786,6 +2786,18 @@
       "third": "sketch"
     },
     {
+      "id": "process.conformance@1",
+      "title": "Online orders replayed against the order model",
+      "entry": "examples/basics/223-process-conformance.ddn",
+      "view": "orders",
+      "svg": "gallery/profiles/process-conformance-1.svg",
+      "description": "process.conformance@1: an event log replayed against a state model the author wrote, with the model drawn as a state diagram and a table of each case's result.",
+      "audience": "flow",
+      "name": "Process conformance",
+      "summary": "Replays event-log cases against a state model you wrote and reports the first invalid event.",
+      "third": "sketch"
+    },
+    {
       "id": "capability.plan@1",
       "title": "Dana's development plan for the year",
       "entry": "examples/basics/218-capability-plan.ddn",
@@ -9907,6 +9919,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-221-wardley-map.ddn.svg"
+    },
+    {
+      "id": "examples-basics-223-process-conformance.ddn",
+      "entry": "examples/basics/223-process-conformance.ddn",
+      "title": "Online orders replayed against the order model",
+      "views": [
+        {
+          "id": "orders",
+          "title": "Online orders replayed against the order model",
+          "profile": "process.conformance@1",
+          "elements": 26,
+          "relations": 9
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-223-process-conformance.ddn.svg"
     }
   ],
   "counts": {

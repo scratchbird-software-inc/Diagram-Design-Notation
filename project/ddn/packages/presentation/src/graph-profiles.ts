@@ -9,6 +9,7 @@ import { roleDescriptor } from '../../profiles/src/core.js';
 import { orgChange } from './org-change.js';
 import { computeStockFlow, stockFlowCaption } from '../../profiles/src/stockflow.js';
 import { formatNumber } from '../../profiles/src/expression.js';
+import { processConformance } from './process-conformance.js';
 import { parseRailroad, type RailNode } from '../../profiles/src/railroad.js';
 import { computeFlow, formatDay, type FlowItem } from '../../profiles/src/flow-metrics.js';
 import { computeLoad, formatUnits, type LoadAssignment } from '../../profiles/src/resource-load.js';
@@ -9781,6 +9782,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(cohortRetention(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'scenario.calc@1')
         return { entries: resolvedText(scenarioCalcView(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'process.conformance@1')
+        return { entries: resolvedText(processConformance(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'capability.plan@1')
         return { entries: resolvedText(capabilityPlan(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'attribution.record@1')
